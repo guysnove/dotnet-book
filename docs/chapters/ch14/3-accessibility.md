@@ -7,7 +7,13 @@ lesson: 3
 
 ### How people really use the web
 
-{{picture 14-030-0 | How people really use the web. read the page aloud, or show it on a braille display (NVDA, JAWS, Screen readers VoiceOver, TalkBack); Keyboard only Tab to move, Enter or Space to press, arrow keys inside controls; Zoom and big text pages enlarged to 200% or more, or a larger default font; Colour and contrast colour blindness, low vision, a phone in bright sunlight; speaking commands, or pressing one large button, to control; Voice and switches the device}}
+| How people use the web | What that means |
+| --- | --- |
+| Screen readers | Read the page aloud, or show it on a braille display (NVDA, JAWS, VoiceOver, TalkBack) |
+| Keyboard only | Tab to move, Enter or Space to press, arrow keys inside controls |
+| Zoom and big text | Pages enlarged to 200% or more, or a larger default font |
+| Colour and contrast | Colour blindness, low vision, a phone in bright sunlight |
+| Voice and switches | Speaking commands, or pressing one large button, to control the device |
 
 Now accessibility. To build accessible pages, it helps to know how people actually use them. Many blind people use a screen reader: software that reads the page out loud, or shows it on a braille display. Windows has free screen readers like NVDA, and paid ones like JAWS. Apple devices include VoiceOver, and Android includes TalkBack. A screen reader doesn’t see your layout or colours. It reads the HTML: the headings, links, labels, buttons, and alternative text.
 
@@ -67,7 +73,15 @@ Then it starts again: link, text box, page. The Send button is never reached. A 
 
 ### Seven problems, seven small fixes
 
-{{picture 14-037-0 | Seven problems, seven small fixes. Problem Fix; No lang on <html> <html lang="en"> Image link with no text alt="Your basket" on the image; No main landmark; content outside landmarks <header> for the top, <main> around the content; No h1 Make the page's main heading an <h1> Faint text: contrast 1.98 1 #666666 instead of #b8b8b8: 5.74 1 Placeholder instead of a label <label for="name"> plus id="name"; A div pretending to be a button <button}}
+| Problem | Fix |
+| --- | --- |
+| No lang on `<html>` | `<html lang="en">` |
+| Image link with no text | `alt="Your basket"` on the image |
+| No main landmark; content outside landmarks | `<header>` for the top, `<main>` around the content |
+| No h1 | Make the page’s main heading an `<h1>` |
+| Faint text: contrast 1.98 : 1 | #666666 instead of #b8b8b8: 5.74 : 1 |
+| Placeholder instead of a label | `<label for="name">` plus `id="name"` |
+| A div pretending to be a button | `<button type="submit">Send</button>` |
 
 Each of these problems has a small fix, and almost all of them are plain HTML you already know. Add `lang="en"` to the html element. Give the image an alt that says what the link does: your basket. When an image is the only thing inside a link, its alt text becomes the link’s name. Use a header element for the top bar, and a main element around the content. These create landmarks, which you’ll see in a moment. Make the main heading an h1. Make the faint text darker. Axe measured the old colour, hash b eight b eight b eight, on white: a contrast ratio of 1.98 to one.
 
@@ -75,7 +89,13 @@ The rule asks for at least 4.5 to one. Hash 666666 measures 5.74 to one. Still g
 
 ### Writing good alt text
 
-{{picture 14-038-0 | Writing good alt text. The image Good alt; "A white cup of coffee with; A photo in an article steam rising; An icon inside a link or "Your basket"; button; A purely decorative swirl alt="" (empty); A logo "Sunny Café"; A chart a short summary, with the data; in a table; Why; describe what matters in it; say what it does, not what it looks like; screen readers skip it; the name, not "logo"; the numbers must be available as text}}
+| The image | Good alt | Why |
+| --- | --- | --- |
+| A photo in an article | “A white cup of coffee with steam rising” | describe what matters in it |
+| An icon inside a link or button | “Your basket” | say what it does, not what it looks like |
+| A purely decorative swirl | `alt=""` (empty) | screen readers skip it |
+| A logo | “Sunny Café” | the name, not “logo” |
+| A chart | a short summary, with the data in a table | the numbers must be available as text |
 
 Alt text was in two of those fixes, so here’s how to write it well. The question to ask is: if I couldn’t see this image, what would I need to know? For a photo in an article, describe what matters in it, briefly. Don’t start with image of, or picture of: the screen reader already says image. For an icon inside a link or a button, say what it does: your basket, not a shopping trolley drawing.
 
@@ -115,7 +135,12 @@ And the keyboard: the basket link, the text box, and now the button. A keyboard 
 
 ### WCAG: the international accessibility guidelines
 
-{{picture 14-045-0 | WCAG: the international accessibility guidelines. Perceivable; people can see or hear the content: alt text, captions, enough contrast; Understandable; clear language, labels and error messages; pages behave predictably; Operable; people can use it: everything works with a keyboard, nothing flashes, enough time; Robust; valid, meaningful HTML that browsers and assistive tools can read}}
+| Principle | What it means |
+| --- | --- |
+| **Perceivable** | People can see or hear the content: alt text, captions, enough contrast |
+| **Operable** | People can use it: everything works with a keyboard, nothing flashes, enough time |
+| **Understandable** | Clear language, labels and error messages; pages behave predictably |
+| **Robust** | Valid, meaningful HTML that browsers and assistive tools can read |
 
 When people talk about accessibility rules, they almost always mean WCAG: the Web Content Accessibility Guidelines, published by the W3C, the same organisation behind HTML and CSS. The current version is WCAG 2.2. Its guidelines are grouped under four principles, which spell POUR. Perceivable: people must be able to see or hear the content, in some way. That’s alt text for images, captions for videos, and enough contrast for text. Operable: people must be able to use it. Everything must work with a keyboard, nothing should flash quickly, and people should have enough time to read and act. Understandable: clear language, clear labels, helpful error messages, and pages that behave the way people expect.
 

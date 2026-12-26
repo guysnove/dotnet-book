@@ -29,7 +29,12 @@ And the server sends back a response: a new page, like thanks for your order. Wi
 
 ### Forms you use every day
 
-{{picture 12-005-0 | Forms you use every day. Form Controls Sends; A search box one text box, one button q=lemon+tart A login page user name, password, a button user, password A checkout address, delivery choice, payment many name=value pairs; A task in TaskFlow title, due date, priority, notes Title, DueDate, Priority, Notes}}
+| Form | Controls | Sends |
+| --- | --- | --- |
+| A search box | one text box, one button | `q=lemon+tart` |
+| A login page | user name, password, a button | user, password |
+| A checkout | address, delivery choice, payment | many name=value pairs |
+| A task in TaskFlow | title, due date, priority, notes | Title, DueDate, Priority, Notes |
 
 You use forms every day, often without thinking of them as forms. A search box is a form with one text box and a button. A login page is a form with a user name, a password, and a button. A checkout is a long form, often split over several pages. And adding a task in TaskFlow will be a form with a title, a due date, a priority, and notes. You’ll build that one in this chapter. Under the surface, every one of them sends the same thing: names and values.
 
@@ -85,7 +90,12 @@ Here’s that label connection tested for real. In Chromium, I clicked the words
 
 ### Why every input needs a label
 
-{{picture 12-013-0 | Why every input needs a label. Text next to the box; <p>Your name <input ...></p>; Looks the same; reader just says "edit text"; clicking the words does nothing; Tiny boxes are hard to tap on a phone; A real <label for="...">; for matches the input's id; Looks the same reader says "Your name, edit text" clicking the label puts the cursor in the box; The label becomes part of the tap target}}
+| Text next to the box: `<p>Your name <input …></p>` | A real `<label for="…">`, where for matches the input’s id |
+| --- | --- |
+| Looks the same | Looks the same |
+| A screen reader just says “edit text” | A screen reader says “Your name, edit text” |
+| Clicking the words does nothing | Clicking the label puts the cursor in the box |
+| Tiny boxes are hard to tap on a phone | The label becomes part of the tap target |
 
 Why bother with a label element, if plain text next to the box looks the same? With plain text, a screen reader user, tabbing into the box, just hears: edit text. Edit what? Clicking the words does nothing. And on a phone, the tiny box is the only place you can tap. With a real label, connected by matching for and id, a screen reader says: your name, edit text. Clicking the label puts the cursor in the box.
 
@@ -93,7 +103,13 @@ And for checkboxes and radio buttons, which are tiny, the label makes the whole 
 
 ### What a screen reader typically announces
 
-{{picture 12-014-0 | What a screen reader typically announces. The HTML Typically announced as; <label for="name">Your name</label> + text Your name, edit text; input; a text input with no label "Edit text"; a required email input with a label "Email, required, edit text"; radio buttons in a fieldset with a legend "Size, Small, radio button, 1 of 3"; <button type="submit">Sign up</button> "Sign up, button"}}
+| The HTML | Typically announced as |
+| --- | --- |
+| `<label for="name">Your name</label>` and a text input | “Your name, edit text” |
+| a text input with no label | “Edit text” |
+| a required email input with a label | “Email, required, edit text” |
+| radio buttons in a fieldset with a legend | “Size, Small, radio button, 1 of 3” |
+| `<button type="submit">Sign up</button>` | “Sign up, button” |
 
 To make labels feel real, here’s roughly what screen readers announce for different HTML. The exact words vary between screen readers, so treat these as typical examples, not recordings. A labelled text box: your name, edit text. An unlabelled one: just edit text. A required email box: email, required, edit text. The required attribute is announced too. A radio button in a fieldset: the legend, size, then the option, small, radio button, one of three.
 

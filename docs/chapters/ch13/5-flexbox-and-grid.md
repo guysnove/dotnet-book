@@ -9,7 +9,12 @@ lesson: 5
 
 ### Two layout tools: flexbox and grid
 
-{{picture 13-074-0 | Two layout tools: flexbox and grid. Flexbox display: flex; Lays items out in one direction: a row or column; Great for nav bars, toolbars, rows of cards; Spaces and aligns items for you; The content decides the sizes; Grid display: grid; Lays items out in rows and columns at once Great for whole-page layouts and galleries You design the grid; items fill it; The grid decides the sizes}}
+| Flexbox: `display: flex` | Grid: `display: grid` |
+| --- | --- |
+| Lays items out in one direction: a row or a column | Lays items out in rows and columns at once |
+| Great for nav bars, toolbars, rows of cards | Great for whole-page layouts and galleries |
+| Spaces and aligns items for you | You design the grid; items fill it |
+| The content decides the sizes | The grid decides the sizes |
 
 Now layout: placing boxes next to each other. Before 2017, this was genuinely hard in CSS. Today there are two excellent tools, and every modern browser supports both. Flexbox lays items out in one direction: a row, or a column. It’s perfect for a navigation bar, a toolbar, or a row of cards. It spreads the items out and lines them up for you. Grid lays items out in rows and columns at the same time. It’s perfect for a whole page layout, with a header, a sidebar, and main content, or for a gallery. Professionals use both, often on the same page: grid for the big structure, flexbox inside the pieces.
 
@@ -45,7 +50,15 @@ The real screenshot. Three cards of equal width, measured at 301 pixels each, an
 
 ### Flexbox properties you’ll use most
 
-{{picture 13-080-0 | Flexbox properties you’ll use most. Property; display: flex; flex-direction: column; justify-content align-items; gap; flex-wrap: wrap; flex: 1; On; container; container; container; container; container; container; item; Does; Makes the children flex items, in a row; Stacks them vertically instead; Spreads items along the row: start, center, space-between... Lines items up across: stretch, center, start... Space between items Lets items move onto a new line; Grow to share the free space}}
+| Property | On | Does |
+| --- | --- | --- |
+| `display: flex` | container | Makes the children flex items, in a row |
+| `flex-direction: column` | container | Stacks them vertically instead |
+| `justify-content` | container | Spreads items along the row: start, center, space-between… |
+| `align-items` | container | Lines items up across: stretch, center, start… |
+| `gap` | container | Space between items |
+| `flex-wrap: wrap` | container | Lets items move onto a new line |
+| `flex: 1` | item | Grow to share the free space |
 
 Here are the flexbox properties you’ll use most. Notice that most of them go on the container, not on the items. Display flex, to start. Flex direction column, to stack items vertically, for example on a phone. Justify content, along the row. Align items, across the row. Gap, for spacing. Flex wrap, which lets items wrap onto a new line when there isn’t room. The case study’s header uses it, so the navigation moves below the name on a narrow screen. And flex one, on an item, to make it grow.
 
@@ -57,7 +70,13 @@ Justify content is easiest to understand by seeing it. This page, FlexJustify, h
 
 ### How do I centre something?
 
-{{picture 13-082-0 | How do I centre something? You want to centre... Use; Text inside its box text-align: center; A box with a width, horizontally margin: auto (or margin-inline: auto) Items in a row, horizontally display: flex; justify-content: center Items vertically, inside a taller box display: flex; align-items: center; One thing in the exact middle display: grid; place-items: center}}
+| You want to centre… | Use |
+| --- | --- |
+| Text inside its box | `text-align: center` |
+| A box with a width, horizontally | `margin: 0 auto` (or `margin-inline: auto`) |
+| Items in a row, horizontally | `display: flex; justify-content: center` |
+| Items vertically, inside a taller box | `display: flex; align-items: center` |
+| One thing in the exact middle | `display: grid; place-items: center` |
 
 How do I centre something is probably the most searched CSS question ever. Here’s the answer, depending on what you’re centring. Text inside its box: text align center. A box that has a width, horizontally: margin auto on the left and right, as the case study’s main card does. Items in a flex row, horizontally: justify content center. Items vertically, inside a taller box: align items center, as the nav bar did. And one thing in the exact middle of a box: display grid, with place items center. Two lines that used to take a dozen.
 
@@ -123,6 +142,13 @@ Its grey background wins, wherever the rules are in the file. The fix is to make
 
 ### Common layouts, and the tool for each
 
-{{picture 13-093-0 | Common layouts, and the tool for each. Layout Tool Key lines; Logo left, links right flexbox justify-content: space-between; A row of equal cards flexbox the items get flex: 1; Header, sidebar, main, footer grid grid-template-areas; A gallery that wraps grid repeat(auto-fill, minmax(180px, A centred reading column max-width max-width: 720px; margin: auto; A badge on a corner position relative parent, absolute badge}}
+| Layout | Tool | Key lines |
+| --- | --- | --- |
+| Logo left, links right | flexbox | `justify-content: space-between` |
+| A row of equal cards | flexbox | the items get `flex: 1` |
+| Header, sidebar, main, footer | grid | `grid-template-areas` |
+| A gallery that wraps | grid | `repeat(auto-fill, minmax(180px, 1fr))` |
+| A centred reading column | max-width | `max-width: 720px; margin: 0 auto` |
+| A badge on a corner | position | relative parent, absolute badge |
 
 Here’s a summary of the layouts you’ve built, and the tool for each. Most web pages are made of these few patterns. Logo on the left and links on the right: flexbox with space between. A row of equal cards: flexbox, with flex one on the items. A page with a header, sidebar, main, and footer: grid, ideally with template areas. A gallery that wraps by itself: grid with auto fill and minmax. A centred reading column: just a max width and margin auto. And a badge on a corner: position relative on the parent, absolute on the badge.

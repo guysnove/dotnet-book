@@ -45,13 +45,28 @@ And the server decoded it all back to exactly what was typed: café and cake 50%
 
 ### Choosing an input type
 
-{{picture 12-020-0 | Choosing an input type. You need... An email address A secret; A quantity; A date or time; A phone number; A long message; Use type="text" type="email"; type="password" type="number" type="date" "time type="tel"; <textarea>; Why; Plain single-line text; Checked by the browser; keyboard on phones Hidden on screen (not encrypted!) Arrows, min, max, number keypad Calendar and clock; sent as 2026-11-14 09:30 Phone keypad; no format checking; Several lines (coming up)}}
+| You need… | Use | Why |
+| --- | --- | --- |
+| A name, a title | `type="text"` | Plain single-line text |
+| An email address | `type="email"` | Checked by the browser; @ keyboard on phones |
+| A secret | `type="password"` | Hidden on screen (not encrypted!) |
+| A quantity | `type="number"` | Arrows, min, max, number keypad |
+| A date or time | `type="date"` / `"time"` | Calendar and clock; sent as 2026-11-14 / 09:30 |
+| A phone number | `type="tel"` | Phone keypad; no format checking |
+| A long message | `<textarea>` | Several lines (coming up) |
 
 Here’s a guide to choosing the right type. Choosing well helps everyone, especially on phones, where each type can bring up a different keyboard. Text for names and titles. Email for email addresses. Phones show a keyboard with an at sign. Password for secrets. Remember: it only hides the text on screen. It doesn’t protect it on its way to the server. That’s the job of HTTPS, from Chapter 2. Number for quantities. Date and time, which always arrive in a standard format. Tel for phone numbers. Phone numbers vary so much around the world that the browser doesn’t check their format. And for a longer message, a text area, which you’ll see in a moment.
 
 ### Which control for which question?
 
-{{picture 12-021-0 | Which control for which question? The question; Pick exactly one from 2 to 5 options; Pick exactly one from many options; Pick any number of options; Yes or no, like agreeing to terms; Free text: one line; Free text: several lines; Best control; Radio buttons; A drop-down (select); Checkboxes; One checkbox; input type="text" (or email, tel...); textarea}}
+| The question | Best control |
+| --- | --- |
+| Pick exactly one from 2 to 5 options | Radio buttons |
+| Pick exactly one from many options | A drop-down (select) |
+| Pick any number of options | Checkboxes |
+| Yes or no, like agreeing to terms | One checkbox |
+| Free text: one line | `input type="text"` (or email, tel…) |
+| Free text: several lines | textarea |
 
 And here’s a quick guide to choosing the right control for a question. Exactly one choice from a few options: radio buttons, because people can see every option at once. Exactly one choice from many options, like a country: a drop-down, to save space. Any number of choices: checkboxes. A yes or no question: a single checkbox. And free text: a one-line input, with the most specific type you can, or a text area for several lines. If you’re unsure, think about the person filling it in: what’s quickest and least likely to go wrong?
 
@@ -83,7 +98,12 @@ The real screenshot. The two fieldsets are drawn as boxes, with their legends in
 
 ### Labels beside, or labels above?
 
-{{picture 12-026-0 | Labels beside, or labels above? Label beside the control; like most examples in this chapter; Compact on a wide screen Labels of different lengths look ragged Can get squashed on a phone; Fine for short forms; Label above the control; one field per line; Easy to scan from top to bottom Works on any screen width; Room for longer labels and hints; Often the clearest for longer forms}}
+| Label beside the control, like most examples in this chapter | Label above the control, one field per line |
+| --- | --- |
+| Compact on a wide screen | Easy to scan from top to bottom |
+| Labels of different lengths look ragged | Works on any screen width |
+| Can get squashed on a phone | Room for longer labels and hints |
+| Fine for short forms | Often the clearest for longer forms |
 
 Where should labels go? Both common layouts work, and with CSS you can choose either. Labels beside their controls are compact on a wide screen, and fine for short forms. But labels of different lengths make the boxes ragged, and on a narrow phone screen, things get squashed. Labels above their controls, with one field per line, are easy to scan from top to bottom, work on any screen width, and leave room for hints like at least eight characters.
 
@@ -129,6 +149,11 @@ And what was sent: cakes twice, vanilla and lemon, like the checkboxes, and the 
 
 ### Radio buttons or checkboxes?
 
-{{picture 12-033-0 | Radio buttons or checkboxes? Radio buttons; type="radio"; Exactly one choice Same name for the whole group; Can't be un-ticked by clicking again; Size: small, medium or large; Checkboxes; type="checkbox"; Any number of choices, even none Unticked boxes send nothing box works alone too; Extras; agree to the terms}}
+| Radio buttons: `type="radio"` | Checkboxes: `type="checkbox"` |
+| --- | --- |
+| Exactly one choice | Any number of choices, even none |
+| Same name for the whole group | Unticked boxes send nothing |
+| Can’t be un-ticked by clicking again | A single box works alone too |
+| Size: small, medium or large | Extras; I agree to the terms |
 
 Beginners often mix these two up, so here’s the difference. Radio buttons are for exactly one choice from a group. They share one name. Once one is chosen, you can’t un-choose it by clicking again: you can only choose another. The name comes from old car radios, where pressing one station button popped the others out. Checkboxes are for any number of choices, including none. And a single checkbox on its own is perfect for a yes or no question, like I agree to the terms. If it’s unticked, nothing is sent, which the server should treat as no.

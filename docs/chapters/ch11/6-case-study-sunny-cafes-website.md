@@ -9,7 +9,11 @@ lesson: 6
 
 ### Case study: Sunny Café’s website
 
-{{picture 11-079-0 | Case study: Sunny Café’s website. index.html (home), menu.html, contact.html, plus an images; Three pages; Same every page has the same header, nav and footer; Home sections, a picture with alt text, and a list Menu a table of items, and a figure Contact an address, phone and email links, and opening hours}}
+1. **Three pages:** index.html (home), menu.html, contact.html, plus an images folder.
+2. **Same frame:** every page has the same header, nav and footer.
+3. **Home:** sections, a picture with alt text, and a list.
+4. **Menu:** a table of items, and a figure.
+5. **Contact:** an address, phone and email links, and opening hours.
 
 Now for this chapter’s case study: a small, complete website for Sunny Café, using everything you’ve learned. Three pages: `index.html` for the home page, `menu.html`, and `contact.html`, with the pictures in an images folder. All file names are lowercase, with no spaces. Every page has the same header, nav, and footer, so visitors always know where they are, and can always get anywhere. The home page has two sections, a picture, and a list. The menu page has a table and a figure. And the contact page has the address, a phone link, an email link, and the opening hours.
 
@@ -85,7 +89,12 @@ The third mistake, the link checker can’t see. The validator can. Its real out
 
 ### The site’s test plan, run for real
 
-{{picture 11-093-0 | The site’s test plan, run for real. Check How; Every link and image exists; Valid HTML, alt on images html-validate; Headings in order HeadingOutline; Every nav link on every; page clicking through; SunnyCafe; No broken links; No problems; Works; SunnyCafeBug; 2 broken; 1 error; Contact breaks on a server}}
+| Check | How | SunnyCafe | SunnyCafeBug |
+| --- | --- | --- | --- |
+| Every link and image exists | LinkChecker | No broken links | 2 broken |
+| Valid HTML, alt on images | html-validate | No problems | 1 error |
+| Headings in order | HeadingOutline | h1 → h2 → h3 | h1 → h2 → h3 |
+| Every nav link on every page | clicking through | Works | Contact breaks on a server |
 
 Here’s the case study’s test plan, with real results for both versions. LinkChecker: no broken links on the finished site, two on the buggy one. The validator: no problems, and one error. HeadingOutline: both have a tidy outline on the contact page. Not every check finds a problem, and that’s fine: it tells you something is right. And clicking through by hand. On my Linux machine, the buggy Contact link fails. On Windows, it would seem to work, which is exactly why automatic checks with exact spelling are useful. A test plan like this, run every time you change a site, catches mistakes before your visitors do.
 
@@ -93,9 +102,15 @@ Here’s the case study’s test plan, with real results for both versions. Link
 
 ### Challenge: a Specials page
 
-{{picture 11-094-0 | Challenge: a Specials page. specials.html, with the same header and footer, and a meta; page description; Nav everywhere add Specials link to the nav on all four pages; Articles one article per special, each with an id and an h3; links at the top to each special, and a link back to the top; Check validator, LinkChecker and HeadingOutline must all be happy}}
+1. **New page:** specials.html, with the same header and footer, and a meta description.
+2. **Nav everywhere:** add a Specials link to the nav on all four pages.
+3. **Articles:** one article per special, each with an id and an h3.
+4. **Jump links:** links at the top to each special, and a link back to the top.
+5. **Check:** validator, LinkChecker and HeadingOutline must all be happy.
 
 This chapter’s challenge: add a fourth page to Sunny Café’s site. Create `specials.html`, with the same header and footer as the other pages, and a meta description. Add a Specials link to the nav on all four pages. Forgetting one page is the classic mistake here, which is exactly why ASP.NET Core’s shared layouts will be so welcome. Write one article per special, each with an id and its own h3. Add jump links at the top of the page to each special, using hash links, and a link back to the top. Then run all three checks.
+
+[Write it here and check it](practice.md#specials-page){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -121,9 +136,14 @@ And the real results of all three checks. The validator is silent, which means n
 
 ### Independent practice (in your practice materials)
 
-{{picture 11-098-0 | Independent practice (in your practice materials). A study timetable A three-page club site; Home, Events and Contact pages for an invented club, sharing a header, nav and footer. Validate it, and run LinkChecker on it. A table with times down the side (th scope="row") and days across the top. One activity spans two hours with rowspan.}}
+| Practice | What to build |
+| --- | --- |
+| **A: A study timetable** | A table with times down the side (`th scope="row"`) and days across the top. One activity spans two hours with rowspan. |
+| **B: A three-page club site** | Home, Events and Contact pages for an invented club, sharing a header, nav and footer. Validate it, and run LinkChecker on it. |
 
 And two independent exercises, described in full in the practice materials, with solutions. Practice A: a study timetable. Put times down the left side, as header cells with `scope="row"`, and days across the top. Make one activity stretch across two time slots, with rowspan. Practice B: a three-page website for an invented club, with home, events, and contact pages, all sharing the same header, nav, and footer. Then validate it, and run this chapter’s LinkChecker on its folder.
+
+[Write A here and check it](practice.md#study-timetable){ .btn }
 
 ### Practice A: what a solution looks like
 
@@ -155,13 +175,28 @@ The same id used twice on one page. Ids must be unique. Use a class for things t
 
 ### Common mistakes, and how to spot them
 
-{{picture 11-103-0 | Common mistakes, and how to spot them. Mistake What you see Fix; Saved as .txt, not .html The browser shows your tags as text Rename to .html Forgot to save or refresh Your change doesn't appear Save, then F5; Wrong upper/lower case your PC, breaks online Lowercase names, always; Spaces in file names Links need %20 and often break Use dashes: team-page.html Headings chosen for size Confusing outline for h2, h3 in order Tables for layout Hard to change, hard to read aloud Tables only for data … The picture shows more.}}
+| Mistake | What you see | Fix |
+| --- | --- | --- |
+| Saved as .txt, not .html | The browser shows your tags as text | Rename to .html |
+| Forgot to save or refresh | Your change doesn’t appear | Save, then F5 |
+| Wrong upper/lower case in a path | Works on your PC, breaks online | Lowercase names, always |
+| Spaces in file names | Links need %20 and often break | Use dashes: team-page.html |
+| Headings chosen for size | Confusing outline for screen readers | h1, h2, h3 in order |
+| Tables for layout | Hard to change, hard to read aloud | Tables only for data |
+| br for spacing | Messy, hard-to-change layouts | Separate p elements; CSS later |
 
 And the mistakes that tools often won’t catch. Saving a file as `.txt`. The browser shows your tags as plain text. Turn on file name extensions, and rename it. Forgetting to save, or to refresh. Your change seems not to work. Save, then refresh with F5. Upper and lower case that doesn’t match in a path. It works on your computer, and breaks on a server. Spaces in file names. In a link, a space must be written as `%20`, and things go wrong easily. Use dashes instead. Choosing headings for their size, rather than their level. Using tables to lay out a page, rather than to show data. And using br elements to make space. Use separate paragraphs, and CSS for spacing.
 
 ### A quick accessibility checklist
 
-{{picture 11-104-0 | A quick accessibility checklist. lang; Title; Headings; Images; Links; Structure; <html lang="en"> (or your page's language) on every page; a unique, descriptive <title> on every page; one h1, then levels in order, chosen for meaning; alt on every img; empty alt only for decoration; link text that makes sense on its own; header, nav, main and footer; tables only for data, with th}}
+| What to check | The rule |
+| --- | --- |
+| lang | `<html lang="en">` (or your page’s language) on every page |
+| Title | A unique, descriptive `<title>` on every page |
+| Headings | One h1, then levels in order, chosen for meaning |
+| Images | alt on every img; empty alt only for decoration |
+| Links | Link text that makes sense on its own |
+| Structure | header, nav, main and footer; tables only for data, with th |
 
 Many of this chapter’s rules exist to make pages accessible: usable by everyone, including people who are blind, have low vision, or can’t use a mouse. Chapter 14 covers accessibility in depth. For now, here’s a quick checklist for every page you write. A lang attribute on the html element, so screen readers use the right voice. A unique, descriptive title, because it’s the first thing a screen reader announces. One h1, and heading levels in order. Alt text on every image. Link text that makes sense on its own.
 
@@ -174,6 +209,8 @@ And semantic structure: header, nav, main, and footer, with tables only for data
 {{code 11/FixMe/index.html 1-16}}
 
 Your turn to find mistakes. This page, called FixMe, has three of them. Find them by reading first, then check with a validator.
+
+[Repair it here and check it](practice.md#fix-page){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

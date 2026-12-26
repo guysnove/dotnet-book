@@ -45,19 +45,9 @@ Lines 10 to 16 build the list, with text content, of course. And lines 17 to 20:
 
 Here’s the real page, served by ServeHere. The status says 4 items, and there are the four items, with prices formatted to two decimals. And the console showed only one message: loadMenu() has been called, but the menu has not arrived yet. It was printed straight away, because load menu paused at await, and the rest of the script carried on. The menu arrived a moment later. This waiting without blocking is called asynchronous code, and it’s how the web stays responsive.
 
-### QUICK CHECK
+### Quick check
 
-{{picture 15-114-0 | Question: Why does await need the function to be marked async? A) It makes the code run faster. B) So JavaScript knows the function can pause and resume later. C) async downloads the file. D) It doesn't: await works anywhere in a classic script.}}
-
-A quick check. Why does await need the function to be marked async?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-{{picture 15-114-2 | Question: Why does await need the function to be marked async? A) It makes the code run faster. B) So JavaScript knows the function can pause and resume later. C) async downloads the file. D) It doesn't: await works anywhere in a classic script. Note: async marks a function that can pause at await; it then returns a promise.}}
-
-B. Async tells JavaScript that this function can pause at an await, and carry on later, while the rest of the page keeps running. An async function always gives back a promise. In a classic script, await outside an async function is a syntax error. Inside a module, it’s allowed at the top level.
-
-</details>
+{{ask ch15-await}}
 
 ### What runs when: the order of events
 

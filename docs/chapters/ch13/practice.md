@@ -4,8 +4,10 @@ chapter: 13
 
 # Practice for chapter 13
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your page in the box and select “Check my answer”. You see your page while you type, and the check tells you what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
 
 Open any `.html` file in `code/` by double-clicking it. After each change, save your `.css` file and refresh the browser (Ctrl+F5 or Cmd+Shift+R forces a fresh copy). Check every stylesheet with stylelint (see resources.md).
 
@@ -16,11 +18,15 @@ Copy Chapter 11's About me page and add `<link rel="stylesheet" href="style.css"
 - Pick one accent colour for headings and links, and a different one for `strong`.
 - Style `a:hover, a:focus` with a light background.
 
+{{exercise style-about}}
+
 ## Guided exercise 2 — the recipe as a card (solution: `Ex_Recipe`)
 - A centred column, 720px at most, on a warm background.
 - The picture floats right, with rounded corners, a white border and a soft shadow.
 - Each `h2` gets a coloured bar (`border-left`).
 - The lists become white rounded panels.
+
+{{exercise style-recipe}}
 
 ## Guided exercise 3 — TaskFlow's task list (solution: `Ex_TaskListPage`)
 - A dark header bar using flexbox: TaskFlow on the left, the nav on the right.
@@ -28,11 +34,19 @@ Copy Chapter 11's About me page and add `<link rel="stylesheet" href="style.css"
 - Restyle `mark` (the overdue dates) as a red badge.
 - A small grey footer.
 
+{{exercise style-tasks}}
+
 ## Challenge — a night theme (solution: `SunnyCafeNight`)
 Copy `SunnyCafe` and change **only** the custom properties in `:root`. Check contrast: at least 4.5:1 for text. When the brand colour becomes light, `--on-brand` must become dark.
 
+The box below has a small version of the café, with the same variables.
+
+{{exercise night-theme}}
+
 ## Independent practice A — style the timetable (solution: `Timetable`)
 Use collapsed borders, a dark header row, and light row headings (`tbody th`). Highlight the `rowspan` cell with the attribute selector `td[rowspan]`. The solution also removes the old `border="1"` attribute.
+
+{{exercise style-timetable}}
 
 ## Independent practice B — a theme for the club site (solution: `MiniSite`)
 Write one shared stylesheet for Chapter 11's three club pages. Build it on three custom properties. Give the site a coloured header and a centred white `main` card (`max-width` plus `margin: 24px auto`).
@@ -41,8 +55,12 @@ Write one shared stylesheet for Chapter 11's three club pages. Build it on three
 - `PredictCascade`: predict the colour of all four paragraphs before you open it.
 - `Cascade`: predict the colours of its three paragraphs.
 
+{{ask ch13-colours}}
+
 ## Debugging hunt (`FixMeCss`; fixed: `FixMeCssFixed`)
 The card should have a green border, and the title should be large and green. Find the two mistakes. Use stylelint, and use Inspect → Styles in your browser.
+
+{{exercise fix-css}}
 
 ## Step by step (`StepByStep/step1.html` … `step5.html`)
 Rebuild the card yourself, one step at a time. Refresh after every step.
@@ -68,8 +86,6 @@ Every solution is in `code/`. The screenshots in the lessons are real Chromium s
 | Typo | `colour` is ignored (h1 black); `24 px` is ignored (16px) |
 | Default styles | body margin 8px, Times New Roman, 16px; h1 32px; p margins 16px |
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Exercises</summary>
@@ -78,15 +94,11 @@ Every solution is in `code/`. The screenshots in the lessons are real Chromium s
 - **Ex_Recipe**: `float: right` on the image, with `margin: 0 0 16px 16px` so the text keeps clear of it.
 - **Ex_TaskListPage**: `header { display: flex; justify-content: space-between; align-items: center; }`, and `mark` restyled as a badge.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Challenge — night theme</summary>
 
 Only lines 5–12 of `css/style.css` change (`diff` shows nothing else). Contrast: light text on the dark card is 11.82:1; dark text on the gold header is 7.71:1.
-
-
 
 </details>
 
@@ -97,16 +109,12 @@ Only lines 5–12 of `css/style.css` change (`diff` shows nothing else). Contras
 
 Fixed version: border 2px, title `rgb(46, 139, 87)` at 32px.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Case study — SunnyCafeBug</summary>
 
 1. `menu.html` links `CSS/style.css`, but the folder is `css`. The page is unstyled on Linux. Chapter 11's LinkChecker reports `menu.html: broken link to "CSS/style.css"`.
 2. `h2 { colour: … }`: stylelint reports `76:3 Unexpected unknown property "colour"`. The h2 is computed as `rgb(43, 43, 43)` instead of `rgb(181, 70, 43)`.
-
-
 
 </details>
 

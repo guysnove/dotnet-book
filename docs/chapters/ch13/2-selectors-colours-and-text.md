@@ -47,9 +47,9 @@ The real screenshot. The first step is bold. Steps one and three have a light ba
 
 ### Practice: which elements match?
 
-{{picture 13-021-0 | Practice: which elements match? Selector (on the Selectors page) Matches all four paragraphs the special paragraph and Hot chocolate; li Coffee and Hot chocolate; .drinks .special only Hot chocolate; p.special only the special paragraph; #notice, a the notice and the link}}
-
 A quick practice, using the Selectors page from earlier: a heading, four paragraphs, one with class special and one with id notice, a list with class drinks containing coffee and hot chocolate, which also has class special, and a link. For each selector, say which elements it matches.
+
+{{ask ch13-match}}
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -59,7 +59,17 @@ P: all four paragraphs. `.special`: the special paragraph, and hot chocolate. Li
 
 ### Selectors at a glance
 
-{{picture 13-022-0 | Selectors at a glance. Selector; .special; #notice; .drinks li; .page > div input:checked + label input[type="text"]; a:hover, a:focus; Matches; every; elements with class="special"; the element with id="notice"; li anywhere inside .drinks (descendant) div directly inside .page (child); the label right after a ticked input inputs whose type attribute is text; links being pointed at, or focused; every element}}
+| Selector | Matches |
+| --- | --- |
+| `p` | every p |
+| `.special` | elements with `class="special"` |
+| `#notice` | the element with `id="notice"` |
+| `.drinks li` | li anywhere inside .drinks (descendant) |
+| `.page > div` | div directly inside .page (child) |
+| `input:checked + label` | the label right after a ticked input |
+| `input[type="text"]` | inputs whose type attribute is text |
+| `a:hover, a:focus` | links being pointed at, or focused |
+| `*` | every element |
 
 Here are the selectors from this chapter, in one place. They’re also in your materials. Type, class, and id selectors. Combinators: a space for anywhere inside, greater-than for directly inside, and plus for the very next sibling. Attribute selectors, in square brackets, and state pseudo-classes like hover and focus. And the universal selector, star, which matches everything. With these, you can select almost anything without adding classes. But when in doubt, a well-named class is the clearest choice.
 
@@ -83,7 +93,13 @@ The accessibility guidelines ask for at least 4.5 to one for normal text. So che
 
 ### Choosing colours for a site
 
-{{picture 13-025-0 | Choosing colours for a site. Tip Why; One brand colour, plus neutrals Greys and creams let the brand colour stand out A darker and a lighter version For hover states and soft backgrounds; Text: very dark grey, not pure black Softer on the eyes, still high contrast; Meaning colours used consistently Green for success, red for errors and warnings; Add text or an icon: some people can't tell red from green; Never colour alone}}
+| Tip | Why |
+| --- | --- |
+| One brand colour, plus neutrals | Greys and creams let the brand colour stand out |
+| A darker and a lighter version | For hover states and soft backgrounds |
+| Text: very dark grey, not pure black | Softer on the eyes, still high contrast |
+| Meaning colours used consistently | Green for success, red for errors and warnings |
+| Never colour alone | Add text or an icon: some people can’t tell red from green |
 
 Some tips for choosing colours. Use one brand colour, plus neutral colours like greys and creams. The brand colour stands out because everything else is calm. Make a darker and a lighter version of it, for hover states and soft backgrounds. The case study has brand and brand dark. Use very dark grey for text rather than pure black. It’s softer, and still has excellent contrast. Use meaning colours consistently: green for success, red for errors and warnings, everywhere in the application.
 
@@ -93,7 +109,13 @@ And never use colour alone to carry meaning. About one in 12 men has some form o
 
 ### Units: px, rem, em, % and vw
 
-{{picture 13-026-0 | Units: px, rem, em, % and vw. Unit; rem; em; vw; Means; pixels: a fixed size (1/96 of an on screen); times the root font size (usually 16px); times the current element's font size; a percentage of the parent's size; 1% of the browser window's width height; Good for; borders, small fixed details; font sizes, spacing; spacing that grows with its text; widths; full-screen sections}}
+| Unit | Means | Good for |
+| --- | --- | --- |
+| `px` | pixels: a fixed size (1/96 of an inch on screen) | borders, small fixed details |
+| `rem` | times the root font size (usually 16px) | font sizes, spacing |
+| `em` | times the current element’s font size | spacing that grows with its text |
+| `%` | a percentage of the parent’s size | widths |
+| `vw` / `vh` | 1% of the browser window’s width / height | full-screen sections |
 
 Sizes in CSS always need a unit. Here are the ones you’ll use. Pixels: a fixed size. Good for borders and small details. Rem: a multiple of the root font size, which is 16 pixels by default. So 2.5 rem is 40 pixels. Rem is the best choice for font sizes, because if someone has set a bigger default text size in their browser, to read more easily, rem sizes grow with it. Pixel sizes don’t. Em: a multiple of the current element’s own font size. Useful for padding that should grow with a button’s text. Percent: a fraction of the parent’s size. Good for widths.
 
@@ -117,6 +139,12 @@ The real screenshot. OUR STORY in capitals, though the HTML says Our story. A bo
 
 ### Fonts you can rely on
 
-{{picture 13-030-0 | Fonts you can rely on. Font stack Looks like; Arial, Helvetica, sans-serif; Verdana, Geneva, sans-serif; Georgia, "Times New Roman", serif; "Courier New", Courier, monospace; system-ui, sans-serif; clean, plain sans-serif; wide and very readable; classic serif for long text; typewriter-style, for code; the device's own interface font}}
+| Font stack | Looks like |
+| --- | --- |
+| `Arial, Helvetica, sans-serif` | clean, plain sans-serif |
+| `Verdana, Geneva, sans-serif` | wide and very readable |
+| `Georgia, "Times New Roman", serif` | classic serif for long text |
+| `"Courier New", Courier, monospace` | typewriter-style, for code |
+| `system-ui, sans-serif` | the device’s own interface font |
 
 Which fonts can you safely use? Here are some reliable font stacks. Each one lists fonts that are installed on most computers, with a generic family at the end. Arial and Helvetica: clean and plain. Verdana: wide, and very readable on screens. The garden club solution uses it. Georgia: a classic serif, good for long text. Courier New: a monospace font, where every letter has the same width, for code. And system ui: the font the device itself uses, like Segoe UI on Windows, or San Francisco on Apple devices. Many modern web applications use it, because it looks at home on every device. Two fonts per site is usually plenty: one for headings, one for text.

@@ -9,9 +9,13 @@ lesson: 5
 
 ### Guided exercise 1: Sunny Café on a phone
 
-{{picture 14-053-0 | Guided exercise 1: Sunny Café on a phone. Make Sunny Café's website work well phone; Check the viewport line, then add a max-width: media query that saves space on small screens.}}
+> Make Sunny Café’s website work well on a phone.
+>
+> Check the viewport line, then add a `max-width: 600px` media query that saves space on small screens.
 
 Time for the guided exercises. Follow along with me: the finished files are in this chapter’s code folder, in SunnyCafe. Open your own copy of Sunny Café from Chapter 13. Exercise one: make the website work well on a phone. Every page already has the viewport line, so start by checking that: open each page, and look in the head. Then open the home page with the device toolbar, at 390 pixels wide.
+
+[Write it here and check it](practice.md#phone-layout){ .btn }
 
 ### Before: Chapter 13’s stylesheet on a phone
 
@@ -45,6 +49,8 @@ Then check every page at different widths. Here’s the menu page on the phone: 
 
 Exercise two is a bug I really found while making this chapter. I opened the order page on the phone, and everything was a little too small. Compare it with the other pages: the text is smaller. That’s the first clue. I asked the browser for the page’s width. On every other page, it was 390. On this page: 437. Something was wider than the screen, so the phone zoomed out to fit it, and everything shrank. Scrolling down shows the culprit: the anything else box sticks out past the edge. Measured: the text area was 393 pixels wide, and the fieldset around it had grown to 419 pixels, on a screen of 390.
 
+[Repair it here and check it](practice.md#too-wide){ .btn }
+
 ### Why it was too wide, and the fix
 
 {{code 14/SunnyCafe/css/style.css 134-149}}
@@ -65,9 +71,13 @@ And after the fix. The page is 390 pixels wide again, the text is the normal siz
 
 ### Guided exercise 3: Sunny Café for everyone
 
-{{picture 14-062-0 | Guided exercise 3: Sunny Café for everyone. Make Sunny Café accessible, and follow the device's settings; A skip link, nav, main with an id, visible focus, dark mode and reduced motion. Then check with axe and the keyboard.}}
+> Make Sunny Café accessible, and follow the device’s settings.
+>
+> A skip link, a named nav, main with an id, visible focus, dark mode and reduced motion. Then check with axe and the keyboard.
 
 Exercise three: make Sunny Café accessible, and make it follow the device’s settings. On every page: add the skip link as the first thing in the body, add `aria-label="Main"` to the nav, and add `id="main"` to the main element. In the stylesheet: the focus visible rule, the skip link rules, a dark mode media query, and a reduced motion one. You’ve seen all of these. Here are the last two.
+
+[Write it here and check it](practice.md#for-everyone){ .btn }
 
 ### Sections 11 and 12: dark mode and less motion
 

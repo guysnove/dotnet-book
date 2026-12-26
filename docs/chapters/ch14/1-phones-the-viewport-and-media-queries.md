@@ -17,7 +17,9 @@ The phone pretended to be a small desktop screen, drew the page at that width, a
 
 ### Two ideas, one goal: a page that works for everyone
 
-{{picture 14-003-0 | Two ideas, one goal: a page that works for everyone. Responsive design Accessibility; One page that adapts to any screen: phone, A page that everyone can use: with a tablet, laptop or a large monitor. No keyboard, a screen reader, zoom, high separate mobile site. contrast or less motion.}}
+| Responsive design | Accessibility |
+| --- | --- |
+| One page that adapts to any screen: phone, tablet, laptop or a large monitor. No separate mobile site. | A page that everyone can use: with a keyboard, a screen reader, zoom, high contrast or less motion. |
 
 So this chapter has two big ideas. Responsive design: one page, with one set of HTML, that adapts its layout to the screen it’s on. Years ago, some companies built a separate mobile website. Today, almost everyone builds one responsive site instead, and that’s what you’ll learn. And accessibility, often written as a 11 y, because there are 11 letters between the a and the y. An accessible page works for people with different abilities: people who are blind and use a screen reader, people who can’t use a mouse and use only a keyboard, people with low vision who zoom in a long way, and people who feel unwell when things move on the screen.
 
@@ -25,7 +27,12 @@ These two ideas belong together, because they share one goal: your page shouldn�
 
 ### Why accessibility is part of the job
 
-{{picture 14-004-0 | Why accessibility is part of the job. the World Health Organization estimates about 1.3 billion people (16%) live with a significant disability; a broken arm, bright sunlight on a phone, a noisy; Everyone, sometimes train, getting older; many countries require accessible websites for public; The law; services and, more and more, for businesses; clear labels, good contrast and a working keyboard help; Better for all every visitor}}
+| Reason | Why it matters |
+| --- | --- |
+| Many people | The World Health Organization estimates about 1.3 billion people (16%) live with a significant disability |
+| Everyone, sometimes | A broken arm, bright sunlight on a phone, a noisy train, getting older |
+| The law | Many countries require accessible websites for public services and, more and more, for businesses |
+| Better for all | Clear labels, good contrast and a working keyboard help every visitor |
 
 Why should you, as a web developer, care about accessibility from the very beginning? First, because it affects a lot of people. The World Health Organization estimates that about 1.3 billion people, around one in six people in the world, live with a significant disability. Second, because everyone needs it sometimes. If you break your arm, you might use only a keyboard. Bright sunlight on a phone makes low contrast text impossible to read. And as people get older, their eyesight and hands change.
 
@@ -51,7 +58,12 @@ That made sense for old websites, before phones existed. For a page you write to
 
 ### CSS pixels are not screen dots
 
-{{picture 14-007-0 | CSS pixels are not screen dots. the unit you write in CSS: about the size of a pixel on an CSS pixel ordinary desktop screen the real dots on the screen; a phone often has 2 or 3 per Device pixels CSS pixel device pixels per CSS pixel; the phone in these screenshots uses 2 a phone 390 CSS pixels wide shows 780 real dots across, Why it matt text stays sharp}}
+| Word | Meaning |
+| --- | --- |
+| CSS pixel | The unit you write in CSS: about the size of a pixel on an ordinary desktop screen |
+| Device pixels | The real dots on the screen; a phone often has 2 or 3 per CSS pixel |
+| Device pixel ratio | Device pixels per CSS pixel; the phone in these screenshots uses 2 |
+| Why it matters | A phone 390 CSS pixels wide shows 780 real dots across, so text stays sharp |
 
 You might wonder: 390 pixels sounds small for a modern phone, which has a very sharp screen. Here’s why. The pixels you write in CSS aren’t the real dots on the screen. A CSS pixel is a unit of size: roughly the size of one pixel on an ordinary desktop monitor. A phone screen packs its real dots, called device pixels, much more closely together. It often uses two, or three, of them for every CSS pixel.
 
@@ -93,7 +105,12 @@ And on a desktop viewport, a thousand pixels wide. Both media queries are true. 
 
 ### Mobile first, or desktop first?
 
-{{picture 14-014-0 | Mobile first, or desktop first? Mobile first: min-width; Normal rules: the small-screen layout @media (min-width: adds space-using rules Small screens get the simplest CSS; Recommended for new sites; Desktop first: max-width Normal rules: the wide layout; @media (max-width: squeezes it down; Useful for fixing an existing desktop site; Sunny Café, built in Chapter 13, does this}}
+| Mobile first: `min-width` | Desktop first: `max-width` |
+| --- | --- |
+| Normal rules: the small-screen layout | Normal rules: the wide layout |
+| `@media (min-width: …)` adds space-using rules | `@media (max-width: …)` squeezes it down |
+| Small screens get the simplest CSS | Useful for fixing an existing desktop site |
+| Recommended for new sites | Sunny Café, built in Chapter 13, does this |
 
 There are two ways to organise media queries. The MediaQuery page is mobile first. The normal rules describe the small-screen layout, and media queries with min width add rules as the screen gets bigger. Small screens get the simplest CSS, and the design starts from the most limited case. Most guides recommend this for new sites. The opposite is desktop first: the normal rules describe the wide layout, and media queries with max width change things for smaller screens. This is common when you add phone support to a site that was designed for desktops.
 
@@ -101,7 +118,10 @@ And that’s exactly Sunny Café’s situation: it was styled in Chapter 13, on 
 
 ### Choosing breakpoints
 
-{{picture 14-015-0 | Choosing breakpoints. A breakpoint a width where a media query starts or stops applying, like; make the window narrower until the design Let the content decide looks wrong: that's a breakpoint there are thousands of screen sizes; design for; Don't chase devices ranges, not models; (2 Keepitfew two or three breakpoints are enough for most pages}}
+- **A breakpoint:** a width where a media query starts or stops applying, like 600px.
+- **Let the content decide:** make the window narrower until the design looks wrong. That’s a breakpoint.
+- **Don’t chase devices:** there are thousands of screen sizes; design for ranges, not models.
+- **Keep it few:** two or three breakpoints are enough for most pages.
 
 How do you choose the numbers, like 600, and a thousand? A width where a media query starts or stops applying is called a breakpoint. The best way to choose one: open your page, and make the window slowly narrower. When something starts to look wrong, a squeezed card, a line that’s too long, a menu that wraps badly, that’s where you need a breakpoint. Don’t try to target particular phones or tablets. There are thousands of different screen sizes, and new ones every year.
 
@@ -109,7 +129,12 @@ A layout that works for a range of widths works on all of them. And keep the num
 
 ### Layouts that adapt by themselves
 
-{{picture 14-016-0 | Layouts that adapt by themselves. flex-wrap: flex items move onto a new line when they no longer fit; repeat(auto-fill, grid makes as many columns as fit, each at least minmax(200px, 200px wide; Chapter 13 did this GridCards had 4 columns at 1000px and 2 at 520px, with no media query flexible layouts between breakpoints; media queries for; bigger changes}}
+| Tool | What it does |
+| --- | --- |
+| `flex-wrap: wrap` | Flex items move onto a new line when they no longer fit |
+| `repeat(auto-fill, minmax(200px, 1fr))` | Grid makes as many columns as fit, each at least 200px wide |
+| Chapter 13 did this | GridCards had 4 columns at 1000px and 2 at 520px, with no media query |
+| Use both | Flexible layouts between breakpoints; media queries for bigger changes |
 
 Before writing a media query, it’s worth asking: can the layout adapt by itself? Often it can. With flexbox, `flex-wrap: wrap` lets items move onto a new line when they no longer fit side by side. Sunny Café’s header uses it. With grid, repeat, auto fill, min max 200 pixels, one fr, means: make as many columns as will fit, each at least 200 pixels wide, sharing any extra space. You did this in Chapter 13.
 
@@ -117,7 +142,10 @@ The GridCards page had four columns at a thousand pixels wide, and two at 520 wi
 
 ### Testing on any width, in your own browser
 
-{{picture 14-017-0 | Testing on any width, in your own browser. Open or right-click the page and choose Inspect; click the phone-and-tablet icon (Ctrl+Shift+M, or Cmd+Shift+M on a Mac); choose a device from the list, or type a width and drag Pick a size the edges; emulation is good, but check important pages ona; Then a real phone real device too}}
+1. **Open DevTools:** F12, or right-click the page and choose Inspect.
+2. **Device toolbar:** click the phone-and-tablet icon (Ctrl+Shift+M, or Cmd+Shift+M on a Mac).
+3. **Pick a size:** choose a device from the list, or type a width and drag the edges.
+4. **Then a real phone:** emulation is good, but check important pages on a real device too.
 
 You can test any width in Chrome or Edge, using the developer tools you’ve already met. Firefox and Safari have similar tools. Open the developer tools: press F 12, or right-click the page and choose Inspect. Click the toggle device toolbar button, which looks like a phone and a tablet, at the top left of the tools. Or press Control, Shift, and M. On a Mac, Command, Shift, and M. Now the page is drawn in a resizable area. Choose a device from the list at the top, or type a width, or drag the edges and watch your media queries switch on and off.
 
@@ -125,7 +153,10 @@ In this mode, the browser also pretends to be a phone: it follows the viewport l
 
 ### Testing zoom and larger text
 
-{{picture 14-018-0 | Testing zoom and larger text. Zoom to 200% press Ctrl and + (Cmd and + on a Mac) a few times; Zoom acts at window has room for screen only 500 CSS pixels; no text cut off, no overlapping, no sideways scrolling for reading in the browser's settings, set a bigger font size; Larger default text rem sizes should follow}}
+1. **Zoom to 200%:** press Ctrl and + (Cmd and + on a Mac) a few times.
+2. **Zoom acts like a narrow screen:** at 200%, a 1000px window has room for only 500 CSS pixels.
+3. **Nothing should be lost:** no text cut off, no overlapping, no sideways scrolling for reading.
+4. **Larger default text:** in the browser’s settings, set a bigger font size; rem sizes should follow.
 
 Two more quick tests, for people with low vision. Zoom the page to 200%: press Control and plus a few times, or Command and plus on a Mac. Control and zero goes back to normal. Here’s something useful to know: zooming makes CSS pixels bigger, so the page has fewer of them. At 200%, a window a thousand pixels wide only has room for 500 CSS pixels. So your media queries switch on, just as they would on a narrow screen.
 

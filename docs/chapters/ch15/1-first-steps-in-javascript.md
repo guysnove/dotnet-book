@@ -23,13 +23,20 @@ But the JavaScript skills from this chapter stay useful, because even with a ser
 
 ### Three languages, three jobs
 
-{{picture 15-004-0 | Three languages, three jobs. HTML; What things are: headings, paragraphs, forms, buttons. The content and its meaning. CSS JavaScript; What things do: react to clicks and typing, calculate, change the page, talk to servers. How things look: colours, fonts, spacing, layout, dark mode.}}
+| Language | Its job |
+| --- | --- |
+| HTML | What things are: headings, paragraphs, forms, buttons. The content and its meaning. |
+| CSS | How things look: colours, fonts, spacing, layout, dark mode. |
+| JavaScript | What things do: react to clicks and typing, calculate, change the page, talk to servers. |
 
 Every page in the browser is built from three languages, each with its own job. HTML says what things are: this is a heading, this is a form, this is a button. CSS says how things look. And JavaScript says what things do: what happens when someone clicks the button, or types in the box. Keeping them in separate files keeps each one simple. And there’s an important rule for accessibility: build the page so that its content and links work with HTML first, and use JavaScript to improve it. Then the page doesn’t fall apart completely if a script fails to load, on a slow train connection, for example.
 
 ### A short history, and an unfortunate name
 
-{{picture 15-005-0 | A short history, and an unfortunate name. 1995; Not Java; ECMAScript; Everywhere; created at Netscape, for their web browser, in a very short time; the name was chosen for marketing: the two languages are unrelated; the official standard; a new edition is published every year; every browser runs it, and Node.js runs it outside the browser}}
+- **1995:** created at Netscape, for their web browser, in a very short time.
+- **Not Java:** the name was chosen for marketing. The two languages are unrelated.
+- **ECMAScript:** the official standard; a new edition is published every year.
+- **Everywhere:** every browser runs it, and Node.js runs it outside the browser.
 
 A little history helps explain some of JavaScript’s odd corners. JavaScript was created in 1995 at a company called Netscape, which made one of the first popular web browsers. It was designed very quickly, and some early decisions, which you’ll meet today, couldn’t be changed later, because millions of web pages depended on them. Despite the name, JavaScript has nothing to do with the Java programming language. The name was chosen for marketing, because Java was fashionable at the time. Developers often joke that Java is to JavaScript what car is to carpet.
 
@@ -37,7 +44,15 @@ The language is officially standardised as ECMAScript, and a new edition comes o
 
 ### JavaScript compared with C#
 
-{{picture 15-006-0 | JavaScript compared with C#. C# JavaScript; Runs compiled with dotnet build, then run read and run directly by the browser or Node Types declared: int, string, decimal... not declared: the value decides Variables int cups = 3; var cups = 3; let cups = 3; const name = "Ana"; Numbers int, double, decimal one number type (decimals are like double) Equality (and; Mistakes found mostly when you build mostly when the line runs; Same idea if, for, while, switch, try/catch, and; if, for, while, switch, try/catch, and}}
+|  | C# | JavaScript |
+| --- | --- | --- |
+| Runs | compiled with dotnet build, then run | read and run directly by the browser or Node |
+| Types | declared: int, string, decimal… | not declared: the value decides |
+| Variables | `int cups = 3; var cups = 3;` | `let cups = 3; const name = "Ana";` |
+| Numbers | int, double, decimal | one number type (decimals are like double) |
+| Equality | `==` | `===` (and a risky `==`) |
+| Mistakes found | mostly when you build | mostly when the line runs |
+| Same idea | if, for, while, switch, try/catch, { } and ; | if, for, while, switch, try/catch, { } and ; |
 
 Here’s a first comparison with C#. Don’t try to remember it all now: each line comes back later in the chapter. C# is compiled: dotnet build checks the whole program and turns it into something the computer can run. JavaScript files are read and run directly, by the browser or by Node. In C#, every variable has a declared type. In JavaScript, you never write a type: the value decides it, and the same variable can hold a number now and text later. JavaScript has just one number type, which works like C#’s double.
 
@@ -63,7 +78,12 @@ And the same job in JavaScript. Line 2: an object instead of a dictionary, with 
 
 ### What you need
 
-{{picture 15-010-0 | What you need. Chrome, Edge or Firefox: each has a JavaScript console A browser in its developer tools; VS Code you already have it; it understands JavaScript with no extensions; 3) from nodejs.org: choose the LTS version. Runs .js Node.js (optional) files in a terminal ServeHere a tiny C# program in this chapter's code folder that serves pages at localhost:5090}}
+| What you need | Why |
+| --- | --- |
+| A browser | Chrome, Edge or Firefox: each has a JavaScript console in its developer tools |
+| VS Code | You already have it; it understands JavaScript with no extensions |
+| Node.js (optional) | From nodejs.org: choose the LTS version. Runs .js files in a terminal |
+| ServeHere | A tiny C# program in this chapter’s code folder that serves pages at localhost:5090 |
 
 Here’s what you need for this chapter. A browser. Every desktop browser has a JavaScript console in its developer tools, where you can type JavaScript and see messages from your pages. VS Code, which you already have. It colours JavaScript, suggests names as you type, and underlines some mistakes, with no extensions needed. `Node.js`, which is optional. It’s a free program that runs JavaScript files in a terminal, just like dotnet run runs C#. I’ll use it for the first half of the chapter, because it lets us focus on the language, with clear output. Download it from `nodejs.org`, and choose the version marked LTS, which means long term support. I used version 22.
 
@@ -87,7 +107,10 @@ There’s no build step. Node reads the file and runs it, from top to bottom. An
 
 ### The browser’s console: JavaScript without any files
 
-{{picture 15-013-0 | The browser’s console: JavaScript without any files. F12, then the Console tab (or Ctrl+Shift+J; Cmd+Option+J on a Mac); 2 + 3 shows 5 at once: a quick place to; Type and press Enter experiment; Your page's messages console.log from a page's script appears here; Errors appear in red, with the file name and line number}}
+1. **Open it:** F12, then the Console tab (or Ctrl+Shift+J; Cmd+Option+J on a Mac).
+2. **Type and press Enter:** `2 + 3` shows 5 at once. It’s a quick place to experiment.
+3. **Your page’s messages:** console.log from a page’s script appears here.
+4. **Errors appear here too:** in red, with the file name and line number.
 
 There’s a second place to run JavaScript, which you already have: the browser’s console. Open the developer tools with F 12, and click the Console tab. In Chrome and Edge, Control, Shift, and J opens it directly. On a Mac, Command, Option, and J. You can type JavaScript at the prompt, and press Enter. Type two plus three, and it shows five, immediately. It’s a perfect place to try a small idea, like the examples in this chapter.
 
@@ -141,7 +164,10 @@ Number, number, string, boolean, undefined, object, object, object, undefined. T
 
 ### Why 0.1 + 0.2 isn’t exactly 0.3
 
-{{picture 15-021-0 | Why 0.1 + 0.2 isn’t exactly 0.3. computers store numbers in binary; 0.1 can't be stored Binary fractions; exactly, just as can't be written exactly in decimals C#'s double does exactly the same; C# also has decimal, for money; Same in C#; count whole cents (220, not 2.20), and divide by 100 only to show the result toFixed(2) or round the number for; For displ people to read}}
+- **Binary fractions:** computers store numbers in binary; 0.1 can’t be stored exactly, just as ⅓ can’t be written exactly in decimals.
+- **Same in C#:** C#’s double does exactly the same; C# also has decimal, for money.
+- **For money in JavaScript:** count whole cents (220, not 2.20), and divide by 100 only to show the result.
+- **For display:** toFixed(2) or Intl.NumberFormat round the number for people to read.
 
 That 0.3, with a four at the end, deserves an explanation, because it will matter for the café’s total. Computers store numbers in binary, using only zeros and ones. Most decimal fractions, like 0.1, can’t be stored exactly in binary, in the same way that one third can’t be written exactly in decimals: zero point 333, forever. So the computer stores the nearest possible value, and tiny differences can appear when you add them. This isn’t a JavaScript bug. C#’s double type does exactly the same thing.
 

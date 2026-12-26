@@ -31,7 +31,12 @@ But never leave alt out completely. And images for the web are usually PNG, JPEG
 
 ### Writing good alt text
 
-{{picture 11-035-0 | Writing good alt text. Image Weak alt Better alt; A photo of today's cake image A slice of lemon tart with whipped cream The logo, as a; link home logo.png Sunny Café home page; sales Sales rose from 120 to 200 cups a day in; 2026; A decorative swirl swirl (empty: alt="")}}
+| Image | Weak alt | Better alt |
+| --- | --- | --- |
+| A photo of today’s cake | image | A slice of lemon tart with whipped cream |
+| The café’s logo, as a link home | logo.png | Sunny Café home page |
+| A chart of sales | chart | Sales rose from 120 to 200 cups a day in 2026 |
+| A decorative swirl | swirl | (empty: `alt=""`) |
 
 Writing good alt text is a skill. Here are some examples. A photo of today’s cake. Image tells nobody anything. Describe what matters: a slice of lemon tart with whipped cream. A logo that’s also a link to the home page. The file name is useless. Describe what the link does: Sunny Café home page. A chart. Describe what it shows, not just that it’s a chart. In the example, sales rose from 120 to 200 cups a day. Those numbers are invented for this example.
 
@@ -39,7 +44,13 @@ And a purely decorative swirl, that adds nothing: an empty alt, so screen reader
 
 ### Image file types on the web
 
-{{picture 11-036-0 | Image file types on the web. Type Good for Note; JPEG (.jpg) Photos Small files; loses a little detail; PNG (.png) Drawings, screenshots, logos Sharp edges; can be transparent; Usually smaller than both; supported; WebP (.webp) Photos and drawings by modern browsers; Drawn from shapes, so sharp at any; SVG (.svg) Icons and logos size; GIF (.gif) Simple animations Old format; few colours}}
+| Type | Good for | Note |
+| --- | --- | --- |
+| JPEG (.jpg) | Photos | Small files; loses a little detail |
+| PNG (.png) | Drawings, screenshots, logos | Sharp edges; can be transparent |
+| WebP (.webp) | Photos and drawings | Usually smaller than both; supported by modern browsers |
+| SVG (.svg) | Icons and logos | Drawn from shapes, so sharp at any size |
+| GIF (.gif) | Simple animations | Old format; few colours |
 
 Which kind of image file should you use? Here are the common ones. JPEG, for photos. Files are small, because it throws away a little detail you usually can’t see. PNG, for drawings, screenshots, and logos, with sharp edges. It can also have transparent areas. This chapter’s pictures are PNGs. WebP, a newer format, which is usually smaller than both, and works in all modern browsers. SVG, for icons and logos. It’s not made of pixels, but of shapes, described in text, so it stays sharp at any size.
 
@@ -87,6 +98,13 @@ The real screenshot. It’s small and plain, because tables are only as wide as 
 
 ### Halfway checkpoint
 
-{{picture 11-043-0 | Halfway checkpoint. A page is a tree of elements: tags, content and attributes; Every page: doctype, html lang, head, body; Headings h1 to in order, chosen for meaning; Whitespace collapses; use for paragraphs, br only inside content; ul, ol and a for links; img always with alt; table, tr, th and td, only for data}}
+- A page is a tree of elements: tags, content and attributes.
+- Every page: doctype, html lang, head, body.
+- Headings h1 to h6, in order, chosen for meaning.
+- Whitespace collapses; use p for paragraphs, br only inside content.
+- ul, ol and dl; a for links; img always with alt.
+- table, tr, th and td, only for data.
 
 We’re about halfway, so let’s check in. If any of these feel shaky, rewatch that part, because the rest of the chapter builds on them. A page is a tree of elements, each made of tags, content, and attributes. Every page has the doctype, html with lang, a head, and a body. Headings go from h1 to h6, in order, chosen for their meaning. Whitespace collapses, so use p for paragraphs, and br only where a line break is part of the content. Three kinds of list, a for links, and img, always with alt text. And tables, only for data. Next: how to give a whole page its structure.
+
+{{ask ch11-links}}

@@ -9,7 +9,11 @@ lesson: 6
 
 ### Case study: Sunny Café’s order-ahead form
 
-{{picture 12-071-0 | Case study: Sunny Café’s order-ahead form. Your drink; Collection; Notes; Hidden shop; Buttons; a required drop-down, a required size, optional extras, a quantity of 1 to 20; and a pick-up time between 8:00 and 17:30; optional, at most 200 characters; which café the order is for; Place order (submit) and Start again (reset)}}
+1. **Your drink:** a required drop-down, a required size, optional extras, a quantity of 1 to 20.
+2. **Collection:** a name, and a pick-up time between 8:00 and 17:30.
+3. **Notes:** optional, at most 200 characters.
+4. **Hidden shop:** which café the order is for.
+5. **Buttons:** Place order (submit) and Start again (reset).
 
 Now for this chapter’s case study: Sunny Café’s order-ahead form, which you saw at the start. Customers order on their phone, and pick up their drink without queuing. The first fieldset, your drink: a required drop-down, a required size, optional extras, and a quantity from 1 to 20. That’s the same limit as the Order class in Chapter 10. The second fieldset, collection: a name for the order, and a pick-up time during opening hours. Optional notes.
 
@@ -41,7 +45,13 @@ Here’s the bottom half of the form, really in the browser, scrolled down. The 
 
 ### Testing the order form
 
-{{picture 12-077-0 | Testing the order form. Screenshot. Test Chromium's real response; Place order, with everything empty Drink: Please select an item in the list. ...the size Please select one of these options. ...the name and pick-up time Please fill out this field. Pick-up at 18:30 Value must be 5:30 PM or earlier. Everything valid, pick-up at 08:15 Sent to FormEcho (next screen)}}
+| Test | Chromium’s real response |
+| --- | --- |
+| Place order, with everything empty | Drink: Please select an item in the list. |
+| …the size | Please select one of these options. |
+| …the name and pick-up time | Please fill out this field. |
+| Pick-up at 18:30 | Value must be 5:30 PM or earlier. |
+| Everything valid, pick-up at 08:15 | Sent to FormEcho |
 
 Here’s the form’s test plan, with Chromium’s real responses. Pressing Place order with everything empty. The drink: please select an item in the list. The size: please select one of these options. The name and the pick-up time: please fill out this field. A pick-up time of half past six in the evening: value must be 5:30 PM or earlier. The browser checked the max attribute, and showed the time in the user’s own format. And with everything valid, the order was sent.
 
@@ -73,11 +83,17 @@ If everything’s fine, it tells the browser to go to the task list, which it GE
 
 ### Challenge: a job application, with a file
 
-{{picture 12-081-0 | Challenge: a job application, with a file. Two fieldsets About you (name, email) and The job (role, start date, CV); File upload; enctype; Test; Extra; <input type="file" accept=".pdf" required>; files need method="post" and enctype="multipart/form-data"; upload a PDF and read what FormEcho reports; remove the enctype, and compare what arrives}}
+1. **Two fieldsets:** About you (name, email) and The job (role, start date, CV).
+2. **File upload:** `<input type="file" accept=".pdf" required>`.
+3. **enctype:** files need `method="post"` and `enctype="multipart/form-data"`.
+4. **Test:** upload a PDF and read what FormEcho reports.
+5. **Extra:** remove the enctype, and compare what arrives.
 
 This chapter’s challenge: Sunny Café is hiring, and needs an application form that accepts a CV. Two fieldsets: about you, with a name and email, and the job, with a role drop-down, an earliest start date, and the CV. The CV uses input `type="file"`, which shows a button to choose a file. `accept=".pdf"` asks the browser to offer only PDF files. It’s a hint for the file picker, not a real check, and the server must check the file too.
 
 A form that sends files needs two things: method post, and the enctype attribute, set to `multipart/form-data`. Enctype means encoding type: how the form’s data is packed into the request. Test it with any PDF, and read what FormEcho reports. Then remove the enctype, and compare.
+
+[Write it here and check it](practice.md#job-form){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -109,9 +125,14 @@ Without the enctype, the form still submits without any error. But the server re
 
 ### Independent practice (in your practice materials)
 
-{{picture 12-087-0 | Independent practice (in your practice materials). survey Book a meeting room; A required room drop-down, a date no earlier than 9 November, a start time on the half hour (step), to 4 hours, and an optional checkbox. A 1-to-5 rating with radio buttons in fieldset, checkboxes for what people had, a date of visit, and a textarea for ideas.}}
+| Practice | What to build |
+| --- | --- |
+| **A: A customer survey** | A 1-to-5 rating with radio buttons in a fieldset, checkboxes for what people had, a date of visit, and a textarea for ideas. |
+| **B: Book a meeting room** | A required room drop-down, a date no earlier than 9 November, a start time on the half hour (step), 1 to 4 hours, and an optional checkbox. |
 
 And two independent exercises, described fully in the practice materials, with solutions in FormEcho’s wwwroot folder. Practice A: a customer survey. A rating from one to five, as radio buttons in a fieldset. Checkboxes for what the customer had. A date of visit, and a text area for ideas. Practice B: a meeting room booking form. A required drop-down for the room. A date that can’t be earlier than the ninth of November. A start time that must be on the hour or half hour: look up the step attribute on MDN. A number of hours, from one to four. And an optional checkbox for coffee.
+
+[Write A here and check it](practice.md#survey-form){ .btn } [Write B here and check it](practice.md#booking-form){ .btn }
 
 ### Practice B: the real checks
 
@@ -147,7 +168,11 @@ But here’s what really arrived: only `fname = "Ben"`. The comment vanished, wi
 
 ### When data goes missing: a checklist
 
-{{picture 12-093-0 | When data goes missing: a checklist. Is the <form>? controls outside the form element aren't sent; Does aname? nothing sent; disabled controls aren't sent; use readonly to show and send; Is unticked checkboxes and radio buttons send nothing; Is it a file? files need method="post" and enctype="multipart/form-data"}}
+1. **Is it inside the form?** Controls outside the form element aren’t sent.
+2. **Does it have a name?** No name, nothing sent.
+3. **Is it disabled?** Disabled controls aren’t sent; use readonly to show and send.
+4. **Is it ticked?** Unticked checkboxes and radio buttons send nothing.
+5. **Is it a file?** Files need `method="post"` and `enctype="multipart/form-data"`.
 
 Data going missing is the most common form problem. Here’s a checklist to work through, in order. Is the control inside the form element? Controls outside it aren’t sent with it. Does it have a name? As you just saw. Is it disabled? Disabled controls are never sent. If you need to show a value and send it, use readonly. Is it a checkbox or radio button that isn’t ticked? Then nothing is sent, which is normal.
 
@@ -161,7 +186,15 @@ Second mistake: a login form that uses GET. Here’s the real address after logg
 
 ### Common mistakes, and how to spot them
 
-{{picture 12-095-0 | Common mistakes, and how to spot them. Mistake; No name attribute; label for doesn't match the id Radio buttons with different names Placeholder instead of a label GET for passwords or private data Trusting browser validation; A button inside a form without a type; What happens; That field is never sent; clicking the label does nothing You can choose several at once; The hint disappears while typing; Data shows in the address and history; Bad data reaches the server anyway; It submits the form; Fix … The picture shows more.}}
+| Mistake | What happens | Fix |
+| --- | --- | --- |
+| No name attribute | That field is never sent | Give every control a name |
+| label for doesn’t match the id | Clicking the label does nothing | Check for and id match |
+| Radio buttons with different names | You can choose several at once | One name per group |
+| Placeholder instead of a label | The hint disappears while typing | Always a real label |
+| GET for passwords or private data | Data shows in the address and history | `method="post"` |
+| Trusting browser validation | Bad data reaches the server anyway | Check again on the server |
+| A button inside a form without a type | It submits the form | `type="button"` for other jobs |
 
 Here are the common mistakes, in one place. A control with no name: it’s never sent, as you just saw. A label whose for doesn’t match the input’s id: clicking it does nothing, and screen readers can’t connect them. The validator I used doesn’t catch this, so test it yourself: click every label, and check the cursor jumps into its box. Radio buttons with different names: they’re no longer one group, so people can choose several.
 
@@ -174,6 +207,8 @@ A placeholder used instead of a label: the hint disappears as soon as someone st
 {{code 12/FormEcho/wwwroot/fix-me.html 11-26}}
 
 Your turn to debug. This loyalty club form, fix me `.html`, passes the validator, but it has three mistakes. Find them by reading, then test it in the browser with FormEcho. Look carefully at the name and phone fields: their labels, ids, and names. And at the favourite drink group.
+
+[Repair it here and check it](practice.md#fix-form){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -193,13 +228,25 @@ And the fixed version, fix me fixed `.html`, with the label’s for corrected, a
 
 ### Tips for friendly forms
 
-{{picture 12-099-0 | Tips for friendly forms. Tip Why; Ask only for what you need Every extra field makes people give up; Labels above or beside every box People can always see what a box is for; Say which fields are optional Or which are required; don't make people guess Explain formats in the label "3 letters, then 2 digits" beats "invalid format" Use the right input type The right keyboard on phones; fewer mistakes; Button text that says what happens "Place order", not "Submit"}}
+| Tip | Why |
+| --- | --- |
+| Ask only for what you need | Every extra field makes people give up |
+| Labels above or beside every box | People can always see what a box is for |
+| Say which fields are optional | Or which are required; don’t make people guess |
+| Explain formats in the label | “3 letters, then 2 digits” beats “invalid format” |
+| Use the right input type | The right keyboard on phones; fewer mistakes |
+| Button text that says what happens | “Place order”, not “Submit” |
 
 And some tips for forms that people find easy to use. Ask only for what you really need. Every extra field makes some people give up. Put a label above or beside every box, so people can always see what it’s for, even after they’ve typed. Say which fields are optional, as the TaskFlow form did with due date optional. Explain any required format in the label, before people make a mistake. Use the right input type, so phones show the right keyboard. And make the button say what will happen: place order, add task, create account. Not just submit.
 
 ### Before you call a form finished
 
-{{picture 12-100-0 | Before you call a form finished. Validate the HTML or validator.w3.org click every label the cursor should jump into its control; Keyboard only through it, choose with the arrow keys, submit with Enter; Submit it empty, then wrong, then; right read every message the browser shows; Read whatarrives every name present, with the value you expected; Plan the server checks what the server must check again}}
+1. **Validate the HTML:** html-validate, or validator.w3.org.
+2. **Click every label:** the cursor should jump into its control.
+3. **Keyboard only:** Tab through it, choose with the arrow keys, submit with Enter.
+4. **Submit it empty, then wrong, then right:** read every message the browser shows.
+5. **Read what arrives:** every name present, with the value you expected.
+6. **Plan the server checks:** list what the server must check again.
 
 Here’s a checklist to run before you call any form finished. It takes a few minutes, and catches nearly every problem in this chapter. Validate the HTML. Click every label, and check the cursor jumps into its control. Use the form with the keyboard only: Tab between controls, arrow keys inside radio groups and drop-downs, and Enter to submit. Submit it empty, then with wrong values, then with right ones, and read every message the browser shows. Read what actually arrives at the server: every name you expected, with the values you expected.
 

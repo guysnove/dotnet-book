@@ -126,3 +126,8 @@ select,input,.md-typeset code,.md-typeset pre,.mono,.con,.vars,.ed,.ed pre,.ed t
 @media print{.acts,.lab,.copy,.finish{display:none!important}}
 .md-typeset .askcode{margin:.2rem 0 .5rem;max-width:45rem}.md-typeset .askcode code{padding:.6rem .9rem;font-size:.75rem}
 .md-typeset a.back{color:inherit;text-decoration:underline;text-decoration-color:var(--md-primary-fg-color--light,#8a7bd8);text-underline-offset:.18em;text-decoration-thickness:1px}.md-typeset a.back:hover,.md-typeset a.back:focus{color:var(--md-typeset-a-color)}.md-typeset .admonition{max-width:45rem;font-size:.8rem}
+@media (max-width: 600px) {
+  .md-typeset .exercise .result table:not([class]) { font-size: .62rem; }
+  .md-typeset .exercise .result table:not([class]) :is(th, td) { min-width: 0; padding: .45em .5em; overflow-wrap: anywhere; }
+  .exercise .result td code, .exercise .result td pre { font-size: .95em; white-space: pre-wrap; padding: 0; }
+}

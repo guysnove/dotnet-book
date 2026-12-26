@@ -4,8 +4,10 @@ chapter: 15
 
 # Practice for chapter 15
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your page in the box and select “Check my answer”. You see your page while you type, and the check tells you what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
 
 ## Getting ready
 - **Node.js (optional)**: install the LTS version from https://nodejs.org. Run a file with `node file.js`. If you skip Node, paste the same code into the browser console instead (F12 → Console).
@@ -24,6 +26,10 @@ Write down what each line prints before you run it. Then explain every surprise 
 5. Listen for `input` on the form, and for `reset` (use `setTimeout(showTotal, 0)`). Call `showTotal()` once, and set `totalText.hidden = false`.
 6. Test these, and compare with solutions.md: Coffee · small + extra shot · large + oat milk × 3 · three small teas · an empty quantity · Start again.
 
+The box below has a shorter form, with the prices already in it.
+
+{{exercise live-total}}
+
 ## Guided exercise 2 — TaskFlow's task list (solution: `TaskList`)
 1. Keep the tasks in an array of objects (`id`, `title`, `priority`, `due`, `done`).
 2. Write `render()`. It empties the list (`replaceChildren()`) and builds one `<li>` per task. Each `<li>` has a real checkbox and a `<label>` (`htmlFor`). Set the text with `textContent`. Overdue dates go in `<mark>`, and say "overdue" in words.
@@ -33,6 +39,10 @@ Write down what each line prints before you run it. Then explain every surprise 
 6. Test: add a task, tick one, use "Show only open tasks", and reload. Then use only the keyboard (Tab and Space).
 - **Challenge** (solution: `TaskListDelete`): add a Delete button to every task. Give each one its own name with `aria-label="Delete …"`, and move the focus to the title box afterwards.
 
+The box below has a shorter version, without dates.
+
+{{exercise task-list}}
+
 ## Guided exercise 3 — a friendly contact form (solution: `SunnyCafe/contact.html`, `SunnyCafe/js/contact.js`)
 1. Add a form with `novalidate`: name, email and message. Next to each field, add an empty `<span class="error" id="…-error">`, connected to the field with `aria-describedby`.
 2. Write `problemWith(field)`, which returns a message or `""`. Write `showProblem(field, message)`, which sets the text and `aria-invalid`.
@@ -40,11 +50,15 @@ Write down what each line prints before you run it. Then explain every surprise 
 4. Clear each message as soon as its field becomes valid (the `input` event). Add a "characters left" counter.
 5. Run axe with the messages showing, in light **and** dark mode. Remember: the server must check everything again.
 
+{{exercise friendly-form}}
+
 ## Guided exercise 4 — a dark mode switch (solution: `ThemeToggle`)
 1. Define the colours as custom properties in `:root`, and again in `:root[data-theme="dark"]`.
 2. Add a `<button aria-pressed="false">`. Set `document.documentElement.dataset.theme`, and keep `aria-pressed` in step with it.
 3. Start from `localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")`.
 - **Challenge**: add the switch to every page of Sunny Café. Move the café's dark colours from the media query into a `[data-theme="dark"]` rule.
+
+{{exercise theme-switch}}
 
 ## Case study — follow the total's bugs yourself (`CaseTotal`)
 Open `Step1Strings`, `Step1Debug` (with the console open) and `Step2Decimals` through ServeHere. Try the same orders as in Guided exercise 1, and explain each wrong total.
@@ -52,14 +66,22 @@ Open `Step1Strings`, `Step1Debug` (with the console open) and `Step2Decimals` th
 ## Debugging challenge — the stamp card (start: `FixMe`, solution: `FixMeFixed`)
 Find the three bugs, using the console, console.log and ESLint. Fix them one at a time, and test after each fix.
 
+{{exercise stamp-card}}
+
 ## Independent practice A — split the bill (solution: `TipCalculator`)
 Inputs: the bill (€), the tip (0, 10, 15 or 20%), and the number of people. Show "Total €…: €… each", updated live. Work in whole cents. Round each share **up** with `Math.ceil`. Show a clear message for 0 people or an invalid bill.
+
+{{exercise split-bill}}
 
 ## Independent practice B — a quiz page (solution: `QuizPage`)
 Keep the questions in an array of objects (`text`, `options`, `answer`). Build a `<fieldset>` and `<legend>` for each question, with a radio button and a label for each option. On submit, show "You scored X out of Y." in a `role="status"` paragraph.
 
+{{exercise quiz-page}}
+
 ## Independent practice C — open now? (solution: `OpenNow/opening.js`)
 Write `isOpen(date)` for the opening hours: Mon–Fri 8:00–18:00, Sat 9:00–17:00, Sun closed. Test it with fixed dates, including the exact opening and closing minutes. Then show "Open now" or "Closed now" on the café's contact page.
+
+{{exercise open-now}}
 
 ## Answers
 
@@ -78,8 +100,6 @@ Every solution is in `code/`. All the values below are real. The Node.js and ESL
 ```
 Line 4 is `true` because `==` turns the array into the text `"1,2,3"`. Line 7 sorts as text.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>parse.js (real output)</summary>
@@ -91,8 +111,6 @@ true false
 2.35 1.00 2 3
 3 -2 101
 ```
-
-
 
 </details>
 
@@ -113,8 +131,6 @@ true false
 - Version 2 shows floating-point errors and missing zeros, and treats an empty quantity as 0.
 - Final: before any choice, and after Start again, the page shows "Total: choose a drink". With JavaScript switched off, the total paragraph stays hidden, and the form still posts to `/echo`.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 2: TaskList (tested on 2026-11-05)</summary>
@@ -123,8 +139,6 @@ true false
 - After a reload, there are 5 tasks: they came back from localStorage. Pressing Space on a checkbox ticks it. A title of only spaces adds nothing (`required` accepts spaces; `trim()` catches them).
 - Challenge (TaskListDelete): after deleting "Call supplier", the page shows "3 open tasks, 2 overdue". The focus moves to `#title`, and axe reports 0 violations.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 3: the contact form</summary>
@@ -132,15 +146,11 @@ true false
 - Sending with everything empty shows 3 messages, sets `aria-invalid="true"` on all 3 fields, and moves the focus to `#cname`. axe reports 0 violations in light and dark mode.
 - With a wrong email (`ana@example`), only the email message remains, and the focus goes to `#cemail`. When everything is valid, the page shows "Thank you, Ana! We'll reply soon."
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 4: ThemeToggle</summary>
 
 In light mode with nothing saved, the page starts `light`. One click gives `dark`, `aria-pressed="true"` and localStorage `dark`. The choice is kept after a reload. A device in dark mode with nothing saved starts `dark`.
-
-
 
 </details>
 
@@ -150,8 +160,6 @@ In light mode with nothing saved, the page starts `light`. One click gives `dark
 2. `status.dataset.count` is text → `Number(...)`. Without the fix, the counter shows 01 of 10 stamps, 011 of 10 stamps, 0111 of 10 stamps.
 3. `if (stamps = 10)` → `===`. Without the fix, the first click already says "10 of 10 stamps: your next coffee is free!". ESLint reports only this bug (`no-cond-assign`).
 `FixMeFixed` counts from 1 to 10, and shows the free coffee message on the 10th click.
-
-
 
 </details>
 
@@ -170,8 +178,6 @@ Sat 17:30 closed
 Sun 12:00 closed
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Other real results used in the lessons</summary>
@@ -182,23 +188,17 @@ Sun 12:00 closed
 - SendOrder: ServeHere printed `POST /echo received: {"name":"Ana","drink":"tea"}`.
 - Countdown: Your coffee will be ready in 3 seconds. → Your coffee will be ready in 2 seconds. → Your coffee will be ready in 1 second. → Your coffee is ready. Enjoy!
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Files with mistakes on purpose (ESLint reports them)</summary>
 
 `Equality/equality.js` (`==`), `Variables/const-error.js`, `Errors/referenceerror.js`, `Types/types.js` (a variable that is never set), `Parse/parse.js` (`=== NaN`, shown on purpose), `PredictOutput/predict.js`, the three `ErrorZoo` files, and `FixMe/script.js`. Every other file passes ESLint with the chapter's configuration.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Checks run on this chapter's code</summary>
 
 html-validate 9.7.1 (every page), stylelint 16.26.1 (every stylesheet), ESLint 10.14.0 (every script), and axe-core 4.14.0 (the order page, TaskList, TaskListDelete, the contact form with errors in light and dark mode, and ThemeToggle in dark mode). The C# projects (ServeHere, CSharpTotal) were built and run with .NET SDK 10.0.114.
-
-
 
 </details>
 

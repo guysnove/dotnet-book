@@ -15,8 +15,6 @@ What happens when HTML has mistakes? C# would refuse to build. Browsers are diff
 
 {{code 11/Forgiving/index.html 1-16}}
 
-{{code 11/Forgiving/index.html 1-16}}
-
 Line 8: the h1 is never closed. Line 9: the strong is never closed. Line 10: the tags close in the wrong order: strong closes before em, but em was opened last. And lines 12 and 13: the list items have no closing tags. That last one is actually allowed by the HTML rules, but it’s easy to get wrong, so it’s best to always close them.
 
 </details>
@@ -51,7 +49,11 @@ And here’s the fixed version, ForgivingFixed, with every element closed in the
 
 ### Seeing a page’s HTML in the browser
 
-{{picture 11-063-0 | Seeing a page’s HTML in the browser. right-click the page > View page source (Ctrl+U): the HTML; View source exactly as the file was sent; Inspect right-click an element > Inspect (F12): the developer tools open; Elements panel the live DOM tree the browser built; click to expand elements; Hover hovering over an element in the tree highlights it on the page; Try changes double-click text to edit it; changes vanish on refresh}}
+1. **View source:** right-click the page, then View page source (Ctrl+U). You see the HTML exactly as the file was sent.
+2. **Inspect:** right-click an element, then Inspect (F12). The developer tools open.
+3. **Elements panel:** the live DOM tree the browser built. Click to expand elements.
+4. **Hover:** hovering over an element in the tree highlights it on the page.
+5. **Try changes:** double-click text to edit it. Changes vanish on refresh.
 
 Every desktop browser has built-in tools to look at a page’s HTML. This screen describes them in Chrome and Edge; Firefox and Safari have the same ideas with slightly different names. View page source, with a right-click or Control and U, shows the HTML exactly as it arrived. You can do this on any website, which is a great way to learn. Inspect, with a right-click on any element, or F12 opens the developer tools.
 
@@ -59,7 +61,13 @@ The Elements panel shows the live DOM: the tree the browser actually built, incl
 
 ### Questions beginners often ask
 
-{{picture 11-064-0 | Questions beginners often ask. Question; Upper or lower case tags? Do attributes need quotes? <br> or <br; Why does my page look so plain? Do need a server? Short answer; Lowercase: <p>, not <P>. Both work, but lowercase is the convention; Not always, but always use double quotes anyway; Both are valid. This course uses <br>; That's normal: looks come from CSS, in Chapter 13; Not for HTML files. ASP.NET Core will be your server from Chapter 16}}
+| Question | Short answer |
+| --- | --- |
+| Upper or lower case tags? | Lowercase: `<p>`, not `<P>`. Both work, but lowercase is the convention |
+| Do attributes need quotes? | Not always, but always use double quotes anyway |
+| `<br>` or `<br />`? | Both are valid. This course uses `<br>` |
+| Why does my page look so plain? | That’s normal: looks come from CSS, in Chapter 13 |
+| Do I need a server? | Not for HTML files. ASP.NET Core will be your server from Chapter 16 |
 
 Here are some questions beginners often ask at this point. Upper or lower case tags? Browsers accept both, but the convention is lowercase, so use lowercase. Do attribute values need quotes? Not always, technically. But values with spaces break without them, so always use double quotes, and you’ll never have to think about it. Br, or br with a /before the greater-than sign? Both are valid in modern HTML. The /is an older style you’ll see in many pages.
 
@@ -69,9 +77,15 @@ This course leaves it out. Why does my page look so plain? That’s completely n
 
 ### Exercise 1: an About me page
 
-{{picture 11-065-0 | Exercise 1: an About me page. Skeleton; Heading; Lists; Link; Check; doctype, html lang, head with charset, viewport and title, body; an with your name, and a paragraph with two strong words; an h2 and a ul of things you like; an h2 and an ol of goals; a paragraph with a link to a website you find useful; open it in a browser, and validate it}}
+1. **Skeleton:** doctype, html lang, head with charset, viewport and title, body.
+2. **Heading:** an h1 with your name, and a paragraph with two strong words.
+3. **Lists:** an h2 and a ul of things you like; an h2 and an ol of goals.
+4. **Link:** a paragraph with a link to a website you find useful.
+5. **Check:** open it in a browser, and validate it.
 
 Guided exercise one: an About me page. You can use your real details, or invent a character. Start with the full skeleton: doctype, html with lang, a head with charset, viewport, and a title, and a body. Try writing it from memory first. Add an h1 with your name, and a paragraph that uses strong for two important words. Then an h2 called Things I like, with an unordered list. And another h2, My goals this year, with an ordered list. End with a paragraph containing a link to a website you find useful, with good link text. Open it in a browser, and if you can, validate it.
+
+[Write it here and check it](practice.md#about-me){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -95,9 +109,15 @@ And the real screenshot. If yours looks similar, with a big heading, bullets, an
 
 ### Exercise 2: a recipe page
 
-{{picture 11-069-0 | Exercise 2: a recipe page. an with the recipe's name, and an img with good alt; Heading and picture; a paragraph: how many it serves, and how long it takes (in; Summary strong); Ingredients; Method an h2 and an ol, one step per li; Image file put the picture in an images folder next to the page}}
+1. **Heading and picture:** an h1 with the recipe’s name, and an img with good alt text.
+2. **Summary:** a paragraph: how many it serves, and how long it takes (in strong).
+3. **Ingredients:** an h2 and a ul.
+4. **Method:** an h2 and an ol, one step per li.
+5. **Image file:** put the picture in an images folder next to the page.
 
 Guided exercise two: a recipe page. Choose any recipe you like. An h1 with the recipe’s name, and an image with good alt text. You can use the cake picture from this chapter’s code, or any picture you’re allowed to use. A paragraph saying how many it serves, and how long it takes. An Ingredients heading, with an unordered list, because the order of ingredients doesn’t matter. And a Method heading, with an ordered list, because the steps do have an order. Put the image in a folder called images, next to the page, and use a relative path.
+
+[Write it here and check it](practice.md#recipe-page){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -121,9 +141,15 @@ The real screenshot, scrolled down a little to show the lists. The ingredients h
 
 ### Exercise 3: TaskFlow’s task list, as a page
 
-{{picture 11-073-0 | Exercise 3: TaskFlow’s task list, as a page. Header; Main; Columns; Rows; Footer; TaskFlow as the h1, and a nav with three links; an h2, My tasks, and a table with a caption; Done, Title, Priority, Due, as th with scope="col"; the four open tasks from Chapter 10's TaskQueries output; a small note}}
+1. **Header:** TaskFlow as the h1, and a nav with three links.
+2. **Main:** an h2, My tasks, and a table with a caption.
+3. **Columns:** Done, Title, Priority, Due, as th with `scope="col"`.
+4. **Rows:** the four open tasks from Chapter 10’s TaskQueries output.
+5. **Footer:** a small note.
 
 Guided exercise three: a first look at a TaskFlow page. In Chapter 10 the TaskQueries program printed four open tasks in the terminal. Now, write them as a web page, by hand. A header, with TaskFlow as the h1, and a nav with links for My tasks, Projects, and Sign out. A main element, with an h2 called My tasks, and a table with a caption. Four columns: Done, Title, Priority, and Due. One row for each of the four open tasks. Mark the overdue dates with the mark element. And a footer with a small note.
+
+[Write it here and check it](practice.md#task-page){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

@@ -41,7 +41,14 @@ The real screenshot, and the browser’s real measurements: the content box is 3
 
 ### Writing padding and margin
 
-{{picture 13-036-0 | Writing padding and margin. You write; padding: 20px; padding: 10px 20px; margin: 8px; margin: 4px 8px 12px 16px; margin-top: margin: 24px auto; Means; 20px on all four sides; 10px top and bottom, 20px left and right; 0 top, left and right, 8px bottom; top, right, bottom, left: clockwise from the top just one side; auto left and right: centres a box that has a width}}
+| You write | Means |
+| --- | --- |
+| `padding: 20px;` | 20px on all four sides |
+| `padding: 10px 20px;` | 10px top and bottom, 20px left and right |
+| `margin: 0 0 8px;` | 0 top, 0 left and right, 8px bottom |
+| `margin: 4px 8px 12px 16px;` | top, right, bottom, left: clockwise from the top |
+| `margin-top: 0;` | just one side |
+| `margin: 24px auto;` | auto left and right: centres a box that has a width |
 
 Padding and margin can take one to four values. Here’s how to read them. One value: all four sides. Two values: top and bottom, then left and right. Three values: top, then left and right, then bottom. Four values: top, right, bottom, left. Clockwise, starting at the top, like a clock. Some people remember it as TRouBLe: top, right, bottom, left. You can also set one side, like margin top. And a very useful trick: margin auto on the left and right centres a box that has a width or a max width. The case study centres its main content exactly like this.
 
@@ -53,15 +60,18 @@ Before you try it, predict: a box is 200 pixels wide, with 20 pixels of padding 
 
 ### Halfway checkpoint
 
-{{picture 13-037-0 | Halfway checkpoint. A rule: selector property: value; in an external file; classes are the everyday selector; hover and focus for states; Colours as hex or rgb; check the contrast; rem for font sizes; no space before the unit; Box: content, padding, border, margin; box-sizing: border-box makes width mean the whole box}}
+- A rule: selector { property: value; }, in an external file.
+- Classes are the everyday selector; hover and focus for states.
+- Colours as hex or rgb; check the contrast.
+- rem for font sizes; no space before the unit.
+- Box: content, padding, border, margin.
+- `box-sizing: border-box` makes width mean the whole box.
 
 We’re about halfway through, so let’s check in. If any of these feel shaky, rewatch that part before going on. A rule is a selector and declarations, in an external file. Classes are the everyday selector, and hover and focus style states. Colours are written as hex or RGB, and need enough contrast. Rem is best for font sizes, and there’s never a space before a unit. Every element is a box: content, padding, border, and margin. And border box makes width mean the whole box. Next: what happens when rules disagree.
 
 ## The cascade {: data-t="1817" }
 
 ### Cascade: when rules disagree
-
-{{code 13/Cascade/style.css 1-15}}
 
 {{code 13/Cascade/style.css 1-15}}
 
@@ -75,7 +85,14 @@ The real result, confirmed by the browser’s computed colours. The plain paragr
 
 ### Specificity: which selector is stronger?
 
-{{picture 13-040-0 | Specificity: which selector is stronger? Selector contains Strength Example; style="..." on the element beats all stylesheet rules style="color: green"> very strong #warning; classes, pseudo-classes medium -note a:hover .drinks; element names weak li h1; several parts add them up .drinks li = + 1 element; equal strength the later rule wins {blue} then {green} }}
+| Selector contains | Strength | Example |
+| --- | --- | --- |
+| `style="…"` on the element | beats all stylesheet rules | `<h1 style="color: green">` |
+| an id | very strong | `#warning` |
+| classes, pseudo-classes | medium | `.note`, `a:hover`, `.drinks` |
+| element names | weak | `p`, `li`, `h1` |
+| several parts | add them up | `.drinks li` = 1 class + 1 element |
+| equal strength | the later rule wins | p blue, then p green |
 
 Here’s specificity, simplified. When rules disagree, the stronger selector wins. An inline style attribute beats rules in style sheets. A selector with an id is very strong. Classes and pseudo-classes, like hover, are medium. Element names are weak. A selector made of several parts adds them up: `.drinks` space li has one class and one element, so it beats a single class. But no number of classes ever beats one id. And if the strength is equal, the later rule wins.
 
@@ -86,6 +103,8 @@ The practical advice: style mostly with classes. They’re strong enough to beat
 {{code 13/PredictCascade/style.css 6-19}}
 
 Let’s practise. The HTML has a div with class menu, containing four paragraphs. One has no class. Two has class special. Three has class special and id today. Four has class special, and an inline style that says orange. And four rules. `.menu` space p: blue. `.special`: green. `p.special`: purple. `#today`: red. Predict the colour of all four paragraphs. Careful: one of these rules never wins at all.
+
+{{ask ch13-colours}}
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -99,7 +118,14 @@ The real result, confirmed by the browser’s computed colours. One is blue: onl
 
 ### Counting specificity
 
-{{picture 13-043-0 | Counting specificity. Selector ids classes elements; 0 0 1 -menu 1 1 p.special 1 1 #today 1 0; nav a:hover 0 1 2}}
+| Selector | ids | classes | elements |
+| --- | --- | --- | --- |
+| `p` | 0 | 0 | 1 |
+| `.special` | 0 | 1 | 0 |
+| `.menu p` | 0 | 1 | 1 |
+| `p.special` | 0 | 1 | 1 |
+| `#today` | 1 | 0 | 0 |
+| `nav a:hover` | 0 | 1 | 2 |
 
 If you’d like a precise method, here’s how specificity is really counted. For each selector, count three things: ids, classes, and elements. Pseudo-classes count as classes. Then compare from left to right, like comparing version numbers. P is zero, zero, one. `.special` is zero, one, zero, which beats any number of elements. `.menu` space p and `p.special` are both zero, one, one: equal, so the later one won. That’s exactly what you saw. `#today` is one, zero, zero, which beats any number of classes.
 
@@ -123,7 +149,14 @@ And look at the link: it’s still blue. The browser’s measurement: RGB zero, 
 
 ### Which properties inherit?
 
-{{picture 13-046-0 | Which properties inherit? Usually inherited; color; font-family, font-size, font-weight; line-height; text-align; list-style; custom properties (--brand); Not inherited; background-color; border; padding and margin; width and height; display; box-shadow}}
+| Usually inherited | Not inherited |
+| --- | --- |
+| color | background-color |
+| font-family, font-size, font-weight | border |
+| line-height | padding and margin |
+| text-align | width and height |
+| list-style | display |
+| custom properties (`--brand`) | box-shadow |
 
 Here’s a guide to which properties inherit. A simple way to remember it: properties about text inherit. Properties about the box don’t. Colour inherits. Background colour doesn’t, although a child with no background is see-through, so the parent’s background shows through it. All the font properties inherit. Borders don’t. Line height inherits. Padding and margin don’t. Text alignment inherits. Sizes don’t. List style inherits. Display doesn’t. And custom properties inherit, which is exactly why defining them on the root makes them available everywhere.
 

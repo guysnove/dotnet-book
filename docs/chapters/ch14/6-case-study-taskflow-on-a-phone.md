@@ -13,6 +13,8 @@ Now a case study: TaskFlow, the application you’ll start building in Chapter 1
 
 There are three common solutions. Hide less important columns on small screens. Turn each row into a card, with CSS, which takes a lot of work. Or keep the table, and let just the table scroll sideways, inside a wrapper, while the rest of the page stays still. For a task list with only four columns, the third option is simple and honest: nothing is hidden. On the right, the table has been scrolled to show the due column.
 
+[Write it here and check it](practice.md#scroll-table){ .btn }
+
 ### The wrapper, in the HTML and the CSS
 
 {{code 14/Ex_TaskList/index.html 19-30}}
@@ -45,9 +47,14 @@ Here’s that real result: the wrapper has the focus outline, and the arrow keys
 
 ### Independent practice (in your practice materials)
 
-{{picture 14-072-0 | Independent practice (in your practice materials). A — About me, day and night The timetable and the club site; Give your About me page a dark mode with Make the timetable usable on a 320px custom properties, check every colour phone, and give the club site a dark mode. pair's contrast, and pass axe. Test every page with the keyboard.}}
+| Practice | What to build |
+| --- | --- |
+| **A: About me, day and night** | Give your About me page a dark mode with custom properties, check every colour pair’s contrast, and pass axe. |
+| **B: The timetable and the club site** | Make the timetable usable on a 320px phone, and give the club site a dark mode. Test every page with the keyboard. |
 
 And two independent exercises, described fully in your practice materials, with solutions in the code folder. Practice A: give your About me page from Chapter 13 a dark mode, using custom properties and prefers color scheme. Check the contrast of every colour pair, in both modes, and make the page pass axe. Practice B: make the study timetable usable on a phone just 320 pixels wide, and give the garden club site a dark mode. Then test every page with only the keyboard.
+
+[Write A here and check it](practice.md#dark-about){ .btn }
 
 ### Practice A: About me, in dark mode
 
@@ -67,7 +74,15 @@ In light mode, the same link was fine. The fix was a link colour variable: a dar
 
 ### Common mistakes, and how to spot them
 
-{{picture 14-075-0 | Common mistakes, and how to spot them. Mistake; No viewport line; Media query before the normal rules Fixed widths, or a wide element outline: none; A div or span as a button Colour as the only signal; Trusting one automatic check; What happens; The page is drawn 980px wide and shrunk The normal rules override it Sideways scrolling; the page shrinks Keyboard users can't see the focus No keyboard, not announced as a button Some people can't see the difference; Many problems are never reported; Fix; Add it to every page … The picture shows more.}}
+| Mistake | What happens | Fix |
+| --- | --- | --- |
+| No viewport line | The page is drawn 980px wide and shrunk | Add it to every page |
+| Media query before the normal rules | The normal rules override it | Put media queries last |
+| Fixed widths, or a wide element | Sideways scrolling; the page shrinks | `max-width: 100%`; measure |
+| `outline: none` | Keyboard users can’t see the focus | Keep or restyle the focus |
+| A div or span as a button | No keyboard, not announced as a button | `<button>` |
+| Colour as the only signal | Some people can’t see the difference | Add words or icons |
+| Trusting one automatic check | Many problems are never reported | Keyboard and screen reader too |
 
 Here are the common mistakes, in one place. Forgetting the viewport line: the phone draws the page 980 pixels wide, and shrinks it. Putting a media query before the normal rules: the normal rules come later, so they win, and the media query seems to do nothing. Fixed widths, or one wide element, like the order form’s text area: the page scrolls sideways, or the phone zooms out. Use max width a hundred percent, and measure. Outline none, to remove the focus ring because it looks untidy: keyboard users are lost. Restyle it if you like, but never remove it.
 

@@ -126,8 +126,9 @@ def small(c):
 def exercise(arg):
     """An exercise that checks the reader's program."""
     i = arg.strip(); x = S["exercises"][i]
-    files = lambda c: {k: v.rstrip() + "\n" for k, v in (c if isinstance(c, dict) else {"Program.cs": c}).items()}
-    data = {"start": files(x["start"]), "hints": [inline(h) for h in x["hints"]], **({"model": files(x["model"])} if "model" in x else {"solution": x["solution"]}), "tests": [{**t, "hint": inline(t["hint"])} for t in x["tests"]]}
+    read = lambda v: (CODE / v[1:]).read_text(encoding="utf-8-sig").replace("\r", "") if v.startswith("@") else v
+    files = lambda c: {k: read(v).rstrip() + "\n" for k, v in (c if isinstance(c, dict) else {"Program.cs": c}).items()}
+    data = {**({"web": 1, "root": x.get("root", "")} if x.get("web") else {}), "start": files(x["start"]), "hints": [inline(h) for h in x["hints"]], **({"model": files(x["model"])} if "model" in x else {"solution": x["solution"]}), "tests": [{**t, "hint": inline(t["hint"])} for t in x["tests"]]}
     return (f'<section class="exercise" id="{i}" data-id="{i}"><h4>{esc(x["title"])}</h4><p>{inline(x["task"])}</p><noscript>This part needs JavaScript.</noscript>'
             f'<script type="application/json">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script></section>')
 
@@ -222,6 +223,8 @@ def on_post_build(config):
     for p in S["used"]:
         if lab(p) in ("js", "sql"):
             out = site / "run/files" / f"{p}.txt"; out.parent.mkdir(parents=True, exist_ok=True); out.write_text((CODE / p).read_text(encoding="utf-8-sig").replace("\r", ""), encoding="utf-8")
+    for x in S["exercises"].values():
+        if x.get("root"): shutil.copytree(CODE / x["root"], site / "web" / x["root"], dirs_exist_ok=True)
     sql = CODE / "22/Sql"
     (site / "run/22").mkdir(parents=True, exist_ok=True)
     (site / "run/22/start.json").write_text(json.dumps({"taskflow": "\n".join((sql / f).read_text(encoding="utf-8") for f in ("01_schema.sql", "02_seed.sql")), "projects": (sql / "03_projects.sql").read_text(encoding="utf-8"), "cafe": (sql / "cafe.sql").read_text(encoding="utf-8")}), encoding="utf-8")

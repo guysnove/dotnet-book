@@ -27,7 +27,15 @@ The real screenshot. And here’s the surprise: it looks exactly like a page mad
 
 ### The elements you’ll use most
 
-{{picture 11-047-0 | The elements you’ll use most. Purpose Elements; Page skeleton <!DOCTYPE html, head, meta, title, body Structure header, nav, main, section, article, aside, footer; Text p, br, hr, strong, em, mark, code, small, blockquote Lists ul, ol, li, dl, dt, dd; Links and media a, img, figure, figcaption, video, audio; Tables table, caption, thead, tbody, tfoot, tr, th, td; General containers div (block), span (inline)}}
+| Purpose | Elements |
+| --- | --- |
+| Page skeleton | `<!DOCTYPE html>`, html, head, meta, title, body |
+| Structure | header, nav, main, section, article, aside, footer |
+| Text | h1–h6, p, br, hr, strong, em, mark, code, small, blockquote |
+| Lists | ul, ol, li, dl, dt, dd |
+| Links and media | a, img, figure, figcaption, video, audio |
+| Tables | table, caption, thead, tbody, tfoot, tr, th, td |
+| General containers | div (block), span (inline) |
 
 There are over a hundred HTML elements, but a small set covers nearly everything. Here’s the set you’ll use most, grouped by purpose. It’s also in your materials, as a reference. The page skeleton, which every page has. The structure elements, which you’ve just met. Text elements: headings, paragraphs, breaks, and the inline tags for meaning. Lists. Links and media. Tables. And the two general containers, div and span, for when nothing else fits. Next chapter adds one more important group: forms.
 

@@ -59,7 +59,11 @@ The real screenshot. A white card with rounded corners and a soft shadow, a red 
 
 ### How professionals build a design: one small step at a time
 
-{{picture 13-055-0 | How professionals build a design: one small step at a time. Start with the HTML, and only the page's basic look; Add one rule, or a few declarations; Save, refresh, and look; Keep what works; undo what doesn't; Repeat until it's right}}
+1. **Start** with the HTML, and only the page’s basic look.
+2. **Add** one rule, or a few declarations.
+3. **Save,** refresh, and look.
+4. **Keep** what works; undo what doesn’t.
+5. **Repeat** until it’s right.
 
 Before more properties, let’s see how styling is done in practice. Nobody writes a whole stylesheet and then looks. You build it up in small steps, checking the browser after each one. Let’s build a product card that way, in five steps. Each step is a real file, and each screenshot is real. Start with the HTML, and only the page’s basic look. Add one rule, or a few declarations. Save, refresh, and look. Keep what works, undo what doesn’t, and repeat.
 

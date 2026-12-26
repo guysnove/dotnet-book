@@ -39,45 +39,25 @@ Syntax error: unexpected end of input. This file is missing a closing curly brac
 
 ### Your JavaScript toolbox so far
 
-{{picture 15-077-0 | Your JavaScript toolbox so far. const and let; number, string, boolean, null, undefined; arrays and Values objects; and if, else, switch; for, for...of, while; truthy and falsy; and Logic}}
-
 And document is not defined. The line is perfectly fine in a browser, but Node has no web page, so there’s no document. If you see this, you’re running browser code in the wrong place.
 
-{{picture 15-078-0 | Your JavaScript toolbox so far. Values; Logic; Functions; Data; Errors; const and let; number, string, boolean, null, undefined; arrays and objects; and if, else, switch; for, for...of, while; truthy and falsy; and; function name() arrow functions, defaults, functions passed as values; map, filter, find, reduce, sort; spread destructuring; JSON; Date; throw, try, catch; reading TypeError, ReferenceError and}}
+| Topic | What you know now |
+| --- | --- |
+| Values | const and let; number, string, boolean, null, undefined; arrays [ ] and objects { } |
+| Logic | `===` and `!==`; if, else, switch; for, for…of, while; truthy and falsy; `?.` and `??` |
+| Functions | function name() { }, arrow functions, defaults, functions passed as values |
+| Data | map, filter, find, reduce, sort; spread …; destructuring; JSON; Date |
+| Errors | throw, try, catch; reading TypeError, ReferenceError and SyntaxError |
 
 Before we move into the browser, here’s your JavaScript toolbox so far. That’s the whole core of the language. Values: const and let, the basic types, arrays, and objects. Logic: `===`, if, switch, the loops, truthy and falsy, and the two operators for missing values. Functions, in both styles, with defaults, and passed around as values. Working with data: the array methods, spread, destructuring, JSON, and dates. And errors: throwing, catching, and reading the messages. Everything else in this chapter uses these tools, to work with web pages.
 
 ## Check yourself {: data-t="3300" }
 
-### PREDICT THE OUTPUT - 10F 3
+### Predict the output
 
-{{picture 15-079-0 | PREDICT THE OUTPUT - 10F 3. What does console.log("3" + 4 + 5) print? 12 345 "39" An error}}
+Here are three predictions. All of them were really run, in `predict.js`, in the code folder.
 
-Let’s check your understanding, with three predictions. All of them were really run, in `predict.js`, in your code folder. First: what does the text three, plus four, plus five print?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-{{picture 15-079-1 | PREDICT THE OUTPUT -10F 3. 12; "39"; What does console.log("3" + 4 + 5) print? An error; Left to right: "3" + 4is "34" (text), then "34" + 5 is "345".}}
-
-{{picture 15-079-2 | PREDICT THE OUTPUT - 2 OF 3. A picture. The text of the lesson describes it.}}
-
-B: three, four, five. Plus is worked out from left to right. The text three plus four is the text 34. Then the text 34 plus five is 345. The real output was 345.
-
-</details>
-
-### PREDICT THE OUTPUT - 2 OF 3
-
-{{picture 15-080-0 | PREDICT THE OUTPUT - 2 OF 3. A picture. The text of the lesson describes it.}}
-
-Second: three, plus four, plus the text five. Same three values, in a different order. C: 75. This time three plus four are both numbers, so that’s seven. Then seven plus the text five joins them: 75. The real output: 75. The order matters.
-
-### PREDICT THE OUTPUT - 3 OF 3
-
-{{picture 15-081-0 | PREDICT THE OUTPUT - 3 OF 3. A picture. The text of the lesson describes it.}}
-
-{{picture 15-081-2 | PREDICT THE OUTPUT - 3 OF 3. const list = [3, 1, 10, 2]; list.sort(); What is list now? 10] 3, 2,11; [1, 10, 2, 3] An error: sort needs a function; With no function, sort compares the items as text: "10" comes before "2". Use list.sort((a, b) for numbers.}}
-
-And third. An array with three, one, ten, and two. Sort it. What’s in it now? C. One, ten, two, three. That surprises almost everyone. Without a function, sort compares the items as text, and as text, one zero comes before two, just as a word starting with b comes before one starting with c. To sort numbers, pass a comparing function: a, b, arrow, a minus b. There are more predictions in `predict.js`, and their real answers are in your practice materials.
+{{ask ch15-plus}}
 
 !!! tip "A good place to pause"
     You now know the JavaScript language itself. From here on, you use it to change web pages, which is a new subject. This is a good moment to end today’s study session.
@@ -132,24 +112,8 @@ The stylesheet already has a highlight rule, with a background and a coloured bo
 
 {{picture 15-088-0 | The result. Screenshot. localhost:5090/Dom/ Chromium; Today's cakes; Baked fresh this morning. Sponge Lemon tart Carrot cake; 3 cakes today}}
 
-{{picture 15-088-1 | Question: Which finds the element <p id="total">? A) document.querySelector("total"). B) document.querySelector("#total"). C) document.querySelector(".total"). D) document.getElement(total).}}
-
 The real page: the note has the highlight style, the list has three cakes, and the count says three cakes today. None of those words were in the HTML’s list. Afterwards, I asked the browser for the HTML of the main element, as it is now, in the DOM. The list now contains three li elements, and the note’s class attribute says note highlight. The console showed: 3 li elements added, and note highlight. In the developer tools’ Elements panel, you can watch these changes happen live: the DOM, not the original file.
 
-### QUICK CHECK - 10F 2
+### Quick check
 
-{{picture 15-089-0 | Question: Which finds the element <p id="total">? A) document.querySelector("total"). B) document.querySelector("#total"). C) document.querySelector(".total"). D) document.getElement(total). Note: querySelector takes a CSS selector: # for an id,. for a class.}}
-
-A quick check on the DOM. Which line finds the paragraph with the id total?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-B. Hash total. `querySelector` takes a CSS selector, so an id needs a hash, and a class needs a dot. A would look for an element called total, and return null.
-
-</details>
-
-### QUICK CHECK - 2 OF 2
-
-{{picture 15-090-0 | Question: Your script runs list.append(item) but the page doesn't change. The console shows no error. What's most likely? A) append doesn't exist. B) item was created with createElement but given no text. C) The browser needs a refresh after every change. D) JavaScript can't change lists. Note: An empty li is added, but it's invisible. Log it, or look in the Elements panel.}}
-
-And a debugging question. Your script appends an item to a list, but the page doesn’t seem to change, and there’s no error. What’s most likely? B. The item was created but never given any text, so an empty li was added, which you can’t see. Check with `console.log`, or look in the Elements panel, where the empty li would be visible. The page never needs a refresh to show DOM changes.
+{{ask ch15-dom}}

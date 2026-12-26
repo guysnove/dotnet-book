@@ -9,7 +9,11 @@ lesson: 7
 
 ### Case study: one stylesheet for Sunny Café
 
-{{picture 13-127-0 | Case study: one stylesheet for Sunny Café. index, menu and contact from Chapter 11, and the order form; Pour pages from Chapter 12; One file css/style.css, linked from every page; variables, page, header, content, tables, lists, forms, footer; the HTML barely changed, so the rules select header, Elements, not classes nav, main, table... Checked stylelint, html-validate and LinkChecker, with real results}}
+1. **Four pages:** index, menu and contact from Chapter 11, and the order form from Chapter 12.
+2. **One file:** css/style.css, linked from every page.
+3. **Eight sections:** variables, page, header, content, tables, lists, forms, footer.
+4. **Elements, not classes:** the HTML barely changed, so the rules select header, nav, main, table…
+5. **Checked:** stylelint, html-validate and LinkChecker, with real results.
 
 Now for this chapter’s case study: styling Sunny Café’s whole website with one stylesheet. Four pages: the home, menu, and contact pages from Chapter 11, and the order form from Chapter 12. One file, `style.css`, in a folder called css, linked from every page. Keeping CSS in its own folder is a common convention, and ASP.NET Core projects do the same. The stylesheet is organised into eight commented sections, so it’s easy to find things. Because the HTML barely changed, the rules mostly select elements, like header, nav, main, and table, rather than classes.
 
@@ -17,7 +21,12 @@ That works well for a small site with consistent HTML. In bigger projects, you�
 
 ### Styling by element, or by class?
 
-{{picture 13-128-0 | Styling by element, or by class? By element header table; to the HTML; Every table looks the same; Fine for small, consistent sites; Hard when two tables need different looks; By class; .site-header .menu-table; Add class names to the HTML Each part chooses its own look Scales to big applications; Names explain what each part is}}
+| By element: `header { … } table { … }` | By class: `.site-header { … } .menu-table { … }` |
+| --- | --- |
+| No changes to the HTML | Add class names to the HTML |
+| Every table looks the same | Each part chooses its own look |
+| Fine for small, consistent sites | Scales to big applications |
+| Hard when two tables need different looks | Names explain what each part is |
 
 The case study mostly styles elements, not classes. Is that good practice? It depends on the size of the project. Styling by element needs no changes to the HTML, and keeps everything consistent: every table looks the same. That’s perfect for a small site like Sunny Café. But it becomes a problem when two tables need different looks. Styling by class means adding class names to the HTML, like site header or menu table. Each part chooses its own look, and the names explain what each part is.
 
@@ -89,7 +98,14 @@ One more test of the case study: the home page in a window just 360 pixels wide,
 
 ### The case study’s test plan, run for real
 
-{{picture 13-142-0 | The case study’s test plan, run for real. Check How Result; Valid CSS stylelint No problems; Valid HTML html-validate No problems; Every link and stylesheet exists LinkChecker (Chapter 11) No broken links; Readable colours contrast formula Text 11.98 1, buttons 5.42 :1 Visible keyboard focus focus the drop-down Orange outline; Narrow screen 360px window Nav wraps below the name}}
+| Check | How | Result |
+| --- | --- | --- |
+| Valid CSS | stylelint | No problems |
+| Valid HTML | html-validate | No problems |
+| Every link and stylesheet exists | LinkChecker (Chapter 11) | No broken links |
+| Readable colours | contrast formula | Text 11.98 : 1, buttons 5.42 : 1 |
+| Visible keyboard focus | focus the drop-down | Orange outline |
+| Narrow screen | 360px window | Nav wraps below the name |
 
 Here’s the case study’s test plan, with real results. Stylelint and html-validate: no problems. The LinkChecker from Chapter 11: no broken links, including the stylesheet links. Contrast, calculated: dark text on cream, 11.98 to one. White on the brand red buttons, 5.42. Keyboard focus: the orange outline appears. And a narrow screen: the nav wraps neatly. Every one of these checks takes a minute, and together they catch most problems before a visitor ever sees them.
 
@@ -111,9 +127,15 @@ So I ran a CSS checker called stylelint, which you can install with npm. Its rea
 
 ### Challenge: a night theme
 
-{{picture 13-145-0 | Challenge: a night theme. Copy the site SunnyCafeNight: the same four pages and stylesheet; Change only :root new values for the colour variables, nothing else; Contrast check light text on dark backgrounds (4.5 1 or more); with a light brand colour, --on-brand must become; Text on the brand colour dark; Check every tables, the form and its buttons}}
+1. **Copy the site:** SunnyCafeNight, the same four pages and stylesheet.
+2. **Change only `:root`:** new values for the colour variables, nothing else.
+3. **Contrast:** check light text on dark backgrounds (4.5 : 1 or more).
+4. **Text on the brand colour:** with a light brand colour, `--on-brand` must become dark.
+5. **Check every page:** links, tables, the form and its buttons.
 
 This chapter’s challenge: a night theme for Sunny Café, changing only the variables. Copy the site to a new folder. Change only the values in the root rule. Not a single other line. Check the contrast of your new pairs, especially light text on dark backgrounds. If your brand colour becomes light, like gold, then white text on it becomes unreadable, so on brand must become dark. That’s why that variable exists. And check every page: links, tables, the form, and the buttons.
+
+[Write it here and check it](practice.md#night-theme){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -145,9 +167,14 @@ And the night order form, scrolled down. The buttons, borders, and legends all f
 
 ### Independent practice (in your practice materials)
 
-{{picture 13-150-0 | Independent practice (in your practice materials). Style the timetable; Chapter 11's study timetable: collapsed borders, a dark header row, light row headings, and the rowspan cell highlighted with an attribute selector. A theme for the club site; Chapter 11's three-page club site: one shared stylesheet built on three custom properties, with a coloured header and a; centred white main card.}}
+| Practice | What to build |
+| --- | --- |
+| **A: Style the timetable** | Chapter 11’s study timetable: collapsed borders, a dark header row, light row headings, and the rowspan cell highlighted with an attribute selector. |
+| **B: A theme for the club site** | Chapter 11’s three-page club site: one shared stylesheet built on three custom properties, with a coloured header and a centred white main card. |
 
 And two independent exercises, described in full in the practice materials, with solutions. Practice A: style Chapter 11’s study timetable, with collapsed borders, a dark header row, and light row headings. Highlight the cell that spans two rows, using the attribute selector `td[rowspan]`, which matches any td that has a rowspan attribute. Practice B: give Chapter 11’s garden club site a shared stylesheet, built on three custom properties: a leaf green, a pale green, and a soil brown.
+
+[Write A here and check it](practice.md#style-timetable){ .btn }
 
 ### Practice A: what a solution looks like
 
@@ -201,7 +228,11 @@ The real screenshot. The heading is black, not red: the browser computed RGB zer
 
 ### The developer tools for CSS
 
-{{picture 13-158-0 | The developer tools for CSS. right-click an element > Inspect: it's selected in the Elements; Inspect panel; every rule that matches, strongest first; losers are crossed out; invalid properties and values are struck through with a warning; Warnings icon; Edit live click any value to change it, or tick a box to switch it off; Computed tab the final values, like the ones read back in this chapter}}
+1. **Inspect:** right-click an element, then Inspect. It’s selected in the Elements panel.
+2. **Styles pane:** every rule that matches, strongest first; losers are crossed out.
+3. **Warnings:** invalid properties and values are struck through with a warning icon.
+4. **Edit live:** click any value to change it, or tick a box to switch it off.
+5. **Computed tab:** the final values, like the ones read back in this chapter.
 
 The browser’s developer tools are the most important CSS debugging tool. This screen describes Chrome and Edge; Firefox is very similar. Right-click any element and choose Inspect. It’s selected in the Elements panel. The Styles pane lists every rule that matches it, with the strongest first. Declarations that lost to a stronger rule are crossed out. That’s how you see specificity at work. Invalid properties and values, like colour or 24 space p x, are crossed out too, with a small warning icon.
 
@@ -221,6 +252,8 @@ And stylelint finds both, for real: an unknown property colour on line 2, and an
 
 Your turn to debug. The HTML is a div with class card, all in lowercase, containing an h2 with class title, and a price. The card should have a green border, and the title should be large and green. But the card has no border, and the title is small and black. Find the two mistakes.
 
+[Repair it here and check it](practice.md#fix-css){ .btn }
+
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
 {{code 13/FixMeCss/style.css 1-16}}
@@ -239,7 +272,8 @@ And the fixed version, with `.card` in lowercase and the semicolon back. The rea
 
 ### Two tricks for testing CSS changes
 
-{{picture 13-163-0 | Two tricks for testing CSS changes. Commentit out wrap in to switch it off, then refresh; temporarily add outline: 2px solid red; to see where a box; Make it obvious really is}}
+- **Comment it out:** wrap a rule in `/* … */` to switch it off, then refresh.
+- **Make it obvious:** temporarily add `outline: 2px solid red;` to see where a box really is.
 
 Two simple tricks help when you’re unsure what a rule is doing. Comment it out: wrap the rule in `/*` and `*/`, save, and refresh. If nothing changes, the rule wasn’t doing anything, and you’ve learned something. In VS Code, Control and `/comments` out the selected lines. And make it obvious: temporarily add outline two pixels solid red to an element. Unlike a border, an outline doesn’t change the element’s size, so it shows exactly where the box is, without moving anything. It’s the CSS version of the print statements you used in C#. Just remember to remove it afterwards.
 
@@ -247,13 +281,25 @@ Two simple tricks help when you’re unsure what a rule is doing. Comment it out
 
 ### Common mistakes, and how to spot them
 
-{{picture 13-164-0 | Common mistakes, and how to spot them. Mistake What you see Fix; Wrong path in <link href> The page has no styles at all Check the path and its case; Misspelled property or value That one style is ignored stylelint; VS Code's wavy lines Space before a unit: 24 px The size is ignored 24px; Forgotten or The next rules break too Check the line above; A rule that never wins Your change does nothing Styles pane: is it crossed out? Removing focus outlines Keyboard users get lost Replace them, never just remove; Low contrast colours Hard to read}}
+| Mistake | What you see | Fix |
+| --- | --- | --- |
+| Wrong path in `<link href>` | The page has no styles at all | Check the path and its case |
+| Misspelled property or value | That one style is ignored | stylelint; VS Code’s wavy lines |
+| Space before a unit: `24 px` | The size is ignored | `24px` |
+| Forgotten `;` or `}` | The next rules break too | Check the line above |
+| A rule that never wins | Your change does nothing | Styles pane: is it crossed out? |
+| Removing focus outlines | Keyboard users get lost | Replace them, never just remove |
+| Low contrast colours | Hard to read | 4.5 : 1 or more |
 
 Here are the common mistakes, in one place. A wrong path in the link’s href: the page has no styles at all. A misspelled property or value: that one style is silently ignored. A space between a number and its unit. A forgotten semicolon or closing brace: the following declarations or rules break too, so look at the line above the one that fails. A rule that never wins, because a more specific rule overrides it. Check whether it’s crossed out in the Styles pane. Removing focus outlines because they look untidy: keyboard users can no longer see where they are. Restyle them instead. And low contrast colours, which are hard for many people to read.
 
 ### Debugging CSS: a routine
 
-{{picture 13-165-0 | Debugging CSS: a routine. Does the file load? nothing styled at all > check the link's href (LinkChecker); Is the CSS valid? run stylelint; look for wavy lines in VS Code; Inspect the element: is your rule in the Styles; Does the selector match? pane? Does the rule win? crossed out > more specific rule wins; Change one thing it live in the Styles pane, then copy it into your file}}
+1. **Does the file load?** If nothing is styled at all, check the link’s href (LinkChecker).
+2. **Is the CSS valid?** Run stylelint; look for wavy lines in VS Code.
+3. **Does the selector match?** Inspect the element: is your rule in the Styles pane?
+4. **Does the rule win?** If it’s crossed out, a more specific rule wins.
+5. **Change one thing:** try it live in the Styles pane, then copy it into your file.
 
 Here’s a debugging routine for CSS, in the order that finds problems fastest. First: does the file load at all? If nothing is styled, check the link’s href, with the LinkChecker or the Network panel. Second: is the CSS valid? Run stylelint, and look for wavy lines. Third: does the selector match the element? Inspect it. If your rule isn’t in the Styles pane at all, the selector is wrong, like `.card` with a capital C. Fourth: does the rule win?
 
@@ -261,7 +307,13 @@ If it’s crossed out, a more specific rule is beating it, like in the grid area
 
 ### CSS and accessibility: a checklist
 
-{{picture 13-166-0 | CSS and accessibility: a checklist. Contrast 1for normal text, 3 1 for large text; Focus every link and control shows clearly where the keyboard is; Text size rem, so text grows when people choose bigger text; Not colour alone underlines on links in text; words on badges; Order the visual order matches the HTML order, so Tab makes sense}}
+| What to check | The rule |
+| --- | --- |
+| Contrast | 4.5 : 1 for normal text, 3 : 1 for large text |
+| Focus | Every link and control shows clearly where the keyboard is |
+| Text size | rem, so text grows when people choose bigger text |
+| Not colour alone | Underlines on links in text; words on badges |
+| Order | The visual order matches the HTML order, so Tab makes sense |
 
 CSS can make a page much easier to use, or much harder. Here’s a short accessibility checklist for every stylesheet. Contrast: at least 4.5 to one for normal text, and three to one for large text. Focus: every link and control must show clearly where the keyboard focus is. Text size: use rem, so text grows when people choose a bigger default size. Not colour alone: keep underlines on links inside paragraphs, and words on badges.
 
@@ -269,6 +321,11 @@ The case study removes underlines only in the nav, where it’s obvious they’r
 
 ### Before you call a stylesheet finished
 
-{{picture 13-167-0 | Before you call a stylesheet finished. stylelint no problems; Every page open each one; no page left unstyled (check the link paths) Keyboard Tab through: is the focus always visible? Narrow window make the window narrow: does anything overflow? Zoom zoom to 200% with Ctrl and is everything still usable? Contrast check your main colour pairs}}
+1. **stylelint:** no problems.
+2. **Every page:** open each one; no page left unstyled (check the link paths).
+3. **Keyboard:** Tab through: is the focus always visible?
+4. **Narrow window:** make the window narrow: does anything overflow?
+5. **Zoom:** zoom to 200% with Ctrl and +: is everything still usable?
+6. **Contrast:** check your main colour pairs.
 
 And a checklist to run before you call any stylesheet finished. It takes about five minutes. Stylelint reports no problems. Open every page, and make sure none has lost its styles because of a wrong link path. Tab through each page with the keyboard, and check that the focus is always visible. Make the browser window narrow, and check that nothing overflows, like the long password did. Zoom to 200%, with Control and the plus key, and check that everything is still usable. Many people browse zoomed in. And check the contrast of your main colour pairs.

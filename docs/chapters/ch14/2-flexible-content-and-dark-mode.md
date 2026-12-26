@@ -9,7 +9,12 @@ lesson: 2
 
 ### Flexible sizes: let things shrink
 
-{{picture 14-019-0 | Flexible sizes: let things shrink. an image or box can shrink, but never grows past its; max-width: 100% container; %,frandflex sizes that are shares of the space, not fixed numbers; rem sizes that follow the user's chosen font size; width: 900px on a 390px screen means sideways; Avoid fixed widths scrolling}}
+| Tool | What it does |
+| --- | --- |
+| `max-width: 100%` | An image or box can shrink, but never grows past its container |
+| %, fr and flex | Sizes that are shares of the space, not fixed numbers |
+| rem for text | Sizes that follow the user’s chosen font size |
+| Avoid fixed widths | `width: 900px` on a 390px screen means sideways scrolling |
 
 Media queries change the layout at breakpoints. But between breakpoints, the content itself must be flexible. Here are the tools, most of which you met in Chapter 13. Max width a hundred percent. An image with this rule can shrink to fit its container, but never grows bigger than its natural size. Sunny Café’s stylesheet already has this rule for images. Percentages, grid’s f r unit, and flex: sizes that are a share of the available space, not a fixed number of pixels. Rem for font sizes.
 
@@ -41,7 +46,11 @@ And on the desktop viewport, a thousand pixels wide, with a device pixel ratio o
 
 ### Media queries can ask about the person, not just the screen
 
-{{picture 14-023-0 | Media queries can ask about the person, not just the screen. prefers-color-scheme prefers-reduced-motion; reduce: the person asked for less animation, often because movement makes them feel unwell; light or dark: the person chose dark mode in their device's settings; And more; hover (is there a mouse?), orientation, print, prefers-contrast}}
+| Setting | What it tells you |
+| --- | --- |
+| `prefers-color-scheme` | Light or dark: the person chose dark mode in their device’s settings |
+| `prefers-reduced-motion` | reduce: the person asked for less animation, often because movement makes them feel unwell |
+| And more | hover (is there a mouse?), orientation, print, `prefers-contrast` |
 
 So far, every media query asked about the width of the screen. But media queries can also ask about settings that the person chose on their own device. These are called user preference media features. Prefers color scheme. Phones, tablets, and computers all have a dark mode setting. Many people switch it on, because it’s easier on the eyes at night, or because bright screens are painful for them. This feature tells your page which one they chose: light, or dark. Prefers reduced motion.
 
@@ -79,7 +88,13 @@ The button still changes size on hover, so it still responds, but instantly, wit
 
 ### User preferences at a glance
 
-{{picture 14-029-0 | User preferences at a glance. Media query True when... (prefers-color-scheme: dark) the device is in dark mode; (prefers-reduced-motion: reduce); the person asked for less motion; the main pointer can't hover; (hover: none) (a finger); the screen is wider than it is; (orientation: landscape) tall; print the page is being printed; Typical change; dark background, light text; remove transitions and animations; don't hide things until hover; rarely needed: prefer widths; hide the navigation, black text}}
+| Media query | True when… | Typical change |
+| --- | --- | --- |
+| `(prefers-color-scheme: dark)` | the device is in dark mode | dark background, light text |
+| `(prefers-reduced-motion: reduce)` | the person asked for less motion | remove transitions and animations |
+| `(hover: none)` | the main pointer can’t hover (a finger) | don’t hide things until hover |
+| `(orientation: landscape)` | the screen is wider than it is tall | rarely needed: prefer widths |
+| `print` | the page is being printed | hide the navigation, black text |
 
 Here’s a summary of the user preference media queries. You’ll use the first two in almost every site. Hover none is useful when something only appears when you hover with a mouse. On a phone, there’s no hover, so that content would be impossible to reach. The safest design never hides important things behind hover in the first place. Orientation exists, but width-based media queries usually handle it for you, because turning a phone sideways makes the viewport wider.
 

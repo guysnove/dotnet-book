@@ -9,7 +9,11 @@ lesson: 7
 
 ### Debugging JavaScript in the browser
 
-{{picture 15-125-0 | Debugging JavaScript in the browser. read red errors first: type, message, file and line (click the line to; Console jump there); console.log print values to see what your code really has; open your file, click a line number to set a breakpoint, then; Sources panel use the page; the page pauses; hover over variables, step over lines, like; Step and inspect in Chapter 10; Elements panel see the live DOM, and which classes were really added}}
+1. **Console:** read red errors first: type, message, file and line (click the line to jump there).
+2. **console.log:** print values to see what your code really has.
+3. **Sources panel:** open your file, click a line number to set a breakpoint, then use the page.
+4. **Step and inspect:** the page pauses; hover over variables, step over lines, like in Chapter 10.
+5. **Elements panel:** see the live DOM, and which classes were really added.
 
 When a page doesn’t work, here’s how to investigate in the browser’s developer tools. First, the console. Read any red error: its type, its message, and the file and line number. Click the file name, and the tools jump to that line. Second, `console.log`. Print the values your code is really working with. Is that number really a number, or the text 2.2? Log it, and see. Third, the Sources panel, which is a real debugger, like the one you used in Chapter 10. Find your script, and click a line number to set a breakpoint.
 
@@ -43,13 +47,23 @@ Look back at the scripts in this chapter, and you’ll notice they all have the 
 
 ### Habits that prevent bugs
 
-{{picture 15-129-0 | Habits that prevent bugs. const first let only when a value must change; never var; and Number() for anything read from the page; textContent any text that came from a person or a server; Real HTML buttons, labels and forms first; JavaScript improves them; boxes, zero, very long text, no network; Console keep the developer tools open while you build}}
+| Habit | Why, or how |
+| --- | --- |
+| const first | let only when a value must change; never var |
+| `===` always | and Number() for anything read from the page |
+| textContent | for any text that came from a person or a server |
+| Real HTML | buttons, labels and forms first; JavaScript improves them |
+| Test the odd cases | empty boxes, zero, very long text, no network |
+| Console open | keep the developer tools open while you build |
 
 And here are the habits that would have prevented every bug in this chapter. Const first, let when needed, and never var. `===` always, and Number for anything read from the page. Text content for any text from a person or a server. Real HTML first: buttons, labels, and forms. JavaScript improves them, but doesn’t replace them. Test the odd cases: empty boxes, zero, very long text, and no network. And keep the developer tools open while you build, so you see every error the moment it happens.
 
 ### Learning more: reading MDN
 
-{{picture 15-130-0 | Learning more: reading MDN. Search type mdn the name, e.g. "mdn array filter" or mdn keydown; Syntax how to write it, and what each parameter means; Examples small, runnable examples: try them in the console; a table at the bottom: which browsers, from; Browser compatibilit which version}}
+1. **Search:** type “mdn” and the name, for example “mdn array filter” or “mdn keydown”.
+2. **Syntax:** how to write it, and what each parameter means.
+3. **Examples:** small, runnable examples. Try them in the console.
+4. **Browser compatibility:** a table at the bottom: which browsers, from which version.
 
 No one remembers every method. Professional developers look things up constantly, and the best reference for the web is MDN, the Mozilla Developer Network, which you’ve used for HTML and CSS. Search for mdn, followed by what you need: mdn array filter, or mdn keydown. Putting mdn first avoids lower quality sites. Each page starts with the syntax: how to write it, and what each parameter means. Then examples, which you can copy into the console and change.
 

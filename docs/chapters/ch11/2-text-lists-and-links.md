@@ -87,15 +87,15 @@ Ol is an ordered list, for steps that must happen in order. The browser numbers 
 
 And dl is a description list, for terms and their descriptions, like a glossary. Dt is the term. Dd is its description.
 
+The real screenshot. The shopping list has bullet points. The opening-up steps are numbered one, two, three. And the nested list under put out the cakes is indented, with a different bullet, an empty circle. The description list shows each term, with its description indented underneath. Remember the TaskFlow tasks from Chapter 10? On a web page, a list of tasks could be a ul, with one li per task. Or, because each task has several columns of data, a table, which you’ll see shortly.
+
 ### Practice: predict the page
 
 {{code 11/Predict/index.html 7-22}}
 
-The real screenshot. The shopping list has bullet points. The opening-up steps are numbered one, two, three. And the nested list under put out the cakes is indented, with a different bullet, an empty circle. The description list shows each term, with its description indented underneath. Remember the TaskFlow tasks from Chapter 10? On a web page, a list of tasks could be a ul, with one li per task. Or, because each task has several columns of data, a table, which you’ll see shortly.
-
-{{code 11/Predict/index.html 7-22}}
-
 A quick prediction, to check what you’ve learned. How will this page look? Think about the numbering, the nesting, and the spaces in the last paragraph.
+
+{{ask ch11-predict}}
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -141,7 +141,13 @@ And here’s the team page, really open in the browser, after following the link
 
 ### Reading relative paths
 
-{{picture 11-030-0 | Reading relative paths. team.html; about-pages/team.html; ../index.html; /index.html; #hours; From Links/index.html, it means... team.html in the same folder; into the about-pages folder, then team.html; up one folder, then index.html; from the root of the website (on a server); the element with id="hours" on this page}}
+| href | From Links/index.html, it means… |
+| --- | --- |
+| `team.html` | team.html in the same folder |
+| `about-pages/team.html` | into the about-pages folder, then team.html |
+| `../index.html` | up one folder, then index.html |
+| `/index.html` | from the root of the website (on a server) |
+| `#hours` | the element with `id="hours"` on this page |
 
 Relative paths confuse everyone at first. Here’s how to read them. A file name on its own means: in the same folder as this page. A folder name, a slash, and a file: go into that folder first. Dot dot `/`: go up one folder first. You can repeat it: dot dot `/dot` dot `/` goes up two. A path starting with a single /means: from the root, the top folder of the website. That’s very useful on a real web server, as you’ll see with ASP.NET Core.
 
@@ -149,7 +155,12 @@ But on your own disk it means the top of the whole drive, which is why our pages
 
 ### Good link text, and not-so-good
 
-{{picture 11-031-0 | Good link text, and not-so-good. Not so good Better click here for our menu See our menu Read more Read more about our lemon tart; https://developer.mozilla.org/en-US/docs/Web/HTML MDN's HTML guide; Download (PDF) Download the menu (PDF, 120 KB)}}
+| Not so good | Better |
+| --- | --- |
+| Click here for our menu | See our menu |
+| Read more | Read more about our lemon tart |
+| https://developer.mozilla.org/en-US/docs/Web/HTML | MDN’s HTML guide |
+| Download (PDF) | Download the menu (PDF, 120 KB) |
 
 Here are a few examples of link text, and how to improve them. Click here, for our menu. The link is the words click here, which say nothing. Better: put the link on the words see our menu. Read more. More about what? Five read more links on one page all sound the same. Say what you’ll read about. A long raw web address as the link text is hard to read, and a screen reader will spell out all of it. Use a name instead.
 

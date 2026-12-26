@@ -25,7 +25,14 @@ The real screenshot. A pale banner with a red border, a red heading, and a red b
 
 ### The case study’s colour variables
 
-{{picture 13-097-0 | The case study’s colour variables. Variable; --brand; --on-brand; --cream; --paper; --text; --muted; Day; #fff8ee; #2b2b2b; #6d6458; Night; #e0a43a; #1d1b26; #1d1b26; #2a2836; #ece8e1; Used for; header, headings, links, buttons; text on the brand colour; page background; the main content card; normal text; captions, small print}}
+| Variable | Day | Night | Used for |
+| --- | --- | --- | --- |
+| `--brand` | #b5462b | #e0a43a | header, headings, links, buttons |
+| `--on-brand` | #ffffff | #1d1b26 | text on the brand colour |
+| `--cream` | #fff8ee | #1d1b26 | page background |
+| `--paper` | #ffffff | #2a2836 | the main content card |
+| `--text` | #2b2b2b | #ece8e1 | normal text |
+| `--muted` | #6d6458 | #b3ac9f | captions, small print |
 
 Here’s a preview of the variables you’ll see in the case study, with their day and night values. Brand, the main colour: red by day, gold by night. On brand: the colour of text placed on the brand colour. White on red, but dark on gold. Cream and paper: the page background, and the content card. And text and muted: normal text, and quieter text for captions. Notice the names describe each colour’s job, not the colour itself. That’s what makes a theme possible: by night, cream isn’t cream at all, but the name still says where it’s used. Some teams prefer names like page background for exactly that reason.
 
@@ -75,7 +82,14 @@ The real screenshot: a clear caption, a red header row, comfortable padding, zeb
 
 ### Organising a stylesheet
 
-{{picture 13-107-0 | Organising a stylesheet. Habit Why; Variables first, then general rules, then parts General rules are easy to override later; Comment each section 5. Tables makes things easy to find Mostly classes, few ids Keeps specificity low and predictable Name classes by meaning .price, not .green-bold; One property per line Easier to read, and to compare changes; Run stylelint Catches typos and invalid values}}
+| Habit | Why |
+| --- | --- |
+| Variables first, then general rules, then parts | General rules are easy to override later |
+| Comment each section | `/* 5. Tables */` makes things easy to find |
+| Mostly classes, few ids | Keeps specificity low and predictable |
+| Name classes by meaning | `.price`, not `.green-bold` |
+| One property per line | Easier to read, and to compare changes |
+| Run stylelint | Catches typos and invalid values |
 
 Before the exercises, some habits for organising a stylesheet. You’ll see all of them in the case study. Put variables first, then general rules, like body and links, then the rules for specific parts of the page. Comment each section, so you can find things. Use mostly classes, and few ids, to keep specificity low and predictable. Name classes by what they mean, not how they look. `.price` still makes sense when the price turns blue. Dot green bold doesn’t. Write one property per line. And run stylelint before you call anything finished.
 
@@ -83,9 +97,15 @@ Before the exercises, some habits for organising a stylesheet. You’ll see all 
 
 ### Exercise 1: style your About me page
 
-{{picture 13-108-0 | Exercise 1: style your About me page. Link it copy Chapter 11's About me page, and link a new style.css; A readable column body: max-width 640px, centred with margin auto, line-height 1.6 Fonts a serif font for text, a sans-serif font for headings; one accent colour for headings and links; a different one for; Colour strong; Focus a:hover and a:focus with a light background}}
+1. **Link it:** copy Chapter 11’s About me page, and link a new style.css.
+2. **A readable column:** body with max-width 640px, centred with margin auto, line-height 1.6.
+3. **Fonts:** a serif font for text, a sans-serif font for headings.
+4. **Colour:** one accent colour for headings and links; a different one for strong.
+5. **Focus:** `a:hover` and `a:focus` with a light background.
 
 Guided exercise one: style your About me page from Chapter 11. Copy it into a new folder, and add a link to a new `style.css` file. Make the text a readable column: a max width of 640 pixels on the body, centred with margin auto, and a line height of 1.6. Very long lines are tiring to read. Use a serif font for the text, and a sans-serif font for the headings. Pick one accent colour for the headings and links, and a different one for strong text. And give links a light background on hover and on focus, so keyboard users see it too.
+
+[Write it here and check it](practice.md#style-about){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -117,9 +137,14 @@ And after. A calm centred column, blue sans-serif headings with a line under the
 
 ### Exercise 2: style the recipe as a card
 
-{{picture 13-114-0 | Exercise 2: style the recipe as a card. a centred column, 720px at most, on a warm background; float it to the right, with rounded corners, a white border and a shadow; a coloured bar on the left of each h2 (border-left); white rounded panels, with more line spacing}}
+1. **Page:** a centred column, 720px at most, on a warm background.
+2. **Picture:** float it to the right, with rounded corners, a white border and a shadow.
+3. **Headings:** a coloured bar on the left of each h2 (`border-left`).
+4. **Lists:** white rounded panels, with more line spacing.
 
 Guided exercise two: style the recipe page from Chapter 11. A centred column, at most 720 pixels, on a warm background. Float the picture to the right, so the text flows around it, with rounded corners, a white border, and a soft shadow. Float is an older layout tool, but it’s still the right one for letting text wrap around a picture. Give each h2 a coloured bar on its left, with border left. And make both lists white, rounded panels.
+
+[Write it here and check it](practice.md#style-recipe){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -157,9 +182,14 @@ The real screenshot. The big picture shrank to fit the dashed frame: the browser
 
 ### Exercise 3: style TaskFlow’s task list
 
-{{picture 13-121-0 | Exercise 3: style TaskFlow’s task list. flexbox: TaskFlow on the left, the nav on the right, on a dark blue; collapsed borders, padding, a line under each row, a light header row; style mark as a red badge instead of yellow highlighter; small and grey}}
+1. **Header bar:** flexbox, with TaskFlow on the left, the nav on the right, on a dark blue.
+2. **Table:** collapsed borders, padding, a line under each row, a light header row.
+3. **Overdue:** style mark as a red badge instead of yellow highlighter.
+4. **Footer:** small and grey.
 
 Guided exercise three: style TaskFlow’s task list page from Chapter 11. A dark blue header bar, with flexbox: TaskFlow on the left, the nav on the right. A clean table: collapsed borders, padding, a line under each row, and a light header row. The overdue dates use the mark element. Restyle it as a red badge, instead of the yellow highlighter. And a small, grey footer.
+
+[Write it here and check it](practice.md#style-tasks){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

@@ -35,10 +35,10 @@
     $$(".exercise").forEach(box => {
       const d = JSON.parse($("script", box).textContent), id = box.dataset.id, files = { ...d.start }, names = Object.keys(files), title = $("h4", box), badge = el("span", "solved", "solved"), byCall = d.tests.some(t => t.add || t.main); let shown = 0, busy = false;
       const keep = v => { const s = store.get("work", {}); if (v) s[id] = names.length > 1 ? { ...files } : files["Program.cs"]; else delete s[id]; store.set("work", s); res.replaceChildren(); };
-      const L = csLab(files, names[0], { runText: "Run it", resetText: "Start again", onText: () => keep(true), onReset: () => keep(false) });
+      const opts = { runText: "Run it", resetText: "Start again", onText: () => keep(true), onReset: () => keep(false) }, page = names.find(f => /\.html$/.test(f)), L = d.web ? LAB.webLab(files, names[0], d.root ? `${base}web/${d.root}/` : base, opts) : csLab(files, names[0], opts);
       const saved = store.get("work", {})[id]; if (saved) { Object.assign(files, typeof saved === "string" ? { "Program.cs": saved } : saved); L.ed.show(names[0]); }
       const mark = () => { if (store.get("solved", {})[id]) title.append(" ", badge); }; mark();
-      const model = async () => { const all = d.model || (await (await fetch(`${base}run/${d.solution}.json`)).json()).files; return (d.model ? Object.keys(all) : ["Program.cs"]).map(f => { const fig = el("figure", "code model"), pre = el("pre"), c = el("code"); c.innerHTML = LAB.paint(all[f].trimEnd(), "cs").split("\n").map((l, i) => `<span class="l" data-n="${i + 1}">${l}\n</span>`).join(""); pre.tabIndex = 0; pre.append(c); if (names.length > 1) { const h = el("figcaption"); h.append(el("span", "path", f)); fig.append(h); } fig.append(pre); return fig; }); };
+      const model = async () => { const all = d.model || (await (await fetch(`${base}run/${d.solution}.json`)).json()).files; return (d.model ? Object.keys(all).filter(f => !d.web || all[f] !== d.start[f]) : ["Program.cs"]).map(f => { const fig = el("figure", "code model"), pre = el("pre"), c = el("code"); c.innerHTML = LAB.paint(all[f].trimEnd(), f.split(".").pop()).split("\n").map((l, i) => `<span class="l" data-n="${i + 1}">${l}\n</span>`).join(""); pre.tabIndex = 0; pre.append(c); if (names.length > 1) { const h = el("figcaption"); h.append(el("span", "path", f)); fig.append(h); } fig.append(pre); return fig; }); };
       const res = el("div", "result"), hints = el("div", "hints"), check = btn("Check my answer", go, "main"), hint = btn("Give me a hint", () => { const p = el("p"); p.innerHTML = `<strong>Hint ${shown + 1}.</strong> ` + d.hints[shown++]; hints.append(p); if (shown >= d.hints.length) hint.disabled = true; }, "alt"), answer = btn("Show one answer", async () => { if ($(".model", box)) { $$(".model", box).forEach(x => x.remove()); answer.textContent = "Show one answer"; return; } answer.disabled = true; try { box.append(...await model()); answer.textContent = "Hide the answer"; } finally { answer.disabled = false; } }, "alt");
       L.bar.prepend(check); $$("button", L.bar).forEach(b => { if (b.textContent === "Run it") b.classList.add("alt"); }); const more = el("div", "bar"); more.append(hint, answer); L.bar.after(res); res.setAttribute("aria-live", "polite"); L.lab.append(more, hints); box.append(L.lab);
       const label = t => t.label || t.type.join(", ");
@@ -53,8 +53,18 @@
         const ok = !note && (t.has || []).every(w => hasWord(out, w)) && !(t.not || []).some(w => hasWord(out, w)) && (t.num || []).every(x => near(ns, x)) && !(t.nonum || []).some(x => near(ns, x)) && (!t.seq || run(ns, t.seq)) && (!t.lines || t.lines.join("\n") === ls.join("\n")) && !(ls.length < (t.minlines || 0)) && !(ls.length > (t.maxlines || 1e9)) && (!t.rx || is(t.rx, out)) && (!t.rxall || is(t.rxall, plain(all))) && (!t.code || is(t.code, code));
         return { t, ok, out, note, early };
       }
+      function report(rows) {
+        const good = rows.filter(r => r.ok).length, all = d.tests.length, done = good === all, head = el("p", "score " + (done ? "ok" : "bad"), done ? (all > 1 ? `All ${all} tests pass. Well done!` : "It works. Well done!") : good ? `${good} of ${all} tests pass. You are getting there.` : all > 1 ? "No test passes yet. Look at the first one." : "Not right yet.");
+        const wrap = el("div", "tbl"), tb = el("table"), h = el("tr"); [d.tests.some(t => t.type) ? "You type" : "Test", d.web ? "A correct page" : "A correct program", d.web ? "Yours" : byCall ? "Yours gives" : "Yours printed", "Result"].forEach(x => h.append(el("th", "", x))); tb.append(h);
+        rows.forEach(r => { const tr = el("tr", r.ok ? "ok" : "bad"); tr.append(el("td", "", label(r.t)), el("td", "", r.t.say), el("td", "", r.out ? (r.out.length > 160 ? r.out.slice(0, 160) + "…" : r.out) : "(nothing)"), el("td", "", r.ok ? "✓ Right" : "✗ Not yet")); tb.append(tr); }); wrap.tabIndex = 0; wrap.append(tb); res.replaceChildren(head, wrap);
+        const first = rows.find(r => !r.ok); if (first) { const p = el("p", "tip"), s = el("span"); if (!first.early) s.innerHTML = first.t.hint; p.append(el("strong", "", `About “${label(first.t)}”: `), first.note ? first.note + " " : "", s); res.append(p); }
+        if (done) { const s = store.get("solved", {}); s[id] = 1; store.set("solved", s); mark(); }
+      }
+      async function goWeb() {
+        if (busy) return; busy = true; check.disabled = true; const now = { ...files }, rows = await Promise.all(d.tests.map(async t => { const r = await LAB.testPage(now, d.start, page, d.root ? `${base}web/${d.root}/` : base, t), note = r.slow ? "The page did not answer within 6 seconds. Is there a loop that never ends?" : r.errs.length ? "The browser reports: " + r.errs[0].replace(/\.?$/, ".") : ""; return { t, ok: r.ok, out: r.got || (r.errs.length ? "(an error)" : ""), note }; })); check.disabled = false; busy = false; report(rows);
+      }
       async function go() {
-        if (busy) return; busy = true; check.disabled = true; L.probs.replaceChildren(); L.stepBox.hidden = true; L.ed.mark({}); L.con.replaceChildren(el("span", "hint", "Choose “Run it” to try the program yourself.")); res.replaceChildren(el("p", "small", "Checking. The first time, this downloads the C# compiler (about 10 MB)."));
+        if (d.web) return goWeb(); if (busy) return; busy = true; check.disabled = true; L.probs.replaceChildren(); L.stepBox.hidden = true; L.ed.mark({}); L.con.replaceChildren(el("span", "hint", "Choose “Run it” to try the program yourself.")); res.replaceChildren(el("p", "small", "Checking. The first time, this downloads the C# compiler (about 10 MB)."));
         const rows = [], mine = files["Program.cs"], free = () => { check.disabled = false; busy = false; }; let stop = null;
         try {
           if (byCall) { const r = await runCSharp(d.tests[0].main ? { ...files, "Program.cs": "Console.WriteLine();\n" } : files, "", false, 1), errs = r.problems.filter(p => p.error); if (errs.length) { if (d.tests[0].main && names.length === 2) errs.forEach(p => { p.file = names.find(f => f !== "Program.cs"); }); broken(errs); free(); return; } }
@@ -65,11 +75,7 @@
           }
         } catch (e) { if (/10 seconds/.test(e.message)) { if (rows.length < d.tests.length) rows.push({ t: d.tests[rows.length], ok: false, out: "", note: e.message }); } else stop = e.message; }
         free(); if (stop) { res.replaceChildren(el("p", "", stop)); return; }
-        const good = rows.filter(r => r.ok).length, all = d.tests.length, done = good === all, head = el("p", "score " + (done ? "ok" : "bad"), done ? (all > 1 ? `All ${all} tests pass. Well done!` : "It works. Well done!") : good ? `${good} of ${all} tests pass. You are getting there.` : all > 1 ? "No test passes yet. Look at the first one." : "Not right yet.");
-        const wrap = el("div", "tbl"), tb = el("table"), h = el("tr"); [d.tests.some(t => t.type) ? "You type" : "Test", "A correct program", byCall ? "Yours gives" : "Yours printed", "Result"].forEach(x => h.append(el("th", "", x))); tb.append(h);
-        rows.forEach(r => { const tr = el("tr", r.ok ? "ok" : "bad"); tr.append(el("td", "", label(r.t)), el("td", "", r.t.say), el("td", "", r.out ? (r.out.length > 160 ? r.out.slice(0, 160) + "…" : r.out) : "(nothing)"), el("td", "", r.ok ? "✓ Right" : "✗ Not yet")); tb.append(tr); }); wrap.tabIndex = 0; wrap.append(tb); res.replaceChildren(head, wrap);
-        const first = rows.find(r => !r.ok); if (first) { const p = el("p", "tip"), s = el("span"); if (!first.early) s.innerHTML = first.t.hint; p.append(el("strong", "", `About “${label(first.t)}”: `), first.note ? first.note + " " : "", s); res.append(p); }
-        if (done) { const s = store.get("solved", {}); s[id] = 1; store.set("solved", s); mark(); }
+        report(rows);
       }
     });
   }

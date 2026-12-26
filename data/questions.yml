@@ -109,3 +109,60 @@ ch9-trace:
   - {question: "And `Select(x => x * 10).Max()`?", options: ["12", "120", "400"], right: 1, why: "Every number is multiplied first, and then the biggest is taken."}
 ch10-bug:
   - {question: "Why could the CafeClassesBug bug only be inside `OrderLine`?", options: ["Because OrderLine is the smallest file", "Because Quantity has a private set, so only OrderLine’s code can change it", "Because the debugger only works in OrderLine", "Because records can’t have bugs"], right: 1, why: "Encapsulation limits where a value can change, and so where a bug can be."}
+ch11-predict:
+  - {question: "Which number stands in front of Tea?", options: ["3", "5", "1"], right: 0, why: "Lemon and Carrot are in their own, inner list. So Tea is the third item of the outer list."}
+  - {question: "Which numbers stand in front of Lemon and Carrot?", options: ["3 and 4", "1 and 2", "None"], right: 1, why: "The inner list starts to count again at 1."}
+  - {question: "How does the last paragraph look?", options: ["With all its extra spaces", "On two lines", "On one line, with single spaces"], right: 2, why: "The browser turns many spaces and line breaks into one space."}
+ch11-links:
+  - {question: "Your page is in the folder about-pages. Which href goes to index.html, one folder up?", options: ["`index.html`", "`../index.html`", "`/about-pages/index.html`"], right: 1, why: "Two dots mean one folder up."}
+  - {question: "Which href jumps to the element with `id=\"hours\"` on the same page?", options: ["`hours`", "`.hours`", "`#hours`"], right: 2, why: "The # says: an id on this page."}
+  - {question: "Which link text is the best?", options: ["Click here", "See our menu", "https://sunnycafe.example/menu.html"], right: 1, why: "It makes sense on its own, also for someone who hears only a list of links."}
+  - {question: "A picture is only decoration. What do you write?", options: ["`alt=\"\"`", "No alt at all", "`alt=\"decoration\"`"], right: 0, why: "With an empty alt, a screen reader skips the picture. Without alt, it may read the file name."}
+ch12-method:
+  - {question: "Searches the menu", options: ["GET", "POST"], right: 0, why: "It only reads, and the results page can be bookmarked."}
+  - {question: "Places an order", options: ["GET", "POST"], right: 1, why: "It changes something."}
+  - {question: "Filters tasks by priority", options: ["GET", "POST"], right: 0, why: "It only reads, and a link that you can share is useful."}
+  - {question: "Logs in", options: ["GET", "POST"], right: 1, why: "Private data must stay out of the address."}
+  - {question: "Deletes a task", options: ["GET", "POST"], right: 1, why: "It changes something. A plain link must never delete anything."}
+ch12-sent:
+  - {question: "City, with the value Lisbon", options: ["Sent", "Not sent"], right: 0, why: "It has a name and a value."}
+  - {question: "Nickname, with the value Sunny", options: ["Sent", "Not sent"], right: 1, why: "It has no name."}
+  - {question: "“Send me news”, ticked", options: ["Sent as yes", "Sent as on", "Not sent"], right: 0, why: "A ticked box sends its value."}
+  - {question: "“Send me offers”, not ticked", options: ["Sent as no", "Not sent"], right: 1, why: "A box that isn’t ticked sends nothing at all."}
+  - {question: "Country, which is disabled", options: ["Sent", "Not sent"], right: 1, why: "Disabled controls are never sent."}
+  - {question: "Table, where Terrace is chosen", options: ["Sent as Terrace", "Sent as t2", "Not sent"], right: 1, why: "The value of the option is sent, not its text."}
+  - {question: "Source, which is hidden", options: ["Sent", "Not sent"], right: 0, why: "Hidden means that people don’t see it. It is sent all the same."}
+ch13-match:
+  - {question: "`p`", options: ["All four paragraphs", "Only the special paragraph", "The paragraphs and the list items"], right: 0, why: "An element name selects every element of that kind."}
+  - {question: "`.special`", options: ["Only the special paragraph", "The special paragraph and Hot chocolate", "Only Hot chocolate"], right: 1, why: "Both have the class special."}
+  - {question: "`.drinks .special`", options: ["Only Hot chocolate", "The whole list", "The special paragraph and Hot chocolate"], right: 0, why: "With a space, it means: a special inside a drinks."}
+  - {question: "`p.special`", options: ["Every special inside a paragraph", "Only the special paragraph", "All paragraphs"], right: 1, why: "Without a space, it is one element: a p that has the class itself."}
+  - {question: "`#notice, a`", options: ["Links inside the notice", "Only the notice", "The notice and the link"], right: 2, why: "The comma means: this, and also that."}
+ch13-colours:
+  - {question: "Paragraph One, without a class", options: ["Blue", "Green", "Black"], right: 0, why: "Only `.menu p` matches it."}
+  - {question: "Paragraph Two, with the class special", options: ["Blue", "Green", "Purple"], right: 2, why: "`.menu p` and `p.special` are equally strong, and `p.special` comes later. `.special` alone is weaker."}
+  - {question: "Paragraph Three, with the class special and the id today", options: ["Purple", "Red", "Green"], right: 1, why: "An id is stronger than any number of classes."}
+  - {question: "Paragraph Four, with the style attribute orange", options: ["Purple", "Orange", "Red"], right: 1, why: "A style attribute beats every rule in the stylesheet."}
+ch14-check:
+  - {question: "A phone draws your page 980 pixels wide, and everything is tiny. What is missing?", options: ["A media query", "The viewport line in the head", "A smaller font"], right: 1, why: "Without `<meta name=\"viewport\" …>`, a phone pretends to be a wide screen."}
+  - {question: "Where in the stylesheet do you put a media query?", options: ["Before the normal rules", "After the normal rules", "It makes no difference"], right: 1, why: "Of two equally strong rules, the later one wins. Before the normal rules, it would be overridden."}
+  - {question: "What is the best way to make a button?", options: ["`<div class=\"button\">`", "`<div role=\"button\">`", "`<button type=\"button\">`"], right: 2, why: "A real button works with the keyboard, and screen readers announce it."}
+  - {question: "Someone wants to remove the outline around links, because it looks ugly. What do you say?", options: ["Fine, use `outline: none`", "Replace it by another clear focus style", "Remove it only on phones"], right: 1, why: "Without a visible focus, people who use a keyboard don’t know where they are."}
+  - {question: "The automatic check finds 0 problems. What do you know?", options: ["The page is accessible", "The page has none of the problems that this tool can find", "Nothing at all"], right: 1, why: "A tool can’t tell whether an alt text is right, or whether the Tab order makes sense. Test by hand too."}
+ch15-nan:
+  - {question: "An input box is empty. What is `Number(box.value)`?", options: ["`NaN`", "`0`", "`undefined`", "An error"], right: 1, why: "Empty text becomes 0, and so does a text of spaces. So check for an empty box yourself."}
+  - {question: "How do you test whether `x` is NaN?", options: ["`x === NaN`", "`x == NaN`", "`Number.isNaN(x)`", "`typeof x === \"NaN\"`"], right: 2, why: "NaN is never equal to anything, not even to itself. And `typeof NaN` is “number”."}
+ch15-loop:
+  - {question: "Which loop goes through every item of an array called cakes?", options: ["`for (const cake in cakes)`", "`for (const cake of cakes)`", "`foreach (var cake in cakes)`", "`cakes.loop(cake)`"], right: 1, why: "`of` gives each item. `in` gives the positions, as text. And `foreach` is C#."}
+  - {question: "Which of these values is truthy?", options: ["`0`", "`\"\"`", "`\"0\"`", "`null`"], right: 2, why: "Any text that isn’t empty is truthy, also the text zero. The other three are falsy."}
+ch15-plus:
+  - {question: "What does `console.log(\"3\" + 4 + 5)` print?", options: ["12", "345", "39", "An error"], right: 1, why: "From left to right: the text 3 and 4 give the text 34. Then 5 is added to that text."}
+  - {question: "And `console.log(3 + 4 + \"5\")`?", options: ["345", "12", "75", "An error"], right: 2, why: "3 + 4 are two numbers, so that is 7. Then 7 and the text 5 are joined."}
+  - {question: "`const list = [3, 1, 10, 2]; list.sort();` What is in `list` now?", options: ["`[1, 2, 3, 10]`", "`[10, 3, 2, 1]`", "`[1, 10, 2, 3]`", "An error"], right: 2, why: "Without a function, sort compares texts, and “10” comes before “2”. For numbers, use `list.sort((a, b) => a - b)`."}
+ch15-dom:
+  - {question: "Which finds the element `<p id=\"total\">`?", options: ["`document.querySelector(\"total\")`", "`document.querySelector(\"#total\")`", "`document.querySelector(\".total\")`", "`document.getElement(total)`"], right: 1, why: "querySelector takes a CSS selector: # for an id, and a dot for a class."}
+  - {question: "Your script runs `list.append(item)`, but you see no change and no error. What is most likely?", options: ["`append` doesn’t exist", "The item was created, but it has no text", "The browser needs a refresh", "JavaScript can’t change lists"], right: 1, why: "An empty li was added, and you can’t see it. Look in the Elements panel."}
+ch15-events:
+  - {question: "Ten Add buttons are inside one `ul`. What is the simplest way to handle all their clicks?", options: ["Ten separate functions", "One listener on the `ul`, using `event.target`", "An onclick attribute on each button", "A timer that checks every second"], right: 1, why: "A click bubbles up to the list. `event.target`, with `closest`, says which button it was."}
+ch15-await:
+  - {question: "Why does `await` need the function to be marked async?", options: ["It makes the code faster", "So JavaScript knows that the function can pause and go on later", "async downloads the file", "It doesn’t need it"], right: 1, why: "An async function can pause at every await, while the rest of the page keeps working. It always returns a promise."}

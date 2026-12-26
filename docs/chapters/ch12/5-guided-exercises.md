@@ -9,11 +9,17 @@ lesson: 5
 
 ### Exercise 1: a contact form
 
-{{picture 12-056-0 | Exercise 1: a contact form. Method post, to /echo; Name both required, with the right types and autocomplete; Topic a drop-down: A question, A booking, Feedback Message a required textarea, at most 500 characters Test submit it empty, then filled in, and read FormEcho's output}}
+1. **Method:** post, to `/echo`.
+2. **Name and email:** both required, with the right types and autocomplete.
+3. **Topic:** a drop-down: A question, A booking, Feedback.
+4. **Message:** a required textarea, at most 500 characters.
+5. **Test:** submit it empty, then filled in, and read FormEcho’s output.
 
 Guided exercise one: a contact form. Save it in FormEcho’s wwwroot folder as `contact.html`, so you can open it at `localhost:5080` . It should use the post method, and send to `/echo`. A message is private, so POST is right. A name and an email address, both required, with the right input types, and autocomplete values name and email. A drop-down list for the topic, with three options. A required text area for the message, with a maximum of 500 characters.
 
 Then test it: submit it empty to see the validation, then fill it in and read what FormEcho received. Every control needs a label.
+
+[Write it here and check it](practice.md#contact-form){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -37,9 +43,15 @@ And FormEcho’s real output: four fields, name, email, topic, and message. The 
 
 ### Exercise 2: a registration form
 
-{{picture 12-060-0 | Exercise 2: a registration form. User name; Email; Password; Date of birth; Terms; required, 3 to 20 characters, autocomplete="username"; required, type email; required, at least 8 characters, autocomplete="new-password"; an optional date; a required checkbox: agree to the terms}}
+1. **User name:** required, 3 to 20 characters, `autocomplete="username"`.
+2. **Email:** required, type email.
+3. **Password:** required, at least 8 characters, `autocomplete="new-password"`.
+4. **Date of birth:** an optional date.
+5. **Terms:** a required checkbox: I agree to the terms.
 
 Guided exercise two: a registration form, the kind that every web application has, including TaskFlow, later. A user name, required, from 3 to 20 characters. An email address, required. A password of at least eight characters. `autocomplete="new-password"` tells password managers to suggest a new, strong password. An optional date of birth. And a required checkbox: I agree to the terms. A required checkbox must be ticked before the form can be sent.
+
+[Write it here and check it](practice.md#register-form){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -51,7 +63,12 @@ And the checkbox, with value yes and required. Notice the checkbox comes before 
 
 {{code 12/FormEcho/wwwroot/register.html 19-34}}
 
-{{picture 12-063-1 | Exercise 2: the real checks. Screenshot. What did Chromium's real message, or what was sent; Pressed Please fill out this field. (and the same for email and password) everything empty Left the terms box unticked Please check this box if you want to proceed. Please lengthen this text to 8 characters or more (you are; Typed a 5-character password currently using 5 characters). Filled everything in correctly Sent: username, email, password, birthdate, terms}}
+| What I did | Chromium’s real message, or what was sent |
+| --- | --- |
+| Pressed Create account with everything empty | Please fill out this field. (and the same for email and password) |
+| Left the terms box unticked | Please check this box if you want to proceed. |
+| Typed a 5-character password | Please lengthen this text to 8 characters or more (you are currently using 5 characters). |
+| Filled everything in correctly | Sent: username, email, password, birthdate, terms |
 
 I tested the form in Chromium. Here are the real results. With everything empty: please fill out this field, for each required text field. The unticked terms box: please check this box if you want to proceed. The date of birth had no message, because it’s optional. A five-character password: please lengthen this text to eight characters or more. And with everything correct, all five fields were sent: username, email, password, birthdate, and terms, with the value yes.
 
@@ -61,7 +78,15 @@ One reminder: a minimum length is a start, but the server must check passwords p
 
 ### Useful autocomplete values
 
-{{picture 12-064-0 | Useful autocomplete values. autocomplete= For; name given-name /family-name A full name, first name, last name; email An email address tel A phone number street-address postal-code Parts of an address username A login name; current-password new-password Logging in creating a password; off Don't suggest saved values (use rarely)}}
+| autocomplete= | For |
+| --- | --- |
+| `name` / `given-name` / `family-name` | A full name, first name, last name |
+| `email` | An email address |
+| `tel` | A phone number |
+| `street-address` / `postal-code` | Parts of an address |
+| `username` | A login name |
+| `current-password` / `new-password` | Logging in / creating a password |
+| `off` | Don’t suggest saved values (use rarely) |
 
 The autocomplete attribute is easy to forget, and it makes a big difference, especially on phones. Here are the values you’ll use most. Name, given name, and family name, for names. Email, and tel, for contact details. Street address and postal code, for addresses. Username, for a login name. Current password on a login form, and new password on a sign-up or change-password form. Password managers rely on these two to fill in, or suggest, the right password.
 
@@ -71,11 +96,17 @@ And off, which asks the browser not to suggest saved values. Use it rarely, for 
 
 ### Exercise 3: TaskFlow’s New task form
 
-{{picture 12-065-0 | Exercise 3: TaskFlow’s New task form. Title; Due date; Priority; Notes; Page; required, at most 100 characters, name="Title"; an optional date, name="DueDate"; a drop-down: Low, Medium (selected), High, name="Priority"; a textarea, at most 200 characters, name="Notes"; TaskFlow's header and nav from Chapter 11, and a main}}
+1. **Title:** required, at most 100 characters, `name="Title"`.
+2. **Due date:** an optional date, `name="DueDate"`.
+3. **Priority:** a drop-down: Low, Medium (selected), High, `name="Priority"`.
+4. **Notes:** a textarea, at most 200 characters, `name="Notes"`.
+5. **Page:** TaskFlow’s header and nav from Chapter 11, and a main.
 
 Guided exercise three: the form that TaskFlow users will use to add a task. Look back at Chapter 10’s TaskItem class, because this form should match it. A required title, at most a hundred characters. Give it the name Title, with a capital T. An optional due date, named DueDate. Remember, in TaskItem, the due date was a nullable DateTime. A drop-down for the priority, with Low, Medium, and High, where Medium is selected to begin with, just like TaskItem’s default.
 
 And a notes text area, at most 200 characters, the same rule as Chapter 10’s Notes property. Put it in a page with TaskFlow’s header and nav from Chapter 11.
+
+[Write it here and check it](practice.md#new-task-form){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -101,7 +132,14 @@ And the real output. Title, DueDate, Priority, and Notes. The due date is 2026 d
 
 ### From TaskItem’s properties to form controls
 
-{{picture 12-070-0 | From TaskItem’s properties to form controls. Taskitem property (Ch. 10) Form control; Id (int, never changes) none; Title (string, not blank) text, required DueDate (DateTime?) date, optional Priority select with Low, Medium, High Notes (max 200) textarea, maxlength="200"; IsDone (bool) none here; a checkbox later; Why; The server chooses ids; Must have title; No date is a valid answer; Only enum values are possible; Same rule as the class; New tasks aren't done yet}}
+| TaskItem property (Chapter 10) | Form control | Why |
+| --- | --- | --- |
+| Id (int, never changes) | none | The server chooses ids |
+| Title (string, not blank) | text, required | Must have a title |
+| DueDate (DateTime?) | date, optional | No date is a valid answer |
+| Priority (TaskPriority enum) | select with Low, Medium, High | Only enum values are possible |
+| Notes (max 200) | textarea, `maxlength="200"` | Same rule as the class |
+| IsDone (bool) | none here; a checkbox later | New tasks aren’t done yet |
 
 Here’s how each TaskItem property became a form control. This is exactly the thinking you’ll do for every form in TaskFlow. The Id has no control at all. The server chooses ids, and users should never be able to pick or change them. The Title is a required text box, matching the class’s rule that a title can’t be blank. The DueDate is an optional date, because TaskItem’s due date is nullable. The Priority is a drop-down with exactly the enum’s three values.
 

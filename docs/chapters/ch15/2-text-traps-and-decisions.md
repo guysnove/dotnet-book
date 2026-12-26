@@ -21,7 +21,10 @@ The real output: Hi Ana, one coffee is two euros 20. Six. Coffee in capitals. Le
 
 ### Try it yourself, in the console
 
-{{picture 15-024-0 | Try it yourself, in the console. A picture. The text of the lesson describes it.}}
+1. **Your name:** `const me = "…";` then `me.length`, `me.toUpperCase()`, `me[0]`.
+2. **A sentence:** `` `I have ${2 + 3} cakes` ``. What does the console show?
+3. **Split and join:** `"tea,coffee,cake".split(",").join(" and ")`
+4. **Predict first:** `"5" * 2`, `"5" + 2`, `"five" * 2`. Then press Enter.
 
 Strings are a good place to practise in the browser’s console.
 
@@ -59,29 +62,13 @@ Since every value from a page is text, it’s worth knowing exactly how the conv
 
 {{picture 15-029-0 | Turning text into numbers, carefully. Text in a terminal window. The text of the lesson describes it.}}
 
-{{picture 15-029-1 | Question: An input box is empty. What is Number(box. value)? A) NaN. B) 0). C) undefined. D) An error.}}
-
 The real output. Number of 12 is 12. 12 p x is NaN: Number is strict. But empty text and spaces both become zero! That’s why the café’s first total showed zero euros for an empty quantity box. And one comma five is NaN, because JavaScript always uses a dot for decimals, even where people write a comma. Parse int of 12 p x is 12: it stops at the first non-digit. Parse int of 2.9 is two: it ignores the decimals. `parseFloat` reads 2.5.
 
 Then: is NaN gives true. But `NaN === NaN` is false! NaN is never equal to anything, even itself, so always test with `Number.isNaN`. And the last two lines. Two point 345, `toFixed` two, gave 2.35. But one point 005 gave 1.00, not 1.01, because one point 005 is really stored as slightly less. And `Math.Round` of minus 2.5 is minus two. More reasons to count money in whole cents, where none of this can happen.
 
-### QUICK CHECK - 10F 2
+### Quick check
 
-{{picture 15-030-0 | Question: An input box is empty. What is Number(box. value)? A) NaN. B) 0). C) undefined. D) An error. Note: Empty text (and text of only spaces) converts to 0, so check for empty boxes yourself.}}
-
-Two quick checks on that. First: an input box is empty. What is Number, of the box’s value?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-B. Zero. Empty text converts to zero, as you just saw for real. So check for an empty box yourself, before converting.
-
-</details>
-
-### QUICK CHECK - 2 OF 2
-
-{{picture 15-031-0 | Question: How do you test whether x is NaN? A) x === NaN. B) x == NaN. C) Number.isNaN (x). D) typeof x === "NaN". Note: NaN is never equal to anything, even itself. typeof NaN is "number".}}
-
-Second: how do you test whether a value is NaN? C. `Number.isNaN`. Comparing with `===` is always false, and typeof NaN is, strangely, number.
+{{ask ch15-nan}}
 
 ## Decisions {: data-t="1730" }
 
@@ -121,24 +108,8 @@ The real output. Ana. Undefined, with no crash. Guest. Then the difference: with
 
 Loops, too, will look familiar. Lines 1 to 3: a for loop, exactly like C#’s, but with let instead of int. Lines 5 to 8: for, const cake, of cakes. This is JavaScript’s version of foreach. Be careful with the word: it’s of, not in. JavaScript also has a for in loop, which does something different, and is a common mistake. And lines 10 to 14: a while loop, with `stock--`, as in C#.
 
-### QUICK CHECK - 10F 2
-
-{{picture 15-039-0 | Question: Which loop goes through every item of an array called cakes? A) for (const cake in cakes). B) for (const cake of cakes). C) foreach (var cake in cakes). D) cakes.loop(cake).}}
-
 The real output: cup numbers one, two, three. The three cakes. And the stock going down from two left, to zero left.
 
-{{picture 15-040-0 | Question: Which loop goes through every item of an array called cakes? A) for (const cake in cakes). B) for (const cake of cakes). C) foreach (var cake in cakes). D) cakes.loop(cake). Note: for...of gives each item. for...in gives the indexes (as text). foreach is C#.}}
+### Quick check
 
-Two quick checks before we move on. First: which loop goes through every item of an array called cakes?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-B. For, const cake, of cakes. With in, you’d get the positions, not the cakes. And C is C#.
-
-</details>
-
-### QUICK CHECK - 2 OF 2
-
-{{picture 15-041-0 | Question: Which of these values is truthy? A) 0). B) "" (empty text). C) "O" (the text zero). D) null. Note: Only 0, "", null, undefined, NaN and false are falsy. Any non-empty text is truthy.}}
-
-Second: which of these values is truthy? C. The text zero. It isn’t empty, so it’s truthy, as the real output showed. The number zero, empty text, and null are all falsy.
+{{ask ch15-loop}}

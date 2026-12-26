@@ -1544,3 +1544,1624 @@ library:
     - {label: "Ana returns it", main: "Library l = new(); Book b = new(\"Refactoring\"); l.Add(b);\nl.Borrow(\"Refactoring\", \"Ana\");\nstring m = l.Return(\"Refactoring\");\n§\nConsole.WriteLine($\"{m} The book is with {b.BorrowedBy ?? \"nobody\"}\");", say: "says that Ana returned it, and the book is with nobody", has: [Ana, nobody], hint: "Keep the name before you call `GiveBack()`, because after that it is gone."}
     - {label: "returning a book that wasn’t borrowed", main: "Library l = new(); l.Add(new Book(\"Refactoring\"));\n§\nConsole.WriteLine(\"message: \" + l.Return(\"Refactoring\"));", say: returns a message and does not crash, rx: 'message: \S+', hint: "When the book is available, nobody can return it."}
     - {label: "PrintAll", main: "Library l = new(); l.Add(new Book(\"Refactoring\")); l.Add(new Book(\"Clean Code\"));\nl.Borrow(\"Refactoring\", \"Ana\");\n§\nl.PrintAll();", say: "prints Clean Code first, then Refactoring with Ana", rx: 'Clean Code[^]*Refactoring[^\n]*Ana', hint: "Sort with `OrderBy(b => b.Title)`, and print who has each book on the same line."}
+
+# Chapters 11 to 15: web pages
+about-me:
+  chapter: 11
+  title: An About me page
+  task: "Write a complete page about yourself, or about an invented person. It needs the skeleton, one `h1`, a paragraph with two `strong` words, a `ul` and an `ol` with an `h2` above each, and a link to a useful website."
+  web: true
+  start:
+    index.html: |
+      <!-- Write the whole page here. Start with the doctype. -->
+
+  hints:
+    - "The skeleton is `<!DOCTYPE html>`, then `<html lang=\"en\">` with a `<head>` and a `<body>` inside it. The head needs `<meta charset=\"utf-8\">`, the viewport line and a `<title>`."
+    - "A list with bullets is `<ul>`, and a numbered list is `<ol>`. Both contain `<li>` elements."
+    - "`<a href=\"https://developer.mozilla.org/\">MDN Web Docs</a>` is a link. The words between the tags say where it goes."
+  model: {index.html: "@11/AboutMe/index.html"}
+  tests:
+    - {label: the skeleton, say: "doctype, lang, charset, viewport and title", js: "const miss=[];if(!document.doctype)miss.push('doctype');if(!document.documentElement.lang)miss.push('lang');if(!$('meta[charset]'))miss.push('charset');if(!$('meta[name=viewport]'))miss.push('viewport');if(!document.title.trim())miss.push('title');return [!miss.length, miss.length?'missing: '+miss.join(', '):'all there']", hint: "All of these belong at the top of the page. Only `lang` is an attribute: `<html lang=\"en\">`."}
+    - {label: the main heading, say: one h1 with text, js: "const n=$$('h1').filter(e=>e.textContent.trim()).length;return [n===1, n+' h1']", hint: "A page has one `<h1>`, with your name in it."}
+    - {label: important words, say: two strong elements in a paragraph, js: "const n=$$('p strong').length;return [n>=2, n+' strong']", hint: "Put `<strong>` and `</strong>` around two words inside a `<p>`."}
+    - {label: a list with bullets, say: "a ul with at least 2 items, under an h2", js: "const u=$('ul');if(!u)return [false,'no ul'];const h=before(u,'h2');return [u.querySelectorAll(':scope>li').length>=2&&!!h, u.querySelectorAll(':scope>li').length+' items'+(h?'':', no h2 above it')]", hint: "Write an `<h2>` first, and then the `<ul>` with an `<li>` for each thing."}
+    - {label: a numbered list, say: "an ol with at least 2 items, under an h2", js: "const u=$('ol');if(!u)return [false,'no ol'];const h=before(u,'h2');return [u.querySelectorAll(':scope>li').length>=2&&!!h, u.querySelectorAll(':scope>li').length+' items'+(h?'':', no h2 above it')]", hint: "An `<ol>` works like a `<ul>`, but the browser writes the numbers."}
+    - {label: the link, say: a link to a website with clear words, js: "const a=$$('a').find(a=>/^https?:/.test(a.getAttribute('href')||''));if(!a)return [false,'no link to a website'];const t=a.textContent.trim();return [t.length>2&&!/^(click here|here|link|read more|https?:.*)$/i.test(t), '“'+t+'”']", hint: "The address starts with https:// and the text says where the link goes. “Click here” says nothing."}
+recipe-page:
+  chapter: 11
+  title: A recipe page
+  task: "Write a recipe: an `h1`, the picture `images/cake.png` with good alt text, a paragraph, an “Ingredients” list with bullets and a numbered “Method” list."
+  web: true
+  root: 11/Recipe
+  start:
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>My recipe</title>
+      </head>
+      <body>
+        <!-- Write your recipe here. -->
+
+      </body>
+      </html>
+  hints:
+    - "`<img src=\"images/cake.png\" alt=\"...\">` shows the picture. The alt text describes it for someone who can’t see it."
+    - "The order of the ingredients doesn’t matter, so use `<ul>`. The order of the steps does, so use `<ol>`."
+  model: {index.html: "@11/Recipe/index.html"}
+  tests:
+    - {label: the name of the recipe, say: one h1 with text, js: "const n=$$('h1').filter(e=>e.textContent.trim()).length;return [n===1, n+' h1']", hint: "Start the body with an `<h1>`."}
+    - {label: the picture, say: the cake is shown, js: "const i=$('img');if(!i)return [false,'no img'];await wait(400);return [i.naturalWidth>0, i.naturalWidth?'shown':'not found: '+(i.getAttribute('src')||'no src')]", hint: "The path must be exactly `images/cake.png`: a folder, a slash and the file name."}
+    - {label: the alt text, say: describes the picture, js: "const i=$('img');const t=((i&&i.getAttribute('alt'))||'').trim();return [t.length>=8&&!/^(image|picture|photo|cake\\.png)( of)?( a)?( cake)?$/i.test(t), t?'“'+t+'”':'no alt']", hint: "Describe what is in the picture, for example “A slice of cake with one candle”. The word image alone is not enough."}
+    - {label: Ingredients, say: an h2 and a ul with at least 3 items, js: "const u=$('ul');const h=u&&before(u,'h2');return [!!h&&/ingredient/i.test(h.textContent)&&u.children.length>=3, u?u.children.length+' items'+(h?'':', no h2'):'no ul']", hint: "Write `<h2>Ingredients</h2>`, and then a `<ul>`."}
+    - {label: Method, say: an h2 and an ol with at least 2 steps, js: "const u=$('ol');const h=u&&before(u,'h2');return [!!h&&/method/i.test(h.textContent)&&u.children.length>=2, u?u.children.length+' steps'+(h?'':', no h2'):'no ol']", hint: "Write `<h2>Method</h2>`, and then an `<ol>` with an `<li>` for each step."}
+task-page:
+  chapter: 11
+  title: TaskFlow’s task list as a page
+  task: "Write the page inside the body. A `header` has the `h1` TaskFlow and a `nav` with three links. A `main` has an `h2` and a `table` with a caption, four column headings and four tasks. Mark two overdue dates with `mark`. End with a `footer`."
+  web: true
+  start:
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>TaskFlow — My tasks</title>
+      </head>
+      <body>
+
+        <main>
+          <table border="1">
+            <tr>
+              <td>[ ]</td>
+              <td>Write report</td>
+              <td>High</td>
+              <td>02 Nov (overdue)</td>
+            </tr>
+          </table>
+        </main>
+
+      </body>
+      </html>
+  hints:
+    - "The `header` comes before `main`, and the `footer` comes after it. A link that goes nowhere yet is `<a href=\"#\">Projects</a>`."
+    - "Put `<caption>` first in the table. The headings are one `<tr>` in a `<thead>`, each written as `<th scope=\"col\">Title</th>`."
+    - "`<td><mark>02 Nov (overdue)</mark></td>` highlights a date."
+  model: {index.html: "@11/TaskListPage/index.html"}
+  tests:
+    - {label: the header, say: an h1 and a nav with 3 links, js: "const n=$$('header nav a').length;return [!!$('header h1')&&n===3, ($('header h1')?'h1':'no h1')+', '+n+' links']", hint: "The `nav` is inside the `header`, below the `h1`."}
+    - {label: the caption, say: the table has a caption, js: "const c=$('main table caption');return [!!c&&!!c.textContent.trim(), c?'“'+c.textContent.trim()+'”':'none']", hint: "`<caption>` is the first element inside `<table>`."}
+    - {label: the column headings, say: "4 th elements with scope=\"col\"", js: "const n=$$('table th[scope=col]').length, t=$$('table th').length;return [n===4, n+' of '+t+' with scope']", hint: "Done, Title, Priority and Due are headings, so they are `<th scope=\"col\">` and not `<td>`."}
+    - {label: the tasks, say: 4 rows of 4 cells, js: "const r=$$('table tr').filter(r=>r.querySelector('td'));return [r.length===4&&r.every(x=>x.cells.length===4), r.length+' rows']", hint: "Copy the row, and change the words. Every row has four cells."}
+    - {label: the overdue dates, say: 2 mark elements, js: "const n=$$('td mark').length;return [n===2, n+' mark']", hint: "Only the dates that are too late get a `<mark>`."}
+    - {label: "h2 and footer", say: an h2 in main and a footer with text, js: "const f=$('footer');return [!!$('main h2')&&!!f&&!!f.textContent.trim(), ($('main h2')?'h2':'no h2')+', '+(f?'footer':'no footer')]", hint: "The `h2` says My tasks. The `footer` is outside `main`."}
+specials-page:
+  chapter: 11
+  title: A Specials page
+  task: "Write the `main` part. After an `h2` with an id come jump links to every special. Each special is an `article` with an id and an `h3`. At the end, a link goes back to the top."
+  web: true
+  start:
+    specials.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sunny Café — This week's specials</title>
+      </head>
+      <body>
+        <header>
+          <h1>Sunny Café</h1>
+        </header>
+
+        <main>
+          <h2>This week's specials</h2>
+
+          <article>
+            <h3>Monday: soup and bread</h3>
+            <p>Tomato soup with fresh bread, <strong>€4.50</strong>.</p>
+          </article>
+
+        </main>
+      </body>
+      </html>
+  hints:
+    - "An id gives an element a name: `<article id=\"monday\">`. A link to it is `<a href=\"#monday\">Monday</a>`."
+    - "Give the `h2` an id too, such as `top-of-specials`. Then the last link can go there."
+    - "The description belongs in the head: `<meta name=\"description\" content=\"...\">`."
+  model: {specials.html: "@11/SunnyCafePlus/specials.html"}
+  tests:
+    - {label: the description, say: a meta description with text, js: "const m=$('meta[name=description]');const t=m?(m.content||'').trim():'';return [t.length>10, t?'“'+t+'”':'none']", hint: "Search engines show this text. It goes in the `head`."}
+    - {label: the specials, say: "at least 2 articles, each with an id and an h3", js: "const a=$$('main article'), g=a.filter(x=>x.id&&x.querySelector('h3'));return [g.length>=2&&g.length===a.length&&new Set(a.map(x=>x.id)).size===a.length, a.length+' articles, '+g.length+' complete']", hint: "Copy the article, and give every one its own id."}
+    - {label: the jump links, say: a link at the top to every article, js: "const a=$$('main article');const ok=a.filter(x=>x.id&&$$('a').some(l=>l.getAttribute('href')==='#'+x.id&&(l.compareDocumentPosition(a[0])&4)));return [a.length>=2&&ok.length===a.length, ok.length+' of '+a.length+' linked']", hint: "The links come before the first article. The part after the # must be exactly the id."}
+    - {label: back to the top, say: a link at the end to something above, js: "const a=$$('main article');const last=a[a.length-1];const l=$$('main a[href^=\"#\"]').find(l=>{const t=document.getElementById(l.getAttribute('href').slice(1));return t&&last&&!(last.compareDocumentPosition(l)&2)&&(t.compareDocumentPosition(a[0])&4||t===a[0]&&0)});return [!!l, l?'goes to '+l.getAttribute('href'):'not found']", hint: "The link is in or after the last article, and an element at the top has the id that it names."}
+study-timetable:
+  chapter: 11
+  title: A study timetable
+  task: "Build a table with days across the top and times down the side. One activity must last two time slots, with `rowspan=\"2\"`."
+  web: true
+  start:
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>My study timetable</title>
+      </head>
+      <body>
+        <h1>My study timetable</h1>
+        <table border="1">
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">Monday</th>
+          </tr>
+        </table>
+      </body>
+      </html>
+  hints:
+    - "Each time slot is one row. It starts with `<th scope=\"row\">19:00</th>`, and then has one `<td>` for each day."
+    - "A cell with `rowspan=\"2\"` also fills the place below it. So the next row has one `<td>` less."
+  model: {index.html: "@11/Timetable/index.html"}
+  tests:
+    - {label: the days, say: "at least 3 th elements with scope=\"col\"", js: "const n=$$('th[scope=col]').length;return [n>=3, n+' found']", hint: "Time and two or more days."}
+    - {label: the times, say: "at least 2 th elements with scope=\"row\"", js: "const n=$$('th[scope=row]').length;return [n>=2, n+' found']", hint: "The first cell of each row is a heading too."}
+    - {label: the long activity, say: a td with rowspan 2, js: "const n=$$('td[rowspan=\"2\"]').length;return [n>=1, n+' found']", hint: "`<td rowspan=\"2\">Build my mini site</td>`"}
+    - {label: the shape, say: every row fills the whole width, js: "const t=$('table');const R=[...t.rows];const w=R.map(()=>0);R.forEach((r,i)=>[...r.cells].forEach(c=>{for(let k=0;k<c.rowSpan&&i+k<R.length;k++)w[i+k]+=c.colSpan}));const over=R.some((r,i)=>[...r.cells].some(c=>i+c.rowSpan>R.length));return [R.length>=3&&!over&&new Set(w).size===1, 'cells in each row: '+w.join(', ')+(over?', a rowspan goes below the table':'')]", hint: "Count the cells of each row. A rowspan from the row above counts here as well."}
+fix-page:
+  chapter: 11
+  title: Repair this page
+  task: "This page has three mistakes. Find and repair them. The picture file doesn’t exist, and that is fine: you will see its alt text."
+  web: true
+  start: {index.html: "@11/FixMe/index.html"}
+  hints:
+    - "Only `li` elements may be directly inside a `ul`."
+    - "An `img` needs one more attribute, for people who can’t see the picture."
+    - "Look very closely at the quote marks in the last line."
+  model: {index.html: "@11/FixMeFixed/index.html"}
+  tests:
+    - {label: the list, say: 2 li elements and nothing else in the ul, js: "const c=[...($('ul')||{children:[]}).children];return [c.length===2&&c.every(x=>x.tagName==='LI'), c.map(x=>x.tagName.toLowerCase()).join(', ')]", hint: "A paragraph can’t be a direct child of a list. Sunday is a list item too."}
+    - {label: the picture, say: has an alt text, js: "const i=$('img');const t=((i&&i.getAttribute('alt'))||'').trim();return [t.length>5, t?'“'+t+'”':'no alt']", hint: "Add `alt=\"...\"` and describe the sign."}
+    - {label: the link, say: “Contact us” goes to contact.html, js: "const a=$('a');return [!!a&&a.getAttribute('href')==='contact.html'&&/contact us/i.test(a.textContent), a?'href: '+a.getAttribute('href'):'the browser found no link']", hint: "The value of href starts with a quote mark, but it never ends."}
+contact-form:
+  chapter: 12
+  title: A contact form
+  task: "Build a form that sends to `/echo` with post. The fields are called `name`, `email`, `topic` and `message`. Topic is a drop-down with three options. Name, email and message are required, and a message has at most 500 characters."
+  web: true
+  start:
+    index.html: &form |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>My form</title>
+      </head>
+      <body>
+        <h1>My form</h1>
+        <form>
+
+        </form>
+      </body>
+      </html>
+  hints:
+    - "Every field is a label and a control: `<label for=\"cname\">Name</label> <input type=\"text\" id=\"cname\" name=\"name\" required>`. The for of the label is the id of the control."
+    - "A drop-down is a `<select name=\"topic\">` with `<option value=\"question\">A question</option>` inside it."
+    - "`<textarea name=\"message\" maxlength=\"500\" required></textarea>`. And don’t forget `<button type=\"submit\">`."
+  model: {index.html: "@12/FormEcho/wwwroot/contact.html"}
+  tests:
+    - &post {label: where it is sent, say: post to /echo, js: "const f=$('form');return [f.method==='post'&&f.getAttribute('action')==='/echo', f.method.toUpperCase()+' '+(f.getAttribute('action')||'(no action)')]", hint: "`<form action=\"/echo\" method=\"post\">`"}
+    - {label: the name, say: "required, with autocomplete=\"name\"", js: "const c=ctl('name');return c?[c.required&&c.autocomplete==='name', (c.required?'required':'not required')+', autocomplete: '+(c.autocomplete||'none')]:[false,'no field with name=\"name\"']", hint: "The browser can only fill in the name when you say `autocomplete=\"name\"`."}
+    - {label: the email, say: "required, type email", js: "const c=ctl('email');return c?[c.required&&c.type==='email'&&c.autocomplete==='email', c.type+(c.required?', required':', not required')+', autocomplete: '+(c.autocomplete||'none')]:[false,'no field with name=\"email\"']", hint: "Use `type=\"email\"`, `required` and `autocomplete=\"email\"`."}
+    - {label: the topic, say: a drop-down with 3 options, js: "const c=ctl('topic');return c?[c.tagName==='SELECT'&&c.options.length===3, c.tagName.toLowerCase()+(c.options?', '+c.options.length+' options':'')]:[false,'no field with name=\"topic\"']", hint: "A `<select>` with three `<option>` elements."}
+    - {label: the message, say: "a textarea, required, at most 500 characters", js: "const c=ctl('message');return c?[c.tagName==='TEXTAREA'&&c.required&&c.maxLength===500, c.tagName.toLowerCase()+(c.required?', required':', not required')+', at most '+(c.maxLength>0?c.maxLength:'no limit')]:[false,'no field with name=\"message\"']", hint: "`<textarea name=\"message\" maxlength=\"500\" required></textarea>`"}
+    - &labels {label: the labels, say: every field has its own label, js: "const c=fields();const n=c.filter(x=>x.labels&&[...x.labels].some(l=>l.textContent.trim())).length;return [c.length>1&&n===c.length, n+' of '+c.length+' fields']", hint: "The `for` of the label must be exactly the `id` of the control. It is not the name."}
+    - &button {label: the button, say: a submit button with text, js: "const b=$$('form button, form input[type=submit]').find(b=>b.type==='submit'&&(b.textContent||b.value).trim());return [!!b, b?'“'+(b.textContent||b.value).trim()+'”':'none']", hint: "`<button type=\"submit\">Send message</button>`"}
+register-form:
+  chapter: 12
+  title: A registration form
+  task: "Build a form that sends to `/echo` with post. The fields are `username` (required, 3 to 20 characters), `email` (required), `password` (required, at least 8 characters), `birthdate` (an optional date) and `terms` (a required checkbox)."
+  web: true
+  start: {index.html: *form}
+  hints:
+    - "`minlength=\"3\"` and `maxlength=\"20\"` set the limits of a text."
+    - "`autocomplete=\"username\"` and `autocomplete=\"new-password\"` help password managers."
+    - "A checkbox comes before its label: `<input type=\"checkbox\" id=\"terms\" name=\"terms\" value=\"yes\" required>`."
+  model: {index.html: "@12/FormEcho/wwwroot/register.html"}
+  tests:
+    - *post
+    - {label: the user name, say: "required, 3 to 20 characters", js: "const c=ctl('username');return c?[c.required&&c.minLength===3&&c.maxLength===20&&c.autocomplete==='username', (c.required?'required':'not required')+', '+c.minLength+' to '+c.maxLength+', autocomplete: '+(c.autocomplete||'none')]:[false,'no field with name=\"username\"']", hint: "It needs `required`, `minlength`, `maxlength` and `autocomplete=\"username\"`."}
+    - {label: the email, say: "required, type email", js: "const c=ctl('email');return c?[c.required&&c.type==='email', c.type+(c.required?', required':', not required')]:[false,'no field with name=\"email\"']", hint: "Use `type=\"email\"` and `required`."}
+    - {label: the password, say: "hidden, at least 8 characters, new-password", js: "const c=ctl('password');return c?[c.required&&c.type==='password'&&c.minLength===8&&c.autocomplete==='new-password', c.type+', at least '+(c.minLength>0?c.minLength:'no limit')+', autocomplete: '+(c.autocomplete||'none')]:[false,'no field with name=\"password\"']", hint: "`type=\"password\"` hides the characters. `new-password` lets the browser suggest a strong one."}
+    - {label: the date of birth, say: a date that may stay empty, js: "const c=ctl('birthdate');return c?[c.type==='date'&&!c.required, c.type+(c.required?', required':', optional')]:[false,'no field with name=\"birthdate\"']", hint: "Optional means: no `required`."}
+    - {label: the terms, say: a required checkbox, js: "const c=ctl('terms');return c?[c.type==='checkbox'&&c.required, c.type+(c.required?', required':', not required')]:[false,'no field with name=\"terms\"']", hint: "A checkbox with `required` must be ticked."}
+    - *labels
+    - *button
+new-task-form:
+  chapter: 12
+  title: TaskFlow’s New task form
+  task: "Build a form that sends to `/echo` with post. The names are `Title` (required, at most 100 characters), `DueDate` (an optional date), `Priority` (Low, Medium or High, with Medium already chosen) and `Notes` (at most 200 characters)."
+  web: true
+  start: {index.html: *form}
+  hints:
+    - "The names have capital letters, because they match the properties of TaskItem."
+    - "`<option value=\"Medium\" selected>Medium</option>` is chosen from the start."
+  model: {index.html: "@12/FormEcho/wwwroot/new-task.html"}
+  tests:
+    - *post
+    - {label: the title, say: "required, at most 100 characters", js: "const c=ctl('Title');return c?[c.required&&c.maxLength===100, (c.required?'required':'not required')+', at most '+(c.maxLength>0?c.maxLength:'no limit')]:[false,'no field with name=\"Title\"']", hint: "`<input type=\"text\" name=\"Title\" required maxlength=\"100\">`, plus an id for the label."}
+    - {label: the due date, say: an optional date, js: "const c=ctl('DueDate');return c?[c.type==='date'&&!c.required, c.type+(c.required?', required':', optional')]:[false,'no field with name=\"DueDate\"']", hint: "A task without a due date is allowed, so leave out `required`."}
+    - {label: the priority, say: "Low, Medium, High, with Medium chosen", js: "const c=ctl('Priority');if(!c||!c.options)return [false,'no drop-down with name=\"Priority\"'];const v=[...c.options].map(o=>o.value);return [v.join()==='Low,Medium,High'&&c.value==='Medium', v.join(', ')+'; chosen: '+c.value]", hint: "The values must be exactly the names of the enum. Put `selected` on Medium."}
+    - {label: the notes, say: "a textarea, at most 200 characters", js: "const c=ctl('Notes');return c?[c.tagName==='TEXTAREA'&&c.maxLength===200, c.tagName.toLowerCase()+', at most '+(c.maxLength>0?c.maxLength:'no limit')]:[false,'no field with name=\"Notes\"']", hint: "`<textarea name=\"Notes\" maxlength=\"200\"></textarea>`"}
+    - *labels
+    - *button
+job-form:
+  chapter: 12
+  title: A job application with a file
+  task: "Build a form with two fieldsets. “About you” has `name` and `email`. “The job” has `role` (a drop-down), `start` (a date) and `cv` (a required PDF file). Make sure that the file really arrives."
+  web: true
+  start: {index.html: *form}
+  hints:
+    - "A `<fieldset>` starts with a `<legend>`, which is the title of the group."
+    - "`<input type=\"file\" id=\"cv\" name=\"cv\" accept=\".pdf\" required>`"
+    - "Without `enctype=\"multipart/form-data\"` on the form, only the name of the file is sent."
+  model: {index.html: "@12/FormEcho/wwwroot/apply.html"}
+  tests:
+    - *post
+    - {label: the file arrives, say: the form can send files, js: "const f=$('form');return [f.enctype==='multipart/form-data'&&f.method==='post', f.enctype]", hint: "Add `enctype=\"multipart/form-data\"` to the form, next to the method."}
+    - {label: the groups, say: 2 fieldsets with a legend, js: "const g=$$('form fieldset'), n=g.filter(x=>x.firstElementChild&&x.firstElementChild.tagName==='LEGEND'&&x.firstElementChild.textContent.trim()).length;return [n===2, g.length+' fieldsets, '+n+' with a legend']", hint: "The `<legend>` is the first element in the `<fieldset>`."}
+    - {label: the CV, say: "a required file, PDF only", js: "const c=ctl('cv');return c?[c.type==='file'&&c.required&&/pdf/.test(c.accept), c.type+(c.required?', required':', not required')+', accept: '+(c.accept||'none')]:[false,'no field with name=\"cv\"']", hint: "Use `type=\"file\"`, `accept=\".pdf\"` and `required`."}
+    - {label: the other fields, say: "name, email, role and start", js: "const w=[['name','text'],['email','email'],['role','select-one'],['start','date']];const b=w.filter(([n,t])=>!ctl(n)||ctl(n).type!==t).map(x=>x[0]);return [!b.length, b.length?'check: '+b.join(', '):'all there']", hint: "Email has `type=\"email\"`, start has `type=\"date\"`, and role is a `<select>`."}
+    - *labels
+survey-form:
+  chapter: 12
+  title: A customer survey
+  task: "Build a form that sends to `/echo` with post. `rating` is a choice from 1 to 5 with radio buttons, and it is required. `had` is a group of checkboxes, such as coffee, tea and cake. `visit` is a date, and `ideas` is a text of several lines."
+  web: true
+  start: {index.html: *form}
+  hints:
+    - "Radio buttons with the same name belong together, so only one can be chosen. Each one has its own id and value."
+    - "Checkboxes may also share a name. Then every ticked value is sent."
+    - "Put each group in a `<fieldset>` with a `<legend>`."
+  model: {index.html: "@12/FormEcho/wwwroot/survey.html"}
+  tests:
+    - *post
+    - {label: the rating, say: "5 radio buttons, 1 to 5, required", js: "const r=$$('input[type=radio][name=rating]');return [r.length===5&&r.map(x=>x.value).join('')==='12345'&&r.some(x=>x.required), r.length+' buttons'+(r.length?', values '+r.map(x=>x.value).join(' '):'')+(r.some(x=>x.required)?', required':', not required')]", hint: "All five have `name=\"rating\"`, and their values are 1, 2, 3, 4 and 5. One `required` is enough for the group."}
+    - {label: only one rating, say: choosing 5 switches 1 off, js: "const r=$$('input[type=radio]');if(r.length<2)return [false,'no group'];r[0].click();r[r.length-1].click();const n=r.filter(x=>x.checked).length;return [n===1, n+' chosen at the same time']", hint: "Radio buttons with different names don’t know each other."}
+    - {label: what they had, say: at least 2 checkboxes that send different values, js: "const c=$$('input[type=checkbox][name=had]');c.forEach(x=>x.checked=true);const v=new FormData($('form')).getAll('had');return [v.length>=2&&new Set(v).size===v.length&&!v.includes('on'), v.length?'sent: '+v.join(', '):'none']", hint: "Give every checkbox a value, such as `value=\"coffee\"`. Without one, the browser only sends “on”."}
+    - {label: the groups, say: 2 fieldsets with a legend, js: "const n=$$('fieldset').filter(x=>x.querySelector(':scope>legend')&&x.querySelector('legend').textContent.trim()).length;return [n>=2, n+' found']", hint: "One for the rating, and one for the checkboxes."}
+    - {label: visit and ideas, say: a date and a textarea, js: "const a=ctl('visit'),b=ctl('ideas');return [!!a&&a.type==='date'&&!!b&&b.tagName==='TEXTAREA', (a?a.type:'no visit')+', '+(b?b.tagName.toLowerCase():'no ideas')]", hint: "`<input type=\"date\" name=\"visit\">` and `<textarea name=\"ideas\"></textarea>`, both with a label."}
+    - *labels
+booking-form:
+  chapter: 12
+  title: Book a meeting room
+  task: "The fields are `room` (a required drop-down that starts empty), `date` (not before 2026-11-09), `from` (a time between 08:00 and 18:00, on the hour or half hour), `hours` (1 to 4) and `coffee` (an optional checkbox)."
+  web: true
+  start: {index.html: *form}
+  hints:
+    - "The first option has no value: `<option value=\"\">Choose a room…</option>`. Together with `required`, people must choose something."
+    - "`min` and `max` also work for dates and times."
+    - "The step of a time is written in seconds. Half an hour is 1800."
+  model: {index.html: "@12/FormEcho/wwwroot/booking.html"}
+  tests:
+    - {label: the room, say: "nothing chosen is refused, a real room is accepted", js: "const c=ctl('room');if(!c||!c.options)return [false,'no drop-down with name=\"room\"'];const a=c.checkValidity();c.selectedIndex=c.options.length-1;const b=c.checkValidity();return [!a&&b&&c.options.length>=3, (a?'accepted':'refused')+' at the start, '+c.options.length+' options']", hint: "Use `required`, and a first option with an empty value."}
+    - {label: "8 November", say: is refused, js: "const c=ctl('date');if(!c||c.type!=='date')return [false,'no date'];return [!ok(c,'2026-11-08')&&ok(c,'2026-11-09'), ok(c,'2026-11-08')?'accepted':ok(c,'2026-11-09')?'refused':'9 November is refused too']", hint: "`min=\"2026-11-09\"`"}
+    - {label: "07:30 and 18:30", say: are refused, js: "const c=ctl('from');if(!c||c.type!=='time')return [false,'no time'];const a=ok(c,'07:30'),b=ok(c,'18:30');return [!a&&!b&&ok(c,'08:00')&&ok(c,'18:00'), (a?'07:30 accepted':'07:30 refused')+', '+(b?'18:30 accepted':'18:30 refused')]", hint: "`min=\"08:00\"` and `max=\"18:00\"`. Write the zero in 08."}
+    - {label: "09:15", say: "is refused, and 09:30 is accepted", js: "const c=ctl('from');if(!c||c.type!=='time')return [false,'no time'];return [!ok(c,'09:15')&&ok(c,'09:30'), (ok(c,'09:15')?'accepted':'refused')+', 09:30 '+(ok(c,'09:30')?'accepted':'refused')]", hint: "`step=\"1800\"` allows only every half hour, counted from the min."}
+    - {label: the hours, say: "1 to 4 accepted, 0 and 5 refused", js: "const c=ctl('hours');if(!c||c.type!=='number')return [false,'no number'];const v=[0,1,4,5].map(x=>ok(c,String(x)));return [!v[0]&&v[1]&&v[2]&&!v[3], 'accepted: '+[0,1,4,5].filter((x,i)=>v[i]).join(', ')]", hint: "`type=\"number\" min=\"1\" max=\"4\"`"}
+    - {label: the coffee, say: an optional checkbox, js: "const c=ctl('coffee');return c?[c.type==='checkbox'&&!c.required, c.type+(c.required?', required':', optional')]:[false,'not found']", hint: "A checkbox without `required`."}
+    - *labels
+fix-form:
+  chapter: 12
+  title: Repair this form
+  task: "This form looks fine, but it has three mistakes. Select the words “Name” and “Phone”, try the two drinks, and select Join to see what is sent."
+  web: true
+  start: {index.html: "@12/FormEcho/wwwroot/fix-me.html"}
+  hints:
+    - "Selecting a label should put the cursor in its box. Compare the for and the id of the first field."
+    - "A field without a name is never sent."
+    - "You can choose coffee and tea at the same time. What must two radio buttons share?"
+  model: {index.html: "@12/FormEcho/wwwroot/fix-me-fixed.html"}
+  tests:
+    - {label: the label Name, say: belongs to the first box, js: "const l=$$('label').find(l=>/name/i.test(l.textContent));const c=l&&l.control;return [!!c&&c.name==='member', c?'belongs to '+(c.name||c.id):'belongs to nothing']", hint: "The `for` must be the `id` of the input."}
+    - {label: the phone number, say: is sent, js: "const c=$('input[type=tel]');c.value='912 000 001';const v=[...new FormData($('form'))].find(e=>e[1]==='912 000 001');return [!!v, v?'sent as '+v[0]:'not sent']", hint: "Add a `name` to the phone field."}
+    - {label: the drink, say: only one can be chosen, js: "const r=$$('input[type=radio]');r.forEach(x=>x.click());const n=r.filter(x=>x.checked).length;return [n===1, n+' chosen']", hint: "Both radio buttons need the same `name`, such as favourite."}
+style-about:
+  chapter: 13
+  title: Style your About me page
+  task: "Write the stylesheet. Make the body a centred column of at most 640 pixels, with a line height of 1.6. Use a serif font for the text and a sans-serif font for the headings. Headings and links share one colour, and `strong` gets another. Links get a light background on hover and focus."
+  web: true
+  start:
+    style.css: |
+      body {
+
+      }
+    index.html: &aboutcss |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>About me</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <h1>Hi, I'm Sam</h1>
+        <p>I'm learning to build web applications with <strong>C#</strong> and <strong>ASP.NET Core</strong>.</p>
+
+        <h2>Things I like</h2>
+        <ul>
+          <li>Hiking</li>
+          <li>Board games</li>
+          <li>Good coffee</li>
+        </ul>
+
+        <p>Find out more about the web at <a href="https://developer.mozilla.org/">MDN Web Docs</a>.</p>
+      </body>
+      </html>
+  hints:
+    - "`max-width: 640px;` and `margin: 40px auto;` together make a centred column."
+    - "`font-family: Georgia, \"Times New Roman\", serif;` for the body, and `Arial, Helvetica, sans-serif` for `h1, h2`."
+    - "One rule can have two selectors: `a:hover, a:focus { background-color: #e6f0fb; }`."
+  model: {style.css: "@13/Ex_AboutMe/style.css"}
+  tests:
+    - {label: the column, width: 1000, say: "at most 640 pixels wide, in the middle", js: "const r=document.body.getBoundingClientRect(),W=document.documentElement.clientWidth;return [cs('body','boxSizing')&&parseFloat(cs('body','maxWidth'))<=640&&Math.abs(r.left-(W-r.right))<3, Math.round(r.width)+' wide, '+Math.round(r.left)+' left, '+Math.round(W-r.right)+' right']", hint: "`max-width` limits the width. The word auto in `margin` shares the rest between left and right."}
+    - {label: the lines, say: a line height of at least 1.5, js: "const n=parseFloat(cs('p','lineHeight'))/parseFloat(cs('p','fontSize'));return [n>=1.5, isNaN(n)?'normal':n.toFixed(1)]", hint: "`line-height: 1.6;` in the body rule. It needs no unit."}
+    - {label: the fonts, say: "text serif, headings sans-serif", js: "const g=x=>(cs(x,'fontFamily').split(',').pop()||'').trim().replace(/['\"]/g,'');return [g('p')==='serif'&&g('h1')==='sans-serif'&&g('h2')==='sans-serif', 'text '+g('p')+', headings '+g('h1')]", hint: "End every font list with the general family: serif or sans-serif."}
+    - {label: the colours, say: headings and links the same, js: "const h=cs('h1','color'),a=cs('a','color'),s=cs('strong','color'),t=cs('p','color');return [h===a&&h===cs('h2','color')&&h!==t&&s!==t&&s!==h, h===a?(s===t?'strong has no colour of its own':s===h?'strong has the same colour as the headings':'good'):'heading and link differ']", hint: "Give `h1, h2` and `a` the same colour, and `strong` a different one."}
+    - {label: the text can be read, say: a contrast of at least 4.5, js: "const m=Math.min(...['h1','p','a','strong'].map(x=>contrast($(x))));return [m>=4.5, m.toFixed(1)]", hint: "Choose darker colours for the text, or a lighter background."}
+    - {label: hover and focus, say: a light background for both, js: "const h=has(/a:hover/,'background'),f=has(/a:focus/,'background');return [h&&f, (h?'hover':'no hover')+', '+(f?'focus':'no focus')]", hint: "People who use the keyboard see the focus, not the hover. So write both."}
+style-recipe:
+  chapter: 13
+  title: The recipe as a card
+  task: "Write the stylesheet. The page is a centred column of at most 720 pixels on a warm background. The picture floats to the right, with rounded corners, a white border and a shadow. Each `h2` has a coloured bar on its left. The lists are white, rounded panels."
+  web: true
+  root: 13/Ex_Recipe
+  start:
+    style.css: |
+      body {
+
+      }
+    index.html: "@13/Ex_Recipe/index.html"
+  hints:
+    - "`float: right;` lets the text flow around the picture. Give it a margin on the left and below."
+    - "`border-radius: 12px;`, `border: 4px solid white;` and `box-shadow: 0 3px 10px rgb(0 0 0 / 15%);`"
+    - "The bar is `border-left: 6px solid #b5462b;`, and `padding-left` keeps the words away from it."
+  model: {style.css: "@13/Ex_Recipe/style.css"}
+  tests:
+    - {label: the column, width: 1000, say: "at most 720 pixels, in the middle", js: "const r=document.body.getBoundingClientRect(),W=document.documentElement.clientWidth;return [parseFloat(cs('body','maxWidth'))<=720&&Math.abs(r.left-(W-r.right))<3, Math.round(r.width)+' wide']", hint: "`max-width: 720px; margin: 32px auto;`"}
+    - {label: the background, say: a colour that is not white, js: "const b=back(document.body);return [lum(b)<0.97&&lum(b)>0.5, nm(b)]", hint: "For example `background-color: #f4efe6;` on the body."}
+    - {label: the picture, say: "on the right, rounded, with a border and a shadow", js: "const a=[];if(cs('img','float')!=='right')a.push('float');if(!parseFloat(cs('img','borderTopLeftRadius')))a.push('border-radius');if(!parseFloat(cs('img','borderTopWidth')))a.push('border');if(cs('img','boxShadow')==='none')a.push('box-shadow');return [!a.length, a.length?'missing: '+a.join(', '):'all four']", hint: "Four declarations in one `img` rule."}
+    - {label: the headings, say: a bar on the left of each h2, js: "const w=parseFloat(cs('h2','borderLeftWidth')),p=parseFloat(cs('h2','paddingLeft'));return [w>=3&&p>=4&&!parseFloat(cs('h2','borderRightWidth')), w+'px bar, '+p+'px space']", hint: "`border-left` draws only the left side. Add a `padding-left`."}
+    - {label: the lists, say: "white, rounded, with space inside", js: "const g=x=>lum(back($(x)))>0.97&&parseFloat(cs(x,'borderTopLeftRadius'))>0&&parseFloat(cs(x,'paddingTop'))>0;return [g('ul')&&g('ol'), 'ul '+(g('ul')?'good':'not yet')+', ol '+(g('ol')?'good':'not yet')]", hint: "`ul, ol { background-color: white; border-radius: 8px; padding: 12px 12px 12px 36px; }`"}
+style-tasks:
+  chapter: 13
+  title: TaskFlow’s task list, styled
+  task: "Write the stylesheet. The header is a dark bar, with TaskFlow on the left and the links on the right. The table has no double lines, some padding, and a line under each row. The overdue dates become red badges, and the footer is small and grey."
+  web: true
+  start:
+    style.css: |
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #222222;
+      }
+
+    index.html: "@13/Ex_TaskListPage/index.html"
+  hints:
+    - "`display: flex; justify-content: space-between; align-items: center;` puts the two parts of the header at the two ends."
+    - "`border-collapse: collapse;` belongs to the table. The padding and the line belong to `th, td`."
+    - "`mark` is yellow by default. Give it a light red background and a dark red text."
+  model: {style.css: "@13/Ex_TaskListPage/style.css"}
+  tests:
+    - {label: the header, width: 900, say: "name on the left, links on the right, on one line", js: "const h=$('header').getBoundingClientRect(),a=$('header h1').getBoundingClientRect(),n=$('header nav').getBoundingClientRect();return [cs('header','display')==='flex'&&n.left>a.right&&h.right-n.right<80&&n.top<a.bottom, cs('header','display')]", hint: "Use flexbox on `header`, with `justify-content: space-between`."}
+    - {label: the header’s colours, say: dark with readable links, js: "const l=lum(back($('header'))),k=contrast($('header a'));return [l<0.2&&k>=4.5, (l<0.2?'dark':'light')+', contrast of the links '+k.toFixed(1)]", hint: "Set the text colour to white, and also the colour of `header a`, because links have their own colour."}
+    - {label: the table, say: collapsed borders and padding, js: "const p=parseFloat(cs('td','paddingLeft'));return [cs('table','borderCollapse')==='collapse'&&p>=6, cs('table','borderCollapse')+', padding '+p+'px']", hint: "`table { border-collapse: collapse; }` and `th, td { padding: 8px 10px; }`"}
+    - {label: the rows, say: a line under each row, js: "const w=parseFloat(cs('td','borderBottomWidth')),s=cs('td','borderBottomStyle');return [w>=1&&s==='solid', w+'px '+s]", hint: "`border-bottom: 1px solid #dddddd;`"}
+    - {label: the overdue dates, say: "a red badge, easy to read", js: "const b=back($('mark')),c=rgb(cs('mark','color')),k=contrast($('mark'));return [c[0]>c[1]+40&&c[0]>c[2]+40&&!(b[1]>200&&b[2]<100)&&k>=4.5, 'contrast '+k.toFixed(1)]", hint: "For example `background-color: #fde2e1; color: #a4161a;`."}
+    - {label: the footer, say: a grey text, js: "const c=rgb(cs('footer','color'));return [Math.max(...c)-Math.min(...c)<25&&c[0]>60&&c[0]<170, nm(c)]", hint: "`footer { color: #666666; }`"}
+night-theme:
+  chapter: 13
+  title: A night theme
+  task: "Turn this café page into a night theme. Change **only** the values in `:root`. Every text must stay easy to read, also on the button."
+  web: true
+  start:
+    style.css: |
+      :root {
+        --brand: #b5462b;
+        --on-brand: #ffffff;
+        --cream: #fff8ee;
+        --paper: #ffffff;
+        --text: #2b2b2b;
+        --muted: #6d6458;
+      }
+
+      body {
+        margin: 0;
+        padding: 16px 24px;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: var(--cream);
+        color: var(--text);
+      }
+
+      main {
+        max-width: 480px;
+        padding: 8px 20px 20px;
+        border-radius: 8px;
+        background-color: var(--paper);
+      }
+
+      h1 {
+        color: var(--brand);
+      }
+
+      .hours {
+        color: var(--muted);
+      }
+
+      button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        font: inherit;
+        background-color: var(--brand);
+        color: var(--on-brand);
+      }
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sunny Café</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <main>
+          <h1>Sunny Café</h1>
+          <p>Fresh coffee and homemade cake, every day.</p>
+          <p class="hours">Open from 8:00 to 18:00.</p>
+          <button type="button">Order ahead</button>
+        </main>
+      </body>
+      </html>
+  hints:
+    - "Make `--cream` and `--paper` very dark, and `--text` and `--muted` light."
+    - "The brand colour is also the colour of the `h1`, so on a dark page it must be light. Then the text on the button, `--on-brand`, must be dark."
+  model:
+    style.css: |
+      :root {
+        --brand: #e0a43a;
+        --on-brand: #1d1b26;
+        --cream: #1d1b26;
+        --paper: #2a2836;
+        --text: #ece8e1;
+        --muted: #b3ac9f;
+      }
+
+      body {
+        margin: 0;
+        padding: 16px 24px;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: var(--cream);
+        color: var(--text);
+      }
+
+      main {
+        max-width: 480px;
+        padding: 8px 20px 20px;
+        border-radius: 8px;
+        background-color: var(--paper);
+      }
+
+      h1 {
+        color: var(--brand);
+      }
+
+      .hours {
+        color: var(--muted);
+      }
+
+      button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        font: inherit;
+        background-color: var(--brand);
+        color: var(--on-brand);
+      }
+  tests:
+    - {label: the background, say: "page and card are dark", js: "const a=lum(back(document.body)),b=lum(back($('main')));return [a<0.12&&b<0.12, (a<0.12?'page dark':'page light')+', '+(b<0.12?'card dark':'card light')]", hint: "Change `--cream` and `--paper`."}
+    - {label: the text, say: a contrast of at least 4.5, js: "const k=[$('main p'),$('.hours')].map(contrast);return [Math.min(...k)>=4.5, 'text '+k[0].toFixed(1)+', hours '+k[1].toFixed(1)]", hint: "Light text on a dark card. Change `--text` and `--muted`."}
+    - {label: the heading, say: a contrast of at least 4.5, js: "const k=contrast($('h1'));return [k>=4.5, k.toFixed(1)]", hint: "Make `--brand` lighter, for example a gold."}
+    - {label: the button, say: a contrast of at least 4.5, js: "const k=contrast($('button'));return [k>=4.5, k.toFixed(1)]", hint: "When the brand colour is light, `--on-brand` must be dark."}
+    - {label: the other rules, say: are unchanged, js: "const cut=s=>s.replace(/:root\\s*\\{[^}]*\\}/,'').replace(/\\/\\*[^]*?\\*\\//g,'').replace(/\\s+/g,'');return [cut(files['style.css'])===cut(orig['style.css']), cut(files['style.css'])===cut(orig['style.css'])?'unchanged':'changed']", hint: "Select “Undo my changes”, and work only between the curly brackets of `:root`."}
+style-timetable:
+  chapter: 13
+  title: Style the timetable
+  task: "Write the stylesheet. Give the table single lines and padding, a dark row at the top with light text, and light headings at the side. Highlight the long activity with the selector `td[rowspan]`."
+  web: true
+  start:
+    style.css: |
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+    index.html: "@13/Timetable/index.html"
+  hints:
+    - "`thead th` selects the headings at the top, and `tbody th` selects the ones at the side."
+    - "`td[rowspan]` means: every td that has a rowspan attribute. The HTML needs no class."
+  model: {style.css: "@13/Timetable/style.css"}
+  tests:
+    - {label: the lines, say: "single lines, and padding in the cells", js: "return [cs('table','borderCollapse')==='collapse'&&parseFloat(cs('td','borderTopWidth'))>=1&&parseFloat(cs('td','paddingTop'))>=6, cs('table','borderCollapse')+', padding '+cs('td','paddingTop')]", hint: "`border-collapse` on the table, and `border` and `padding` on `th, td`."}
+    - {label: the top row, say: dark with light text, js: "const t=$('thead th'),l=lum(back(t)),k=contrast(t);return [l<0.2&&k>=4.5, (l<0.2?'dark':'light')+', contrast '+k.toFixed(1)]", hint: "`thead th { background-color: #2f3a56; color: white; }`"}
+    - {label: the side headings, say: a light background of their own, js: "const a=back($('tbody th')),b=back($('tbody td:not([rowspan])'));return [a.join()!==b.join()&&lum(a)>0.6, a.join()===b.join()?'the same as the cells':'different']", hint: "Use the selector `tbody th`."}
+    - {label: the long activity, say: a background of its own, js: "const a=back($('td[rowspan]')),b=back($('tbody td:not([rowspan])'));return [a.join()!==b.join()&&has(/\\[rowspan/,'background'), a.join()===b.join()?'the same as the cells':has(/\\[rowspan/,'background')?'different':'different, but not with td[rowspan]']", hint: "`td[rowspan] { background-color: #fff3d6; }`"}
+fix-css:
+  chapter: 13
+  title: Repair this stylesheet
+  task: "The card should have a green border, and the title should be large and green. Find the mistakes."
+  web: true
+  start:
+    style.css: "@13/FixMeCss/style.css"
+    index.html: "@13/FixMeCss/index.html"
+  hints:
+    - "Class names must match exactly, also the capital letters. Look at the class in index.html."
+    - "One line in the .title rule doesn’t end the way it should. So the browser ignores that line and the next one."
+  model: {style.css: "@13/FixMeCssFixed/style.css"}
+  tests:
+    - {label: the card, say: a green border of 2 pixels, js: "const w=parseFloat(cs('.card','borderTopWidth')),c=rgb(cs('.card','borderTopColor'));return [w===2&&c[1]>c[0]&&c[1]>c[2], w+'px']", hint: "`.Card` and `.card` are different names."}
+    - {label: the title’s colour, say: green, js: "const c=rgb(cs('.title','color'));return [c[1]>c[0]+20&&c[1]>c[2]+20, nm(c)]", hint: "A declaration ends with a semicolon."}
+    - {label: the title’s size, say: 32 pixels (2rem), js: "return [cs('.title','fontSize')==='32px', cs('.title','fontSize')]", hint: "This line is right. It breaks because the line above it is not finished."}
+phone-layout:
+  chapter: 14
+  title: Sunny Café on a phone
+  task: "On a phone, this page looks tiny, and it wastes space. Add the missing viewport line to index.html. Then, at the **end** of style.css, add a media query for screens of at most 600 pixels: less padding in the header, a smaller name, and a `main` without margin and rounded corners."
+  web: true
+  start:
+    style.css: |
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #fff8ee;
+        color: #2b2b2b;
+      }
+
+      header {
+        padding: 24px 32px;
+        background-color: #b5462b;
+        color: white;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 2.2rem;
+      }
+
+      main {
+        max-width: 720px;
+        margin: 24px auto;
+        padding: 8px 32px 32px;
+        border-radius: 12px;
+        background-color: white;
+      }
+
+      /* Add your media query here. */
+
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <title>Sunny Café</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <header>
+          <h1>Sunny Café</h1>
+        </header>
+        <main>
+          <h2>Fresh coffee, homemade cake</h2>
+          <p>Every cake is baked here, every morning. Come in, sit down, and stay as long as you like.</p>
+        </main>
+      </body>
+      </html>
+  hints:
+    - "`<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` belongs in the head."
+    - "The normal rules stay as they are. The media query repeats only what must change: `@media (max-width: 600px) { header { padding: 10px 16px; } }`."
+    - "For main: `margin: 0; border-radius: 0; padding: 4px 16px 16px;`. Move the Width slider to try it."
+  model:
+    style.css: |
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #fff8ee;
+        color: #2b2b2b;
+      }
+
+      header {
+        padding: 24px 32px;
+        background-color: #b5462b;
+        color: white;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 2.2rem;
+      }
+
+      main {
+        max-width: 720px;
+        margin: 24px auto;
+        padding: 8px 32px 32px;
+        border-radius: 12px;
+        background-color: white;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          padding: 10px 16px;
+        }
+
+        header h1 {
+          font-size: 1.4rem;
+        }
+
+        main {
+          margin: 0;
+          padding: 4px 16px 16px;
+          border-radius: 0;
+        }
+      }
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sunny Café</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <header>
+          <h1>Sunny Café</h1>
+        </header>
+        <main>
+          <h2>Fresh coffee, homemade cake</h2>
+          <p>Every cake is baked here, every morning. Come in, sit down, and stay as long as you like.</p>
+        </main>
+      </body>
+      </html>
+  tests:
+    - {label: the viewport line, say: is in the head, js: "const m=$('meta[name=viewport]');return [!!m&&/width=device-width/.test(m.content), m?m.content:'missing']", hint: "Without this line, a phone draws the page 980 pixels wide and makes it small."}
+    - {label: the header at 390 pixels, width: 390, say: "less padding, and a smaller name", js: "const p=parseFloat(cs('header','paddingLeft')),f=parseFloat(cs('header h1','fontSize'));return [p<=20&&f<=28, p+'px padding, name '+f+'px']", hint: "Both rules go inside the media query, with their own selector."}
+    - {label: main at 390 pixels, width: 390, say: "no margin, no rounded corners", js: "const m=cs('main','marginTop'),r=cs('main','borderTopLeftRadius'),x=$('main').getBoundingClientRect();return [m==='0px'&&r==='0px'&&x.left===0, 'margin '+m+', corners '+r]", hint: "`main { margin: 0; border-radius: 0; }` inside the media query."}
+    - {label: the page at 900 pixels, width: 900, say: looks as before, js: "const v=[cs('header','paddingLeft'),cs('header h1','fontSize'),cs('main','marginTop'),cs('main','borderTopLeftRadius')];return [v.join()==='32px,35.2px,24px,12px', v.join(', ')]", hint: "The normal rules must not change. Is everything new inside the media query?"}
+too-wide:
+  chapter: 14
+  title: The order form that was too wide
+  task: "On a phone, this form is wider than the screen. Move the Width slider to 390 to see it. Find the cause, and repair it in style.css with two short declarations."
+  web: true
+  start:
+    style.css: |
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      fieldset {
+        padding: 12px 16px;
+        border: 1px solid #e7dccb;
+        border-radius: 8px;
+      }
+
+      textarea {
+        font: inherit;
+      }
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Order ahead</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <h1>Order ahead</h1>
+        <form action="/echo" method="post">
+          <fieldset>
+            <legend>Your order</legend>
+            <p>
+              <label for="notes">Notes for the kitchen</label><br>
+              <textarea id="notes" name="notes" rows="3" cols="50"></textarea>
+            </p>
+            <button type="submit">Place order</button>
+          </fieldset>
+        </form>
+      </body>
+      </html>
+  hints:
+    - "`cols=\"50\"` asks for a box of 50 characters. What stops an element from growing wider than its parent?"
+    - "`max-width: 100%;` on the textarea is one half. But a fieldset refuses to become smaller than its content, until you write `min-width: 0;`."
+  model:
+    style.css: |
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      fieldset {
+        min-width: 0;
+        padding: 12px 16px;
+        border: 1px solid #e7dccb;
+        border-radius: 8px;
+      }
+
+      textarea {
+        max-width: 100%;
+        font: inherit;
+      }
+  tests:
+    - {label: the page at 390 pixels, width: 390, say: is not wider than the screen, js: "const w=document.documentElement.scrollWidth;return [w<=390, w+' pixels wide']", hint: "You need a declaration for the textarea and one for the fieldset. One alone is not enough."}
+    - {label: the box at 390 pixels, width: 390, say: can still be used, js: "const w=Math.round($('textarea').getBoundingClientRect().width);const f=$('fieldset').getBoundingClientRect();return [w>=200&&$('textarea').getBoundingClientRect().right<=f.right, w+' pixels']", hint: "The box should fill the fieldset, and stay inside it."}
+    - {label: the box at 900 pixels, width: 900, say: keeps its normal size, js: "const w=Math.round($('textarea').getBoundingClientRect().width);return [w>380&&w<800&&document.querySelector('textarea').cols===50, w+' pixels']", hint: "Don’t use a fixed width. `max-width` only works when there is not enough space."}
+for-everyone:
+  chapter: 14
+  title: Sunny Café for everyone
+  task: "Make this page work for keyboards and screen readers. In index.html: a skip link to `#main` as the first link, and a name for the nav. In style.css: hide the skip link until it has the focus, show a clear outline with `:focus-visible`, and switch off the animation for people who asked for less motion."
+  web: true
+  start:
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sunny Café</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <header>
+          <h1>Sunny Café</h1>
+          <nav>
+            <a href="#">Home</a>
+            <a href="#">Menu</a>
+            <a href="#">Contact</a>
+          </nav>
+        </header>
+        <main>
+          <h2>Fresh coffee, homemade cake</h2>
+          <p><a class="button" href="#">See today's menu</a></p>
+        </main>
+      </body>
+      </html>
+    style.css: |
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #2b2b2b;
+      }
+
+      a {
+        color: #b5462b;
+        outline: none;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 6px;
+        background-color: #b5462b;
+        color: white;
+        transition: transform 0.3s;
+      }
+
+      .button:hover {
+        transform: scale(1.1);
+      }
+  hints:
+    - "`<a class=\"skip-link\" href=\"#main\">Skip to main content</a>` is the first thing in the body. And `main` needs `id=\"main\"`."
+    - "`.skip-link { position: absolute; top: -48px; }` hides it above the page. `.skip-link:focus { top: 8px; }` brings it back."
+    - "`:focus-visible { outline: 3px solid #1f5fa8; }`. The rule for `a` removes the outline, so take that line away."
+    - "`@media (prefers-reduced-motion: reduce) { .button { transition: none; } }`"
+  model:
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sunny Café</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <a class="skip-link" href="#main">Skip to main content</a>
+        <header>
+          <h1>Sunny Café</h1>
+          <nav aria-label="Main">
+            <a href="#">Home</a>
+            <a href="#">Menu</a>
+            <a href="#">Contact</a>
+          </nav>
+        </header>
+        <main id="main">
+          <h2>Fresh coffee, homemade cake</h2>
+          <p><a class="button" href="#">See today's menu</a></p>
+        </main>
+      </body>
+      </html>
+    style.css: |
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #2b2b2b;
+      }
+
+      a {
+        color: #b5462b;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -48px;
+        left: 8px;
+        padding: 8px 16px;
+        background-color: white;
+      }
+
+      .skip-link:focus {
+        top: 8px;
+      }
+
+      :focus-visible {
+        outline: 3px solid #1f5fa8;
+        outline-offset: 2px;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 6px;
+        background-color: #b5462b;
+        color: white;
+        transition: transform 0.3s;
+      }
+
+      .button:hover {
+        transform: scale(1.1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .button {
+          transition: none;
+        }
+
+        .button:hover {
+          transform: none;
+        }
+      }
+  tests:
+    - {label: the skip link, say: "the first link, and it goes to main", js: "const a=$('a'),h=a.getAttribute('href')||'',t=h.length>1&&document.getElementById(h.slice(1));return [!!t&&t===$('main'), 'the first link goes to '+h]", hint: "The part after the # must be the id of `main`."}
+    - {label: the skip link without focus, say: is outside the window, js: "const a=$('a'),r=a.getBoundingClientRect();return [(a.getAttribute('href')||'').length>1&&r.bottom<=0&&r.height>0, r.bottom<=0?'hidden':'visible']", hint: "Move it up with `position: absolute` and a negative `top`. Don’t use `display: none`, because then the keyboard can’t reach it."}
+    - {label: the skip link with focus, say: comes into view, js: "const r=rules.find(r=>/:focus/.test(r.sel)&&/skip/.test(r.sel)&&(r.style.top||r.style.transform));return [!!r&&!/^-/.test(r.style.top), r?'top: '+(r.style.top||'changed'):'no rule for :focus']", hint: "Add a rule for the class with `:focus` behind it."}
+    - {label: the nav, say: has a name, js: "const n=$('nav').getAttribute('aria-label')||'';return [!!n.trim(), n||'none']", hint: "`<nav aria-label=\"Main\">`"}
+    - {label: the focus, say: a clear outline everywhere, js: "const r=rules.find(r=>/:focus-visible/.test(r.sel)&&(parseFloat(r.style.outlineWidth)>=2||/[2-9]px/.test(r.style.outline)));const n=rules.some(r=>/^a$/.test(r.sel.trim())&&/none|0/.test(r.style.outlineStyle+r.style.outline)&&r.style.outlineStyle==='none');return [!!r&&!n, n?'the rule for a removes it':r?'outline '+(r.style.outline||r.style.outlineWidth):'no :focus-visible rule']", hint: "`outline: none` takes the outline away from every link. Remove that line, and write a `:focus-visible` rule."}
+    - {label: less motion, say: no transition when people ask for it, js: "const r=rules.filter(r=>/prefers-reduced-motion:\\s*reduce/.test(r.media));const ok=r.some(r=>/none|0s|0\\.0/.test(r.style.transition+r.style.transitionProperty+r.style.transitionDuration));return [ok, r.length?(ok?'switched off':'the transition is still there'):'no media query']", hint: "`transition: none;` for `.button`, inside `@media (prefers-reduced-motion: reduce)`."}
+scroll-table:
+  chapter: 14
+  title: TaskFlow’s task list on a phone
+  task: "On a narrow phone, this table is wider than the screen. Put it in a `section` that can scroll sideways. Give that section a name and `tabindex=\"0\"`, so that people can also scroll with the keyboard. And make the footer’s text a little darker."
+  web: true
+  start:
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>TaskFlow — My tasks</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <main>
+          <h1>My tasks</h1>
+          <table>
+            <caption>4 open tasks, 2 overdue</caption>
+            <tr><th scope="col">Title</th><th scope="col">Priority</th><th scope="col">Due</th></tr>
+            <tr><td>Write report</td><td>High</td><td>02 Nov (overdue)</td></tr>
+            <tr><td>Call supplier</td><td>High</td><td>05 Nov</td></tr>
+            <tr><td>Renew licence</td><td>Medium</td><td>03 Nov (overdue)</td></tr>
+            <tr><td>Plan team lunch</td><td>Low</td><td>no due date</td></tr>
+          </table>
+        </main>
+        <footer>TaskFlow, a static preview</footer>
+      </body>
+      </html>
+    style.css: |
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #222222;
+      }
+
+      table {
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 8px 14px;
+        border-bottom: 1px solid #dddddd;
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      footer {
+        color: #888888;
+      }
+  hints:
+    - "`<section class=\"table-wrap\" tabindex=\"0\" aria-label=\"My tasks table\">` goes around the whole table."
+    - "`.table-wrap { overflow-x: auto; }` shows a scroll bar only when it is needed."
+    - "#777777 on white is still a little too light. Try #666666."
+  model:
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>TaskFlow — My tasks</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <main>
+          <h1>My tasks</h1>
+          <section class="table-wrap" tabindex="0" aria-label="My tasks table">
+            <table>
+              <caption>4 open tasks, 2 overdue</caption>
+              <tr><th scope="col">Title</th><th scope="col">Priority</th><th scope="col">Due</th></tr>
+              <tr><td>Write report</td><td>High</td><td>02 Nov (overdue)</td></tr>
+              <tr><td>Call supplier</td><td>High</td><td>05 Nov</td></tr>
+              <tr><td>Renew licence</td><td>Medium</td><td>03 Nov (overdue)</td></tr>
+              <tr><td>Plan team lunch</td><td>Low</td><td>no due date</td></tr>
+            </table>
+          </section>
+        </main>
+        <footer>TaskFlow, a static preview</footer>
+      </body>
+      </html>
+    style.css: |
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #222222;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 8px 14px;
+        border-bottom: 1px solid #dddddd;
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      footer {
+        color: #666666;
+      }
+  tests:
+    - {label: the page at 320 pixels, width: 320, say: is not wider than the screen, js: "const w=document.documentElement.scrollWidth;return [w<=320, w+' pixels wide']", hint: "The part around the table needs `overflow-x: auto`."}
+    - {label: the table, width: 320, say: can be scrolled inside its section, js: "const s=$('table').parentElement;return [/auto|scroll/.test(cs(s,'overflowX'))&&s.scrollWidth>s.clientWidth, s.tagName.toLowerCase()+', overflow '+cs(s,'overflowX')]", hint: "Wrap the table, and don’t hide what doesn’t fit."}
+    - {label: the keyboard, say: "the section can get the focus, and has a name", js: "const s=$('table').parentElement;return [s.tabIndex===0&&s.tagName!=='MAIN'&&!!(s.getAttribute('aria-label')||s.getAttribute('aria-labelledby')), 'tabindex '+(s.getAttribute('tabindex')??'none')+', name: '+(s.getAttribute('aria-label')||'none')]", hint: "`tabindex=\"0\"` and `aria-label=\"...\"` on the section."}
+    - {label: the footer, say: a contrast of at least 4.5, js: "const k=contrast($('footer'));return [k>=4.5, k.toFixed(2)]", hint: "Choose a darker grey."}
+dark-about:
+  chapter: 14
+  title: "About me, day and night"
+  task: "Give this page a dark mode that follows the device. Move the colours into custom properties in `:root`, and give those properties new values inside `@media (prefers-color-scheme: dark)`."
+  web: true
+  start:
+    style.css: |
+      body {
+        max-width: 640px;
+        margin: 40px auto;
+        padding: 0 16px;
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.6;
+        color: #2b2b2b;
+        background-color: #fafaf7;
+      }
+
+      h1,
+      h2 {
+        color: #1f5fa8;
+      }
+
+      strong {
+        color: #b5462b;
+      }
+
+      a {
+        color: #1f5fa8;
+      }
+    index.html: *aboutcss
+  hints:
+    - "Start with `:root { --bg: #fafaf7; --text: #2b2b2b; --accent: #1f5fa8; --highlight: #b5462b; }`, and use `var(--bg)` and the others below."
+    - "The media query contains only another `:root { ... }`, with the same names and new values."
+    - "On a dark background, the headings, links and strong words must be light."
+  model: {style.css: "@14/Ex_AboutMeDark/style.css"}
+  tests:
+    - {label: the variables, say: at least 3 colours in :root, js: "const n=(files['style.css'].match(/var\\(--/g)||[]).length,r=rules.find(r=>!r.media&&/:root|html/.test(r.sel));const k=r?[...r.style].filter(x=>x.startsWith('--')).length:0;return [k>=3&&n>=3, k+' made, used '+n+' times']", hint: "Make a custom property in `:root`, and use it with `var()`."}
+    - {label: the dark background, say: is really dark, js: "if(!dark())return [false,'no media query for dark'];const l=lum(back(document.body));return [l<0.1, l<0.1?'dark':'light']", hint: "Give the background a new value in the media query."}
+    - {label: the text in the dark, say: a contrast of at least 4.5 everywhere, js: "if(!dark())return [false,'no media query for dark'];const k=['h1','h2','p','li','a','strong'].map(x=>[x,contrast($(x))]).sort((a,b)=>a[1]-b[1])[0];return [k[1]>=4.5, 'lowest: '+k[0]+', '+k[1].toFixed(1)]", hint: "Each text colour needs a lighter value in the dark."}
+    - {label: only the variables, say: "the media query changes nothing but :root", js: "const r=rules.filter(r=>/prefers-color-scheme:\\s*dark/.test(r.media));return [r.length>=1&&r.every(x=>/:root|html/.test(x.sel)&&[...x.style].every(p=>p.startsWith('--')||p==='color-scheme')), r.length?r.map(x=>x.sel).join(', '):'no media query']", hint: "That is the strength of variables: one small block changes the whole page."}
+fix-access:
+  chapter: 14
+  title: Repair the accessibility of a page
+  task: "An automatic check reports seven problems on this page. Repair them with the right HTML elements, and change one colour in style.css."
+  web: true
+  root: 14/A11yBad
+  start:
+    index.html: "@14/A11yBad/index.html"
+    style.css: "@14/A11yBad/style.css"
+  hints:
+    - "Start at the top: the language of the page. Then use `header`, `main` and an `h1`."
+    - "The picture is the only content of its link. So its alt text must say what the link does."
+    - "A `div` is not a button. The keyboard can’t reach it, and a screen reader doesn’t announce it."
+    - "A placeholder disappears when you type. Add a real `<label>`."
+  model:
+    index.html: "@14/A11yFixed/index.html"
+    style.css: "@14/A11yFixed/style.css"
+  tests:
+    - {label: the language, say: the page says its language, js: "const l=document.documentElement.lang;return [!!l, l||'none']", hint: "`<html lang=\"en\">`"}
+    - {label: the link with the picture, say: has words, js: "const t=(($('a img')||{getAttribute(){}}).getAttribute('alt')||'').trim()||(($('a')||{}).textContent||'').trim();return [t.length>2&&!/^(image|cart\\.png)$/i.test(t), t?'“'+t+'”':'nothing']", hint: "Add `alt=\"Your basket\"` to the picture."}
+    - {label: the parts of the page, say: "a header, and one main with the form", js: "return [!!$('header')&&$$('main').length===1&&!!$('main form'), ($('header')?'header':'no header')+', '+$$('main').length+' main']", hint: "Replace the first `div` by `header`, and put the rest in `main`."}
+    - {label: the main heading, say: one h1, js: "const n=$$('h1').length;return [n===1, n+' h1, '+$$('h3').length+' h3']", hint: "“Order ahead” is the most important heading, so it is an `h1`."}
+    - {label: the grey text, say: a contrast of at least 4.5, js: "const e=$$('p').find(p=>/ready in/.test(p.textContent));const k=contrast(e);return [k>=4.5, k.toFixed(2)]", hint: "Change the colour of `.faint`, for example to #666666."}
+    - {label: the text box, say: has a label, js: "const i=$('form input:not([type=submit])');const n=i&&i.labels&&i.labels[0];return [!!n&&!!n.textContent.trim(), n?'“'+n.textContent.trim()+'”':'no label']", hint: "Give the input an id, and write a `<label for=\"...\">`."}
+    - {label: the Send button, say: is a real button that sends the form, js: "const b=$$('form button, form input[type=submit]').find(b=>b.type==='submit');return [!!b, b?'button':'no button']", hint: "`<button type=\"submit\">Send</button>`"}
+live-total:
+  chapter: 15
+  title: A live total for Sunny Café
+  task: "The form is ready, and every price is in a `data-price` attribute, in cents. Finish `calculateTotal()` and `showTotal()`, so that the total changes with every choice. Without a drink, show “Total: choose a drink”. With a wrong quantity, show “Total: check the quantity”."
+  web: true
+  start:
+    script.js: |
+      const form = document.querySelector("#order-form");
+      const totalText = document.querySelector("#total");
+      const euros = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+
+      function calculateTotal() {
+        const drink = form.querySelector("#drink").selectedOptions[0];
+
+        // No price? Then no drink is chosen yet: return null.
+        // Add the prices of the drink, the size and every ticked extra.
+        // Multiply by the quantity.
+        return null;
+      }
+
+      function showTotal() {
+        const cents = calculateTotal();
+        // Three cases: null, a wrong total, and a good total.
+        totalText.textContent = "Total: choose a drink";
+      }
+
+      // Call showTotal when anything in the form changes.
+
+      showTotal();
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <title>Order ahead</title>
+        <script src="script.js" defer></script>
+      </head>
+      <body>
+        <h1>Order ahead</h1>
+        <form id="order-form">
+          <p>
+            <label for="drink">Drink</label>
+            <select id="drink">
+              <option value="">Choose a drink…</option>
+              <option data-price="220">Coffee</option>
+              <option data-price="180">Tea</option>
+            </select>
+          </p>
+          <p>
+            <input type="radio" name="size" id="small" data-price="0"> <label for="small">Small</label>
+            <input type="radio" name="size" id="large" data-price="50"> <label for="large">Large (+ €0.50)</label>
+          </p>
+          <p>
+            <input type="checkbox" name="extras" id="oat" data-price="30"> <label for="oat">Oat milk (+ €0.30)</label>
+            <input type="checkbox" name="extras" id="shot" data-price="60"> <label for="shot">Extra shot (+ €0.60)</label>
+          </p>
+          <p>
+            <label for="qty">Quantity</label>
+            <input type="number" id="qty" min="1" max="20" value="1">
+          </p>
+        </form>
+        <p id="total" aria-live="polite"></p>
+      </body>
+      </html>
+  hints:
+    - "`dataset.price` is always text. So write `Number(drink.dataset.price)`, or the plus sign joins the texts."
+    - "`form.querySelector('input[name=\"size\"]:checked')` finds the chosen size, or null. For the extras, use `querySelectorAll` and a `for (const extra of ...)` loop."
+    - "`euros.format(cents / 100)` makes € 2.20 out of 220. A total is wrong when `!Number.isInteger(cents) || cents <= 0`."
+    - "`form.addEventListener(\"input\", showTotal);`: every change in the form arrives there."
+  model:
+    script.js: |
+      const form = document.querySelector("#order-form");
+      const totalText = document.querySelector("#total");
+      const euros = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+
+      function calculateTotal() {
+        const drink = form.querySelector("#drink").selectedOptions[0];
+        if (!drink.dataset.price) {
+          return null; // no drink chosen yet
+        }
+
+        let cents = Number(drink.dataset.price);
+
+        const size = form.querySelector('input[name="size"]:checked');
+        if (size) {
+          cents += Number(size.dataset.price);
+        }
+
+        for (const extra of form.querySelectorAll('input[name="extras"]:checked')) {
+          cents += Number(extra.dataset.price);
+        }
+
+        return cents * Number(form.querySelector("#qty").value);
+      }
+
+      function showTotal() {
+        const cents = calculateTotal();
+        if (cents === null) {
+          totalText.textContent = "Total: choose a drink";
+        } else if (!Number.isInteger(cents) || cents <= 0) {
+          totalText.textContent = "Total: check the quantity";
+        } else {
+          totalText.textContent = `Total: ${euros.format(cents / 100)}`;
+        }
+      }
+
+      form.addEventListener("input", showTotal);
+      showTotal();
+  tests:
+    - {label: nothing chosen, say: choose a drink, js: "const t=$('#total').textContent;return [/choose a drink/i.test(t), t]", hint: "When the chosen option has no `dataset.price`, return null."}
+    - {label: Coffee, say: €2.20, js: "pick('#drink',1);const t=$('#total').textContent;return [/€\\s?2\\.20/.test(t), t]", hint: "Did you connect `showTotal` to the input event of the form?"}
+    - {label: "Coffee, large, oat milk", say: €3.00, js: "pick('#drink',1);$('#large').click();$('#oat').click();const t=$('#total').textContent;return [/€\\s?3\\.00/.test(t), t]", hint: "220 + 50 + 30 is 300 cents. If you see something like 2205030, you joined texts. Use `Number()`."}
+    - {label: "Coffee, both extras, quantity 3", say: €9.30, js: "pick('#drink',1);$('#oat').click();$('#shot').click();type('#qty','3');const t=$('#total').textContent;return [/€\\s?9\\.30/.test(t), t]", hint: "Add all prices first, and multiply at the end. There can be two extras, so you need a loop."}
+    - {label: "Coffee, with an empty quantity", say: check the quantity, js: "pick('#drink',1);type('#qty','');const t=$('#total').textContent;return [/check the quantity/i.test(t), t]", hint: "`Number(\"\")` is 0. So the total is 0, and that is not a good total."}
+task-list:
+  chapter: 15
+  title: TaskFlow’s task list comes alive
+  task: "Finish `render()`: one `li` for each task, with a checkbox and a label. The summary says how many tasks are open, such as “3 open tasks”. Then add a new task when the form is submitted, and ignore an empty title. Save the tasks in `localStorage` after every change."
+  web: true
+  start:
+    script.js: |
+      const KEY = "taskflow-tasks";
+      let tasks = JSON.parse(localStorage.getItem(KEY)) ?? [
+        { id: 1, title: "Write report", done: false },
+        { id: 2, title: "Call supplier", done: false },
+        { id: 3, title: "Plan team lunch", done: true },
+      ];
+
+      function save() {
+        localStorage.setItem(KEY, JSON.stringify(tasks));
+      }
+
+      function render() {
+        const list = document.querySelector("#tasks");
+        list.replaceChildren(); // start with an empty list
+
+        for (const task of tasks) {
+          const item = document.createElement("li");
+          // Add a checkbox and a label. When the box changes: update task.done, save, render.
+
+          list.append(item);
+        }
+
+        document.querySelector("#summary").textContent = "";
+      }
+
+      document.querySelector("#add-form").addEventListener("submit", (event) => {
+        event.preventDefault(); // stay on this page
+        // Add the new task, save, and render.
+
+      });
+
+      render();
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <title>TaskFlow</title>
+        <script src="script.js" defer></script>
+      </head>
+      <body>
+        <h1>My tasks</h1>
+        <form id="add-form">
+          <label for="title">New task</label>
+          <input type="text" id="title" maxlength="80">
+          <button type="submit">Add task</button>
+        </form>
+        <p id="summary" aria-live="polite"></p>
+        <ul id="tasks"></ul>
+      </body>
+      </html>
+  hints:
+    - "`const box = document.createElement(\"input\"); box.type = \"checkbox\"; box.id = `task-${task.id}`; box.checked = task.done;`"
+    - "The label belongs to the box through `label.htmlFor = box.id`. Set its words with `textContent`, never with `innerHTML`."
+    - "`tasks.filter((t) => !t.done).length` counts the open tasks."
+    - "Read the title with `.value.trim()`, and stop with `return` when it is empty. Then `tasks.push({ id: ..., title: title, done: false })`."
+  model:
+    script.js: |
+      const KEY = "taskflow-tasks";
+      let tasks = JSON.parse(localStorage.getItem(KEY)) ?? [
+        { id: 1, title: "Write report", done: false },
+        { id: 2, title: "Call supplier", done: false },
+        { id: 3, title: "Plan team lunch", done: true },
+      ];
+
+      function save() {
+        localStorage.setItem(KEY, JSON.stringify(tasks));
+      }
+
+      function render() {
+        const list = document.querySelector("#tasks");
+        list.replaceChildren(); // start with an empty list
+
+        for (const task of tasks) {
+          const item = document.createElement("li");
+
+          const box = document.createElement("input");
+          box.type = "checkbox";
+          box.id = `task-${task.id}`;
+          box.checked = task.done;
+          box.addEventListener("change", () => {
+            task.done = box.checked;
+            save();
+            render();
+          });
+
+          const label = document.createElement("label");
+          label.htmlFor = box.id;
+          label.textContent = task.title;
+
+          item.append(box, " ", label);
+          list.append(item);
+        }
+
+        const open = tasks.filter((t) => !t.done).length;
+        document.querySelector("#summary").textContent = `${open} open tasks`;
+      }
+
+      document.querySelector("#add-form").addEventListener("submit", (event) => {
+        event.preventDefault(); // stay on this page
+        const titleBox = document.querySelector("#title");
+        const title = titleBox.value.trim();
+        if (title === "") {
+          return;
+        }
+        const nextId = Math.max(0, ...tasks.map((t) => t.id)) + 1;
+        tasks.push({ id: nextId, title: title, done: false });
+        save();
+        render();
+        event.target.reset();
+        titleBox.focus();
+      });
+
+      render();
+  tests:
+    - {label: the list, say: "3 tasks, each with a checkbox and its label", js: "const l=$$('#tasks li');const g=l.filter(x=>{const b=x.querySelector('input[type=checkbox]');return b&&b.labels.length&&b.labels[0].textContent.trim()});return [l.length===3&&g.length===3&&/Write report/.test(l[0].textContent), l.length+' items, '+g.length+' with a box and a label']", hint: "Each `li` needs a checkbox with an id, and a label with the same id in `htmlFor`."}
+    - {label: the summary, say: 2 open tasks, js: "const t=$('#summary').textContent;return [/\\b2 open/.test(t), t||'(empty)']", hint: "Only two of the three tasks are open at the start."}
+    - {label: tick “Write report”, say: 1 open task, js: "const b=$('#tasks input');if(!b)return [false,'no checkbox'];b.click();await wait(30);const t=$('#summary').textContent;return [/\\b1 open/.test(t)&&$('#tasks input').checked, t||'(empty)']", hint: "Listen for the change event of the box. Then change `task.done`, and call `render()`."}
+    - {label: add “Buy milk”, say: a fourth task, js: "type('#title','  Buy milk ');$('#add-form button').click();await wait(30);const l=$$('#tasks li');return [l.length===4&&/Buy milk/.test(l[3].textContent), l.length+' items']", hint: "Push an object with an id, a title and `done: false` to the array, and then call `render()`."}
+    - {label: add an empty title, say: still 3 tasks, js: "type('#title','   ');$('#add-form button').click();await wait(30);const n=$$('#tasks li').length;const g=$$('#tasks label').length;return [n===3&&g===3, n+' items']", hint: "`\"   \".trim()` is an empty text. Return before you add anything."}
+    - {label: "add “<b>Hi</b>”", say: is shown as plain text, js: "type('#title','<b>Hi</b>');$('#add-form button').click();await wait(30);const l=$('#tasks li:last-child');return [!$('#tasks b')&&/<b>Hi/.test(l.textContent), $('#tasks b')?'it became real HTML':l.textContent.trim()]", hint: "Use `textContent`. With `innerHTML`, visitors could put their own code in your page."}
+    - {label: after a change, say: the tasks are saved, js: "type('#title','Buy milk');$('#add-form button').click();await wait(30);const s=JSON.parse(localStorage.getItem('taskflow-tasks')||'[]');return [s.length===4, s.length?s.length+' tasks saved':'nothing saved']", hint: "Call `save()` before `render()`."}
+friendly-form:
+  chapter: 15
+  title: A friendly contact form
+  task: "Check the form before it is sent. `problemWith(field)` returns a message, or an empty text when the field is fine: a name is needed, an email needs an @ with something before and after it, and a message needs at least 10 characters. On submit, show every message, set `aria-invalid`, and move the focus to the first wrong field. When everything is fine, thank the person by name in `#sent`."
+  web: true
+  start:
+    script.js: |
+      const form = document.querySelector("#contact-form");
+      const fields = [...form.querySelectorAll("input, textarea")];
+
+      function problemWith(field) {
+        const value = field.value.trim();
+        // Use field.id: "name", "email" or "message".
+        return "";
+      }
+
+      function showProblem(field, message) {
+        // The message goes into the span with the id of the field plus "-error".
+
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+      });
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <title>Contact us</title>
+        <style>.error { color: #a4161a; }</style>
+        <script src="script.js" defer></script>
+      </head>
+      <body>
+        <h1>Contact us</h1>
+        <form id="contact-form" novalidate>
+          <p>
+            <label for="name">Name</label><br>
+            <input type="text" id="name" aria-describedby="name-error">
+            <span class="error" id="name-error"></span>
+          </p>
+          <p>
+            <label for="email">Email</label><br>
+            <input type="email" id="email" aria-describedby="email-error">
+            <span class="error" id="email-error"></span>
+          </p>
+          <p>
+            <label for="message">Message</label><br>
+            <textarea id="message" rows="3" aria-describedby="message-error"></textarea>
+            <span class="error" id="message-error"></span>
+          </p>
+          <button type="submit">Send</button>
+        </form>
+        <p id="sent" role="status"></p>
+      </body>
+      </html>
+  hints:
+    - "`if (field.id === \"name\" && value === \"\") { return \"Please enter your name.\"; }`"
+    - "For the email, `/^[^\\s@]+@[^\\s@]+$/.test(value)` is true when there is something before and after the @."
+    - "``document.querySelector(`#${field.id}-error`).textContent = message;`` and `field.setAttribute(\"aria-invalid\", message ? \"true\" : \"false\");`"
+    - "In the submit function, go through all fields. Remember the first one with a problem, and call its `focus()` after the loop."
+  model:
+    script.js: |
+      const form = document.querySelector("#contact-form");
+      const fields = [...form.querySelectorAll("input, textarea")];
+
+      function problemWith(field) {
+        const value = field.value.trim();
+        if (field.id === "name" && value === "") {
+          return "Please enter your name.";
+        }
+        if (field.id === "email" && !/^[^\s@]+@[^\s@]+$/.test(value)) {
+          return "Please enter an email address, like ana@example.com.";
+        }
+        if (field.id === "message" && value.length < 10) {
+          return "Please write at least 10 characters.";
+        }
+        return "";
+      }
+
+      function showProblem(field, message) {
+        document.querySelector(`#${field.id}-error`).textContent = message;
+        field.setAttribute("aria-invalid", message ? "true" : "false");
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        let firstBad = null;
+        for (const field of fields) {
+          const message = problemWith(field);
+          showProblem(field, message);
+          if (message && !firstBad) {
+            firstBad = field;
+          }
+        }
+        if (firstBad) {
+          firstBad.focus();
+          return;
+        }
+        const name = document.querySelector("#name").value.trim();
+        document.querySelector("#sent").textContent = `Thank you, ${name}! We'll reply soon.`;
+      });
+  tests:
+    - {label: everything empty, say: 3 messages, js: "$('form button').click();const n=['name','email','message'].filter(x=>$('#'+x+'-error').textContent.trim()).length;return [n===3&&!$('#sent').textContent.trim(), n+' messages']", hint: "Go through all the fields, also after the first problem."}
+    - {label: the wrong fields, say: "aria-invalid is true, and Name has the focus", js: "$('form button').click();const n=$$('[aria-invalid=true]').length,f=focused.length?focused[focused.length-1].id:'';return [n===3&&f==='name', n+' marked, focus on '+(f||'nothing')]", hint: "`setAttribute(\"aria-invalid\", \"true\")` for each problem, and one `focus()` for the first."}
+    - {label: "Ana, ana@, and a good message", say: only the email has a message, js: "type('#name','Ana');type('#email','ana@');type('#message','Do you have oat milk?');$('form button').click();const w=['name','email','message'].filter(x=>$('#'+x+'-error').textContent.trim());return [w.join()==='email', 'messages for: '+(w.join(', ')||'nothing')]", hint: "There must be something after the @."}
+    - {label: "a message of 9 characters", say: is too short, js: "type('#name','Ana');type('#email','ana@example.com');type('#message','123456789');$('form button').click();const t=$('#message-error').textContent;return [!!t.trim()&&!$('#sent').textContent.trim(), t||'accepted']", hint: "At least 10 means: `value.length < 10` is a problem."}
+    - {label: everything is fine, say: "thanks Ana, with no messages left", js: "$('form button').click();type('#name','Ana');type('#email','ana@example.com');type('#message','Do you have oat milk?');$('form button').click();const w=$$('.error').filter(e=>e.textContent.trim()).length,t=$('#sent').textContent;return [w===0&&/Ana/.test(t), (t||'no thanks')+(w?', '+w+' old messages':'')]", hint: "`showProblem(field, \"\")` clears an old message. So call it for good fields too."}
+theme-switch:
+  chapter: 15
+  title: A dark mode switch
+  task: "Make the button work. It sets `data-theme` on the html element to `dark` or `light`, keeps `aria-pressed` up to date, and saves the choice in `localStorage` under the name `theme`. The next visit starts with the saved choice."
+  web: true
+  start:
+    script.js: |
+      const button = document.querySelector("#theme");
+
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        // Set aria-pressed to "true" for dark and "false" for light.
+
+      }
+
+      // Start with the saved theme. Without one, follow the device:
+      // matchMedia("(prefers-color-scheme: dark)").matches
+
+      // When the button is clicked: choose the other theme, apply it and save it.
+
+    index.html: "@15/ThemeToggle/index.html"
+    style.css: "@15/ThemeToggle/style.css"
+  hints:
+    - "`button.setAttribute(\"aria-pressed\", String(theme === \"dark\"));`"
+    - "`localStorage.getItem(\"theme\") ?? ...` gives the saved value, or the part after ?? when nothing is saved."
+    - "In the click function: `const next = document.documentElement.dataset.theme === \"dark\" ? \"light\" : \"dark\";`"
+  model: {script.js: "@15/ThemeToggle/script.js"}
+  tests:
+    - {label: the start, say: "light or dark, like the device", js: "const t=document.documentElement.dataset.theme,d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';return [t===d, t||'no theme']", hint: "Call `applyTheme` once when the page opens."}
+    - {label: one click, before: "localStorage.setItem('theme','light')", say: dark, js: "$('#theme').click();const t=document.documentElement.dataset.theme;return [t==='dark', t||'no theme']", hint: "Add a click listener to the button."}
+    - {label: a second click, before: "localStorage.setItem('theme','light')", say: light again, js: "$('#theme').click();$('#theme').click();const t=document.documentElement.dataset.theme;return [t==='light', t||'no theme']", hint: "Look at the theme that is set now, and choose the other one."}
+    - {label: aria-pressed, before: "localStorage.setItem('theme','light')", say: "false, then true", js: "const a=$('#theme').getAttribute('aria-pressed');$('#theme').click();const b=$('#theme').getAttribute('aria-pressed');return [a==='false'&&b==='true', a+', then '+b]", hint: "Set it in `applyTheme`, so that it always fits the theme."}
+    - {label: the choice, before: "localStorage.setItem('theme','light')", say: is saved, js: "$('#theme').click();const t=localStorage.getItem('theme');return [t==='dark', 'saved: '+t]", hint: "`localStorage.setItem(\"theme\", next);`"}
+    - {label: the next visit, before: "localStorage.setItem('theme','dark')", say: starts dark, js: "const t=document.documentElement.dataset.theme,p=$('#theme').getAttribute('aria-pressed');return [t==='dark'&&p==='true', (t||'no theme')+', aria-pressed '+p]", hint: "Read the saved theme when the page opens."}
+stamp-card:
+  chapter: 15
+  title: "Debugging challenge: the stamp card"
+  task: "Ten stamps give a free coffee, but the button does not work. The script has three mistakes. Read the message below the page first, and repair one mistake at a time."
+  web: true
+  start:
+    script.js: "@15/FixMe/script.js"
+    index.html: "@15/FixMe/index.html"
+    style.css: "@15/FixMe/style.css"
+  hints:
+    - "The variable status is null, so `querySelector` found nothing. What is missing in front of an id?"
+    - "`dataset.count` is text. `\"0\" + 1` is `\"01\"`."
+    - "Look at the condition of the if. One equals sign puts a value into the variable."
+  model: {script.js: "@15/FixMeFixed/script.js"}
+  tests:
+    - {label: 1 click, say: 1 of 10 stamps, js: "$('#stamp').click();const t=$('#stamps').textContent;return [/^1 of 10/.test(t), t]", hint: "Open the page and select the button. The error message tells you which line to look at."}
+    - {label: 3 clicks, say: 3 of 10 stamps, js: "for(let i=0;i<3;i++)$('#stamp').click();const t=$('#stamps').textContent;return [/^3 of 10/.test(t), t]", hint: "Turn the text into a number before you add 1."}
+    - {label: 10 clicks, say: the next coffee is free, js: "for(let i=0;i<10;i++)$('#stamp').click();const t=$('#stamps').textContent;return [/^10 of 10/.test(t)&&/free/.test(t), t]", hint: "Compare with `===`."}
+split-bill:
+  chapter: 15
+  title: Split the bill
+  task: "Write `update()`. Show the total with the tip, and what each person pays, such as “Total €53.46: €17.82 each”. Work in whole cents, and round each share **up**. With 0 people or a wrong bill, show a clear message."
+  web: true
+  start:
+    script.js: |
+      const calculator = document.querySelector("#calculator");
+      const result = document.querySelector("#result");
+      const euros = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+
+      function update() {
+        const bill = calculator.querySelector("#bill").value;
+        const tip = calculator.querySelector("#tip").value;
+        const people = calculator.querySelector("#people").value;
+
+        // Turn all three into numbers, and check them.
+        // Calculate in cents, and show the result.
+
+      }
+
+      calculator.addEventListener("input", update);
+      update();
+    index.html: "@15/TipCalculator/index.html"
+    style.css: "@15/TipCalculator/style.css"
+  hints:
+    - "`Math.round(Number(bill) * 100)` gives whole cents."
+    - "The total is `Math.round(billCents * (100 + tipPercent) / 100)`."
+    - "`Math.ceil(totalCents / people)` rounds up, so there is always enough money."
+    - "Stop with a message when `!(billCents >= 0) || !Number.isInteger(people) || people < 1`."
+  model: {script.js: "@15/TipCalculator/script.js"}
+  tests:
+    - {label: "€48.60, 10%, 3 people", say: "€53.46 and €17.82", js: "const t=$('#result').textContent;return [/53\\.46/.test(t)&&/17\\.82/.test(t), t||'(empty)']", hint: "4860 cents plus 10% is 5346 cents. Divided by 3, that is 1782."}
+    - {label: "€100, no tip, 3 people", say: €33.34 each, js: "type('#bill','100');pick('#tip',0);type('#people','3');const t=$('#result').textContent;return [/100\\.00/.test(t)&&/33\\.34/.test(t), t||'(empty)']", hint: "Three times 33.33 is only 99.99. Round up with `Math.ceil`."}
+    - {label: 0 people, say: "a message, and no numbers", js: "type('#people','0');const t=$('#result').textContent;return [t.trim().length>5&&!/Infinity|NaN|€\\s?\\d/.test(t), t||'(empty)']", hint: "Dividing by 0 gives Infinity in JavaScript. Check the number of people first."}
+    - {label: 2.5 people, say: a message, js: "type('#people','2.5');const t=$('#result').textContent;return [t.trim().length>5&&!/NaN|€\\s?\\d/.test(t), t||'(empty)']", hint: "`Number.isInteger(people)` is false for 2.5."}
+quiz-page:
+  chapter: 15
+  title: A quiz page
+  task: "Build the quiz from the array. Each question becomes a `fieldset` with a `legend`, and a radio button with a label for each option. On submit, show “You scored X out of 3.” in `#score`."
+  web: true
+  start:
+    script.js: |
+      const questions = [
+        { text: "What does \"2\" + 2 give?", options: ["4", "\"22\"", "An error"], answer: 1 },
+        { text: "Which keyword makes a name that can't be reassigned?", options: ["let", "var", "const"], answer: 2 },
+        { text: "Which is safe for text a visitor typed?", options: ["innerHTML", "textContent"], answer: 1 },
+      ];
+
+      const form = document.querySelector("#quiz");
+      const area = document.querySelector("#questions");
+
+      questions.forEach((question, q) => {
+        // Make the fieldset, the legend and the radio buttons, and add them to area.
+
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        // Count the right answers, and show the score.
+
+      });
+    index.html: "@15/QuizPage/index.html"
+    style.css: "@15/QuizPage/style.css"
+  hints:
+    - "Inside the loop, use a second one: `question.options.forEach((option, o) => { ... })`."
+    - "All radio buttons of one question share a name, such as `` `q${q}` ``. Each one has its own id, such as `` `q${q}-o${o}` ``, and `input.value = o`."
+    - "``form.querySelector(`input[name=\"q${q}\"]:checked`)`` finds the chosen button, or null. Compare `Number(chosen.value)` with `question.answer`."
+  model: {script.js: "@15/QuizPage/script.js"}
+  tests:
+    - {label: the questions, say: 3 fieldsets with a legend, js: "const f=$$('fieldset'),n=f.filter(x=>x.querySelector('legend')&&x.querySelector('legend').textContent.trim()).length;return [f.length===3&&n===3, f.length+' fieldsets, '+n+' with a legend']", hint: "`document.createElement(\"fieldset\")`, once for each question."}
+    - {label: the options, say: 8 radio buttons with a label, js: "const r=$$('input[type=radio]'),n=r.filter(x=>x.labels.length&&x.labels[0].textContent.trim()).length;return [r.length===8&&n===8, r.length+' buttons, '+n+' with a label']", hint: "The questions have 3, 3 and 2 options."}
+    - {label: one answer for each question, say: 3 can be chosen, js: "const r=$$('input[type=radio]');r.forEach(x=>x.click());const n=r.filter(x=>x.checked).length;return [n===3, n+' chosen']", hint: "Each question needs its own name for the group."}
+    - {label: all answers right, say: 3 out of 3, js: "const f=$$('fieldset');[1,2,1].forEach((a,i)=>f[i]&&f[i].querySelectorAll('input')[a]&&f[i].querySelectorAll('input')[a].click());$('#quiz button').click();const t=$('#score').textContent;return [/3 out of 3/.test(t), t||'(empty)']", hint: "The value of a radio button is text, and the answer is a number. Compare with `Number()`."}
+    - {label: "one right, one wrong, one empty", say: 1 out of 3, js: "const f=$$('fieldset');if(f.length<2||!f[1].querySelector('input'))return [false,'no questions'];f[0].querySelectorAll('input')[1].click();f[1].querySelectorAll('input')[0].click();$('#quiz button').click();const t=$('#score').textContent;return [/1 out of 3/.test(t), t||'(empty)']", hint: "A question without an answer gives null. Check for that before you read its value."}
+open-now:
+  chapter: 15
+  title: Open now?
+  task: "Write `isOpen(date)`. Sunny Café is open from Monday to Friday, 8:00 to 18:00, and on Saturday, 9:00 to 17:00. It is closed on Sunday. At the closing minute itself, it is closed."
+  web: true
+  start:
+    script.js: |
+      function isOpen(date) {
+        const day = date.getDay(); // 0 is Sunday, 6 is Saturday
+        const minutes = date.getHours() * 60 + date.getMinutes();
+
+        return false; // Change this.
+      }
+
+      // Months count from 0, so 10 is November. 5 November 2026 is a Thursday.
+      const now = new Date(2026, 10, 5, 10, 30);
+      document.querySelector("#state").textContent = isOpen(now) ? "Open now" : "Closed now";
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <title>Opening hours</title>
+        <script src="script.js" defer></script>
+      </head>
+      <body>
+        <h1>Sunny Café</h1>
+        <p id="state"></p>
+      </body>
+      </html>
+  hints:
+    - "Minutes since midnight are easy to compare: 8:00 is `8 * 60`."
+    - "Deal with Sunday first, then Saturday, and then the other days."
+    - "`minutes >= 8 * 60 && minutes < 18 * 60`"
+  model:
+    script.js: |
+      function isOpen(date) {
+        const day = date.getDay(); // 0 is Sunday, 6 is Saturday
+        const minutes = date.getHours() * 60 + date.getMinutes();
+
+        if (day === 0) {
+          return false;
+        }
+        if (day === 6) {
+          return minutes >= 9 * 60 && minutes < 17 * 60;
+        }
+        return minutes >= 8 * 60 && minutes < 18 * 60;
+      }
+
+      // Months count from 0, so 10 is November. 5 November 2026 is a Thursday.
+      const now = new Date(2026, 10, 5, 10, 30);
+      document.querySelector("#state").textContent = isOpen(now) ? "Open now" : "Closed now";
+  tests:
+    - {label: "Thursday, 07:59 and 08:00", say: "closed, then open", js: "const a=isOpen(new Date(2026,10,5,7,59)),b=isOpen(new Date(2026,10,5,8,0));return [a===false&&b===true, oc(a)+', then '+oc(b)]", hint: "8:00 itself counts as open, so use `>=`."}
+    - {label: "Thursday, 17:59 and 18:00", say: "open, then closed", js: "const a=isOpen(new Date(2026,10,5,17,59)),b=isOpen(new Date(2026,10,5,18,0));return [a===true&&b===false, oc(a)+', then '+oc(b)]", hint: "18:00 itself is closed, so use `<`."}
+    - {label: "Saturday, 08:30 and 09:00", say: "closed, then open", js: "const a=isOpen(new Date(2026,10,7,8,30)),b=isOpen(new Date(2026,10,7,9,0));return [a===false&&b===true, oc(a)+', then '+oc(b)]", hint: "Saturday is day 6, and it opens an hour later."}
+    - {label: "Saturday, 17:00", say: closed, js: "const a=isOpen(new Date(2026,10,7,17,0)),b=isOpen(new Date(2026,10,7,16,59));return [a===false&&b===true, oc(a)]", hint: "On Saturday it closes at 17:00."}
+    - {label: "Sunday, 12:00", say: closed, js: "const a=isOpen(new Date(2026,10,8,12,0));return [a===false, oc(a)]", hint: "Sunday is day 0, not day 7."}

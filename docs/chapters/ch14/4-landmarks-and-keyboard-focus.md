@@ -23,7 +23,10 @@ Why name the navigation? Many sites have more than one nav: a main menu at the t
 
 ### ARIA: use it carefully
 
-{{picture 14-048-0 | ARIA: use it carefully. ARIA extra attributes, like aria-label, that add names and roles for assistive technology if real HTML element does the job (button, nav, label), use Rule 1 it instead role="button" on a div doesn't make it focusable or Changes nothing else clickable with a key naming things that have no visible text, like two navs or an; Good uses icon button}}
+- **ARIA:** extra attributes, like aria-label, that add names and roles for assistive technology.
+- **Rule 1:** if a real HTML element does the job (button, nav, label), use it instead.
+- **Changes nothing else:** `role="button"` on a div doesn’t make it focusable or clickable with a key.
+- **Good uses:** naming things that have no visible text, like two navs or an icon button.
 
 `aria-label` belongs to a family of attributes called ARIA: Accessible Rich Internet Applications. They let you add names, roles, and states for assistive technology. ARIA attributes start with aria dash, or use the role attribute. The W3C’s own first rule of ARIA is: if a native HTML element already does the job, use it, instead of adding ARIA. A real button, a real nav, a real label. Because ARIA only changes what assistive technology is told.
 
@@ -31,7 +34,12 @@ It doesn’t change behaviour. Putting `role="button"` on a div makes a screen r
 
 ### Touch targets: big enough for a finger
 
-{{picture 14-049-0 | Touch targets: big enough for a finger. targets at least 24 x 24 CSS pixels, or with enough; WCAG 2.2, level AA space around them; Café buttons Place order and Start again: 123x44 and pixels; Nav links 64x29, 62x29 and 80x29 pixels, thanks to their padding; only 13x13, but tapping the label ticks the box too}}
+| What | Size |
+| --- | --- |
+| WCAG 2.2, level AA | Targets at least 24 × 24 CSS pixels, or with enough space around them |
+| Café buttons | Place order and Start again: 123×44 and 121×46 pixels |
+| Nav links | 64×29, 62×29 and 80×29 pixels, thanks to their padding |
+| Checkboxes | Only 13×13, but tapping the label ticks the box too |
 
 On a phone, people tap with a finger, which is much less precise than a mouse pointer. So small targets are hard to hit, especially for people with tremors. WCAG 2.2, at level double A, asks for targets of at least 24 by 24 CSS pixels, or enough empty space around smaller ones. Bigger is better: many design guides suggest about 44. I measured Sunny Café’s order page on the phone. The buttons are 123 by 44 and 121 by 46 pixels, thanks to their padding. Comfortable.
 

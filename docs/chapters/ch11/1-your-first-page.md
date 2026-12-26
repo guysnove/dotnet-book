@@ -25,7 +25,12 @@ A heading inside the body, a list item inside a list. You’ll use the DOM with 
 
 ### HTML compared with C#
 
-{{picture 11-004-0 | HTML compared with C#. C#; a programming language; Gives step-by-step instructions Built with dotnet build, then run Mistakes stop the build; Loops, decisions, variables; HTML; a markup language; Describes content and its structure; Opened directly by a browser; Mistakes are silently repaired; No loops, no variables: just content}}
+| C#: a programming language | HTML: a markup language |
+| --- | --- |
+| Gives step-by-step instructions | Describes content and its structure |
+| Built with dotnet build, then run | Opened directly by a browser |
+| Mistakes stop the build | Mistakes are silently repaired |
+| Loops, decisions, variables | No loops, no variables: just content |
 
 If you’ve followed the course so far, you know C#. HTML is a very different kind of language, and it helps to see how. C# is a programming language. It gives the computer instructions, step by step, with variables, decisions, and loops. It’s compiled with dotnet build, and mistakes stop the build with an error. HTML is a markup language: the ML in its name. It doesn’t give instructions. It marks up content, labelling each piece: this is a heading, this is a list.
 
@@ -33,7 +38,13 @@ The browser opens it directly, with no build step, and it quietly repairs mistak
 
 ### A very short history of HTML
 
-{{picture 11-005-0 | A very short history of HTML. When What happened; 1991 Tim Berners-Lee publishes the first description of HTML tags; 1990s Browsers compete, adding their own tags; pages break between browsers 2000s Web standards bodies push for one shared set of rules; 2014 HTML5 becomes an official W3C Recommendation; HTML is a "living standard", maintained by WHATWG and updated; continuously}}
+| When | What happened |
+| --- | --- |
+| 1991 | Tim Berners-Lee publishes the first description of HTML tags |
+| 1990s | Browsers compete, adding their own tags; pages break between browsers |
+| 2000s | Web standards bodies push for one shared set of rules |
+| 2014 | HTML5 becomes an official W3C Recommendation |
+| Today | HTML is a “living standard”, maintained by WHATWG and updated continuously |
 
 A tiny bit of history, so the names you’ll hear make sense. In 1991 Tim Berners-Lee, who invented the web at CERN, published the first description of HTML’s tags. In the nineties, browsers competed by inventing their own tags, so a page could look completely different, or not work at all, in another browser. In the two thousands, standards organisations pushed for one shared set of rules that every browser follows. In 2014 HTML five became an official recommendation of the W3C, the World Wide Web Consortium. That’s why you’ll often hear modern HTML called HTML five.
 
@@ -53,7 +64,11 @@ This one is called href, for hypertext reference: where the link goes. An attrib
 
 ### Set up a folder for this chapter
 
-{{picture 11-007-0 | Set up a folder for this chapter. for example html-practice in your Documents; Code File, then Open Folder... New file index.html (lowercase, no spaces: you'll see why later); Write the page the code on the next screen; Open double-click the file, or drag it onto a browser window}}
+1. **Make a folder,** for example html-practice in your Documents.
+2. **Open it in VS Code:** File, then Open Folder…
+3. **New file:** `index.html` (lowercase, no spaces: you’ll see why later).
+4. **Write the page:** the code comes next.
+5. **Open it in a browser:** double-click the file, or drag it onto a browser window.
 
 Let’s write your first page. Here’s how to set up. Make a folder for this chapter’s practice, for example html practice in your Documents. Open it in VS Code, with File, then Open Folder. Create a new file called `index.html`. Use lowercase letters, and no spaces. Index is the traditional name for a website’s home page: web servers send it automatically when someone visits a folder. Later, you’ll see why lowercase matters. Type the page you’ll see on the next screen. Type it, rather than copying it, because typing is how the tags become familiar.
 
@@ -79,7 +94,13 @@ And if you change the file, save it, then refresh the browser, with F5, to see t
 
 ### VS Code shortcuts for HTML
 
-{{picture 11-010-0 | VS Code shortcuts for HTML. then Tab in an empty .html file: Emmet writes the whole skeleton for you; Auto-close type <p> and VS Code adds </p> for you; Format Document: fixes the indentation (Shift+Alt+F on; Alt+Shift+F; turn the selected lines into a comment, or back; a popular extension that refreshes the browser every; Live Server (optional) time you save}}
+| Shortcut | What it does |
+| --- | --- |
+| `!` then Tab | In an empty .html file, Emmet writes the whole skeleton for you |
+| Auto-close | Type `<p>` and VS Code adds `</p>` for you |
+| Shift+Alt+F | Format Document: fixes the indentation |
+| Ctrl+/ | Turns the selected lines into a comment, or back |
+| Live Server (optional) | A popular extension that refreshes the browser every time you save |
 
 Once you’ve typed the skeleton by hand a few times, VS Code can save you a lot of typing. Here are some shortcuts. On a Mac, use Command instead of Control, and Option instead of Alt. In an empty `.html` file, type an exclamation mark, and press Tab. A built-in tool called Emmet writes the whole skeleton for you. Check its lang attribute, and change the title. When you type an opening tag, VS Code usually adds the closing tag for you, which helps prevent unclosed elements.
 

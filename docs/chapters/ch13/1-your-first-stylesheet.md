@@ -51,7 +51,12 @@ To see the difference, I opened the page with the stylesheet blocked. This is th
 
 ### The browser’s own default styles
 
-{{picture 13-008-0 | The browser’s own default styles. body margin 8px, font "Times New Roman", 16px h1 font-size 32px, bold (700), margins 21.44px margins 16px above and below; a blue, underlined; purple once visited}}
+| Element | Chromium’s real default |
+| --- | --- |
+| body | margin 8px, font "Times New Roman", 16px |
+| h1 | font-size 32px, bold (700), margins 21.44px |
+| p | margins 16px above and below |
+| a | blue, underlined; purple once visited |
 
 Where does the plain look come from? Every browser has its own built-in stylesheet, called the user agent stylesheet. I asked Chromium for the computed values on the unstyled page. Here they are. The body has an eight pixel margin all round, which is why text never touches the window’s edge. The font is Times New Roman, at 16 pixels. An h1 is 32 pixels, bold, with about 21 pixels of margin above and below. Paragraphs have 16 pixel margins, which makes the gaps between them.
 
@@ -71,7 +76,11 @@ Here’s a CSS rule, taken apart. The selector says which elements the rule appl
 
 ### Writing CSS in VS Code
 
-{{picture 13-011-0 | Writing CSS in VS Code. New file style.css in the same folder as the page (or a css folder); Suggestions type a few letters of a property: VS Code lists matching ones; Colour squares square shows each colour; click it for a colour picker; VS Code underlines unknown properties as you type; Save, the browser only reads the file again when you refresh}}
+1. **New file:** style.css in the same folder as the page (or a css folder).
+2. **Suggestions:** type a few letters of a property, and VS Code lists matching ones.
+3. **Colour squares:** a small square shows each colour; click it for a colour picker.
+4. **Wavy lines:** VS Code underlines unknown properties as you type.
+5. **Save, then refresh:** the browser only reads the file again when you refresh.
 
 VS Code is very helpful with CSS, with no extensions needed. Here’s what to expect. Create a new file called `style.css`, next to your page, or in a css folder. Type a few letters of a property, and VS Code suggests matching names. After the colon, it suggests valid values. This is the easiest way to learn what exists. Next to every colour, VS Code shows a small coloured square. Click it to open a colour picker.
 

@@ -9,9 +9,13 @@ lesson: 8
 
 ### Guided exercise 1: a live total for Sunny Café
 
-{{picture 15-131-0 | Guided exercise 1: a live total for Sunny Café. Show the order's total, updated with every change; Store prices in data- attributes, in cents. Listen for input on the whole form. Format the result as euros.}}
+> Show the order’s total, updated with every change.
+>
+> Store prices in data- attributes, in cents. Listen for input on the whole form. Format the result as euros.
 
 Time for the guided exercises. Follow along with me: the finished files are in this chapter’s code folder, in SunnyCafe. Start from your own copy of Sunny Café from Chapter 14. Exercise one: a live total on the order form. Three small changes to the HTML, and one new script file.
+
+[Write it here and check it](practice.md#live-total){ .btn }
 
 ### order.html: prices in data- attributes
 
@@ -39,7 +43,16 @@ Line 43 shows the starting message. And line 44 un-hides the total paragraph, wh
 
 ### Testing the total, for real
 
-{{picture 15-136-0 | Testing the total, for real. What was chosen The page showed; Nothing yet (page just opened) Coffee; Coffee, small, extra shot; Coffee, large, oat milk; Coffee, large, oat milk, quantity 3 Tea, small, quantity 3; Coffee, quantity box emptied; Any order, then Start again; choose a drink €2.20; €2.80; €3.00; €9.00; €5.40; check the quantity; choose a drink}}
+| What was chosen | The page showed |
+| --- | --- |
+| Nothing yet (page just opened) | choose a drink |
+| Coffee | €2.20 |
+| Coffee, small, extra shot | €2.80 |
+| Coffee, large, oat milk | €3.00 |
+| Coffee, large, oat milk, quantity 3 | €9.00 |
+| Tea, small, quantity 3 | €5.40 |
+| Coffee, quantity box emptied | check the quantity |
+| Any order, then Start again | choose a drink |
 
 Then test it, with real choices. I had the browser open the page, and choose each of these orders, and recorded what the page showed. Just opened: choose a drink. A coffee: two euros 20. Small, with an extra shot: two euros 80. Large with oat milk: three euros. Three of those: nine euros. Three small teas: five euros 40. The quantity box emptied: check the quantity. And after Start again: back to choose a drink. Check every number yourself, with the prices on the form. Testing like this, including the odd cases like an empty box, is exactly how you find bugs. As you’ll see in the case study, the first two versions of this script failed these tests.
 
@@ -47,9 +60,13 @@ Then test it, with real choices. I had the browser open the page, and choose eac
 
 ### Guided exercise 2: TaskFlow’s task list comes alive
 
-{{picture 15-137-0 | Guided exercise 2: TaskFlow’s task list comes alive. Add tasks, tick them off, and keep them after a refresh; An array of task objects, a render function that rebuilds the list, events for the form and the checkboxes, and localStorage.}}
+> Add tasks, tick them off, and keep them after a refresh.
+>
+> An array of task objects, a render function that rebuilds the list, events for the form and the checkboxes, and localStorage.
 
 Exercise two: TaskFlow’s task list. Until now it was a static table. Now it becomes a working list: add a task, tick tasks off, show only open tasks, and keep everything after a refresh. The idea at the centre is simple, and it’s how most modern web applications work. The tasks live in a JavaScript array. A render function rebuilds the visible list from the array. And every change updates the array first, then calls render. The page is always a picture of the data.
+
+[Write it here and check it](practice.md#task-list){ .btn }
 
 ### tasks.js: the data, and saving it
 
@@ -139,11 +156,15 @@ The summary became 3 open tasks, 2 overdue, the focus moved to the title box, th
 
 ### Guided exercise 3: a friendly contact form
 
-{{picture 15-153-0 | Guided exercise 3: a friendly contact form. Check the form before it's sent, and explain every problem; A message next to each field, connected with aria-describedby, aria-invalid on bad fields, and the focus moved to the first problem.}}
+> Check the form before it’s sent, and explain every problem.
+>
+> A message next to each field, connected with aria-describedby, aria-invalid on bad fields, and the focus moved to the first problem.
 
 Exercise three: a contact form for Sunny Café, with friendly checks. In Chapter 12, you used the browser’s own validation, with required and `type="email"`. That works, but you can’t fully control how its messages look, or what they say. Many sites write their own checks in JavaScript instead, and that’s what you’ll do now. The goals: a clear message next to each field, readable by screen readers, and the focus moved to the first problem.
 
 And remember Chapter 12’s rule: this is a convenience for the visitor. The server must still check everything again, because anyone can send anything.
+
+[Write it here and check it](practice.md#friendly-form){ .btn }
 
 ### contact.html: one field
 
@@ -185,9 +206,13 @@ Then the browser typed a name, an email without a dot after the at sign, and a q
 
 ### Guided exercise 4: a dark mode switch
 
-{{picture 15-161-0 | Guided exercise 4: a dark mode switch. Let visitors choose light or dark, and remember it; Follow the device's setting at first. A button with aria-pressed. A data-theme attribute on <html>. localStorage for the choice.}}
+> Let visitors choose light or dark, and remember it.
+>
+> Follow the device’s setting at first. A button with aria-pressed. A data-theme attribute on the html element. localStorage for the choice.
 
 One more guided exercise, which brings Chapters 13, 14, and 15 together. In Chapter 14, the café followed the device’s dark mode setting automatically. Some visitors want to choose for themselves, just for your site. So: a switch. The plan: at first, follow the device’s setting. A button, with `aria-pressed`, toggles the theme. The theme is stored as a `data-theme` attribute on the html element, which CSS can select. And local storage remembers the choice.
+
+[Write it here and check it](practice.md#theme-switch){ .btn }
 
 ### ThemeToggle: style.css
 

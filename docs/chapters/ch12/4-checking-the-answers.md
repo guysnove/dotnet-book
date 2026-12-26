@@ -23,7 +23,13 @@ Here’s what happened when I pressed Book without filling anything in. A real s
 
 ### Chromium’s real validation messages
 
-{{picture 12-043-0 | Chromium’s real validation messages. Field Typed Message; who (empty) Please fill out this field. Please lengthen this text to 2 characters or more (you are; whe currently using 1 character). mail ana@ Please enter a part following 'ana@' is incomplete. guests 12 Value must be less than or equal to 8. code abc12 Please match the requested format.}}
+| Field | Typed | Message |
+| --- | --- | --- |
+| who | (empty) | Please fill out this field. |
+| who | A | Please lengthen this text to 2 characters or more (you are currently using 1 character). |
+| mail | ana@ | Please enter a part following '@'. 'ana@' is incomplete. |
+| guests | 12 | Value must be less than or equal to 8. |
+| code | abc12 | Please match the requested format. |
 
 I typed some wrong values, and asked Chromium for each field’s validation message. These are its real messages, in American English. An empty required field: please fill out this field. A one-letter name, when the minimum is two: please lengthen this text to two characters or more, you are currently using one character. Ana, with an at sign and nothing after it: please enter a part following the at sign. The browser checks the basic shape of an email address.
 
@@ -31,7 +37,14 @@ It can’t check that the address really exists. 12 guests, when the maximum is 
 
 ### Validation attributes, in one place
 
-{{picture 12-044-0 | Validation attributes, in one place. Attribute Works on Means; Can't be empty (a checkbox must be; required almost every control; minlength /maxlength text, email, password, textarea Shortest longest text; min max number, date, time, range Smallest largest value step number, time, date, range Allowed steps, e.g. step="1800" seconds pattern text, tel, email, password Must match a regular expression; Must look like an email address a web; type="email" "url input address}}
+| Attribute | Works on | Means |
+| --- | --- | --- |
+| `required` | almost every control | Can’t be empty (a checkbox must be ticked) |
+| `minlength` / `maxlength` | text, email, password, textarea | Shortest / longest text |
+| `min` / `max` | number, date, time, range | Smallest / largest value |
+| `step` | number, time, date, range | Allowed steps, for example `step="1800"` seconds |
+| `pattern` | text, tel, email, password | Must match a regular expression |
+| `type="email"` / `"url"` | input | Must look like an email address / a web address |
 
 Here are the validation attributes, in one place, for reference. They’re also in your materials. Required, on almost every control. On a checkbox, it means the box must be ticked. Minlength and maxlength, for text. Min and max, for numbers, dates, and times. Step, for the allowed steps between values. You’ll use it in a practice exercise. Pattern, for a regular expression. And the email and url input types, which check the basic shape of an email address, or a web address. Combine them freely: an input can be required, have a maximum length, and a pattern, all at once.
 
@@ -53,7 +66,12 @@ Someone could also simply open the browser’s developer tools, delete the requi
 
 ### Two layers of checking
 
-{{picture 12-047-0 | Two layers of checking. In the browser; required, min, max, pattern... Instant feedback while typing; Saves to the server Easily skipped or switched off; not protection; On the server your C# code; Runs for every request, always Can check things the browser can't e.g. is this user name already taken? The real protection}}
+| In the browser: required, min, max, pattern… | On the server: your C# code |
+| --- | --- |
+| Instant feedback while typing | Runs for every request, always |
+| Saves a trip to the server | Can check things the browser can’t |
+| Easily skipped or switched off | For example: is this user name already taken? |
+| A convenience, not protection | The real protection |
 
 So you’ll always have two layers of checking. In the browser: required, min, max, pattern, and the input types. They give instant feedback, and save a trip to the server. But they’re easily skipped. On the server, in your C# code: checks that run for every request, no matter where it came from. And the server can check things the browser can’t know, like whether a user name is already taken, or whether a pick-up time is still free.
 
@@ -63,7 +81,14 @@ Remember Chapter 10’s TaskItem, which refused a blank title in its constructor
 
 ### More useful attributes
 
-{{picture 12-048-0 | More useful attributes. Attribute; placeholder; value; autocomplete; readonly; disabled; type="hidden"; Does; Grey example text in an empty box label!); A starting value; Lets the browser fill in saved details; Shown and sent, but can't be changed; Greyed out, and not sent at all; Not shown, but sent; Example; placeholder="ABC12"; value="2"; autocomplete="email"; an order number; a button until a box is ticked; which shop the order is for}}
+| Attribute | Does | Example |
+| --- | --- | --- |
+| `placeholder` | Grey example text in an empty box (not a label!) | `placeholder="ABC12"` |
+| `value` | A starting value | `value="2"` |
+| `autocomplete` | Lets the browser fill in saved details | `autocomplete="email"` |
+| `readonly` | Shown and sent, but can’t be changed | an order number |
+| `disabled` | Greyed out, and not sent at all | a button until a box is ticked |
+| `type="hidden"` | Not shown, but sent | which shop the order is for |
 
 Here are a few more attributes you’ll meet. Placeholder: grey example text in an empty box. Use it for examples, never instead of a label. Value: a starting value, like two guests. Autocomplete: tells the browser what a field is, like email or name, so it can offer to fill in the user’s saved details. It saves people a lot of typing, and helps password managers. Readonly: the value is shown and sent, but can’t be changed. Disabled: the control is greyed out, and not sent at all.
 
@@ -95,6 +120,8 @@ And what was really sent. The readonly order number: sent. The new quantity, fiv
 
 Time to check everything you’ve learned about what gets sent. This form is submitted without changing anything. Which names and values will FormEcho receive? Write your list down.
 
+{{ask ch12-sent}}
+
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
 {{code 12/FormEcho/wwwroot/predict.html 10-25}}
@@ -113,7 +140,12 @@ And here’s the real output: `city = "Lisbon"`, `news = "yes"`, `table = "t2"`,
 
 ### Ways around browser validation
 
-{{picture 12-054-0 | Ways around browser validation. Way How easy; Send the request directly, with curl or a script One command, as you saw Edit the page in the developer tools Delete required or max, then submit Turn validation off: <form novalidate> One attribute; An old or unusual browser Some checks may simply be missing}}
+| Way | How easy |
+| --- | --- |
+| Send the request directly, with curl or a script | One command, as you saw |
+| Edit the page in the developer tools | Delete required or max, then submit |
+| Turn validation off: `<form novalidate>` | One attribute |
+| An old or unusual browser | Some checks may simply be missing |
 
 To make the point completely clear, here are four ways around browser validation, all easy. Sending the request directly, with curl or a small script, as you saw. Editing the page in the browser’s developer tools, from Chapter 11: delete the required attribute, and submit. The novalidate attribute on a form turns off all its built-in checks. Developers sometimes use it when JavaScript does the checking instead. And an old or unusual browser, which may simply not support some checks. None of these needs any special skill. So: browser validation helps honest users. Server validation stops everyone else.
 

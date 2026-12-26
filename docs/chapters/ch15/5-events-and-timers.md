@@ -27,7 +27,14 @@ That tells screen readers to announce the new text when it changes, so a blind c
 
 ### Events you’ll use most
 
-{{picture 15-094-0 | Events you’ll use most. Event Happens when... Typical use; a button or link is pressed (mouse, Enter, click Space, a tap) buttons; the value of a box, list or checkbox; input live totals, previews, counters changes; change a change is finished (for text: when checkboxes, drop-downs leaving the box); submit a form is sent (button, or Enter checking a form; staying on the page; keydown a key is pressed keyboard shortcuts; DOMContentLoaded the HTML has been read not needed with defer}}
+| Event | Happens when… | Typical use |
+| --- | --- | --- |
+| `click` | a button or link is pressed (mouse, Enter, Space, a tap) | buttons |
+| `input` | the value of a box, list or checkbox changes | live totals, previews, counters |
+| `change` | a change is finished (for text: when leaving the box) | checkboxes, drop-downs |
+| `submit` | a form is sent (button, or Enter in a box) | checking a form; staying on the page |
+| `keydown` | a key is pressed | keyboard shortcuts |
+| `DOMContentLoaded` | the HTML has been read | not needed with defer |
 
 Here are the events you’ll use most. Click: a button or a link was pressed, by any means: a mouse, Enter, Space, or a finger. Input: the value of a box, a list, or a checkbox changed. Perfect for anything live. Change: similar, but for text boxes, it only happens when the person finishes and leaves the box. Submit: a form is being sent. It happens on the form, not the button, whether the person clicks the button or presses Enter in a box. It’s the right event for checking a form. Key down: a key was pressed.
 
@@ -95,23 +102,9 @@ I read the status text at four moments after the page loaded. After 0.2 seconds:
 
 ## Events {: data-t="4464" }
 
-### QUICK CHECK
+### Quick check
 
-{{picture 15-105-0 | Question: Ten Add buttons are inside one <ul>. What's the simplest way to handle all their clicks? A) Ten separate functions. B) One listener on the <ul>, using event.target. C) An onclick attribute on each button. D) A setTimeout that checks every second.}}
-
-A quick check. Ten Add buttons are inside one list. What’s the simplest way to handle all their clicks?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-{{picture 15-105-1 | Question: Ten Add buttons are inside one <ul>. What's the simplest way to handle all their clicks? A) Ten separate functions. B) One listener on the <ul>, using event.target. C) An onclick attribute on each button. D) A setTimeout that checks every second. Note: clicks bubble up to the list; event.target (with closest) says which button was clicked.}}
-
-B. One listener on the list, using `event.target` and closest to find which button was clicked. That’s event delegation.
-
-{{picture 15-106-1 | input or change? A real test. Real output: the console, while typing Ana and pressing Tab; $ # a box with an input listener and a change listener; input: "A"; input: "An"; input: "Ana"; change: "Ana"}}
-
-Here’s the difference between input and change, for real. This page has a text box with two listeners, one for each event, each logging the box’s value. I clicked the box, typed A, n, a, and pressed Tab. Input happened three times, once for each letter: A, then A n, then Ana. Change happened only once, when the focus left the box, with the finished value. So for a live preview or a live total, use input. For something that should happen once, when a person has finished, use change.
-
-</details>
+{{ask ch15-events}}
 
 ### The event object
 
