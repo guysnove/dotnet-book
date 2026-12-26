@@ -16,21 +16,24 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Microsoft.AspNetCore.Http
 {
+    // A missing name gives an empty text, not an error.
+    public class Values() : Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { public new string this[string key] { get => TryGetValue(key, out var v) ? v : ""; set => base[key] = value; } }
     public class HttpRequest
     {
         public string Method { get; set; } = "GET";
         public string Path { get; set; } = "/";
         public string QueryString { get; set; } = "";
-        public Dictionary<string, string> Query { get; } = new(StringComparer.OrdinalIgnoreCase);
-        public Dictionary<string, string> Form { get; } = new(StringComparer.OrdinalIgnoreCase);
-        public Dictionary<string, string> Headers { get; } = new(StringComparer.OrdinalIgnoreCase);
+        public Values Query { get; } = new();
+        public Values Form { get; } = new();
+        internal readonly List<(string Name, string Value)> All = new();
+        public Values Headers { get; } = new();
         internal string Body = "";
     }
     public class HttpResponse
     {
         public int StatusCode { get; set; } = 200;
         public string ContentType { get; set; } = "";
-        public Dictionary<string, string> Headers { get; } = new(StringComparer.OrdinalIgnoreCase);
+        public Values Headers { get; } = new();
         internal string Text = "";
         internal bool Started;
         public Task WriteAsync(string text) { Started = true; Text += text; return Task.CompletedTask; }
@@ -259,6 +262,7 @@ namespace Microsoft.AspNetCore.Builder
         internal WebApplication(Services s) => services = s;
         public static WebApplicationBuilder CreateBuilder(string[]? args = null) => new();
         public IServiceProvider Services => new Provider(services);
+        public ILogger Logger { get; } = new PageLogger<WebApplication>();
         public void MapGet(string pattern, Delegate handler) => endpoints.Add(new() { Pattern = pattern, Code = handler });
         public void MapPost(string pattern, Delegate handler) => endpoints.Add(new() { Method = "POST", Pattern = pattern, Code = handler });
         public void Use(Func<HttpContext, RequestDelegate, Task> step) => pipeline.Add(next => context => step(context, next));
@@ -299,7 +303,7 @@ namespace Microsoft.AspNetCore.Builder
             var context = new HttpContext(); var parts = address.Split('?', 2);
             context.Request.Method = method; context.Request.Path = parts[0]; context.Request.Body = body; context.Request.Headers["User-Agent"] = "this page";
             if (parts.Length > 1) { context.Request.QueryString = "?" + parts[1]; Pairs(parts[1], context.Request.Query); }
-            if (!body.TrimStart().StartsWith('{')) Pairs(body, context.Request.Form);
+            if (!body.TrimStart().StartsWith('{')) Pairs(body, context.Request.Form, context.Request.All);
             context.RequestServices = new Provider(App.services);
             string note = "";
             RequestDelegate run = c => { note = Endpoint(c); return Task.CompletedTask; };
@@ -313,9 +317,10 @@ namespace Microsoft.AspNetCore.Builder
             return $"{r.StatusCode} {Name(r.StatusCode)}{where}{(r.Text != "" ? ", " + r.Text : note != "" ? ", " + note : "")}";
         }
 
-        static void Pairs(string text, Dictionary<string, string> into)
+        static void Pairs(string text, Dictionary<string, string> into, List<(string, string)>? all = null)
         {
-            foreach (var p in text.Split('&', StringSplitOptions.RemoveEmptyEntries)) { var kv = p.Split('=', 2); into.TryAdd(Uri.UnescapeDataString(kv[0].Replace('+', ' ')), kv.Length > 1 ? Uri.UnescapeDataString(kv[1].Replace('+', ' ')) : ""); }
+            static string Text(string s) => Uri.UnescapeDataString(s.Replace('+', ' '));
+            foreach (var p in text.Split('&', StringSplitOptions.RemoveEmptyEntries)) { var kv = p.Split('=', 2); string k = Text(kv[0]), v = kv.Length > 1 ? Text(kv[1]) : ""; into.TryAdd(k, v); all?.Add((k, v)); }
         }
         static string Name(int s) => s switch { 200 => "OK", 201 => "Created", 204 => "No Content", 301 => "Moved Permanently", 302 => "Found", 400 => "Bad Request", 403 => "Forbidden", 404 => "Not Found", 405 => "Method Not Allowed", 500 => "Internal Server Error", 503 => "Service Unavailable", _ => "" };
 
@@ -469,11 +474,20 @@ namespace Microsoft.AspNetCore.Builder
                 if (q.PropertyType == typeof(string) && text.Trim() == "") { q.SetValue(value, null); continue; }
                 if (Convert_(text, q.PropertyType, out var made)) q.SetValue(value, made); else { bad.Add(q.Name); controller.ModelState.AddModelError(q.Name, $"The value '{text}' is not valid for {q.GetCustomAttribute<DisplayAttribute>()?.Name ?? q.Name}."); }
             }
+            foreach (var q in t.GetProperties().Where(q => q.CanWrite && q.PropertyType == typeof(List<string>)))
+            {
+                var many = c.Request.All.Where(x => x.Name.Equals(q.Name, StringComparison.OrdinalIgnoreCase)).Select(x => x.Value).ToList(); if (many.Count > 0) q.SetValue(value, many);
+            }
             foreach (var q in t.GetProperties().Where(q => !bad.Contains(q.Name)))
             {
+                // A string without a question mark must have a value, even without [Required].
+                if (q.PropertyType == typeof(string) && q.CanWrite && !q.IsDefined(typeof(RequiredAttribute)) && string.IsNullOrWhiteSpace((string?)q.GetValue(value)) && new NullabilityInfoContext().Create(q).WriteState == NullabilityState.NotNull) { controller.ModelState.AddModelError(q.Name, $"The {q.GetCustomAttribute<DisplayAttribute>()?.Name ?? q.Name} field is required."); continue; }
                 var results = new List<ValidationResult>(); Validator.TryValidateProperty(q.GetValue(value), new ValidationContext(value) { MemberName = q.Name }, results); if (results.Count == 0) continue;
                 foreach (var r in results) controller.ModelState.AddModelError(q.Name, r.ErrorMessage ?? "Not valid.");
             }
+            // Rules about several fields run only when every single field is right.
+            if (controller.ModelState.IsValid && value is IValidatableObject whole)
+                foreach (var r in whole.Validate(new ValidationContext(value))) foreach (var n in r.MemberNames.DefaultIfEmpty("")) controller.ModelState.AddModelError(n, r.ErrorMessage ?? "Not valid.");
             return true;
         }
 

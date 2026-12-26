@@ -4,8 +4,12 @@ chapter: 19
 
 # Practice for chapter 19
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 ## Before you start
 - Start from your Chapter 18 TaskFlow (or copy `chapters/ch18/code/TaskFlow`).
@@ -29,6 +33,8 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 
 5. Add `BindController` (`POST /bind`) and send the curl tests: a good order, `Quantity=abc&Drink=beer&Email=nope`, and an empty body. Compare with the lesson.
 
+{{exercise order-rules}}
+
 ## Guided exercise 2 — TaskFlow's add-task form
 1. `Models/TaskInput.cs` (Title 3–80, Priority High/Medium/Low, `DateOnly? Due` **with `[DataType(DataType.Date)]`**, Notes ≤ 500). Add `string? Notes` to `TaskItem`.
 2. `TaskRepository.Add(TaskInput input)`.
@@ -36,17 +42,23 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 4. Rewrite `Views/Tasks/Create.cshtml` with `asp-for`, a summary (`All`), and the scripts section. Add the three CSS rules (`.field-validation-error`, `.input-validation-error`, `.validation-summary-valid`).
 5. Checks: empty title; "ab"; a past date (values refilled); two spaces with JavaScript off; the Due input's HTML before and after `[DataType]`.
 
+{{exercise add-task-form}}
+
 ## Guided exercise 3 — editing tasks
 1. `TaskRepository.Update(int id, TaskInput input)`: copy the four fields, return false if not found.
 2. `GET /tasks/{id:int:min(1)}/edit` → `View(TaskInput.From(task))`; `POST` with **`[FromRoute] int id`** and `TaskInput input`.
 3. `Views/Tasks/Edit.cshtml`; show `TempData["Message"]`, Notes and an Edit button on the details page.
 4. Checks: edit every field; empty title (JS on and off); `/tasks/99/edit` → 404; **attack**: in the console, add hidden inputs `Done=true` and `Id=2` to the edit form of task 1 and save → only task 1 changes.
 
+{{exercise safe-edit}}
+
 ## Independent practice A — Sunny Café's contact form (solution: FormsLab `/contact`)
 Name (required), Email (required, email), Topic (required, from a list), Message (10–1000 characters), and a "You may reply to me by email" checkbox that must be ticked. Test with JavaScript on **and** off.
 
 ## Independent practice B — no shouting (solution: `Solutions/TaskFlowPractice`)
 Write `NoShoutingAttribute : ValidationAttribute` that refuses a value with letters but no small letters. Put `[NoShouting]` on `TaskInput.Title`. "CALL SUPPLIER NOW" → refused; "Call supplier about the NEW cups" → accepted.
+
+{{exercise no-shouting}}
 
 ## Stretch goals (not built or tested for this chapter)
 - A "characters left" counter for Notes.
@@ -250,8 +262,6 @@ ModelState.IsValid: False
   Email: That doesn't look like an email address.
   Quantity: The value 'abc' is not valid for Quantity.
 ```
-
-
 
 </details>
 
@@ -592,8 +602,6 @@ CSS added to `wwwroot/css/site.css`:
 ```
 Results: the attack on the finished TaskFlow ended on `/tasks/1`; task 2 stayed "Call supplier". Against CaseHalfFixed (no `[FromRoute]`) it ended on `/tasks/2` and changed task 2.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Independent practice A — FormsLab /contact</summary>
@@ -666,8 +674,6 @@ public class ContactController : Controller
 ```
 Results: without the tick → "Please agree, so that we can reply."; with it → `/contact/sent`: "Thanks, Ana. We'll reply to ana@example.com."
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Independent practice B — Solutions/TaskFlowPractice</summary>
@@ -697,8 +703,6 @@ public class NoShoutingAttribute : ValidationAttribute
 }
 ```
 `[NoShouting]` was added to `TaskInput.Title`. Result: "CALL SUPPLIER NOW" → "Please don't write the whole Title in capital letters."; "Call supplier about the NEW cups" → added (`/tasks`).
-
-
 
 </details>
 

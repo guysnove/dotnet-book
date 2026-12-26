@@ -4475,3 +4475,1663 @@ search-page:
     - {label: "GET /tasks/search?q=cake", main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/search?q=cake\");", rx: "200 OK, view Index: an empty list", say: "200, with an empty list", hint: "Nothing found is a good answer. It is not a 404."}
     - {label: "GET /tasks/search?q=", main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/search?q=\");", rx: "302 Found, Location: /tasks\\s*$", say: "302 to /tasks", hint: "Check for an empty word first, and return `RedirectToAction(nameof(Index))`."}
     - {label: "GET /tasks/search", main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/search\");", rx: "302 Found, Location: /tasks\\s*$", say: "302 to /tasks", hint: "Without `?q=`, the parameter is null."}
+order-rules:
+  chapter: 19
+  title: The rules of an order
+  task: 'Put the rules on the model. The name is required. The drink must be `coffee`, `tea` or `chocolate`. The quantity goes from 1 to 10. And in **Validate**: hot chocolate doesn’t come with an extra shot. Use the messages from the comments.'
+  server: true
+  start:
+    Order.cs: |
+      using System.ComponentModel.DataAnnotations;
+
+      public class Order : IValidatableObject
+      {
+          // Required, with the message "Please tell us your name."
+          public string? Name { get; set; }
+
+          // One of coffee, tea or chocolate: "Please choose a drink from the list."
+          public string? Drink { get; set; }
+
+          // 1 to 10: "You can order between 1 and 10."
+          public int Quantity { get; set; } = 1;
+
+          public List<string> Extras { get; set; } = new();
+
+          // A rule about two fields.
+          public IEnumerable<ValidationResult> Validate(ValidationContext context)
+          {
+              yield break; // Change this.
+          }
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      var app = builder.Build();
+      app.Run();
+
+      // These requests send the order form. Errors appear between [ and ].
+      Server.Post("/order", "Name=Ana&Drink=tea&Quantity=2");
+      Server.Post("/order", "Name=&Drink=beer&Quantity=0");
+      Server.Post("/order", "Name=Ana&Drink=chocolate&Extras=extra+shot");
+    OrderController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      public class OrderController : Controller
+      {
+          [HttpPost("order")]
+          [ValidateAntiForgeryToken]
+          public IActionResult Create(Order order)
+          {
+              if (!ModelState.IsValid)
+              {
+                  return View(order);   // the same form, with the messages
+              }
+              return RedirectToAction(nameof(Thanks));
+          }
+
+          [HttpGet("order/thanks")]
+          public IActionResult Thanks() => View();
+      }
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`[Required(ErrorMessage = "Please tell us your name.")]` goes on the line above Name.'
+  - '`[AllowedValues("coffee", "tea", "chocolate", ErrorMessage = "…")]` and `[Range(1, 10, ErrorMessage = "…")]`.'
+  - 'In Validate: `if (Drink == "chocolate" && Extras.Contains("extra shot"))`, and then `yield return new ValidationResult("Hot chocolate doesn''t come with an extra shot.", [nameof(Extras)]);`'
+  model:
+    Order.cs: |
+      using System.ComponentModel.DataAnnotations;
+
+      public class Order : IValidatableObject
+      {
+          [Required(ErrorMessage = "Please tell us your name.")]
+          public string? Name { get; set; }
+
+          [AllowedValues("coffee", "tea", "chocolate", ErrorMessage = "Please choose a drink from the list.")]
+          public string? Drink { get; set; }
+
+          [Range(1, 10, ErrorMessage = "You can order between 1 and 10.")]
+          public int Quantity { get; set; } = 1;
+
+          public List<string> Extras { get; set; } = new();
+
+          // A rule about two fields.
+          public IEnumerable<ValidationResult> Validate(ValidationContext context)
+          {
+              if (Drink == "chocolate" && Extras.Contains("extra shot"))
+              {
+                  yield return new ValidationResult(
+                      "Hot chocolate doesn't come with an extra shot.", [nameof(Extras)]);
+              }
+          }
+      }
+  tests:
+  - label: a good order
+    main: |-
+      §
+      Server.Post("/order", "Name=Ana&Drink=tea&Quantity=10&Extras=cinnamon"); Server.Post("/order", "Name=&Drink=tea");
+    rx: '302 Found, Location: /order/thanks\s[^]*200 OK, view Create'
+    say: 302 to /order/thanks, but not without a name
+    hint: A good order must not break any rule. 10 is still allowed.
+  - label: no name
+    main: |-
+      §
+      Server.Post("/order", "Name=++&Drink=tea&Quantity=2");
+    rx: 'view Create.*\[Name: Please tell us your name\.\]'
+    say: the message for the name
+    hint: '`[Required]` also refuses a name of only spaces.'
+  - label: the drink beer
+    main: |-
+      §
+      Server.Post("/order", "Name=Ana&Drink=beer&Quantity=2");
+    rx: '\[Drink: Please choose a drink from the list\.\]'
+    say: the message for the drink
+    hint: Anyone can send anything. `[AllowedValues(…)]` checks it on the server.
+  - label: quantities 0 and 11
+    main: |-
+      §
+      Server.Post("/order", "Name=Ana&Drink=tea&Quantity=0"); Server.Post("/order", "Name=Ana&Drink=tea&Quantity=11");
+    rx: '\[Quantity: You can order between 1 and 10\.\][^]*\[Quantity: You can order between 1 and 10\.\]'
+    say: the message, both times
+    hint: Use `[Range(1, 10, …)]`.
+  - label: chocolate with an extra shot
+    main: |-
+      §
+      Server.Post("/order", "Name=Ana&Drink=chocolate&Extras=cinnamon&Extras=extra+shot"); Server.Post("/order", "Name=Ana&Drink=tea&Extras=extra+shot"); Server.Post("/order", "Name=Ana&Drink=chocolate&Extras=cinnamon");
+    rx: '\[(Extras|Drink|form): [^\]]*extra shot[^]*302 Found[^]*302 Found'
+    say: a message. Tea with an extra shot, and chocolate with cinnamon, are fine.
+    hint: 'Both parts must be true: the drink is chocolate, **and** Extras contains “extra shot”.'
+add-task-form:
+  chapter: 19
+  title: TaskFlow’s add-task form
+  task: 'First, put the rules on **TaskInput**: a title of 3 to 80 characters, a priority High, Medium or Low, and notes of at most 500 characters. Then finish **Create**. A due date in the past gets a message, and today is allowed. When something is wrong, show the same form again, with everything the visitor typed.'
+  server: true
+  start:
+    TaskInput.cs: |
+      using System.ComponentModel.DataAnnotations;
+
+      // What the add form sends. Only the fields that a visitor may change.
+      public class TaskInput
+      {
+          public string? Title { get; set; }
+
+          public string Priority { get; set; } = "Medium";
+
+          public DateOnly? Due { get; set; }
+
+          public string? Notes { get; set; }
+      }
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index() => View(_repository.GetAll());
+
+          [HttpPost("new")]
+          [ValidateAntiForgeryToken]
+          public IActionResult Create(TaskInput input)
+          {
+              // A date before today? Then add a model error for Due.
+
+              // Not valid? Then show the form again, with what the visitor typed.
+
+              _repository.Add(input);
+              return RedirectToAction(nameof(Index));
+          }
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton<TaskRepository>();
+      var app = builder.Build();
+      app.Run();
+
+      // Errors appear between [ and ].
+      Server.Post("/tasks/new", "Title=ab&Priority=High");
+      Server.Post("/tasks/new", "Title=Order+cups&Priority=Urgent&Due=2020-01-01");
+      Server.Get("/tasks");
+    TaskRepository.cs: '@@TaskFlow19.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`[Required(ErrorMessage = "Please give the task a title.")]` and `[StringLength(80, MinimumLength = 3, ErrorMessage = "A title needs 3 to 80 characters.")]`'
+  - '`var today = DateOnly.FromDateTime(DateTime.Today);`, and then compare `input.Due < today`.'
+  - '`ModelState.AddModelError(nameof(input.Due), "A new task can''t be due in the past.");`'
+  - '`if (!ModelState.IsValid) { return View(input); }` comes after your own rule, and before Add.'
+  model:
+    TaskInput.cs: |
+      using System.ComponentModel.DataAnnotations;
+
+      // What the add form sends. Only the fields that a visitor may change.
+      public class TaskInput
+      {
+          [Required(ErrorMessage = "Please give the task a title.")]
+          [StringLength(80, MinimumLength = 3, ErrorMessage = "A title needs 3 to 80 characters.")]
+          public string? Title { get; set; }
+
+          [Required]
+          [AllowedValues("High", "Medium", "Low", ErrorMessage = "Please choose High, Medium or Low.")]
+          public string Priority { get; set; } = "Medium";
+
+          [DataType(DataType.Date)]
+          public DateOnly? Due { get; set; }
+
+          [StringLength(500, ErrorMessage = "Notes can be at most 500 characters.")]
+          public string? Notes { get; set; }
+      }
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index() => View(_repository.GetAll());
+
+          [HttpPost("new")]
+          [ValidateAntiForgeryToken]
+          public IActionResult Create(TaskInput input)
+          {
+              var today = DateOnly.FromDateTime(DateTime.Today);
+              if (input.Due is not null && input.Due < today)
+              {
+                  ModelState.AddModelError(nameof(input.Due), "A new task can't be due in the past.");
+              }
+
+              if (!ModelState.IsValid)
+              {
+                  return View(input);
+              }
+
+              _repository.Add(input);
+              return RedirectToAction(nameof(Index));
+          }
+      }
+  tests:
+  - label: a good task
+    main: |-
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();
+      §
+      Server.Post("/tasks/new", "Title=Order+cups&Priority=Low&Notes=Blue"); Server.Post("/tasks/new", "Title=&Priority=Low"); Server.Get("/tasks");
+    rx: '302 Found, Location: /tasks\s[^]*200 OK, view Create[^]*Plan team lunch, Order cups\s*$'
+    say: 302, and it’s in the list. An empty title isn’t.
+    hint: Check `ModelState.IsValid` before you call Add.
+  - label: the titles “ab” and 81 letters
+    main: |-
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();
+      §
+      Server.Post("/tasks/new", "Title=ab&Priority=High"); Server.Post("/tasks/new", $"Title={new string('x', 81)}&Priority=High"); Server.Post("/tasks/new", $"Title={new string('x', 80)}&Priority=High");
+    rx: 'view Create: ab \[Title: [^]*view Create: x+ \[Title: [^]*302 Found'
+    say: a message, twice. 80 letters are fine.
+    hint: '`[StringLength(80, MinimumLength = 3, …)]`'
+  - label: the form is filled again
+    main: |-
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();
+      §
+      Server.Post("/tasks/new", "Title=Order+cups&Priority=Urgent");
+    rx: 'view Create: Order cups \[Priority: '
+    say: the title is still there, with a message for the priority
+    hint: Return `View(input)`, and not `View()`. The priority needs `[AllowedValues("High", "Medium", "Low")]`.
+  - label: due yesterday
+    main: |-
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();
+      §
+      var d = DateOnly.FromDateTime(DateTime.Today).AddDays(-1); Server.Post("/tasks/new", $"Title=Order+cups&Priority=Low&Due={d:yyyy-MM-dd}");
+    rx: '200 OK, view Create: Order cups \[Due: '
+    say: a message for Due
+    hint: Add your error before you look at `ModelState.IsValid`.
+  - label: due today
+    main: |-
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();
+      §
+      var d = DateOnly.FromDateTime(DateTime.Today); Server.Post("/tasks/new", $"Title=Order+cups&Priority=Low&Due={d:yyyy-MM-dd}"); Server.Post("/tasks/new", $"Title=Order+cups&Priority=Low&Due={d.AddDays(-9):yyyy-MM-dd}");
+    rx: 302 Found[^]*200 OK
+    say: 302. Nine days ago is refused.
+    hint: Today is not in the past, so use `<`.
+  - label: notes of 501 characters
+    main: |-
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();
+      §
+      Server.Post("/tasks/new", $"Title=Order+cups&Priority=Low&Notes={new string('n', 501)}"); Server.Post("/tasks/new", $"Title=Order+cups&Priority=Low&Notes={new string('n', 500)}");
+    rx: '\[Notes: [^]*302 Found'
+    say: a message. 500 characters are fine.
+    hint: '`[StringLength(500, …)]` on Notes.'
+safe-edit:
+  chapter: 19
+  title: Editing a task, safely
+  task: 'Finish both **Edit** actions. GET shows the form, filled with `TaskInput.From(task)`. POST checks the input, saves it, and redirects to the task’s page. A missing task gives 404. The last test attacks your code: it adds a second id to the form. Only the id in the **address** may count.'
+  server: true
+  start:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index() => View(_repository.GetAll());
+
+          [HttpGet("{id:int:min(1)}", Name = "TaskDetails")]
+          public IActionResult Details(int id)
+          {
+              var task = _repository.Find(id);
+              return task is null ? NotFound() : View(task);
+          }
+
+          [HttpGet("{id:int:min(1)}/edit")]
+          public IActionResult Edit(int id)
+          {
+              // Show the form, filled with the task. No such task? Then 404.
+              return View();
+          }
+
+          [HttpPost("{id:int:min(1)}/edit")]
+          [ValidateAntiForgeryToken]
+          public IActionResult Edit(int id, TaskInput input)
+          {
+              // Not valid? The form again. No such task? 404.
+              // Otherwise save, and go to the page of this task.
+              return View();
+          }
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton<TaskRepository>();
+      var app = builder.Build();
+      app.Run();
+
+      Server.Get("/tasks/1/edit");
+      Server.Post("/tasks/1/edit", "Title=Write+the+monthly+report&Priority=High");
+      Server.Get("/tasks");
+    TaskInput.cs: '@@TaskInput.cs'
+    TaskRepository.cs: '@@TaskFlow19.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`_repository.Update(id, input)` gives false when there is no such task.'
+  - '`return RedirectToRoute("TaskDetails", new { id });` goes to /tasks/1.'
+  - A value from the form wins over a value from the address. `[FromRoute] int id` takes only the one from the address.
+  model:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index() => View(_repository.GetAll());
+
+          [HttpGet("{id:int:min(1)}", Name = "TaskDetails")]
+          public IActionResult Details(int id)
+          {
+              var task = _repository.Find(id);
+              return task is null ? NotFound() : View(task);
+          }
+
+          [HttpGet("{id:int:min(1)}/edit")]
+          public IActionResult Edit(int id)
+          {
+              var task = _repository.Find(id);
+              if (task is null)
+              {
+                  return NotFound();
+              }
+              return View(TaskInput.From(task));
+          }
+
+          [HttpPost("{id:int:min(1)}/edit")]
+          [ValidateAntiForgeryToken]
+          public IActionResult Edit([FromRoute] int id, TaskInput input)
+          {
+              if (!ModelState.IsValid)
+              {
+                  return View(input);
+              }
+              if (!_repository.Update(id, input))
+              {
+                  return NotFound();
+              }
+              return RedirectToRoute("TaskDetails", new { id });
+          }
+      }
+  tests:
+  - label: GET /tasks/1/edit
+    main: |-
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();
+      §
+      Server.Get("/tasks/1/edit"); Server.Get("/tasks/99/edit");
+    rx: 'view Edit: Write report\s[^]*99/edit -> 404'
+    say: the form with Write report, and 404 for task 99
+    hint: '`return View(TaskInput.From(task));`'
+  - label: POST a new title
+    main: |-
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();
+      §
+      Server.Post("/tasks/1/edit", "Title=Write+the+monthly+report&Priority=High"); Server.Get("/tasks/1");
+    rx: '302 Found, Location: /tasks/1\s[^]*view Details: Write the monthly report'
+    say: 302 to /tasks/1, with the new title
+    hint: Call Update, and then redirect.
+  - label: POST an empty title
+    main: |-
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();
+      §
+      Server.Post("/tasks/1/edit", "Title=&Priority=High"); Server.Get("/tasks/1");
+    rx: '200 OK, view Edit.*\[Title: [^]*view Details: Write report'
+    say: the form with a message, and nothing is saved
+    hint: Check `ModelState.IsValid` first.
+  - label: POST /tasks/99/edit
+    main: |-
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();
+      §
+      Server.Post("/tasks/99/edit", "Title=New+title&Priority=High");
+    rx: 404 Not Found
+    say: '404'
+    hint: Update gives false. Then return `NotFound()`.
+  - label: 'the attack: Id=2 in the form of task 1'
+    main: |-
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();
+      §
+      Server.Post("/tasks/1/edit", "Title=Hacked&Priority=High&Id=2"); Server.Get("/tasks/1"); Server.Get("/tasks/2");
+    rx: 'Location: /tasks/1\s[^]*Details: Hacked[^]*Details: Call supplier'
+    say: task 1 changed, and task 2 did not
+    hint: Write `[FromRoute]` in front of `int id`.
+no-shouting:
+  chapter: 19
+  title: No shouting
+  task: Write your own validation attribute. It refuses a text that has letters, but no small letters. An empty value is fine here, because that is the job of `[Required]`.
+  start:
+    NoShoutingAttribute.cs: |
+      using System.ComponentModel.DataAnnotations;
+
+      public class NoShoutingAttribute : ValidationAttribute
+      {
+          public NoShoutingAttribute()
+              : base("Please don't write the whole {0} in capital letters.") { }
+
+          public override bool IsValid(object? value)
+          {
+              return true; // Change this.
+          }
+      }
+    Program.cs: |
+      var rule = new NoShoutingAttribute();
+
+      foreach (var title in new[] { "CALL SUPPLIER NOW", "Call supplier about the NEW cups", "2026-11-05", "" })
+      {
+          Console.WriteLine($"\"{title}\": {(rule.IsValid(title) ? "accepted" : "refused")}");
+      }
+  hints:
+  - '`if (value is not string text || string.IsNullOrWhiteSpace(text)) { return true; }`'
+  - '`text.Any(char.IsLetter)` tells you whether there is a letter at all.'
+  - Refuse it when it has letters, and `text.Any(char.IsLower)` is false.
+  model:
+    NoShoutingAttribute.cs: |
+      using System.ComponentModel.DataAnnotations;
+
+      public class NoShoutingAttribute : ValidationAttribute
+      {
+          public NoShoutingAttribute()
+              : base("Please don't write the whole {0} in capital letters.") { }
+
+          public override bool IsValid(object? value)
+          {
+              if (value is not string text || string.IsNullOrWhiteSpace(text))
+              {
+                  return true;   // empty is the job of [Required]
+              }
+              bool hasLetters = text.Any(char.IsLetter);
+              bool hasSmallLetters = text.Any(char.IsLower);
+              return !hasLetters || hasSmallLetters;
+          }
+      }
+  tests:
+  - label: CALL SUPPLIER NOW
+    main: |-
+      var a = new NoShoutingAttribute();
+      §
+      Console.WriteLine(a.IsValid("CALL SUPPLIER NOW") ? "accepted" : "refused");
+    rx: ^refused
+    say: refused
+    hint: It has letters, and none of them is small.
+  - label: Call supplier about the NEW cups
+    main: |-
+      var a = new NoShoutingAttribute();
+      §
+      Console.WriteLine((a.IsValid("Call supplier about the NEW cups") ? "accepted" : "refused") + ", and capitals are " + (a.IsValid("CALL") ? "accepted" : "refused"));
+    rx: ^accepted, and capitals are refused
+    say: 'accepted. All capitals: refused.'
+    hint: One small letter is enough.
+  - label: '2026-11-05'
+    main: |-
+      var a = new NoShoutingAttribute();
+      §
+      Console.WriteLine((a.IsValid("2026-11-05") ? "accepted" : "refused") + ", and capitals are " + (a.IsValid("CALL") ? "accepted" : "refused"));
+    rx: ^accepted, and capitals are refused
+    say: 'accepted. All capitals: refused.'
+    hint: A text without any letter isn’t shouting. Check `text.Any(char.IsLetter)`.
+  - label: null, and an empty text
+    main: |-
+      var a = new NoShoutingAttribute();
+      §
+      Console.WriteLine((a.IsValid(null) && a.IsValid("") ? "accepted" : "refused") + ", and capitals are " + (a.IsValid("CALL") ? "accepted" : "refused"));
+    rx: ^accepted, and capitals are refused
+    say: 'accepted. All capitals: refused.'
+    hint: '`value` can be null. Check that first.'
+  - label: CAFÉ
+    main: |-
+      var a = new NoShoutingAttribute();
+      §
+      Console.WriteLine(a.IsValid("CAFÉ É") ? "accepted" : "refused");
+    rx: ^refused
+    say: refused
+    hint: '`char.IsLower` and `char.IsLetter` also know letters such as É.'
+priority-tag:
+  chapter: 20
+  title: The tag <priority>
+  task: Write the tag helper. `<priority value="High" />` must become `<span class="priority priority-high">High</span>`. Without a value, it shows Medium.
+  server: true
+  start:
+    PriorityTagHelper.cs: |
+      using Microsoft.AspNetCore.Razor.TagHelpers;
+
+      // <priority value="High" />  becomes  <span class="priority priority-high">High</span>
+      public class PriorityTagHelper : TagHelper
+      {
+          public string? Value { get; set; }
+
+          public override void Process(TagHelperContext context, TagHelperOutput output)
+          {
+              // Your code here.
+          }
+      }
+    Program.cs: |
+      // Server.Html(…) runs a tag helper, and gives the HTML that it writes.
+      Console.WriteLine(Server.Html(new PriorityTagHelper { Value = "High" }));
+      Console.WriteLine(Server.Html(new PriorityTagHelper()));
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`output.TagName = "span";`'
+  - 'An element with something inside needs both tags: `output.TagMode = TagMode.StartTagAndEndTag;`'
+  - '`output.Attributes.SetAttribute("class", $"priority priority-{text.ToLowerInvariant()}");`'
+  - '`output.Content.SetContent(text);` writes the text, and makes it safe.'
+  model:
+    PriorityTagHelper.cs: |
+      using Microsoft.AspNetCore.Razor.TagHelpers;
+
+      // <priority value="High" />  becomes  <span class="priority priority-high">High</span>
+      public class PriorityTagHelper : TagHelper
+      {
+          public string? Value { get; set; }
+
+          public override void Process(TagHelperContext context, TagHelperOutput output)
+          {
+              string text = Value ?? "Medium";
+              output.TagName = "span";
+              output.TagMode = TagMode.StartTagAndEndTag;
+              output.Attributes.SetAttribute("class", $"priority priority-{text.ToLowerInvariant()}");
+              output.Content.SetContent(text);
+          }
+      }
+  tests:
+  - label: value="High"
+    main: |-
+      §
+      Console.WriteLine(Server.Html(new PriorityTagHelper { Value = "High" }));
+    say: <span class="priority priority-high">High</span>
+    hint: The class is in small letters, but the text isn’t.
+    lines:
+    - <span class="priority priority-high">High</span>
+  - label: value="Low"
+    main: |-
+      §
+      Console.WriteLine(Server.Html(new PriorityTagHelper { Value = "Low" }));
+    say: <span class="priority priority-low">Low</span>
+    hint: Build the class from the value.
+    lines:
+    - <span class="priority priority-low">Low</span>
+  - label: no value
+    main: |-
+      §
+      Console.WriteLine(Server.Html(new PriorityTagHelper()));
+    say: <span class="priority priority-medium">Medium</span>
+    hint: '`Value ?? "Medium"`'
+    lines:
+    - <span class="priority priority-medium">Medium</span>
+  - label: value="<b>"
+    main: |-
+      §
+      Console.WriteLine(Server.Html(new PriorityTagHelper { Value = "<b>" }));
+    rx: '>&lt;b&gt;</span>$'
+    say: the text <b>, as harmless characters
+    hint: '`SetContent` encodes the text. `SetHtmlContent` doesn’t.'
+due-date-tag:
+  chapter: 20
+  title: The tag <due-date>
+  task: '`<due-date value="@task.Due" />` writes a `<time>` element. Its attribute `datetime` has the form 2026-11-12. Its text is “today”, “tomorrow”, or a short date like “Thu 12 Nov”. Without a date, it writes a `<span>` with “—”.'
+  server: true
+  start:
+    DueDateTagHelper.cs: |
+      using Microsoft.AspNetCore.Razor.TagHelpers;
+
+      // <due-date value="@task.Due" />
+      public class DueDateTagHelper : TagHelper
+      {
+          public DateOnly? Value { get; set; }
+
+          public override void Process(TagHelperContext context, TagHelperOutput output)
+          {
+              output.TagMode = TagMode.StartTagAndEndTag;
+
+              // Your code here.
+          }
+      }
+    Program.cs: |
+      var today = DateOnly.FromDateTime(DateTime.Today);
+      Console.WriteLine(Server.Html(new DueDateTagHelper { Value = today }));
+      Console.WriteLine(Server.Html(new DueDateTagHelper { Value = today.AddDays(1) }));
+      Console.WriteLine(Server.Html(new DueDateTagHelper { Value = new DateOnly(2026, 11, 12) }));
+      Console.WriteLine(Server.Html(new DueDateTagHelper()));
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - 'Deal with null first: `if (Value is not DateOnly due) { output.TagName = "span"; output.Content.SetContent("—"); return; }`'
+  - '`due.ToString("ddd d MMM")` gives “Thu 12 Nov”, and `due.ToString("yyyy-MM-dd")` gives 2026-11-12.'
+  - '`due == today.AddDays(1) ? "tomorrow" : …`'
+  model:
+    DueDateTagHelper.cs: |
+      using Microsoft.AspNetCore.Razor.TagHelpers;
+
+      // <due-date value="@task.Due" />
+      public class DueDateTagHelper : TagHelper
+      {
+          public DateOnly? Value { get; set; }
+
+          public override void Process(TagHelperContext context, TagHelperOutput output)
+          {
+              output.TagMode = TagMode.StartTagAndEndTag;
+
+              if (Value is not DateOnly due)
+              {
+                  output.TagName = "span";
+                  output.Content.SetContent("—");
+                  return;
+              }
+              var today = DateOnly.FromDateTime(DateTime.Today);
+              string text = due == today ? "today"
+                          : due == today.AddDays(1) ? "tomorrow"
+                          : due.ToString("ddd d MMM");
+              output.TagName = "time";
+              output.Attributes.SetAttribute("datetime", due.ToString("yyyy-MM-dd"));
+              output.Content.SetContent(text);
+          }
+      }
+  tests:
+  - label: the date of today
+    main: |-
+      §
+      var d = DateOnly.FromDateTime(DateTime.Today).AddDays(0); Console.WriteLine(Server.Html(new DueDateTagHelper { Value = d }).Replace(d.ToString("yyyy-MM-dd"), "DATE").Replace(">" + d.ToString("ddd d MMM") + "<", ">SHORT<"));
+    rx: ^<time datetime="DATE">today</time>$
+    say: <time datetime="DATE">today</time>
+    hint: Compare the value with today’s date. DATE stands for the date in the form 2026-11-12.
+  - label: the date of tomorrow
+    main: |-
+      §
+      var d = DateOnly.FromDateTime(DateTime.Today).AddDays(1); Console.WriteLine(Server.Html(new DueDateTagHelper { Value = d }).Replace(d.ToString("yyyy-MM-dd"), "DATE").Replace(">" + d.ToString("ddd d MMM") + "<", ">SHORT<"));
+    rx: ^<time datetime="DATE">tomorrow</time>$
+    say: <time datetime="DATE">tomorrow</time>
+    hint: '`today.AddDays(1)`'
+  - label: a date next week
+    main: |-
+      §
+      var d = DateOnly.FromDateTime(DateTime.Today).AddDays(7); Console.WriteLine(Server.Html(new DueDateTagHelper { Value = d }).Replace(d.ToString("yyyy-MM-dd"), "DATE").Replace(">" + d.ToString("ddd d MMM") + "<", ">SHORT<"));
+    rx: ^<time datetime="DATE">SHORT</time>$
+    say: <time datetime="DATE">SHORT</time>
+    hint: SHORT stands for `due.ToString("ddd d MMM")`.
+  - label: yesterday
+    main: |-
+      §
+      var d = DateOnly.FromDateTime(DateTime.Today).AddDays(-1); Console.WriteLine(Server.Html(new DueDateTagHelper { Value = d }).Replace(d.ToString("yyyy-MM-dd"), "DATE").Replace(">" + d.ToString("ddd d MMM") + "<", ">SHORT<"));
+    rx: ^<time datetime="DATE">SHORT</time>$
+    say: <time datetime="DATE">SHORT</time>
+    hint: Every other date, also an old one, gets the short form.
+  - label: no date
+    main: |-
+      §
+      Console.WriteLine(Server.Html(new DueDateTagHelper()));
+    rx: ^<span>—</span>$
+    say: <span>—</span>
+    hint: Without a date there is no `<time>`, and no attribute.
+task-count:
+  chapter: 20
+  title: A count for each priority
+  task: Write the view component. Ask for the `TaskRepository` in the constructor. **Invoke** gives the number of **unfinished** tasks with that priority, and then the priority, like “2 High”.
+  server: true
+  start:
+    TaskCountViewComponent.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      // <vc:task-count priority="High"></vc:task-count>  shows "2 High"
+      public class TaskCountViewComponent : ViewComponent
+      {
+          // It needs a TaskRepository.
+
+          public IViewComponentResult Invoke(string priority)
+          {
+              return Content("");
+          }
+      }
+    Program.cs: |
+      var repository = new TaskRepository();
+
+      // In a page, ASP.NET Core does this for you.
+      // Console.WriteLine(new TaskCountViewComponent(repository).Invoke("High"));
+    TaskRepository.cs: '@@TaskFlow17.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - 'The constructor is the same as in a controller: a private field, and a parameter of type TaskRepository.'
+  - '`_repository.GetAll().Count(t => !t.Done && t.Priority == priority)`'
+  - '`return Content($"{count} {priority}");`'
+  model:
+    TaskCountViewComponent.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      // <vc:task-count priority="High"></vc:task-count>  shows "2 High"
+      public class TaskCountViewComponent : ViewComponent
+      {
+          private readonly TaskRepository _repository;
+
+          public TaskCountViewComponent(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          public IViewComponentResult Invoke(string priority)
+          {
+              int count = _repository.GetAll().Count(t => !t.Done && t.Priority == priority);
+              return Content($"{count} {priority}");
+          }
+      }
+  tests:
+  - label: priority="High"
+    main: "var r = new TaskRepository(); \n§\nConsole.WriteLine(new TaskCountViewComponent(r).Invoke(\"High\"));"
+    rx: ^2 High$
+    say: 2 High
+    hint: Count the tasks with that priority.
+  - label: High, after Write report is done
+    main: |-
+      var r = new TaskRepository(); r.MarkDone(1);
+      §
+      Console.WriteLine(new TaskCountViewComponent(r).Invoke("High"));
+    rx: ^1 High$
+    say: 1 High
+    hint: 'Finished tasks don’t count: `!t.Done`.'
+  - label: Low, after a new Low task
+    main: |-
+      var r = new TaskRepository(); r.Add("Water the plants", "Low", null);
+      §
+      Console.WriteLine(new TaskCountViewComponent(r).Invoke("Low"));
+    rx: ^2 Low$
+    say: 2 Low
+    hint: Read the repository inside Invoke, so that the number is always fresh.
+  - label: Medium, with nothing left
+    main: |-
+      var r = new TaskRepository(); r.MarkDone(3);
+      §
+      Console.WriteLine(new TaskCountViewComponent(r).Invoke("Medium"));
+    rx: ^0 Medium$
+    say: 0 Medium
+    hint: Zero is a good answer too.
+phone-table:
+  chapter: 20
+  title: A table that becomes cards
+  web: true
+  task: 'On a phone, a wide table is hard to read. In index.html, give the first three cells of **each** row a `data-label`: Task, Priority and Due. Then add a media query for at most 575.98 pixels. The header row is hidden, each row becomes a block with a border, each cell is a flex row, and the label appears in front of the value.'
+  start:
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>My tasks - TaskFlow</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <h1>My tasks</h1>
+        <table class="task-table">
+          <thead>
+            <tr><th>Task</th><th>Priority</th><th>Due</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#">Write report</a></td>
+              <td>High</td>
+              <td>Thu 5 Nov</td>
+              <td><button type="button">Done</button></td>
+            </tr>
+            <tr>
+              <td><a href="#">Call supplier</a></td>
+              <td>High</td>
+              <td>Sun 8 Nov</td>
+              <td><button type="button">Done</button></td>
+            </tr>
+            <tr>
+              <td><a href="#">Plan team lunch</a></td>
+              <td>Low</td>
+              <td>—</td>
+              <td><button type="button">Done</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </body>
+      </html>
+    style.css: |
+      body {
+        margin: 16px;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .task-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .task-table th,
+      .task-table td {
+        padding: 8px 16px 8px 0;
+        text-align: left;
+        border-bottom: 1px solid #dee2e6;
+      }
+
+      /* Add your media query here. */
+  hints:
+  - '`<td data-label="Priority">High</td>`'
+  - 'Hide the header so that a screen reader still finds it: `position: absolute; width: 1px; height: 1px; overflow: hidden;`.'
+  - '`.task-table tr { display: block; … }` and `.task-table td { display: flex; … }`'
+  - '`.task-table td[data-label]::before { content: attr(data-label); }` writes the label. Move the Width slider to see it.'
+  model:
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>My tasks - TaskFlow</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+      <body>
+        <h1>My tasks</h1>
+        <table class="task-table">
+          <thead>
+            <tr><th>Task</th><th>Priority</th><th>Due</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Task"><a href="#">Write report</a></td>
+              <td data-label="Priority">High</td>
+              <td data-label="Due">Thu 5 Nov</td>
+              <td><button type="button">Done</button></td>
+            </tr>
+            <tr>
+              <td data-label="Task"><a href="#">Call supplier</a></td>
+              <td data-label="Priority">High</td>
+              <td data-label="Due">Sun 8 Nov</td>
+              <td><button type="button">Done</button></td>
+            </tr>
+            <tr>
+              <td data-label="Task"><a href="#">Plan team lunch</a></td>
+              <td data-label="Priority">Low</td>
+              <td data-label="Due">—</td>
+              <td><button type="button">Done</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </body>
+      </html>
+    style.css: |
+      body {
+        margin: 16px;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .task-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .task-table th,
+      .task-table td {
+        padding: 8px 16px 8px 0;
+        text-align: left;
+        border-bottom: 1px solid #dee2e6;
+      }
+
+      @media (max-width: 575.98px) {
+        .task-table thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+        }
+
+        .task-table tr {
+          display: block;
+          margin-bottom: 12px;
+          padding: 8px 12px;
+          border: 1px solid #dee2e6;
+          border-radius: 8px;
+        }
+
+        .task-table td {
+          display: flex;
+          gap: 8px;
+          padding: 4px 0;
+          border: none;
+        }
+
+        .task-table td[data-label]::before {
+          content: attr(data-label);
+          min-width: 88px;
+          font-weight: bold;
+        }
+      }
+  tests:
+  - label: the labels in the HTML
+    js: const r=[...document.querySelectorAll('tbody tr')].map(t=>[...t.querySelectorAll('td[data-label]')].map(d=>d.dataset.label).join(' '));return [r.length===3&&r.every(x=>x==='Task Priority Due'), r.map(x=>x||'none').join(' | ')]
+    say: Task Priority Due, in all three rows
+    hint: The cell with the button needs no label.
+  - label: the header row at 390 pixels
+    width: 390
+    js: const t=$('thead'),b=t.getBoundingClientRect(),s=getComputedStyle(t),h=s.display==='none'||(b.height<=2&&b.width<=2)||s.visibility==='hidden'||b.right<=0;return [h, h?'hidden':'visible, '+Math.round(b.height)+' pixels high']
+    say: hidden
+    hint: Put the rule for `.task-table thead` inside the media query.
+  - label: the rows at 390 pixels
+    width: 390
+    js: const s=getComputedStyle($('tbody tr'));return [s.display==='block'&&parseFloat(s.borderTopWidth)>0&&parseFloat(s.borderLeftWidth)>0, s.display+', border '+s.borderLeftWidth]
+    say: block, with a border all around
+    hint: '`display: block;` and a `border` for `.task-table tr`.'
+  - label: the label in front of the value
+    width: 390
+    js: const c=document.querySelectorAll('tbody td'),b=getComputedStyle(c[1],'::before').content,l=getComputedStyle(c[3],'::before').content,f=getComputedStyle(c[1]).display;return [/Priority|attr\(data-label\)/.test(b)&&f==='flex'&&(l==='none'||l==='normal'||l==='""'), (b==='none'?'no label':b)+', '+f]
+    say: '"Priority", flex'
+    hint: '`content: attr(data-label);` on `td[data-label]::before`, and `display: flex;` on the cell.'
+  - label: a wide window
+    width: 1000
+    js: const s=getComputedStyle($('tbody tr')).display,h=$('thead').getBoundingClientRect().height,b=getComputedStyle(document.querySelectorAll('tbody td')[1],'::before').content;return [s==='table-row'&&h>10&&(b==='none'||b==='normal'), s+(h>10?', with a header':', without a header')]
+    say: table-row, with a header
+    hint: 'All the new rules belong inside `@media (max-width: 575.98px) { … }`.'
+request-log:
+  chapter: 21
+  title: Middleware that logs each request
+  task: 'Finish the middleware. **Before** the rest of the pipeline runs, it adds the header `X-Cafe` with the value `Sunny`. **After** that, it prints one line, like `log: GET / 200`, with the method, the path and the status code.'
+  server: true
+  start:
+    RequestLogMiddleware.cs: |
+      public class RequestLogMiddleware
+      {
+          private readonly RequestDelegate _next;
+
+          public RequestLogMiddleware(RequestDelegate next)
+          {
+              _next = next;
+          }
+
+          public async Task InvokeAsync(HttpContext context)
+          {
+              await _next(context);
+          }
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+
+      app.UseMiddleware<RequestLogMiddleware>();
+      app.MapGet("/", () => "Hello");
+
+      app.Run();
+
+      Server.Get("/");
+      Server.Get("/missing");
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - Code above `await _next(context);` runs on the way in. Code below it runs on the way out.
+  - '`context.Response.Headers["X-Cafe"] = "Sunny";`'
+  - '`context.Request.Method`, `context.Request.Path` and `context.Response.StatusCode`'
+  model:
+    RequestLogMiddleware.cs: |
+      public class RequestLogMiddleware
+      {
+          private readonly RequestDelegate _next;
+
+          public RequestLogMiddleware(RequestDelegate next)
+          {
+              _next = next;
+          }
+
+          public async Task InvokeAsync(HttpContext context)
+          {
+              context.Response.Headers["X-Cafe"] = "Sunny";
+
+              await _next(context);
+
+              Console.WriteLine($"log: {context.Request.Method} {context.Request.Path} {context.Response.StatusCode}");
+          }
+      }
+  tests:
+  - label: GET /
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+      app.UseMiddleware<RequestLogMiddleware>();
+      app.MapGet("/", () => { Console.WriteLine("the endpoint runs"); return "Hello"; });
+      §
+      Server.Get("/");
+    rx: 'log: GET / 200'
+    say: 'log: GET / 200'
+    hint: Print the method, the path and the status code, with one space between them.
+  - label: the order
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+      app.UseMiddleware<RequestLogMiddleware>();
+      app.MapGet("/", () => { Console.WriteLine("the endpoint runs"); return "Hello"; });
+      §
+      Server.Get("/");
+    rx: '^the endpoint runs\s+log: '
+    say: first the endpoint, and then the log line
+    hint: The status code is only known after `await _next(context);`.
+  - label: GET /missing
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+      app.UseMiddleware<RequestLogMiddleware>();
+      app.MapGet("/", () => { Console.WriteLine("the endpoint runs"); return "Hello"; });
+      §
+      Server.Get("/missing");
+    rx: 'log: GET /missing 404'
+    say: 'log: GET /missing 404'
+    hint: Don’t write 200 yourself. Read `context.Response.StatusCode`.
+  - label: the header, seen by the endpoint
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+      app.UseMiddleware<RequestLogMiddleware>(); app.Use(async (context, next) => { Console.WriteLine("X-Cafe is " + (context.Response.Headers["X-Cafe"] == "" ? "missing" : context.Response.Headers["X-Cafe"])); await next(context); });
+      app.MapGet("/", () => { Console.WriteLine("the endpoint runs"); return "Hello"; });
+      §
+      Server.Get("/");
+    rx: ^X-Cafe is Sunny
+    say: X-Cafe is Sunny
+    hint: Set the header before `await _next(context);`. In a real app, it’s too late once the response has started.
+maintenance-mode:
+  chapter: 21
+  title: Maintenance mode
+  task: 'When the switch is on, the middleware answers each request itself: status 503 and the text “Back soon”. The rest of the pipeline must **not** run. There is one exception: `/health` always works, because the hosting platform asks for it.'
+  server: true
+  start:
+    MaintenanceMiddleware.cs: |
+      public class MaintenanceSwitch
+      {
+          public bool On { get; set; }
+      }
+
+      public class MaintenanceMiddleware
+      {
+          private readonly RequestDelegate _next;
+          private readonly MaintenanceSwitch _switch;
+
+          public MaintenanceMiddleware(RequestDelegate next, MaintenanceSwitch maintenance)
+          {
+              _next = next;
+              _switch = maintenance;
+          }
+
+          public async Task InvokeAsync(HttpContext context)
+          {
+              await _next(context);
+          }
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton<MaintenanceSwitch>();
+      var app = builder.Build();
+
+      app.UseMiddleware<MaintenanceMiddleware>();
+      app.MapGet("/", () => "Hello");
+      app.MapGet("/health", () => "Healthy");
+
+      app.Run();
+
+      Server.Get("/");
+      app.Services.GetRequiredService<MaintenanceSwitch>().On = true;
+      Server.Get("/");
+      Server.Get("/health");
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`if (_switch.On && context.Request.Path != "/health")`'
+  - '`context.Response.StatusCode = 503;` and `await context.Response.WriteAsync("Back soon");`'
+  - After that, `return;`. Without calling next, the pipeline stops here.
+  model:
+    MaintenanceMiddleware.cs: |
+      public class MaintenanceSwitch
+      {
+          public bool On { get; set; }
+      }
+
+      public class MaintenanceMiddleware
+      {
+          private readonly RequestDelegate _next;
+          private readonly MaintenanceSwitch _switch;
+
+          public MaintenanceMiddleware(RequestDelegate next, MaintenanceSwitch maintenance)
+          {
+              _next = next;
+              _switch = maintenance;
+          }
+
+          public async Task InvokeAsync(HttpContext context)
+          {
+              if (_switch.On && context.Request.Path != "/health")
+              {
+                  context.Response.StatusCode = 503;
+                  await context.Response.WriteAsync("Back soon");
+                  return;   // next is never called
+              }
+
+              await _next(context);
+          }
+      }
+  tests:
+  - label: off, GET /
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton<MaintenanceSwitch>();
+      var app = builder.Build();
+      var maintenance = app.Services.GetRequiredService<MaintenanceSwitch>();
+      app.UseMiddleware<MaintenanceMiddleware>();
+      app.MapGet("/", () => { Console.WriteLine("the endpoint runs"); return "Hello"; });
+      app.MapGet("/health", () => "Healthy");
+      §
+      Server.Get("/"); maintenance.On = true; Server.Get("/");
+    rx: ^the endpoint runs\s+GET / -> 200 OK, Hello[^]*503
+    say: 200, Hello. And 503 after switching it on.
+    hint: The switch can change while the app runs. Read `_switch.On` for each request.
+  - label: on, GET /
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton<MaintenanceSwitch>();
+      var app = builder.Build();
+      var maintenance = app.Services.GetRequiredService<MaintenanceSwitch>();
+      app.UseMiddleware<MaintenanceMiddleware>();
+      app.MapGet("/", () => { Console.WriteLine("the endpoint runs"); return "Hello"; });
+      app.MapGet("/health", () => "Healthy");
+      §
+      maintenance.On = true; Server.Get("/");
+    rx: GET / -> 503 Service Unavailable, Back soon
+    say: 503, Back soon
+    hint: Set the status code first, and then write the text.
+  - label: 'on: does the endpoint run?'
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton<MaintenanceSwitch>();
+      var app = builder.Build();
+      var maintenance = app.Services.GetRequiredService<MaintenanceSwitch>();
+      app.UseMiddleware<MaintenanceMiddleware>();
+      app.MapGet("/", () => { Console.WriteLine("the endpoint runs"); return "Hello"; });
+      app.MapGet("/health", () => "Healthy");
+      §
+      maintenance.On = true; Server.Get("/"); Console.WriteLine("end");
+    rx: ^GET / -> 503[^]*end
+    say: no, only the answer appears
+    hint: '`return;` before `await _next(context);`'
+  - label: on, GET /health
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton<MaintenanceSwitch>();
+      var app = builder.Build();
+      var maintenance = app.Services.GetRequiredService<MaintenanceSwitch>();
+      app.UseMiddleware<MaintenanceMiddleware>();
+      app.MapGet("/", () => { Console.WriteLine("the endpoint runs"); return "Hello"; });
+      app.MapGet("/health", () => "Healthy");
+      §
+      maintenance.On = true; Server.Get("/health"); Server.Get("/");
+    rx: health -> 200 OK, Healthy[^]*503
+    say: 200, Healthy, while / gives 503
+    hint: Look at `context.Request.Path`.
+right-lifetime:
+  chapter: 21
+  title: The right lifetime
+  task: Three classes, and three lifetimes. **VisitCounter** counts all the visitors of the app. **Basket** belongs to one request, and the checkout must see the same basket. **Checkout** isn’t registered yet. Only change the registrations, above `builder.Build()`.
+  server: true
+  start:
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+
+      // Choose the right lifetime for each one.
+      builder.Services.AddTransient<VisitCounter>();
+      builder.Services.AddTransient<Basket>();
+
+      var app = builder.Build();
+
+      app.MapGet("/visit", (VisitCounter counter) =>
+      {
+          counter.Count = counter.Count + 1;
+          return $"visit {counter.Count}";
+      });
+
+      app.MapGet("/basket", (Basket basket, Checkout checkout) =>
+      {
+          basket.Items.Add("tea");
+          return $"{basket.Items.Count} in the basket, {checkout.CountItems()} at the checkout";
+      });
+
+      app.Run();
+
+      Server.Get("/visit");
+      Server.Get("/visit");
+      Server.Get("/basket");
+      Server.Get("/basket");
+    Services.cs: |
+      public class VisitCounter
+      {
+          public int Count { get; set; }
+      }
+
+      public class Basket
+      {
+          public List<string> Items { get; } = new();
+      }
+
+      public class Checkout
+      {
+          private readonly Basket _basket;
+
+          public Checkout(Basket basket)
+          {
+              _basket = basket;
+          }
+
+          public int CountItems() => _basket.Items.Count;
+      }
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - Run it first. The error message names the class that isn’t registered.
+  - One object for the whole app is `AddSingleton`. One object for each request is `AddScoped`.
+  - Checkout needs a Basket. So it must not live longer than a basket.
+  model:
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+
+      // Choose the right lifetime for each one.
+      builder.Services.AddSingleton<VisitCounter>();   // one for the whole app
+      builder.Services.AddScoped<Basket>();            // one for each request
+      builder.Services.AddTransient<Checkout>();       // small, and new each time
+
+      var app = builder.Build();
+
+      app.MapGet("/visit", (VisitCounter counter) =>
+      {
+          counter.Count = counter.Count + 1;
+          return $"visit {counter.Count}";
+      });
+
+      app.MapGet("/basket", (Basket basket, Checkout checkout) =>
+      {
+          basket.Items.Add("tea");
+          return $"{basket.Items.Count} in the basket, {checkout.CountItems()} at the checkout";
+      });
+
+      app.Run();
+
+      Server.Get("/visit");
+      Server.Get("/visit");
+      Server.Get("/basket");
+      Server.Get("/basket");
+  tests:
+  - label: two visits
+    add: Server.Get("/visit"); Server.Get("/visit"); Server.Get("/visit");
+    rx: visit (\d+)[^]*visit (?!\1)\d+[^]*visit (?!\1)\d+
+    say: the number goes up each time
+    hint: A transient or scoped counter starts again at 0. Everybody must share one object.
+  - label: one basket, and its checkout
+    add: Server.Get("/basket");
+    rx: 200 OK, 1 in the basket, 1 at the checkout
+    say: 1 in the basket, 1 at the checkout
+    hint: With AddTransient, the checkout gets a different, empty basket. And don’t forget to register Checkout.
+  - label: the next visitor’s basket
+    add: Server.Get("/basket"); Server.Get("/basket"); Server.Get("/basket");
+    rx: 200 OK, 1 in the basket, 1 at[^]*200 OK, 1 in the basket, 1 at[^]*200 OK, 1 in the basket, 1 at
+    say: 1 in the basket, each time
+    hint: With AddSingleton, all visitors share one basket. That is the bug of “Hello Ben?”.
+  - label: Checkout’s lifetime
+    add: 'var c1 = app.Services.GetService<Checkout>(); var c2 = app.Services.GetService<Checkout>(); Console.WriteLine(c1 is null ? "not registered" : ReferenceEquals(c1, c2) ? "one for the whole app" : "scoped or transient");'
+    rx: scoped or transient
+    say: scoped or transient
+    hint: A singleton that needs a scoped Basket keeps that one basket for ever. In Development, the real ASP.NET Core refuses to start.
+typed-settings:
+  chapter: 21
+  title: Settings with rules
+  task: Give TaskFlow’s settings good starting values, and a rule for each one. With `ValidateOnStart`, the app then refuses to start with a wrong setting. The values and the limits are in the comments.
+  start:
+    TaskFlowOptions.cs: |
+      using System.ComponentModel.DataAnnotations;
+
+      public class TaskFlowOptions
+      {
+          // Required, 1 to 40 characters. "TaskFlow" when nothing is set.
+          public string SiteName { get; set; } = "";
+
+          // 0 to 30. 2 when nothing is set.
+          public int DueSoonDays { get; set; }
+
+          // 1 to 100. 10 when nothing is set.
+          public int MaxOpenTasks { get; set; }
+      }
+    Program.cs: |
+      using System.ComponentModel.DataAnnotations;
+
+      // This is what ValidateDataAnnotations() does when the app starts.
+      var options = new TaskFlowOptions { DueSoonDays = 99 };
+      var problems = new List<ValidationResult>();
+      Validator.TryValidateObject(options, new ValidationContext(options), problems, true);
+
+      Console.WriteLine($"{options.SiteName}, {options.DueSoonDays}, {options.MaxOpenTasks}");
+      problems.ForEach(p => Console.WriteLine(p.ErrorMessage));
+  hints:
+  - 'A starting value goes at the end: `public int DueSoonDays { get; set; } = 2;`'
+  - '`[Range(0, 30)]` on the line above DueSoonDays.'
+  - '`[Required, StringLength(40, MinimumLength = 1)]` for the name.'
+  model:
+    TaskFlowOptions.cs: |
+      using System.ComponentModel.DataAnnotations;
+
+      public class TaskFlowOptions
+      {
+          [Required, StringLength(40, MinimumLength = 1)]
+          public string SiteName { get; set; } = "TaskFlow";
+
+          [Range(0, 30)]
+          public int DueSoonDays { get; set; } = 2;
+
+          [Range(1, 100)]
+          public int MaxOpenTasks { get; set; } = 10;
+      }
+  tests:
+  - label: nothing is set
+    main: |-
+      §
+      var o = new TaskFlowOptions(); Console.WriteLine($"{o.SiteName}, {o.DueSoonDays}, {o.MaxOpenTasks}");
+    rx: ^TaskFlow, 2, 10$
+    say: TaskFlow, 2, 10
+    hint: 'Write the starting value after the braces: `= "TaskFlow";`.'
+  - label: DueSoonDays=99
+    main: |-
+      §
+      var o = new TaskFlowOptions { SiteName = "A", MaxOpenTasks = 10, DueSoonDays = 99 };
+      var wrong = new List<System.ComponentModel.DataAnnotations.ValidationResult>();
+      bool ok = System.ComponentModel.DataAnnotations.Validator.TryValidateObject(o, new System.ComponentModel.DataAnnotations.ValidationContext(o), wrong, true);
+      Console.WriteLine(ok ? "the app starts" : string.Join(" ", wrong.Select(w => w.ErrorMessage)));
+    rx: ^The field DueSoonDays must be between 0 and 30\.$
+    say: The field DueSoonDays must be between 0 and 30.
+    hint: '`[Range(0, 30)]`'
+  - label: SiteName is empty
+    main: |-
+      §
+      var o = new TaskFlowOptions { SiteName = "", MaxOpenTasks = 10 };
+      var wrong = new List<System.ComponentModel.DataAnnotations.ValidationResult>();
+      bool ok = System.ComponentModel.DataAnnotations.Validator.TryValidateObject(o, new System.ComponentModel.DataAnnotations.ValidationContext(o), wrong, true);
+      Console.WriteLine(ok ? "the app starts" : string.Join(" ", wrong.Select(w => w.ErrorMessage)));
+    rx: SiteName field is required
+    say: The SiteName field is required.
+    hint: '`[Required]`'
+  - label: SiteName with 41 letters
+    main: |-
+      §
+      var o = new TaskFlowOptions { SiteName = new string('x', 41), MaxOpenTasks = 10 };
+      var wrong = new List<System.ComponentModel.DataAnnotations.ValidationResult>();
+      bool ok = System.ComponentModel.DataAnnotations.Validator.TryValidateObject(o, new System.ComponentModel.DataAnnotations.ValidationContext(o), wrong, true);
+      Console.WriteLine(ok ? "the app starts" : string.Join(" ", wrong.Select(w => w.ErrorMessage)));
+    rx: SiteName.*maximum length of 40
+    say: a message about the maximum length of 40
+    hint: '`[StringLength(40, MinimumLength = 1)]`'
+  - label: MaxOpenTasks=0
+    main: |-
+      §
+      var o = new TaskFlowOptions { SiteName = "A", MaxOpenTasks = 0 };
+      var wrong = new List<System.ComponentModel.DataAnnotations.ValidationResult>();
+      bool ok = System.ComponentModel.DataAnnotations.Validator.TryValidateObject(o, new System.ComponentModel.DataAnnotations.ValidationContext(o), wrong, true);
+      Console.WriteLine(ok ? "the app starts" : string.Join(" ", wrong.Select(w => w.ErrorMessage)));
+    rx: ^The field MaxOpenTasks must be between 1 and 100\.$
+    say: The field MaxOpenTasks must be between 1 and 100.
+    hint: '`[Range(1, 100)]`'
+  - label: the values at the edges
+    main: |-
+      §
+      var all = new[] { new TaskFlowOptions { SiteName = "A", DueSoonDays = 0, MaxOpenTasks = 1 }, new TaskFlowOptions { SiteName = new string('x', 40), DueSoonDays = 30, MaxOpenTasks = 100 }, new TaskFlowOptions { DueSoonDays = 31 } };
+      Console.WriteLine(string.Join(", ", all.Select(o => System.ComponentModel.DataAnnotations.Validator.TryValidateObject(o, new System.ComponentModel.DataAnnotations.ValidationContext(o), null, true) ? "fine" : "refused")));
+    rx: ^fine, fine, refused$
+    say: fine, fine, refused
+    hint: The numbers in a Range are allowed themselves.
+open-limit:
+  chapter: 21
+  title: A limit on open tasks
+  task: Too many open tasks help nobody. When `MaxOpenTasks` tasks are unfinished, **Create** must refuse a new one, with the message “You have 4 unfinished tasks. Finish one before adding more.” The limit comes from the settings, through `IOptions<TaskFlowOptions>`.
+  server: true
+  start:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+      using Microsoft.Extensions.Options;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly ITaskRepository _repository;
+
+          // Ask for the settings too.
+          public TasksController(ITaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index() => View(_repository.GetAll());
+
+          [HttpPost("new")]
+          public IActionResult Create(string? title)
+          {
+              // Too many unfinished tasks? Then add a model error that belongs to no field.
+
+              if (string.IsNullOrWhiteSpace(title))
+              {
+                  ModelState.AddModelError("title", "Please give the task a title.");
+              }
+              if (!ModelState.IsValid)
+              {
+                  return View();
+              }
+              _repository.Add(title!.Trim());
+              return RedirectToAction(nameof(Index));
+          }
+      }
+    Program.cs: |
+      using Microsoft.Extensions.Options;
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton<ITaskRepository, InMemoryTaskRepository>();
+
+      // In a real app, this value comes from appsettings.json.
+      builder.Services.AddSingleton(Options.Create(new TaskFlowOptions { MaxOpenTasks = 4 }));
+
+      var app = builder.Build();
+      app.Run();
+
+      Server.Post("/tasks/new", "title=Book+dentist");
+      Server.Get("/tasks");
+    TaskFlowOptions.cs: |
+      public class TaskFlowOptions
+      {
+          public int MaxOpenTasks { get; set; } = 10;
+      }
+    InMemoryTaskRepository.cs: '@@TaskFlow21.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - 'Add a second parameter to the constructor: `IOptions<TaskFlowOptions> options`. The settings are in `options.Value`.'
+  - '`int open = _repository.GetAll().Count(t => !t.Done);`'
+  - '`ModelState.AddModelError("", $"You have {open} unfinished tasks. Finish one before adding more.");` An empty name means: this error belongs to the whole form.'
+  model:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+      using Microsoft.Extensions.Options;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly ITaskRepository _repository;
+          private readonly TaskFlowOptions _options;
+
+          public TasksController(ITaskRepository repository, IOptions<TaskFlowOptions> options)
+          {
+              _repository = repository;
+              _options = options.Value;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index() => View(_repository.GetAll());
+
+          [HttpPost("new")]
+          public IActionResult Create(string? title)
+          {
+              int open = _repository.GetAll().Count(t => !t.Done);
+              if (open >= _options.MaxOpenTasks)
+              {
+                  ModelState.AddModelError("",
+                      $"You have {open} unfinished tasks. Finish one before adding more.");
+              }
+
+              if (string.IsNullOrWhiteSpace(title))
+              {
+                  ModelState.AddModelError("title", "Please give the task a title.");
+              }
+              if (!ModelState.IsValid)
+              {
+                  return View();
+              }
+              _repository.Add(title!.Trim());
+              return RedirectToAction(nameof(Index));
+          }
+      }
+  tests:
+  - label: 4 open tasks, limit 4
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      var tasks = new InMemoryTaskRepository();
+      builder.Services.AddSingleton<ITaskRepository>(tasks);
+      builder.Services.AddSingleton(Microsoft.Extensions.Options.Options.Create(new TaskFlowOptions { MaxOpenTasks = 4 }));
+      builder.Build();
+      §
+      Server.Post("/tasks/new", "title=Book+dentist"); Server.Get("/tasks");
+    rx: 'view Create \[form: You have 4 unfinished tasks\.[^]*lunch\s*$'
+    say: the form again, with the message, and nothing is added
+    hint: At 4 of 4, there is no room for one more. So use `>=`.
+  - label: 4 open tasks, limit 5
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      var tasks = new InMemoryTaskRepository();
+      builder.Services.AddSingleton<ITaskRepository>(tasks);
+      builder.Services.AddSingleton(Microsoft.Extensions.Options.Options.Create(new TaskFlowOptions { MaxOpenTasks = 5 }));
+      builder.Build();
+      §
+      Server.Post("/tasks/new", "title=Book+dentist"); Server.Post("/tasks/new", "title=Buy+milk");
+    rx: '302 Found[^]*view Create \[form: You have 5 unfinished tasks'
+    say: 302, and then a message with the number 5
+    hint: Read the limit from the settings, and count the tasks for each request.
+  - label: limit 4, after one is done
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      var tasks = new InMemoryTaskRepository();
+      builder.Services.AddSingleton<ITaskRepository>(tasks);
+      builder.Services.AddSingleton(Microsoft.Extensions.Options.Options.Create(new TaskFlowOptions { MaxOpenTasks = 4 }));
+      builder.Build();
+      §
+      Server.Post("/tasks/new", "title=Book+dentist"); tasks.MarkDone(1); Server.Post("/tasks/new", "title=Book+dentist");
+    rx: view Create[^]*302 Found
+    say: refused, and then accepted
+    hint: 'Count only the unfinished tasks: `!t.Done`.'
+overdue-health:
+  chapter: 21
+  title: Your own health check
+  task: Finish the health check. With no overdue task, it’s **Healthy**, with “No overdue tasks”. Otherwise it’s **Degraded**, with “2 overdue task(s)”. Ask for an `ITaskRepository` and a `TimeProvider`, so that a test can choose the date.
+  server: true
+  start:
+    OverdueHealthCheck.cs: |
+      using Microsoft.Extensions.Diagnostics.HealthChecks;
+
+      public class OverdueHealthCheck : IHealthCheck
+      {
+          // It needs an ITaskRepository and a TimeProvider, in this order.
+
+          public Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context,
+                                                          CancellationToken cancellationToken = default)
+          {
+              return Task.FromResult(HealthCheckResult.Unhealthy("not written yet"));
+          }
+      }
+    Program.cs: |
+      using Microsoft.Extensions.Diagnostics.HealthChecks;
+
+      var tasks = new InMemoryTaskRepository();
+      var clock = new FixedClock(new DateTime(2026, 11, 7));
+
+      // Remove the slashes when your constructor is ready.
+      // var check = new OverdueHealthCheck(tasks, clock);
+      // Console.WriteLine(await check.CheckHealthAsync(new HealthCheckContext()));
+    InMemoryTaskRepository.cs: '@@TaskFlow21.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - 'The constructor: `public OverdueHealthCheck(ITaskRepository repository, TimeProvider time)`. Keep both in private fields.'
+  - '`var today = _time.Today();`, and then `_repository.GetAll().Count(t => t.IsOverdue(today))`.'
+  - '`HealthCheckResult.Healthy("No overdue tasks")` or `HealthCheckResult.Degraded($"{overdue} overdue task(s)")`, inside `Task.FromResult(…)`.'
+  model:
+    OverdueHealthCheck.cs: |
+      using Microsoft.Extensions.Diagnostics.HealthChecks;
+
+      public class OverdueHealthCheck : IHealthCheck
+      {
+          private readonly ITaskRepository _repository;
+          private readonly TimeProvider _time;
+
+          public OverdueHealthCheck(ITaskRepository repository, TimeProvider time)
+          {
+              _repository = repository;
+              _time = time;
+          }
+
+          public Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context,
+                                                          CancellationToken cancellationToken = default)
+          {
+              var today = _time.Today();
+              int overdue = _repository.GetAll().Count(t => t.IsOverdue(today));
+              var result = overdue == 0
+                  ? HealthCheckResult.Healthy("No overdue tasks")
+                  : HealthCheckResult.Degraded($"{overdue} overdue task(s)");
+              return Task.FromResult(result);
+          }
+      }
+  tests:
+  - label: on 5 November
+    main: "using Microsoft.Extensions.Diagnostics.HealthChecks;\nvar tasks = new InMemoryTaskRepository(); \nvar check = new OverdueHealthCheck(tasks, new FixedClock(new DateTime(2026, 11, 5)));\n§\nConsole.WriteLine(await check.CheckHealthAsync(new HealthCheckContext()));"
+    rx: '^Healthy: No overdue tasks$'
+    say: 'Healthy: No overdue tasks'
+    hint: A task that is due today is not overdue.
+  - label: on 9 November
+    main: "using Microsoft.Extensions.Diagnostics.HealthChecks;\nvar tasks = new InMemoryTaskRepository(); \nvar check = new OverdueHealthCheck(tasks, new FixedClock(new DateTime(2026, 11, 9)));\n§\nConsole.WriteLine(await check.CheckHealthAsync(new HealthCheckContext()));"
+    rx: '^Degraded: 2 overdue task\(s\)$'
+    say: 'Degraded: 2 overdue task(s)'
+    hint: Ask the TimeProvider for the date, and not `DateTime.Today`.
+  - label: on 9 November, with task 1 done
+    main: |-
+      using Microsoft.Extensions.Diagnostics.HealthChecks;
+      var tasks = new InMemoryTaskRepository(); tasks.MarkDone(1);
+      var check = new OverdueHealthCheck(tasks, new FixedClock(new DateTime(2026, 11, 9)));
+      §
+      Console.WriteLine(await check.CheckHealthAsync(new HealthCheckContext()));
+    rx: '^Degraded: 1 overdue task\(s\)$'
+    say: 'Degraded: 1 overdue task(s)'
+    hint: '`IsOverdue` already leaves out finished tasks.'
+  - label: the date changes
+    main: |-
+      using Microsoft.Extensions.Diagnostics.HealthChecks;
+      var tasks = new InMemoryTaskRepository();
+      §
+      foreach (var d in new[] { 4, 6, 13 }) Console.WriteLine(await new OverdueHealthCheck(tasks, new FixedClock(new DateTime(2026, 11, d))).CheckHealthAsync(new HealthCheckContext()));
+    rx: '^Healthy: [^\n]*\s+Degraded: 1 [^\n]*\s+Degraded: 3 '
+    say: 'Healthy, Degraded: 1, Degraded: 3'
+    hint: Count again for each check.

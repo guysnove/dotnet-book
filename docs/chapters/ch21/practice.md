@@ -4,8 +4,12 @@ chapter: 21
 
 # Practice for chapter 21
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 ## Before you start
 - Start from your Chapter 20 TaskFlow (or copy `chapters/ch20/code/TaskFlow`). The finished version is `chapters/ch21/code/TaskFlow`.
@@ -20,6 +24,10 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 4. Swap the A and B blocks. **Predict** the console first, then run.
 5. In TaskFlow: move the inline timing middleware into `Middleware/RequestTimingMiddleware.cs` (constructor: `RequestDelegate next, ILogger<…>`; method `InvokeAsync(HttpContext)`), and add it with `app.UseMiddleware<RequestTimingMiddleware>()`.
 
+{{exercise request-log}}
+
+{{exercise maintenance-mode}}
+
 ## Guided exercise 2 — TaskFlow behind an interface
 1. `Services/ITaskRepository.cs` with GetAll, Find, Add, Update, MarkDone.
 2. Rename the repository to `InMemoryTaskRepository : ITaskRepository`; constructor takes `TimeProvider`.
@@ -27,6 +35,8 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 4. `Services/TimeProviderExtensions.cs` with `Today(this TimeProvider)`.
 5. Replace every `DateTime.Today`: constructors in the controller and repository, `@inject TimeProvider Time` in `_StatusBadge.cshtml` and `Details.cshtml`. Check with Find in Files (Ctrl+Shift+F) that none are left.
 6. Test the list, a details page, adding a task with a past date, and the Overdue badge.
+
+{{exercise right-lifetime}}
 
 ## Guided exercise 3 — TaskFlow's settings
 1. `Settings/TaskFlowOptions.cs`: `SiteName` ([Required], 1–40 chars, default "TaskFlow"), `DueSoonDays` ([Range(0, 30)], default 2).
@@ -42,6 +52,8 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 | `TaskFlow__SiteName=""` | refuses to start: "The SiteName field is required." (real) |
 | Production (`--no-launch-profile`, `ASPNETCORE_ENVIRONMENT=Production`) | title "My tasks - TaskFlow" (real). Pages may be unstyled under `dotnet run` in Production (Chapter 18). |
 
+{{exercise typed-settings}}
+
 ## Guided exercise 4 — logs, a background job and /health
 1. `ILogger<TasksController>`: a warning for a missing task, information for "Task {TaskId} created: {Title}" and "Task {TaskId} marked done". Templates only — no `$"…"`.
 2. `builder.Services.AddHealthChecks();` and `app.MapHealthChecks("/health");` → `Healthy`.
@@ -54,8 +66,12 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 ## Independent practice A — a limit on open tasks
 Add `MaxOpenTasks` ([Range(1, 100)], default 10) to `TaskFlowOptions`. In `Create (POST)`, when that many tasks are unfinished, add a model-level error: "You have N unfinished tasks. Finish one before adding more." Test with `TaskFlow__MaxOpenTasks=4`.
 
+{{exercise open-limit}}
+
 ## Independent practice B — your own health check
 `HealthChecks/OverdueHealthCheck : IHealthCheck` (asks for `ITaskRepository` and `TimeProvider`): Healthy "No overdue tasks", otherwise Degraded "N overdue task(s)". Register with `AddHealthChecks().AddCheck<OverdueHealthCheck>("overdue")`.
+
+{{exercise overdue-health}}
 
 ## Challenge (no solution provided)
 In CaseVisitor, log the visitor's name in the middleware **and** in the endpoint with a template. Run two overlapping requests (two terminals, or a small script) against both versions and use the log to show where the name changed.
@@ -221,8 +237,6 @@ public class RequestTimingMiddleware
 }
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 2</summary>
@@ -350,8 +364,6 @@ Constructor of `TasksController`:
     }
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 3</summary>
@@ -471,8 +483,6 @@ else
 }
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 4</summary>
@@ -520,8 +530,6 @@ TaskFlow's real log lines:
       Task 5 created: Book dentist
       Task 1 marked done
 ```
-
-
 
 </details>
 
@@ -711,8 +719,6 @@ public class SessionInConstructorMiddleware
 }
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Independent practice A</summary>
@@ -738,8 +744,6 @@ In `TasksController.Create (POST)`:
 ```
 
 Real result with `TaskFlow__MaxOpenTasks=4`: "You have 4 unfinished tasks. Finish one before adding more."
-
-
 
 </details>
 
@@ -780,8 +784,6 @@ public class OverdueHealthCheck : IHealthCheck
 
 Real results: `/health` → Degraded (status 200) before, Healthy after marking Write report done.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Case study</summary>
@@ -792,8 +794,6 @@ The only change between `CaseVisitor` and `CaseVisitorFixed`:
 - builder.Services.AddSingleton<CurrentVisitor>();
 + builder.Services.AddScoped<CurrentVisitor>();
 ```
-
-
 
 </details>
 

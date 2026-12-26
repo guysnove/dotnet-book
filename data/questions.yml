@@ -403,3 +403,62 @@ ch18-moved:
 ch18-errors:
   - {question: "What should visitors see when your code crashes in Production?", options: ["The exception and the line of code", "A friendly page, perhaps with a request ID", "A blank page"], right: 1, why: "The details go in the log. They would help an attacker, and not a visitor."}
   - {question: "`NotFound()` sends an empty page. What shows the friendly one?", options: ["`UseStatusCodePagesWithReExecute(\"/status/{0}\")`", "`UseStaticFiles()`", "`UseRouting()`"], right: 0, why: "It sees an error status without a body, and runs `/status/404` to fill it."}
+ch19-rules:
+  - {question: "Title has `[Required]`. The visitor sends three spaces. What happens?", options: ["It’s accepted: three characters arrived", "It’s refused: spaces count as nothing", "The app crashes"], right: 1, why: "For text, `[Required]` treats spaces like an empty value."}
+  - {question: "`[Display(Name = \"Your name\")]`. Which rule does it check?", options: ["None: it only gives the label its text", "The name must be “Your name”", "The name is required"], right: 0, why: "It also appears in the default messages, like “The Your name field is required.”"}
+  - {question: "Why is it `string? Name` with a question mark, although the name is required?", options: ["It’s a mistake", "Because a visitor may send nothing, and the model must be able to show that", "It makes the box wider"], right: 1, why: "First model binding fills the object, also with null. Then `[Required]` reports it."}
+ch19-binding:
+  - {question: "The form sends `Quantity=abc`, and Quantity is an `int` that starts at 1. What does the action get?", options: ["An exception", "Quantity is 1, and ModelState has an error", "Quantity is 0, and everything is valid"], right: 1, why: "The text can’t become a number, so the starting value stays, and the error is in ModelState."}
+  - {question: "The form sends `Extras=oat milk&Extras=cinnamon`. Extras is a `List<string>`. What’s in the list?", options: ["Only oat milk", "Both values", "Nothing"], right: 1, why: "A list gets every value with that name. A single string would get only the first one."}
+  - {question: "Which field name fills the street of `Delivery.Home`?", options: ["`Street`", "`Home.Street`", "`Home_Street`"], right: 1, why: "A dot goes into the object. `Home_Street` is the id in the HTML, and not the name."}
+ch19-where:
+  - {question: "A visitor switches JavaScript off. Which checks still run?", options: ["None", "The checks on the server", "The checks in the browser"], right: 1, why: "The scripts are gone, but the server checks each request."}
+  - {question: "A POST with curl, without the hidden token, to an action with `[ValidateAntiForgeryToken]`. What comes back?", options: ["200", "302", "400"], right: 2, why: "The request is refused before your action runs."}
+  - {question: "Everything was right, and the order is saved. What does the action return?", options: ["`View(order)`", "A redirect", "`Content(\"OK\")`"], right: 1, why: "Post-Redirect-Get: a refresh then repeats only the GET."}
+ch19-rule:
+  - {question: "“A title has 3 to 80 characters.”", options: ["An attribute on the model", "The action, with AddModelError", "IValidatableObject.Validate"], right: 0, why: "It’s about one field, and it’s always true."}
+  - {question: "“No extra shot in a hot chocolate.”", options: ["An attribute on Drink", "`IValidatableObject.Validate`", "The view"], right: 1, why: "The rule compares two fields of the same model."}
+  - {question: "“A **new** task can’t be due in the past.” An old task may be late.", options: ["An attribute on Due", "The action for new tasks, with AddModelError", "The browser only"], right: 1, why: "The edit form uses the same model, and there an old date is fine."}
+ch19-attack:
+  - {question: "The edit form shows only the title. The action binds a whole `TaskItem`. A visitor adds `Done=true` to the request. What happens?", options: ["It’s ignored, because the form has no such field", "The task is marked as done", "The browser refuses to send it"], right: 1, why: "Model binding fills every property it finds a value for. It doesn’t know your form."}
+  - {question: "What is the best protection?", options: ["Hide the field with CSS", "An input model that has only the fields a visitor may change", "A longer title"], right: 1, why: "Then `Done` has nowhere to go."}
+  - {question: "`POST /tasks/1/edit` with `Id=2` in the form, and the parameter `int id`. Which task is changed?", options: ["Task 1", "Task 2"], right: 1, why: "A form value comes before the address. `[FromRoute]` takes only the one in the address."}
+ch20-prefix:
+  - {question: "Address gets a new property, Postcode, and the partial gets an input for it. With `for=\"Work\"`, what is the name of that input?", options: ["`Postcode`", "`Work.Postcode`", "`Delivery.Work.Postcode`"], right: 1, why: "Its id is `Work_Postcode`. The page itself doesn’t change: both addresses show the new field, and model binding fills it in."}
+  - {question: "A partial only **shows** a badge for a task. Which one do you use?", options: ["`model=\"task\"`", "`for=\"task\"`"], right: 0, why: "It has no form fields, so it needs no names with a prefix."}
+ch20-tool:
+  - {question: "A “last updated” line on several pages. Each page gives the date.", options: ["A partial view", "A view component", "A layout"], right: 0, why: "The page has the data, and passes it on. A display template for the date works too."}
+  - {question: "Every `<img>` with the attribute `avatar` gets round corners and a fixed size.", options: ["A partial view", "A tag helper", "A view component"], right: 1, why: "It changes an existing element."}
+  - {question: "The menu shows the number of unread messages. The number comes from a service.", options: ["A partial view", "A tag helper", "A view component"], right: 2, why: "No page has this number, so the piece must fetch it by itself."}
+  - {question: "The same header, menu and footer on every page.", options: ["The layout", "A partial view in every page", "A tag helper"], right: 0, why: "That is the frame, and you already have it."}
+  - {question: "A comment form that only the blog post page uses.", options: ["A partial view", "A view component", "Nothing: leave it in the page"], right: 2, why: "It’s used once. Another file would only make it harder to find."}
+ch20-silent:
+  - {question: "The page source shows `<priority value=\"High\" />`, unchanged. What is wrong?", options: ["The CSS is missing", "The tag helper didn’t run: check `@addTagHelper`", "The value must be in small letters"], right: 1, why: "Razor doesn’t know the tag, so it sends it as it is. There is no error message."}
+  - {question: "`<due-date value=\"@task.Due\" />`. What is the name of the class?", options: ["`DueDateTagHelper`", "`Due_DateTagHelper`", "`DuedateHelper`"], right: 0, why: "Each capital letter becomes a hyphen and a small letter, and the ending TagHelper disappears."}
+ch20-model:
+  - {question: "Index.cshtml has the model `List<TaskItem>`. In the loop it says `<partial name=\"_StatusBadge\" />`, without `model=`. What does the partial receive?", options: ["The task of this row", "The whole list", "Nothing, so the build fails"], right: 1, why: "Without `model=`, a partial gets the model of the page. The build passes, and the page crashes when somebody opens it."}
+  - {question: "How do you find such a mistake?", options: ["The compiler always finds it", "Open each page that uses the partial", "Read the CSS"], right: 1, why: "Razor checks the model only when the page runs."}
+ch21-order:
+  - {question: "You swap the two blocks, so that B is added first, and then A. What does the console show?", options: ["A before, B before, B after, A after", "B before, A before, A after, B after", "B before, B after, A before, A after"], right: 1, why: "The one that is added first is always the outermost box, whatever its name is."}
+  - {question: "The maintenance middleware stands between A and B, and it doesn’t call next. What do you see?", options: ["A before, stop, A after", "A before, B before, stop", "Only stop"], right: 0, why: "The request never gets to B. But A already started, so its “after” part still runs."}
+  - {question: "Why does UseExceptionHandler come first?", options: ["It’s the fastest", "Only an outer box can catch the errors of the boxes inside it", "The order doesn’t matter"], right: 1, why: "Middleware catches only what happens after its own `await next(…)`."}
+ch21-last:
+  - {question: "`IGreeting` is registered twice: first English, and then French. An endpoint asks for one `IGreeting`. Which one does it get?", options: ["English", "French", "An error"], right: 1, why: "The last registration wins. `IEnumerable<IGreeting>` gives both."}
+  - {question: "“Unable to resolve service for type ITaskRepository while attempting to activate TasksController.” What is missing?", options: ["The controller", "The registration in Program.cs", "The interface"], right: 1, why: "The container doesn’t know which class to use for that interface."}
+ch21-life:
+  - {question: "A shopping basket for one request", options: ["Singleton", "Scoped", "Transient"], right: 1, why: "All the classes in one request see the same basket, and the next visitor gets a new one."}
+  - {question: "The clock, `TimeProvider.System`", options: ["Singleton", "Scoped", "Transient"], right: 0, why: "It’s the same for everyone, and it stores nothing about a visitor."}
+  - {question: "The name of the signed-in visitor", options: ["Singleton", "Scoped", "It doesn’t matter"], right: 1, why: "In a singleton, Ana could see Ben’s name."}
+  - {question: "A singleton asks for a scoped service in its constructor. What happens in Development?", options: ["The app refuses to start", "Nothing special", "The scoped service becomes faster"], right: 0, why: "“Cannot consume scoped service from singleton”. In Production the app starts, and keeps one old object for ever."}
+ch21-config:
+  - {question: "`appsettings.json` says Tables is 12. `Cafe__Tables=20` is set, and the app starts with `--Cafe:Tables=30`. What does the app use?", options: ["12", "20", "30"], right: 2, why: "The command line comes last, and the last one wins."}
+  - {question: "`config.GetValue<int>(\"OpeningHours:Close\")`, but the key is called `Closes`. What do you get?", options: ["An exception", "0, without any message", "17"], right: 1, why: "A missing key gives the default of the type. That’s why options with rules are safer."}
+  - {question: "Where does the API key for your own computer belong?", options: ["In appsettings.json", "In user secrets", "In Program.cs"], right: 1, why: "User secrets live outside the project folder, so they never get into Git."}
+ch21-log:
+  - {question: "Which line is right?", options: ["`_logger.LogInformation($\"Task {id} done\");`", "`_logger.LogInformation(\"Task {TaskId} done\", id);`", "`Console.WriteLine(\"Task done\");`"], right: 1, why: "The template keeps TaskId as a separate field, so you can search for it later."}
+  - {question: "The payment for one order failed, but the app goes on. Which level?", options: ["Information", "Error", "Critical"], right: 1, why: "This one operation didn’t work. Critical means that the whole app is in trouble."}
+  - {question: "What must never be in a log?", options: ["The id of a task", "The path of a request", "A password"], right: 2, why: "Many people and programs can read logs."}
+ch21-place:
+  - {question: "Measure how long **each** request takes.", options: ["Middleware", "A controller action", "A BackgroundService"], right: 0, why: "Middleware sees every request."}
+  - {question: "Delete old files every night.", options: ["Middleware", "A view component", "A BackgroundService"], right: 2, why: "It must run without any request."}
+  - {question: "The highest number of open tasks. It’s different on the test site.", options: ["A number in the controller", "Configuration, read through options", "A partial view"], right: 1, why: "Then you can change it without changing the code."}

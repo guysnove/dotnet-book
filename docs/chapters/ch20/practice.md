@@ -4,8 +4,12 @@ chapter: 20
 
 # Practice for chapter 20
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 ## Before you start
 - Start from your Chapter 19 TaskFlow (or copy `chapters/ch19/code/TaskFlow`). The finished version is `chapters/ch20/code/TaskFlow`.
@@ -37,6 +41,8 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 | Click Done on Write report | menu: "No overdue tasks" on every page, including About |
 | Remove the `@addTagHelper *, TaskFlow` line | no error; labels and menu link disappear; page source shows `<priority value="High" />` untouched. **Put it back.** |
 
+{{exercise priority-tag}}
+
 ## Guided exercise 3 — two tag helpers in UiLab
 1. `ExternalLinkTagHelper` with `[HtmlTargetElement("a", Attributes = "external")]`: remove `external`, set `target="_blank"` and `rel="noopener noreferrer"`, append `<span class="visually-hidden"> (opens in a new tab)</span>` with `PostContent` (space **inside** the span).
 2. `CardTagHelper` with `ProcessAsync` and `GetChildContentAsync()`; encode the title with `WebUtility.HtmlEncode`.
@@ -55,11 +61,17 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 | Sideways scrolling | none (the lesson measured a content width of 390 at 390) |
 | Wide window | the normal table returns |
 
+{{exercise phone-table}}
+
 ## Independent practice A — a count per priority
 A view component `TaskCountViewComponent` with `Invoke(string priority)` that shows the number of **unfinished** tasks with that priority, e.g. "2 High". Place it three times above the list: `<vc:task-count priority="High"></vc:task-count>` and so on.
 
+{{exercise task-count}}
+
 ## Independent practice B — `<due-date>`
 A tag helper `DueDateTagHelper` with a `DateOnly? Value` property. Output: a `<time datetime="yyyy-MM-dd">` element whose text is "today", "tomorrow" or a short date ("Thu 12 Nov"); when there is no date, a `<span>` containing "—". Use it in the Due column of the list.
+
+{{exercise due-date-tag}}
 
 ## Challenge (no solution provided)
 Give the `_Badge` partial in UiLab a small model class (`BadgeModel` with `Text` and `Colour`) instead of view-data, and only accept the colours `secondary`, `success` and `danger` (anything else → `secondary`).
@@ -148,8 +160,6 @@ All code below is copied from the projects in this chapter's `code` folder, whic
     <partial name="_ValidationScriptsPartial" />
 }
 ```
-
-
 
 </details>
 
@@ -249,8 +259,6 @@ else
 
 In `_Layout.cshtml`, after the menu's `</ul>`: `<vc:overdue-summary></vc:overdue-summary>`
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 3 (UiLab)</summary>
@@ -319,8 +327,6 @@ Real HTML produced (read in Chromium):
 </div></section>
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 4</summary>
@@ -383,8 +389,6 @@ The list view's rows (excerpt):
 }
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Independent practice A</summary>
@@ -414,8 +418,6 @@ public class TaskCountViewComponent : ViewComponent
     }
 }
 ```
-
-
 
 </details>
 
@@ -455,15 +457,11 @@ public class DueDateTagHelper : TagHelper
 
 Real result: the list showed "Still to do by priority: 2 High · 1 Medium · 1 Low", and the task due tomorrow showed `<time datetime="2026-11-08">tomorrow</time>` (run on 7 November 2026).
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Case study — the badge that broke the list</summary>
 
 The broken line in `CasePartial/Views/Tasks/Index.cshtml` was `<partial name="_StatusBadge" />`. Fix: `<partial name="_StatusBadge" model="task" />`.
-
-
 
 </details>
 
