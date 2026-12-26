@@ -85,6 +85,8 @@ The fourth kind of loop is foreach. It’s designed for one job: visiting every 
 
 There’s no counter, no condition, and no step to get wrong. Foreach handles all of it. Inside, if the character is one of the vowels in this string, count it. Contains works with a single char too. And lines 14 to 17 use a for loop instead, counting backwards from the last position to zero, to print the word in reverse. Foreach always goes forwards, from first to last, so when you need a different order, or the position number, use for.
 
+One warning about reversing a text. A char is not always a whole symbol: an emoji uses two chars, as you saw in [Chapter 6](../ch06/2-data-types-var-and-const.md). This loop would turn the two halves round and break the emoji. For ordinary letters, it works well.
+
 {{output 08/CharsLoop}}
 
 The real output: Sunny Cafe has ten characters and three vowels: u, a, and e. And the word backwards. Foreach is the clearest loop when you simply want every item. For is best when you need to control the counting.

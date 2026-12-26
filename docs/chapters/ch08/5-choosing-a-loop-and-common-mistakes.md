@@ -59,7 +59,7 @@ One last TaskFlow preview. The dashboard will show how many tasks are overdue. H
 
 {{output 08/OverdueCount}}
 
-The real output: two of five tasks are overdue, and the latest is seven days late. The 20 eighth of October is seven days before the fourth of November. Correct. The fourth of November itself isn’t counted, because a task due today isn’t late yet. In Chapter 24, the dates will come from a database instead of an array, but this loop will barely change.
+The real output: two of five tasks are overdue, and the latest is seven days late. The 28th of October is seven days before the fourth of November. Correct. The fourth of November itself isn’t counted, because a task due today isn’t late yet. In Chapter 23, the dates will come from a database instead of an array, but this loop will barely change.
 
 ### When for beats foreach: finding the warmest day
 

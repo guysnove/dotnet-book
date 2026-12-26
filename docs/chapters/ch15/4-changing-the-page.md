@@ -79,6 +79,9 @@ Second: three, plus four, plus the text five. Same three values, in a different 
 
 And third. An array with three, one, ten, and two. Sort it. What’s in it now? C. One, ten, two, three. That surprises almost everyone. Without a function, sort compares the items as text, and as text, one zero comes before two, just as a word starting with b comes before one starting with c. To sort numbers, pass a comparing function: a, b, arrow, a minus b. There are more predictions in `predict.js`, and their real answers are in your practice materials.
 
+!!! tip "A good place to pause"
+    You now know the JavaScript language itself. From here on, you use it to change web pages, which is a new subject. This is a good moment to end today’s study session.
+
 ## JavaScript in the page {: data-t="3414" }
 
 ### FirstScript: index.html

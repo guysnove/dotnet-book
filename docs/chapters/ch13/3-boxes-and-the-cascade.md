@@ -45,6 +45,8 @@ The real screenshot, and the browser’s real measurements: the content box is 3
 
 Padding and margin can take one to four values. Here’s how to read them. One value: all four sides. Two values: top and bottom, then left and right. Three values: top, then left and right, then bottom. Four values: top, right, bottom, left. Clockwise, starting at the top, like a clock. Some people remember it as TRouBLe: top, right, bottom, left. You can also set one side, like margin top. And a very useful trick: margin auto on the left and right centres a box that has a width or a max width. The case study centres its main content exactly like this.
 
+Before you try it, predict: a box is 200 pixels wide, with 20 pixels of padding and a border of 5 pixels on each side. How wide is it on the screen? Write down your answer, then check it here.
+
 {{sim boxmodel}}
 
 ## Checkpoint {: data-t="1770" }

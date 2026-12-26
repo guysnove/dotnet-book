@@ -9,7 +9,7 @@ lesson: 3
 
 {{picture 23-045-0 | The repository becomes asynchronous. A database answers over time. While a request waits, the server can work on other requests.}}
 
-Now the repository. First, a change to the interface, which Chapter 20 promised. Every method becomes asynchronous: `GetAllAsync` returns a Task of a list of task items, instead of the list itself. Why? A database is outside your program: on disk, or across a network. Asking it something takes time, during which your code just waits. With async and await, which you met in JavaScript in Chapter 15, the thread handling the request is released while it waits, and can serve other visitors. On a busy site, that’s the difference between handling hundreds of requests at once, and dozens.
+Now the repository. First, a change to the interface, which Chapter 20 promised. Every method becomes asynchronous: `GetAllAsync` returns a Task of a list of task items, instead of the list itself. Why? A database is outside your program: on disk, or across a network. Asking it something takes time, during which your code just waits. With async and await, which you met in JavaScript in Chapter 15, the thread handling the request can be released while it waits, and serve other visitors. On a busy site with a database server, that can make a big difference. TaskFlow’s own database, SQLite, is an exception, as you’ll see in a moment.
 
 ### Waiting, two ways
 
@@ -17,7 +17,12 @@ Now the repository. First, a change to the interface, which Chapter 20 promised.
 
 Let’s make the idea behind async more concrete, because it’s easy to misunderstand. Synchronous, on the left. A request asks the database something. Its thread, the worker running its code, simply waits, blocked, until the answer comes back. Meanwhile, another request arrives, and needs a different thread. With many requests all waiting for the database, the server needs many threads, and threads are expensive. Asynchronous, on the right. A request asks the database, and awaits. While it waits, its thread is given back, and serves another request.
 
-When the answer arrives, the first request continues, perhaps on a different thread. Fewer threads serve many more requests. An important point: await doesn’t make a single request faster. The database takes the same time to answer. It lets the server handle more requests at once. That’s why every database call in a web app should be awaited.
+When the answer arrives, the first request continues, perhaps on a different thread. Fewer threads serve many more requests. An important point: await doesn’t make a single request faster. The database takes the same time to answer. It lets the server handle more requests at once. That’s why web apps usually await their database calls.
+
+!!! note "SQLite is an exception"
+    The methods of TaskFlow’s repository return a Task, so the same pattern works with different databases. But TaskFlow uses SQLite, and SQLite can’t work this way. Its .NET package, `Microsoft.Data.Sqlite`, runs even the methods that end in Async synchronously: [the thread is not released](https://learn.microsoft.com/dotnet/standard/data/sqlite/async). SQLite reads a file on the same computer, so the wait is usually very short.
+
+    So the name of a method doesn’t tell you whether a thread was released. Only the database package decides that. With SQL Server or PostgreSQL, the same code can release the thread while it waits.
 
 ### The rules of async, in practice
 
@@ -69,7 +74,40 @@ And `MarkDoneAsync`: a single update, without loading anything. Two different wa
 
 {{code 23/TaskFlow/Controllers/TasksController.cs 53-64}}
 
-The controller’s actions change in a regular way. Details, for example: line 55, public async Task of `IActionResult`. Async in the signature, and a Task around the result. Line 57: await repository dot `FindAsync`. Await waits for the answer without blocking the thread. Everything else is unchanged: the null check, the warning, the 404. Every action that uses the repository got the same three small changes: async, Task, and await. ASP.NET Core knows how to run asynchronous actions; you don’t change anything else.
+The controller’s actions change in a regular way. Details, for example: line 55, public async Task of `IActionResult`. Async in the signature, and a Task around the result. Line 57: await repository dot `FindAsync`. Await waits for the answer without blocking the thread. Everything else is unchanged: the null check, the warning, the 404. Every action that uses the repository got the same three small changes: async, Task, and await. The interface caused all three: its methods now return a Task. The move to a database caused none of them, and the controller still doesn’t know any SQL. ASP.NET Core knows how to run asynchronous actions; you don’t change anything else.
+
+Compare the two versions of Details. Which change was caused by the new interface?
+
+<div class="pair" markdown="1">
+<div markdown="1">
+
+**Before: chapter 21**
+
+```csharp
+public IActionResult Details(int id)
+{
+    var task = _repository.Find(id);
+```
+
+</div>
+<div markdown="1">
+
+**After: chapter 23**
+
+```csharp
+public async Task<IActionResult> Details(int id)
+{
+    var task = await _repository.FindAsync(id);
+```
+
+</div>
+</div>
+
+<details class="answer" markdown="1"><summary>Show the answer</summary>
+
+All of them. `Find` became `FindAsync` and returns a Task. So the action must await it, and a method that awaits must be marked async and return a Task itself. The database is hidden behind the interface.
+
+</details>
 
 ### The view component’s InvokeAsync, as promised
 

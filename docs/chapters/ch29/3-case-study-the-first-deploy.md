@@ -15,15 +15,15 @@ Now the case study. I took TaskFlow exactly as it was at the end of Chapter 28, 
 
 {{picture 29-052-0 | Problem 1: everything redirects. Real output - SDK 10.0.114 - EF Core 10.0.14 - TaskFlow (Chapter 28), Production, ASPNETCORE_HTTPS_PORT=443; $ curl -s -D - -o /dev/null http://127.0.0.1:8080/ # through the proxy; HTTP/1.1 307 Temporary Redirect; Location: https://127.0.0.1/; $ curl -s -D - -o /dev/null http://127.0.0.1:8080/health; HTTP/1.1 307 Temporary Redirect; Location: https://127.0.0.1/health}}
 
-Problem one. The home page, through the proxy: three 07, Temporary Redirect, to https:// 127.0.0.1. Use Https Redirection saw a plain HTTP request, the one from the proxy, and redirected it to HTTPS. But the client did use HTTPS, to reach the proxy. In a real setup, the browser would follow the redirect, back to the proxy, over HTTPS, the proxy would pass it on over HTTP again, and TaskFlow would redirect again. Round and round: browsers call it too many redirects.
+Problem one. The home page, through the proxy: 307, Temporary Redirect, to https:// 127.0.0.1. Use Https Redirection saw a plain HTTP request, the one from the proxy, and redirected it to HTTPS. But the client did use HTTPS, to reach the proxy. In a real setup, the browser would follow the redirect, back to the proxy, over HTTPS, the proxy would pass it on over HTTP again, and TaskFlow would redirect again. Round and round: browsers call it too many redirects.
 
-And look at the health check: three 07 as well. A hosting platform checking health would decide the app is broken, and might keep restarting it.
+And look at the health check: 307 as well. A hosting platform checking health would decide the app is broken, and might keep restarting it.
 
 ### The redirect loop, step by step
 
 {{picture 29-053-0 | The redirect loop, step by step. Browser proxy TaskFlow: "this is HTTP" https://taskflow.example/ 307 https://... "Too many redirects" Browser follows the browser gives up https://taskflow.example/ again}}
 
-Let’s follow the loop, as a real browser would experience it. The browser asks the proxy, over HTTPS. The proxy passes it on to TaskFlow, over plain HTTP. TaskFlow sees HTTP, and answers: go to the HTTPS address. Three 07. The browser follows, to the same HTTPS address it already used. And gets the same answer, again and again. Until it gives up, with an error page: too many redirects. A classic first-deployment problem, with a one-line cause.
+Let’s follow the loop, as a real browser would experience it. The browser asks the proxy, over HTTPS. The proxy passes it on to TaskFlow, over plain HTTP. TaskFlow sees HTTP, and answers: go to the HTTPS address. 307. The browser follows, to the same HTTPS address it already used. And gets the same answer, again and again. Until it gives up, with an error page: too many redirects. A classic first-deployment problem, with a one-line cause.
 
 ### Problem 2: the first user gets sample data
 
@@ -145,7 +145,7 @@ A checkpoint. What would happen if `UseForwardedHeaders` came after `UseHttpsRed
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-B. The redirection middleware would run first, still see plain HTTP, and redirect: the loop would be back. Middleware order, from Chapter 20, matters here more than anywhere.
+B. The redirection middleware would run first, still see plain HTTP, and redirect: the loop would be back. Middleware order, from [Chapter 21](../ch21/2-the-pipeline-in-depth.md), matters here more than anywhere.
 
 </details>
 
@@ -153,13 +153,13 @@ B. The redirection middleware would run first, still see plain HTTP, and redirec
 
 {{picture 29-068-0 | After: the same experiments. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 - TaskFlow (Chapter 29), Production, ASPNETCORE_HTTPS_PORT=443; $ http://127.0.0.1:8080/ # through the proxy; HTTP/1.1 200 OK; $ curl. http://127.0.0.1:8080/health; HTTP/1.1 200 OK; $ curl. -H "Host: taskflow.example" http://127.0.0.1:8080/; HTTP/1.1 200 OK; Strict-Transport-Security: max-age=2592000; $ curl. http://127.0.0.1:5000/ # directly, bypassing the proxy; HTTP/1.1 307 Temporary Redirect; Location: https://127.0.0.1/}}
 
-This chapter’s TaskFlow, the same settings, the same experiments. Through the proxy: 200 OK. The middleware read `XForwardedProto`: https, so the request counts as HTTPS, and there’s nothing to redirect. The health check: 200. With a real-looking host name, `taskflow.example`: 200 and now Strict Transport Security appears too, because the app finally knows the client used HTTPS. Remember from Chapter 27: HSTS is only sent over HTTPS, and never for localhost. And directly to port 5000, bypassing the proxy: still three 07. No forwarded headers, so plain HTTP is redirected, which is right. In production, only the proxy should be able to reach that port anyway.
+This chapter’s TaskFlow, the same settings, the same experiments. Through the proxy: 200 OK. The middleware read `XForwardedProto`: https, so the request counts as HTTPS, and there’s nothing to redirect. The health check: 200. With a real-looking host name, `taskflow.example`: 200 and now Strict Transport Security appears too, because the app finally knows the client used HTTPS. Remember from Chapter 27: HSTS is only sent over HTTPS, and never for localhost. And directly to port 5000, bypassing the proxy: still 307. No forwarded headers, so plain HTTP is redirected, which is right. In production, only the proxy should be able to reach that port anyway.
 
 ### CHECKPOINT - PAUSE AND THINK
 
 {{picture 29-069-0 | Question: Through the proxy the home page is 200, but directly on port 5000 It's still 307. Is that a bug? A) Yes: both should be 200. B) No: direct requests have no forwarded headers, so they really are plain HTTP. C) Yes: the proxy is broken. D) No: port 5000 is special.}}
 
-A checkpoint. Through the proxy, the home page answers 200, but directly on port 5000 it’s still three 07. Is that a bug?
+A checkpoint. Through the proxy, the home page answers 200, but directly on port 5000 it’s still 307. Is that a bug?
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

@@ -35,7 +35,7 @@ And how could they try? Guess passwords, change ids in addresses, inject code or
 
 {{picture 27-006-0 | “Nobody would attack my little app”. Bots don't choose you. They try everyone. A site on the internet is probed by automated scanners soon after it appears — whatever its size.}}
 
-A common thought: nobody would bother attacking my little app. Unfortunately, most attacks aren’t chosen by a person at all. Automated programs scan the internet constantly, trying common passwords on sign-in pages, known bugs in popular software, and leaked keys. They don’t care what your app does; they try everyone. That’s why the basics in this chapter matter even for a course project, the moment it’s online, and why we add them before Chapter 29 puts TaskFlow on the internet.
+A common thought: nobody would bother attacking my little app. Unfortunately, most attacks aren’t chosen by a person at all. Automated programs scan the internet constantly, trying common passwords on sign-in pages, known bugs in popular software, and leaked keys. They don’t care what your app does; they try everyone. That’s why the basics in this chapter matter even for a course project, the moment it’s online, and why we add them before Chapter 29 gets TaskFlow ready for the internet.
 
 ### Common risks, and where this course covers them
 
@@ -61,7 +61,7 @@ B. In case some view, some day, doesn’t encode: a new developer, a quick fix, 
 
 {{picture 27-009-0 | What TaskFlow already does. Protection Chapter Stops; Validation attributes, input models 19, 26 bad input, over-posting Razor's automatic HTML encoding 18 most cross-site scripting Anti-forgery tokens 19, 26 cross-site request forgery EF Core queries with parameters 23 SQL injection; Salted, slow password hashes; lockout 25 stolen passwords, guessing; Sign-in for every page; owner filters 25 reading other people's data (IDOR)}}
 
-Before adding anything, let’s be fair to what you’ve already built. TaskFlow already has six protections. Validation and input models, which stop bad input and over-posting. Razor’s automatic encoding, which you met in Chapter 18. It stops most cross-site scripting, as you’ll see. Anti-forgery tokens, against cross-site request forgery. EF Core’s queries, which always use parameters. That’s the main defence against SQL injection. Salted, slow password hashes, and lockout. And sign-in for every page, plus owner filters on every query. That’s a good start. Now let’s see the attacks those protections stop, and add the layers that are still missing.
+Before adding anything, let’s be fair to what you’ve already built. TaskFlow already has six protections. Validation and input models, which stop bad input and over-posting. Razor’s automatic encoding, which you met in [Chapter 17](../ch17/3-views-and-razor.md). It stops most cross-site scripting, as you’ll see. Anti-forgery tokens, against cross-site request forgery. EF Core’s queries, which always use parameters. That’s the main defence against SQL injection. Salted, slow password hashes, and lockout. And sign-in for every page, plus owner filters on every query. That’s a good start. Now let’s see the attacks those protections stop, and add the layers that are still missing.
 
 ### Five words security people use
 
@@ -173,7 +173,7 @@ TaskFlow itself has been safe `FromSql` injection all along. Here’s a real que
 
 Injection is a family of attacks, with the same root: data that becomes code. Four members you should recognise. SQL injection, which you just saw. HTML and JavaScript injection, better known as cross-site scripting: next section. Command injection: an app that starts other programs, and builds the command line from user text. The defence: don’t. Pass arguments separately, and check them against a list of allowed values. And log injection: text containing line breaks, which can add fake lines to a plain text log file.
 
-The structured logging you’ve used since Chapter 23, with placeholders like curly braces User Id, keeps values apart from the message, which helps for the same reason parameters help in SQL.
+The structured logging you’ve used since [Chapter 21](../ch21/7-logging-and-background-work.md), with placeholders like curly braces User Id, keeps values apart from the message, which helps for the same reason parameters help in SQL.
 
 ## Injection in EF Core {: data-t="1268" }
 

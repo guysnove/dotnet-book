@@ -81,7 +81,7 @@ B. Dotnet `TaskFlow.dll`. Dotnet run needs the project and builds it, which does
 
 {{code 29/TaskFlow/appsettings.Production.json 1-15}}
 
-`appsettings.Production.json` is read only in Production, on top of `appsettings.json`. Two changes. Log levels: `EntityFrameworkCore` only at warning level. In Development, seeing every SQL command was useful. In Production, it’s noise, and slower. The real numbers: starting the old version and making a few requests wrote 473 lines of log. This chapter’s version, which handled even more requests, wrote 100. And Console, `FormatterName` json: one JSON object per line. Hosting platforms and log tools can read the fields directly, and search by level, category, or any value, like a user id. That’s structured logging, from Chapter 23, paying off.
+`appsettings.Production.json` is read only in Production, on top of `appsettings.json`. Two changes. Log levels: `EntityFrameworkCore` only at warning level. In Development, seeing every SQL command was useful. In Production, it’s noise, and slower. The real numbers: starting the old version and making a few requests wrote 473 lines of log. This chapter’s version, which handled even more requests, wrote 100. And Console, `FormatterName` json: one JSON object per line. Hosting platforms and log tools can read the fields directly, and search by level, category, or any value, like a user id. That’s structured logging, from [Chapter 21](../ch21/7-logging-and-background-work.md), paying off.
 
 ### Reading a JSON log line
 
@@ -107,7 +107,7 @@ B. Logging every SQL command is useful while developing, but in production it’
 
 {{picture 29-043-0 | Log levels: what to keep in Production. Level Example from this course In Production; Trace Debug very detailed internals off; Information "First user 1 adopted...", "Now listening on" on for your app; migration in no transaction; keys; unencrypted; always on; Error Critical unhandled exceptions always on, and alerted}}
 
-A quick reminder of the log levels from Chapter 23, and what to keep in Production. Trace and Debug: very detailed. Off in Production. Information: normal events, like TaskFlow’s adoption line, or now listening on. Keep it for your own app; the appsettings file turned it down for EF Core. Warning: something unusual, like the two warnings this chapter read. Always on. Error and Critical: failures. Always on, and ideally they send someone a message.
+A quick reminder of the log levels from [Chapter 21](../ch21/7-logging-and-background-work.md), and what to keep in Production. Trace and Debug: very detailed. Off in Production. Information: normal events, like TaskFlow’s adoption line, or now listening on. Keep it for your own app; the appsettings file turned it down for EF Core. Warning: something unusual, like the two warnings this chapter read. Always on. Error and Critical: failures. Always on, and ideally they send someone a message.
 
 ### Warnings worth reading
 

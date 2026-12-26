@@ -19,6 +19,8 @@ So far, we’ve drawn the internet as a single cloud between the client and the 
 
 How do packets find their way? Through devices called routers. Your packet leaves your laptop,  and goes first to your home router, the Wi-Fi box. From there, it goes to your internet service provider, or ISP, the company you pay for internet access. Then it’s passed between powerful routers on the internet’s backbone, the high-speed links between cities and countries, including cables on the ocean floor. Until it reaches the data center and the server.
 
+Remember the cash machine from Chapter 1: input, processing, output. A web server works in the same way. The request is the input, your code does the processing, and the response is the output.
+
 Here’s the clever part. No single machine knows the whole route. Each router just looks at the destination address and passes the packet one step closer, like a post office sending a letter to the next sorting office. If one route is broken or busy, packets simply take another. That’s what makes the internet so resilient.
 
 {{picture 02-041-1 | TCP: making sure nothing gets lost. Connect Number check Resend reorder; Every packet is numbered, Lost packets are sent and its safe arrival is again; all are put back in confirmed order; client and server agree to talk before sending data; Layers again: HTTP rides on TLS (for HTTPS), which rides on TCP, which rides on IP.}}

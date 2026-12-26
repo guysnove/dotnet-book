@@ -25,7 +25,7 @@ And Done, true or false. And lines 13 to 16: a method, is overdue. It takes toda
 
 Next, a class that keeps the tasks. Make a new folder called Services, and in it, `TaskRepository.cs`. A repository is a common name for a class whose job is to store and find data. The controller will ask the repository for tasks, without knowing how they’re stored. Line 9: a private list of task items, where the tasks live, in the server’s memory. As the comment on line 6 says, they’re lost when the app stops.
 
-In Chapter 23 the repository will use a real database instead, and the controller won’t need to change. Line 10: a lock. A web server answers many requests at the same time. If two requests changed the list at the very same moment, the list could be damaged. Lock blocks, which you’ll see below, make requests take turns with the list. You don’t need to understand the details yet: just know why it’s there. Lines 12 to 20: the constructor adds four sample tasks. New, followed by empty brackets and curly brackets, creates a task item and sets its properties: C# knows the type, because the list only holds task items. Their due dates are calculated from today: two days ago, tomorrow, in five days, and none. So whenever you run it, the first task is overdue, and the others aren’t.
+In Chapter 23 the repository will use a real database instead. The controller won’t need to know any SQL. It will only need small edits, because the methods also become asynchronous. Line 10: a lock. A web server answers many requests at the same time. If two requests changed the list at the very same moment, the list could be damaged. Lock blocks, which you’ll see below, make requests take turns with the list. You don’t need to understand the details yet: just know why it’s there. Lines 12 to 20: the constructor adds four sample tasks. New, followed by empty brackets and curly brackets, creates a task item and sets its properties: C# knows the type, because the list only holds task items. Their due dates are calculated from today: two days ago, tomorrow, in five days, and none. So whenever you run it, the first task is overdue, and the others aren’t.
 
 {{code 17/TaskFlow/Services/TaskRepository.cs 29-44}}
 
@@ -51,7 +51,12 @@ Now, how will the controller get the repository? Through dependency injection, w
 
 ### Why a separate repository?
 
-{{picture 17-072-0 | Why a separate repository? The list inside the controller; is made for every request So its list would start again every time Other controllers can't reach it; Changing storage means changing every action; A registered repository; One object, shared by every request; Any controller can ask for it; The controller doesn't know how tasks are stored; Chapter 23 swaps the list for a database}}
+| The list inside the controller | A registered repository |
+| --- | --- |
+| A new controller is made for every request | One object, shared by every request |
+| So its list would start again every time | Any controller can ask for it |
+| Other controllers can’t reach it | The controller doesn’t know how tasks are stored |
+| Changing storage means changing every action | Chapter 23 swaps the list for a database |
 
 You might wonder why we don’t simply put the list of tasks inside the controller. It’s a good question, and the answer says something important about controllers. ASP.NET Core creates a new controller object for every single request, and throws it away afterwards. A list stored in an ordinary field of the controller would start again for every request, and anything you added would vanish. Other controllers, like a future projects controller, couldn’t reach it.
 
@@ -91,7 +96,7 @@ Lines 36 to 42: the due date. Line 37 formats it, like Thu five Nov. If the date
 
 The view used `ToString` with a format, ddd d MMM. These little codes are worth knowing, because you’ll format dates on almost every page you build. A single d is the day of the month, without a leading zero: five, not oh five. Three ds give the short day name, Thu, and four give the full name, Thursday. Capital M is the month. Three give Nov, four give November. Watch the capital: small m means minutes, which is a classic mistake.
 
-And four ys give the year. So ddd d MMM gives Thu five Nov, in the list, and the longer format gives Thursday five November 2026 on the details page. Day and month names come out in the server’s language. This server used English. A server set to French would write jeudi, and novembre. Chapter 29 looks at settings like this, when you deploy.
+And four ys give the year. So ddd d MMM gives Thu five Nov, in the list, and the longer format gives Thursday five November 2026 on the details page. Day and month names come out in the server’s language. This server used English. A server set to French would write jeudi, and novembre. Keep that in mind when you deploy to a server in another country.
 
 ### /Tasks: the list, built by the server
 

@@ -105,7 +105,7 @@ And a test that surprised me. The tip action takes a decimal, like a tip in euro
 
 A server set to a French or German culture would read it differently. Either way, the lesson is serious: free text for numbers is risky. Use input type number, which always sends a dot, whatever the visitor’s language. `asp-for` writes it for int properties, like Quantity, with the `__Invariant` field you saw. But, as the next test shows, not for decimals: there, write `type="number"` yourself. And add a range rule, which would have caught 250.
 
-### Which <input type> does asp-for choose?
+### Which input type does asp-for choose?
 
 {{picture 19-042-0 | Which <input type> does asp-for choose? Property; string; int; decimal double; bool; DateTime DateOnly DateOnly + [DataType(Date)] TimeOnly [EmailAddress] [Phone]; [Url]; [DataType(Password)]; type= text number text; text checkbox datetime-local text; date; text; email; tel; url; password; Value for a new object; (empty); 0.00; true 0001-01-01T00:00:00.000 01/01/0001 0001-01-01 00:00 (empty) (empty) (empty); (empty)}}
 

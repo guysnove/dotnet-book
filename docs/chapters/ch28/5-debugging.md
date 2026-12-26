@@ -67,7 +67,7 @@ Five habits that save hours. Read the whole error message, slowly. Most messages
 
 {{picture 28-088-0 | Log lines or the debugger? Logging ("print debugging"); add a log line, run again; works anywhere, even on a server leaves record; slow to iterate: edit, run, read; The debugger; pause and look; see every variable at once follow the code step by step; only on your own computer, usually; Professionals use both. Structured logs (Ch 23) are your debugger in production.}}
 
-Two main ways to look inside running code. Logging: add a log line, run again, read it. It works anywhere, even on a server where no debugger can attach, and it leaves a record. But each question needs an edit and a rerun. The debugger: pause the program, and look at every variable at once, then follow the code step by step. Faster for exploring, but usually only on your own computer. Professionals use both. And in production, after the next chapter, the structured logs from Chapter 23 will be your only debugger.
+Two main ways to look inside running code. Logging: add a log line, run again, read it. It works anywhere, even on a server where no debugger can attach, and it leaves a record. But each question needs an edit and a rerun. The debugger: pause the program, and look at every variable at once, then follow the code step by step. Faster for exploring, but usually only on your own computer. Professionals use both. And in production, after the next chapter, the structured logs from [Chapter 21](../ch21/7-logging-and-background-work.md) will be your only debugger.
 
 ### CHECKPOINT - PAUSE AND THINK
 

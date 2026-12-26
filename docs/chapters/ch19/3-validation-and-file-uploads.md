@@ -123,7 +123,7 @@ The form needs two things. Line 12: `enctype="multipart/form-data"`. Without it,
 
 I tested four uploads, with Playwright choosing the files, as you would with the browse button. Nothing at all: please choose a photo. A text file called `recipe.txt`. The accept attribute would hide it in a normal file picker, but a program can send it anyway, and so can a determined visitor: please choose a `.jpg` or `.png` file. The server’s check caught it. A file of 1.2 megabytes: photos can be at most one megabyte.
 
-And a small PNG: received lemon tart `.png`, 282 bytes, `image/png`. A file name’s extension can be faked too, so a real app would also check the contents. Chapter 27 returns to upload security.
+And a small PNG: received lemon tart `.png`, 282 bytes, `image/png`. A file name’s extension can be faked too, so a real app would also check the contents.
 
 ### The upload form, in the browser
 
@@ -139,6 +139,10 @@ Uploads raise a question that ordinary forms don’t: how big can a request be? 
 
 ### Where should uploaded files go?
 
-{{picture 19-062-0 | Where should uploaded files go? Not in wwwroot, as uploaded; A private folder Storage services; outside wwwroot, with a name your app generates; served through an action that checks permissions. anything there can be downloaded by anyone, at once, by its name. cloud storage for real apps: covered when you deploy, in Chapter 29.}}
+| Where | Why |
+| --- | --- |
+| **Not in wwwroot, as uploaded** | Anything there can be downloaded by anyone, at once, by its name. |
+| **A private folder** | Outside wwwroot, with a name your app generates. An action that checks permissions sends the file. |
+| **Storage services** | Cloud storage, which most real apps use. |
 
-And where should uploaded files be saved? FormsLab saves nothing, but here are the options a real app has. Not straight into wwwroot. Everything there can be downloaded by anyone, and some files, like HTML pages or scripts, could even run in other visitors’ browsers. A private folder, outside wwwroot, with file names your app generates, like a random ID. Files are then sent back through an action, which can check who’s asking. Or a storage service, which is what most real apps use. You’ll see options like that when you deploy TaskFlow, in Chapter 29.
+And where should uploaded files be saved? FormsLab saves nothing, but here are the options a real app has. Not straight into wwwroot. Everything there can be downloaded by anyone, and some files, like HTML pages or scripts, could even run in other visitors’ browsers. A private folder, outside wwwroot, with file names your app generates, like a random ID. Files are then sent back through an action, which can check who’s asking. Or a storage service, which is what most real apps use.

@@ -79,7 +79,7 @@ Before moving on, a second, smaller case study, because this bug appears in real
 
 {{picture 22-110-0 | The wrong count, and the rows behind it. Real output - sqlite3 3.45.1 - extra.db (with tags); $ # sqlite3 extra.db; sqlite> SELECT p.Name AS Project, COUNT(*) AS Tasks; ...> FROM Projects; ...> JOIN Tasks AS t ON t.ProjectId = p.Id; ...> LEFT JOIN TaskTags AS tt ON tt.TaskId = t.Id; ...> GROUP BY p.Id; Project Tasks; +------------------+-------+; Office move 2; Quarterly report 1; Team events 1; +------------------+-------+}}
 
-The query: projects, joined to tasks, left joined to task tags, grouped by project, `COUNT(*)`. Office move: three. Wrong.
+The query: projects, joined to tasks, left joined to task tags, grouped by project, `COUNT(*)`. Office move: three. Wrong. Before you read on, write the query that shows the rows behind that number, without counting them.
 
 {{picture 22-111-0 | The wrong count, and the rows behind it. Real output - sqlite3 3.45.1 - extra.db (with tags); $ # sqlite3 extra.db; sqlite> SELECT p.Name AS Project, t.Title, ...> FROM Projects; ...> JOIN Tasks AS t ON t.ProjectId = p.Id; ...> LEFT JOIN TaskTags AS tt ON tt.TaskId = t.Id; ...> WHERE p.Name = move'; +----------+---------------+----------+; Project Title; Office move Call supplier 1; Office move Call supplier 2; Office move Renew licence; +----------+---------------+----------+}}
 

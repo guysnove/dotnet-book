@@ -11,7 +11,7 @@ lesson: 6
 
 {{picture 29-116-0 | From a commit to production, automatically. Push to main Publish build image after review the same output every time; Healthy? Done Backup + migrate unhealthy? roll back efbundle}}
 
-The last idea: continuous deployment. Chapter 28’s workflow tested every push. Teams often go one step further, and deploy automatically. A reviewed change is pushed to main. CI builds and tests it, exactly as in the last chapter. If green, it publishes, or builds a container image. Then backs up the database, and runs the migration bundle. Starts the new version, and checks `/health`. Healthy: done. Unhealthy: go back to the previous version, which is easy when every version is a published folder or an image with a version number. That’s why the health check returning 200, and not three 07, mattered so much.
+The last idea: continuous deployment. Chapter 28’s workflow tested every push. Teams often go one step further, and deploy automatically. A reviewed change is pushed to main. CI builds and tests it, exactly as in the last chapter. If green, it publishes, or builds a container image. Then backs up the database, and runs the migration bundle. Starts the new version, and checks `/health`. Healthy: done. Unhealthy: go back to the previous version, which is easy when every version is a published folder or an image with a version number. That’s why the health check returning 200, and not 307, mattered so much.
 
 ### Deploying without downtime
 
@@ -25,7 +25,7 @@ And the database: change it in steps that both versions can live with. Add a col
 
 {{picture 29-118-0 | What to watch after deploying. Watch Why TaskFlow has; /health is it up, and can it reach the database? yes; Error logs new exceptions after a release JSON logs; Error); Response times slow pages, slow queries RequestTimingMiddleware Disk space SQLite and backups grow (the server's job); Certificate expiry an expired certificate stops everyone (the proxy's job)}}
 
-Deploying isn’t the end. Here’s what to watch afterwards. Health: up, and connected to its database. Platforms can call it every few seconds. Errors in the logs, especially new ones right after a release. Response times: TaskFlow’s `RequestTimingMiddleware`, from Chapter 20, already logs them. Disk space: the database and the backups grow, and a full disk stops everything. And certificate expiry. Many monitoring services can check all of these, and send you a message when something goes wrong, before your users do.
+Deploying isn’t the end. Here’s what to watch afterwards. Health: up, and connected to its database. Platforms can call it every few seconds. Errors in the logs, especially new ones right after a release. Response times: TaskFlow’s `RequestTimingMiddleware`, from [Chapter 21](../ch21/2-the-pipeline-in-depth.md), already logs them. Disk space: the database and the backups grow, and a full disk stops everything. And certificate expiry. Many monitoring services can check all of these, and send you a message when something goes wrong, before your users do.
 
 ### Two kinds of health check
 
@@ -103,7 +103,7 @@ Guided exercise one: publish TaskFlow and run it in Production on your own compu
 
 {{picture 29-128-0 | Guided exercise 2: the proxy experiments. Step Do this You should see; Start TaskFlow as in exercise 1, plus ASPNETCORE_HTTPS_PORT=443; 2 In another terminal: python3 Deploy/proxy.py listening on 8080; curl -s -D - -o /dev/null http://127.0.0.1:8080/ and; /health 200 (with forwarded headers); Comment out app.UseForwardedHeaders(), publish; and run again; repeat 307 to https://...}}
 
-Guided exercise two: repeat the case study’s proxy experiment. Start the published TaskFlow, now with the HTTPS port set to 443. In a second terminal, start the tiny proxy. Ask for the home page and the health check through port 8080: 200. Then comment out `UseForwardedHeaders`, publish again, restart, and repeat: three 07. Put the line back. On Linux, you can also try two client addresses with curl `--interface`, as in the case study.
+Guided exercise two: repeat the case study’s proxy experiment. Start the published TaskFlow, now with the HTTPS port set to 443. In a second terminal, start the tiny proxy. Ask for the home page and the health check through port 8080: 200. Then comment out `UseForwardedHeaders`, publish again, restart, and repeat: 307. Put the line back. On Linux, you can also try two client addresses with curl `--interface`, as in the case study.
 
 ### Guided exercise 3: the keys experiment
 

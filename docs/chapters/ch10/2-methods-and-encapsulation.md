@@ -25,7 +25,7 @@ The real output: Cake costs EUR 3.75. With VAT, 4.61. Not cheaper than three. An
 
 {{code 10/StaticVsInstance/Program.cs 9-24}}
 
-Since Chapter 4, I’ve been promising to explain the word static. Here it is. This program has both static and non-static members in one class. Name and Price have no static. They’re instance members: every object has its own copy. Coffee’s name, tea’s name. Created is static. There’s only one Created, shared by the whole class, not one per object. The constructor adds one to it, every time any MenuItem is created. And FormatEuro is a static method. It doesn’t use any particular object’s data, so it belongs to the class itself.
+Since Chapter 9, I’ve been promising to explain the word static. Here it is. This program has both static and non-static members in one class. Name and Price have no static. They’re instance members: every object has its own copy. Coffee’s name, tea’s name. Created is static. There’s only one Created, shared by the whole class, not one per object. The constructor adds one to it, every time any MenuItem is created. And FormatEuro is a static method. It doesn’t use any particular object’s data, so it belongs to the class itself.
 
 {{code 10/StaticVsInstance/Program.cs 1-16}}
 

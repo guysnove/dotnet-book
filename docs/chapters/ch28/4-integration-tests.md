@@ -129,7 +129,7 @@ The last integration test: Ana is signed in, and posts JSON to the API without t
 
 {{picture 28-077-0 | Inside a test run: TaskFlow’s own log. Real output - .NET SDK 10.0.114 - dotnet test --logger "console;verbosity=normal" (excerpts); $ # TaskFlow's request log, during the integration tests; GET /account/register -> 200 in 622 ms; POST /account/register -> 302 in 1781 ms; POST /api/tasks -> 400 in 41 ms; GET /account/register -> 200 in 66 ms; POST /account/register -> 302 in 339 ms; GET /account/register -> 200 in 45 ms; POST /account/register -> 302 in 320 ms; POST /api/tasks -> 201 in 271 ms; GET /api/tasks/5 -> 200 in 11 ms}}
 
-With the normal logger verbosity, dotnet test shows the app’s own log as the tests run, because TaskFlow really is running. Here’s the request timing middleware from Chapter 20: the registrations, the POST that created Ana’s task, 201 and the requests that followed, including Ben’s 404s.
+With the normal logger verbosity, dotnet test shows the app’s own log as the tests run, because TaskFlow really is running. Here’s the request timing middleware from [Chapter 21](../ch21/2-the-pipeline-in-depth.md): the registrations, the POST that created Ana’s task, 201 and the requests that followed, including Ben’s 404s.
 
 {{picture 28-078-0 | Inside a test run: TaskFlow’s own log. Text in a terminal window. The text of the lesson describes it.}}
 

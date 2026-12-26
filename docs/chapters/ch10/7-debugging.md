@@ -43,7 +43,7 @@ Step out finishes the current method, and pauses back where it was called from. 
 5. **Watch and Call Stack:** type an expression to watch it, and see which methods led here.
 6. **Hover** over any variable in the code to see its value.
 
-Here’s what debugging looks like in VS Code, with the C# Dev Kit from Chapter 3. This screen is a description, not a recording: menus can move a little between versions. After this, I’ll show you a real debugging session, recorded with a command-line debugger, so you can see the real values. Click to the left of a line number. A red dot appears: that’s your breakpoint. Press F5, or open the Run and Debug view on the left, and click its button.
+Here’s what debugging looks like in VS Code, with the C# Dev Kit from Chapter 4. This screen is a description, not a recording: menus can move a little between versions. After this, I’ll show you a real debugging session, recorded with a command-line debugger, so you can see the real values. Click to the left of a line number. A red dot appears: that’s your breakpoint. Press F5, or open the Run and Debug view on the left, and click its button.
 
 The first time, VS Code may ask you to choose C#, and which project to run. When the program reaches the breakpoint, it pauses. The line about to run is highlighted, and a small toolbar appears, with buttons for continue, step over, step into, step out, restart, and stop. On the left, the Variables panel shows every local variable and its current value. Objects can be expanded with a little arrow, to see their properties. This is where your ToString overrides pay off. Below it, the Watch panel lets you type any expression, like total plus one, and see its value change as you step.
 

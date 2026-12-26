@@ -71,6 +71,15 @@ Imagine you join a team on Monday. Write the list of steps you'd follow to get t
 ## No laptop?
 If you can't install software (tablet, locked school/work PC, most Chromebooks), a cloud development environment such as **GitHub Codespaces** runs VS Code and a terminal in your browser. Check its current free usage limits before relying on it.
 
+## Are you ready for chapter 5?
+You are ready when you can say yes to all of these:
+
+- `dotnet --version` prints a version number that starts with 10.
+- You have created and run a second app, without looking at the steps.
+- You have changed that app in VS Code, and seen the new result.
+- That app has at least one Git commit, and `git log --oneline` shows it.
+
+
 ## Answers
 
 

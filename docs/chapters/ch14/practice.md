@@ -58,6 +58,18 @@ Give your About me page from Chapter 13 a dark mode:
 ## Challenge — debug the accessibility of a page (start: `A11yBad`, solution: `A11yFixed`)
 Before you look at the solution, find all **seven** problems that axe reports, and the **two** that it doesn't report. Fix them with HTML first, and add ARIA only where HTML can't do the job.
 
+## Your own test, by hand
+An automatic tool finds only some of the problems. Test one of your pages yourself, and write down the results next to the tool’s report:
+
+| What to do | What you write down |
+|---|---|
+| Put the mouse away, and use only the Tab and Enter keys | Can you reach and use everything? Can you always see where you are? |
+| Zoom to 200% | Is any text cut off or covered? |
+| Read only the headings | Do they tell you what is on the page? |
+
+Did you find something that the tool did not?
+
+
 ## Answers
 
 Every solution is in `code/`. The screenshots in the lessons are real Chromium screenshots of these files, taken by `../shoot.py` with Playwright. The phone setup is 390×400 CSS pixels at device pixel ratio 2, with mobile emulation. The tablet is 768px wide, and the desktop is 1000px. The measurements were read back from the browser (`getBoundingClientRect`, `getComputedStyle`, `matchMedia`, `currentSrc`). The accessibility results come from **axe-core 4.14.0**, run inside the page, and the accessibility trees from Playwright's `aria_snapshot()`. All of these values are stored in `../shots/info.json`.

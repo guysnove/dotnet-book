@@ -36,7 +36,7 @@ And over-posting: a client setting fields it shouldn’t, by adding them to the 
 
 {{picture 26-149-0 | Four real surprises from this chapter. .NET 10: API endpoints get 401, not a redirect; Status code pages turned the API's 401 into HTML OpenAPI first described Create as 200, not 201; An internal record silently disabled minimal API validation}}
 
-Before the quiz, let’s remember the four real surprises from this chapter. None of them came with an error message. Each one was found by looking carefully at a real answer. Dot NET ten answers 401, not a redirect, for API endpoints: a recent change that older tutorials won’t mention. The friendly status code pages from Chapter 20 turned the API’s 401 into an HTML page, until Skip Status Code Pages. The OpenAPI document first described Create as 200, until the code declared the truth. And one missing word, public, silently switched off validation in the minimal API.
+Before the quiz, let’s remember the four real surprises from this chapter. None of them came with an error message. Each one was found by looking carefully at a real answer. Dot NET ten answers 401, not a redirect, for API endpoints: a recent change that older tutorials won’t mention. The friendly status code pages from [Chapter 18](../ch18/5-friendly-error-pages.md) turned the API’s 401 into an HTML page, until Skip Status Code Pages. The OpenAPI document first described Create as 200, until the code declared the truth. And one missing word, public, silently switched off validation in the minimal API.
 
 ### This chapter’s materials
 

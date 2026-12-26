@@ -38,7 +38,7 @@ And the key terms, one sentence each. Publish: build the exact files a server ru
 
 {{picture 29-142-0 | Four real surprises from this chapter. Behind the proxy, every request — even /health — got 307; One client's sign-in attempts gave another client 429; The first production user adopted four sample tasks; A fresh home folder signed everyone out}}
 
-The real surprises from this chapter. All 30 tests passed, every time. Each problem appeared only when the app ran the way production runs it. Behind the proxy, every request got three 07, even the health check. One client’s sign-in attempts gave a completely different client 429. The first real user adopted four sample tasks, and two sample projects. And a restart with a fresh home folder signed everyone out.
+The real surprises from this chapter. All 30 tests passed, every time. Each problem appeared only when the app ran the way production runs it. Behind the proxy, every request got 307, even the health check. One client’s sign-in attempts gave a completely different client 429. The first real user adopted four sample tasks, and two sample projects. And a restart with a fresh home folder signed everyone out.
 
 ### This chapter’s materials
 

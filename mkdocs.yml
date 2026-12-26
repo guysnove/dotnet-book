@@ -30,6 +30,7 @@ extra_css: [assets/css/book.css]
 extra_javascript: [assets/js/data.js, assets/js/lab.js, assets/js/sims.js, assets/js/book.js]
 
 markdown_extensions:
+  - admonition
   - attr_list
   - md_in_html
   - tables

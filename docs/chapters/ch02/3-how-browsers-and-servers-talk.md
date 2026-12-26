@@ -49,9 +49,15 @@ The browser stores that cookie. And from then on, it automatically attaches it t
 
 ### Content types: what kind of thing is in the body?
 
-{{picture 02-032-0 | Content types: what kind of thing is in the body? Content-Type; text/html; text/css; text/javascript; image/png, image/jpeg; application/json; What; A web page; Styling rules; Browser code; Pictures; Structured data; Where you'll meet it; Razor Pages in Chapter 17; Chapter 13; Chapter 15; Every page with images; Web APIs in Chapter 26}}
+| Content-Type | What it is | Where you’ll meet it |
+| --- | --- | --- |
+| `text/html` | A web page | ASP.NET Core pages, in Chapter 17 |
+| `text/css` | Styling rules | Chapter 13 |
+| `text/javascript` | Browser code | Chapter 15 |
+| `image/png`, `image/jpeg` | Pictures | Every page with images |
+| `application/json` | Structured data | Web APIs, in Chapter 26 |
 
-We saw the content type header earlier. It tells the receiver what kind of thing is in the body, so it knows how to handle it. Here are the ones you’ll meet in this course. `text/html`, a web page. Your Razor Pages in Chapter 17 will send this. `text/css`, styling rules, which you’ll write in Chapter 13. `text/javascript`, code that runs in the browser, from Chapter 15. `image/png` and `image/jpeg`, pictures. And `application/json`, structured data. JSON is a simple text format for data, like a list of tasks with their titles and due dates. It’s how browsers and servers exchange data in modern web applications, and you’ll use it heavily when you build TaskFlow’s API in Chapter 26.
+We saw the content type header earlier. It tells the receiver what kind of thing is in the body, so it knows how to handle it. Here are the ones you’ll meet in this course. `text/html`, a web page. Your ASP.NET Core pages in Chapter 17 will send this. `text/css`, styling rules, which you’ll write in Chapter 13. `text/javascript`, code that runs in the browser, from Chapter 15. `image/png` and `image/jpeg`, pictures. And `application/json`, structured data. JSON is a simple text format for data, like a list of tasks with their titles and due dates. It’s how browsers and servers exchange data in modern web applications, and you’ll use it heavily when you build TaskFlow’s API in Chapter 26.
 
 ## HTTP status codes {: data-t="2303" }
 

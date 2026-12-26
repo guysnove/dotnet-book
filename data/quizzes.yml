@@ -2087,7 +2087,7 @@
   - Town
   - Address.Town
   right: 0
-  why: — `for` adds the prefix. (The id is `Work_Town`.
+  why: — `for` adds the prefix. (The id is `Work_Town`.)
   read:
   - 1-partial-views.md
   - Partial views
@@ -2812,6 +2812,61 @@
   read:
   - 5-openapi-and-minimal-apis.md
   - OpenAPI and minimal APIs
+- question: Your JavaScript calls the API while nobody is signed in. It expects JSON, but the answer is a whole HTML page. What is the most likely reason?
+  options:
+  - The browser changed the JSON into HTML
+  - A page for error codes replaced the empty 401 answer
+  - The API returned a view instead of data
+  - The anti-forgery token was missing
+  right: 1
+  why: The status code pages middleware fills in every empty error answer. `SkipStatusCodePages` tells it to leave the API alone.
+  read:
+  - 3-calling-creating-and-deleting.md
+  - Calling, creating and deleting
+- question: Ana and Ben open the same task. Ana saves it. Then Ben saves his older copy with PUT. What should the API answer to Ben?
+  options:
+  - 200 OK, and Ben’s copy replaces Ana’s
+  - 404 Not Found, because the task has changed
+  - 409 Conflict, so Ben can look at the new version first
+  - 500, because two people can’t save one task
+  right: 2
+  why: The Version number shows that Ben’s copy is old. Without this check, Ana’s change would disappear without a message.
+  read:
+  - 1-what-an-api-is.md
+  - What an API is
+- question: Ben asks for `/api/tasks/1`, which is Ana’s task. TaskFlow answers 404 and not 403. Why is that a good choice?
+  options:
+  - 404 is faster to send
+  - 403 is only for pages
+  - Ben isn’t signed in
+  - 404 doesn’t tell Ben that the task exists
+  right: 3
+  why: The repository only looks at Ben’s own tasks, so for him the task is simply not there.
+  read:
+  - 2-taskflows-api.md
+  - TaskFlow’s API
+- question: The OpenAPI document says that Create answers 200, but the API really answers 201. What do you do?
+  options:
+  - Declare the real answers in the code of the action
+  - Change the API so that it answers 200
+  - Edit the JSON document by hand
+  - Nothing, because nobody reads it
+  right: 0
+  why: The document is made from what the code declares. An edit by hand is lost the next time.
+  read:
+  - 5-openapi-and-minimal-apis.md
+  - OpenAPI and minimal APIs
+- question: A task’s title is `<b>Hello</b>`. Your script must show it exactly like that. Which one do you use?
+  options:
+  - '`innerHTML`'
+  - '`textContent`'
+  - '`eval`'
+  - '`document.write`'
+  right: 1
+  why: '`textContent` always shows text as text. `innerHTML` would turn a title into real HTML, and that can run an attacker’s script.'
+  read:
+  - 4-calling-the-api-from-javascript.md
+  - Calling the API from JavaScript
 27:
 - question: Which line is safe from SQL injection?
   options:
@@ -2868,6 +2923,59 @@
   read:
   - 5-secrets-and-packages.md
   - Secrets and packages
+- question: Six colleagues share one internet address. They all sign in within the same minute. The limit is five a minute for each address. What happens?
+  options:
+  - All six can sign in, because they are different users
+  - Nobody can sign in for a whole day
+  - The sixth gets 429, although nobody did anything wrong
+  - The server stops
+  right: 2
+  why: Limits have a price. For sign-in, nobody is known yet, so the address is all the server has.
+  read:
+  - 4-rate-limiting.md
+  - Rate limiting
+- question: You try one SQL injection on a search box, and nothing strange happens. What do you know now?
+  options:
+  - The search is safe
+  - The database is encrypted
+  - Injection only works on sign-in pages
+  - Only that this one attempt failed
+  right: 3
+  why: 'In this chapter, a change of two characters turned a harmless attempt into a leak. Look at the code: is input glued into the SQL?'
+  read:
+  - 1-injection.md
+  - Injection
+- question: A colleague uses `Html.Raw(task.Notes)`, because the line breaks in the notes were lost. What do you suggest?
+  options:
+  - Keep `@task.Notes`, and show the line breaks with CSS
+  - Keep `Html.Raw`, because notes are only text
+  - Remove the word script from the notes first
+  - Use `Html.Raw` only for signed-in users
+  right: 0
+  why: '`Html.Raw` runs whatever somebody typed. The CSS rule `white-space: pre-line` shows the line breaks, and the text stays encoded.'
+  read:
+  - 2-cross-site-scripting.md
+  - Cross-site scripting
+- question: An API key was committed to Git yesterday. Today you deleted it from the file and committed again. Is the problem solved?
+  options:
+  - Yes, the file no longer contains it
+  - No. The old commit still has it, so make a new key and switch off the old one
+  - Yes, if the repository is private
+  - No, but it solves itself after 30 days
+  right: 1
+  why: Git keeps every version. Treat a key that was in a commit as stolen.
+  read: &id001
+  - 5-secrets-and-packages.md
+  - Secrets and packages
+- question: '`dotnet list package --vulnerable` reports a package that you use. What is the best next step?'
+  options:
+  - Ignore it, because the app still works
+  - Delete the package at once
+  - Update it to a repaired version, then run your tests
+  - Wait until a user complains
+  right: 2
+  why: An update can also change behaviour, so the tests tell you whether everything still works.
+  read: *id001
 28:
 - question: Which is a unit test?
   options:
@@ -2924,6 +3032,59 @@
   read:
   - 7-case-study-which-commit-broke-it.md
   - 'Case study: which commit broke it?'
+- question: '`git bisect run` reaches a version that doesn’t compile. Your script should tell Git to skip it. How should the script end?'
+  options:
+  - With 0
+  - With 1
+  - With 255
+  - With 125
+  right: 3
+  why: 125 means “this version can’t be tested”. With 1, Git would call it bad, and could blame the wrong commit.
+  read:
+  - 7-case-study-which-commit-broke-it.md
+  - 'Case study: which commit broke it?'
+- question: A test checks that a task is overdue. It passed in November and fails in January, but nobody changed the code. What is the likely reason?
+  options:
+  - The test uses today’s real date
+  - xUnit has expired
+  - The database is full
+  - The test has the wrong name
+  right: 0
+  why: Give the test a fixed date, or a fake clock. Then it gives the same result every day.
+  read: &id002
+  - 2-unit-tests-with-data.md
+  - Unit tests with data
+- question: Two accounts must not use the same email address, whatever the capital letters. Which test really checks this rule?
+  options:
+  - A test with a list in memory
+  - A test with SQLite in memory, after the real migrations have run
+  - A test of the page’s colours
+  - A test that the email contains @
+  right: 1
+  why: The rule lives in the database, so the test needs the real table. A list in memory doesn’t know the rule.
+  read: *id002
+- question: A user reports a bug, and you can see it on your computer. What do you do before you repair the code?
+  options:
+  - Rewrite the whole method
+  - Ask the user to restart
+  - Write a test that fails because of the bug
+  - Delete the old tests
+  right: 2
+  why: The failing test proves that you found the bug. Later, it proves that the bug is gone and stays gone.
+  read:
+  - 5-debugging.md
+  - Debugging
+- question: A bad commit is already on the shared main branch, and colleagues have pulled it. How do you undo it?
+  options:
+  - Delete the repository
+  - Delete the commit from the history
+  - Tell everyone to ignore it
+  - Use `git revert`, which adds a new commit that undoes it
+  right: 3
+  why: Colleagues already have the old history. A new commit repairs it for everyone without breaking their copies.
+  read:
+  - 6-branches-with-git.md
+  - Branches with Git
 29:
 - question: Which publish output needs the ASP.NET Core runtime on the server?
   options:
@@ -2980,6 +3141,57 @@
   read:
   - 4-keys-migrations-and-backups.md
   - Keys, migrations and backups
+- question: You add `UseForwardedHeaders`, but you put it after `UseHttpsRedirection`. What happens behind the proxy?
+  options:
+  - The redirect loop stays
+  - Everything works
+  - The app doesn’t start
+  - Only the images are missing
+  right: 0
+  why: The redirect runs first and still sees plain HTTP. The order of the pipeline decides.
+  read: &id004
+  - 3-case-study-the-first-deploy.md
+  - 'Case study: the first deploy'
+- question: Every night, a script writes a backup of the database. How do you know that the backup is any good?
+  options:
+  - The file exists
+  - You restore it somewhere from time to time, and look at the data
+  - The file has the right date
+  - The script shows no error
+  right: 1
+  why: A backup that nobody has ever restored is only a hope. Keep one copy in another place too.
+  read: &id003
+  - 4-keys-migrations-and-backups.md
+  - Keys, migrations and backups
+- question: On the server, nobody sets `ASPNETCORE_ENVIRONMENT`. In which environment does the app run?
+  options:
+  - Development
+  - Test
+  - Production
+  - It doesn’t start
+  right: 2
+  why: 'Production is the safe default: no detailed error pages for strangers.'
+  read:
+  - 1-development-and-production.md
+  - Development and Production
+- question: Your app applies migrations when it starts. Now you want to run three copies of it. What do you change?
+  options:
+  - Nothing, because each copy has its own tables
+  - Give each copy its own database
+  - Switch migrations off for ever
+  - Run the migrations once, as a separate step before the copies start
+  right: 3
+  why: Three copies could start at the same moment and change the same tables. One watched step, after a backup, avoids that.
+  read: *id003
+- question: The first real user signs up, and finds four tasks that she never wrote. What went wrong?
+  options:
+  - Sample data was also added in Production
+  - Another user shared them
+  - The browser remembered them
+  - The migration copied them
+  right: 0
+  why: Sample data belongs in Development only. All the tests were green, because nobody had tested an empty Production database.
+  read: *id004
 30:
 - question: Which part of a user story decides what matters most?
   options:
@@ -2988,7 +3200,7 @@
   - When
   - Why
   right: 3
-  why: '"so that I can see my progress" made progress on the list the point of the feature. (Section: Planning the feature — The user story'
+  why: '"so that I can see my progress" made progress on the list the point of the feature.'
   read:
   - 1-planning-the-feature.md
   - Planning the feature
@@ -2999,7 +3211,7 @@
   - 'No error: every task''s Steps list is empty'
   - An exception on the list page
   right: 2
-  why: 'EF Core doesn''t load related data unless asked; only a test noticed. (Section: Would the tests catch it? — Mistake 2'
+  why: EF Core doesn't load related data unless asked; only a test noticed.
   read:
   - 6-case-study-what-the-tests-found.md
   - 'Case study: what the tests found'
@@ -3010,7 +3222,7 @@
   - Everywhere in Views
   - Only wwwroot
   right: 0
-  why: short partial names are searched in the current controller's folder, then Shared; use `~/Views/…`.
+  why: Short partial names are searched in the current controller's folder, then Shared; use `~/Views/…`.
   read:
   - 6-case-study-what-the-tests-found.md
   - 'Case study: what the tests found'
@@ -3021,21 +3233,71 @@
   - The migration only added a table, which the old code ignores
   - It didn't work
   right: 2
-  why: additive migrations keep old code compatible; renames and drops don't. (Deploying the upgrade — Rollback rehearsal 1
+  why: Additive migrations keep old code compatible; renames and drops don't.
   read:
   - 7-review-merge-and-deploy.md
   - Review, merge and deploy
 - question: The API rate limit used `User.Identity.Name` as its key. What was wrong?
   options:
-  - 'Names are case-sensitive
-
-
-    ---'
+  - Names are case-sensitive
   - Name is always null
   - 'Name is the display name: users with the same name shared one limit'
   - Nothing
   right: 2
-  why: partition by the user's id (`ClaimTypes.NameIdentifier`).
+  why: Partition by the user's id (`ClaimTypes.NameIdentifier`).
   read:
   - 6-case-study-what-the-tests-found.md
   - 'Case study: what the tests found'
+- question: 'Halfway through the feature, a colleague asks: “Can the steps also have due dates?” Your plan says that this is out of scope. What do you do?'
+  options:
+  - Add it quickly, before the review
+  - Write it down as a new user story for later, and finish the plan
+  - Stop, and plan the whole feature again
+  - Ignore the question
+  right: 1
+  why: The scope list protects your plan. A good idea is not lost when it becomes its own story.
+  read:
+  - 1-planning-the-feature.md
+  - Planning the feature
+- question: In one repository method, somebody forgets to start from the user’s own steps. Which check notices it?
+  options:
+  - The compiler
+  - A test with one user
+  - A test in which Ben tries to use Ana’s step
+  - A screenshot of the page
+  right: 2
+  why: For Ana, everything still works. Only a second user shows that a condition is missing.
+  read: &id005
+  - 6-case-study-what-the-tests-found.md
+  - 'Case study: what the tests found'
+- question: After an upgrade, every user is signed out. What was probably lost?
+  options:
+  - The database
+  - The tests
+  - The migration
+  - The folder with the data protection keys
+  right: 3
+  why: The keys protect the sign-in cookies. Keep that folder outside the release folder, and use it again after each upgrade.
+  read:
+  - 7-review-merge-and-deploy.md
+  - Review, merge and deploy
+- question: A user deletes the middle one of three steps. The positions are now 1 and 3. Is that a bug?
+  options:
+  - No, because the order is still right
+  - Yes, because the list has a hole
+  - Yes, because the ids must change too
+  - No, because positions are never used
+  right: 0
+  why: Positions only decide the order. A short comment in the code tells the next reader that the gap is on purpose.
+  read:
+  - 2-steps-1-and-2-data-and-logic.md
+  - 'Steps 1 and 2: data and logic'
+- question: All 41 tests are green. What do they not tell you?
+  options:
+  - Whether Ben can read Ana’s steps
+  - Whether an empty text is refused
+  - Whether the page looks right in a real browser
+  - Whether ticking a step changes the count
+  right: 2
+  why: These tests read HTML and never draw the page. Look at it yourself, or use a screenshot.
+  read: *id005

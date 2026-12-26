@@ -17,13 +17,13 @@ Lines 13 and 14 serve the task list page from wwwroot: the HTML and CSS from Cha
 
 {{code 16/TaskFlow/Program.cs 18-33}}
 
-And lines 18 to 28: POST `/api/tasks`. The parameter input is a `NewTask` record. Because it’s a complex type, ASP.NET Core reads it from the request body, as JSON. Check the title on the server, because, as Chapter 12 taught, the server must never trust the browser. Then make a new id, add the task, and return 201, created, with the new task, and its address.
+And lines 18 to 28: POST `/api/tasks`. The parameter input is a `NewTask` record. Because it’s a complex type, ASP.NET Core reads it from the request body, as JSON. Check the title on the server, because, as Chapter 12 taught, the server must never trust the browser. Then make a new id, add the task, and return 201, created, with the new task, and its address. This simple version is for one person at a time. If two people add a task at the same moment, both could get the same id, or the list could be damaged. [Chapter 17](../ch17/5-building-taskflow.md) solves that with a lock.
 
 ### The API, tested with curl
 
 {{picture 16-090-0 | The API, tested with curl. Real output - .NET SDK 10.0.114 - answered by TaskFlow; $ curl -i -X POST ../api/tasks -H "Content-Type: application/json" \; --data '{"title":"Order new cups","priority":"Low", HTTP/1.1 201 Created; Content-Type: application/json; charset=utf-8; Date: (the date and time); Server: Kestrel; Location: /api/tasks/5; Transfer-Encoding: chunked; {"id":5,"title":"Order new cups","priority": "Low", "due":"2026-11-20" ,"done": false} … The picture shows more.}}
 
-First, I tested the API on its own, with curl. A POST, with a content type header saying the body is JSON, and the body: a new task. The real answer: 201 created. A location header with the new task’s address, `/api/tasks/5`. And the task itself, with id five, and done false. And a task whose title is only spaces: 400 `BadRequest`, a task needs a title. The server’s own check worked, even though no browser was involved. Testing an API directly like this, before writing any page, is a good habit.
+First, I tested the API on its own, with curl. A POST, with a content type header saying the body is JSON, and the body: a new task. The real answer: 201 created. A location header with the new task’s address, `/api/tasks/5`. That address doesn’t work yet: this first server can only list all tasks. Try it, and you get 404. And the task itself, with id five, and done false. And a task whose title is only spaces: 400 `BadRequest`, a task needs a title. The server’s own check worked, even though no browser was involved. Testing an API directly like this, before writing any page, is a good habit.
 
 ### QUICK CHECK
 

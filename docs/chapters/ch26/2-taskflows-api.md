@@ -19,7 +19,7 @@ You’ll also hear view model, or response model, for the same idea. It’s the 
 
 {{code 26/TaskFlow/Api/TaskDto.cs 6-21}}
 
-Here’s TaskFlow’s DTO, in a new folder called Api. It’s a record, which you met in Chapter 9: a short way to write a class whose job is holding values. The values in parentheses become properties. Id, Title, Priority, Due, Done, Notes. The project’s id, and its name, as text. When it was created. And Version, which a client must send back when it updates the task, so the conflict check from Chapter 24 still works.
+Here’s TaskFlow’s DTO, in a new folder called Api. It’s a record, which you met in [Chapter 10](../ch10/3-shared-objects-null-records-and-enums.md): a short way to write a class whose job is holding values. The values in parentheses become properties. Id, Title, Priority, Due, Done, Notes. The project’s id, and its name, as text. When it was created. And Version, which a client must send back when it updates the task, so the conflict check from Chapter 24 still works.
 
 And a small static method, From, which builds a DTO from an entity. Notice `task.Project`, question mark, `.Name`: if the task has no project, the name is null, rather than a crash. No User Id, no navigation properties. The comment at the top says it plainly: chosen on purpose.
 
@@ -53,7 +53,7 @@ C. `UserId`. The client is the signed-in user; the server already knows who that
 
 Now the controller, in `Api/TasksApiController.cs`. Look at the top first: five attributes, and each one matters. `ApiController`. This switches on API behaviour. Two things you’ll see working: when the input breaks a validation rule, the controller answers 400 automatically, before your code runs. And a complex parameter, like Task Input, is read from the JSON body, without writing From Body. Route, `api/tasks`: every action in this controller starts with that address. Putting APIs under `/api` is a common habit.
 
-It keeps them apart from the pages. `SkipStatusCodePages`. Remember the friendly error pages from Chapter 20? Without this line, they also replace the API’s errors with HTML. You’ll see that really happen in a moment. `AutoValidateAntiforgeryToken`: requests that change something need a token. Also coming up, with a real experiment. And Produces `application/json`: every answer is JSON. Then the class. It inherits from Controller Base, not Controller. Controller adds support for views, which an API never uses. Controller Base has everything else: Ok, Not Found, Created At Action, and so on.
+It keeps them apart from the pages. `SkipStatusCodePages`. Remember the friendly error pages from [Chapter 18](../ch18/5-friendly-error-pages.md)? Without this line, they also replace the API’s errors with HTML. You’ll see that really happen in a moment. `AutoValidateAntiforgeryToken`: requests that change something need a token. Also coming up, with a real experiment. And Produces `application/json`: every answer is JSON. Then the class. It inherits from Controller Base, not Controller. Controller adds support for views, which an API never uses. Controller Base has everything else: Ok, Not Found, Created At Action, and so on.
 
 ### What [ApiController] does for you
 
@@ -149,9 +149,34 @@ And the helper. If `projectId` isn’t a number, there’s no project, which is 
 
 ### The API in TaskFlow’s log
 
-{{picture 26-041-0 | The API in TaskFlow’s log. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 - TaskFlow's console, RequestTimingMiddleware (Chapter 20); $ # every /api request during the capture, in order (first 22); GET /api/tasks -> 401 in 227 ms; GET /api/tasks/2 -> 401 in 6 ms; GET /api/tasks -> 200 in 59 ms; GET /api/tasks/2 -> 200 in 81 ms; GET /api/tasks/99 -> 404 in 17 ms; GET /api/tasks/abc -> 404 in 128 ms; POST /api/tasks -> 400 in 11 ms; GET /api/tasks -> 200 in 3 ms; GET /api/tasks -> 200 in 3 ms; POST /api/tasks -> 201 in 70 ms … The picture shows more.}}
+The real output of the first 22 API requests:
 
-The `RequestTimingMiddleware` you wrote in Chapter 20 logs every request, including API calls. Here are the first 22 API requests from this chapter’s capture, as the server saw them: the method, the address, the status, and the time. The 401s at the start, before signing in. The two hundreds, 404s and four hundreds of the experiments. And at the end, the PUT that got 409. Notice how fast they are: mostly a few milliseconds, once the app has warmed up.
+```
+GET /api/tasks -> 401 in 227 ms
+GET /api/tasks/2 -> 401 in 6 ms
+GET /api/tasks -> 200 in 59 ms
+GET /api/tasks/2 -> 200 in 81 ms
+GET /api/tasks/99 -> 404 in 17 ms
+GET /api/tasks/abc -> 404 in 128 ms
+POST /api/tasks -> 400 in 11 ms
+GET /api/tasks -> 200 in 3 ms
+GET /api/tasks -> 200 in 3 ms
+POST /api/tasks -> 201 in 70 ms
+GET /api/tasks -> 200 in 7 ms
+POST /api/tasks -> 400 in 7 ms
+POST /api/tasks/4/done -> 204 in 79 ms
+GET /api/tasks -> 200 in 4 ms
+POST /api/tasks -> 201 in 22 ms
+POST /api/tasks -> 400 in 1 ms
+POST /api/tasks -> 400 in 2 ms
+POST /api/tasks -> 400 in 2 ms
+POST /api/tasks -> 201 in 8 ms
+GET /api/tasks/6 -> 200 in 2 ms
+PUT /api/tasks/6 -> 200 in 42 ms
+PUT /api/tasks/6 -> 409 in 6 ms
+```
+
+The `RequestTimingMiddleware` you wrote in [Chapter 21](../ch21/2-the-pipeline-in-depth.md) logs every request, including API calls. Here are the first 22 API requests from this chapter’s capture, as the server saw them: the method, the address, the status, and the time. The 401s at the start, before signing in. The two hundreds, 404s and four hundreds of the experiments. And at the end, the PUT that got 409. Notice how fast they are: mostly a few milliseconds, once the app has warmed up.
 
 The first requests are slower, while things load for the first time. A log like this is often the first place to look when a client says the API doesn’t work.
 

@@ -121,5 +121,6 @@
  "10/TaskItemExtended": "Days until due: -2, 2, none\n[x] #2 Book meeting room (Medium, due 06 Nov)\n[ ] #2 Book meeting room (Medium, due 06 Nov)\nNotes: Ask about vegetarian options.\nRefused: Notes can't be longer than 200 characters. (Parameter 'value')\nNotes are still: Ask about vegetarian options.\n",
  "10/TaskQueries": "Open: 4 of 5, overdue: 2\nMost important first:\n  [ ] #1 Write report (High, due 02 Nov)\n  [ ] #5 Call supplier (High, due 05 Nov)\n  [ ] #4 Renew licence (Medium, due 03 Nov)\n  [ ] #3 Plan team lunch (Low, no due date)\nHigh priority: Write report, Call supplier\n",
  "15/CSharpTotal": "Total: €9.00\n",
- "25/PasswordLab": "Email            | Password\nana@example.com  | sunflower2026\nben@example.com  | password123\ncleo@example.com | password123\n"
+ "25/PasswordLab": "Email            | Password\nana@example.com  | sunflower2026\nben@example.com  | password123\ncleo@example.com | password123\n",
+ "06/EmojiLength": "1\n5\n2\n"
 }

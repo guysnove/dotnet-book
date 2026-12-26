@@ -61,7 +61,7 @@ Notice the message is in double quotes: `Results.BadRequest` turned the text int
 
 Here’s a summary of what an endpoint can return, and what the browser receives. Return a string, and you get 200 with plain text. Return an object, a list, or an array, and you get 200 with JSON. The Results class lets you choose the status code. Ok is 200. Created is 201 with a location header saying where the new thing lives. `BadRequest` is 400 and not found is 404. Text and Content send text of any type, like the HTML page.
 
-And redirect sends the browser somewhere else, which you’ll use after a form is submitted, from Chapter 19. When an endpoint can return more than one kind of result, every path must use Results, so that they all have the same type.
+And redirect sends the browser somewhere else, which you’ll use after a form is submitted, from Chapter 17. When an endpoint can return more than one kind of result, every path must use Results, so that they all have the same type.
 
 ### QUICK CHECK
 

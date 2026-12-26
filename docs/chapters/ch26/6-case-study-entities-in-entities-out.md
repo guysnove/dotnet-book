@@ -61,7 +61,7 @@ Problem four. A body that includes id one, an id that already exists. 500: a `Db
 
 {{picture 26-121-0 | What 500 tells a client. In Development In Production (TaskFlow's setup); the exception's name and message TaskFlow's error page (UseExceptionHandler) the stack trace: file names, line numbers no details; useful for you, while building safe for strangers}}
 
-A word about those error bodies. You saw stack traces in the 500 answers. That’s because the case study ran in Development. In Development, the developer exception page shows the exception, which is what you want while building. With a file path, line numbers, and here, the name of the database engine. That’s information an attacker would love. In Production, TaskFlow uses `UseExceptionHandler` instead, as you set up in Chapter 20, so strangers see no details. Make sure an app you put online really runs as Production.
+A word about those error bodies. You saw stack traces in the 500 answers. That’s because the case study ran in Development. In Development, the developer exception page shows the exception, which is what you want while building. With a file path, line numbers, and here, the name of the database engine. That’s information an attacker would love. In Production, TaskFlow uses `UseExceptionHandler` instead, as you saw in [Chapter 18](../ch18/5-friendly-error-pages.md), so strangers see no details. Make sure an app you put online really runs as Production.
 
 You’ll do that in Chapter 29. And remember: even with the details hidden, a 500 caused by client input is a bug to fix.
 

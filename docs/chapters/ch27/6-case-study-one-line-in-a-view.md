@@ -174,7 +174,7 @@ A bonus exercise, if you have an app of your own, or a friend’s, with their pe
 
 {{code 27/Solutions/TaskFlowPractice/Views/Home/Status.cshtml 1-16}}
 
-Solution A needs no C# at all. The status page view already receives the code. A new first branch: if the code is 429 the heading Too many attempts, and a sentence saying what happened, and what to do: wait a minute, then try again. And the page title, using a switch expression from Chapter 10: 404 page not found; 429 too many attempts; anything else, something went wrong.
+Solution A needs no C# at all. The status page view already receives the code. A new first branch: if the code is 429 the heading Too many attempts, and a sentence saying what happened, and what to do: wait a minute, then try again. And the page title, using a switch expression from Chapter 7: 404 page not found; 429 too many attempts; anything else, something went wrong.
 
 ### Solution B: OnRejected and Retry-After
 

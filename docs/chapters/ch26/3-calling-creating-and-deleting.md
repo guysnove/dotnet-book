@@ -15,13 +15,13 @@ Time to call the API. The first request I sent, while writing this chapter, was 
 
 A program can’t do anything useful with that. Two things happened here, and both are worth understanding. First, the 401. In older versions of ASP.NET Core, a request that wasn’t signed in was redirected to the sign-in page, with a 302, even for an API. That was a common problem: the program would follow the redirect, and receive a sign-in form. Since .NET 10 cookie authentication recognises API endpoints, like controllers with `ApiController`, and answers 401 instead.
 
-Notice the Location header is still there; only the status code changed. Microsoft’s documentation describes this change, and it’s linked in the resources. Second, the HTML. The 401 had no body, so the status code pages middleware from Chapter 20 did its job: it replaced it with a friendly page. Friendly for people. Not for programs.
+Notice the Location header is still there; only the status code changed. Microsoft’s documentation describes this change, and it’s linked in the resources. Second, the HTML. The 401 had no body, so the status code pages middleware from [Chapter 18](../ch18/5-friendly-error-pages.md) did its job: it replaced it with a friendly page. Friendly for people. Not for programs.
 
 ### Program.cs: where the HTML came from
 
 {{code 26/TaskFlow/Program.cs 79-94}}
 
-Let’s find where that HTML came from, in `Program.cs`. The pipeline, from Chapter 20. In Production, `UseExceptionHandler` sends errors to an error page. And here: `UseStatusCodePagesWithReExecute`. When a response has an error status, and no body, this middleware runs the request again, against `/status/the` code, which renders a page. It sits before authentication and authorization, so it also sees the 401 that authorization produces. For pages, that’s exactly what we wanted in Chapter 20. For the API, it isn’t. Skip Status Code Pages, on the API controller, tells this middleware: leave responses from these endpoints alone. One attribute, and every action in the controller is covered.
+Let’s find where that HTML came from, in `Program.cs`. The pipeline, from [Chapter 21](../ch21/2-the-pipeline-in-depth.md). In Production, `UseExceptionHandler` sends errors to an error page. And here: `UseStatusCodePagesWithReExecute`. When a response has an error status, and no body, this middleware runs the request again, against `/status/the` code, which renders a page. It sits before authentication and authorization, so it also sees the 401 that authorization produces. For pages, that’s exactly what we wanted in [Chapter 18](../ch18/5-friendly-error-pages.md). For the API, it isn’t. Skip Status Code Pages, on the API controller, tells this middleware: leave responses from these endpoints alone. One attribute, and every action in the controller is covered.
 
 ### -NET 10 and cookie redirects: your options
 

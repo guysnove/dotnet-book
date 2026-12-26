@@ -8,7 +8,7 @@ lesson: 0
 Welcome to Complete Web Application Development with C# and ASP.NET Core. This is Chapter 1: Introduction to Computers and Software. I will be your guide for the whole journey. I am going to assume you have never written a single line of code, and that words like server, database, or software engineer feel a bit mysterious. That is completely fine. That is exactly who this course was made for. Everything we use in this course, we will build up together, one small idea at a time. Nothing will be assumed. If a new word appears, I will explain it before we lean on it.
 { .lead }
 
-Let me tell you where we are going. Over 30 chapters, you will go from knowing nothing about programming to building a complete web application, and putting it on the internet where other people can use it. Each chapter builds on the one before it. So if you follow them in order, you will never be asked to do something you haven’t been prepared for.
+Let me tell you where we are going. Over 30 chapters, you will go from knowing nothing about programming to building a complete web application, and rehearsing how to run it on a real server. Putting it on the internet, where other people can use it, is an optional last step, because that needs an account with a hosting company. Each chapter builds on the one before it. So if you follow them in order, you will never be asked to do something you haven’t been prepared for.
 
 The application we will build together is called TaskFlow. It is a task and project manager, a bit like the to-do list tools that real companies use. People will be able to sign up, log in, create projects, add tasks with due dates and priorities, and track their progress. You will build every part of it yourself.
 

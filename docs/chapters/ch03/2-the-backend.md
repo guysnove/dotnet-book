@@ -9,11 +9,19 @@ lesson: 2
 
 ### Two ways to build a frontend
 
-{{picture 03-017-0 | Two ways to build a frontend. Server-rendered pages; The server builds each page; Server sends finished HTML; Simple and fast to load; Each click often loads a new page; Example: ASP.NET Core Razor Pages; client-rendered app; JavaScript builds the page in the browser; Server sends data (JSON) Feels smooth, like an app More JavaScript to write; Examples: React, Angular, Blazor; This course starts server-rendered (Razor Pages), then adds JavaScript and an API.}}
+| Server-rendered pages | Client-rendered app |
+| --- | --- |
+| The server builds each page | JavaScript builds the page in the browser |
+| The server sends finished HTML | The server sends data (JSON) |
+| Simple and fast to load | Feels smooth, like an app |
+| Each click often loads a new page | More JavaScript to write |
+| Example: ASP.NET Core MVC | Examples: React, Angular, Blazor |
 
-That brings us to frontend architecture. Architecture just means the overall design: how the pieces are arranged and how they work together. There are two main ways to build a frontend. The first is server-rendered pages. The server builds each complete HTML page and sends it to the browser, ready to display. This is simple, and pages load quickly. The downside is that many clicks load a whole new page. In this course, you’ll use ASP.NET Core Razor Pages, which works this way, starting in Chapter 17.
+This course starts with server-rendered pages, then adds JavaScript and an API.
 
-The second is a client-rendered application. The server mostly sends data, and JavaScript in the browser builds and updates the page, just like Sunny Shop’s product list. This feels smooth, like an app on your phone, but it needs more JavaScript. Popular tools for this include React and Angular, and in the .NET world, Blazor. Many real applications mix both approaches, and so will TaskFlow. You’ll start with server-rendered Razor Pages, because they’re the easiest way to learn. Then you’ll add JavaScript and an API that sends data, in Chapters 15 and 26.
+That brings us to frontend architecture. Architecture just means the overall design: how the pieces are arranged and how they work together. There are two main ways to build a frontend. The first is server-rendered pages. The server builds each complete HTML page and sends it to the browser, ready to display. This is simple, and pages load quickly. The downside is that many clicks load a whole new page. In this course, you’ll use ASP.NET Core MVC, which works this way, starting in Chapter 17.
+
+The second is a client-rendered application. The server mostly sends data, and JavaScript in the browser builds and updates the page, just like Sunny Shop’s product list. This feels smooth, like an app on your phone, but it needs more JavaScript. Popular tools for this include React and Angular, and in the .NET world, Blazor. Many real applications mix both approaches, and so will TaskFlow. You’ll start with server-rendered pages, because they’re the easiest way to learn. Then you’ll add JavaScript and an API that sends data, in Chapters 15 and 26.
 
 ### Static and dynamic content
 

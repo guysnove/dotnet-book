@@ -103,9 +103,9 @@ def quiz(n):
         code_ = f'<pre>{esc(q["code"])}</pre>' if q.get("code") else ""
         if "options" in q:
             opts = "".join(f'<label><input type="radio" name="q{k}"{" data-right" if i == q["right"] else ""}><span>{inline(o)}</span></label>' for i, o in enumerate(q["options"]))
-            out.append(f'<fieldset data-q="{n}-{k}"{read}><legend>{k}. {inline(q["question"])}</legend>{small(q["code"]) if "code" in q else ""}{code_}{opts}<div class="why" aria-live="polite" hidden data-why="{esc(inline(q.get("why", "")), True)}"></div></fieldset>')
+            out.append(f'<fieldset data-q="{n}-{k}"{read}><legend>{k}. {inline(q["question"])}</legend>{code_}{opts}<div class="why" aria-live="polite" hidden data-why="{esc(inline(q.get("why", "")), True)}"></div></fieldset>')
         else:
-            out.append(f'<fieldset data-q="{n}-{k}" class="open"{read}><legend>{k}. {inline(q["question"])}</legend>{small(q["code"]) if "code" in q else ""}{code_}<details><summary>Show the answer</summary><p>{inline(q["answer"])}</p><p class="self">Did you know it? <button type="button" data-know="ok">Yes</button> <button type="button" data-know="miss">Not yet</button></p></details></fieldset>')
+            out.append(f'<fieldset data-q="{n}-{k}" class="open"{read}><legend>{k}. {inline(q["question"])}</legend>{code_}<details><summary>Show the answer</summary><p>{inline(q["answer"])}</p><p class="self">Did you know it? <button type="button" data-know="ok">Yes</button> <button type="button" data-know="miss">Not yet</button></p></details></fieldset>')
     return "".join(out) + "</div>"
 
 
@@ -168,6 +168,19 @@ def on_pre_build(config):
 MARK = re.compile(r"^\{\{(code|output|picture|lessons|quiz|ask|exercise|sim|sqlbox|contents|taskflow|glossary)(?: (.*?))?\}\}$", re.M)
 
 
+def tidy(md, n):
+    """Keep the # of a heading that ends in C#, and link every "Chapter N" that points back to an earlier chapter."""
+    out, code_ = [], False
+    for l in md.split("\n"):
+        if re.match(r"\s*(```|~~~)", l): code_ = not code_
+        elif not code_:
+            if re.match(r"#{1,6} ", l): l = re.sub(r"C#(?=\s*(\{:.*\})?$)", "C&#35;", l)
+            elif n and not l.startswith(("{{", "<", "    ")):
+                l = re.sub(r"(`[^`]*`|\[[^\]]*\]\([^)]*\))|\bChapter (\d+)(?!\d)", lambda m: m[0] if m[1] or not 0 < int(m[2]) < n else f"[Chapter {m[2]}](../ch{int(m[2]):02d}/index.md){{ .back }}", l)
+        out.append(l)
+    return "\n".join(out)
+
+
 def on_page_markdown(md, page, config, files):
     page.slots = []
     up = "../" * page.url.count("/")
@@ -180,7 +193,7 @@ def on_page_markdown(md, page, config, files):
              "contents": lambda: contents(up), "taskflow": taskflow, "glossary": glossary}[kind]()
         page.slots.append(h)
         return f'\n<div class="slot-{len(page.slots) - 1}"></div>\n'
-    return MARK.sub(one, md)
+    return MARK.sub(one, tidy(md, n))
 
 
 def on_page_content(out, page, config, files):

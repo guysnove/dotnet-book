@@ -49,6 +49,8 @@ Guided exercise four. Add data label attributes to the first three cells of each
 
 Now this chapter’s case study. It’s about the most common mistake with partial views. I made a copy of TaskFlow, called `CasePartial`, and made one small change in the list view, the kind of change that’s easy to make when you’re copying a partial tag from one page to another. The change: I removed `model="task"` from the status badge’s partial tag. So it just says: `<partial name="_StatusBadge" />`. It built without errors. The details page still worked perfectly: its title was Write report, dash, TaskFlow. Then I opened the list.
 
+Stop and predict. The badge’s partial view expects one task. The list page’s own model is a list of tasks. Which of the two does the partial receive now that `model="task"` is gone?
+
 ### Step 1: the symptom
 
 {{picture 20-095-0 | Step 1: the symptom. Screenshot. Chromium CasePartial /tasks; An unhandled exception occurred while processing the request. InvalidOperationException: The model item passed into the ViewDataDictionary is of type but this; ViewDataDictionary instance requires a model item of type; ViewDataDictionary Query Cookies Routing; InvalidOperationException: The model item passed into the ViewDataDictionary is of type; 'System.Collections.Generic.List but this ViewDataDictionary instance requires a model item of type … The picture shows more.}}

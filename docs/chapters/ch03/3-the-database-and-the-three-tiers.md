@@ -73,9 +73,15 @@ And change. You can redesign every page of the frontend, or even replace the dat
 
 ### Where each tier lives when the app goes live
 
-{{picture 03-039-0 | Where each tier lives when the app goes live. Tier Lives on In TaskFlow (Chapter 29); Presentation Each user's own browser Any browser, anywhere Application A web server in a data center Azure App Service Data A database server A cloud database (or SQLite file); During development, all three tiers run on your own laptop.}}
+| Tier | Lives on | For an app like TaskFlow |
+| --- | --- | --- |
+| **Presentation** | Each user’s own browser | Any browser, anywhere |
+| **Application** | A web server in a data center | For example Azure App Service |
+| **Data** | A database server | A cloud database, or a SQLite file |
 
-When an application goes live on the internet, where do the three tiers actually run? The presentation tier runs in each user’s own browser, on their own laptop or phone, wherever they are in the world. The application tier runs on a web server in a data center. When you deploy TaskFlow in Chapter 29 it will run on a Microsoft cloud service called Azure App Service. And the data tier runs on a database server, often a separate machine, managed by the cloud provider. While you’re developing, though, all three tiers will run on your own laptop: your browser, your app on localhost, and a SQLite database file in your project folder. That’s normal, and it’s how almost every developer works day to day.
+During development, all three tiers run on your own laptop.
+
+When an application goes live on the internet, where do the three tiers actually run? The presentation tier runs in each user’s own browser, on their own laptop or phone, wherever they are in the world. The application tier runs on a web server in a data center. Azure App Service is one example, a cloud service from Microsoft. In Chapter 29, you’ll rehearse this step on your own computer. And the data tier runs on a database server, often a separate machine, managed by the cloud provider. While you’re developing, though, all three tiers will run on your own laptop: your browser, your app on localhost, and a SQLite database file in your project folder. That’s normal, and it’s how almost every developer works day to day.
 
 ### A real-world example: online banking
 

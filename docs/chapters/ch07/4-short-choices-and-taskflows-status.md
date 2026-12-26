@@ -191,7 +191,7 @@ Then: due before today means overdue, and we calculate by how many days. `due.Va
 
 {{output 07/TaskStatus}}
 
-The real output: overdue by two days. In Chapter 24, this exact logic will decide which tasks TaskFlow shows in red. You’re already writing the kind of code a real web application needs.
+The real output: overdue by two days. In Chapter 17, this exact logic will decide which tasks TaskFlow shows in red. You’re already writing the kind of code a real web application needs.
 
 ### TaskStatus, tested with every kind of task
 
@@ -273,4 +273,4 @@ The compiler warns: CS8509, the switch expression is not exhaustive, and it even
 
 You’ve now seen two ways for a program to react to a problem: printing a friendly message, and throwing an exception. When should you use which? Show a message for mistakes that users make. Typing a word instead of a number, a score out of range, an empty field. These are normal. They happen all the time, and the user can fix them. Crashing would be rude. Throw an exception for situations that should never happen if the rest of the program is correct.
 
-A negative age reaching the price calculation means the validation was skipped somewhere: a bug. Hiding it would be worse than stopping, because the program would carry on with nonsense. In web applications, ASP.NET Core catches exceptions and shows an error page, while logging the details for developers, as you’ll see in Chapter 21. So: validate user input with messages, and use exceptions for bugs and impossible situations.
+A negative age reaching the price calculation means the validation was skipped somewhere: a bug. Hiding it would be worse than stopping, because the program would carry on with nonsense. In web applications, ASP.NET Core catches exceptions and shows an error page, while logging the details for developers, as you’ll see in Chapter 18. So: validate user input with messages, and use exceptions for bugs and impossible situations.

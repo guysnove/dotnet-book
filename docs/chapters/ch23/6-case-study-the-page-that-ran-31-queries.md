@@ -161,7 +161,7 @@ The solution returns an empty list, without asking the database. Exercise B: `Gr
 
 {{code 23/Solutions/TaskFlowPractice/Services/EfTaskRepository.cs 76-91}}
 
-The solution’s two methods. Search Async: lower the search text in C#, then where title, to lower, contains it. As you saw in EF Lab, that’s what makes it ignore capitals in SQLite. `StatsAsync`: `GroupBy` priority, then select a small record, `PriorityStats`, with the group’s key, its count, and the count of done tasks. LINQ’s group by, from Chapter 9, becomes SQL’s group by.
+The solution’s two methods. Search Async: lower the search text in C#, then where title, to lower, contains it. As you saw in EF Lab, that’s what makes it ignore capitals in SQLite. `StatsAsync`: `GroupBy` priority, then select a small record, `PriorityStats`, with the group’s key, its count, and the count of done tasks. You met SQL’s group by in Chapter 22, and its translation in [lesson 4](4-querying-with-linq.md).
 
 ### The SQL for both
 

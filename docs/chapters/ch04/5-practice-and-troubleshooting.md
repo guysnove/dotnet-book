@@ -171,9 +171,9 @@ And looking back or undoing: git log `--one` line, and git restore. That’s few
 
 One more short case study, about why version control matters so much. It’s Friday afternoon. A developer at a clinic’s software company releases a change, and suddenly patients can’t book appointments. Because every change is a commit, the team runs git log, sees what was released today, and uses git diff to see exactly which lines changed. They undo that one change, release again, and booking works within minutes. Then, calmly, they fix the real bug on Monday. Without version control, they might have spent the whole weekend guessing what had changed. That’s why every professional team uses Git, and why you’re learning it in Chapter 4, not Chapter 28.
 
-### Case study: your first day on areal team
+### Case study: your first day on a real team
 
-{{picture 04-076-0 | Case study: your first day on areal team. 1. Install 2.Get access; GitHub account added to; .NET SDK, VS Code, Git the team; 5. First commit; a tiny fix, reviewed by a teammate; 3. clone; git clone the team's repository; 4. Build run; dotnet build, dotnet run}}
+{{picture 04-076-0 | Case study: your first day on a real team. 1. Install 2.Get access; GitHub account added to; .NET SDK, VS Code, Git the team; 5. First commit; a tiny fix, reviewed by a teammate; 3. clone; git clone the team's repository; 4. Build run; dotnet build, dotnet run}}
 
 Here’s why this chapter matters in the real world. Imagine your first day as a junior developer at a company that builds a hospital appointment system with .NET. Your first task is usually exactly what you did today: install the .NET SDK, an editor, and Git. A teammate adds your GitHub account to the company’s organisation, so you can see the code. You clone the team’s repository, which means downloading the project, with its full history, using git clone.
 

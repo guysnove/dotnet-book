@@ -23,7 +23,7 @@ Someone has to take the payment, save the order so the warehouse can find it, an
 
 You met these three parts briefly in Chapter 1. Now let’s get to know them properly. The frontend is everything you see and touch: the pages, the buttons, the forms, the pictures. It runs inside your browser, on your own device. The backend is the hidden logic. It runs on a server, far away. It makes decisions, enforces the rules, and keeps everything secure. The frontend talks to it using HTTP, exactly as you learned in Chapter 2.
 
-And the database is where information is kept, permanently and in an organised way: the products, the customers, the orders. Only the backend talks to the database, using a language called SQL. Remember our restaurant. The frontend is the dining room. The backend is the kitchen. And the database is the pantry, where all the ingredients are stored. Customers never walk into the pantry. They don’t even go into the kitchen. Everything passes through the waiter. Keep that picture in mind as we look at each part in detail.
+And the database is where information is kept, permanently and in an organised way: the products, the customers, the orders. Only the backend talks to the database, using a language called SQL. Remember our restaurant. The frontend is the dining room. The backend is the kitchen. And the database is the pantry, where all the ingredients are stored. Customers never walk into the pantry. They don’t even go into the kitchen. Everything passes through the waiter. Keep that picture in mind as we look at each part in detail. Three parts are a pattern, not a law: a small app that runs only in the browser, such as a calculator, needs no database at all.
 
 ### Who does what, when you place an order
 

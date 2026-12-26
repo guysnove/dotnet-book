@@ -35,7 +35,7 @@ The type says what you’re allowed to do with the value. You can multiply two n
 
 Here are the seven types you’ll use most often. There are others, but these cover almost everything in this course. Int, short for integer, holds whole numbers, from about minus 2.1 billion to plus 2.1 billion. It’s the default choice for counting things: ages, quantities, scores. Long holds much bigger whole numbers, for when 2 billion isn’t enough, like the world’s population. The underscores in the example are just for readability. C# ignores them, the same way we write commas in big numbers. Double holds numbers with decimal places, like 12.75. It’s very fast, and fine for measurements, but it’s approximate, as you’ll see shortly. Decimal also holds numbers with decimal places, but exactly.
 
-Decimal values are written with a letter m at the end. Use decimal for money, always. You’ll see why later in this chapter. Bool, short for Boolean, holds just true or false. It’s named after George Boole, a nineteenth-century mathematician who studied logic. Char holds exactly one character, written in single quotes. That’s why single quotes around a whole word gave an error in Chapter 5. And string, which you already know, holds text of any length, in double quotes.
+Decimal values are written with a letter m at the end. Use decimal for money, always. You’ll see why later in this chapter. Bool, short for Boolean, holds just true or false. It’s named after George Boole, a nineteenth-century mathematician who studied logic. Char holds one character, such as a letter or a digit, written in single quotes. That’s why single quotes around a whole word gave an error in Chapter 5. And string, which you already know, holds text of any length, in double quotes.
 
 ### Types: one of each
 
@@ -78,6 +78,20 @@ You’ll see this square bracket idea again with lists, in Chapter 9. And line 1
 {{output 06/Chars}}
 
 The real output: capital A is stored as 65 exactly the number you saw in Chapter 1. The next letter, 66, is capital B. The first char of Hi is H. And seven, as a character, is a digit: True. A string is really a sequence of chars, one after another.
+
+### One symbol, two chars
+
+{{code 06/EmojiLength/Program.cs 1-3}}
+
+A char is a little smaller than you may think. Exactly, it holds one UTF-16 code unit: a number from 0 to 65,535. That is enough for the letters of most languages. But there are more symbols in the world than that, so an emoji needs two chars. Predict what this program prints, then run it.
+
+<details class="answer" markdown="1"><summary>Show the answer</summary>
+
+{{output 06/EmojiLength}}
+
+The letter A is one char, but the emoji is two. So `Length` counts chars, not the symbols you see. For names and prices this makes no difference. It matters when you take a text apart, one char at a time.
+
+</details>
 
 ### Writing numbers in code: literals and suffixes
 

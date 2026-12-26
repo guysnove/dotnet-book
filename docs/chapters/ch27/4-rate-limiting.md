@@ -21,6 +21,9 @@ In `Program.cs`, `AddRateLimiter`. First, the status code for rejected requests:
 
 And a policy named api: 20 requests per ten seconds, with one counter per signed-in user, using their name. If nobody is signed in, the IP address.
 
+!!! warning "This line has a bug"
+    The name used here is the display name, and two people can have the same one. They would share one counter. The book found this out much later, with a test. [Chapter 30](../ch30/6-case-study-what-the-tests-found.md) shows the bug and the repair: use the user’s id.
+
 ### CHECKPOINT - PAUSE AND THINK
 
 {{picture 27-079-0 | Question: Why is the API's partition key the user's name, not only the IP address? A) Names are shorter. B) So one busy office (one IP) doesn't share a single API allowance. C) IP addresses can't be read. D) It's required by [ApiController].}}
@@ -99,7 +102,7 @@ One practical warning about counting by IP address. `RemoteIpAddress` is the add
 
 {{picture 27-087-1 | Question: Why does TaskFlow set RejectionStatusCode to 429? A) 429 is faster. B) The default is 503, which wrongly suggests the server is down. C) Browsers require it. D) To trigger the lockout.}}
 
-Here’s a 429 in full. Content type, `text/html`. And the body: TaskFlow’s page, Something went wrong, the server answered with status code 429. The rate limiter sends no body, so the status code pages middleware, from Chapter 20, filled one in. It works, but it isn’t very helpful: someone who simply mistyped their password a few times deserves a clearer message. That’s independent exercise A.
+Here’s a 429 in full. Content type, `text/html`. And the body: TaskFlow’s page, Something went wrong, the server answered with status code 429. The rate limiter sends no body, so the status code pages middleware, from [Chapter 18](../ch18/5-friendly-error-pages.md), filled one in. It works, but it isn’t very helpful: someone who simply mistyped their password a few times deserves a clearer message. That’s independent exercise A.
 
 ### CHECKPOINT - PAUSE AND THINK
 
@@ -115,9 +118,16 @@ B. The default is 503, Service Unavailable, which suggests the server is broken 
 
 ### A 429 for a person, a 429 for a program
 
-{{picture 27-089-0 | A 429 for a person, a 429 for a program. Page: POST /account/signin; status code pages; Content-Type: text/html "Something went wrong... 429"; readable, but vague (exercise A); API: GET /api/tasks; [SkipStatusCodePages]; Content-Length: just the status code; aclient checks 429, waits, retries (exercise B); The same limiter, two kinds of answer — chosen by the pipeline you built in Chapters 20 and 26.}}
+| Page: `POST /account/signin` | API: `GET /api/tasks` |
+| --- | --- |
+| Status code pages | `[SkipStatusCodePages]` |
+| `Content-Type: text/html` | `Content-Length: 0` |
+| “Something went wrong… 429” | Just the status code |
+| Readable, but vague (exercise A) | A client checks for 429, waits and tries again (exercise B) |
 
-Notice that the same rate limiter produces two kinds of answer. For a page, the status code pages middleware turns the bare 429 into an HTML page. Readable, but vague. For the API, `SkipStatusCodePages` leaves it bare: just the status code, which is what a program needs. The same limiter, two answers, both chosen by the pipeline you built in Chapters 20 and 26. The two independent exercises improve each one.
+The same limiter gives two kinds of answer, chosen by the pipeline you built in chapters 21 and 26.
+
+Notice that the same rate limiter produces two kinds of answer. For a page, the status code pages middleware turns the bare 429 into an HTML page. Readable, but vague. For the API, `SkipStatusCodePages` leaves it bare: just the status code, which is what a program needs. The same limiter, two answers, both chosen by the pipeline you built in Chapters 21 and 26. The two independent exercises improve each one.
 
 ### Ana, with the right password, during the limit
 

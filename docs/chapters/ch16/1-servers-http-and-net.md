@@ -93,9 +93,9 @@ You won’t need cookies yet. In Chapter 25 ASP.NET Core will create and check t
 
 {{picture 16-013-0 | .NET, the SDK, the runtime, and ASP.NET Core. -NET; Microsoft's free, open source platform for running C# programs, on Windows, macOS and Linux. SDK; the Software Development Kit: the runtime plus the tools to build programs, like the dotnet command. Runtime; what runs a finished program. A server needs it, and nothing else. ASP.NET Core; the part of .NET for web applications: a web server (Kestrel), routing, pages, APIs, security.}}
 
-You’ve used .NET since Chapter 1, but let’s name its parts properly, now that we need them. `.NET` is Microsoft’s free and open source platform for running C# programs. It runs on Windows, Mac, and Linux. The runtime is the part that runs finished programs. A server that only runs your finished application needs only the runtime. The SDK, the software development kit, contains the runtime, plus the tools for building programs, like the dotnet command, the compiler, and the project templates.
+You’ve used .NET since Chapter 4, but let’s name its parts properly, now that we need them. `.NET` is Microsoft’s free and open source platform for running C# programs. It runs on Windows, Mac, and Linux. The runtime is the part that runs finished programs. A server that only runs your finished application needs only the runtime. The SDK, the software development kit, contains the runtime, plus the tools for building programs, like the dotnet command, the compiler, and the project templates.
 
-You installed the SDK in Chapter 1. And ASP.NET Core is the part of .NET for web applications. It includes a fast web server called Kestrel, and everything needed to answer requests: routing, pages, APIs, security, and much more. It’s already included in the SDK: there’s nothing extra to install.
+You installed the SDK in Chapter 4. And ASP.NET Core is the part of .NET for web applications. It includes a fast web server called Kestrel, and everything needed to answer requests: routing, pages, APIs, security, and much more. It’s already included in the SDK: there’s nothing extra to install.
 
 ### A short history, and which version to use
 

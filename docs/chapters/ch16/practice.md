@@ -67,6 +67,12 @@ Change `tasks.js` to load from the API and add tasks with `fetch` and POST. Then
 - `GET /api/cakes` returns a string array.
 - `GET /api/cakes/{index:int}` returns one cake, or a 404 with a helpful message.
 
+## Explore — follow the Location header
+1. Add a task with curl, using `-i` to see the headers. The answer is 201, with an address such as `/api/tasks/5`.
+2. Ask for that address: `curl -i http://localhost:<port>/api/tasks/5`. The answer is 404. Why?
+3. Repair it: add `app.MapGet("/api/tasks/{id}", (int id) => ...)`. Return the task, or `Results.NotFound()` when there is none.
+
+
 ## Explore (no solution needed)
 - Run `dotnet new mvc -n MvcPeek` and `dotnet new webapp -n RazorPeek`. Run both, and find which file makes each part of the home page.
 - Run `dotnet add package Humanizer.Core` in a new project, and use `.Humanize()` (see `PackageDemo`).

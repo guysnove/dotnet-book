@@ -129,7 +129,7 @@ One more kind of leak, from output: error pages. In Development, ASP.NET Core sh
 
 {{picture 27-044-1 | Question: A security header like CSP is added. Which statement is true? A) It fixes XSS bugs in your views. B) It limits what injected code can do, but the bug is still there. C) It encrypts the page. D) It replaces Razor's encoding.}}
 
-The next layer lives in the browser. Browsers have many protections that are switched off by default, for compatibility with old sites. A site can switch them on, for its own pages, by sending a few extra response headers. They cost almost nothing, and they don’t fix bugs in your code. What they do is limit the damage when a bug exists. Let’s add four of them to TaskFlow, with a small middleware class, like the request timing middleware you wrote in Chapter 20.
+The next layer lives in the browser. Browsers have many protections that are switched off by default, for compatibility with old sites. A site can switch them on, for its own pages, by sending a few extra response headers. They cost almost nothing, and they don’t fix bugs in your code. What they do is limit the damage when a bug exists. Let’s add four of them to TaskFlow, with a small middleware class, like the request timing middleware you wrote in [Chapter 21](../ch21/2-the-pipeline-in-depth.md).
 
 ### CHECKPOINT - PAUSE AND THINK
 
@@ -171,7 +171,7 @@ A checkpoint. Why is the `SecurityHeadersMiddleware` registered early in the pip
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-B. So every response gets the headers: pages, error pages, redirects, and static files. You saw it on the three 07 redirect in the HTTPS section: the headers were there too. Middleware placed later would miss responses produced before it.
+B. So every response gets the headers: pages, error pages, redirects, and static files. You saw it on the 307 redirect in the HTTPS section: the headers were there too. Middleware placed later would miss responses produced before it.
 
 </details>
 

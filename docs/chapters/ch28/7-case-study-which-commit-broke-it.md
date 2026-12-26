@@ -47,9 +47,18 @@ Git bisect start: HEAD, the newest commit, is bad, and 68df373 the first commit,
 
 {{picture 28-123-0 | git bisect run dotnet test. Real output - git version 2.43.0 (test output shortened to its summary lines); $ git bisect run dotnet test --filter "FullyQualifiedName~Ben_CannotReadOrDelete_AnasTask"; running 'test' ''--filter' 'FullyQualifiedName~Ben_CannotReadOrDelete_AnasTask; Failed! - Failed: 2, Passed: 5, Skipped: 0, Total: 7, Duration: 383 ms - TaskFlow.Tests.dll (net10.0); Bisecting: 0 revisions left to test after this (roughly 1 step); running 'dotnet' 'test' 'FullyQualifiedName~Ben_CannotReadOrDelete_AnasTask … The picture shows more.}}
 
-Then git bisect run, with the test command. Dotnet test exits with zero when tests pass, and with another number when they fail, and git bisect uses exactly that: zero means good, anything else means bad. I filtered to just the Ben test, so each step is quick. Watch it work. It ran the test on the middle commit: passed, so that commit is good. It jumped to a newer one: failed, bad. Then the one in between: failed.
+Then git bisect run, with the test command. Dotnet test exits with zero when tests pass, and with another number when they fail, and git bisect uses exactly that: zero means good, and a number from 1 to 127 means bad. There is one special number: 125 means “I can’t test this version, skip it”. I filtered to just the Ben test, so each step is quick. Watch it work. It ran the test on the middle commit: passed, so that commit is good. It jumped to a newer one: failed, bad. Then the one in between: failed.
 
 And the verdict: 2392022 is the first bad commit. Simplify Find Async. 3 test runs, no thinking required, and the answer is exact.
+
+| The command ends with | What git bisect does |
+|---|---|
+| 0 | Marks the version as good |
+| 1 to 127, but not 125 | Marks the version as bad |
+| 125 | Skips the version, because it can’t be tested |
+| Anything else | Stops the search |
+
+A version that doesn’t compile is not the same as a version with the bug. `dotnet test` fails for both, so git bisect would call both bad. For a history with broken builds, write a small script that builds first, and ends with `exit 125` when the build fails. The exact rules are in [Git’s manual](https://git-scm.com/docs/git-bisect#_bisect_run).
 
 ### How many steps does bisect need?
 
@@ -212,7 +221,6 @@ Guided exercise three: recreate the case study yourself. In your repository from
 {{picture 28-144-0 | Independent practice. A. Unit tests for TaskDto.From: it copies the project's name; a task without a project gives null; and TaskDto has no property. B. An integration test for the sign-in rate limit: six quick POSTs to /account/signin; the sixth gets 429. (Use your own factory instance.); Solutions: ch28/code/Solutions (TaskDtoTests.cs, RateLimitTests.cs)}}
 
 Two exercises on your own. A: unit tests for `TaskDto.From`, from Chapter 26. It copies the project’s name. A task without a project gives a null name, without crashing. And, a test about what must not exist: `TaskDto` has no User Id property. B: an integration test for the sign-in rate limit from the last chapter: six quick posts to the sign-in page, and the sixth gets 430. Hint: give this test its own factory, not the shared class fixture. Think about why, before you look. The solutions are in the Solutions folder.
-
 
 ## Independent practice: solutions {: data-t="5611" }
 

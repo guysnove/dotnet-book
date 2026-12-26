@@ -133,7 +133,7 @@ With the safe version, a normal search for write report works as before: found t
 
 {{picture 22-154-0 | Where the database will fit in TaskFlow. TasksController ITaskRepository; asks for ITaskRepository GetAll, Find, Add, Update, MarkDone; implemented by; taskflow.db SQL a database repository; the Tasks table, on disk SQL with parameters (Chapter 23)}}
 
-Before writing TaskFlow’s SQL, let’s see where it will live. Remember the architecture from Chapter 21. The tasks controller asks for an `ITaskRepository`. It doesn’t know where tasks are stored. In the next chapter, a new class implements that interface by talking to a database. And the database keeps the tasks in a file, on disk. The controller, the views, and the view component won’t change at all. That’s the payoff of the interface. So the SQL we write now is the database end of that chain.
+Before writing TaskFlow’s SQL, let’s see where it will live. Remember the architecture from Chapter 21. The tasks controller asks for an `ITaskRepository`. It doesn’t know where tasks are stored. In the next chapter, a new class implements that interface by talking to a database. And the database keeps the tasks in a file, on disk. The views won’t change, and the controller and the view component won’t need to know any SQL. That’s the payoff of the interface. They do get a few small edits, because we’ll also make the interface asynchronous. So the SQL we write now is the database end of that chain.
 
 ### TaskFlow: Data/queries.sql
 

@@ -19,7 +19,7 @@ And tools can read it: to show interactive documentation, to test the API, or ev
 
 {{picture 26-089-0 | Program.cs: AddOpenApi and MapOpenApi. // Development only: list the routes of every controller action. app.MapOpenApi().AllowAnonymous(); // Chapter 26: /openapi/v1.json}}
 
-Three steps. First, add the package: dotnet add package `Microsoft.ASP`.NET `Core.Open` API. Second, in the services, `AddOpenApi`, which you saw a moment ago. And third, here: `MapOpenApi`, which publishes the document at `/openapi/v1.json`. I put it inside the If Development block, next to the routes list from Chapter 20. Whether to publish your API’s description in production is a decision: for a public API, yes; for a private one, maybe not. And Allow Anonymous, because the fallback policy would otherwise require a sign-in for the description too.
+Three steps. First, add the package: dotnet add package `Microsoft.ASP`.NET `Core.Open` API. Second, in the services, `AddOpenApi`, which you saw a moment ago. And third, here: `MapOpenApi`, which publishes the document at `/openapi/v1.json`. I put it inside the If Development block, next to the routes list from [Chapter 18](../ch18/1-what-routing-does.md). Whether to publish your API’s description in production is a decision: for a public API, yes; for a private one, maybe not. And Allow Anonymous, because the fallback policy would otherwise require a sign-in for the description too.
 
 ### GET /openapi/v1.json
 
@@ -29,7 +29,7 @@ Here’s the real document. It starts with the OpenAPI version, 3.1.1, a title, 
 
 {{picture 26-091-0 | GET /openapi/v1.json. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 the start of the document, then every operation it lists; $ # every path, method and status code in the document; GET /debug/routes 200; GET /api/tasks 200; POST /api/tasks 201 400; GET /api/tasks/{id} 200 404; PUT /api/tasks/{id} 200 400 404 409; DELETE /api/tasks/{id} 204 404; POST /api/tasks/{id}/done 204 404}}
 
-The full document is long, so I summarised it: every path, every method, and the status codes it lists. All six of our actions are there, with their codes: 201 and 400 for creating; 200 400 404 and 409 for updating. And notice the first line: `debug/routes`, the development-only endpoint from Chapter 20, is included too, because it’s a minimal API endpoint. More on those soon.
+The full document is long, so I summarised it: every path, every method, and the status codes it lists. All six of our actions are there, with their codes: 201 and 400 for creating; 200 400 404 and 409 for updating. And notice the first line: `debug/routes`, the development-only endpoint from [Chapter 18](../ch18/1-what-routing-does.md), is included too, because it’s a minimal API endpoint. More on those soon.
 
 ### Before and after [ProducesResponseType]: POST /api/tasks
 
@@ -73,7 +73,7 @@ Why does a machine-readable description matter so much? Because of what tools ca
 
 {{picture 26-096-0 | Minimal APIs: endpoints without controllers. app.MapGet("/menu", > menu); One line: an address, and a lambda that answers it. You've already written one: /debug/routes.}}
 
-ASP.NET Core offers a second way to write an API, called minimal APIs. No controller class, no attributes on methods: you call `MapGet`, Map Post and so on, with an address and a lambda, a small function written inline, which you learned in Chapter 11. You’ve already written one: the `debug/routes` endpoint, in Chapter 20, was a `MapGet` with a lambda. Minimal APIs suit small services, and they’re popular in new projects. Let’s build a small one from scratch: a café’s menu, in Minimal API Lab.
+ASP.NET Core offers a second way to write an API, called minimal APIs. No controller class, no attributes on methods: you call `MapGet`, Map Post and so on, with an address and a lambda, a small function written inline, which you learned in [Chapter 9](../ch09/5-linq-and-tuples.md). You’ve already written one: the `debug/routes` endpoint, in [Chapter 18](../ch18/1-what-routing-does.md), was a `MapGet` with a lambda. Minimal APIs suit small services, and they’re popular in new projects. Let’s build a small one from scratch: a café’s menu, in Minimal API Lab.
 
 ### MinimalApiLab: setup and the first endpoints
 

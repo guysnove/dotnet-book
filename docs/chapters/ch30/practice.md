@@ -37,11 +37,39 @@ Run the tests with `dotnet test` in `code/` before you start: everything should 
 Solutions: `code/Solutions/Practice` (a full copy of TaskFlow with all five exercises; 47 tests pass). See `solutions.md`.
 
 ## Challenges (no solutions)
-1. Write the missing integration test for removing a step (criterion 3).
-2. Edit a step's text: a form, an action, validation, and `PUT /api/tasks/{taskId}/steps/{stepId}`.
-3. Drag-and-drop reordering with JavaScript and the API — keep the ↑ buttons for keyboards and screen readers.
-4. Share a task's checklist read-only with another user. Design the ownership rule first.
-5. Deploy TaskFlow for real (a small cloud server or a platform's free tier), using Chapter 29's checklist and this chapter's upgrade checklist.
+1. Edit a step's text: a form, an action, validation, and `PUT /api/tasks/{taskId}/steps/{stepId}`.
+2. Drag-and-drop reordering with JavaScript and the API — keep the ↑ buttons for keyboards and screen readers.
+3. Share a task's checklist read-only with another user. Design the ownership rule first.
+4. Deploy TaskFlow for real (a small cloud server or a platform's free tier), using Chapter 29's checklist and this chapter's upgrade checklist.
+
+## Exit task — the missing test
+Every acceptance criterion has an automated test, except number 3: removing a step. Write it now. You have finished the chapter when all of this is true:
+
+1. Your integration test adds two steps, removes one through the real form, and checks that only the other one is left.
+2. A second user can’t remove the step: the answer is 404, and the step is still there.
+3. You have seen the test fail once. Break the remove action on purpose, run the test, then repair it.
+4. You can explain in two sentences which future mistake this test would catch.
+
+## Final assignment — archive a project
+This time there are no steps to follow, and no solution. A user wants to **archive** a finished project, and to **restore** it later.
+
+What must be true:
+
+- The tasks of an archived project are kept.
+- Archived projects don’t appear in the normal project list.
+- Only the owner can archive or restore a project.
+
+What to hand in:
+
+1. A user story, and acceptance criteria you can test.
+2. A list of what is out of scope, with a reason for one of the items.
+3. A migration that you have read before applying it.
+4. A working page, and the same change in the API.
+5. An automated test with two users, which proves the ownership rule.
+6. A plan for going back to the old version.
+7. A short explanation of one bug that your tests found.
+
+Use the method of this chapter: plan, branch, small commits, tests first, review, upgrade.
 
 ## Your own project
 Pick a small real problem. Write a user story, testable acceptance criteria and an "out of scope" list.
@@ -189,7 +217,7 @@ The rate-limit fix (partition the API limit by `ClaimTypes.NameIdentifier`, not 
 
 <details class="answer" markdown="1"><summary>Quiz answers</summary>
 
-See the end of `quiz.md`.
+Every answer, with its reason, appears in the [quiz of this chapter](quiz.md) as soon as you choose.
 
 
 

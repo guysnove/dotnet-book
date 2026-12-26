@@ -9,7 +9,7 @@ lesson: 2
 
 {{picture 16-017-0 | Project templates. Text in a terminal window. The text of the lesson describes it.}}
 
-Let’s create a web application. In Chapter 1, you created console apps with dotnet new console. The SDK includes many more templates: starting points for different kinds of project. Here’s part of the real list, from dotnet new list. The ones that matter for this course: ASP.NET Core Empty, short name web, the smallest possible web app. Web API, for apps that send and receive JSON. Model View Controller, short name MVC, and Razor Pages, short name webapp: two ways of building web sites whose pages are made by C#.
+Let’s create a web application. In Chapter 4, you created console apps with dotnet new console. The SDK includes many more templates: starting points for different kinds of project. Here’s part of the real list, from dotnet new list. The ones that matter for this course: ASP.NET Core Empty, short name web, the smallest possible web app. Web API, for apps that send and receive JSON. Model View Controller, short name MVC, and Razor Pages, short name webapp: two ways of building web sites whose pages are made by C#.
 
 And Console App, Class Library, and xUnit Test Project, which you know or will meet in Chapter 28. Today we start with the empty one, because it has the least code, so you can see every part clearly.
 
@@ -27,7 +27,7 @@ And here are the five files it created. Just five. A project file, `Program.cs`,
 
 {{code 16/HelloWeb/HelloWeb.csproj 1-9}}
 
-First, the project file. You’ve seen project files since Chapter 1, and this one is almost the same. The one difference is on line 1: the SDK is `Microsoft.NET.Sdk.Web`, instead of plain `Microsoft.NET.Sdk`. That single word, web, gives the project everything ASP.NET Core needs. There’s nothing else to install. Line 4: the target framework is net10.0. Lines 5 and 6 switch on nullable checking and implicit usings, as in your console apps. `ImplicitUsings` is why `Program.cs` needs no using lines at the top.
+First, the project file. You’ve seen project files since Chapter 4, and this one is almost the same. The one difference is on line 1: the SDK is `Microsoft.NET.Sdk.Web`, instead of plain `Microsoft.NET.Sdk`. That single word, web, gives the project everything ASP.NET Core needs. There’s nothing else to install. Line 4: the target framework is net10.0. Lines 5 and 6 switch on nullable checking and implicit usings, as in your console apps. `ImplicitUsings` is why `Program.cs` needs no using lines at the top.
 
 ### Program.cs: the whole application
 
@@ -65,7 +65,7 @@ It listens on that port, receives each request, and hands it to your code. In ol
 
 {{picture 16-025-0 | Where’s Main? Program.cs has no class and no Main: the compiler; Top-level statements writes them for you; The same in Chapter1 your first console apps worked the same way; can still go at the bottom of Program.cs, or in their; classes and records own files; the command-line arguments still exist, as a variable called; args args}}
 
-You may have noticed that `Program.cs` has no class, and no Main method. Where does the program start? This style is called top-level statements. The compiler wraps your lines in a hidden class and Main method, so the first line of the file is where the program starts. Your console apps from Chapter 1 worked exactly the same way. You can still add classes and records at the bottom of the file, as CafeApi does, or better, in their own files as the app grows.
+You may have noticed that `Program.cs` has no class, and no Main method. Where does the program start? This style is called top-level statements. The compiler wraps your lines in a hidden class and Main method, so the first line of the file is where the program starts. Your console apps from Chapter 5 worked exactly the same way. You can still add classes and records at the bottom of the file, as CafeApi does, or better, in their own files as the app grows.
 
 And the command-line arguments are still available, in a variable called args, which is why the first line passes args to create builder.
 

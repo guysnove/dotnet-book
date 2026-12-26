@@ -19,11 +19,15 @@ A picture that may help. Think of a café kitchen. Without dependency injection,
 
 ### Why not just write new InMemoryTaskRepository()?
 
-{{picture 21-047-0 | Why not just write new InMemoryTaskRepository()? One shared object; Every controller would make its own list of tasks. Tasks added in one place would be missing in another. Easy to swap; Chapter 23 replaces the in-memory list with a database: one line in Program.cs, not every; controller. Easy to test; Chapter 28's tests can give the controller a fake repository, or a fake clock.}}
+| Reason | Why it helps |
+| --- | --- |
+| **One shared object** | Every controller would make its own list of tasks. Tasks added in one place would be missing in another. |
+| **Easy to swap** | While the interface stays the same, a new implementation is one line in `Program.cs`. |
+| **Easy to test** | Chapter 28’s tests can give the controller a fake repository, or a fake clock. |
 
-Why go to this trouble? Why not just write new `InMemoryTaskRepository`, inside the controller? Three reasons. First, sharing. If every controller created its own repository, each would have its own list of tasks. A task added through the tasks controller would be missing from the overdue summary. The container gives everyone the same one. Second, swapping. In Chapter 23 the tasks move into a database. With dependency injection, that’s a change to one line in `Program.cs`.
+Why go to this trouble? Why not just write new `InMemoryTaskRepository`, inside the controller? Three reasons. First, sharing. If every controller created its own repository, each would have its own list of tasks. A task added through the tasks controller would be missing from the overdue summary. The container gives everyone the same one. Second, swapping. In Chapter 23 the tasks move into a database. If the interface stays the same, swapping is a change to one line in `Program.cs`. In Chapter 23 we’ll also make the interface asynchronous. That changes the contract, so the classes that use it change a little too.
 
-The controllers don’t change at all. And third, testing. In Chapter 28 a test can give the controller a fake repository, or a fake clock, and check what it does, without a real database, and without waiting for a real date.
+The controllers still won’t need to know any SQL. And third, testing. In Chapter 28 a test can give the controller a fake repository, or a fake clock, and check what it does, without a real database, and without waiting for a real date.
 
 ### Interfaces everywhere? Not quite
 
@@ -49,7 +53,7 @@ The old task repository class is renamed: `InMemoryTaskRepository`, which says h
 
 {{code 21/TaskFlow/Program.cs 11-15}}
 
-And the registration, in `Program.cs`. Line 12: add singleton, with two types: `ITaskRepository`, and `InMemoryTaskRepository`. Read it as: when anyone asks for an `ITaskRepository`, give them the single `InMemoryTaskRepository`. In Chapter 23, the second type will change, and that’s all. Line 15: add singleton, `TimeProvider.System`. `TimeProvider` is a class built into .NET, since version eight, that answers what time is it. `TimeProvider.System` is the real clock. Here, instead of a type, we give the container a ready-made object.
+And the registration, in `Program.cs`. Line 12: add singleton, with two types: `ITaskRepository`, and `InMemoryTaskRepository`. Read it as: when anyone asks for an `ITaskRepository`, give them the single `InMemoryTaskRepository`. In Chapter 23, the second type will change. Line 15: add singleton, `TimeProvider.System`. `TimeProvider` is a class built into .NET, since version eight, that answers what time is it. `TimeProvider.System` is the real clock. Here, instead of a type, we give the container a ready-made object.
 
 ### What the container does for GET /tasks
 

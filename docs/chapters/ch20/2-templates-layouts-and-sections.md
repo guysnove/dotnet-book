@@ -71,7 +71,7 @@ Here’s the result in Chromium. Lemon tart, three euros 75, Saturday seven Nove
 
 {{picture 20-035-0 | What the templates produced. Real output - .NET SDK 10.0.114 - from curl /lab/cakes, the price and date cells; $ # the cells written by the templates; <td><span class="price">€3.75</span>; <td><time datetime="2026-11-07">Saturday 7 November</time>; <td><span class="price">€3.50</span>; <td><time datetime="2026-11-06">Friday 6 November</time>}}
 
-And the HTML: span class price, and time with `datetime="2026-11-07"`. The day names are in English because this app runs with the default culture settings. Showing dates in your visitor’s own language is a topic for Chapter 29. Display templates are found the same way as partials: first in the current controller’s folder, Views `/Lab/Display` Templates, then in `Views/Shared` `/Display` Templates. Change the template, and every date shown with `DisplayFor` changes with it.
+And the HTML: span class price, and time with `datetime="2026-11-07"`. The day names are in English because this app runs with the default culture settings. Showing dates in your visitor’s own language is called localisation, and it’s outside this course. Display templates are found the same way as partials: first in the current controller’s folder, Views `/Lab/Display` Templates, then in `Views/Shared` `/Display` Templates. Change the template, and every date shown with `DisplayFor` changes with it.
 
 ### Display template or tag helper, for formatting?
 

@@ -17,7 +17,7 @@ Curl is great for testing. But the most common client of an API is JavaScript, r
 
 The action, in Tasks Controller, is one line: Http Get quick, return View. The view has a heading, and a sentence explaining what the page does. Html dot `AntiForgeryToken`. You’ve seen it inside forms; here it’s on its own. It writes a hidden input, holding a token for this user, so the JavaScript can read it, and send it in the X CSRF token header. A small form, with a text box and an Add button.
 
-A paragraph for messages, with role status, so screen readers announce changes, as you learned in Chapter 18. And an empty list, with the id quick list, which JavaScript will fill.
+A paragraph for messages, with role status, so screen readers announce changes, as you learned in [Chapter 15](../ch15/5-events-and-timers.md). And an empty list, with the id quick list, which JavaScript will fill.
 
 {{code 26/TaskFlow/Views/Tasks/Quick.cshtml 8-23}}
 
@@ -31,7 +31,7 @@ And the Scripts section, which the layout places at the end of the page, loads `
 
 Now `quick.js`, in `wwwroot/js`. Three constants: the list, the message paragraph, and the token, read from the hidden input, by its name, `__Request` Verification Token. `loadTasks`. An async function, like an async method in C#. Await fetch `/api/tasks`. Fetch is the browser’s built-in way to send a request. With just an address, it’s a GET. It sends the cookie automatically, because the page and the API are on the same site. Then await `response.json`, which turns the JSON text into JavaScript objects.
 
-Then empty the list, and for each task, create a list item. The title goes into a span, with `textContent`. Not `innerHTML`. Text content treats the title as plain text. If someone named a task with HTML or a script tag in it, it would show as text, and never run. That’s the JavaScript version of what Razor does automatically, which you learned in Chapter 18.
+Then empty the list, and for each task, create a list item. The title goes into a span, with `textContent`. Not `innerHTML`. Text content treats the title as plain text. If someone named a task with HTML or a script tag in it, it would show as text, and never run. That’s the JavaScript version of what Razor does automatically, which you learned in [Chapter 17](../ch17/3-views-and-razor.md).
 
 ### CHECKPOINT - PAUSE AND THINK
 

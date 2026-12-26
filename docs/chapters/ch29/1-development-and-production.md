@@ -11,7 +11,7 @@ lesson: 1
 
 {{picture 29-003-0 | A motivating example: “It works on my machine”. Published, started in Production, behind a proxy: every page answers 30/7. Even /health. And the first real user found four sample tasks in their account.}}
 
-Every developer has said it: it works on my machine. Here’s what happened when I took TaskFlow, exactly as it was at the end of the last chapter, all 30 tests passing, and deployed it the way a real server would run it. Behind a proxy, every single page answered three 07, a redirect, including the health check, so a hosting platform would think the app was broken. With that fixed, one user’s failed sign-ins blocked everyone else’s.
+Every developer has said it: it works on my machine. Here’s what happened when I took TaskFlow, exactly as it was at the end of the last chapter, all 30 tests passing, and deployed it the way a real server would run it. Behind a proxy, every single page answered 307, a redirect, including the health check, so a hosting platform would think the app was broken. With that fixed, one user’s failed sign-ins blocked everyone else’s.
 
 And the first real user found four sample tasks in their account: write report, call supplier, and so on. None of this happens in Development. All of it is fixable in a few lines, once you understand why.
 
@@ -95,7 +95,7 @@ And the platform provides HTTPS and the proxy. It sends forwarded headers, so th
 
 {{picture 29-013-0 | Question: A platform's health check calls /health and gets 307. What will the platform probably do? A) Nothing. B) Consider the app unhealthy, and restart or replace it. C) Follow the redirect forever. D) Fix the app.}}
 
-A checkpoint. A platform’s health check calls `/health` and gets three 07. What will it probably do?
+A checkpoint. A platform’s health check calls `/health` and gets 307. What will it probably do?
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

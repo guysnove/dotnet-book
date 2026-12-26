@@ -35,6 +35,18 @@ You visit a page that doesn’t exist: 404 not found. You create a new task and 
 
 </details>
 
+### Exercise 3: put the journey in order
+
+Exercise three. These five steps have been shuffled: drawing the page, sending get slash, connecting, the DNS lookup, and the server sending its response. Put them in the right order.
+
+<details class="answer" markdown="1"><summary>Show the answer</summary>
+
+{{picture 02-049-2 | Exercise 3: put the journey in order. The browser looks up the domain name with DNS; The browser connects (TCP, then TLS); The browser sends GET; The server runs its code and sends 200 OK with HTML; The browser draws the page and requests images and CSS}}
+
+First, the DNS lookup. You can’t connect to a server until you know its address. Second, connect, using TCP, and then TLS for HTTPS. Third, send the request. Fourth, the server runs its code and sends back 200 OK with the HTML. And fifth, the browser draws the page and requests the extra files it needs. If you got these in order, you understand how the web works better than most people who use it every day.
+
+</details>
+
 ### Exercise 4: read this request
 
 {{picture 02-048-0 | Exercise 4: read this request. An HTTP request; POST /api/tasks HTTP/1.1; Host: taskflow.example.com; Content-Type: application/json; Cookie: session=7f3a9c; {"title": "Buy milk", "dueDate": "2026-11-20"} }}
@@ -48,18 +60,6 @@ Exercise four. Read this request, and answer three questions. What does the clie
 {{picture 02-048-2 | Exercise 4: read this request. An HTTP request; POST /api/tasks HTTP/1.1; Host: taskflow.example.com; Content-Type: application/json; Cookie: session=7f3a9c}}
 
 First, the method is post, and the path is `/api/tasks`. So the client wants to create a new task. Second, the host header says the request is for `taskflow.example.com`. Third, the cookie header carries a session token, so the server can look up which logged-in user sent this. And the body, in JSON, says the new task is called buy milk, and is due on the twentieth of November. This is almost exactly the kind of request your own TaskFlow API will receive in Chapter 26.
-
-</details>
-
-### Exercise 3: put the journey in order
-
-Exercise three. These five steps have been shuffled: drawing the page, sending get slash, connecting, the DNS lookup, and the server sending its response. Put them in the right order.
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-{{picture 02-049-2 | Exercise 3: put the journey in order. The browser looks up the domain name with DNS; The browser connects (TCP, then TLS); The browser sends GET; The server runs its code and sends 200 OK with HTML; The browser draws the page and requests images and CSS}}
-
-First, the DNS lookup. You can’t connect to a server until you know its address. Second, connect, using TCP, and then TLS for HTTPS. Third, send the request. Fourth, the server runs its code and sends back 200 OK with the HTML. And fifth, the browser draws the page and requests the extra files it needs. If you got these in order, you understand how the web works better than most people who use it every day.
 
 </details>
 
@@ -91,7 +91,7 @@ Look for search pages, which usually have interesting query strings. You’ll fi
 
 Let’s finish with a real-world case study that uses almost everything from this chapter: logging in to online banking. You type the bank’s address. DNS finds its IP address, a secure connection is made, and your browser checks the bank’s certificate. The lock icon appears. You type your username and password and press log in. The browser sends a post request to `/login`, with your details in the body. Because it’s HTTPS, they’re encrypted on the way.
 
-The bank’s server checks your password against what’s stored in its database. In Chapter 27 you’ll learn that a good system never stores the actual password, only a scrambled fingerprint of it. If it’s correct, the server responds with a 302 redirect, telling the browser to go to your accounts page. It also sets a cookie, a small token that identifies your logged-in session. The browser follows the redirect and sends get `/accounts`, automatically including the cookie, so the server knows it’s you.
+The bank’s server checks your password against what’s stored in its database. In Chapter 25 you’ll learn that a good system never stores the actual password, only a scrambled fingerprint of it. If it’s correct, the server responds with a 302 redirect, telling the browser to go to your accounts page. It also sets a cookie, a small token that identifies your logged-in session. The browser follows the redirect and sends get `/accounts`, automatically including the cookie, so the server knows it’s you.
 
 And the server responds 200 OK with a page showing your balances. Domain names, DNS, HTTPS, methods, status codes, headers, and cookies, all in a few seconds. In Chapter 25, you’ll build this exact flow for TaskFlow.
 
@@ -103,7 +103,7 @@ And the server responds 200 OK with a page showing your balances. Domain names, 
 
 Let’s review some common mistakes. Thinking the internet and the web are the same. The internet is the network. The web is one service that runs on it. Thinking that HTTPS means a website is safe. It means your connection is private, and that you reached the real owner of that domain. A scam site can use HTTPS too. Mixing up 401 and 403. 401: log in first. 403: you’re logged in, but not allowed. Thinking that localhost is on the internet.
 
-When you send a friend a link to localhost, it points at their computer, not yours. To share your app, you need to deploy it to a real server, which we’ll do in Chapter 29. And designing a get request that changes data. Get should only read. Use post, put, or delete to change things.
+When you send a friend a link to localhost, it points at their computer, not yours. To share your app, you need to deploy it to a real server. Chapter 29 shows how. And designing a get request that changes data. Get should only read. Use post, put, or delete to change things.
 
 ## New words {: data-t="3914" }
 

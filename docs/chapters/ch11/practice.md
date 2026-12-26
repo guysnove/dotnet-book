@@ -33,6 +33,10 @@ Home, Events and Contact pages for an invented club. They share a header, nav an
 ## Debugging hunt — FixMe (solution: `FixMeFixed`; halfway step: `FixMeStep2`)
 `FixMe/index.html` has three mistakes. Find them by reading the page first, then validate it. Fix the first error, and validate again.
 
+## Explore — describe a picture of code
+Some lessons in this book show a picture of a program running. Choose one, and cover it with your hand. Read only its text description: right-click the picture, choose Inspect, and look at the `alt` attribute. Would you understand the lesson without seeing the picture? Then write a better description in one or two sentences. Say what the reader should learn from the picture, and don’t copy every character.
+
+
 ## Answers
 
 All solution pages are in `code/`. Every screenshot in the lessons was taken by opening these files in Chromium (headless Playwright). Every validator result came from html-validate 9.7.1 with its `recommended` rules, and every C# tool output from actually running the tool (.NET SDK 10.0.114).

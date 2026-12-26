@@ -20,6 +20,8 @@ Now, the case study. Sunny Café’s owner has given you a list of rules for the
 
 That decides the structure. If we wrote two separate if statements, a member with a big order would get both discounts. Using if, else if means only the first matching discount applies. So the order of the rules is a business decision: the loyalty discount wins. And totals of 15 euros or more get a free cookie. Notice how much easier it is to write code from a clear list like this. In real projects, a list of rules like this is called the requirements, and they’re worth getting right before writing any code.
 
+Before you read any code, write your own tests on paper. For each rule, choose a value just below the limit, one exactly on it, and one just above it. For the free cookie, that is 14.99, 15.00 and 15.01. Write down the answer you expect.
+
 ### A decision table: every combination
 
 | Loyalty card? | Subtotal over EUR 20? | Discount | Which rule |
