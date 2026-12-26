@@ -20,3 +20,92 @@ ch7-till:
   - {question: "1 coffee, 0 cakes, with a card (`y`)", options: ["2.20, no cookie", "1.98, no cookie", "1.20, no cookie"], right: 1, why: "10% of 2.20 is 0.22, so the total is 1.98. That is below 15."}
   - {question: "5 coffees, 3 cakes, without a card (`n`)", options: ["22.25, free cookie", "20.02, free cookie", "21.25, free cookie"], right: 2, why: "11.00 + 11.25 is 22.25. That is over 20, so 1.00 comes off. The total is over 15, so there is a cookie."}
   - {question: "4 coffees, 0 cakes, with a card (a capital `Y`)", options: ["7.92, no cookie", "8.80, no cookie", "7.80, no cookie"], right: 0, why: "10% of 8.80 is 0.88. The capital Y counts, because the code turns the answer into small letters."}
+
+ch6-types:
+  - {question: "The number of tasks in a list", options: ["`int`", "`decimal`", "`double`", "`bool`", "`string`"], right: 0, why: "A whole number, and never a huge one."}
+  - {question: "A product’s price", options: ["`int`", "`decimal`", "`double`", "`bool`", "`string`"], right: 1, why: "Money must be exact."}
+  - {question: "Today’s temperature", options: ["`int`", "`decimal`", "`double`", "`bool`", "`string`"], right: 2, why: "It has decimals, and tiny errors don’t matter."}
+  - {question: "Whether a user is logged in", options: ["`int`", "`decimal`", "`double`", "`bool`", "`string`"], right: 3, why: "There are only two possible answers."}
+  - {question: "A user’s email address", options: ["`int`", "`decimal`", "`double`", "`bool`", "`string`"], right: 4, why: "It is text."}
+  - {question: "A phone number", options: ["`int`", "`decimal`", "`double`", "`bool`", "`string`"], right: 4, why: "You never calculate with it, and it may start with 0 or +."}
+ch6-halfway:
+  - {question: "Which line is wrong?", code: "int n = 5;\nn = 6;\nint n = 7;", options: ["The first", "The second", "The third"], right: 2, why: "`n` is declared twice. The second line is fine, because it only gives a new value."}
+  - {question: "What types are the literals `4.0` and `4.0m`?", options: ["Both are double", "double and decimal", "decimal and double"], right: 1, why: "The m makes it a decimal."}
+  - {question: "With ints, what are `20 / 6` and `20 % 6`?", options: ["3 and 2", "3.33 and 2", "2 and 3"], right: 0, why: "Three sixes are 18, so 2 is left."}
+  - {question: "`x` is 3. After `x *= 2;` and `x++;`, what is `x`?", options: ["6", "7", "8"], right: 1, why: "3 × 2 is 6, and one more is 7."}
+ch6-predict:
+  - {question: "`Console.WriteLine(a / b);`", options: ["2", "2.5", "3"], right: 0, why: "Both are ints, so the decimals are thrown away."}
+  - {question: "`Console.WriteLine(a / (double)b);`", options: ["2", "2.5", "3"], right: 1, why: "One side is a double now, so the answer has decimals."}
+  - {question: "`Console.WriteLine(a + b * 2);`", options: ["28", "18", "24"], right: 1, why: "Multiplication goes first: 10 + 8."}
+  - {question: "`Console.WriteLine(\"a\" + a + b);`", options: ["a14", "a104", "10104"], right: 1, why: "After a text, `+` joins. So 10 and 4 are written side by side."}
+  - {question: "`Console.WriteLine(a > b && b > 5);`", options: ["True", "False"], right: 1, why: "`b > 5` is false, and and needs both sides."}
+ch6-var:
+  - {question: "`var a = 10 / 4;`", options: ["int", "double", "decimal"], right: 0, why: "Both numbers are ints, so the result is the int 2."}
+  - {question: "`var b = 10 / 4.0;`", options: ["int", "double", "decimal"], right: 1, why: "4.0 is a double."}
+  - {question: "`var c = 'x';`", options: ["string", "char"], right: 1, why: "Single quotes make one character."}
+  - {question: "`var e = 2.5m * 2;`", options: ["double", "int", "decimal"], right: 2, why: "The m makes 2.5 a decimal."}
+  - {question: "`var f = 3 > 2;`", options: ["bool", "int", "string"], right: 0, why: "A comparison is true or false."}
+ch5-predict:
+  - {question: "What does the program print on its first line?", options: ["A", "AB", "A B"], right: 1, why: "`Write` stays on the same line, so B comes directly after A."}
+  - {question: "How is `\"C\\nD\"` printed?", options: ["C\\nD", "CnD", "C and D on two lines"], right: 2, why: "`\\n` is a new line."}
+  - {question: "How is `@\"G\\nH\"` printed?", options: ["G\\nH", "G and H on two lines", "GnH"], right: 0, why: "The @ makes a verbatim string, so the backslash is just a backslash."}
+ch5-reading:
+  - {question: "What does line 5 print?", options: ["From porto, with love", "From PORTO, with love", "From {city.ToUpper()}, with love"], right: 1, why: "`ToUpper()` gives the text in capital letters."}
+  - {question: "Does the program print “Done!”?", options: ["Yes", "No"], right: 1, why: "That line is a comment, so the computer ignores it."}
+  - {question: "What does the last line print?", options: ["8", "35", "3 5"], right: 1, why: "Tea has 3 letters and porto has 5. The two numbers are printed side by side."}
+ch8-iterations:
+  - {question: "`for (int i = 0; i < 10; i++)`", options: ["9 times", "10 times", "11 times"], right: 1, why: "0 to 9 is ten numbers."}
+  - {question: "`for (int i = 1; i <= 10; i++)`", options: ["9 times", "10 times", "11 times"], right: 1, why: "1 to 10, and 10 itself counts."}
+  - {question: "`for (int i = 0; i <= 10; i += 2)`", options: ["5 times", "6 times", "10 times"], right: 1, why: "0, 2, 4, 6, 8 and 10. Both ends count."}
+  - {question: "`for (int i = 10; i > 0; i--)`", options: ["9 times", "10 times", "It never ends"], right: 1, why: "10 down to 1."}
+  - {question: "`for (int i = 5; i < 5; i++)`", options: ["0 times", "1 time", "5 times"], right: 0, why: "The condition is false from the start."}
+ch8-halfway:
+  - {question: "`int n = 0; while (n < 3) { n++; }` What is `n` afterwards?", options: ["2", "3", "4"], right: 1, why: "The loop stops as soon as n reaches 3."}
+  - {question: "Which loop may run its body zero times?", options: ["Only while", "Only do-while", "Both"], right: 0, why: "while checks first. do-while always runs at least once."}
+  - {question: "What are the three parts of a for loop’s first line?", options: ["Start, condition, step", "Condition, body, step", "Start, body, end"], right: 0, why: "They are separated by semicolons."}
+  - {question: "What does `for (int i = 2; i <= 10; i += 2)` print?", options: ["2 4 6 8", "2 4 6 8 10", "2 3 4 5 6 7 8 9 10"], right: 1, why: "The even numbers up to and including 10."}
+ch8-choose:
+  - {question: "Print every task title in a list", options: ["for", "foreach", "while", "do-while"], right: 1, why: "You want every item."}
+  - {question: "Print the numbers from 10 down to 1", options: ["for", "foreach", "while", "do-while"], right: 0, why: "You know exactly where it starts and stops."}
+  - {question: "Keep reading lines until the user types “quit”", options: ["for", "foreach", "while", "do-while"], right: 2, why: "You don’t know how many lines there will be."}
+  - {question: "Show a menu, then repeat until 0 is chosen", options: ["for", "foreach", "while", "do-while"], right: 3, why: "The menu must be shown at least once."}
+  - {question: "Find the position of the cheapest product", options: ["for", "foreach", "while", "do-while"], right: 0, why: "You need the position, and foreach doesn’t give you that."}
+ch8-trace:
+  - {question: "`int x = 1; int steps = 0; while (x < 20) { x *= 2; steps++; }` What are `x` and `steps` at the end?", options: ["16 and 4", "32 and 5", "20 and 5"], right: 1, why: "1, 2, 4, 8, 16, 32. At 16 the condition is still true, so it doubles once more."}
+  - {question: "What does `for (int i = 10; i > 0; i -= 3)` count?", options: ["10 7 4 1", "10 7 4", "10 7 4 1 -2"], right: 0, why: "After 1 comes -2, and that is not greater than 0."}
+  - {question: "What does `for (int i = 1; i <= 1000; i *= 10)` count?", options: ["1 10 100", "1 10 100 1000", "1 11 21 31 …"], right: 1, why: "1000 itself is still allowed."}
+  - {question: "The outer loop runs `i` from 1 to 3. The inner loop prints `j` from 1 to `i`. What is printed?", options: ["1 12 123", "123 123 123", "1 2 3"], right: 0, why: "The inner loop becomes one step longer each time."}
+ch9-names:
+  - {question: "`DoStuff()` prints the day’s report", options: ["`Report2()`", "`PrintDailyReport()`", "`printer()`"], right: 1, why: "It is a verb, and it says what is printed."}
+  - {question: "`Calc2(a, b)` multiplies a quantity and a price", options: ["`LineTotal(quantity, price)`", "`Calculate(x, y)`", "`Calc(a, b)`"], right: 0, why: "Now the method and both parameters say what they are."}
+  - {question: "`Check(n)` answers whether a table number is allowed", options: ["`CheckNumber(n)`", "`IsValidTable(n)`", "`Table(n)`"], right: 1, why: "A name that starts with Is tells you that the answer is true or false."}
+  - {question: "`data()` reads the orders", options: ["`Data()`", "`orders()`", "`ReadOrders()`"], right: 2, why: "A method needs a verb and a capital letter."}
+ch9-headers:
+  - {question: "Print a welcome for a customer’s name", options: ["`static void PrintWelcome(string name)`", "`static string PrintWelcome()`", "`static void PrintWelcome(int name)`"], right: 0, why: "It prints, so it returns nothing. It needs the name, which is text."}
+  - {question: "Calculate the area of a rectangle", options: ["`static void Area(double width, double height)`", "`static double Area(double width, double height)`", "`static double Area(double size)`"], right: 1, why: "It gives back a number, and it needs two sides."}
+  - {question: "Say whether a number is positive", options: ["`static int IsPositive(int n)`", "`static bool IsPositive(int n)`", "`static void IsPositive(int n)`"], right: 1, why: "The answer is yes or no, so bool."}
+  - {question: "Turn a price into a label like “EUR 2.20”", options: ["`static decimal FormatPrice(string price)`", "`static string FormatPrice(decimal price)`", "`static void FormatPrice(decimal price)`"], right: 1, why: "A decimal goes in, and a text comes out."}
+ch9-halfway1:
+  - {question: "In `Square(5)`, what is the 5?", options: ["A parameter", "An argument"], right: 1, why: "The argument is the value in the call. The parameter is the variable in the method’s header."}
+  - {question: "What must the body of `static int Square(int n)` contain?", options: ["A return with an int, on every path", "A Console.WriteLine", "Nothing special"], right: 0, why: "The header promises an int."}
+  - {question: "What does `return` do, besides giving back a value?", options: ["It prints the value", "It leaves the method at once", "It starts the method again"], right: 1, why: "Nothing after it runs."}
+  - {question: "Which line is the short form of `static int Square(int n) { return n * n; }`?", options: ["`static int Square(int n) => n * n;`", "`static int Square(int n) = n * n;`", "`static Square(n) => n * n;`"], right: 0, why: "This is called an expression-bodied method."}
+ch9-halfway2:
+  - {question: "`int[] a = new int[3];` What is `a[2]`?", options: ["0", "null", "It crashes"], right: 0, why: "A new int array is filled with zeros, and position 2 is the last one."}
+  - {question: "A list has 5 items. What is `list.Count` after `list.RemoveAt(0)`?", options: ["5", "4", "0"], right: 1, why: "One item is gone, and the others move up."}
+  - {question: "Why can’t you call `Add` on an array?", options: ["An array has a fixed size", "Arrays hold only numbers", "You can, but it is slow"], right: 0, why: "Use a list if you need to add items."}
+  - {question: "What does `list.IndexOf(\"tea\")` return when tea isn’t there?", options: ["0", "-1", "null"], right: 1, why: "Position 0 is a real position, so -1 means not found."}
+ch9-collections:
+  - {question: "The 12 month names", options: ["`string[]`", "`List<string>`", "`Dictionary<string, string>`"], right: 0, why: "The number is fixed and known."}
+  - {question: "Every message in a chat, as it arrives", options: ["`string[]`", "`List<string>`", "`Dictionary<string, string>`"], right: 1, why: "It keeps growing."}
+  - {question: "Each country code’s country name (PT is Portugal)", options: ["`string[]`", "`List<string>`", "`Dictionary<string, string>`"], right: 2, why: "You look up a value by its key."}
+  - {question: "How many times each product was sold", options: ["`List<int>`", "`Dictionary<string, int>`", "`Dictionary<int, string>`"], right: 1, why: "The product name is the key, and the count is the value."}
+  - {question: "Each student’s list of scores", options: ["`List<int>`", "`Dictionary<string, int>`", "`Dictionary<string, List<int>>`"], right: 2, why: "Every name has a whole list of values."}
+ch9-trace:
+  - {question: "`q` starts as Ana, Ben. Then `q.Add(\"Carla\"); q.Insert(1, \"Dave\"); q.Remove(\"Ana\"); q.Add(\"Ben\");` What is in the list?", options: ["Dave, Ben, Carla, Ben", "Ben, Dave, Carla, Ben", "Dave, Ben, Carla"], right: 0, why: "Dave goes to position 1, then Ana leaves the front, and a list may hold Ben twice."}
+  - {question: "And what is `q.IndexOf(\"Ben\")` now?", options: ["0", "1", "3"], right: 1, why: "IndexOf gives the first Ben."}
+  - {question: "With the numbers 5, 12, 3, 8, 12: what is `Where(x => x > 4).Count()`?", options: ["3", "4", "5"], right: 1, why: "5, 12, 8 and 12 are greater than 4."}
+  - {question: "And `Distinct()`?", options: ["5, 12, 3, 8", "3, 5, 8, 12", "5, 3, 8"], right: 0, why: "Each value stays once, in the original order."}
+  - {question: "And `Select(x => x * 10).Max()`?", options: ["12", "120", "400"], right: 1, why: "Every number is multiplied first, and then the biggest is taken."}
+ch10-bug:
+  - {question: "Why could the CafeClassesBug bug only be inside `OrderLine`?", options: ["Because OrderLine is the smallest file", "Because Quantity has a private set, so only OrderLine’s code can change it", "Because the debugger only works in OrderLine", "Because records can’t have bugs"], right: 1, why: "Encapsulation limits where a value can change, and so where a bug can be."}

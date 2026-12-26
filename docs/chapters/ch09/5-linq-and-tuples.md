@@ -19,7 +19,7 @@ And ToList turns the result into a new list. OrderByDescending sorts, biggest fi
 
 {{output 09/LinqBasics}}
 
-The real output. Five orders, 66 25 in total, an average of 13 25. Biggest 24 45, smallest 3.75. The orders over ten, in their original order. All orders, biggest first. Yes, there’s one over 20. The first over 15 is 24 45, because it comes before 17 40 in the list. And the labels. LINQ is one of C#’s best features, and it’s everywhere in ASP.NET Core applications. In Chapter 23, you’ll write almost exactly these lines to query a database: where the task is overdue, order by due date. Entity Framework will turn them into SQL for you. So the time you spend getting comfortable with LINQ now will pay off many times.
+The real output. Five orders, 66.25 in total, an average of 13.25. Biggest 24.45, smallest 3.75. The orders over ten, in their original order. All orders, biggest first. Yes, there’s one over 20. The first over 15 is 24.45, because it comes before 17.40 in the list. And the labels. LINQ is one of C#’s best features, and it’s everywhere in ASP.NET Core applications. In Chapter 23, you’ll write almost exactly these lines to query a database: where the task is overdue, order by due date. Entity Framework will turn them into SQL for you. So the time you spend getting comfortable with LINQ now will pay off many times.
 
 ### Chaining LINQ: filter, sort, transform
 
@@ -33,7 +33,11 @@ The real output: four items under three euros, cheapest first. Two items start w
 
 ### Reading a lambda
 
-{{picture 09-099-0 | Reading a lambda. The lambda; a tiny method with no name 10 m.Price; et !t.Done t.Due < today; Read it as... "given an x, work out..."; given an order o: is more than 10? given menu item m: its price; given task t: not done, and due before today?}}
+| The lambda: a tiny method with no name | Read it as “given an x, work out …” |
+| --- | --- |
+| `o => o > 10` | given an order o: is o more than 10? |
+| `m => m.Price` | given a menu item m: its price |
+| `t => !t.Done && t.Due < today` | given a task t: not done, and due before today? |
 
 Lambdas are the part of LINQ that looks strangest at first, so let’s practise reading them. A lambda has a parameter name on the left of the arrow, and an expression on the right. The name is usually a single letter, chosen to remind you what each item is: o for order, m for menu item, t for task. Read each one as: given an x, work out this. Given an order o: is o more than ten? Given a menu item m: its price. Given a task t: is it not done, and due before today? Where needs a lambda that answers true or false. OrderBy needs one that gives a value to sort by.
 
@@ -51,7 +55,16 @@ The real output: the two priority one tasks first, the earlier due date first. T
 
 ### A LINQ cheat sheet
 
-{{picture 09-102-0 | A LINQ cheat sheet. Method Gives you Example; Where Only the matching items orders.Where(o > 10); Select Each item transformed orders.Select(o > 2); OrderBy ThenBy Items sorted (...Descending for reverse) tasks.OrderBy(t > t.Due); First FirstOrDefault The first match (or a default) names.FirstOrDefault(n > n.StartsWith("A")) Any All true or false orders.Any(o > > 20); A Mi single number orders.Sum(); Distinct Duplicates removed parts.Distinct(); ToList A new List from the result}}
+| Method | Gives you | Example |
+| --- | --- | --- |
+| Where | Only the matching items | `orders.Where(o => o > 10)` |
+| Select | Each item transformed | `orders.Select(o => o * 2)` |
+| OrderBy / ThenBy | Items sorted (…Descending for reverse) | `tasks.OrderBy(t => t.Due)` |
+| First / FirstOrDefault | The first match (or a default) | `names.FirstOrDefault(n => n.StartsWith("A"))` |
+| Any / All | true or false | `orders.Any(o => o > 20)` |
+| Count / Sum / Average / Min / Max | A single number | `orders.Sum()` |
+| Distinct | Duplicates removed | `parts.Distinct()` |
+| ToList | A new List from the result | `….ToList()` |
 
 {{code 09/PredictLinq/Program.cs 1-6}}
 

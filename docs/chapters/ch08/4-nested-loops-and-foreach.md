@@ -109,7 +109,7 @@ The body is exactly the two lines from Chapter 6, written once instead of five t
 
 {{picture 08-062-0 | ChangeMakerLoop, running. Text in a terminal window. The text of the lesson describes it.}}
 
-The real run, with 388: one of every coin, which adds up to exactly 388. 200 plus 100 50 20 ten, five, two, and one. Compare the two versions. Chapter 6 needed two lines per coin, so ten lines for five coins. This version needs the same code for any number of coins. To support a new coin, you add one number to the array. That’s what loops give you: write it once, run it as many times as you need. This idea, don’t repeat yourself, is one of the most important principles in programming.
+The real run, with 388: one of every coin, which adds up to exactly 388. 200 plus 100, 50, 20, ten, five, two, and one. Compare the two versions. Chapter 6 needed two lines per coin, so ten lines for five coins. This version needs the same code for any number of coins. To support a new coin, you add one number to the array. That’s what loops give you: write it once, run it as many times as you need. This idea, don’t repeat yourself, is one of the most important principles in programming.
 
 ### Building a string in a loop: a progress bar
 
@@ -125,9 +125,15 @@ Notice the percentage is calculated as done times a hundred, divided by total, w
 
 ### Exercise 3: sum and average
 
-{{picture 08-064-0 | Exercise 3: sum and average. Create; Loop; Stop; Accumulate; Report; A console app called SumAverage; Keep asking for numbers: "Number 1 (Enter to finish): An empty line ends the loop (break); Valid numbers: add to sum, count++. Invalid: a message, and don't count it; Count, sum and average — or "No numbers entered"}}
+1. **Create** a console app called SumAverage.
+2. **Loop:** keep asking for numbers: `"Number 1 (Enter to finish): "`.
+3. **Stop:** an empty line ends the loop (`break`).
+4. **Accumulate:** valid numbers: add to sum, `count++`. Invalid: a message, and don’t count it.
+5. **Report** the count, sum and average, or “No numbers entered”.
 
 Guided exercise three combines input loops and accumulators. Create a console app called SumAverage. Keep asking for numbers. Make the question show which number it is: number one, number two, and so on. Your count accumulator can help with that. An empty line ends the loop. Valid numbers are added to the sum, and counted. Invalid ones get a message, and aren’t counted. Allow decimals, with double. At the end, print the count, the sum, and the average, or a message if no numbers were entered.
+
+[Write it here and check it](practice.md#sum-average){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -149,9 +155,15 @@ The real run. Four, eight, then x, which is ignored, and notice the next questio
 
 ### Exercise 4: a times-table quiz
 
-{{picture 08-068-0 | Exercise 4: a times-table quiz. Loop A for loop over 5 questions; Make a question Use the loop counter:a=q+2,b=q*2+1; Inner loop Keep asking until the answer is a number; Mark it Correct: score++. Wrong: show the right answer; Result "You scored 2 out of 5."}}
+1. **Loop:** a for loop over 5 questions.
+2. **Make a question:** use the loop counter: `a = q + 2`, `b = q * 2 + 1`.
+3. **Inner loop:** keep asking until the answer is a number.
+4. **Mark it:** correct: `score++`. Wrong: show the right answer.
+5. **Result:** “You scored 2 out of 5.”
 
 Here’s a fourth guided exercise, combining a for loop, an inner validation loop, a decision, and an accumulator: a small times-table quiz. Use a for loop over five questions. Make each question from the loop counter, so they’re different each time but always the same from run to run. `a=q` plus two, and `b=q` times two plus one. Inside, use a while loop to keep asking until the answer is a number. If the answer is right, add one to the score. If not, show the correct answer. At the end, print the score.
+
+[Write it here and check it](practice.md#quiz-loop){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

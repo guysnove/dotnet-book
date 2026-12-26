@@ -29,7 +29,9 @@ That way, when something breaks, you know it was the last small thing you change
 
 ### A program is a list of instructions
 
-{{picture 05-004-0 | A program is a list of instructions. A program is a list of instructions, written for a computer, in a language it can be translated into. Each instruction is called a statement. The computer runs them in order, top to bottom.}}
+> A program is a list of instructions, written for a computer, in a language it can be translated into.
+>
+> Each instruction is called a statement. The computer runs them in order, top to bottom.
 
 Let’s start with the basics. What actually is a program? A program is a list of instructions for a computer. Like a recipe is a list of instructions for a cook. But a cook can deal with vague instructions, like, add a pinch of salt. A computer can’t. Every instruction must be exact, and written in a language with strict rules. That language, for us, is C#. In C#, each instruction is called a statement.
 
@@ -57,7 +59,14 @@ You can delete it, and the program works exactly the same. The second line is th
 
 ### Taking one statement apart
 
-{{picture 05-007-0 | Taking one statement apart. Console; The console: the text window your program runs in. It's a class, a bundle of; ready-made code from .NET. "Hello, World!"; Text in double quotes is a; string. The quotes mark; where the text starts and ends. .WriteLine; The dot means "inside". WriteLine is a method of; Console: an action it can do. It writes a line of text. The semicolon ends the statement, like a full stop ends a sentence. Brackets hold what you give the method to work with. This is called an argument. Together … The picture shows more.}}
+| Piece | What it means |
+| --- | --- |
+| `Console` | The console: the text window your program runs in. It’s a class, a bundle of ready-made code from .NET. |
+| `.WriteLine` | The dot means “inside”. WriteLine is a method of Console: an action it can do. It writes a line of text. |
+| `( … )` | Brackets hold what you give the method to work with. This is called an argument. |
+| `"Hello, World!"` | Text in double quotes is a string. The quotes mark where the text starts and ends. |
+| `;` | The semicolon ends the statement, like a full stop ends a sentence. |
+| **Together** | “Console, please write this line: Hello, World!” |
 
 Let’s take that one statement apart. It has five pieces, and once you understand them, you’ll be able to read a huge amount of C#. Console. The console is the text window your program runs in. In the code, Console is a class. A class is a bundle of ready-made code. This one comes free with .NET, and it knows how to work with the console window. You’ll write your own classes in Chapter 10. `.WriteLine`.
 
@@ -79,7 +88,14 @@ So why bother writing it neatly? Because code is read by humans far more often t
 
 ### New words so far
 
-{{picture 05-009-0 | New words so far. Word; Statement; Comment; class; Method; Argument; String; Meaning; One complete instruction, ending with; A note for humans; the computer ignores it A bundle of ready-made code; An action a class can do; What you give a method, inside; A piece of text, in double quotes; In our program; Console.WriteLine("Hello, World!"); See https://aka.ms/... Console; WriteLine; "Hello, World!"; "Hello, World!"}}
+| Word | Meaning | In our program |
+| --- | --- | --- |
+| Statement | One complete instruction, ending with `;` | `Console.WriteLine("Hello, World!");` |
+| Comment | A note for humans; the computer ignores it | `// See https://aka.ms/…` |
+| Class | A bundle of ready-made code | `Console` |
+| Method | An action a class can do | `WriteLine` |
+| Argument | What you give a method, inside `( )` | `"Hello, World!"` |
+| String | A piece of text, in double quotes | `"Hello, World!"` |
 
 Here are the new words from that single line, in one place. It’s worth pausing on this table, because these words will come up in every chapter from now on. A statement: one complete instruction, ending with a semicolon. A comment: a note for humans, which the computer ignores. A class: a bundle of ready-made code. Console is one. A method: an action that a class can do. WriteLine is one. An argument: what you give a method to work with, inside the brackets.
 
@@ -109,7 +125,11 @@ Remember from Chapter 4 that the bin folder is created by the build, so you neve
 
 ### VS Code spots mistakes as you type
 
-{{picture 05-012-0 | VS Code spots mistakes as you type. A wavy red line under code means an error, before you even; Red squiggle build; Hover Rest the mouse on the squiggle to read the error message; View > Problems lists every error and warning; click one to; Problems panel jump to it; Yellow green squiggle A warning, or a suggestion to improve the code; IntelliSense Type Console. and a list of what's available pops up}}
+1. **Red squiggle:** a wavy red line under code means an error, before you even build.
+2. **Hover:** rest the mouse on the squiggle to read the error message.
+3. **Problems panel:** View, then Problems, lists every error and warning. Click one to jump to it.
+4. **Yellow or green squiggle:** a warning, or a suggestion to improve the code.
+5. **IntelliSense:** type `Console.` and a list of what’s available pops up.
 
 You don’t have to wait for dotnet build to find mistakes. With the C# Dev Kit you installed in Chapter 4, VS Code checks your code as you type, using the same compiler behind the scenes. A wavy red line under some code means there’s an error there. You’ll see it within a second or two of making the mistake. Rest your mouse on the squiggle, and a small box shows the error message, the same message dotnet build would print.
 

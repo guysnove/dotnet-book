@@ -79,7 +79,16 @@ The real output. CheckQuantity throws. The exception leaves CheckQuantity immedi
 
 ### Exceptions you’ll meet most often
 
-{{picture 10-121-0 | Exceptions you’ll meet most often. ArgumentException A method was given a bad value ArgumentNullException ...given null where it needs an object ArgumentOutOfRangeException ...given a number outside the allowed range InvalidOperationException Not allowed right now, in this object's state NullReferenceException Used an object through a null reference KeyNotFoundException A dictionary Key isn't there; FormatException Text couldn't be parsed, e.g. int.Parse("Zero"); IndexOutOfRangeException An array index outside 0 to Length - 1}}
+| Exception | Usually means |
+| --- | --- |
+| `ArgumentException` | A method was given a bad value |
+| `ArgumentNullException` | …given null where it needs an object |
+| `ArgumentOutOfRangeException` | …given a number outside the allowed range |
+| `InvalidOperationException` | Not allowed right now, in this object’s state |
+| `NullReferenceException` | Used an object through a null reference |
+| `KeyNotFoundException` | A dictionary key isn’t there |
+| `FormatException` | Text couldn’t be parsed, e.g. `int.Parse("zero")` |
+| `IndexOutOfRangeException` | An array index outside 0 to Length - 1 |
 
 Here are the exceptions you’ll meet most often. When you throw one yourself, pick the type that best matches the problem. ArgumentException: a method was given a bad value. ArgumentNullException: a method was given null, where it needs a real object. ArgumentOutOfRangeException: a number outside the allowed range, like a quantity of zero. InvalidOperationException: the action isn’t allowed in the object’s current state, like withdrawing more than the balance. NullReferenceException: you used an object through a null reference.
 
@@ -87,7 +96,12 @@ You never throw this one yourself. It always means a bug to fix. KeyNotFoundExce
 
 ### Prevent it, or catch it?
 
-{{picture 10-122-0 | Prevent it, or catch it? Prevent; check first; int.TryParse(text, out int n); dictionary.TryGetValue(key, out v); if (list.Count >; Normal, expected situations; Catch; try and catch; file was deleted while you read it The network or database is down throws, and you can recover; Rare situations you can't check for}}
+| Prevent: check first | Catch: try and catch |
+| --- | --- |
+| `int.TryParse(text, out int n)` | A file was deleted while you read it |
+| `dictionary.TryGetValue(key, out v)` | The network or database is down |
+| `if (list.Count > 0) …` | A library throws, and you can recover |
+| Normal, expected situations | Rare situations you can’t check for |
 
 One last guideline about exceptions: should you prevent a problem, or catch it? If you can check in advance, check. TryParse, TryGetValue, and checking a count are clearer and faster than catching exceptions. A user typing a word instead of a number is completely normal, so handle it as normal. Catch exceptions for situations you can’t check in advance: a file deleted while you’re reading it, or a database that’s down. These are exceptional, which is where the name comes from.
 

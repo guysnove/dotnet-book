@@ -27,7 +27,14 @@ And 130 minutes: exactly 120 charged, two hours, three euros. Notice how the tes
 
 ### Comparison operators: questions with true/false answers
 
-{{picture 06-069-0 | Comparison operators: questions with true/false answers. Operator Asks; Equal to? iT; Not equal to? Less than? Greater than? Less greater than or equal to? Example Result 17 17 true 17 17 false 12.5 < 20 true 17 18 false; = puts a value in a box. asks whether two values are equal. Mixing them up is a classic mistake.}}
+| Operator | Asks | Example | Result |
+| --- | --- | --- | --- |
+| `==` | Equal to? | `17 == 17` | true |
+| `!=` | Not equal to? | `17 != 17` | false |
+| `<` and `>` | Less than? Greater than? | `12.5 < 20` | true |
+| `<=` and `>=` | Less / greater than or equal to? | `17 >= 18` | false |
+
+`=` puts a value in a box. `==` asks whether two values are equal. Mixing them up is a classic mistake.
 
 Now, bool values. Where do true and false come from? Mostly from comparisons. A comparison operator asks a question about two values, and the answer is a bool. Two equals signs ask: are these equal? `17 == 17` is true. `!=` asks: are these different? 17 is not different from 17 so that’s false. Less than, and greater than, work as in maths. 12.5 is less than 20: true. And less than or equal, greater than or equal. 17 is not greater than or equal to 18: false. Be very careful with the equals sign.
 
@@ -87,7 +94,7 @@ It multiplies by 100 for you. Line 12 shows alignment. A comma and a number afte
 
 {{picture 06-076-0 | Formatting, running. Terminal. $ dotnet run; 3.5; 3.50; 0.6666666666666666; 0.667; 1,234,567; 23.7 %; [Tea ][ 3.50]; Max: 9, Sqrt: 4, Pow: 1024}}
 
-Here’s the real output. The price on its own: 3.5. With F two: 3.50, which is how prices should look. The ratio on its own: 0.6, six, six, and so on, 16 digits. With F three: zero point 667. Notice that formatting rounds, it doesn’t cut. And the visitors: 1 million, 234,000, 567, with commas, much easier to read. The percentage: 23.7%. In the alignment line, the square brackets show the edges of each space. Tea is on the left of its eight characters, and 3.50 is on the right of its eight. That’s how the case study lines up its columns.
+Here’s the real output. The price on its own: 3.5. With F two: 3.50, which is how prices should look. The ratio on its own: 0.6, six, six, and so on, 16 digits. With F three: 0.667. Notice that formatting rounds, it doesn’t cut. And the visitors: 1 million, 234,000, 567, with commas, much easier to read. The percentage: 23.7%. In the alignment line, the square brackets show the edges of each space. Tea is on the left of its eight characters, and 3.50 is on the right of its eight. That’s how the case study lines up its columns.
 
 And the Math methods: nine, four, and 1,024. One reminder about region settings. This computer uses a dot for decimals and a comma for thousands. On a computer set to Portuguese or German, the same program prints three comma five zero, and uses dots or spaces between thousands. The percentage might also look slightly different. That’s not a bug, it’s the program respecting the user’s language. There’s also a C format, for currency, which shows your region’s currency symbol. Because it changes from computer to computer, this course writes the currency explicitly instead.
 
@@ -105,7 +112,14 @@ The real output shows the dates, that the fourteenth of November 2026 is a Satur
 
 ### Looking ahead: the types inside a TaskFlow task
 
-{{picture 06-079-0 | Looking ahead: the types inside a TaskFlow task. A task has... An id number; A title; Is it done? A priority, 1 to 3; A due date (optional); A cost estimate (if any); Type; int; string; bool; int; DateTime? decimal? Example; "Write chapter summary"; false; 2026-11-14, or null; 120.00m, or null}}
+| A task has… | Type | Example |
+| --- | --- | --- |
+| An id number | `int` | 42 |
+| A title | `string` | “Write chapter summary” |
+| Is it done? | `bool` | false |
+| A priority, 1 to 3 | `int` | 2 |
+| A due date (optional) | `DateTime?` | 2026-11-14, or null |
+| A cost estimate (if any) | `decimal?` | 120.00m, or null |
 
 Let’s connect this chapter to the main course project. From Chapter 17, you’ll build TaskFlow, a web application for managing tasks. Here are the values one task will hold, and the types you’d choose for them. Everything in this table uses what you’ve just learned. An id number, to identify each task: an int. A title: a string. Whether it’s done: a bool. A priority from one to three: an int. An optional due date: a nullable DateTime, because not every task has a deadline.
 

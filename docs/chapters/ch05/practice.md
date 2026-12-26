@@ -4,13 +4,15 @@ chapter: 5
 
 # Practice for chapter 5
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
 
 Create every project for this chapter inside a folder such as `projects/practice/ch05`.
 Remember the loop: **create → edit → save → run**.
 
-## Guided exercises (talked through in the lessons)
+## Guided exercises
 
 ### Exercise 1 — Your own business card
 1. `dotnet new console -o MyCard`, then `cd MyCard` and `code .`
@@ -18,6 +20,8 @@ Remember the loop: **create → edit → save → run**.
 3. Print a card with your name, a job title you'd like, and your city. Add a border if you like.
 4. Use `Console.Write` at least once, and `\n` or `\t` at least once.
 5. Run it with `dotnet run` and check that the edges line up.
+
+{{exercise my-card}}
 
 ### Practice — Predict the output
 Before running it, write down exactly what this prints:
@@ -30,6 +34,8 @@ Console.WriteLine("E\tF");
 Console.WriteLine(@"G\nH");
 ```
 
+{{ask ch5-predict}}
+
 ### Exercise 2 — Fix this program
 Create a new console app, paste in these four lines **exactly**, and fix every mistake using the error messages (there are five). Rebuild after each fix.
 ```csharp
@@ -39,12 +45,16 @@ Console.WriteLine('Have fun!');
 Console.WriteLine("Goodbye);
 ```
 
+{{exercise fix-program}}
+
 ### Exercise 3 — Three questions
 Create a console app called `Questions` that:
 1. asks for the user's name, favourite food, and a place they'd like to visit (use `Console.Write` for each question);
 2. stores each answer in its own `string?` variable with a clear name;
 3. prints at least two sentences using string interpolation (`$"...{food}..."`);
 4. is tested twice with different answers, and once pressing Enter without typing anything.
+
+{{exercise three-questions}}
 
 ### Reading practice — What does this print?
 ```csharp
@@ -57,6 +67,8 @@ Console.WriteLine($"From {city.ToUpper()}, with love");
 Console.WriteLine($"{drink.Length}{city.Length}");
 ```
 
+{{ask ch5-reading}}
+
 ### Challenge — A better receipt
 Start from your copy of `CafeReceipt`:
 1. Ask for the size (small, medium, large) and print it on the receipt.
@@ -64,10 +76,14 @@ Start from your copy of `CafeReceipt`:
 3. If a word is given after `dotnet run --`, use it as the cafe's name (look at `ArgsDemo` for how to do this safely).
 4. Stretch: print a short tagline under the cafe's name, centred by hand.
 
+{{exercise receipt-size}}
+
 ## Independent practice
 
 ### Practice A — Story maker
 Ask for a name, an animal, a colour and a place. Print a silly four-sentence story that uses every answer at least once. Use interpolation, and at least one escape sequence (for example, quotes around something a character says).
+
+{{exercise story-maker}}
 
 ### Practice B — Introduce a friend
 Take a friend's name and hobby as **command-line arguments** (`dotnet run -- Sam "playing guitar"`) and print a short introduction. If fewer than two arguments are given, print a helpful message explaining how to run the program, instead of crashing.

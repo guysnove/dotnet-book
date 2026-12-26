@@ -9,7 +9,11 @@ lesson: 3
 
 ### Five rules the compiler always checks
 
-{{picture 05-025-0 | Five rules the compiler always checks. Case matters Console is not console, and WriteLine is not Writeline; Statements end with; Like a full stop at the end of a sentence; Strings use double quotes "Hello" is a string; 'Hello' is an error; Every (needs every needs a every needs a; Pairs must match closing; Spelling is exact The compiler never guesses what you meant}}
+1. **Case matters:** `Console` is not `console`, and `WriteLine` is not `Writeline`.
+2. **Statements end with `;`** like a full stop at the end of a sentence.
+3. **Strings use double quotes:** `"Hello"` is a string; `'Hello'` is an error.
+4. **Pairs must match:** every `(` needs a `)`, every `{` needs a `}`, every `"` needs a closing `"`.
+5. **Spelling is exact:** the compiler never guesses what you meant.
 
 Before we break things on purpose, here are the five rules the compiler checks most often. Almost every beginner error breaks one of these. One. Case matters. C# is case-sensitive, which means capital and small letters are different. Console, with a capital C, is the class you want. Console with a small c means nothing to the compiler. The same goes for WriteLine, which has a capital W and a capital L. Two. Statements end with a semicolon. Three. Strings use double quotes. Single quotes mean something else in C#: a single character, which you’ll meet in Chapter 6.
 
@@ -39,7 +43,16 @@ The compiler insists that the whole file is correct first. This is very differen
 
 ### Real errors for common mistakes
 
-{{picture 05-028-0 | Real errors for common mistakes. You wrote Console.WriteLine( "One" ); Console.WriteLine( "One" ); Console.WriteLine( "One" ); Console.WriteLine( "One" ); Console.WriteLine( "One" ); Console.WriteLine( "One" ); The compiler said; (1,27): error CS1002: expected; (1,1): error The name 'console' does not exist in the current context; (1,9): error 'Console' does not contain a definition for 'Writeline'; (119): error CS1012: Too many characters in character literal (1,26): error CS1026: expected … The picture shows more.}}
+| You wrote | The compiler said | The fix |
+| --- | --- | --- |
+| `Console.WriteLine("Hello")` | (1,27): error CS1002: ; expected | Add `;` |
+| `console.WriteLine("Hello");` | (1,1): error CS0103: The name 'console' does not exist in the current context | Capital C |
+| `Console.Writeline("Hello");` | (1,9): error CS0117: 'Console' does not contain a definition for 'Writeline' | Capital L |
+| `Console.WriteLine('Hello');` | (1,19): error CS1012: Too many characters in character literal | Double quotes |
+| `Console.WriteLine("Hello";` | (1,26): error CS1026: ) expected | Add `)` |
+| `Console.WriteLine("Hello);` | (1,19): error CS1010: Newline in constant (+ 2 more errors) | Close the string |
+
+Each row was really built with .NET 10. File names and project paths are left out.
 
 Here are six of the most common mistakes, and the real error that the compiler gave for each one. I built each mistake separately, with .NET 10. No semicolon. Error CS1002, semicolon expected. You’ve seen this one. Console with a small c. Error CS 103: the name console does not exist in the current context. In other words: I don’t know anything called console. This message, the name does not exist, almost always means a spelling or capital letter mistake. WriteLine with a small l. Error CS 117: Console does not contain a definition for Writeline.
 
@@ -49,7 +62,11 @@ Here, the compiler also reported two more errors, because once the string swallo
 
 ### A calm method for fixing errors
 
-{{picture 05-029-0 | A calm method for fixing errors. the first Start at the top. Later errors are often caused by the first; Go to the line and Look at that exact spot, and just before it; Read the message literally expected" means a semicolon is missing there; Fix one thing, then rebuild Errors can change after each fix. That's progress. Still stuck? Search the error code, e.g. "CS0103"}}
+1. **Read the first error.** Start at the top. Later errors are often caused by the first one.
+2. **Go to the line and column.** Look at that exact spot, and just before it.
+3. **Read the message literally.** “; expected” means a semicolon is missing there.
+4. **Fix one thing, then rebuild.** Errors can change after each fix. That’s progress.
+5. **Still stuck?** Search the error code, for example “CS0103”.
 
 Here’s a calm, step-by-step method for fixing errors. Professional developers do exactly this, all day. Read the first error. If there are several, start at the top. One mistake can cause several errors further down, as you saw with the missing quote. Fixing the first one often makes others disappear. Go to the line and column it mentions. Look at that exact spot, and just before it. Often the real problem is at the end of the previous line. Read the message literally. Semicolon expected means a semicolon is missing right there. Name does not exist means a spelling or capital letter is wrong. Fix one thing, then build again.
 
@@ -57,7 +74,10 @@ Sometimes new errors appear after a fix. That isn’t failure. It’s progress, 
 
 ### Where to get help
 
-{{picture 05-030-0 | Where to get help. learn.microsoft.com: the official C# guide, Microsoft Learn page for every error code Search the code and key words: does not Search well contain a definition; Say what you expected, what happened, the exact Ask well error, and the code; Useful for explaining errors; always check, and make Al assistants sure you understand the fix}}
+1. **Microsoft Learn:** learn.microsoft.com has the official C# guide, and a page for every error code.
+2. **Search well:** search the code and key words: “CS0117 does not contain a definition”.
+3. **Ask well:** say what you expected, what happened, the exact error, and the code.
+4. **AI assistants:** useful for explaining errors. Always check, and make sure you understand the fix.
 
 Sooner or later, you’ll meet an error you can’t fix alone. Every developer does. Here’s where to get help. Microsoft Learn, at `learn.microsoft.com`, has the official C# guide, and it has a page explaining every compiler error code. It’s free, and it’s always up to date for the current version of .NET. When you search the web, include the error code, and the key words of the message. CS0117 does not contain a definition, will find much better results than, my code doesn’t work.
 
@@ -72,6 +92,8 @@ If you paste in a fix you don’t understand, you haven’t really learned anyth
 {{code 05/Mistakes/Program.cs 1-4}}
 
 Guided exercise two. This program has four lines, and every line has a mistake. Your job is to find and fix all of them, using the error messages. Create a new console app, paste in these four lines exactly as they are, and run dotnet build. Here’s a hint. There are five mistakes in total, not four, because the first line has two problems.
+
+[Repair it here and check it](practice.md#fix-program){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -93,7 +115,13 @@ So the lesson is this. When you fix errors and new ones appear, don’t despair.
 
 ### Errors vs. warnings
 
-{{picture 05-033-0 | Errors vs. warnings. Error the build fails; The code breaks the rules of C# Nothing runs until it's fixed; Example: CS1002 expected; Warning; the build succeeds, but... The code is legal, but probably risky The program still runs Example: CS8600 possible null value; warnings: read them}}
+| Error | Warning |
+| --- | --- |
+| The build fails | The build succeeds, but… |
+| The code breaks the rules of C# | The code is legal, but probably risky |
+| Nothing runs until it’s fixed | The program still runs |
+| Example: CS1002 ; expected | Example: CS8600 possible null value |
+|  | Don’t ignore warnings: read them |
 
 The compiler can report two kinds of problem, and it’s important to know the difference. An error means your code breaks the rules of C#. The build fails, and nothing runs until you fix it. Everything we’ve seen so far has been an error. A warning means your code is legal, so the build succeeds, and the program runs. But the compiler has spotted something that’s probably risky, and it’s telling you, politely, to have a look.
 

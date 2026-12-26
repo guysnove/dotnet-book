@@ -124,3 +124,4 @@ select,input,.md-typeset code,.md-typeset pre,.mono,.con,.vars,.ed,.ed pre,.ed t
 @media(max-width:600px){.md-typeset h1{font-size:1.75rem}.lab,.sim{padding:.8rem;border-radius:0;margin-left:-.8rem;margin-right:-.8rem;width:auto}.md-typeset .code{border-radius:0;margin-left:-.8rem;width:calc(100% + 1.6rem)}.ed textarea{font-size:16px!important;line-height:1.62!important}.ed pre{font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.acts,.lab,.copy,.finish{display:none!important}}
+.md-typeset .askcode{margin:.2rem 0 .5rem;max-width:45rem}.md-typeset .askcode code{padding:.6rem .9rem;font-size:.75rem}

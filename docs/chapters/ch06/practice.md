@@ -4,26 +4,36 @@ chapter: 6
 
 # Practice for chapter 6
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
 
 Create this chapter's projects in `projects/practice/ch06`. After every calculation, **check one answer by hand**.
 
-> **Decimal comma?** If your computer uses a comma for decimals (Portugal, Brazil, Germany, France…), type `21,5` instead of `21.5` when a program asks for a number.
+> **Decimal comma?** If your computer uses a comma for decimals (Portugal, Brazil, Germany, France…), type `21,5` instead of `21.5` when your own program asks for a number. In the boxes on this page, always use a dot.
 
-## Guided exercises (talked through in the lessons)
+## Guided exercises
 
 ### Exercise 1 — Temperature converter (`TempConverter`)
 Ask for a temperature in Celsius, convert it with `double.Parse(Console.ReadLine() ?? "0")`, calculate `celsius * 9 / 5 + 32`, and print it with one decimal place (`{fahrenheit:F1}`). Test with 0 (→ 32) and 100 (→ 212). Then try writing the formula as `9 / 5 * celsius + 32` and explain the wrong answer.
 
+{{exercise temp-converter}}
+
 ### Exercise 2 — Seconds to h/min/s (`TimeSplitter`)
 Ask for a number of seconds and print it as hours, minutes and seconds using `/` and `%`. 7384 → `2 h 3 min 4 s`.
+
+{{exercise time-splitter}}
 
 ### Exercise 3 — Tip calculator (`TipCalculator`)
 Ask for a bill and a tip percentage (both `decimal`). Print the tip and the total with two decimal places. 48.60 and 15 → tip 7.29, total 55.89.
 
+{{exercise tip-calculator}}
+
 ### Exercise 4 — Change in coins (`ChangeMaker`)
 Ask for an amount of change in **cents** (int). Print how many 2 euro, 1 euro, 50c, 20c and 10c coins to give, and what's left. 385 → one of each, 5c left.
+
+{{exercise change-maker}}
 
 ### Practice — Predict the output
 ```csharp
@@ -37,22 +47,30 @@ Console.WriteLine("a" + a + b);
 Console.WriteLine(a > b && b > 5);
 ```
 
+{{ask ch6-predict}}
+
 ### Practice — Which type will `var` choose?
-`var a = 10 / 4;` · `var b = 10 / 4.0;` · `var c = 'x';` · `var d = "x";` · `var e = 2.5m * 2;` · `var f = 3 > 2;`
+{{ask ch6-var}}
 
 ### Practice — Which type would you choose?
-The number of tasks in a list · a product's price · today's temperature · whether a user is logged in · an email address · a phone number.
+{{ask ch6-types}}
 
 ### Challenge — Split the bill (`BillSplitter`)
 Ask for a total bill (decimal) and a number of people (int). Print each person's share rounded to 2 decimals, and the rounding difference `bill - share * people`. Try 100 and 3. Why isn't the difference zero, and what should a real app do with it?
+
+{{exercise bill-splitter}}
 
 ## Independent practice
 
 ### Practice A — Unit converter (`UnitConverter`)
 Ask for a distance in kilometres. Print it in miles (use `const double KmPerMile = 1.609344;`) with 2 decimals, and in metres with thousands separators (`:N0`). Try a marathon: 42.195 km.
 
+{{exercise unit-converter}}
+
 ### Practice B — Shopping total (`ShoppingTotal`)
 Ask for a price, a quantity and a discount percentage. Print the total before discount, the discount (rounded to 2 decimals), and the amount to pay, right-aligned in one column. Choose the type of every variable deliberately.
+
+{{exercise shopping-total}}
 
 ## Real-world case study
 Sunny Cafe now sells tea (EUR 1.80). Starting from `CafeBill`, add tea to the bill. Then answer: (1) Which lines had to change, and why so few? (2) Check the bill for 3 coffees, 2 cakes and 2 teas **by hand**. (3) The cafe wants VAT rounded "half up" by law. Which line changes, and how?

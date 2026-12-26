@@ -15,7 +15,33 @@ Here’s where we’re heading: this chapter’s case study. Until now, Sunny Ca
 
 ### Life without loops
 
-{{picture 08-003-0 | Life without loops. Without a loop; one line per repetition; Console.WriteLine(1); Console.WriteLine(2); Console.WriteLine(3); 97 more Lines; Console.WriteLine(100); With a loop; the same work, any number of times; for (int i = 1; i 100; i++); Console.WriteLine(i)}}
+<div class="pair" markdown="1">
+<div markdown="1">
+
+**Without a loop: one line per repetition**
+
+````csharp
+Console.WriteLine(1);
+Console.WriteLine(2);
+Console.WriteLine(3);
+// … 97 more lines …
+Console.WriteLine(100);
+````
+
+</div>
+<div markdown="1">
+
+**With a loop: the same work, any number of times**
+
+````csharp
+for (int i = 1; i <= 100; i++)
+{
+    Console.WriteLine(i);
+}
+````
+
+</div>
+</div>
 
 To see why loops matter, imagine printing the numbers from one to a hundred, with only what you know so far. You’d need a hundred WriteLine statements. A hundred lines of almost identical code. And if someone asked for a thousand, you’d need a thousand. If the number came from the user, you couldn’t do it at all, because you don’t know in advance how many lines to write. With a loop, it’s four lines, and it works for a hundred, a thousand, or a number the user types. Don’t worry about the details of this code yet. By the end of this section, you’ll be able to read every part of it.
 
@@ -23,7 +49,12 @@ The idea to hold on to is this: a loop lets you write an instruction once, and h
 
 ### You already think in loops
 
-{{picture 08-004-0 | You already think in loops. Stirring a coffee; Keep stirring while the sugar hasn't dissolved — a while loop; Checking your post; For each letter: open it, read it, sort foreach loop; Climbing stairs; Repeat up' for each of the 12 steps — a for loop; Tasting the soup; Taste, add salt, and taste again until it's right — a do-while loop}}
+| In daily life | Which loop it is |
+| --- | --- |
+| **Stirring a coffee** | Keep stirring while the sugar hasn’t dissolved: a while loop |
+| **Climbing stairs** | Repeat “step up” for each of the 12 steps: a for loop |
+| **Checking your post** | For each letter: open it, read it, sort it: a foreach loop |
+| **Tasting the soup** | Taste, add salt, and taste again until it’s right: a do-while loop |
 
 Before the code, here’s something reassuring: you already think in loops, every day. The four loops in this chapter match four everyday situations. Stirring a coffee: you keep stirring while the sugar hasn’t dissolved. You don’t know in advance how many stirs it’ll take. That’s a while loop. Climbing stairs: you repeat one step for each of the 12 steps. You know the count before you start. That’s a for loop. Checking your post: for each letter, open it, read it, and sort it.
 
@@ -31,7 +62,12 @@ You do the same thing to every item in a pile. That’s a foreach loop. And tast
 
 ### Loops are everywhere in web applications
 
-{{picture 08-005-0 | Loops are everywhere in web applications. Showing list; One loop turns 50 tasks into 50 rows on the TaskFlow page; Checking a form; Loop over every field and collect all the error messages; Adding up an order; Loop over every line of a shopping basket to find the total; The server itself; A web server is a loop: wait for a request, answer it, repeat}}
+| In a web app | What the loop does |
+| --- | --- |
+| **Showing a list** | One loop turns 50 tasks into 50 rows on the TaskFlow page |
+| **Adding up an order** | Loop over every line of a shopping basket to find the total |
+| **Checking a form** | Loop over every field and collect all the error messages |
+| **The server itself** | A web server is a loop: wait for a request, answer it, repeat |
 
 Loops aren’t just for console programs. Here’s where they appear in web applications. Showing a list. When TaskFlow shows 50 tasks, one loop produces 50 rows of HTML, one per task. Adding up an order. A shop loops over every line in your basket to calculate the total. Checking a form. The server loops over the fields, and collects every error message to show you together. And the server itself. Remember HelloServer from Chapter 2? Inside, a web server is a loop: wait for a request, answer it, and go back to waiting, for as long as it’s running. That’s why it keeps going until you press Control C.
 
@@ -45,7 +81,10 @@ Notice the difference from an if: an if checks once and runs its block at most o
 
 ### Four questions to ask before writing any loop
 
-{{picture 08-007-0 | Four questions to ask before writing any loop. That's the body of the loop; When does it stop? That's the condition (or the break); What changes each time? Something must change, or it never stops; What must be Those are your accumulators: totals, remembered? counts, the biggest}}
+1. **What repeats?** That’s the body of the loop.
+2. **When does it stop?** That’s the condition (or the break).
+3. **What changes each time?** Something must change, or it never stops.
+4. **What must be remembered?** Those are your accumulators: totals, counts, the biggest.
 
 Before we write our first loop, here are four questions that will help you design any loop. Experienced programmers ask them almost without thinking. What repeats? That becomes the body of the loop. For the day till, it’s serving one customer. When does it stop? That becomes the condition, or a break. For the till: when the barista types close. What changes each time? Something must change, or the loop can never stop. For the till, it’s the customer, and the answer typed.
 
@@ -65,7 +104,14 @@ Here’s the real output: five, four, three, two, one, and coffee’s ready. Let
 
 ### Tracing the loop, one iteration at a time
 
-{{picture 08-010-0 | Tracing the loop, one iteration at a time. Iteration seconds before seconds Prints seconds after; 1 true 4 2 4 true 4... 3 3 3 true 2 4 2 true 1 5 1 true 1... 0; 0 false loop ends}}
+| Iteration | seconds before | seconds > 0 ? | Prints | seconds after |
+| --- | --- | --- | --- | --- |
+| 1 | 5 | true | 5... | 4 |
+| 2 | 4 | true | 4... | 3 |
+| 3 | 3 | true | 3... | 2 |
+| 4 | 2 | true | 2... | 1 |
+| 5 | 1 | true | 1... | 0 |
+| (end) | 0 | false | loop ends |  |
 
 Tracing a loop like this, in a table, is one of the best ways to understand exactly what it does. Professional developers do this on paper when a loop confuses them. Iteration one: seconds is five, the condition is true, print five, seconds becomes four. Iterations two, three, and four work the same way. Iteration five: seconds is one, still true, print one, seconds becomes zero. And then the check happens once more. Zero greater than zero is false, so the loop ends.
 
@@ -78,8 +124,6 @@ Notice that the condition was checked six times, but the body ran only five time
 Your turn to trace a loop. X starts at one. While x is less than 20 x doubles, and steps goes up by one. What are x and steps when the loop ends? Make a table like the last one: x before, the condition, x after.
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
-
-{{code 08/TraceDoubling/Program.cs 1-8}}
 
 {{code 08/TraceDoubling/Program.cs 1-8}}
 
@@ -123,7 +167,32 @@ The real run: abc and 150 are refused, 29 is accepted, and the program calculate
 
 ### while or do-while?
 
-{{picture 08-016-0 | while or do-while? while; checks first: may run zero times; while (condition); do-while; runs first, then checks: at least once; do; while (condition)}}
+<div class="pair" markdown="1">
+<div markdown="1">
+
+**while checks first: it may run zero times**
+
+````csharp
+while (condition)
+{
+    …
+}
+````
+
+</div>
+<div markdown="1">
+
+**do-while runs first, then checks: at least once**
+
+````csharp
+do
+{
+    …
+} while (condition);
+````
+
+</div>
+</div>
 
 There’s a second kind of loop, which is a small twist on while. A while loop checks its condition first. If the condition is false right at the start, the body never runs at all. Zero times. A do while loop runs the body first, and checks the condition at the end. So the body always runs at least once. Notice the shape: the word do, the block, and then while with the condition, after the closing brace, followed by a semicolon. That semicolon is required here, and it’s the only loop where it is.
 

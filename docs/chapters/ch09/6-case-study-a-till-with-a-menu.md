@@ -49,11 +49,16 @@ Here’s a complete real run. Customer one orders two coffees and a cake. The re
 
 {{picture 09-124-0 | CafeOrders, running. Terminal real output (same run, continued); Customer 2 (type 'done' to finish the order, 'close' to end the day); item: muffin; Sorry, isn't on the menu. item: tea; how many tea? 3; item: done; 3 x tea 5.40; Total: 5.40; Customer 3 (type 'done' to finish the order, 'close' to end the day); item: close; === End of day ===; Order 1: 8.15; Order 2: 5.40; 2 orders, takings 13.55, average 6.78, biggest 8.15}}
 
-Customer two asks for a muffin, which isn’t on the menu, so ReadItem politely refuses. Then three teas: 5.40. Then close, and the day report lists both orders individually, and the totals: 13 55, an average of 6.78 and a biggest order of 8.15. 13 55 divided by two is 6775, which rounds to 6.78. The till now remembers every order, as promised. And look how easy it is to change. To sell juice, add one line to the menu dictionary. No other code changes, because every method works from the menu. Data-driven code like this is much easier to grow than code with the products written into it.
+Customer two asks for a muffin, which isn’t on the menu, so ReadItem politely refuses. Then three teas: 5.40. Then close, and the day report lists both orders individually, and the totals: 13.55, an average of 6.78 and a biggest order of 8.15. 13.55 divided by two is 6.775, which rounds to 6.78. The till now remembers every order, as promised. And look how easy it is to change. To sell juice, add one line to the menu dictionary. No other code changes, because every method works from the menu. Data-driven code like this is much easier to grow than code with the products written into it.
 
 ### A test plan for the till
 
-{{picture 09-125-0 | A test plan for the till. Test Expected result; Two customers, normal orders; An item that isn't on the menu; 'close' before any order; 'close' in the middle of an order; Two receipts; the report lists both; A polite message; ask again; "No orders today."; That order is kept, and the day ends}}
+| Test | Expected result |
+| --- | --- |
+| Two customers, normal orders | Two receipts; the report lists both |
+| An item that isn’t on the menu | A polite message; ask again |
+| “close” before any order | “No orders today.” |
+| “close” in the middle of an order | That order is kept, and the day ends |
 
 Before calling the till finished, let’s test it properly, with a test plan. Expected results are written first, as you learned in Chapter 7. Two normal customers: two receipts, and both orders in the report. We’ve seen that work. An item that isn’t on the menu: a polite message, and ask again. That worked too, with the muffin. Close before any order: no orders today. I ran that, and it worked. And close in the middle of an order: the barista has rung up two teas, and then types close. The order should be kept, and the day should end. Let’s run that one.
 
@@ -85,7 +90,11 @@ And the real test of the fix. One customer with a coffee, then a second customer
 
 ### Challenge: a shopping list app
 
-{{picture 09-130-0 | Challenge: a shopping list app. Menu; Methods; Add; Remove; Edge cases; 1) Add 2) Remove 3) Show Quit in loop; min, max), ReadText(prompt), Show/(list); Refuse empty text; Show the numbered list, then ask for a number from 1 to Count; Removing from an empty list? Showing an empty list?}}
+1. **Menu:** 1) Add 2) Remove 3) Show 0) Quit, in a loop.
+2. **Methods:** `ReadInt(prompt, min, max)`, `ReadText(prompt)`, `Show(list)`.
+3. **Add:** refuse empty text.
+4. **Remove:** show the numbered list, then ask for a number from 1 to Count.
+5. **Edge cases:** removing from an empty list? Showing an empty list?
 
 Here’s this chapter’s challenge, which uses almost everything: a shopping list app. A menu in a loop: add, remove, show, or quit. Write three methods: ReadInt, ReadText, and Show. The main loop should be short, and call them. Adding refuses empty text. Removing shows the numbered list, then asks for a number from one to the number of items. Notice that the allowed range changes as the list changes. That’s easy with ReadInt’s parameters. And think about the edge cases. What should happen if you try to remove from an empty list, or show an empty list?
 
@@ -99,11 +108,16 @@ A solution, with a real run, is in the practice materials.
 
 ### Independent practice (in your practice materials)
 
-{{picture 09-131-0 | Independent practice (in your practice materials). A — Grade statistics; Write Average, Highest and CountAtLeast; methods that take a List<int> of scores. Compare your results with LINQ's Average and Max. Word counter; Split a sentence into words and count each one with a Dictionary<string, int>. Print the words, most frequent first.}}
+| Practice | What to build |
+| --- | --- |
+| **A: Grade statistics** | Write Average, Highest and CountAtLeast methods that take a `List<int>` of scores. Compare your results with LINQ’s Average and Max. |
+| **B: Word counter** | Split a sentence into words and count each one with a `Dictionary<string, int>`. Print the words, most frequent first. |
 
 And two independent exercises, described fully in the practice materials. Practice A: grade statistics. Write methods that take a list of scores, and return the average, the highest score, and how many scores are at least a given number. Then check your methods against LINQ’s Average and Max, which should give the same answers. Practice B: a word counter. Split a sentence into words, with Split, and count how many times each word appears, using a dictionary from words to counts.
 
 Then print them, most frequent first. Word counting like this is the first step in how search engines work out what a page is about.
+
+[Write A here and check it](practice.md#grade-stats){ .btn } [Write B here and check it](practice.md#word-count){ .btn }
 
 ## Common mistakes {: data-t="5527" }
 
@@ -117,7 +131,15 @@ And the static rule from earlier: a static method at the bottom of the program t
 
 ### Common mistakes, and how to spot them
 
-{{picture 09-133-0 | Common mistakes, and how to spot them. Mistake What you see Fix; Forgetting to return not all code paths return a value return on every path The variable is unchanged Return the new value Index = Count or Length index is Count - 1 Changing a list inside foreach InvalidOperationException Backwards for, or a new list [key] for a missing key KeyNotFoundException TryGetValue or ContainsKey Adding the wrong type CS1503 cannot convert Match the list's type; array.Add(...) CS1061 no definition for 'Add' Use a List}}
+| Mistake | What you see | Fix |
+| --- | --- | --- |
+| Forgetting to return | CS0161 not all code paths return a value | return on every path |
+| Expecting a method to change your variable | The variable is unchanged | Return the new value |
+| Index = Count or Length | ArgumentOutOfRange / IndexOutOfRange | Last index is Count - 1 |
+| Changing a list inside foreach | InvalidOperationException | Backwards for, or a new list |
+| `[key]` for a missing key | KeyNotFoundException | `TryGetValue` or `ContainsKey` |
+| Adding the wrong type | CS1503 cannot convert | Match the list’s type |
+| `array.Add(…)` | CS1061 no definition for 'Add' | Use a List |
 
 Here are this chapter’s common mistakes together. Forgetting to return a value. Expecting a method to change the caller’s variable. It gets a copy, so return the new value instead. Using Count or Length as an index. The last index is always one less. Changing a list while a foreach is visiting it. Square brackets with a dictionary key that doesn’t exist. Adding the wrong type to a list. A list of strings only accepts strings. I tried adding 42, and got CS1503.
 
@@ -137,7 +159,12 @@ The real output: three, two, one, Go, and five factorial is 120. For everyday co
 
 ### Questions beginners often ask
 
-{{picture 09-136-0 | Questions beginners often ask. How long should a method be? Short enough to understand at a glance. If it doesn't fit on one screen, consider splitting it. Is LINQ slower than a loop? Slightly, sometimes. clarity matters more; optimise only when you've measured a problem. List or array? Default to List. Use an array when the size is fixed and known. Where do methods go? For now, after the top-level statements. From Chapter 10, inside classes.}}
+| Question | Answer |
+| --- | --- |
+| **How long should a method be?** | Short enough to understand at a glance. If it doesn’t fit on one screen, consider splitting it. |
+| **List or array?** | Default to List. Use an array when the size is fixed and known. |
+| **Is LINQ slower than a loop?** | Slightly, sometimes. Clarity matters more; optimise only when you’ve measured a problem. |
+| **Where do methods go?** | For now, after the top-level statements. From Chapter 10, inside classes. |
 
 Four questions beginners often ask about methods and collections. How long should a method be? Short enough to understand at a glance. If it doesn’t fit on one screen, think about splitting it into smaller methods with good names. List or array? Default to a list. Use an array when the size is fixed and known in advance, like the days of the week. Is LINQ slower than a loop? Sometimes, slightly. But for almost all code, clarity matters far more than tiny speed differences.
 
@@ -145,7 +172,12 @@ Remember LoopSpeed from Chapter 8: a hundred million additions in a fifth of a s
 
 ### From the till to the web
 
-{{picture 09-137-0 | From the till to the web. In this chapter; a console till; Methods: Readitem, PrintReceipt A Dictionary menu; A List of the day's orders; LINQ for the report; From Chapter 17; a web application; Each page or API endpoint is a method Data looked up by id Lists of rows from a database; LINQ queries with Entity Framework}}
+| In this chapter: a console till | From Chapter 17: a web application |
+| --- | --- |
+| Methods: ReadItem, PrintReceipt | Each page or API endpoint is a method |
+| A Dictionary menu | Data looked up by id |
+| A List of the day’s orders | Lists of rows from a database |
+| LINQ for the report | LINQ queries with Entity Framework |
 
 Let’s see how this chapter connects to web development, because the connection is very direct. In this chapter, the till is built from methods, a dictionary for the menu, a list of the day’s orders, and LINQ for the report. In a web application, each page, or each API endpoint, is handled by a method. Data is looked up by an id, just like a key in a dictionary. Pages show lists of rows, which come from a database as collections.
 
@@ -153,7 +185,11 @@ And you’ll query that database with the same LINQ methods: Where, OrderBy, and
 
 ### A recipe: organising a program with methods and collections
 
-{{picture 09-138-0 | A recipe: organising a program with methods and collections. Data first Which collections do you need? Array, List, Dictionary? Write the main program as calls to methods that don't exist; Name the steps yet; method One job each; parameters in, return value out; Testeach method With normal, empty and unusual inputs; Test the whole program Write a test plan; expected results first}}
+1. **Data first:** which collections do you need? Array, List, Dictionary?
+2. **Name the steps:** write the main program as calls to methods that don’t exist yet.
+3. **Fill in each method:** one job each; parameters in, return value out.
+4. **Test each method** with normal, empty and unusual inputs.
+5. **Test the whole program:** write a test plan; expected results first.
 
 Let’s turn this chapter into a recipe for organising any program. Data first. Decide which collections you need, and what type each holds. Name the steps. Write the main part as a few calls to methods that don’t exist yet, like ReadOrder, PrintReceipt, PrintReport. This is sometimes called top-down design. The main program becomes a readable outline. Fill in each method, with one job each, taking parameters and returning values. Test each method on its own, with normal, empty, and unusual inputs.
 

@@ -23,7 +23,14 @@ Here’s ArgsDemo running for real. With no arguments, it says: you gave me zero
 
 ### Console input today, web input soon
 
-{{picture 05-052-0 | Console input today, web input soon. Console app (now) Web app (from Chapter 17); the user types in a terminal the user uses a browser; Questions: Console.ReadLine() A form the user fills in; Words after the command: args Values in the URL, like 7name=Ana; Answer: Console.WriteLine(...) Answer: an HTML page or JSON; Same idea: input > processing > output. Only the doors in and out change.}}
+| Console app (now) | Web app (from Chapter 17) |
+| --- | --- |
+| The user types in a terminal | The user uses a browser |
+| Questions: `Console.ReadLine()` | A form the user fills in |
+| Words after the command: `args` | Values in the URL, like `?name=Ana` |
+| Answer: `Console.WriteLine(…)` | Answer: an HTML page or JSON |
+
+Same idea: input, processing, output. Only the doors in and out change.
 
 You might be wondering what any of this has to do with web applications. The answer is: almost everything. In a console app, input arrives in two ways: answers to questions, through ReadLine, and words after the command, through args. And the output is text, written with WriteLine. In a web app, which you’ll start building in Chapter 17 input arrives from a form the user fills in, or from values in the URL, like `?name=Ana`, which you saw in Chapter 2.
 

@@ -134,7 +134,25 @@ bug-hunt:
   hints:
     - "Follow the program with age 70. Which condition is true first?"
     - "The most demanding rule must come first, so check for 65 before you check for 12. Then look closely at the limit: does 65 itself get the lower price?"
-  solution: 07/BugHuntFixed
+  model: |
+    Console.Write("Age: ");
+    int age = int.Parse(Console.ReadLine() ?? "0");
+    decimal price;
+
+    if (age >= 65)
+    {
+        price = 5.00m;
+    }
+    else if (age > 12)
+    {
+        price = 9.00m;
+    }
+    else
+    {
+        price = 4.50m;
+    }
+
+    Console.WriteLine($"Age {age}: EUR {price:F2}");
   tests:
     - {type: ["70"], say: prints 5.00, num: [5], hint: "70 is also greater than 12, so the first `if` already catches it. The order is wrong."}
     - {type: ["65"], say: prints 5.00, num: [5], hint: "The rule says from 65, so 65 itself counts. Use `>=`."}
@@ -217,3 +235,1312 @@ calculator:
     - {type: ["7", "/", "2"], label: "7 / 2", say: prints 3.5, num: [3.5], hint: "Use double, not int, or C# drops the part after the decimal point."}
     - {type: ["7", "/", "0"], label: "7 / 0", say: prints a message with the word zero, has: [zero], hint: "Check for this case before you calculate."}
     - {type: ["3", x, "4"], label: "3 x 4", say: prints unknown, has: [unknown], hint: "The `default` case, or the `_` line, catches every other operator."}
+
+# Chapters 5, 6, 8, 9 and 10
+fix-program:
+  chapter: 5
+  title: Fix this program
+  task: "This program should print four lines, exactly as they are written. It has five mistakes. Use the messages of the compiler to find them."
+  start: |
+    console.WriteLine("Welcome to my program")
+    Console.Writeline("Today we learn C#");
+    Console.WriteLine('Have fun!');
+    Console.WriteLine("Goodbye);
+  hints:
+    - "Text needs double quotes on both sides. Look at lines 3 and 4."
+    - "C# is strict about capital letters: `Console` and `WriteLine`. And line 1 needs something at the end."
+  model: |
+    Console.WriteLine("Welcome to my program");
+    Console.WriteLine("Today we learn C#");
+    Console.WriteLine("Have fun!");
+    Console.WriteLine("Goodbye");
+  tests:
+    - {label: the whole program, say: prints the four lines, lines: ["Welcome to my program", "Today we learn C#", "Have fun!", "Goodbye"], hint: "Compare every line, letter by letter, with the text in the program."}
+my-card:
+  chapter: 5
+  title: Your own business card
+  task: "Print a card with your name, a job title you would like, and your city, on at least three lines. Use `Console.Write` at least once, and `\\n` or `\\t` at least once."
+  start: |
+    // MyCard: my business card.
+    Console.WriteLine("******************************");
+
+  hints:
+    - "One `Console.WriteLine` prints one line. Copy the line and change the text."
+    - "`Console.Write(\"Skills: \");` stays on the same line, so the next text continues there. `\"Email:\\tana@example.com\"` has a tab in it."
+  solution: 05/MyCard
+  tests:
+    - {label: the card, say: prints at least three lines, minlines: 3, hint: "Print your name, a job title and a city, each on its own line."}
+    - {label: "Console.Write", say: uses Console.Write, code: 'Console\.Write\(', hint: "Use `Console.Write` once. Unlike `WriteLine`, it stays on the same line."}
+    - {label: "\\n or \\t", say: uses a new line or a tab inside a text, code: '\\[nt]', hint: "Write `\\n` or `\\t` inside the double quotes of a text."}
+three-questions:
+  chapter: 5
+  title: Three questions
+  task: "Ask for a name, then a favourite food, then a place to visit. Then print at least two sentences that use all three answers. It must not crash when someone only presses Enter."
+  start: |
+    Console.Write("What's your name? ");
+    string? name = Console.ReadLine();
+
+    // Ask the other two questions, in this order: food, place.
+
+
+    // Print two sentences with $"...{name}...".
+
+  hints:
+    - "Each question is two lines: one `Console.Write` for the question and one `Console.ReadLine()` for the answer."
+    - "The dollar sign lets you put variables inside a text: `$\"{name} likes {food}.\"`"
+  solution: 05/Questions
+  tests:
+    - {type: [Ana, pizza, Tokyo], say: "prints Ana, pizza and Tokyo", has: [Ana, pizza, Tokyo], minlines: 2, hint: "All three answers must be in your sentences, and there must be at least two lines."}
+    - {type: [Ben, soup, Rome], say: "prints Ben, soup and Rome", has: [Ben, soup, Rome], minlines: 2, hint: "Use the variables, not fixed words, so that other answers work too."}
+    - {type: ["", "", ""], label: "only Enter, three times", say: does not crash, some: true, hint: "An empty answer is fine. Your program should still print its sentences."}
+story-maker:
+  chapter: 5
+  title: Story maker
+  task: "Ask for a name, an animal, a colour and a place, in this order. Print a silly story of four lines that uses every answer. Put double quotes around something a character says."
+  start: |
+    Console.Write("A name: ");
+    string? name = Console.ReadLine();
+    Console.Write("An animal: ");
+    string? animal = Console.ReadLine();
+    Console.Write("A colour: ");
+    string? colour = Console.ReadLine();
+    Console.Write("A place: ");
+    string? place = Console.ReadLine();
+
+    // Print your story here.
+
+  hints:
+    - "To print a double quote inside a text, write `\\\"`. For example: `$\"The {animal} said, \\\"Hello!\\\"\"`"
+  solution: 05/StoryMaker
+  tests:
+    - {type: [Leo, penguin, purple, Paris], say: "uses all four answers, in four lines", has: [Leo, penguin, purple, Paris], minlines: 4, hint: "Check that every variable is in the story, and that it has at least four lines."}
+    - {type: [Mia, tiger, green, Oslo], say: "uses all four answers, and has a quote", has: [Mia, tiger, green, Oslo], rx: '"', hint: "Let someone speak: `\\\"` prints a double quote."}
+receipt-size:
+  chapter: 5
+  title: A better receipt
+  task: "This receipt asks for a name and a drink. Add a third question for the **size**. Print the size on the receipt, and also the **time**, in the form 14:30."
+  start: |
+    Console.Write("Your name: ");
+    string? name = Console.ReadLine();
+    Console.Write("Your drink: ");
+    string? drink = Console.ReadLine();
+    // Ask for the size here.
+
+    string date = DateTime.Now.ToString("yyyy-MM-dd");
+
+    Console.WriteLine("==============================");
+    Console.WriteLine("        SUNNY CAFE");
+    Console.WriteLine("==============================");
+    Console.WriteLine($"Date:      {date}");
+    Console.WriteLine($"Customer:  {name}");
+    Console.WriteLine($"Drink:     {drink}");
+    Console.WriteLine("==============================");
+  hints:
+    - "Ask for the size like the other two answers, and keep it in a variable called size."
+    - "`DateTime.Now.ToString(\"HH:mm\")` gives the time as text. HH is the hour and mm is the minute."
+  model: |
+    Console.Write("Your name: ");
+    string? name = Console.ReadLine();
+    Console.Write("Your drink: ");
+    string? drink = Console.ReadLine();
+    Console.Write("Small, medium or large? ");
+    string? size = Console.ReadLine();
+
+    string date = DateTime.Now.ToString("yyyy-MM-dd");
+    string time = DateTime.Now.ToString("HH:mm");
+
+    Console.WriteLine("==============================");
+    Console.WriteLine("        SUNNY CAFE");
+    Console.WriteLine("==============================");
+    Console.WriteLine($"Date:      {date}  {time}");
+    Console.WriteLine($"Customer:  {name}");
+    Console.WriteLine($"Drink:     {drink} ({size})");
+    Console.WriteLine("==============================");
+  tests:
+    - {type: [Ana, Flat white, medium], say: "prints Ana, Flat white and medium", has: [Ana, Flat white, medium], hint: "The size must be the third question, and it must be on the receipt."}
+    - {type: [Ben, Tea, large], say: prints the time, has: [Ben, Tea, large], rx: '\d\d:\d\d', hint: "Print the time with `DateTime.Now.ToString(\"HH:mm\")`."}
+temp-converter:
+  chapter: 6
+  title: Temperature converter
+  task: "Ask for a temperature in Celsius. Print it in Fahrenheit, with one decimal place. The formula is Celsius × 9 / 5 + 32."
+  start: |
+    Console.Write("Temperature in Celsius: ");
+    double celsius = double.Parse(Console.ReadLine() ?? "0");
+
+    // Calculate, then print.
+
+  hints:
+    - "`double fahrenheit = celsius * 9 / 5 + 32;`"
+    - "`{fahrenheit:F1}` prints one decimal place."
+  solution: 06/TempConverter
+  tests:
+    - {type: ["0"], say: prints 32, num: [32], hint: "0 × 9 / 5 + 32 is 32."}
+    - {type: ["100"], say: prints 212, num: [212], hint: "If you got 132, you wrote `9 / 5` first. That is integer division and gives 1. Start with `celsius * 9`."}
+    - {type: ["21.5"], say: prints 70.7, num: [70.7], hint: "Use double, not int, and print one decimal place."}
+    - {type: ["-40"], say: prints -40, num: [-40], hint: "At -40 both scales show the same number."}
+time-splitter:
+  chapter: 6
+  title: Seconds to hours, minutes and seconds
+  task: "Ask for a number of seconds. Print it as hours, minutes and seconds, in this order. For example: 2 h 3 min 4 s."
+  start: |
+    Console.Write("Number of seconds: ");
+    int total = int.Parse(Console.ReadLine() ?? "0");
+
+    int hours = 0;
+    int minutes = 0;
+    int seconds = 0;
+
+    Console.WriteLine($"{total} s = {hours} h {minutes} min {seconds} s");
+  hints:
+    - "An hour has 3600 seconds, so `total / 3600` gives the hours. `total % 3600` is what is left."
+    - "Minutes: `total % 3600 / 60`. Seconds: `total % 60`."
+  solution: 06/TimeSplitter
+  tests:
+    - {type: ["7384"], say: "prints 2 h 3 min 4 s", seq: [2, 3, 4], hint: "7384 / 3600 is 2. What is left is 184 seconds, which is 3 minutes and 4 seconds."}
+    - {type: ["59"], say: "prints 0 h 0 min 59 s", seq: [0, 0, 59], hint: "59 seconds is less than a minute."}
+    - {type: ["3600"], say: "prints 1 h 0 min 0 s", seq: [1, 0, 0], hint: "3600 seconds is exactly one hour. Do the minutes use only what is left after the hours?"}
+tip-calculator:
+  chapter: 6
+  title: Tip calculator
+  task: "Ask for a bill, then for a tip percentage. Print the **tip** and the **total**, with two decimal places. It is money, so use decimal."
+  start: |
+    Console.Write("Bill amount: ");
+    decimal bill = decimal.Parse(Console.ReadLine() ?? "0");
+    Console.Write("Tip percentage: ");
+    decimal percent = decimal.Parse(Console.ReadLine() ?? "0");
+
+    // Calculate the tip and the total, then print both.
+
+  hints:
+    - "15% of a bill is `bill * 15 / 100`."
+    - "`{tip:F2}` prints two decimal places."
+  solution: 06/TipCalculator
+  tests:
+    - {type: ["48.60", "15"], label: "48.60 and 15", say: prints 7.29 and 55.89, num: [7.29, 55.89], hint: "The tip is 48.60 × 15 / 100. The total is the bill plus the tip."}
+    - {type: ["20", "10"], label: "20 and 10", say: prints 2.00 and 22.00, num: [2, 22], hint: "Use the percentage that was typed, not a fixed 15."}
+change-maker:
+  chapter: 6
+  title: Change in coins
+  task: "Ask for an amount in cents. Work out how many coins of 200, 100, 50, 20 and 10 cents to give, biggest first, and what is left. Print the **six numbers on one line, with spaces between them**."
+  start: |
+    Console.Write("Change in cents: ");
+    int cents = int.Parse(Console.ReadLine() ?? "0");
+
+    int twoEuro = cents / 200;
+    cents = cents % 200;
+
+    // Do the same for 100, 50, 20 and 10.
+
+
+    // Print the five numbers of coins, then the cents that are left.
+
+  hints:
+    - "After each coin, keep only what is left: `cents = cents % 100;`."
+    - "`Console.WriteLine($\"{twoEuro} {oneEuro} {fifty} {twenty} {ten} {cents}\");`"
+  model: |
+    Console.Write("Change in cents: ");
+    int cents = int.Parse(Console.ReadLine() ?? "0");
+
+    int twoEuro = cents / 200;
+    cents = cents % 200;
+    int oneEuro = cents / 100;
+    cents = cents % 100;
+    int fifty = cents / 50;
+    cents = cents % 50;
+    int twenty = cents / 20;
+    cents = cents % 20;
+    int ten = cents / 10;
+    cents = cents % 10;
+
+    Console.WriteLine($"{twoEuro} {oneEuro} {fifty} {twenty} {ten} {cents}");
+  tests:
+    - {type: ["385"], say: "prints 1 1 1 1 1 5", seq: [1, 1, 1, 1, 1, 5], hint: "200 + 100 + 50 + 20 + 10 is 380, so 5 cents are left."}
+    - {type: ["440"], say: "prints 2 0 0 2 0 0", seq: [2, 0, 0, 2, 0, 0], hint: "Two coins of 200 leave 40, and that is two coins of 20."}
+    - {type: ["9"], say: "prints 0 0 0 0 0 9", seq: [0, 0, 0, 0, 0, 9], hint: "There is no coin small enough, so all 9 cents are left."}
+bill-splitter:
+  chapter: 6
+  title: Split the bill
+  task: "Ask for a bill, then for a number of people. Print what **each person pays**, rounded to two decimals. Then print the **rounding difference**: the bill minus everything that was paid."
+  start: |
+    Console.Write("Total bill: ");
+    decimal bill = decimal.Parse(Console.ReadLine() ?? "0");
+    Console.Write("Number of people: ");
+    int people = int.Parse(Console.ReadLine() ?? "1");
+
+    // Calculate the share and the difference, then print both.
+
+  hints:
+    - "`Math.Round(bill / people, 2)` rounds to two decimals."
+    - "The difference is `bill - share * people`."
+  solution: 06/BillSplitter
+  tests:
+    - {type: ["100", "3"], label: "100 and 3 people", say: prints 33.33 and 0.01, num: [33.33, 0.01], hint: "Three times 33.33 is 99.99, so one cent is missing."}
+    - {type: ["90", "4"], label: "90 and 4 people", say: prints 22.50 and 0, num: [22.5, 0], hint: "90 can be shared exactly, so the difference is 0."}
+unit-converter:
+  chapter: 6
+  title: Unit converter
+  task: "Ask for a distance in kilometres. Print it in **miles** with two decimals, and in **metres** without decimals. One mile is 1.609344 km."
+  start: |
+    const double KmPerMile = 1.609344;
+
+    Console.Write("Distance in km: ");
+    double km = double.Parse(Console.ReadLine() ?? "0");
+
+    // Calculate and print the miles and the metres.
+
+  hints:
+    - "To go from kilometres to miles, divide: `km / KmPerMile`."
+    - "`{miles:F2}` prints two decimals. `{metres:N0}` prints none, and adds a comma for the thousands."
+  solution: 06/UnitConverter
+  tests:
+    - {type: ["42.195"], say: prints 26.22 and 42195, num: [26.22, 42195], hint: "A marathon is 26.22 miles. A kilometre has 1000 metres."}
+    - {type: ["10"], say: prints 6.21 and 10000, num: [6.21, 10000], hint: "If you got 16.09, you multiplied where you should divide."}
+shopping-total:
+  chapter: 6
+  title: Shopping total
+  task: "Ask for a price, a quantity and a discount percentage. Print the total **before** the discount, the **discount** rounded to two decimals, and the amount **to pay**."
+  start: |
+    Console.Write("Price: ");
+    decimal price = decimal.Parse(Console.ReadLine() ?? "0");
+    Console.Write("Quantity: ");
+    int quantity = int.Parse(Console.ReadLine() ?? "0");
+    Console.Write("Discount in %: ");
+    decimal percent = decimal.Parse(Console.ReadLine() ?? "0");
+
+    // Calculate three amounts and print them.
+
+  hints:
+    - "First `decimal total = price * quantity;`. Then round the discount: `Math.Round(total * percent / 100, 2)`."
+  solution: 06/ShoppingTotal
+  tests:
+    - {type: ["19.99", "3", "10"], label: "19.99, 3 and 10", say: "prints 59.97, 6.00 and 53.97", num: [59.97, 6, 53.97], hint: "10% of 59.97 is 5.997, which rounds to 6.00."}
+    - {type: ["5", "2", "0"], label: "5, 2 and 0", say: "prints 10.00, 0.00 and 10.00", num: [10, 0], hint: "Without a discount, the amount to pay stays the same."}
+times-table:
+  chapter: 8
+  title: A times table
+  task: "Ask for a number. Print its times table from 1 to 10, one line for each, such as `3 x 7 = 21`."
+  start: |
+    Console.Write("Which times table? ");
+    int n = int.Parse(Console.ReadLine() ?? "0");
+
+    // Write a for loop from 1 to 10.
+
+  hints:
+    - "The loop is `for (int i = 1; i <= 10; i++)`."
+    - "Inside it, print `$\"{i} x {n} = {i * n}\"`."
+  solution: 08/TimesTable
+  tests:
+    - {type: ["7"], say: "prints ten lines, up to 10 x 7 = 70", num: [7, 14, 21, 49, 63, 70], minlines: 10, maxlines: 10, hint: "There must be exactly ten lines. If the last one is missing, look at `<` and `<=`."}
+    - {type: ["12"], say: "prints ten lines, up to 10 x 12 = 120", num: [12, 60, 108, 120], minlines: 10, maxlines: 10, hint: "Use the number that was typed."}
+count-fix:
+  chapter: 8
+  title: Find the bug
+  task: "This loop should print the numbers from 1 to 5. Repair it."
+  start: |
+    for (int i = 1; i < 5; i++)
+    {
+        Console.WriteLine(i);
+    }
+  hints:
+    - "The loop stops as soon as the condition is false. What is `i < 5` when i is 5?"
+  model: |
+    for (int i = 1; i <= 5; i++)
+    {
+        Console.WriteLine(i);
+    }
+  tests:
+    - {label: the loop, say: "prints 1, 2, 3, 4 and 5", lines: ["1", "2", "3", "4", "5"], hint: "The number 5 is missing. This is an off-by-one error."}
+guess-number:
+  chapter: 8
+  title: Guess the number
+  task: "The secret number is 42. Keep asking until the guess is right. Print **higher** when the secret is higher than the guess, and **lower** when it is lower. If the answer is not a number, print a message and do not count it. At the end, print **correct** and the number of guesses."
+  start: |
+    int secret = 42; // Later you can use Random.Shared.Next(1, 101).
+    int guess = 0;
+    int count = 0;
+
+    while (guess != secret)
+    {
+        Console.Write("Your guess: ");
+        string text = Console.ReadLine() ?? "";
+
+        // Not a number? Print a message, then continue;
+
+
+        // Count the guess, and print higher, lower or correct.
+
+        break; // Remove this line when your loop is ready.
+    }
+  hints:
+    - "`if (!int.TryParse(text, out guess)) { ... continue; }` goes back to the next question. But then guess is 0, and that is fine, because 0 is not the secret."
+    - "After a valid number: `count++;`, then `if (guess < secret)`, `else if (guess > secret)` and `else`."
+  model: |
+    int secret = 42;
+    int guess = 0;
+    int count = 0;
+
+    while (guess != secret)
+    {
+        Console.Write("Your guess: ");
+        string text = Console.ReadLine() ?? "";
+
+        if (!int.TryParse(text, out guess))
+        {
+            Console.WriteLine("That's not a number.");
+            continue;
+        }
+
+        count++;
+        if (guess < secret)
+        {
+            Console.WriteLine("Higher!");
+        }
+        else if (guess > secret)
+        {
+            Console.WriteLine("Lower!");
+        }
+        else
+        {
+            Console.WriteLine($"Correct! Number of guesses: {count}");
+        }
+    }
+  tests:
+    - {type: ["42"], say: prints correct and 1, has: [correct], num: [1], hint: "The first guess is right, so the count is 1."}
+    - {type: ["50", "25", "42"], label: "50, 25, 42", say: "prints lower, higher, correct and 3", has: [correct], num: [3], rxall: 'lower[^]*higher', hint: "50 is too high, so print lower. 25 is too low, so print higher."}
+    - {type: ["50", "abc", "42"], label: "50, abc, 42", say: counts only 2 guesses, has: [correct], num: [2], hint: "A word is not a guess. Use `TryParse` and `continue` before you count."}
+sum-average:
+  chapter: 8
+  title: Sum and average
+  task: "Keep asking for numbers. An empty line ends the loop. Then print the **count**, the **sum** and the **average**. Something that is not a number gets a message and is not counted. If there were no numbers at all, print the word **no**, for example in “No numbers entered.”"
+  start: |
+    double sum = 0;
+    int count = 0;
+
+    while (true)
+    {
+        Console.Write($"Number {count + 1} (Enter to finish): ");
+        string text = Console.ReadLine() ?? "";
+
+        // An empty line ends the loop.
+        if (text == "") break;
+
+        // A valid number is added and counted. Anything else gets a message.
+
+    }
+
+    // Print the report. Be careful when count is 0.
+
+  hints:
+    - "`if (double.TryParse(text, out double n))`, then `sum += n;` and `count++;`. Print a message in the `else`."
+    - "Check `if (count == 0)` before you divide. Otherwise the average is `sum / count`."
+  solution: 08/SumAverage
+  tests:
+    - {type: ["4", "8", x, "10.5", ""], label: "4, 8, x, 10.5, Enter", say: "prints 3, 22.5 and 7.5", num: [3, 22.5, 7.5], hint: "Only three answers were numbers. Their sum is 22.5, and 22.5 / 3 is 7.5."}
+    - {type: ["5", ""], label: "5, Enter", say: "prints 1, 5 and 5", num: [1, 5], hint: "One number is its own average."}
+    - {type: [""], label: "only Enter", say: prints that there are no numbers, has: ["no"], not: [NaN], hint: "0 divided by 0 gives NaN, which means not a number. Check the count first."}
+fizz-buzz:
+  chapter: 8
+  title: FizzBuzz
+  task: "Print the numbers from 1 to 15, one on each line. But print **Fizz** instead of a multiple of 3, **Buzz** instead of a multiple of 5, and **FizzBuzz** instead of a multiple of both."
+  start: |
+    for (int i = 1; i <= 15; i++)
+    {
+        // Which check must come first?
+        Console.WriteLine(i);
+    }
+  hints:
+    - "`i % 3 == 0` is true for multiples of 3."
+    - "15 is a multiple of both. If you check for 3 first, 15 never becomes FizzBuzz."
+  solution: 08/FizzBuzz
+  tests:
+    - {label: 1 to 15, say: prints 15 correct lines, lines: ["1", "2", Fizz, "4", Buzz, Fizz, "7", "8", Fizz, Buzz, "11", Fizz, "13", "14", FizzBuzz], hint: "Look at the last line first: 15 must be FizzBuzz. So check for both before you check for 3 or for 5."}
+password-retry:
+  chapter: 8
+  title: Three attempts
+  task: "The password is `Sunny2026`. Give the user three attempts. When it is right, print **welcome** and stop asking. After three wrong attempts, print the word **locked**."
+  start: |
+    const string Password = "Sunny2026";
+    bool ok = false;
+
+    for (int attempt = 1; attempt <= 3; attempt++)
+    {
+        Console.Write($"Password (attempt {attempt} of 3): ");
+        string text = Console.ReadLine() ?? "";
+
+        // Right? Remember it, and leave the loop with break.
+
+    }
+
+    // Print welcome or locked.
+
+  hints:
+    - "Inside the loop: `if (text == Password) { ok = true; break; }`"
+    - "After the loop, `ok` tells you what happened: `Console.WriteLine(ok ? \"Welcome!\" : \"Too many attempts. Account locked.\");`"
+  solution: 08/PasswordRetry
+  tests:
+    - {type: [Sunny2026], say: prints welcome after one attempt, has: [welcome], not: [locked], hint: "When the password is right, stop asking at once with `break`."}
+    - {type: [abc, sunny2026, Sunny2026], label: "abc, sunny2026, Sunny2026", say: prints welcome, has: [welcome], not: [locked], hint: "The third attempt is right. Capital letters matter, so the second one is wrong."}
+    - {type: [a, b, c], label: "a, b, c", say: prints locked, has: [locked], not: [welcome], hint: "After three wrong attempts, the loop ends and ok is still false."}
+savings:
+  chapter: 8
+  title: Savings table
+  task: "Someone saves 1000 euros at 3% interest a year. Print one line for each of the first 5 years, with the balance, rounded to cents every year. Then print in how many years the money **doubles**."
+  start: |
+    decimal balance = 1000m;
+
+    // A for loop: 5 years. Print the year and the balance.
+
+
+    // Start again with 1000, and use a while loop to count the years until it is 2000 or more.
+
+  hints:
+    - "In each year: `decimal interest = Math.Round(balance * 0.03m, 2);` and `balance += interest;`"
+    - "For the second part you do not know the number of years, so use `while (balance < 2000m)` and count with `years++`."
+  solution: 08/Savings
+  tests:
+    - {label: the table, say: "prints 1030.00, 1060.90 and 1159.28", num: [1030, 1060.9, 1092.73, 1125.51, 1159.28], hint: "Interest is earned on the new balance, not always on 1000. Round it to two decimals each year."}
+    - {label: the doubling, say: prints 24, num: [24], hint: "Start again with 1000, and count the years while the balance is below 2000."}
+three-methods:
+  chapter: 9
+  title: Three small methods
+  task: "Write the bodies of three methods. **Max** returns the bigger of two numbers. **IsEven** returns true for even numbers. **ToFahrenheit** returns Celsius × 9 / 5 + 32."
+  start: |
+    Console.WriteLine($"Max(4, 9) = {Max(4, 9)}");
+    Console.WriteLine($"IsEven(10) = {IsEven(10)}");
+    Console.WriteLine($"21.5 C = {ToFahrenheit(21.5):F1} F");
+
+    static int Max(int a, int b)
+    {
+        return 0; // Change this.
+    }
+
+    static bool IsEven(int n)
+    {
+        return false; // Change this.
+    }
+
+    static double ToFahrenheit(double celsius)
+    {
+        return 0; // Change this.
+    }
+  hints:
+    - "`return a > b ? a : b;` gives back the bigger number."
+    - "A comparison is already true or false, so `return n % 2 == 0;` is enough."
+  solution: 09/MaxOfTwo
+  tests:
+    - {label: "Max(4, 9)", add: "Console.WriteLine(Max(4, 9));", say: returns 9, num: [9], hint: "9 is bigger than 4."}
+    - {label: "Max(-2, -7)", add: "Console.WriteLine(Max(-2, -7));", say: returns -2, num: [-2], hint: "-2 is bigger than -7. Do you compare the two numbers with each other?"}
+    - {label: "IsEven(10)", add: "Console.WriteLine(IsEven(10));", say: returns True, has: ["True"], hint: "10 divided by 2 leaves nothing."}
+    - {label: "IsEven(7)", add: "Console.WriteLine(IsEven(7));", say: returns False, has: ["False"], hint: "7 divided by 2 leaves 1."}
+    - {label: "ToFahrenheit(21.5)", add: "Console.WriteLine(ToFahrenheit(21.5).ToString(\"F1\"));", say: returns 70.7, num: [70.7], hint: "Start with `celsius * 9`. `9 / 5` alone is integer division and gives 1."}
+name-list:
+  chapter: 9
+  title: A list of names
+  task: "Ask for names until an empty line. A name that is already in the list gets a message and is not added again. Then ask for **one name to remove**. At the end, print the sorted list with numbers, such as `1. Ana`."
+  start: |
+    List<string> names = new();
+
+    while (true)
+    {
+        Console.Write("Name (Enter to finish): ");
+        string name = Console.ReadLine() ?? "";
+        if (name == "") break;
+
+        // Add the name, but only if it is not in the list yet.
+
+    }
+
+    Console.Write("Name to remove: ");
+    string gone = Console.ReadLine() ?? "";
+
+    // Remove it, sort the list, and print it with numbers.
+
+  hints:
+    - "`names.Contains(name)` is true when the name is already there."
+    - "`names.Remove(gone);`, then `names.Sort();`. In the for loop, print `$\"{i + 1}. {names[i]}\"`, because positions start at 0."
+  solution: 09/NameList
+  tests:
+    - {type: [Carla, Ana, Ben, Ana, "", Ben], label: "Carla, Ana, Ben, Ana, Enter, then remove Ben", say: "prints 1. Ana and 2. Carla", rx: '1\.\s*Ana\s+2\.\s*Carla', nonum: [3], hint: "Ana must be there only once, Ben must be gone, and the list must be sorted."}
+    - {type: [Zoe, Adam, "", Max], label: "Zoe, Adam, Enter, then remove Max", say: "prints 1. Adam and 2. Zoe", rx: '1\.\s*Adam\s+2\.\s*Zoe', hint: "Max is not in the list, so nothing is removed. Is the list sorted?"}
+price-lookup:
+  chapter: 9
+  title: A menu lookup method
+  task: "Finish the method **Describe**. For an item on the menu, it returns a text such as `2 x coffee = EUR 4.40`. For anything else, it returns a text with the words **not on the menu**."
+  start: |
+    Dictionary<string, decimal> menu = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["coffee"] = 2.20m,
+        ["tea"] = 1.80m,
+        ["cake"] = 3.75m
+    };
+
+    Console.WriteLine(Describe(menu, "coffee", 2));
+    Console.WriteLine(Describe(menu, "muffin", 1));
+
+    static string Describe(Dictionary<string, decimal> menu, string item, int quantity)
+    {
+        // First, return a message if the item is not on the menu.
+        // Then return the text with the total.
+        return "";
+    }
+  hints:
+    - "`if (!menu.TryGetValue(item, out decimal price))` is a guard clause: return the message inside it."
+    - "The total is `quantity * price`. Print it with `:F2`."
+  model: |
+    Dictionary<string, decimal> menu = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["coffee"] = 2.20m,
+        ["tea"] = 1.80m,
+        ["cake"] = 3.75m
+    };
+
+    Console.WriteLine(Describe(menu, "coffee", 2));
+    Console.WriteLine(Describe(menu, "muffin", 1));
+
+    static string Describe(Dictionary<string, decimal> menu, string item, int quantity)
+    {
+        if (!menu.TryGetValue(item, out decimal price))
+        {
+            return $"'{item}' is not on the menu";
+        }
+        return $"{quantity} x {item} = EUR {quantity * price:F2}";
+    }
+  tests:
+    - {label: "Describe(menu, \"Coffee\", 2)", add: "Console.WriteLine(Describe(menu, \"Coffee\", 2));", say: returns a text with 4.40, num: [4.4], hint: "2 × 2.20 is 4.40. The menu ignores capital letters, so Coffee is found too."}
+    - {label: "Describe(menu, \"tea\", 3)", add: "Console.WriteLine(Describe(menu, \"tea\", 3));", say: returns a text with 5.40, num: [3, 5.4], hint: "3 × 1.80 is 5.40. The quantity must be in the text too."}
+    - {label: "Describe(menu, \"muffin\", 1)", add: "Console.WriteLine(Describe(menu, \"muffin\", 1));", say: returns not on the menu, has: [not on the menu], hint: "`menu[\"muffin\"]` would crash. `TryGetValue` returns false instead."}
+day-name-bug:
+  chapter: 9
+  title: Find the bug
+  task: "**GetDayName(1)** should return Monday, and **GetDayName(7)** should return Sunday. Repair the method."
+  start: |
+    Console.WriteLine(GetDayName(1));
+
+    static string GetDayName(int number)
+    {
+        string[] names = { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+        return names[number];
+    }
+  hints:
+    - "An array starts at position 0. So where is Monday?"
+  model: |
+    Console.WriteLine(GetDayName(1));
+
+    static string GetDayName(int number)
+    {
+        string[] names = { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+        return names[number - 1];
+    }
+  tests:
+    - {label: GetDayName(1), add: "Console.WriteLine(GetDayName(1));", say: returns Monday, has: [Monday], hint: "Day 1 is at position 0."}
+    - {label: GetDayName(4), add: "Console.WriteLine(GetDayName(4));", say: returns Thursday, has: [Thursday], hint: "Day 4 is at position 3."}
+    - {label: GetDayName(7), add: "Console.WriteLine(GetDayName(7));", say: returns Sunday, has: [Sunday], hint: "The array has seven items, so the last position is 6. Position 7 does not exist."}
+grade-stats:
+  chapter: 9
+  title: Grade statistics
+  task: "Write the bodies of three methods. **Average** returns the average, or 0 for an empty list. **Highest** returns the biggest score. **CountAtLeast** returns how many scores are equal to or above the limit."
+  start: |
+    List<int> scores = new() { 95, 72, 88, 45, 67, 91, 53, 79 };
+    Console.WriteLine($"Average: {Average(scores):F1}");
+    Console.WriteLine($"Highest: {Highest(scores)}");
+    Console.WriteLine($"Passed:  {CountAtLeast(scores, 50)}");
+
+    static double Average(List<int> scores)
+    {
+        return 0; // Change this.
+    }
+
+    static int Highest(List<int> scores)
+    {
+        return 0; // Change this.
+    }
+
+    static int CountAtLeast(List<int> scores, int limit)
+    {
+        return 0; // Change this.
+    }
+  hints:
+    - "Average: add all scores in a foreach loop, then return `(double)sum / scores.Count`. Check `scores.Count == 0` first."
+    - "Highest: start with `scores[0]`, and remember every score that is bigger."
+    - "CountAtLeast: add 1 to a counter when `score >= limit`."
+  model: |
+    List<int> scores = new() { 95, 72, 88, 45, 67, 91, 53, 79 };
+    Console.WriteLine($"Average: {Average(scores):F1}");
+    Console.WriteLine($"Highest: {Highest(scores)}");
+    Console.WriteLine($"Passed:  {CountAtLeast(scores, 50)}");
+
+    static double Average(List<int> scores)
+    {
+        if (scores.Count == 0) return 0;
+        int sum = 0;
+        foreach (int score in scores) { sum += score; }
+        return (double)sum / scores.Count;
+    }
+
+    static int Highest(List<int> scores)
+    {
+        int highest = scores[0];
+        foreach (int score in scores)
+        {
+            if (score > highest) { highest = score; }
+        }
+        return highest;
+    }
+
+    static int CountAtLeast(List<int> scores, int limit)
+    {
+        int count = 0;
+        foreach (int score in scores)
+        {
+            if (score >= limit) { count++; }
+        }
+        return count;
+    }
+  tests:
+    - {label: "Average of 7, 8 and 8", add: "Console.WriteLine(Average(new List<int> { 7, 8, 8 }).ToString(\"F2\"));", say: returns 7.67, num: [7.67], hint: "If you got 7.00, you divided an int by an int. Write `(double)sum / scores.Count`."}
+    - {label: "Average of an empty list", add: "Console.WriteLine(Average(new List<int>()));", say: returns 0, num: [0], not: [NaN], hint: "Check `scores.Count == 0` before you divide."}
+    - {label: "Highest of 45, 95 and 72", add: "Console.WriteLine(Highest(new List<int> { 45, 95, 72 }));", say: returns 95, num: [95], hint: "Remember the biggest score so far, and replace it when you find a bigger one."}
+    - {label: "Highest of -5 and -2", add: "Console.WriteLine(Highest(new List<int> { -5, -2 }));", say: returns -2, num: [-2], hint: "If you got 0, you started with 0. Start with the first item of the list."}
+    - {label: "CountAtLeast(50, 49, 80), limit 50", add: "Console.WriteLine(CountAtLeast(new List<int> { 50, 49, 80 }, 50));", say: returns 2, num: [2], hint: "50 itself counts, so use `>=`."}
+word-count:
+  chapter: 9
+  title: Word counter
+  task: "Ask for a sentence. Count how often every word appears, and print one line for each word, with the word and the number, such as `cat 2`. Print the **most frequent word first**."
+  start: |
+    Console.Write("A sentence: ");
+    string text = Console.ReadLine() ?? "";
+    string[] words = text.Split(' ');
+
+    Dictionary<string, int> counts = new();
+
+    // Count each word.
+
+
+    // Print the words, most frequent first.
+
+  hints:
+    - "In a foreach loop: if the word is already a key, add 1. If not, start with 1. In one line: `counts[word] = counts.GetValueOrDefault(word) + 1;`"
+    - "`foreach (var pair in counts.OrderByDescending(p => p.Value))` gives you `pair.Key` and `pair.Value`."
+  model: |
+    Console.Write("A sentence: ");
+    string text = Console.ReadLine() ?? "";
+    string[] words = text.Split(' ');
+
+    Dictionary<string, int> counts = new();
+
+    foreach (string word in words)
+    {
+        counts[word] = counts.GetValueOrDefault(word) + 1;
+    }
+
+    foreach (var pair in counts.OrderByDescending(p => p.Value))
+    {
+        Console.WriteLine($"{pair.Key} {pair.Value}");
+    }
+  tests:
+    - {type: [the cat sat on the mat and the cat slept], say: "prints the 3 first, then cat 2", rx: '(^|\n)\W*the\W+3\s[^]*\bcat\W+2\b[^]*\bmat\W+1\b', hint: "“the” appears three times, so it comes first. “cat” appears twice."}
+    - {type: [a b b], say: "prints b 2, then a 1", rx: '(^|\n)\W*b\W+2\s+\W*a\W+1', hint: "Did you sort by the count, from high to low?"}
+book-class:
+  chapter: 10
+  title: A Book class
+  task: "Finish the class **Book**. The constructor sets `Title`, `Author` and `Year`. `AgeIn(int year)` returns how old the book is in that year. `ToString()` returns a text such as `\"Clean Code\" by Robert C. Martin (2008)`, with the double quotes."
+  start:
+    Book.cs: |
+      class Book
+      {
+          public string Title { get; } = "";
+          public string Author { get; } = "";
+          public int Year { get; }
+
+          // Write the constructor here.
+
+
+          public int AgeIn(int year)
+          {
+              return 0; // Change this.
+          }
+
+          public override string ToString()
+          {
+              return ""; // Change this.
+          }
+      }
+    Program.cs: |
+      // When your constructor is ready, try it here:
+      // Book book = new("Clean Code", "Robert C. Martin", 2008);
+      // Console.WriteLine(book);
+      Console.WriteLine("Work in Book.cs first.");
+  hints:
+    - "The constructor has the name of the class and no return type: `public Book(string title, string author, int year)`. In it, write `Title = title;` and so on."
+    - "`Year` with a capital letter is the property, and `year` is the parameter. The age is `year - Year`."
+    - "A double quote inside a text is `\\\"`: `$\"\\\"{Title}\\\" by {Author} ({Year})\"`."
+  model:
+    Book.cs: |
+      class Book
+      {
+          public string Title { get; }
+          public string Author { get; }
+          public int Year { get; }
+
+          public Book(string title, string author, int year)
+          {
+              Title = title;
+              Author = author;
+              Year = year;
+          }
+
+          public int AgeIn(int year)
+          {
+              return year - Year;
+          }
+
+          public override string ToString()
+          {
+              return $"\"{Title}\" by {Author} ({Year})";
+          }
+      }
+    Program.cs: |
+      Book book = new("Clean Code", "Robert C. Martin", 2008);
+      Console.WriteLine(book);
+  tests:
+    - {label: the constructor, main: "Book b = new(\"Emma\", \"Jane Austen\", 1815);\n§\nConsole.WriteLine($\"{b.Title}, {b.Author}, {b.Year}\");", say: keeps the three values, has: [Emma, Jane Austen], num: [1815], hint: "The constructor must take a title, an author and a year, in this order, and store each one in its property."}
+    - {label: AgeIn(2026), main: "Book b = new(\"Clean Code\", \"Robert C. Martin\", 2008);\n§\nConsole.WriteLine(b.AgeIn(2026));", say: returns 18, num: [18], hint: "2026 - 2008 is 18."}
+    - {label: ToString(), main: "Book b = new(\"Clean Code\", \"Robert C. Martin\", 2008);\n§\nConsole.WriteLine(b);", say: "returns \"Clean Code\" by Robert C. Martin (2008)", lines: ["\"Clean Code\" by Robert C. Martin (2008)"], hint: "Compare every character: the double quotes, the word by, and the round brackets."}
+bank-account:
+  chapter: 10
+  title: A bank account that can’t be broken
+  task: "Finish **Deposit** and **Withdraw**. Both refuse amounts of zero or less with an `ArgumentException`. Withdraw also refuses more than the balance, with an `InvalidOperationException`. Every success adds 1 to `TransactionCount`. A refused action changes nothing."
+  start:
+    BankAccount.cs: |
+      class BankAccount
+      {
+          public string Owner { get; }
+          public decimal Balance { get; private set; }
+          public int TransactionCount { get; private set; }
+
+          public BankAccount(string owner)
+          {
+              Owner = owner;
+          }
+
+          public void Deposit(decimal amount)
+          {
+              // Check first, then change the balance and the count.
+          }
+
+          public void Withdraw(decimal amount)
+          {
+              // Two checks here.
+          }
+      }
+    Program.cs: |
+      BankAccount account = new("Ana");
+      account.Deposit(100);
+      account.Withdraw(30);
+      Console.WriteLine($"{account.Owner}: {account.Balance}, {account.TransactionCount} transactions");
+  hints:
+    - "A check looks like this: `if (amount <= 0) throw new ArgumentException(\"The amount must be more than zero.\");`"
+    - "Do all checks first. Only then change the balance and write `TransactionCount++;`."
+  model:
+    BankAccount.cs: |
+      class BankAccount
+      {
+          public string Owner { get; }
+          public decimal Balance { get; private set; }
+          public int TransactionCount { get; private set; }
+
+          public BankAccount(string owner)
+          {
+              Owner = owner;
+          }
+
+          public void Deposit(decimal amount)
+          {
+              if (amount <= 0) throw new ArgumentException("A deposit must be more than zero.");
+              Balance += amount;
+              TransactionCount++;
+          }
+
+          public void Withdraw(decimal amount)
+          {
+              if (amount <= 0) throw new ArgumentException("A withdrawal must be more than zero.");
+              if (amount > Balance) throw new InvalidOperationException($"Not enough money: balance is {Balance}.");
+              Balance -= amount;
+              TransactionCount++;
+          }
+      }
+    Program.cs: |
+      BankAccount account = new("Ana");
+      account.Deposit(100);
+      account.Withdraw(30);
+      Console.WriteLine($"{account.Owner}: {account.Balance}, {account.TransactionCount} transactions");
+  tests:
+    - {label: "deposit 100, withdraw 30", main: "BankAccount a = new(\"Ana\");\na.Deposit(100);\na.Withdraw(30);\n§\nConsole.WriteLine($\"balance {a.Balance}, {a.TransactionCount} transactions\");", say: "has a balance of 70 and 2 transactions", num: [70, 2], hint: "Deposit adds to the balance and Withdraw takes away. Both count one transaction."}
+    - {label: "deposit -5", main: "BankAccount a = new(\"Ana\");\n§\ntry { a.Deposit(-5); Console.WriteLine(\"accepted\"); } catch (Exception e) { Console.WriteLine(\"refused with \" + e.GetType().Name); }", say: refuses with an ArgumentException, has: [ArgumentException], hint: "Check `amount <= 0` at the start of Deposit."}
+    - {label: "deposit 0", main: "BankAccount a = new(\"Ana\");\n§\ntry { a.Deposit(0); Console.WriteLine(\"accepted\"); } catch (Exception e) { Console.WriteLine(\"refused with \" + e.GetType().Name); }", say: refuses with an ArgumentException, has: [ArgumentException], hint: "Zero is refused too, so use `<=` and not `<`."}
+    - {label: "withdraw 500 from 70", main: "BankAccount a = new(\"Ana\");\na.Deposit(70);\n§\ntry { a.Withdraw(500); Console.WriteLine(\"accepted\"); } catch (Exception e) { Console.WriteLine(\"refused with \" + e.GetType().Name); }\nConsole.WriteLine($\"balance {a.Balance}, {a.TransactionCount} transaction\");", say: "refuses with an InvalidOperationException, and the balance stays 70", has: [InvalidOperationException], num: [70, 1], hint: "Check `amount > Balance` before you change anything."}
+    - {label: "withdraw all 70", main: "BankAccount a = new(\"Ana\");\na.Deposit(70);\n§\ntry { a.Withdraw(70); Console.WriteLine($\"balance {a.Balance}\"); } catch (Exception e) { Console.WriteLine(\"refused with \" + e.GetType().Name); }", say: "has a balance of 0", num: [0], hint: "Taking out everything is allowed, so use `>` and not `>=`."}
+shapes:
+  chapter: 10
+  title: Shapes
+  task: "Make **Rectangle** and **Circle** follow the interface `IShape`. A rectangle’s name is Rectangle, or Square when both sides are equal. A circle’s name is Circle, and its area is π × radius × radius."
+  start:
+    Shapes.cs: |
+      interface IShape
+      {
+          string Name { get; }
+          double Area();
+      }
+
+      class Rectangle : IShape
+      {
+          private readonly double width;
+          private readonly double height;
+
+          public Rectangle(double width, double height)
+          {
+              this.width = width;
+              this.height = height;
+          }
+
+          public string Name => ""; // Change this.
+          public double Area() => 0; // Change this.
+      }
+
+      // Write the class Circle here. Its constructor takes a radius.
+
+    Program.cs: |
+      List<IShape> shapes = new() { new Rectangle(4, 2.5) };
+      // Add new Circle(1) and new Rectangle(3, 3) to the list.
+
+      foreach (IShape shape in shapes)
+      {
+          Console.WriteLine($"{shape.Name} {shape.Area():F2}");
+      }
+  hints:
+    - "The conditional operator chooses the name: `width == height ? \"Square\" : \"Rectangle\"`."
+    - "Circle starts with `class Circle : IShape`. It needs a private field for the radius, a constructor, `Name` and `Area()`. Use `Math.PI`."
+  model:
+    Shapes.cs: |
+      interface IShape
+      {
+          string Name { get; }
+          double Area();
+      }
+
+      class Rectangle : IShape
+      {
+          private readonly double width;
+          private readonly double height;
+
+          public Rectangle(double width, double height)
+          {
+              this.width = width;
+              this.height = height;
+          }
+
+          public string Name => width == height ? "Square" : "Rectangle";
+          public double Area() => width * height;
+      }
+
+      class Circle : IShape
+      {
+          private readonly double radius;
+
+          public Circle(double radius)
+          {
+              this.radius = radius;
+          }
+
+          public string Name => "Circle";
+          public double Area() => Math.PI * radius * radius;
+      }
+    Program.cs: |
+      List<IShape> shapes = new() { new Rectangle(4, 2.5), new Circle(1), new Rectangle(3, 3) };
+
+      foreach (IShape shape in shapes)
+      {
+          Console.WriteLine($"{shape.Name} {shape.Area():F2}");
+      }
+  tests:
+    - {label: "a rectangle of 4 by 2.5", main: "IShape s = new Rectangle(4, 2.5);\n§\nConsole.WriteLine($\"{s.Name} {s.Area():F2}\");", say: "is a Rectangle with area 10.00", has: [Rectangle], num: [10], hint: "The area is width × height."}
+    - {label: "a rectangle of 3 by 3", main: "IShape s = new Rectangle(3, 3);\n§\nConsole.WriteLine($\"{s.Name} {s.Area():F2}\");", say: "is a Square with area 9.00", has: [Square], num: [9], hint: "Compare the two sides to choose the name."}
+    - {label: "a circle with radius 1", main: "IShape s = new Circle(1);\n§\nConsole.WriteLine($\"{s.Name} {s.Area():F2}\");", say: "is a Circle with area 3.14", has: [Circle], num: [3.14], hint: "Write a class Circle that follows IShape. Its area is `Math.PI * radius * radius`."}
+student:
+  chapter: 10
+  title: Student scores
+  task: "Finish the class **Student**. `AddScore` refuses a score below 0 or above 100 with an `ArgumentOutOfRangeException`. `Average` and `Best` are calculated from the scores. Without any scores, both are 0."
+  start:
+    Student.cs: |
+      class Student
+      {
+          private readonly List<int> scores = new();
+
+          public string Name { get; }
+          public double Average => 0; // Change this.
+          public int Best => 0; // Change this.
+
+          public Student(string name)
+          {
+              Name = name;
+          }
+
+          public void AddScore(int score)
+          {
+              // Check the score, then add it.
+          }
+      }
+    Program.cs: |
+      Student carla = new("Carla");
+      carla.AddScore(80);
+      carla.AddScore(95);
+      Console.WriteLine($"{carla.Name}: average {carla.Average:F1}, best {carla.Best}");
+  hints:
+    - "`if (score < 0 || score > 100) throw new ArgumentOutOfRangeException(nameof(score));`"
+    - "LINQ can do the work, but it crashes on an empty list. So write `scores.Count == 0 ? 0 : scores.Average()`."
+  model:
+    Student.cs: |
+      class Student
+      {
+          private readonly List<int> scores = new();
+
+          public string Name { get; }
+          public double Average => scores.Count == 0 ? 0 : scores.Average();
+          public int Best => scores.Count == 0 ? 0 : scores.Max();
+
+          public Student(string name)
+          {
+              Name = name;
+          }
+
+          public void AddScore(int score)
+          {
+              if (score < 0 || score > 100) throw new ArgumentOutOfRangeException(nameof(score), "A score must be from 0 to 100.");
+              scores.Add(score);
+          }
+      }
+    Program.cs: |
+      Student carla = new("Carla");
+      carla.AddScore(80);
+      carla.AddScore(95);
+      Console.WriteLine($"{carla.Name}: average {carla.Average:F1}, best {carla.Best}");
+  tests:
+    - {label: "scores 80, 95 and 81", main: "Student s = new(\"Carla\");\ns.AddScore(80); s.AddScore(95); s.AddScore(81);\n§\nConsole.WriteLine($\"average {s.Average:F1}, best {s.Best}\");", say: "has an average of 85.3 and a best of 95", num: [85.3, 95], hint: "Add each score to the list. Average and Best are worked out from that list."}
+    - {label: "no scores", main: "Student s = new(\"Dan\");\n§\nConsole.WriteLine($\"average {s.Average:F1}, best {s.Best}\");", say: "has 0 for both", num: [0], not: [NaN], hint: "`Average()` and `Max()` crash on an empty list. Check `scores.Count` first."}
+    - {label: "score 101", main: "Student s = new(\"Eva\");\n§\ntry { s.AddScore(101); Console.WriteLine(\"accepted\"); } catch (Exception e) { Console.WriteLine(\"refused with \" + e.GetType().Name); }", say: refuses with an ArgumentOutOfRangeException, has: [ArgumentOutOfRangeException], hint: "Everything above 100 is refused."}
+    - {label: "scores 0 and 100", main: "Student s = new(\"Eva\");\n§\ntry { s.AddScore(0); s.AddScore(100); Console.WriteLine($\"accepted, best {s.Best}\"); } catch (Exception e) { Console.WriteLine(\"refused with \" + e.GetType().Name); }", say: accepts both, has: [accepted], num: [100], hint: "0 and 100 themselves are allowed. Use `<` and `>`, not `<=` and `>=`."}
+debug-me:
+  chapter: 10
+  title: "Debugging hunt: DebugMe"
+  task: "The average of 7, 8 and 8 should be 7.67, but this program prints 7.00. Select “Step through” and watch the values. Then repair the program."
+  start: |
+    int[] values = { 7, 8, 8 };
+    int sum = 0;
+
+    foreach (int v in values)
+    {
+        sum += v;
+    }
+
+    double average = sum / values.Length;
+    Console.WriteLine($"Average: {average:F2}");
+  hints:
+    - "Before the last step, sum is 23, and that is right. So the mistake comes after the loop."
+    - "23 and 3 are both whole numbers, so C# throws the fraction away before it stores the result. Turn one of them into a double first."
+  model: |
+    int[] values = { 7, 8, 8 };
+    int sum = 0;
+
+    foreach (int v in values)
+    {
+        sum += v;
+    }
+
+    double average = (double)sum / values.Length;
+    Console.WriteLine($"Average: {average:F2}");
+  tests:
+    - {label: the program, say: prints 7.67, num: [7.67], hint: "`(double)sum / values.Length` divides with decimals. The brackets belong around the word double only."}
+quiz-loop:
+  chapter: 8
+  title: A times-table quiz
+  task: "Ask five multiplication questions and count the right answers. When an answer is not a number, ask again. At the end, print the score, such as `You scored 2 out of 5.`"
+  start: |
+    int score = 0;
+
+    for (int q = 1; q <= 5; q++)
+    {
+        int a = q + 2;
+        int b = q * 2 + 1;
+        Console.Write($"Question {q}: {a} x {b} = ");
+        string text = Console.ReadLine() ?? "";
+
+        // Not a number? Ask again. Then compare the answer with a * b.
+
+    }
+
+    Console.WriteLine($"You scored {score} out of 5.");
+  hints:
+    - "Use an inner loop: `int answer; while (!int.TryParse(text, out answer)) { ... }`. Inside it, ask again and read `text` again."
+    - "`if (answer == a * b) { score++; }`"
+  solution: 08/QuizLoop
+  tests:
+    - {type: ["15", twenty, "20", "35", "42", "66"], label: "15, twenty, 20, 35, 42, 66", say: prints 2 out of 5, rx: '2\W+(out of|of)\W+5', hint: "The word twenty is not an answer, so that question is asked again. 20 and 35 are right. The other three are wrong."}
+    - {type: ["9", "20", "35", "54", "77"], label: "9, 20, 35, 54, 77", say: prints 5 out of 5, rx: '5\W+(out of|of)\W+5', hint: "All five answers are right here. Does score go up for each one?"}
+phone-book:
+  chapter: 9
+  title: A phone book
+  task: "Look up names until an empty line. When a name is in the book, print its number. When it is not, ask for the number and save it."
+  start: |
+    Dictionary<string, string> phones = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Ana"] = "912 000 001",
+        ["Ben"] = "912 000 002",
+        ["Carla"] = "912 000 003"
+    };
+
+    while (true)
+    {
+        Console.Write("Look up a name (Enter to quit): ");
+        string name = Console.ReadLine() ?? "";
+        if (name == "") break;
+
+        // In the book: print the number. Not in the book: ask for the number and save it.
+
+    }
+  hints:
+    - "`if (phones.TryGetValue(name, out string? number))` is true when the name is there, and `number` then holds the number."
+    - "In the `else`: read the number with `Console.ReadLine()`, then `phones[name] = newNumber;`"
+  model: |
+    Dictionary<string, string> phones = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Ana"] = "912 000 001",
+        ["Ben"] = "912 000 002",
+        ["Carla"] = "912 000 003"
+    };
+
+    while (true)
+    {
+        Console.Write("Look up a name (Enter to quit): ");
+        string name = Console.ReadLine() ?? "";
+        if (name == "") break;
+
+        if (phones.TryGetValue(name, out string? number))
+        {
+            Console.WriteLine($"{name}: {number}");
+        }
+        else
+        {
+            Console.Write($"{name} isn't in the book. Their number: ");
+            phones[name] = Console.ReadLine() ?? "";
+            Console.WriteLine("Saved.");
+        }
+    }
+  tests:
+    - {type: [ana, ""], label: "ana, Enter", whole: true, say: prints 912 000 001, has: ["912 000 001"], hint: "The dictionary ignores capital letters, so ana finds Ana."}
+    - {type: [dave, "912 000 009", Dave, ""], label: "dave, 912 000 009, Dave, Enter", whole: true, say: prints 912 000 009, has: ["912 000 009"], hint: "Dave is new, so the second answer is his number. After you save it, looking up Dave must print it."}
+task-item:
+  chapter: 10
+  title: Extend TaskFlow’s TaskItem
+  task: "Add three things to **TaskItem**. `Reopen()` sets IsDone back to false. `DaysUntilDue(DateTime today)` returns the number of days as an `int?`, or null without a due date. `Notes` can be empty, but refuses more than 200 characters with an `ArgumentException`."
+  start:
+    TaskItem.cs: |
+      class TaskItem
+      {
+          public int Id { get; }
+          public string Title { get; private set; }
+          public bool IsDone { get; private set; }
+          public DateTime? DueDate { get; set; }
+
+          public TaskItem(int id, string title)
+          {
+              Id = id;
+              Title = title;
+          }
+
+          public void MarkDone() => IsDone = true;
+
+          // 1. Write Reopen here.
+
+
+          // 2. Write DaysUntilDue here.
+
+
+          // 3. This property accepts everything. Make it refuse a text of more than 200 characters.
+          public string Notes { get; set; } = "";
+      }
+    Program.cs: |
+      TaskItem task = new(1, "Write report") { DueDate = new DateTime(2026, 11, 6) };
+      task.MarkDone();
+      Console.WriteLine($"{task.Title}, done: {task.IsDone}");
+  hints:
+    - "`public void Reopen() => IsDone = false;`"
+    - "Subtracting two dates gives a TimeSpan, and `.Days` is its number of days: `if (DueDate is null) return null; return (DueDate.Value - today).Days;`"
+    - "Notes needs a private field: `private string notes = \"\";`. In the set part, check `value.Length > 200` and throw. Otherwise store it with `notes = value;`."
+  model:
+    TaskItem.cs: |
+      class TaskItem
+      {
+          private string notes = "";
+
+          public int Id { get; }
+          public string Title { get; private set; }
+          public bool IsDone { get; private set; }
+          public DateTime? DueDate { get; set; }
+
+          public TaskItem(int id, string title)
+          {
+              Id = id;
+              Title = title;
+          }
+
+          public void MarkDone() => IsDone = true;
+          public void Reopen() => IsDone = false;
+
+          public int? DaysUntilDue(DateTime today)
+          {
+              if (DueDate is null) return null;
+              return (DueDate.Value - today).Days;
+          }
+
+          public string Notes
+          {
+              get { return notes; }
+              set
+              {
+                  if (value.Length > 200) throw new ArgumentException("Notes can be at most 200 characters.");
+                  notes = value;
+              }
+          }
+      }
+    Program.cs: |
+      TaskItem task = new(1, "Write report") { DueDate = new DateTime(2026, 11, 6) };
+      task.MarkDone();
+      task.Reopen();
+      Console.WriteLine($"{task.Title}, done: {task.IsDone}, days left: {task.DaysUntilDue(new DateTime(2026, 11, 4))}");
+  tests:
+    - {label: "MarkDone, then Reopen", main: "TaskItem t = new(1, \"Write report\");\nt.MarkDone();\nt.Reopen();\n§\nConsole.WriteLine($\"done: {t.IsDone}\");", say: "done is False", has: ["False"], hint: "Reopen does the opposite of MarkDone."}
+    - {label: "due in 2 days", main: "TaskItem t = new(1, \"Write report\") { DueDate = new DateTime(2026, 11, 6) };\n§\nConsole.WriteLine(t.DaysUntilDue(new DateTime(2026, 11, 4)));", say: returns 2, num: [2], hint: "Take the due date minus today, not the other way round."}
+    - {label: "2 days late", main: "TaskItem t = new(1, \"Write report\") { DueDate = new DateTime(2026, 11, 2) };\n§\nConsole.WriteLine(t.DaysUntilDue(new DateTime(2026, 11, 4)));", say: returns -2, num: [-2], hint: "A late task gives a negative number, and that is fine."}
+    - {label: "no due date", main: "TaskItem t = new(1, \"Write report\");\n§\nConsole.WriteLine(t.DaysUntilDue(new DateTime(2026, 11, 4)) is null ? \"null\" : \"a number\");", say: returns null, has: ["null"], hint: "The return type is `int?`, so you may return null."}
+    - {label: "notes of 200 characters", main: "TaskItem t = new(1, \"Write report\");\n§\ntry { t.Notes = new string('x', 200); Console.WriteLine($\"accepted, {t.Notes.Length} characters\"); } catch (Exception e) { Console.WriteLine(\"refused with \" + e.GetType().Name); }", say: accepts them, has: [accepted], num: [200], hint: "Exactly 200 is allowed, so use `>` and not `>=`. And does set store the value?"}
+    - {label: "notes of 201 characters", main: "TaskItem t = new(1, \"Write report\");\nt.Notes = \"old\";\n§\ntry { t.Notes = new string('x', 201); Console.WriteLine(\"accepted\"); } catch (Exception e) { Console.WriteLine(\"refused with \" + e.GetType().Name + \", notes are still \" + t.Notes); }", say: "refuses them with an ArgumentException, and keeps the old notes", has: [ArgumentException, old], hint: "Check the length before you store the value."}
+library:
+  chapter: 10
+  title: A small library
+  task: "Write three methods of **Library**. `Borrow` lends a book, unless the title is unknown or someone else has the book. `Return` brings it back, unless it wasn’t borrowed. Both return a polite message. `PrintAll` prints every book, sorted by title, with who has it."
+  start:
+    Library.cs: |
+      class Book
+      {
+          public string Title { get; }
+          public string? BorrowedBy { get; private set; }
+          public bool IsAvailable => BorrowedBy is null;
+
+          public Book(string title) { Title = title; }
+
+          public void LendTo(string person) => BorrowedBy = person;
+          public void GiveBack() => BorrowedBy = null;
+      }
+
+      class Library
+      {
+          private readonly List<Book> books = new();
+
+          public void Add(Book book) => books.Add(book);
+
+          // This finds a book by its title, or gives null.
+          private Book? Find(string title) =>
+              books.FirstOrDefault(b => b.Title.Equals(title, StringComparison.OrdinalIgnoreCase));
+
+          public string Borrow(string title, string person)
+          {
+              return "";
+          }
+
+          public string Return(string title)
+          {
+              return "";
+          }
+
+          public void PrintAll()
+          {
+          }
+      }
+    Program.cs: |
+      Library library = new();
+      library.Add(new Book("Refactoring"));
+      library.Add(new Book("Clean Code"));
+
+      Console.WriteLine(library.Borrow("Refactoring", "Ana"));
+      Console.WriteLine(library.Borrow("Refactoring", "Ben"));
+      Console.WriteLine(library.Return("Refactoring"));
+      library.PrintAll();
+  hints:
+    - "Start both methods with `Book? book = Find(title);`. Then use guard clauses: return a message when book is null, or when it isn’t available."
+    - "In Return, remember who had the book before you call `GiveBack()`: `string who = book.BorrowedBy!;`"
+    - "`foreach (Book b in books.OrderBy(b => b.Title))` goes through the books in order."
+  model:
+    Library.cs: |
+      class Book
+      {
+          public string Title { get; }
+          public string? BorrowedBy { get; private set; }
+          public bool IsAvailable => BorrowedBy is null;
+
+          public Book(string title) { Title = title; }
+
+          public void LendTo(string person) => BorrowedBy = person;
+          public void GiveBack() => BorrowedBy = null;
+      }
+
+      class Library
+      {
+          private readonly List<Book> books = new();
+
+          public void Add(Book book) => books.Add(book);
+
+          private Book? Find(string title) =>
+              books.FirstOrDefault(b => b.Title.Equals(title, StringComparison.OrdinalIgnoreCase));
+
+          public string Borrow(string title, string person)
+          {
+              Book? book = Find(title);
+              if (book is null) return $"Sorry, we don't have \"{title}\".";
+              if (!book.IsAvailable) return $"\"{title}\" is already borrowed by {book.BorrowedBy}.";
+              book.LendTo(person);
+              return $"{person} borrowed \"{title}\".";
+          }
+
+          public string Return(string title)
+          {
+              Book? book = Find(title);
+              if (book is null || book.IsAvailable) return $"\"{title}\" wasn't borrowed.";
+              string who = book.BorrowedBy!;
+              book.GiveBack();
+              return $"{who} returned \"{title}\".";
+          }
+
+          public void PrintAll()
+          {
+              foreach (Book b in books.OrderBy(b => b.Title))
+              {
+                  Console.WriteLine($"{b.Title}: {(b.IsAvailable ? "available" : "borrowed by " + b.BorrowedBy)}");
+              }
+          }
+      }
+    Program.cs: |
+      Library library = new();
+      library.Add(new Book("Refactoring"));
+      library.Add(new Book("Clean Code"));
+
+      Console.WriteLine(library.Borrow("Refactoring", "Ana"));
+      Console.WriteLine(library.Borrow("Refactoring", "Ben"));
+      Console.WriteLine(library.Return("Refactoring"));
+      library.PrintAll();
+  tests:
+    - {label: "Ana borrows a book", main: "Library l = new(); Book b = new(\"Refactoring\"); l.Add(b);\nl.Borrow(\"refactoring\", \"Ana\");\n§\nConsole.WriteLine($\"the book is with {b.BorrowedBy ?? \"nobody\"}\");", say: the book is with Ana, has: [Ana], hint: "Find the book, then call `book.LendTo(person)`."}
+    - {label: "Ben wants the same book", main: "Library l = new(); Book b = new(\"Refactoring\"); l.Add(b);\nl.Borrow(\"Refactoring\", \"Ana\");\nl.Borrow(\"Refactoring\", \"Ben\");\n§\nConsole.WriteLine($\"the book is with {b.BorrowedBy ?? \"nobody\"}\");", say: the book is still with Ana, has: [Ana], hint: "Check `book.IsAvailable` before you lend it."}
+    - {label: "an unknown title", main: "Library l = new(); l.Add(new Book(\"Refactoring\"));\n§\nConsole.WriteLine(\"message: \" + l.Borrow(\"Design Patterns\", \"Ben\"));", say: returns a message and does not crash, rx: 'message: \S+', hint: "`Find` gives null for an unknown title. Return a message before you use the book."}
+    - {label: "Ana returns it", main: "Library l = new(); Book b = new(\"Refactoring\"); l.Add(b);\nl.Borrow(\"Refactoring\", \"Ana\");\nstring m = l.Return(\"Refactoring\");\n§\nConsole.WriteLine($\"{m} The book is with {b.BorrowedBy ?? \"nobody\"}\");", say: "says that Ana returned it, and the book is with nobody", has: [Ana, nobody], hint: "Keep the name before you call `GiveBack()`, because after that it is gone."}
+    - {label: "returning a book that wasn’t borrowed", main: "Library l = new(); l.Add(new Book(\"Refactoring\"));\n§\nConsole.WriteLine(\"message: \" + l.Return(\"Refactoring\"));", say: returns a message and does not crash, rx: 'message: \S+', hint: "When the book is available, nobody can return it."}
+    - {label: "PrintAll", main: "Library l = new(); l.Add(new Book(\"Refactoring\")); l.Add(new Book(\"Clean Code\"));\nl.Borrow(\"Refactoring\", \"Ana\");\n§\nl.PrintAll();", say: "prints Clean Code first, then Refactoring with Ana", rx: 'Clean Code[^]*Refactoring[^\n]*Ana', hint: "Sort with `OrderBy(b => b.Title)`, and print who has each book on the same line."}

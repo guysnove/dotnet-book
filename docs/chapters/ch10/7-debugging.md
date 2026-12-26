@@ -7,7 +7,12 @@ lesson: 7
 
 ### Guessing versus looking
 
-{{picture 10-125-0 | Guessing versus looking. Debugging by guessing; change something, run, hope; Read the code and imagine what happens Add Console.WriteLine everywhere Change things until it seems to work; Never quite sure why it was wrong; Debugging with a debugger; pause, look, understand; Pause the program at any line See every variable's real value Run one line at a time; Find the exact line where reality differs}}
+| Debugging by guessing: change something, run, hope | Debugging with a debugger: pause, look, understand |
+| --- | --- |
+| Read the code and imagine what happens | Pause the program at any line |
+| Add Console.WriteLine everywhere | See every variable’s real value |
+| Change things until it seems to work | Run one line at a time |
+| Never quite sure why it was wrong | Find the exact line where reality differs |
 
 Now, the second big topic of this chapter: debugging. A bug is a mistake that makes a program do the wrong thing. Every programmer writes bugs, every day. What separates beginners from professionals is how quickly they find them. Most beginners debug by guessing. They read the code, imagine what it does, change something, and run it again. Or they scatter WriteLine calls everywhere, to print values. That sometimes works. But often you fix the symptom, without ever understanding the cause.
 
@@ -15,7 +20,15 @@ A debugger is a tool that lets you pause your program at any line, while it’s 
 
 ### The debugger’s vocabulary
 
-{{picture 10-126-0 | The debugger’s vocabulary. Word; Breakpoint; Start debugging; Step over Step into Step out; Continue; Call stack; Means; A line where the program will pause; Run the program with the debugger attached; Run this line, then pause on the next one; If this line calls a method, go inside it Finish this method, pause back in the caller Run until the next breakpoint, or the end; The chain of method calls that led here; VS Code key; (or click the margin) FS; F10; F11; Shift+F11; a panel}}
+| Word | Means | VS Code key |
+| --- | --- | --- |
+| Breakpoint | A line where the program will pause | F9 (or click the margin) |
+| Start debugging | Run the program with the debugger attached | F5 |
+| Step over | Run this line, then pause on the next one | F10 |
+| Step into | If this line calls a method, go inside it | F11 |
+| Step out | Finish this method, pause back in the caller | Shift+F11 |
+| Continue | Run until the next breakpoint, or the end | F5 |
+| Call stack | The chain of method calls that led here | a panel |
 
 Here’s the debugger’s vocabulary. The names are almost the same in every debugger, in every language. A breakpoint is a line where the program will pause. In VS Code, you click in the margin to the left of a line number, and a red dot appears. Or you press F9. Start debugging runs your program with the debugger attached. In VS Code, F5. Step over runs the current line, then pauses on the next. If the line calls a method, the method runs completely, without stopping. F10. Step into is the same, except that if the line calls one of your methods, you go inside it, and pause on its first line. F11.
 
@@ -23,7 +36,12 @@ Step out finishes the current method, and pauses back where it was called from. 
 
 ### Debugging in VS Code: what you’ll see
 
-{{picture 10-127-0 | Debugging in VS Code: what you’ll see. breakpoint click left of the line number: a red dot appears; Run and Debug F5; the first time, choose C# and your project if asked Paused the current line is highlighted in yellow, and a toolbar appears at the top Variables panel on the left: every local variable and its value right now; Watch and Call Stack type an expression to watch it; see which methods led here; Hover hover over any variable in the code to see its value}}
+1. **Set a breakpoint:** click left of the line number, and a red dot appears.
+2. **Run and Debug:** press F5. The first time, choose C# and your project if asked.
+3. **Paused:** the current line is highlighted in yellow, and a toolbar appears at the top.
+4. **Variables panel:** on the left, every local variable and its value right now.
+5. **Watch and Call Stack:** type an expression to watch it, and see which methods led here.
+6. **Hover** over any variable in the code to see its value.
 
 Here’s what debugging looks like in VS Code, with the C# Dev Kit from Chapter 3. This screen is a description, not a recording: menus can move a little between versions. After this, I’ll show you a real debugging session, recorded with a command-line debugger, so you can see the real values. Click to the left of a line number. A red dot appears: that’s your breakpoint. Press F5, or open the Run and Debug view on the left, and click its button.
 
@@ -91,7 +109,12 @@ I pressed continue twice, which I’ve combined into one line here to save space
 
 ### A debugging routine that works
 
-{{picture 10-138-0 | A debugging routine that works. Step What to do; 1. Reproduce Find the exact input that shows the bug, every time; 2. Expect Write down what should happen, with real numbers; 3. Narrow Put a breakpoint where the wrong value is produced 4. Look Step and compare each value with what you expected 5. Fix one thing Change only the line that causes it, then run again; 6. Keep a test Keep the input that failed, and check it after every change}}
+1. **Reproduce:** find the exact input that shows the bug, every time.
+2. **Expect:** write down what should happen, with real numbers.
+3. **Narrow:** put a breakpoint where the wrong value is produced.
+4. **Look:** step and compare each value with what you expected.
+5. **Fix one thing:** change only the line that causes it, then run again.
+6. **Keep a test:** keep the input that failed, and check it after every change.
 
 Here’s a debugging routine that works for any bug, in any program. Reproduce: find exactly which input shows the bug, every time. A bug you can’t reproduce is very hard to fix. Expect: write down what should happen, with real numbers. 14.10, not 7.50. Without an expectation, you can’t spot the difference. Narrow: put a breakpoint close to where the wrong value is produced. If you don’t know where, start early, and step forward. Look: step through, and compare each value with what you expected.
 
@@ -109,9 +132,9 @@ Your turn to debug. Here’s a program called DebugMe. It works out the average 
 
 But the real output says 7.00. Use the routine. You know the input, and what you expect. Put a breakpoint inside Average, and look at the values. Open the DebugMe project from this chapter’s code in VS Code, and try it.
 
-<details class="answer" markdown="1"><summary>Show the answer</summary>
+[Repair it here and check it](practice.md#debug-me){ .btn }
 
-{{output 10/DebugMe}}
+<details class="answer" markdown="1"><summary>Show the answer</summary>
 
 {{output 10/DebugMe}}
 
@@ -129,7 +152,11 @@ Step over the line, and result is seven. You’ve seen this in Chapter 6: dividi
 
 ### More debugging habits
 
-{{picture 10-143-0 | More debugging habits. the first line of an error or exception, slowly, before; Read the message anything else; describe each line to someone, or a rubber duck; the bug; Explain it out loud often appears; Make it smaller remove code until the bug disappears; the last removal is the; clue if you use WriteLine, print names and values: "i=3; Print with purpose total=7.50"; Take abreak fresh eyes find in minutes what tired eyes miss for hours}}
+1. **Read the message:** the first line of an error or exception, slowly, before anything else.
+2. **Explain it out loud:** describe each line to someone, or a rubber duck; the bug often appears.
+3. **Make it smaller:** remove code until the bug disappears; the last removal is the clue.
+4. **Print with purpose:** if you use WriteLine, print names and values: `i=3 total=7.50`.
+5. **Take a break:** fresh eyes find in minutes what tired eyes miss for hours.
 
 And a few more habits that experienced developers rely on, alongside the debugger. Read the message. The first line of an error or exception, read slowly, answers more questions than anything else. Beginners often skip straight past it. Explain it out loud. Describe what each line does, to a colleague, or even to a rubber duck on your desk. Programmers really do this. It’s called rubber duck debugging, and it works, because explaining forces you to stop assuming. Make it smaller. Remove code, piece by piece, until the bug disappears.
 
@@ -137,7 +164,13 @@ The last thing you removed is your clue. Print with purpose. Printing values is 
 
 ### Debugging questions beginners ask
 
-{{picture 10-144-0 | Debugging questions beginners ask. Question; My breakpoint is never hit. Why? The red dot is hollow or grey; Can change a value while paused? Does debugging slow the program? Will this work for web apps? Answer; That line never runs, or you used dotnet run instead of F5; The code isn't built yet, or the file isn't part of the project; Yes, in VS Code's Variables panel; useful to test an idea A little, while paused or stepping; it's for development only; Yes: TaskFlow's pages can be paused and inspected the same way}}
+| Question | Answer |
+| --- | --- |
+| My breakpoint is never hit. Why? | That line never runs, or you used `dotnet run` instead of F5 |
+| The red dot is hollow or grey | The code isn’t built yet, or the file isn’t part of the project |
+| Can I change a value while paused? | Yes, in VS Code’s Variables panel; useful to test an idea |
+| Does debugging slow the program? | A little, while paused or stepping; it’s for development only |
+| Will this work for web apps? | Yes: TaskFlow’s pages can be paused and inspected the same way |
 
 And finally, some questions beginners often ask when they first use a debugger. My breakpoint is never hit. Why? Either that line never runs, which is itself a clue worth investigating, or the program was started with dotnet run in the terminal, which doesn’t attach the debugger. Start it with F5. The red dot is hollow, or grey. That usually means the debugger can’t match the line to the built program: the code hasn’t been built since you changed it, or the file isn’t part of the project you’re running. Can I change a value while paused? Yes.
 

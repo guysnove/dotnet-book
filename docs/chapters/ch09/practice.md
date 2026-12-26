@@ -4,24 +4,34 @@ chapter: 9
 
 # Practice for chapter 9
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
 
 Create this chapter's projects in `projects/practice/ch09`. Put methods **after** the top-level statements, give each one **one job**, and test with normal, empty and unusual inputs.
 
-## Guided exercises (talked through in the lessons)
+## Guided exercises
 
 ### Exercise 1 — Three small methods (`MaxOfTwo`)
 Write `static int Max(int a, int b)`, `static bool IsEven(int n)` and `static double ToFahrenheit(double celsius)`. Print `Max(4, 9)`, `Max(-2, -7)`, `IsEven(10)`, `IsEven(7)` and `ToFahrenheit(21.5)`. Write at least one as an expression-bodied method (`=>`).
 
+{{exercise three-methods}}
+
 ### Exercise 2 — A list of names (`NameList`)
 Ask for names until an empty line; add them to a `List<string>`, refusing duplicates (`Contains`). Ask for one name to remove (`Remove` returns false if it wasn't there). Sort, then print a numbered list starting at 1. Test: Carla, Ana, Ben, Ana, then remove Ben. Extra: make duplicates case-insensitive.
+
+{{exercise name-list}}
 
 ### Exercise 3 — A phone book (`PhoneBook`)
 A `Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)` with three entries. Look names up until an empty line with `TryGetValue`; if a name is missing, ask for the number and save it. Test: `ana`, `dave` (new), `Dave`.
 
+{{exercise phone-book}}
+
 ### Exercise 4 — A menu lookup method (`PriceLookup`)
 `static string Describe(Dictionary<string, decimal> menu, string item, int quantity)` returns `"2 x coffee = EUR 4.40"`, or a message if the item isn't on the menu (guard clause + `TryGetValue`). Test: Coffee × 2, tea × 3, muffin × 1.
+
+{{exercise price-lookup}}
 
 ### Practice — Trace and predict
 1. `PredictCalls`: `Double(Add(2, 3))` and `Add(Double(1), Double(2))`.
@@ -31,6 +41,18 @@ A `Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)` with three entr
 5. Find the bug in `DayNameBug` (`names[number]`).
 6. Write the method header for: printing a welcome; a rectangle's area; "is this number positive?"; turning a price into "EUR 2.20".
 
+Check your answers to 2 and 3:
+
+{{ask ch9-trace}}
+
+Repair the bug of 5 here:
+
+{{exercise day-name-bug}}
+
+And choose the best header for 6:
+
+{{ask ch9-headers}}
+
 ### Challenge — A shopping list app (`ShoppingList`)
 Menu loop: 1) Add 2) Remove 3) Show 0) Quit. Methods: `ReadInt(prompt, min, max)`, `ReadText(prompt)`, `Show(list)`. Adding refuses empty text; removing shows the numbered list and asks for 1…Count. Handle the empty list.
 
@@ -39,8 +61,12 @@ Menu loop: 1) Add 2) Remove 3) Show 0) Quit. Methods: `ReadInt(prompt, min, max)
 ### Practice A — Grade statistics (`GradeStats`)
 Write `Average(List<int>)`, `Highest(List<int>)` and `CountAtLeast(List<int>, int limit)`. Test with `{ 95, 72, 88, 45, 67, 91, 53, 79 }` and compare with LINQ's `Average()` and `Max()`. What should `Average` do with an empty list?
 
+{{exercise grade-stats}}
+
 ### Practice B — Word counter (`WordCount`)
 Split `"the cat sat on the mat and the cat slept"` into words and count each one with a `Dictionary<string, int>`. Print the words, most frequent first, each with a bar of `*`.
+
+{{exercise word-count}}
 
 ## Real-world case study
 Sunny Cafe wants `CafeOrders` to (1) sell juice at EUR 2.90, (2) print, at closing time, how many of **each item** were sold that day, and (3) never lose an order when "close" is typed mid-order (see `CafeOrdersFixed`). Which collection would you use for (2)? Write the test plan first, then implement.

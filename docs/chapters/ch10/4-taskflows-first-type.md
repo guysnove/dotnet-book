@@ -35,7 +35,7 @@ And this is TaskItem: the very first piece of TaskFlow. Almost everything you’
 
 And IsDone has private set too. The constructor insists on a real title, and trims away spaces at the ends. Notice nameof, title: it puts the parameter’s name into the exception, so the message says which argument was wrong. If someone later renames the parameter, nameof updates too.
 
-### Taskitem.cs: TaskFlow’s task
+### TaskItem.cs: the rest of the class
 
 {{code 10/TaskFlowModel/Models/TaskItem.cs 25-40}}
 
@@ -61,18 +61,18 @@ The real output. The report was due on the second of November and isn’t done: 
 
 ## Guided exercise 3 {: data-t="3609" }
 
-### Exercise 3: extend Taskitem
+### Exercise 3: extend TaskItem
 
-{{picture 10-078-0 | Exercise 3: extend Taskitem. Add a Reopen() method that sets IsDone back to false; Add int? today): null if there's no due date; Add a Notes property that can be empty, but never longer than 200 characters; Use them in Program.cs, and check every rule with a try and catch}}
+1. **Reopen:** add a `Reopen()` method that sets IsDone back to false.
+2. **Days left:** add `int? DaysUntilDue(DateTime today)`: null if there’s no due date.
+3. **Notes:** add a Notes property that can be empty, but never longer than 200 characters.
+4. **Test:** use them in Program.cs, and check every rule with a try and catch.
 
 Guided exercise three: make TaskFlow’s task a little richer. Start from the TaskFlowModel project in this chapter’s code. Add a Reopen method, which sets IsDone back to false. Someone ticked a task by mistake. Add a method called DaysUntilDue, which takes today’s date and returns how many days are left. Its return type is int with a question mark, so it can return null when there’s no due date. A hint: subtracting two dates gives a TimeSpan, and its Days property is the number of whole days. Add a Notes property.
 
 It can be empty, but refuse anything longer than 200 characters. You’ll need a full property with a private field, like the Price property in the Properties program. And test everything in `Program.cs`. The answer is in the solutions file.
 
-
-### Exercise 3: extend TaskItem
-
-{{picture 10-079-0 | Exercise 3: extend TaskItem. Add a Reopen() method that sets IsDone back to false; Add int? today): null if there's no due date; Add a Notes property that can be empty, but never longer than 200 characters; Use them in Program.cs, and check every rule with a try and catch}}
+[Write it here and check it](practice.md#task-item){ .btn }
 
 {{code 10/TaskItemExtended/Models/TaskItem.cs 11-23}}
 
@@ -94,7 +94,14 @@ The real output of its `Program.cs`. The report was due two days ago, so minus t
 
 ### Why TaskItem is designed this way
 
-{{picture 10-082-0 | Why TaskItem is designed this way. Decision Why; Id get; A task's identity must never change; Title get; private set; + Rename A title can change, but never become blank DueDate is DateTime? "No due date" is a real, valid answer; Priority is an enum Only Low, Medium or High can exist; IsDone only via MarkDone Reopen One place to add rules later (e.g. a completed date); takes the date Easy to test with any date, not just the clock}}
+| Decision | Why |
+| --- | --- |
+| `Id { get; }` | A task’s identity must never change |
+| `Title { get; private set; }` + Rename | A title can change, but never become blank |
+| DueDate is `DateTime?` | “No due date” is a real, valid answer |
+| Priority is an enum | Only Low, Medium or High can exist |
+| IsDone only via MarkDone / Reopen | One place to add rules later (e.g. a completed date) |
+| `IsOverdue(today)` takes the date | Easy to test with any date, not just the clock |
 
 Let’s step back and look at why TaskItem is designed the way it is. These are the kind of decisions you’ll make for every class you write. Id only has get: a task’s identity must never change. Later, a database will rely on that. Title has a private set and a Rename method: the title can change, but the class guarantees it never becomes blank. DueDate is nullable, because no due date is a perfectly valid answer, not an error. Priority is an enum, so a misspelled priority can’t exist. IsDone only changes through MarkDone and Reopen.
 
@@ -102,7 +109,9 @@ That gives you one place to add rules later. For example, you might record when 
 
 ### Where TaskItem goes next
 
-{{picture 10-083-0 | Where TaskItem goes next. from a console program to a web application; Chapter 17 starts the TaskFlow repository; later chapters store tasks in a database and show them on web pages.}}
+> TaskItem: from a console program to a web application.
+>
+> Chapter 17 starts the TaskFlow repository; later chapters store tasks in a database and show them on web pages.
 
 Here’s where TaskItem is going. In Chapter 17 TaskFlow becomes a real ASP.NET Core project in its own repository, and a class very much like this one moves into its Models folder. Later chapters store tasks in a database, show them on web pages, and let users add, edit, and complete them. The details will grow: a database needs a few extra things, and web pages need validation. But the core ideas you’ve used today stay the same: an id that never changes, a title that can’t be blank, a nullable due date, a priority enum, and methods that protect the rules. Keep your TaskItemExtended project. It’s a good reference.
 

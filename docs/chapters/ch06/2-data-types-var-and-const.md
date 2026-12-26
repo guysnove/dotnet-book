@@ -9,7 +9,13 @@ lesson: 2
 
 ### Why does every value have a type?
 
-{{picture 06-010-0 | Why does every value have a type? Memory Meaning Safety; The type says how much; memory the box needs: a; whole number needs less than a long sentence. The type says what the The type says what's bits mean: 01000001 could allowed: you can multiply be 65 or the letter A. numbers, but not names. C# is statically typed: every variable's type is fixed when you write the code, and the compiler checks it.}}
+| What the type decides | Why it matters |
+| --- | --- |
+| **Memory** | The type says how much memory the box needs: a whole number needs less than a long sentence. |
+| **Meaning** | The type says what the bits mean: 01000001 could be 65 or the letter A. |
+| **Safety** | The type says what’s allowed: you can multiply numbers, but not names. |
+
+C# is statically typed: every variable’s type is fixed when you write the code, and the compiler checks it.
 
 Every value in C# has a type. Why? Three reasons. Memory. The type tells the computer how much memory the box needs. A small whole number needs only a few bytes. A long sentence needs many more. Meaning. Remember from Chapter 1 that memory only holds ones and zeros. The same pattern of bits could mean the number 65 or the letter capital A. The type tells the computer how to interpret those bits. Safety.
 
@@ -17,7 +23,15 @@ The type says what you’re allowed to do with the value. You can multiply two n
 
 ### The types you’ll use most
 
-{{picture 06-011-0 | The types you’ll use most. Type Holds Example Use it for; int Whole numbers, about +2.1 billion 29 Counts, ages, quantities long Much bigger whole numbers Very large counts double Numbers with decimals (approximate) 12.75 Measurements, science decimal Numbers with decimals (exact) 3.50m Money, always; bool true or false true Yes/no answers; char One single character Letters, symbols; string Text of any length "Lisbon" Names, messages}}
+| Type | Holds | Example | Use it for |
+| --- | --- | --- | --- |
+| `int` | Whole numbers, about ±2.1 billion | `29` | Counts, ages, quantities |
+| `long` | Much bigger whole numbers | `8_100_000_000` | Very large counts |
+| `double` | Numbers with decimals (approximate) | `12.75` | Measurements, science |
+| `decimal` | Numbers with decimals (exact) | `3.50m` | Money, always |
+| `bool` | true or false | `true` | Yes/no answers |
+| `char` | One single character | `'A'` | Letters, symbols |
+| `string` | Text of any length | `"Lisbon"` | Names, messages |
 
 Here are the seven types you’ll use most often. There are others, but these cover almost everything in this course. Int, short for integer, holds whole numbers, from about minus 2.1 billion to plus 2.1 billion. It’s the default choice for counting things: ages, quantities, scores. Long holds much bigger whole numbers, for when 2 billion isn’t enough, like the world’s population. The underscores in the example are just for readability. C# ignores them, the same way we write commas in big numbers. Double holds numbers with decimal places, like 12.75. It’s very fast, and fine for measurements, but it’s approximate, as you’ll see shortly. Decimal also holds numbers with decimal places, but exactly.
 
@@ -41,13 +55,11 @@ And the range of an int: from minus 2 billion, 147 million, and so on, to plus 2
 
 ### Practice: which type would you choose?
 
-{{picture 06-014-0 | Practice: which type would you choose? Value Best type Why}}
-
 Let’s practise choosing types. For each value, decide which type you’d use, before I reveal the answers.
 
-<details class="answer" markdown="1"><summary>Show the answer</summary>
+{{ask ch6-types}}
 
-{{picture 06-014-2 | Practice: which type would you choose? Value Best type Why; The number of tasks in a list int A whole number, never huge; A product's price decimal Money must be exact; Today's temperature double Decimals; tiny errors don't matter Whether a user is logged in bool Only two possible answers; A user's email address string Text; A phone number string Not used for arithmetic; may start with or +}}
+<details class="answer" markdown="1"><summary>Show the answer</summary>
 
 The number of tasks: int. It’s a whole number, and nobody has 2 billion tasks. A product’s price: decimal. Money is always decimal. Today’s temperature: double. It has decimals, and a tiny rounding error in the fifteenth decimal place doesn’t matter for a weather report. Whether a user is logged in: bool. There are only two possible answers. A user’s email address: string. It’s text. And a phone number: string, not int! This one catches many people out.
 
@@ -77,7 +89,7 @@ And 1.5 e minus three means 1.5 divided by 1,000. Scientists and engineers use t
 
 {{output 06/Literals}}
 
-And the real output. Notice that the underscores and suffixes have gone. They’re only for writing code. Three e eight is printed in full, as 300 million, and 1.5 e minus three as zero point 0015.
+And the real output. Notice that the underscores and suffixes have gone. They’re only for writing code. Three e eight is printed in full, as 300 million, and 1.5 e minus three as 0.0015.
 
 ### When the type doesn’t match
 
@@ -93,7 +105,32 @@ The compiler tells you exactly how to fix it. This is the most common mistake pe
 
 ### var: let the compiler work out the type
 
-{{picture 06-020-0 | var: let the compiler work out the type. Explicit type; you write the type; decimal price = 3.5m; int count = 4; string Label = "Tea"; Var; the compiler infers it from the value; var price = 3.5m; decimal var count = 4; int; var label = "Tea"; string; var is still statically typed: the type is fixed. It just saves typing when the type is obvious.}}
+<div class="pair" markdown="1">
+<div markdown="1">
+
+**Explicit type: you write the type**
+
+````csharp
+decimal price = 3.5m;
+int count = 4;
+string label = "Tea";
+````
+
+</div>
+<div markdown="1">
+
+**var: the compiler infers it from the value**
+
+````csharp
+var price = 3.5m;  // decimal
+var count = 4;     // int
+var label = "Tea"; // string
+````
+
+</div>
+</div>
+
+`var` is still statically typed: the type is fixed. It just saves typing when the type is obvious.
 
 Writing the type every time can feel repetitive, especially when it’s obvious. So C# has a shortcut: the word var. On the left, the type is written explicitly: decimal, int, string. On the right, var is used instead. The compiler looks at the value on the right of the equals sign, and works out the type. 3.5 m is a decimal, so price is a decimal. Four is an int. Tea in double quotes is a string. This is called type inference.
 
@@ -111,9 +148,9 @@ Don’t just take my word for it. Every value in C# can tell you its type, with 
 
 Let’s practise. For each of these six var lines, decide which type the compiler will choose, and what the value will be. Some of them use things we haven’t covered in detail yet, so think carefully.
 
-<details class="answer" markdown="1"><summary>Show the answer</summary>
+{{ask ch6-var}}
 
-{{code 06/WhatType/Program.cs 1-13}}
+<details class="answer" markdown="1"><summary>Show the answer</summary>
 
 {{code 06/WhatType/Program.cs 1-13}}
 

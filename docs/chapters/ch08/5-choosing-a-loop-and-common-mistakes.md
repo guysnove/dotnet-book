@@ -9,7 +9,13 @@ lesson: 5
 
 ### Which loop should I use?
 
-{{picture 08-072-0 | Which loop should I use? Situation; Repeat a known number of times; Visit every item in a collection; Repeat until something happens; Run at least once, then maybe repeat; Ask until the input is valid; Best loop; for; foreach; while; do-while; while (true) + break; Example; for (int i = 1; 10; i++); foreach (char in word); while (guess secret); AskUntilValid}}
+| Situation | Best loop | Example |
+| --- | --- | --- |
+| Repeat a known number of times | for | `for (int i = 1; i <= 10; i++)` |
+| Visit every item in a collection | foreach | `foreach (char c in word)` |
+| Repeat until something happens | while | `while (guess != secret)` |
+| Run at least once, then maybe repeat | do-while | a menu |
+| Ask until the input is valid | `while (true)` + `break` | AskUntilValid |
 
 You now know four loops. Here’s how to choose. When you know how many times to repeat, use for. When you want every item in a collection, use foreach. It’s the simplest and safest. When you repeat until something happens, and you don’t know when, use while. When the body must run at least once, like a menu, use do while. And for asking until the input is valid, while true with a break is a clear, common pattern.
 
@@ -99,4 +105,4 @@ Here’s a sneaky loop bug that connects to Chapter 6. This loop adds 0.1 to x u
 
 {{picture 08-086-0 | Mistake 6: stopping a loop with == on doubles. Terminal real output; $ dotnet run; x = 0.1; x = 0.2; x = 0.30000000000000004; x = 0.9999999999999999; x = 1.0999999999999999; x = 1.5000000000000002; Stopped by the safety limit: x never equalled 1.0}}
 
-And the real output, with some lines cut to fit. Remember that doubles can’t store 0.1 exactly. After ten additions, x is zero point 999, not one. The loop sails straight past one, and only the safety limit stops it. Without that limit, this would be an infinite loop. The fix: never use `==` or `!=` to stop a loop on a double. Use less than, like while x is less than one. Or count with an int, and calculate the double from it.
+And the real output, with some lines cut to fit. Remember that doubles can’t store 0.1 exactly. After ten additions, x is 0.999, not one. The loop sails straight past one, and only the safety limit stops it. Without that limit, this would be an infinite loop. The fix: never use `==` or `!=` to stop a loop on a double. Use less than, like while x is less than one. Or count with an int, and calculate the double from it.

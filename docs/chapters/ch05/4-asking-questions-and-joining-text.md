@@ -9,7 +9,9 @@ lesson: 4
 
 ### Programs that listen
 
-{{picture 05-035-0 | Programs that listen. Console.ReadLine() waits for the user to type a line and press Enter, then gives you what they typed. To use the answer later, you keep it in a variable: a named box that holds a value.}}
+> Console.ReadLine() waits for the user to type a line and press Enter, then gives you what they typed.
+>
+> To use the answer later, you keep it in a variable: a named box that holds a value.
 
 So far, our programs only talk. They print the same thing every time. Now let’s make a program that listens. `Console.ReadLine` is the opposite of WriteLine. When the program reaches it, the program pauses, and waits. The user types something and presses enter. Then ReadLine gives the program whatever they typed, as a string. But the program needs somewhere to keep that answer, so it can use it later. That somewhere is called a variable.
 
@@ -33,7 +35,14 @@ Here’s a real run. The program printed the first question, and waited. I typed
 
 ### Naming variables: rules and habits
 
-{{picture 05-038-0 | Naming variables: rules and habits. Rule or habit; Letters, digits and only; Can't start with a digit; Can't be a C# keyword; Case-sensitive; Habit: camelCase; Habit: describe the contents; Good; city2; className; name and Name are different; favouriteFood; customerName; Not allowed or not good; my-city (a dash is minus); class; favouritefood, x, thing, data2}}
+| Rule or habit | Good | Not allowed or not good |
+| --- | --- | --- |
+| Letters, digits and `_` only | `city2` | `my-city` (a dash is minus) |
+| Can’t start with a digit | `name1` | `1name` |
+| Can’t be a C# keyword | `className` | `class` |
+| Case-sensitive | `name` and `Name` are different |  |
+| Habit: camelCase | `favouriteFood` | `favouritefood`, `FAVOURITE_FOOD` |
+| Habit: describe the contents | `customerName` | `x`, `thing`, `data2` |
 
 You’ve now named a few variables: name, city, and soon customer and drink. Let’s look at the rules for naming them, and the habits professional developers follow. Names can contain letters, digits, and underscores. Not spaces, and not dashes. A dash means minus in C#. A name can’t start with a digit. City two is fine. One name is not. A name can’t be one of C#’s own keywords, words like class, if, or string, which already have a special meaning. Names are case-sensitive, just like everything else. Name with a small n and Name with a capital N are two completely different variables.
 
@@ -51,7 +60,32 @@ The two messages together point straight at the problem. With a name that starts
 
 ### Two ways to build a sentence from pieces
 
-{{picture 05-040-0 | Two ways to build a sentence from pieces. Concatenation: + Interpolation: joins strings end to end drops values into a template; "Hello, + name + $"So you live in {city}, {name}."; > Hello, Ana! > So you Live in Lisbon, Ana. Easy to forget the spaces Reads Like the final sentence; Most modern C# code uses interpolation. Know both, prefer interpolation.}}
+<div class="pair" markdown="1">
+<div markdown="1">
+
+**Concatenation (+) joins strings end to end**
+
+````csharp
+"Hello, " + name + "!"
+// Hello, Ana!
+// Easy to forget the spaces.
+````
+
+</div>
+<div markdown="1">
+
+**Interpolation drops values into a template**
+
+````csharp
+$"So you live in {city}, {name}."
+// So you live in Lisbon, Ana.
+// Reads like the final sentence.
+````
+
+</div>
+</div>
+
+Most modern C# code uses interpolation. Know both, prefer interpolation.
 
 Greeter built sentences in two different ways. Both are worth knowing. The first is called concatenation, which means joining strings end to end. The plus sign joins them. So, the string Hello comma space, plus the value in name, plus an exclamation mark, gives Hello, Ana, exclamation mark. Notice the quotes go around the fixed text, but not around name. Name is a variable, so we want its value, not the word name. The downside of concatenation is that it’s easy to forget spaces, and with many pieces it gets hard to read.
 
@@ -99,7 +133,13 @@ And the length is 15: 11 characters for Hello There, plus the four spaces. Notic
 
 ### What if the user types nothing?
 
-{{picture 05-045-0 | What if the user types nothing? User presses Enter straight away; real output; What is your name? Which city do you live in? Hello, So you live in, Nice! Your name has letters. string? and null; a box that might hold nothing at all; ""is an empty string: text with no characters null means no value at all, not even empty text ReadLine can return null (e.g. input ends); string? says: this might be null}}
+| When the user presses Enter straight away (real output) | `string?` and null: a box that might hold nothing at all |
+| --- | --- |
+| What is your name? | `""` is an empty string: text with no characters |
+| Which city do you live in? | null means no value at all, not even empty text |
+| Hello, ! | ReadLine can return null (for example, when the input ends) |
+| So you live in , . Nice! | `string?` says: this might be null |
+| Your name has 0 letters. |  |
 
 Here’s an important question that real programs must always think about. What if the user doesn’t type anything? I ran Greeter again, and just pressed enter at both questions. Here’s the real output. Hello, comma, exclamation mark. So you live in comma, dot, nice. Your name has zero letters. The program didn’t crash, but the output looks broken. That’s because the answers were empty strings, text with zero characters. In Chapter 7, you’ll learn how to check for this, and ask again.
 
@@ -117,11 +157,17 @@ This feature is called nullable reference types. It’s switched on in every new
 
 ### Exercise 3: three questions
 
-{{picture 05-047-0 | Exercise 3: three questions. Create; Ask; Store; Reply; Test; A new console app called Questions; Your name, your favourite food, and a place you'd like to visit; Keep each answer in its own string? variable; Print at least two sentences using interpolation: $"...{food}..."; Run it twice with different answers, once pressing Enter with no answer}}
+1. **Create** a new console app called Questions.
+2. **Ask** your name, your favourite food, and a place you’d like to visit.
+3. **Store:** keep each answer in its own `string?` variable.
+4. **Reply:** print at least two sentences using interpolation: `$"…{food}…"`.
+5. **Test:** run it twice with different answers, and once pressing Enter with no answer.
 
 Guided exercise three. You’ll write a program that asks three questions. Create a new console app called Questions. Ask the user for their name, their favourite food, and a place they’d like to visit. Use `Console.Write` for each question, so the answer appears on the same line. Keep each answer in its own variable, with `string?`. Give the variables clear names, like name, food, and place. Print at least two sentences that use the answers, with string interpolation.
 
 For example: Ana, I hope you eat pizza in Tokyo one day. Then test it. Run it twice with different answers. And once, press enter without typing anything, so you see what happens. Testing with unusual input is a real professional habit.
+
+[Write it here and check it](practice.md#three-questions){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

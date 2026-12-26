@@ -5,7 +5,7 @@ lesson: 2
 
 # Reusing code
 
-### Readint: the ask-until-valid loop, written once
+### ReadInt: the ask-until-valid loop, written once
 
 {{code 09/ReadIntMethod/Program.cs 2-17}}
 
@@ -13,7 +13,7 @@ Now, the promise from Chapter 8: the ask-until-valid loop, written once, and reu
 
 Notice that the error message uses min and max, so it always describes the right range. And now look at the top. Three questions, three lines. Each one asks, validates, and repeats as needed, with a different question and range. Compare that with the two copied loops in the day till. This is what methods are for.
 
-### Readint, running
+### ReadInt, running
 
 {{picture 09-020-0 | Readint, running. Terminal - real output (typed: 3, x, 25, 2, 5); dotnet run; How many coffees? 3; How many cakes? x; Please enter a whole number from 0 to 20. How many cakes? 25; Please enter a whole number from 0 to 20. How many cakes? 2; Table number? 5; Table 5: 3 coffee(s), 2 cake(s)}}
 
@@ -93,7 +93,11 @@ The caller uses it exactly like TryParse: if TryReadTable, text, out int table. 
 
 ### What makes a good method?
 
-{{picture 09-033-0 | What makes a good method? One job If you need "and" to describe it, it may be two methods; + acts on: ReadInt, PrintReceipt, CalculateVat; Short Usually fits on one screen; long methods hide bugs; Inputs in, answer out Take what you need as parameters; return the result; No does what its name says, and nothing else}}
+1. **One job:** if you need “and” to describe it, it may be two methods.
+2. **A clear name:** a verb and what it acts on: ReadInt, PrintReceipt, CalculateVat.
+3. **Short:** usually fits on one screen; long methods hide bugs.
+4. **Inputs in, answer out:** take what you need as parameters; return the result.
+5. **No surprises:** it does what its name says, and nothing else.
 
 You now know how to write methods. Here’s how to write good ones. These five guidelines are followed by professional developers everywhere. One job. A method should do one thing. If you need the word and to describe it, read the numbers and print a report, it’s probably two methods. A clear name, usually a verb plus what it acts on. ReadInt. PrintReceipt. CalculateVat. A reader should know what it does without opening it. Short. Most good methods fit on one screen. Long methods are hard to understand and easy to break. Inputs in, answer out. Take what you need as parameters, and return the result, instead of reaching out to change things around you.
 
@@ -101,9 +105,13 @@ That’s what static encourages, as you saw. And no surprises. A method called C
 
 ### Naming conventions in C#
 
-{{picture 09-034-0 | Naming conventions in C#. Thing Style; Methods PascalCase, a verb; Methods returning bool Is Has Can... Parameters and local; camelCase, a noun variables; Constants PascalCase; classes (Chapter 10) PascalCase, noun; Examples; PrintReceipt, CalculateVat; IsLeapYear, HasDiscount, CanOrder; quantity, unitPrice, dayOrders; VatRate, MaxAttempts; MenuItem, Prices}}
-
-{{picture 09-034-1 | Practice: improve these method names. Unclear name Why it's unclear Better}}
+| Thing | Style | Examples |
+| --- | --- | --- |
+| Methods | PascalCase, a verb | PrintReceipt, ReadInt, CalculateVat |
+| Methods returning bool | Is / Has / Can … | IsLeapYear, HasDiscount, CanOrder |
+| Parameters and local variables | camelCase, a noun | quantity, unitPrice, dayOrders |
+| Constants | PascalCase | VatRate, MaxAttempts |
+| Classes (Chapter 10) | PascalCase, a noun | MenuItem, TaskItem, Prices |
 
 C# developers follow shared naming conventions, so that code written by anyone in the world looks familiar. Here are the ones you need now. Methods use PascalCase, and usually start with a verb. Methods that return a bool usually start with Is, Has, or Can, so a call reads like a question: if IsLeapYear, year. Parameters and local variables use camelCase, and are usually nouns: quantity, unit price. Constants use PascalCase. And classes, coming next chapter, are PascalCase nouns. These aren’t rules the compiler enforces.
 
@@ -111,13 +119,18 @@ Your code will run with any names. But every professional team follows them, and
 
 ### Practice: improve these method names
 
-{{picture 09-035-0 | Practice: improve these method names. Unclear name Why it's unclear Better; Says nothing about what it does PrintDailyReport()}}
-
 Practice. Here are four unclear method names. For each one, think about why it’s unclear, and suggest a better name.
+
+{{ask ch9-names}}
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-{{picture 09-035-1 | Practice: improve these method names. Unclear name Why it's unclear Better; Says nothing about what it does PrintDailyReport() Calc2(a, b) Calc what? And what are a and b? LineTotal(quantity, price) Check(n) Check for what? What does it return? IsValid Table(n); data() A noun, small letter, no meaning ReadOrders()}}
+| Unclear name | Why it’s unclear | Better |
+| --- | --- | --- |
+| `DoStuff()` | Says nothing about what it does | `PrintDailyReport()` |
+| `Calc2(a, b)` | Calc what? And what are a and b? | `LineTotal(quantity, price)` |
+| `Check(n)` | Check for what? What does it return? | `IsValidTable(n)` |
+| `data()` | A noun, small letter, no meaning | `ReadOrders()` |
 
 Do stuff says nothing at all. If it prints the day’s report, call it PrintDailyReport. Calc two, a, b. Calculate what? And what are a and b? LineTotal, quantity, price, says everything. Check, n. Check for what? Does it print, or return something? IsValidTable makes it clear that it returns true or false, and what it’s checking. And data, with a small letter, is a noun, so it doesn’t sound like an action, and it breaks the PascalCase convention. ReadOrders. Good names are the cheapest documentation there is. Spend a few seconds choosing them, and you’ll save your future self, and your teammates, much more time.
 
@@ -125,7 +138,9 @@ Do stuff says nothing at all. If it prints the day’s report, call it PrintDail
 
 ### Where methods live in a real project
 
-{{picture 09-036-0 | Where methods live in a real project. In real projects, methods live inside classes, and classes live in their own files. That's Chapter 10. Today's local functions at the bottom of Program.cs are perfect for learning, scripts and small tools.}}
+> In real projects, methods live inside classes, and classes live in their own files. That’s Chapter 10.
+>
+> Today’s local functions at the bottom of Program.cs are perfect for learning, scripts and small tools.
 
 A word about where methods live in real projects. The methods in this chapter sit at the bottom of `Program.cs`, as local functions. That’s perfect for learning, and for small programs and tools. But in a real application, with hundreds of methods, they’re organised into classes, and each class usually lives in its own file. TaskFlow will have files like `TaskItem.cs`, and `TaskService.cs`, each holding the methods for one part of the application. The good news is that everything you’ve learned about methods carries straight over: parameters, return values, good names, one job each.
 
@@ -133,13 +148,11 @@ The only change is where you write them, and a couple of new keywords, like publ
 
 ### Practice: write the method header
 
-{{picture 09-037-0 | Practice: write the method header. A table with two columns: what the method should do, and a good header.}}
-
 Practice. For each of these four descriptions, write just the method header: return type, name, and parameters.
 
-<details class="answer" markdown="1"><summary>Show the answer</summary>
+{{ask ch9-headers}}
 
-{{picture 09-037-2 | Practice: write the method header. What the method should do; Print a welcome for a customer's name; Calculate the area of a rectangle; Say whether a number is positive; Turn a price into a label like "EUR 2.20"; A good header; static void PrintWelcome(string name); static double Area(double width, double height); static bool IsPositive(int n); static string FormatPrice(decimal price)}}
+<details class="answer" markdown="1"><summary>Show the answer</summary>
 
 Print a welcome: it prints, so it returns nothing, void. It needs the name, a string. The area of a rectangle: it returns a number, a double, and needs a width and a height. Whether a number is positive: it answers yes or no, so bool, and the name starts with Is. And turning a price into a label: it takes a decimal and returns a string. Designing the header first, before writing the body, is a great habit. If you can’t decide on the inputs and the output, you don’t yet understand what the method should do.
 
@@ -147,7 +160,35 @@ Print a welcome: it prints, so it returns nothing, void. It needs the name, a st
 
 ### A method that does too much
 
-{{picture 09-038-0 | A method that does too much. One big method; reads, calculates, prints, all at once; static void DoOrder() ask for coffees validate; ask for cakes validate; subtotal, VAT, total; print 6 lines; Small methods; each with one job; int coffees = ReadInt("Coffees? 0, 20); int cakes = ReadInt("Cakes? 0, 20); decimal subtotal = Subtotal(coffees, cakes); PrintBill(subtotal)}}
+<div class="pair" markdown="1">
+<div markdown="1">
+
+**One big method: reads, calculates, prints, all at once**
+
+````csharp
+static void DoOrder()
+{
+    // ask for coffees … validate …
+    // ask for cakes … validate …
+    // calculate subtotal, VAT, total …
+    // print 6 lines …
+}
+````
+
+</div>
+<div markdown="1">
+
+**Small methods, each with one job**
+
+````csharp
+int coffees = ReadInt("Coffees? ", 0, 20);
+int cakes = ReadInt("Cakes? ", 0, 20);
+decimal subtotal = Subtotal(coffees, cakes);
+PrintBill(subtotal);
+````
+
+</div>
+</div>
 
 Here’s what breaking the one-job rule looks like, and how to fix it. On the left, one big method called DoOrder. It asks questions, validates them, calculates, and prints. The name says nothing specific, and to change one detail, you have to read and understand all of it. And none of it can be reused: if another part of the program needs to read a number, it can’t use DoOrder. On the right, the same work, as small methods with one job each. ReadInt is used twice. Subtotal can be tested on its own with known numbers. PrintBill only prints.
 
@@ -157,9 +198,15 @@ And the four lines read like a description of what happens. When you notice a me
 
 ### Exercise 1: three small methods
 
-{{picture 09-039-0 | Exercise 1: three small methods. Max static int Max(int a, int b): returns the bigger number; IsEven static bool IsEven(int n): true for even numbers; ToFahrenheit static double ToFahrenheit(double celsius): the Chapter 6 formula; Print Max(4, 9), Max(-2, -7), IsEven(10), IsEven(7), Write at least one of them as an expression-bodied method, with; Try}}
+1. **Max:** `static int Max(int a, int b)` returns the bigger number.
+2. **IsEven:** `static bool IsEven(int n)` is true for even numbers.
+3. **ToFahrenheit:** `static double ToFahrenheit(double celsius)` uses the Chapter 6 formula.
+4. **Call them:** print `Max(4, 9)`, `Max(-2, -7)`, `IsEven(10)`, `IsEven(7)` and `ToFahrenheit(21.5)`.
+5. **Try** to write at least one of them as an expression-bodied method, with `=>`.
 
 Guided exercise one: write three small methods, each with one job. Max, which takes two ints and returns the bigger one. IsEven, which takes an int, and returns true if it’s even. And ToFahrenheit, which takes a temperature in Celsius, as a double, and returns it in Fahrenheit, with the formula from Chapter 6. Call each of them and print the results. Test Max with two negative numbers too. And try writing at least one of them as an expression-bodied method, with the arrow.
+
+[Write it here and check it](practice.md#three-methods){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -193,9 +240,9 @@ And the real output: exactly the same bill as in Chapter 6, 17 34, with one impr
 
 ### Halfway check: four quick questions
 
-{{picture 09-046-0 | Halfway check: four quick questions. What's the difference between a parameter and an argument? static int Square(int n) — what must its body contain? What does return do, besides giving back a value? Rewrite as one line: static int Square(int n) return}}
-
 We’re halfway through. Four quick questions about methods. One. What’s the difference between a parameter and an argument? Two. A method is declared static int Square, int n. What must its body contain? Three. What does return do, besides giving back a value? Four. Rewrite Square as a one-line, expression-bodied method.
+
+{{ask ch9-halfway1}}
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

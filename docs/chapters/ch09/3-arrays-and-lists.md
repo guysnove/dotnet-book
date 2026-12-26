@@ -9,7 +9,13 @@ lesson: 3
 
 ### Three kinds of collection
 
-{{picture 09-047-0 | Three kinds of collection. Array List Dictionary; Values looked up by a key, like a word. Dictionary<string, decimal> menu; Values by position, and it can grow and shrink. List<string> orders; A fixed number of values, by position. string[] drinks; All three can be looped over with foreach, and all three hold values of one type.}}
+| Collection | What it holds | Example |
+| --- | --- | --- |
+| **Array** | A fixed number of values, by position | `string[] drinks` |
+| **List** | Values by position, and it can grow and shrink | `List<string> orders` |
+| **Dictionary** | Values looked up by a key, like a word | `Dictionary<string, decimal> menu` |
+
+All three can be looped over with foreach, and all three hold values of one type.
 
 Now the second half of the chapter: collections. A collection is a single variable that holds many values. You’ve had a preview with arrays in Chapter 8. Here are the three kinds you’ll use all the time. An array holds a fixed number of values, numbered by position, starting at zero. Once it’s created, its size can’t change. A list also holds values by position, but it can grow and shrink. You can add and remove items whenever you like. Lists are the most used collection in C#, by far.
 
@@ -59,9 +65,9 @@ The real output: Wednesday, Saturday, and not a day, exactly like Chapter 7. Whe
 
 Here’s the same method with one character missing. Can you find the bug, and predict what happens for day one, and day seven?
 
-<details class="answer" markdown="1"><summary>Show the answer</summary>
+[Repair it here and check it](practice.md#day-name-bug){ .btn }
 
-{{code 09/DayNameBug/Program.cs 1-10}}
+<details class="answer" markdown="1"><summary>Show the answer</summary>
 
 {{code 09/DayNameBug/Program.cs 1-10}}
 
@@ -113,7 +119,16 @@ The real output, line by line. Four orders: coffee, cake, tea, coffee. After rem
 
 ### The list methods you’ll use most
 
-{{picture 09-061-0 | The list methods you’ll use most. You write It does; list. Add(x) Adds x at the end; list.Remove(x) Removes the first x; returns true if found Removes the item at position i list.Insert(i, x) Puts x at position i; Is in the list? Position of the first x, or -1; list.Count How many items (a property, no brackets); list[i] The item at position i (read or change it); Example result; Count goes up by 1; true false; others move along; true false; 1, Or -1; = "Tea"}}
+| You write | It does | Example result |
+| --- | --- | --- |
+| `list.Add(x)` | Adds x at the end | Count goes up by 1 |
+| `list.Remove(x)` | Removes the first x; returns true if found | true / false |
+| `list.RemoveAt(i)` | Removes the item at position i |  |
+| `list.Insert(i, x)` | Puts x at position i | others move along |
+| `list.Contains(x)` | Is x in the list? | true / false |
+| `list.IndexOf(x)` | Position of the first x, or -1 | 1, or -1 |
+| `list.Count` | How many items (a property, no brackets) | 4 |
+| `list[i]` | The item at position i (read or change it) | `list[0] = "Tea";` |
 
 Here are the list members you’ll use most, in one table. It’s in your practice materials too. Add, at the end. Remove, the first matching item. It returns true if it found something to remove, and false if not, which is handy for messages. RemoveAt and Insert work with positions. Contains answers yes or no. IndexOf gives a position, or minus one if the item isn’t there. Minus one is a common way for methods to say: not found. Count is a property, so no brackets.
 
@@ -126,8 +141,6 @@ And square brackets with a position read an item, or change it, exactly like an 
 Practice. A queue starts with Ana and Ben. Follow each line, and write down what the list contains after it. Then predict the two output lines.
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
-
-{{code 09/TraceList/Program.cs 1-7}}
 
 {{code 09/TraceList/Program.cs 1-7}}
 
@@ -173,9 +186,15 @@ The real output confirms they all work. Which should you use? Any of them. Teams
 
 ### Exercise 2: a list of names
 
-{{picture 09-067-0 | Exercise 2: a list of names. Collect Ask for names until an empty line; add each to a List<string>; No duplicates If the name is already in the list (Contains), say so and skip it; Ask for one name to remove; say if it wasn't there (Remove; Remove returns false); Sortandnumber Sort, then print 1. Ana 2. Carla with a for loop; Test Carla, Ana, Ben, Ana (duplicate), then remove Ben}}
+1. **Collect:** ask for names until an empty line; add each to a `List<string>`.
+2. **No duplicates:** if the name is already in the list (`Contains`), say so and skip it.
+3. **Remove:** ask for one name to remove; say if it wasn’t there (`Remove` returns false).
+4. **Sort and number:** sort, then print 1. Ana 2. Carla … with a for loop.
+5. **Test:** Carla, Ana, Ben, Ana (duplicate), then remove Ben.
 
 Guided exercise two practises lists. Ask for names until the user enters an empty line, and add each one to a list of strings. Refuse duplicates. If a name is already in the list, say so, and skip it. Then ask for one name to remove. Remove returns false if the name wasn’t there, so use that to print a message. Finally, sort the list, and print it as a numbered list, starting from one, not zero. Humans count from one. Test it with Carla, Ana, Ben, Ana again, and then remove Ben.
+
+[Write it here and check it](practice.md#name-list){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -195,9 +214,9 @@ The real run. Carla, Ana, Ben. Ana again is refused. An empty line finishes. Ben
 
 ### Halfway check: collections
 
-{{picture 09-071-0 | Halfway check: collections. int[] a = new int[3]; What is a[2]? A list has 5 items. What is list.Count after list. RemoveAt(0)? Why can't you call Add on an array? What does list.IndexOf("tea") return if tea isn't there?}}
-
 A quick check on collections. Four questions. One. A new int array of three. What’s at position two? Two. A list has five items. What is Count after RemoveAt zero? Three. Why can’t you call Add on an array? Four. What does IndexOf return when the item isn’t in the list?
+
+{{ask ch9-halfway2}}
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -209,9 +228,15 @@ The answers. One: zero, the default value for an int. Two: four. Three: because 
 
 ### Exercise 4: a menu lookup method
 
-{{picture 09-072-0 | Exercise 4: a menu lookup method. Menu; Method; Guard; Answer; Test; A Dictionary<string, decimal> that ignores case; static string Describe(Dictionary<string, decimal> menu, string item, int quantity); If the item isn't on the menu, return a message; Otherwise return "2 x coffee = EUR 4.40"; Coffee (capital C) x 2, tea x 3, muffin x 1}}
+1. **Menu:** a `Dictionary<string, decimal>` that ignores case.
+2. **Method:** `static string Describe(Dictionary<string, decimal> menu, string item, int quantity)`
+3. **Guard:** if the item isn’t on the menu, return a message.
+4. **Answer:** otherwise return `"2 x coffee = EUR 4.40"`.
+5. **Test:** Coffee (capital C) × 2, tea × 3, muffin × 1.
 
 Before we look at dictionaries in detail, here’s an exercise to try after you’ve seen the next few minutes.
+
+[Write it here and check it](practice.md#price-lookup){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

@@ -4,10 +4,12 @@ chapter: 10
 
 # Practice for chapter 10
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Every exercise has a runnable solution in `code/` (named below). Try each one yourself first. An unfinished attempt teaches you more than a solution you only read.
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+Every exercise also has a runnable solution in `code/` (named below). Try each one yourself first. An unfinished attempt teaches you more than a solution you only read.
 
 ## Guided exercise 1 — a Book class (solution: `Book`)
 1. Create a class `Book` with three read-only properties: `Title`, `Author` and `Year` (each `{ get; }`).
@@ -15,6 +17,8 @@ Every exercise has a runnable solution in `code/` (named below). Try each one yo
 3. Add a method `int AgeIn(int year)` that returns how old the book is in that year.
 4. Override `ToString()` so that a book prints like `"Clean Code" by Robert C. Martin (2008)`.
 5. Create two books, print them, and print one book's age in 2026.
+
+{{exercise book-class}}
 
 ## Guided exercise 2 — a BankAccount that can't be broken (solution: `BankAccount`)
 1. `Owner { get; }` is set in the constructor. `Balance` and `TransactionCount` use `{ get; private set; }`.
@@ -24,11 +28,15 @@ Every exercise has a runnable solution in `code/` (named below). Try each one yo
 5. Test it: deposit 100, withdraw 30, then try to withdraw 500 and to deposit −5, each inside `try`/`catch`.
 6. Extra: try `account.Balance = 1000000m;` and read the build error (CS0272).
 
+{{exercise bank-account}}
+
 ## Guided exercise 3 — extend TaskFlow's TaskItem (start from: `TaskFlowModel`, solution: `TaskItemExtended`)
 1. Add `Reopen()`, which sets `IsDone` back to false.
 2. Add `int? DaysUntilDue(DateTime today)`, which returns `null` when there is no due date. Hint: subtracting two dates gives a `TimeSpan`, and its `.Days` property is the number of days.
 3. Add a `Notes` property that can be empty but never longer than 200 characters. Use a full property with a private field, as in the `Properties` program.
 4. Test every rule in `Program.cs`.
+
+{{exercise task-item}}
 
 ## Challenge — a small library (solution: `Library`)
 - `Book` has `Title`, `BorrowedBy` (`string?`, `null` while the book is on the shelf) and a calculated `IsAvailable`.
@@ -36,17 +44,25 @@ Every exercise has a runnable solution in `code/` (named below). Try each one yo
 - `Borrow` returns a polite message for unknown titles and for books someone else already has. `Return` says who returned the book, and refuses a book that wasn't borrowed.
 - `PrintAll` lists every book, sorted by title, with who has it. Finding a title ignores upper and lower case.
 
+{{exercise library}}
+
 ## Independent practice A — shapes (solution: `Shapes`)
 Write an `IShape` interface with `string Name { get; }` and `double Area()`. Implement `Rectangle` (whose `Name` is "Square" when the sides are equal) and `Circle`. Put several shapes in one `List<IShape>`, then print each area and the total. The solution's real output ends with `Total area: 22.14`.
 
+{{exercise shapes}}
+
 ## Independent practice B — student scores (solution: `Student`)
 A `Student` owns a private list of scores. `AddScore(int score)` refuses anything outside 0–100 (`ArgumentOutOfRangeException`). `Average` and `Best` are calculated properties, and they must work for a student with no scores (the solution returns 0 for both). Think about whether 0 is the right answer, or whether `double?` would be better.
+
+{{exercise student}}
 
 ## Debugging hunts (use real breakpoints in VS Code: F9 to set one, F5 to start)
 1. **DebugMe**: the average of 7, 8 and 8 should be 7.67, but the program prints 7.00. Find the line, explain why, and fix it. (Fixed version: `DebugMeFixed`.)
 2. **LibraryBug**: after Ana returns "Refactoring", Ben still can't borrow it. Use a conditional breakpoint (`person == "Ben"`) on the availability check, and inspect `BorrowedBy`. (The working version is `Library`.)
 3. **BuggyTotal** and **CafeClassesBug** from the lesson: reproduce each session yourself in VS Code. (Fixed: `BuggyTotalFixed`, and `CafeClasses`.)
 4. **ConditionalBreak**: find the one bad order out of 100 without stepping through the loop.
+
+{{exercise debug-me}}
 
 ## Answers
 

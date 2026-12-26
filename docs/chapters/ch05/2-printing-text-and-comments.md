@@ -9,7 +9,33 @@ lesson: 2
 
 ### Write and WriteLine
 
-{{picture 05-013-0 | Write and WriteLine. Console.WriteLine(...) Console.Write(...); writes the text, then starts a new line writes the text and stays on the same line; Console.WriteLine("Hi"); Console.Write("Hi Console.WriteLine("there") Console.Write("there"); e> Hi > Hi there; > there; Console.WriteLine(); with nothing inside prints an empty line.}}
+<div class="pair" markdown="1">
+<div markdown="1">
+
+**Console.WriteLine writes the text, then starts a new line**
+
+````csharp
+Console.WriteLine("Hi");
+Console.WriteLine("there");
+// Hi
+// there
+````
+
+</div>
+<div markdown="1">
+
+**Console.Write writes the text and stays on the same line**
+
+````csharp
+Console.Write("Hi ");
+Console.Write("there");
+// Hi there
+````
+
+</div>
+</div>
+
+`Console.WriteLine();` with nothing inside prints an empty line.
 
 Now let’s get good at printing text. Console has two methods for it, and the difference between them is small but important. WriteLine writes your text, and then moves to the start of a new line, like pressing enter at the end of a sentence. So two WriteLine statements print two separate lines: Hi, and then there, underneath. Write, without the word Line, writes your text and stays on the same line. So the next thing printed continues right after it. Two Write statements print Hi there, on one line.
 
@@ -33,7 +59,14 @@ Here’s the real output. The card, perfectly lined up, and underneath it: Made 
 
 ### Escape sequences: typing the untypeable
 
-{{picture 05-016-0 | Escape sequences: typing the untypeable. You write You get Example; \n A new line "Line one\nine two" \t A tab (jumps to the next column) "Name:\tAna"; A double quote inside a string "She said \"hi\""; One backslash "C:\\Users\\Ana"; The backslash means "the next character is special". It's called an escape character.}}
+| You write | You get | Example |
+| --- | --- | --- |
+| `\n` | A new line | `"Line one\nLine two"` |
+| `\t` | A tab (jumps to the next column) | `"Name:\tAna"` |
+| `\"` | A double quote inside a string | `"She said \"hi\""` |
+| `\\` | One backslash | `"C:\\Users\\Ana"` |
+
+The backslash `\` means “the next character is special”. It’s called an escape character.
 
 Here’s a puzzle. A string starts and ends with double quotes. So how do you print a double quote? And how do you put a new line in the middle of a string? The answer is escape sequences. Backslash n means a new line. Wherever you put it in a string, the text after it starts on the next line. So one WriteLine can print several lines. Backslash t means a tab. A tab jumps forward to the next column, which is handy for lining things up. Backslash, double quote, gives you a double quote inside a string, without ending the string.
 
@@ -53,21 +86,51 @@ And the Windows path, with single backslashes. On screen, I’ve drawn each tab 
 
 {{code 05/Predict/Program.cs 1-6}}
 
-{{code 05/Predict/Program.cs 1-6}}
+Here’s a quick practice exercise. This program has six lines. Before I show you the output, predict exactly what it prints. Write your prediction down, line by line. Think about Write versus WriteLine, and about each escape sequence. Pay special attention to the last line.
 
-{{code 05/Predict/Program.cs 1-6}}
+{{ask ch5-predict}}
+
+<details class="answer" markdown="1"><summary>Show the answer</summary>
 
 {{output 05/Predict}}
 
-Here’s a quick practice exercise. This program has six lines. Before I show you the output, predict exactly what it prints. Write your prediction down, line by line. Think about Write versus WriteLine, and about each escape sequence. Pay special attention to the last line. Let’s go through it. Line 1 writes A, and stays on the line. Line 2 writes B, and ends the line. So the first line of output is AB, together.
+Let’s go through it. Line 1 writes A, and stays on the line. Line 2 writes B, and ends the line. So the first line of output is AB, together.
 
 Line 3 writes C, then a new line, then D, and stays on the line after D. Line 4, an empty WriteLine, ends that line. So we get C, and then D on the next line. Line 5: E, a tab, and F. And line 6 is the trick. It’s a verbatim string, with an at sign. In a verbatim string, backslash n is not special. So it prints G, backslash, n, H, exactly as written.
 
 Here’s the real output. AB. C. D. E, tab, F. And `G\nH`. If you got all six right, excellent. If not, look at which ones surprised you, and run this program yourself. Predicting output before running code is one of the best ways to learn programming, because it shows you exactly what you do and don’t understand yet.
 
+</details>
+
 ### Two easier ways to write tricky strings
 
-{{picture 05-019-0 | Two easier ways to write tricky strings. Verbatim string: Raw string literal: backslashes are just backslashes three quotes; write text exactly as it looks; \Users\Ana\Documents" No need to double them She said "hi" at C:\Users A quote inside is written; Great for several Lines; You'll use a raw string literal in the case study to print a whole receipt at once.}}
+<div class="pair" markdown="1">
+<div markdown="1">
+
+**Verbatim string: backslashes are just backslashes**
+
+````csharp
+@"C:\Users\Ana\Documents"
+// No need to double them.
+// A quote inside is written ""
+````
+
+</div>
+<div markdown="1">
+
+**Raw string literal: write text exactly as it looks**
+
+````csharp
+"""
+She said "hi" at C:\Users
+"""
+// Great for several lines.
+````
+
+</div>
+</div>
+
+You’ll use a raw string literal in the case study to print a whole receipt at once.
 
 Escape sequences work, but they can get ugly. A long Windows path with doubled backslashes is hard to read. So C# offers two easier options. A verbatim string starts with an at sign, just before the opening quote. Inside it, a backslash is just a backslash. So you can write a Windows path exactly as it looks. The one oddity is that a double quote inside a verbatim string is written as two double quotes.
 
@@ -87,7 +150,31 @@ You’ll see them in later chapters. And here’s a trick developers use every d
 
 ### What makes a good comment?
 
-{{picture 05-021-0 | What makes a good comment? Not helpful Helpful; repeats what the code already says explains why, or gives context; print hello The kiosk prints this greeting when a customer walks in. Console.WriteLine("Hello"); Explain the why. Good code already shows the what.}}
+<div class="pair" markdown="1">
+<div markdown="1">
+
+**Not helpful: repeats what the code already says**
+
+````csharp
+// print hello
+Console.WriteLine("Hello");
+````
+
+</div>
+<div markdown="1">
+
+**Helpful: explains why, or gives context**
+
+````csharp
+// The kiosk prints this greeting
+// when a customer walks in.
+Console.WriteLine("Hello");
+````
+
+</div>
+</div>
+
+Explain the why. Good code already shows the what.
 
 What makes a comment good? This comment isn’t helpful. It says print hello, right above a line that obviously prints hello. It repeats what the code already says, so it just adds clutter. This one is helpful. It explains why the line exists: the kiosk prints this greeting when a customer walks in. That’s something the code alone can’t tell you. So, the rule of thumb: comments explain the why. Good, clear code already shows the what. While you’re learning, though, it’s perfectly fine to write comments that explain things to yourself. Many beginners keep comments like, this prints a blank line, as a personal reminder. Your future self, reading your code next month, will thank you.
 
@@ -95,11 +182,17 @@ What makes a comment good? This comment isn’t helpful. It says print hello, ri
 
 ### Exercise 1: your own business card
 
-{{picture 05-022-0 | Exercise 1: your own business card. Create; Start; Draw; Combine; Run; dotnet new console -o MyCard then cd MyCard and code. Replace Program.cs with a comment saying what the program does; Print a card with your name, a job title you'd like, and a city; Use Write at least once, and \n or \t at least once; dotnet run and check the edges line up}}
+1. **Create:** `dotnet new console -o MyCard`, then `cd MyCard` and `code .`
+2. **Start:** replace Program.cs with a comment saying what the program does.
+3. **Draw:** print a card with your name, a job title you’d like, and a city.
+4. **Combine:** use `Write` at least once, and `\n` or `\t` at least once.
+5. **Run:** use `dotnet run` and check the edges line up.
 
 Time for your first guided exercise. You’ll make your own business card. Here are the steps. Create a new console app called MyCard. Dotnet new console, `-o`, MyCard. Then cd MyCard, and code dot, to open it in VS Code. Delete the template code in `Program.cs`, and start with a comment saying what your program does. Print a business card with your name, a job title you’d like to have one day, and your city. Draw a border around it if you like. Use `Console.Write` at least once, and an escape sequence, backslash n or backslash t, at least once.
 
 Then run it with dotnet run, and check that the edges of your card line up. If they don’t, count the spaces.
+
+[Write it here and check it](practice.md#my-card){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

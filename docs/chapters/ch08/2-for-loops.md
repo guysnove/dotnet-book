@@ -77,13 +77,13 @@ The clever way: pair the numbers up. One plus a hundred is 101. Two plus 99 is 1
 
 A quick bug hunt. This loop is supposed to print the numbers one to five. Before I run it, can you see what it really prints, and why?
 
+[Repair it here and check it](practice.md#count-fix){ .btn }
+
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
 {{code 08/FindBug/Program.cs 1-6}}
 
 {{output 08/FindBug}}
-
-{{picture 08-028-2 | Practice: how many times does it run? Text in a terminal window. The text of the lesson describes it.}}
 
 It starts at one, and keeps going while i is less than five. So it prints one, two, three, four, and stops. Four numbers, not five. The real output confirms it. It’s an off-by-one error, the most common loop bug of all. There are two correct fixes. Start at one and use `<= 5`. Or start at zero, use `< 5`, and print i plus one. Both run five times.
 
@@ -93,13 +93,11 @@ The rule to remember: from one to n inclusive uses less than or equal. From zero
 
 ### Practice: how many times does it run?
 
-{{picture 08-029-0 | Practice: how many times does it run? A table with the first answer filled in. for (int i = 0; i < 10; i++) runs 10 times.}}
-
 Counting iterations is the best defence against off-by-one errors, so let’s practise. How many times does each of these five loops run its body?
 
-<details class="answer" markdown="1"><summary>Show the answer</summary>
+{{ask ch8-iterations}}
 
-{{picture 08-029-1 | Practice: how many times does it run? A table with every answer. for (int i = 0; i < 10; i++) runs 10 times. for (int i = 1; i <= 10; i++) runs 10 times. for (int i = 0; i <= 10; i += 2) runs 6 times: 0, 2, 4, 6, 8, 10. for (int i = 10; i > 0; i--) runs 10 times. for (int i = 5; i < 5; i++) runs 0 times.}}
+<details class="answer" markdown="1"><summary>Show the answer</summary>
 
 Zero while less than ten: ten times, zero to nine. One while `i <= 10`: also ten times, one to ten. Two different ways to write ten iterations. Zero to ten, in steps of two: zero, two, four, six, eight, ten. That’s six times, not five. Including both ends adds one. Ten down to one: ten times. And five while less than five: zero times. The condition is false from the start.
 
@@ -111,9 +109,15 @@ A quick formula for counting: with less than, the count is the end minus the sta
 
 ### Exercise 1: a times table
 
-{{picture 08-030-0 | Exercise 1: a times table. Create; Ask; Loop; Print; Test; A console app called TimesTable; "Which times table? and convert the answer to an int; A for loop from 1 to 10; "1x 7 line the numbers up with {i,2} and {i n,3}; Try 7, then 12. Do the columns still line up?}}
+1. **Create** a console app called TimesTable.
+2. **Ask** `"Which times table? "` and convert the answer to an int.
+3. **Loop:** a for loop from 1 to 10.
+4. **Print** lines such as “1 x 7 = 7”. Line the numbers up with `{i,2}` and `{i * n,3}`.
+5. **Test:** try 7, then 12. Do the columns still line up?
 
 Time for guided exercise one: a times table. Create a console app called TimesTable. Ask which times table the user wants, and convert the answer to an int. Write a for loop that counts from one to ten. Inside it, print one line of the table. Use the alignment you learned in Chapter 6, comma two and comma three inside the braces, so the numbers line up in neat columns. Test it with seven, and then with 12. Do the columns still line up?
+
+[Write it here and check it](practice.md#times-table){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -129,9 +133,9 @@ The real output for seven: one times seven is seven, all the way to ten times se
 
 ### Halfway check: four quick questions
 
-{{picture 08-033-0 | Halfway check: four quick questions. 1. int n = 0; while (n < 3) { n++; } What is n afterwards? 2. Can a while loop's body run zero times? A do-while's? 3. What are the three parts of a for loop's first line? 4. for (int i = 2; i <= 10; i += 2) prints what?}}
-
 Halfway check. Four quick questions. One. N starts at zero. `while (n < 3)`, then `n++`. What is n afterwards? Two. Can a while loop’s body run zero times? Can a do while loop’s body? Three. What are the three parts of a for loop’s first line? Four. A for loop from two, while i is at most ten, adding two each time. What does it print?
+
+{{ask ch8-halfway}}
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

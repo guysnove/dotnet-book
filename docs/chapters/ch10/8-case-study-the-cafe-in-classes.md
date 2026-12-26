@@ -7,9 +7,13 @@ lesson: 8
 
 ## Case study {: data-t="6411" }
 
-### Case study: Sunny Cafeé’s till as objects
+### Case study: Sunny Café’s till as objects
 
-{{picture 10-145-0 | Case study: Sunny Cafeé’s till as objects. MenuItem; Menu; OrderLine; Order; Program.cs; a record: Name and Price; a dictionary that ignores case; TryFind looks items up; an item, a quantity, and a calculated LineTotal; private lines; Add checks 1 to 20 and merges repeats; Total: Receipt; just uses the objects: no rules of its own}}
+1. **MenuItem:** a record with Name and Price.
+2. **Menu:** a dictionary that ignores case; TryFind looks items up.
+3. **OrderLine:** an item, a quantity, and a calculated LineTotal.
+4. **Order:** private lines; Add checks 1 to 20 and merges repeats; Total; Receipt.
+5. **Program.cs** just uses the objects: no rules of its own.
 
 Time for this chapter’s case study. Sunny Café’s till, which you’ve built in several chapters, rebuilt from classes, each in its own file, in a Models folder. MenuItem is a record, because a menu item is just data: a name and a price. Menu wraps a dictionary that ignores upper and lower case, with a TryFind method. OrderLine is one line of an order: an item, a quantity, and a line total that’s calculated. Order owns a private list of lines.
 
@@ -103,7 +107,12 @@ Step, which is step into, takes us inside AddMore, in `OrderLine.cs`, line 15. Q
 
 ### The till’s test plan, run for real
 
-{{picture 10-162-0 | The till’s test plan, run for real. Test Expected CafeClasses CafeClassesBug; one line: 3 x Coffee; coffee x2, then Coffee x1 6.60 3 x Coffee 6.60 1x Coffee 2.20 muffin Not on the menu Not on the menu Not on the menu Total of the order 10.35 10.35 5.95; Add tea with quantity Refused Refused Refused}}
+| Test | Expected | CafeClasses | CafeClassesBug |
+| --- | --- | --- | --- |
+| coffee ×2, then Coffee ×1 | one line: 3 x Coffee 6.60 | 3 x Coffee 6.60 | 1 x Coffee 2.20 |
+| muffin | Not on the menu | Not on the menu | Not on the menu |
+| Total of the order | 10.35 | 10.35 | 5.95 |
+| Add tea with quantity 0 | Refused | Refused | Refused |
 
 Here’s the till’s test plan, with real results from both versions. Notice how a written plan makes a bug obvious. Merging two coffee requests: the working till gives three coffees. The buggy one gives one. A muffin is refused by both: the bug doesn’t affect the menu. The total: 10.35, versus 5.95. And zero teas are refused by both. So the plan narrows the bug down too: only the merge test fails, which points straight at the code that merges lines.
 
@@ -137,17 +146,20 @@ The real output. Order one has no discount, and looks exactly as before: 10.35. 
 
 ### Design review: what could still be better?
 
-{{picture 10-168-0 | Design review: what could still be better? Program.cs picks them; the till should assign the next number itself; Order both calculates and formats; a separate printer; Receipt formatting; class could format; if the menu price changes, old orders should keep the; Price changes price that was paid; everything disappears when the program ends: that needs; Savi files or a database}}
-
-{{picture 10-168-1 | Question: Why could the CafeClassesBug bug only be inside OrderLine? A) Because OrderLine is the smallest file. B) Because Quantity has a private set, so only OrderLine's code can change it. C) Because the debugger only works in OrderLine. D) Because records can't have bugs.}}
+| What could be better | Why |
+| --- | --- |
+| **Order numbers** | Program.cs picks them; the till should assign the next number itself |
+| **Receipt formatting** | Order both calculates and formats; a separate printer class could format |
+| **Price changes** | If the menu price changes, old orders should keep the price that was paid |
+| **Saving** | Everything disappears when the program ends: that needs files or a database |
 
 No design is ever finished. Professional teams regularly review their code and ask: what could still be better? Here’s a short design review of our till. Order numbers. `Program.cs` picks them, so two orders could get the same number. The till should assign the next number itself, perhaps with a static counter, like the Ticket class. Receipt formatting. Order both calculates totals and formats text. If you later need a receipt as a web page, you’d want the formatting in a separate class, so Order only deals with the business rules. Price changes. Each line refers to the `MenuItem` record. Because records can’t change, a new price would be a new record, so old orders keep their old price.
 
 That’s a good property of our design, and it’s worth knowing it’s there on purpose. And saving. Everything disappears when the program ends. That needs files or a database, which you’ll learn later in the course, for TaskFlow. Reviewing like this isn’t criticism. It’s how you decide what to improve next.
 
-### QUICK CHECK - CASE STUDY
+{{ask ch10-bug}}
 
-{{picture 10-169-0 | Question: Why could the CafeClassesBug bug only be inside OrderLine? A) Because OrderLine is the smallest file. B) Because Quantity has a private set, so only OrderLine's code can change it. C) Because the debugger only works in OrderLine. D) Because records can't have bugs. Note: Encapsulation limits where a value can change, and so where a bug can be.}}
+### Quick check: the case study
 
 A quick check on the case study. Why could the wrong quantity only have been caused by code inside OrderLine?
 
@@ -161,9 +173,15 @@ B. Because Quantity has a private set, only OrderLine’s own code can change it
 
 ### Challenge: a small library
 
-{{picture 10-170-0 | Challenge: a small library. Book; Library; Borrow; Return; PrintAll; Title, BorrowedBy (string?, null when on the shelf), IsAvailable; a private List<Book>, with Add, Borrow, Return and PrintAll; refuse unknown titles and books already borrowed, politely; say who returned it; refuse a book that wasn't borrowed; every book, sorted by title, with who has it}}
+1. **Book:** Title, BorrowedBy (`string?`, null when on the shelf), IsAvailable.
+2. **Library:** a private `List<Book>`, with Add, Borrow, Return and PrintAll.
+3. **Borrow:** refuse unknown titles and books already borrowed, politely.
+4. **Return:** say who returned it; refuse a book that wasn’t borrowed.
+5. **PrintAll:** every book, sorted by title, with who has it.
 
 This chapter’s challenge: a small library system, with two classes working together. A Book has a title, and a BorrowedBy property, a string with a question mark, which is null while the book is on the shelf. IsAvailable is calculated from it. A Library owns a private list of books, and offers Add, Borrow, Return, and PrintAll. Borrow should refuse a title the library doesn’t have, and a book someone else already has. Return a message, rather than throwing an exception, because these are normal situations at a library desk, not programming errors. Return should say who returned the book, and refuse a book that wasn’t borrowed. And PrintAll lists every book, sorted by title, with who has it. Finding titles should ignore upper and lower case.
+
+[Write it here and check it](practice.md#library){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -211,9 +229,14 @@ And look: BorrowedBy is an empty string, two quote marks with nothing between. N
 
 ### Independent practice (in your practice materials)
 
-{{picture 10-180-0 | Independent practice (in your practice materials). A — Shapes; An IShape interface with Name and Area(). Implement Rectangle and Circle, put them in one List<IShape>, and print each area and the total. B — Student scores; A Student class that owns a private list of scores: AddScore refuses anything outside 0-100; Average and Best are calculated, and work with no scores.}}
+| Practice | What to build |
+| --- | --- |
+| **A: Shapes** | An IShape interface with Name and `Area()`. Implement Rectangle and Circle, put them in one `List<IShape>`, and print each area and the total. |
+| **B: Student scores** | A Student class that owns a private list of scores: AddScore refuses anything outside 0–100; Average and Best are calculated, and work with no scores. |
 
 And two independent exercises, described fully in the practice materials, with solutions. Practice A: shapes. Write an interface called IShape, with a Name and an Area method. Implement it in a Rectangle class and a Circle class. Put several shapes in one list, and print each one’s area and the total. A rectangle whose sides are equal could call itself a square. Practice B: student scores. A Student class owns a private list of scores. AddScore refuses anything outside zero to a hundred. Average and Best are calculated properties. And think about the edge case: what should they return for a student with no scores yet? Without care, that crashes.
+
+[Write A here and check it](practice.md#shapes){ .btn } [Write B here and check it](practice.md#student){ .btn }
 
 ### Practice A: one solution (try it first!)
 
@@ -241,7 +264,7 @@ The real output: Carla’s average is 85 best 95. 140 is refused. And Dan, with 
 
 ## Common mistakes {: data-t="7758" }
 
-### class mistakes the compiler catches
+### Class mistakes the compiler catches
 
 {{picture 10-186-0 | class mistakes the compiler catches. Real compiler output # shows the code built; $ # a.Balance = 1000000m; where Balance has get; private set; }; Program.cs(2,1): error The property or indexer 'Acc.Balance' cannot be used in; this context because the set accessor is inaccessible; $ Item.Describe() where Describe is not static; Program.cs(1,19): error An object reference is required for the non-static field, method, or property 'Item.Describe()'; $ # class D: IDiscount but D has no Apply method … The picture shows more.}}
 
@@ -255,16 +278,29 @@ Overriding a method that isn’t marked virtual. CS0506. Add virtual to the base
 
 ### Common mistakes, and how to spot them
 
-{{picture 10-188-0 | Common mistakes, and how to spot them. Mistake What you see Fix; Public fields everywhere Invalid data appears from anywhere private set, methods Expecting = to copy an object Changing one changes "both" It's one object; create a new one Using something that may be null NullReferenceException and is not null Silencing warnings with Crash later, far from the cause Fix the null, don't hide it Catching every exception Bugs disappear silently Catch specific types only Ignoring the stack trace Fixing the wrong place Read the first line that's yours … The picture shows more.}}
+| Mistake | What you see | Fix |
+| --- | --- | --- |
+| Public fields everywhere | Invalid data appears from anywhere | Properties, private set, methods |
+| Expecting `=` to copy an object | Changing one changes “both” | It’s one object; create a new one |
+| Using something that may be null | NullReferenceException | `?` `?.` `??` and `is not null` |
+| Silencing warnings with `!` | Crash later, far from the cause | Fix the null, don’t hide it |
+| Catching every exception | Bugs disappear silently | Catch specific types only |
+| Ignoring the stack trace | Fixing the wrong place | Read the first line that’s yours |
+| Changing code to see what happens | New bugs, no understanding | Breakpoint, look, then fix |
 
 And the mistakes that the compiler can’t catch, which are more dangerous. Public fields everywhere, so invalid data can appear from any part of the program. Use properties with private setters, and methods with rules. `Expecting = to` copy an object. It copies the arrow. If you need a separate copy, create a new object, or use a record with with. Using something that might be null, without checking. Silencing null warnings with an exclamation mark, when you aren’t sure.
 
 The crash just happens later, far from the real cause. Catching every exception, so bugs disappear silently instead of being reported. Ignoring the stack trace, and fixing the wrong place. And changing code at random to see what happens. Use the debugger:
 
-
 ### Debugging mistakes
 
-{{picture 10-189-0 | Debugging mistakes. Breakpoint on a blank line or a brace Put it on a line with a statement Stepping into .NET's own code Step over lines that call library methods; Pressing Continue, then wondering where; Set the next breakpoint before continuing it went; Fixing while paused, then confused Stop, fix, rebuild, debug again; Debugging the Release build Debug the normal (Debug) build}}
+| Mistake | Better |
+| --- | --- |
+| Breakpoint on a blank line or a brace | Put it on a line with a statement |
+| Stepping into .NET’s own code | Step over lines that call library methods |
+| Pressing Continue, then wondering where it went | Set the next breakpoint before continuing |
+| Fixing while paused, then confused | Stop, fix, rebuild, debug again |
+| Debugging the Release build | Debug the normal (Debug) build |
 
 And a few debugging mistakes that confuse beginners. Putting a breakpoint on a blank line or a brace. The debugger may move it, or never stop. Put breakpoints on lines with real statements. Stepping into library code, and getting lost. Use step over on lines that call .NET’s own methods, like WriteLine. Use step into only for your own methods. Pressing continue, and the program runs to the end. Set the next breakpoint first. Editing code while paused, then being confused that nothing changed.
 

@@ -101,7 +101,12 @@ The real output. ToString was written for you: MenuItem, with its Name and Price
 
 ### class or record: what’s different?
 
-{{picture 10-059-0 | class or record: what’s different? class record; the values: same Name and; compares the reference: the same object? Price? the type name, unless you ToString() override it every property, written for you Changing it usually through methods make a copy with with things with behaviour: Order, data: Address, Account Money}}
+|  | class | record |
+| --- | --- | --- |
+| `==` compares | the reference: the same object? | the values: same Name and Price? |
+| `ToString()` | the type name, unless you override it | every property, written for you |
+| Changing it | usually through methods | make a copy with `with` |
+| Good for | things with behaviour: Order, Account | data: MenuItem, Address, Money |
 
 {{code 10/PredictEquality/Program.cs 2-17}}
 
@@ -157,7 +162,12 @@ The real output. High and LOW are recognised, whatever their case. Urgent isn’
 
 ### Halfway checkpoint
 
-{{picture 10-067-0 | Halfway checkpoint. A class is a blueprint; new creates an object; Properties expose data; private set and checks protect it; A constructor makes every object start valid; static belongs to the class, not to each object; class variables hold references: = copies the arrow; Records compare values; enums give fixed named choices}}
+- A class is a blueprint; `new` creates an object.
+- Properties expose data; private set and checks protect it.
+- A constructor makes every object start valid.
+- static belongs to the class, not to each object.
+- Class variables hold references: `=` copies the arrow.
+- Records compare values; enums give fixed named choices.
 
 We’re about halfway through the chapter, so let’s check in. If any of these feel shaky, it’s worth rewatching that part before going on, because the rest of the chapter builds on them. A class is a blueprint, and new creates an object from it. Properties expose an object’s data. A private set, and checks in a setter, protect it. A constructor makes sure every object starts in a valid state. Static means something belongs to the class as a whole, not to each object. Variables of a class type hold references, so `=` copies the arrow, not the object.
 

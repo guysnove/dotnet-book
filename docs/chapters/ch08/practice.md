@@ -4,41 +4,60 @@ chapter: 8
 
 # Practice for chapter 8
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
 
 Create this chapter's projects in `projects/practice/ch08`. Test every loop with **zero, one and many** items.
 
-## Guided exercises (talked through in the lessons)
+## Guided exercises
 
 ### Exercise 1 — A times table (`TimesTable`)
 Ask which times table, then use a `for` loop from 1 to 10 to print lines like ` 7 x 7 =  49`, aligned with `{i,2}` and `{i * n,3}`. Test 7 and 12. Going further: print a full grid with a header row (see `TimesGrid`).
 
+{{exercise times-table}}
+
 ### Exercise 2 — Guess the number (`GuessNumber`)
 `int secret = Random.Shared.Next(1, 101);`. Loop `while (guess != secret)`: validate with TryParse (`continue` on bad input), say "Higher!"/"Lower!", count valid guesses. Finish with "Correct! You needed 5 guesses." (and "1 guess"). Add a test mode: `dotnet run -- test` uses 42.
+
+{{exercise guess-number}}
 
 ### Exercise 3 — Sum and average (`SumAverage`)
 Keep asking "Number N (Enter to finish): ". An empty line ends the loop. Valid numbers (double) are summed and counted; invalid ones get a message and aren't counted. Print count, sum and average — or "No numbers entered."
 
+{{exercise sum-average}}
+
 ### Exercise 4 — A times-table quiz (`QuizLoop`)
 Five questions from the loop counter (`a = q + 2`, `b = q * 2 + 1`). An inner `while` keeps asking until the answer is a number. Count correct answers; show the right answer for wrong ones. Print "You scored X out of 5."
 
+{{exercise quiz-loop}}
+
 ### Practice — Trace and predict
-1. `int x = 1; int steps = 0; while (x < 20) { x *= 2; steps++; }` — final x and steps?
-2. Predict: `for (int i = 10; i > 0; i -= 3)` · `for (int i = 1; i <= 1000; i *= 10)` · `for (int i = 0; i < 3; i++) Write("Hi ")` · sum of 1..4.
-3. Find the bug: `for (int i = 1; i < 5; i++)` should print 1 to 5.
-4. Predict the nested loop: outer `i` 1..3, inner `j` 1..i, print `j`, then a space.
+Work out each answer before you choose.
+
+{{ask ch8-trace}}
+
+And here is a bug to repair:
+
+{{exercise count-fix}}
 
 ### Challenge — FizzBuzz (`FizzBuzz`)
 1 to 15 (then 100): multiples of 3 → Fizz, of 5 → Buzz, of both → FizzBuzz, otherwise the number. Which check must come first?
+
+{{exercise fizz-buzz}}
 
 ## Independent practice
 
 ### Practice A — Three attempts (`PasswordRetry`)
 A `for` loop allows 3 password attempts; `break` on success. After 3 failures print "Too many attempts. Account locked for 15 minutes."
 
+{{exercise password-retry}}
+
 ### Practice B — Savings table (`Savings`)
 EUR 1000 at 3% a year (decimal). Print 5 rows: year, interest (rounded to cents), balance, aligned. Then use a `while` loop to find how many years it takes to double.
+
+{{exercise savings}}
 
 ## Real-world case study
 Extend `DayTill`: (1) add tea at EUR 1.80; (2) count how many customers ordered **only** coffee; (3) at closing time also print the percentage of takings that came from cakes. Answer the four loop questions (what repeats, when does it stop, what changes, what must be remembered) **before** you code, and test with zero customers, one, and several.

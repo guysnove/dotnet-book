@@ -81,7 +81,7 @@ In PercentDiscount, notice `this.percent` on line 30. This means: the object its
 
 {{output 10/Interfaces}}
 
-And the loop treats all three the same way: as IDiscounts. The real output: 24 45, twenty-201, and 23 45. 10% of 24 45 is two point 445, which `Math.Round` makes 244, using banker’s rounding, as you saw in Chapter 7. Interfaces are everywhere in ASP.NET Core. Later in the course, TaskFlow will have an interface for storing tasks, and the web pages will only know about that interface. That will let you swap a simple list for a real database, without changing a single page. Keep this idea in mind: code that depends on a promise, not on a particular class.
+And the loop treats all three the same way: as IDiscounts. The real output: 24.45, 22.01, and 23.45. 10% of 24.45 is 2.445, which `Math.Round` makes 244, using banker’s rounding, as you saw in Chapter 7. Interfaces are everywhere in ASP.NET Core. Later in the course, TaskFlow will have an interface for storing tasks, and the web pages will only know about that interface. That will let you swap a simple list for a real database, without changing a single page. Keep this idea in mind: code that depends on a promise, not on a particular class.
 
 ### Sorting: keeping a promise .NET defines
 
@@ -97,7 +97,12 @@ The real output: tea, coffee, cake, cheapest first. Of course, for one-off sorti
 
 ### .NET interfaces you’ve already met
 
-{{picture 10-104-0 | .NET interfaces you’ve already met. Interface Promises Where you saw it; every LINQ method; You can loop over me with foreach Menu.Names; You can read my items by index, but; IReadOnlyList<T> not change them; Order.Lines; can be compared, can be; IComparable<T; Sorting; Call Dispose when you've finished; IDisposable with me; files and databases, later}}
+| Interface | Promises | Where you saw it |
+| --- | --- | --- |
+| `IEnumerable<T>` | You can loop over me with foreach | every LINQ method; Menu.Names |
+| `IReadOnlyList<T>` | You can read my items by index, but not change them | Order.Lines |
+| `IComparable<T>` | I can be compared, so I can be sorted | Sorting |
+| `IDisposable` | Call Dispose when you’ve finished with me | files and databases, later |
 
 You’ve already met several of .NET’s own interfaces without noticing. IEnumerable of T promises: you can loop over me with foreach. Lists, arrays, and dictionaries all keep that promise, which is why LINQ works on all of them. LINQ’s methods are written for IEnumerable, not for any particular collection. IReadOnlyList promises that you can read items by index, but not change them. You’ll see it protecting the order’s lines in the case study. IComparable, which you just implemented.
 
@@ -105,7 +110,13 @@ And IDisposable promises a Dispose method, for objects that hold things like ope
 
 ### class, record, interface or enum?
 
-{{picture 10-105-0 | class, record, interface or enum? Use a... class; record; enum; interface; base class; When; It has behaviour and changes over time; It's a small piece of data that shouldn't change; It's one of a fixed set of choices; Different classes must offer the same abilities; Several classes share real code and data; Example; Order, BankAccount, Taskitem; MenuItem, Address; TaskPriority, DayOfWeek; IDiscount, a task store; Product for Drink and Food}}
+| Use a… | When | Example |
+| --- | --- | --- |
+| class | It has behaviour and changes over time | Order, BankAccount, TaskItem |
+| record | It’s a small piece of data that shouldn’t change | MenuItem, Address |
+| enum | It’s one of a fixed set of choices | TaskPriority, DayOfWeek |
+| interface | Different classes must offer the same abilities | IDiscount, a task store |
+| base class | Several classes share real code and data | Product for Drink and Food |
 
 You now know five ways to define a type. Here’s a quick guide to choosing. A class, when it has behaviour and its state changes over time. An order, a bank account, a task. A record, for small pieces of data that shouldn’t change after they’re created. An enum, for one of a fixed set of choices. An interface, when different classes must promise the same abilities. And a base class, when several classes really share code and data.
 
@@ -113,6 +124,11 @@ A tip from experience: beginners often overuse inheritance. If you’re unsure, 
 
 ### Interface or abstract class?
 
-{{picture 10-106-0 | Interface or abstract class? Interface; interface IDiscount; Only a promise: names and types Aclass can implement many interfaces Unrelated classes can share it; The usual choice in ASP.NET Core; Abstract class; abstract class Payment; Can contain real code and data; can inherit from only one class; For closely related kinds of one thing; Shares code, like Amount}}
+| Interface (`interface IDiscount`) | Abstract class (`abstract class Payment`) |
+| --- | --- |
+| Only a promise: names and types | Can contain real code and data |
+| A class can implement many interfaces | A class can inherit from only one class |
+| Unrelated classes can share it | For closely related kinds of one thing |
+| The usual choice in ASP.NET Core | Shares code, like Amount |
 
 Interfaces and abstract classes can look similar: both describe members that other classes must provide. So which should you use? An interface is only a promise. A class can implement as many interfaces as it likes, and completely unrelated classes can share one. That flexibility is why ASP.NET Core uses interfaces almost everywhere. An abstract class can also contain real code and data, like the Amount property all payments shared. But a class can only inherit from one class. Use it when you have closely related kinds of one thing that really share code. If you’re unsure, start with an interface.

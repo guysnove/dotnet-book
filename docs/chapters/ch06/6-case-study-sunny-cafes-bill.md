@@ -21,7 +21,7 @@ Format the numbers with two decimal places, in fixed-width columns. And print th
 
 Here’s the first part of CafeBill. Three constants: the price of a coffee, the price of a cake, and the tax rate, 23%, written as 0.23. All decimal, with the m suffix. The two questions. Notice that the questions themselves use interpolation with F two, so the prices are shown properly. Each answer is converted with `int.Parse`, using the pattern you now understand completely. Line 13 calculates the subtotal. Multiplication happens before addition, so this is coffees times the coffee price, plus cakes times the cake price.
 
-Here, an int is multiplied by a decimal. That’s fine: C# converts the int to a decimal automatically, and the result is a decimal. Line 14 calculates the tax, and rounds it to two decimal places with `Math.Round`, comma two. 14.10 times 0.23 is three point 243, and you can’t pay three tenths of a cent. Rounding at this point means the total really is the sum of the numbers printed on the bill. Line 15 adds up the total, and line 16 counts the items.
+Here, an int is multiplied by a decimal. That’s fine: C# converts the int to a decimal automatically, and the result is a decimal. Line 14 calculates the tax, and rounds it to two decimal places with `Math.Round`, comma two. 14.10 times 0.23 is 3.243, and you can’t pay three tenths of a cent. Rounding at this point means the total really is the sum of the numbers printed on the bill. Line 15 adds up the total, and line 16 counts the items.
 
 ### CafeBill: printing the bill
 
@@ -35,7 +35,7 @@ And the last four lines print the subtotal, tax, total, and the number of items,
 
 {{picture 06-083-0 | CafeBill, running: a normal order and an empty answer. Terminal real output (paths shortened); $ dotnet run # typed: 3, 2; Subtotal 14.10; VAT 23% 3.24; TOTAL (EUR) 17.34; 0 items. Thank you! $ dotnet run # typed: 2, then just Enter; Sunny Cafe - new order; How many coffees (EUR 2.20 each)? 2; How many cakes (EUR 3.75 each)? Unhandled exception. System.FormatException: The input string '' was not in a correct format. at 1 value); at s); at Program.<Main>$(String[] args) in ../CafeBill/Program.cs:line 11}}
 
-Let’s test it. A normal order of three coffees and two cakes gives the bill you saw at the start of the chapter. I’ve cut the top of it here, to save space. Total, 17 34. Let’s double-check the maths ourselves, because a program that calculates money must be checked. 6.60 plus 7.50 is 14.10. 14.10 times 0.23 is three point 243, rounded to 3.24. 14.10 plus 3.24 is 17 34. Correct. Now the unusual input. Two coffees, and then I pressed enter without typing a number of cakes. Crash.
+Let’s test it. A normal order of three coffees and two cakes gives the bill you saw at the start of the chapter. I’ve cut the top of it here, to save space. Total, 17 34. Let’s double-check the maths ourselves, because a program that calculates money must be checked. 6.60 plus 7.50 is 14.10. 14.10 times 0.23 is 3.243, rounded to 3.24. 14.10 plus 3.24 is 17.34. Correct. Now the unusual input. Two coffees, and then I pressed enter without typing a number of cakes. Crash.
 
 FormatException: the input string, empty quotes, was not in a correct format, on line 11. The `??` only protected us from null. An empty string isn’t null, it’s text with no characters, and Parse can’t turn that into a number. A café can’t have its till crash every time someone presses enter too early. The fix is TryParse, plus a decision: if the answer isn’t a number, ask again. That’s the first thing you’ll build in Chapter 7. Finding the problem is already half the work, and you found it by testing with unusual input, just like in Chapter 5.
 
@@ -43,7 +43,7 @@ FormatException: the input string, empty quotes, was not in a correct format, on
 
 {{code 06/CafeBillTea/Program.cs 1-30}}
 
-A week later, Sunny Café starts selling tea, at one euro 80. How much of the program has to change? Here’s the updated version, called CafeBillTea. Let’s find every change. A new constant, for the price of tea. Because prices are named constants, there’s exactly one place to put it. A new question, and a new variable, teas. The subtotal and the item count each gain one more term. And one new line on the bill, written exactly like the other two. That’s it: six lines changed or added.
+A week later, Sunny Café starts selling tea, at 1.80 euros. How much of the program has to change? Here’s the updated version, called CafeBillTea. Let’s find every change. A new constant, for the price of tea. Because prices are named constants, there’s exactly one place to put it. A new question, and a new variable, teas. The subtotal and the item count each gain one more term. And one new line on the bill, written exactly like the other two. That’s it: six lines changed or added.
 
 The tax, the total, and the formatting all keep working without any change, because they’re built on the subtotal. This is what well-organised code feels like: a new requirement means a small, obvious change. Notice the repetition, though: the coffee, cake, and tea lines are almost identical. With lists and loops, from Chapters 8 and 9, a café with 50 products won’t need 50 copies.
 
@@ -51,15 +51,20 @@ The tax, the total, and the formatting all keep working without any change, beca
 
 {{picture 06-085-0 | CafeBillTea, running. Terminal real output (typed: 3, 2, 2); $ dotnet run; Sunny Cafe - new order; How many coffees (EUR 2.20 each)? 3; How many cakes (EUR 3.75 each)? 2; How many teas (EUR 1.80 each)? 2; Coffee 0 x 2.20 = 0.00; Cake 2 = 7.50; Tea 1.80 = 3.60; Subtotal 17.70; VAT 23% 4.07; TOTAL; 0 items. Thank you!}}
 
-And here’s a real run: three coffees, two cakes, and two teas. The new tea line is there, lined up with the others. Let’s check by hand again. 6.60 plus 7.50 plus 3.60 is 17 70. Times 0.23 is four point 071, rounded to four 07. And 17 70 plus four 07 is 21 77. Seven items. Everything is correct. Checking the arithmetic by hand, every time a program that handles money changes, is a habit that will serve you well. In Chapter 28, you’ll learn to write automated tests that do this checking for you.
+And here’s a real run: three coffees, two cakes, and two teas. The new tea line is there, lined up with the others. Let’s check by hand again. 6.60 plus 7.50 plus 3.60 is 17.70. Times 0.23 is 4.071, rounded to 4.07. And 17.70 plus 4.07 is 21.77. Seven items. Everything is correct. Checking the arithmetic by hand, every time a program that handles money changes, is a habit that will serve you well. In Chapter 28, you’ll learn to write automated tests that do this checking for you.
 
 ## Challenge {: data-t="5517" }
 
 ### Challenge: split the bill
 
-{{picture 06-086-0 | Challenge: split the bill. The total bill (decimal) and the number of people (int); Each person's share, rounded to 2 decimal places with Math.Round; Print the rounding difference: bill share x people; Why isn't the difference always zero? What should a real app do with it?}}
+1. **Ask** for the total bill (decimal) and the number of people (int).
+2. **Share:** each person’s share, rounded to 2 decimal places with `Math.Round`.
+3. **Check:** print the rounding difference: bill − share × people.
+4. **Think:** why isn’t the difference always zero? What should a real app do with it?
 
 Here’s this chapter’s challenge. A bill splitter, for friends sharing a meal. Ask for the total bill, as a decimal, and the number of people, as an int. Work out each person’s share, rounded to two decimal places. Then print the rounding difference: the bill, minus the share times the number of people. And think about it: why isn’t that difference always zero? And what should a real app do with it? Try a bill of 100, shared by three people.
+
+[Write it here and check it](practice.md#bill-splitter){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -71,15 +76,28 @@ The solution, and a real run, are in the practice materials.
 
 ### Independent practice (in your practice materials)
 
-{{picture 06-087-0 | Independent practice (in your practice materials). A — Unit converter Shopping total; Kilometres to miles and metres. Use a Price, quantity and a discount percentage. const for kilometres per mile, double for Print the total before discount, the distances, and format the results. discount, and the amount to pay, aligned.}}
+| Practice | What to build |
+| --- | --- |
+| **A: Unit converter** | Kilometres to miles and metres. Use a const for kilometres per mile, double for distances, and format the results. |
+| **B: Shopping total** | Price, quantity and a discount percentage. Print the total before discount, the discount, and the amount to pay, aligned. |
 
-And two independent exercises, described fully in your practice materials. Practice A: a unit converter, from kilometres to miles and metres. Use a constant for the number of kilometres in a mile, doubles for the distances, and format the results neatly. Try it with the length of a marathon: 42 point 195 kilometres. Practice B: a shopping total. Ask for a price, a quantity, and a discount percentage, then print the total before the discount, the discount itself, and the amount to pay, in aligned columns. Think carefully about which types to use for each value.
+And two independent exercises, described fully in your practice materials. Practice A: a unit converter, from kilometres to miles and metres. Use a constant for the number of kilometres in a mile, doubles for the distances, and format the results neatly. Try it with the length of a marathon: 42.195 kilometres. Practice B: a shopping total. Ask for a price, a quantity, and a discount percentage, then print the total before the discount, the discount itself, and the amount to pay, in aligned columns. Think carefully about which types to use for each value.
+
+[Write A here and check it](practice.md#unit-converter){ .btn } [Write B here and check it](practice.md#shopping-total){ .btn }
 
 ## Common mistakes {: data-t="5621" }
 
 ### Common mistakes, and how to spot them
 
-{{picture 06-088-0 | Common mistakes, and how to spot them. Mistake What you see Fix; int int when you wanted decimals 7 2 gives 3; wrong averages; variable double for money 0.30000000000000004 Use decimal and the suffix Forgetting the CS0664 use an suffix 3.50m Cast instead of rounding (int)3.99 gives 3 Math.Round(3.99) gives 4 Parse on bad input FormatException; crash TryParse (Chapter 7) = instead of A compiler error, or the wrong value aSkS; = assigns; Not storing a string result s.ToUpper(); does nothing visible = s.ToUpper()}}
+| Mistake | What you see | Fix |
+| --- | --- | --- |
+| int / int when you wanted decimals | 7 / 2 gives 3; wrong averages | Use `7.0`, or a double or decimal variable |
+| double for money | 0.30000000000000004 | Use decimal and the `m` suffix |
+| Forgetting the `m` | CS0664 … use an 'M' suffix | `3.50m` |
+| Cast instead of rounding | `(int)3.99` gives 3 | `Math.Round(3.99)` gives 4 |
+| Parse on bad input | FormatException; crash | `TryParse` (Chapter 7) |
+| `=` instead of `==` | A compiler error, or the wrong value | `==` asks; `=` assigns |
+| Not storing a string result | `s.ToUpper();` does nothing visible | `s = s.ToUpper();` |
 
 Here are this chapter’s common mistakes in one place. Dividing two ints when you wanted decimals. No error, just wrong answers. Make at least one side a double or decimal. Using double for money, and getting tiny errors. Forgetting the m on a decimal literal. The compiler tells you exactly what to do. Casting when you meant to round. A cast chops; `Math.Round` rounds. Using Parse on input that might not be a number, and crashing. Using one equals sign when you meant two.
 
@@ -87,7 +105,12 @@ And calling a string method without storing the result. Notice again that most o
 
 ### Questions beginners often ask
 
-{{picture 06-089-0 | Questions beginners often ask. Why not use double for everything? Money needs exactness (decimal); counting needs whole numbers (int). The right type documents your intent. Is var lazy or bad? No. It's still strongly typed. Use it when the type is obvious from the right-hand side. Why not use long instead of int? int is the normal choice and fits almost every count. Use long when values can pass ~2 billion. Is null the same as or; No. and are values. null means there is no value at all.}}
+| Question | Answer |
+| --- | --- |
+| **Why not use double for everything?** | Money needs exactness (decimal); counting needs whole numbers (int). The right type documents your intent. |
+| **Why not use long instead of int?** | int is the normal choice and fits almost every count. Use long when values can pass about 2 billion. |
+| **Is var lazy or bad?** | No. It’s still strongly typed. Use it when the type is obvious from the right-hand side. |
+| **Is null the same as 0 or `""`?** | No. 0 and `""` are values. null means there is no value at all. |
 
 Here are four questions that beginners often ask at this point. Maybe you’ve wondered about some of them. Why not use double for everything? Because types communicate meaning. Money needs exactness, so decimal. Counting needs whole numbers, so int. When another developer sees decimal price, they know immediately it’s money, and that it’s exact. Choosing the right type documents your intentions. Why not use long instead of int, just to be safe? Because int is the normal choice, and it fits almost every count you’ll meet. Libraries and databases expect int for ordinary numbers. Use long when your values can really pass about 2 billion, like file sizes in bytes, or very large ids.
 

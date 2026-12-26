@@ -9,7 +9,12 @@ lesson: 3
 
 ### Accumulators: variables that collect results
 
-{{picture 08-038-0 | Accumulators: variables that collect results. Total; Start at Each time round: total amount; Biggest so far; Start very low. If this one is bigger, remember it. Count; Start at Each time round: count++; Average; After the loop: total count (only if count > 0!)}}
+| Accumulator | The pattern |
+| --- | --- |
+| **Total** | Start at 0. Each time round: `total += amount;` |
+| **Count** | Start at 0. Each time round: `count++;` |
+| **Biggest so far** | Start very low. If this one is bigger, remember it. |
+| **Average** | After the loop: `total / count` (only if `count > 0`!) |
 
 Loops become really useful when they collect results as they go: a running total, a count, the biggest value seen so far. A variable that collects a result across iterations is called an accumulator. A total starts at zero, before the loop. Each time round, you add the new amount to it. A count also starts at zero, and goes up by one each time something is counted. The biggest so far starts very low, so that the first real value is bigger. Each time round, if the new value is bigger than the biggest so far, remember the new one.
 
@@ -33,7 +38,7 @@ After the loop, if nothing was entered, say so. Otherwise, print the count, tota
 
 {{picture 08-042-0 | Accumulators, running. Terminal real output (two separate runs); $ dotnet run; Enter today's order totals. Press Enter on an empty line to finish. Order total: 12.50; Order total: abc; Please enter an amount above 0. Order total: 8.15; Order total: -3; Please enter an amount above 0. Order total: 24.45; Order total: Orders: 3 Total: 45.10 Average: 15.03; Biggest: 24.45 Smallest: 8.15; $ dotnet run; Enter today's order totals. Press Enter on an empty line to finish. Order total: No orders today.}}
 
-Two real runs. In the first, I entered 12.50, then abc, which was refused, 8.15 minus three, also refused, 24 45 and then an empty line. The result: three orders, a total of 45.10, an average of 15.03, the biggest 24 45 and the smallest 8.15. The two bad inputs were ignored completely, thanks to continue. Let’s check the average: 45.10 divided by three is 15 point 033, rounded to 15.03. Correct. And in the second run, I pressed enter straight away. No orders today. No crash, no division by zero, and no strange biggest value printed. Always test a loop with zero iterations. It’s the edge case that’s easiest to forget.
+Two real runs. In the first, I entered 12.50, then abc, which was refused, 8.15, minus three, also refused, 24.45, and then an empty line. The result: three orders, a total of 45.10, an average of 15.03, the biggest 24.45 and the smallest 8.15. The two bad inputs were ignored completely, thanks to continue. Let’s check the average: 45.10 divided by three is 15.033, rounded to 15.03. Correct. And in the second run, I pressed enter straight away. No orders today. No crash, no division by zero, and no strange biggest value printed. Always test a loop with zero iterations. It’s the edge case that’s easiest to forget.
 
 ### Debugging a loop: the total that won’t grow
 
@@ -51,9 +56,15 @@ If you try, you’ll get the name does not exist error, which is the compiler’
 
 ### Exercise 2: guess the number
 
-{{picture 08-044-0 | Exercise 2: guess the number. Secret; Loop; Validate; Hint; Finish; int secret = Random.Shared.Next(1, 101); (a random number from to 100); while (guess secret) — keep asking; If it isn't a number, say so and continue; "Higher!" or "Lower!", and count the guesses; "Correct! You needed 5 guesses." (1 guess, not 1 guesses!)}}
+1. **Secret:** `int secret = Random.Shared.Next(1, 101);` (a random number from 1 to 100).
+2. **Loop:** `while (guess != secret)`, so keep asking.
+3. **Validate:** if it isn’t a number, say so and `continue`.
+4. **Hint:** “Higher!” or “Lower!”, and count the guesses.
+5. **Finish:** “Correct! You needed 5 guesses.” (1 guess, not 1 guesses!)
 
 Guided exercise two is a classic game: guess the number. The computer picks a secret number from one to a hundred. `Random.Shared.Next`, with one and 101 gives a random whole number from one up to, but not including, 101. That means one to a hundred. Use a while loop that keeps going as long as the guess isn’t the secret. Validate each guess with TryParse. If it isn’t a number, say so, and continue. Give a hint, higher or lower, and count the guesses with an accumulator. When the loop ends, the guess was right. Print how many guesses it took, with correct grammar for one guess.
+
+[Write it here and check it](practice.md#guess-number){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

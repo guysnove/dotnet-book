@@ -103,9 +103,9 @@ def quiz(n):
         code_ = f'<pre>{esc(q["code"])}</pre>' if q.get("code") else ""
         if "options" in q:
             opts = "".join(f'<label><input type="radio" name="q{k}"{" data-right" if i == q["right"] else ""}><span>{inline(o)}</span></label>' for i, o in enumerate(q["options"]))
-            out.append(f'<fieldset data-q="{n}-{k}"{read}><legend>{k}. {inline(q["question"])}</legend>{code_}{opts}<div class="why" aria-live="polite" hidden data-why="{esc(inline(q.get("why", "")), True)}"></div></fieldset>')
+            out.append(f'<fieldset data-q="{n}-{k}"{read}><legend>{k}. {inline(q["question"])}</legend>{small(q["code"]) if "code" in q else ""}{code_}{opts}<div class="why" aria-live="polite" hidden data-why="{esc(inline(q.get("why", "")), True)}"></div></fieldset>')
         else:
-            out.append(f'<fieldset data-q="{n}-{k}" class="open"{read}><legend>{k}. {inline(q["question"])}</legend>{code_}<details><summary>Show the answer</summary><p>{inline(q["answer"])}</p><p class="self">Did you know it? <button type="button" data-know="ok">Yes</button> <button type="button" data-know="miss">Not yet</button></p></details></fieldset>')
+            out.append(f'<fieldset data-q="{n}-{k}" class="open"{read}><legend>{k}. {inline(q["question"])}</legend>{small(q["code"]) if "code" in q else ""}{code_}<details><summary>Show the answer</summary><p>{inline(q["answer"])}</p><p class="self">Did you know it? <button type="button" data-know="ok">Yes</button> <button type="button" data-know="miss">Not yet</button></p></details></fieldset>')
     return "".join(out) + "</div>"
 
 
@@ -115,14 +115,19 @@ def ask(arg):
     for k, q in enumerate(S["questions"][arg.strip()], 1):
         short = " short" if max(len(o) for o in q["options"]) < 26 else ""
         opts = "".join(f'<label><input type="radio" name="{arg}-{k}"{" data-right" if i == q["right"] else ""}><span>{inline(o)}</span></label>' for i, o in enumerate(q["options"]))
-        out.append(f'<fieldset class="ask{short}"><legend>{k}. {inline(q["question"])}</legend><div class="opts">{opts}</div><div class="why" aria-live="polite" hidden data-why="{esc(inline(q["why"]), True)}"></div></fieldset>')
+        out.append(f'<fieldset class="ask{short}"><legend>{k}. {inline(q["question"])}</legend>{small(q["code"]) if "code" in q else ""}<div class="opts">{opts}</div><div class="why" aria-live="polite" hidden data-why="{esc(inline(q["why"]), True)}"></div></fieldset>')
     return f'<div class="quiz">{"".join(out)}</div>'
+
+
+def small(c):
+    return f'<pre class="askcode"><code>{esc(c)}</code></pre>'
 
 
 def exercise(arg):
     """An exercise that checks the reader's program."""
     i = arg.strip(); x = S["exercises"][i]
-    data = {"start": x["start"], "hints": [inline(h) for h in x["hints"]], "solution": x["solution"], "tests": [{**t, "hint": inline(t["hint"])} for t in x["tests"]]}
+    files = lambda c: {k: v.rstrip() + "\n" for k, v in (c if isinstance(c, dict) else {"Program.cs": c}).items()}
+    data = {"start": files(x["start"]), "hints": [inline(h) for h in x["hints"]], **({"model": files(x["model"])} if "model" in x else {"solution": x["solution"]}), "tests": [{**t, "hint": inline(t["hint"])} for t in x["tests"]]}
     return (f'<section class="exercise" id="{i}" data-id="{i}"><h4>{esc(x["title"])}</h4><p>{inline(x["task"])}</p><noscript>This part needs JavaScript.</noscript>'
             f'<script type="application/json">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script></section>')
 
@@ -189,7 +194,7 @@ def on_page_content(out, page, config, files):
 def on_post_build(config):
     """Write the programs that the labs load, and copy the web pages of chapters 11 to 15."""
     site = Path(config["site_dir"])
-    for r in S["runs"] | {x["solution"] for x in S["exercises"].values()}:
+    for r in S["runs"] | {x["solution"] for x in S["exercises"].values() if "solution" in x}:
         d = CODE / r; fs = sorted(d.rglob("*.cs"), key=lambda f: (f.name != "Program.cs", str(f)))
         out = site / "run" / f"{r}.json"; out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({"files": {f.relative_to(d).as_posix(): f.read_text(encoding="utf-8-sig").replace("\r", "") for f in fs}}, ensure_ascii=False), encoding="utf-8")

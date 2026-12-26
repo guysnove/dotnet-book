@@ -15,7 +15,12 @@ Here’s where we’re heading: this chapter’s case study, Sunny Café’s til
 
 ### Why create your own types?
 
-{{picture 10-003-0 | Why create your own types? Loose values and tuples; what we've done so far; (string Item, int Quantity) — no rules Anyone can set a quantity of -5 Totals calculated in many places; Easy to mix up which value is which; A class; data and rules together; An Order with lines, Number and Total; Add refuses a quantity below 1; Total is calculated in exactly one place; Names say what everything means}}
+| Loose values and tuples (what we’ve done so far) | A class (data and rules together) |
+| --- | --- |
+| `(string Item, int Quantity)` has no rules | An Order with lines, Number and Total |
+| Anyone can set a quantity of -5 | Add refuses a quantity below 1 |
+| Totals calculated in many places | Total is calculated in exactly one place |
+| Easy to mix up which value is which | Names say what everything means |
 
 Why create your own types at all? Tuples worked in Chapter 9, didn’t they? Tuples are fine for small groups of values. But they have no rules. Nothing stops a quantity of minus five. The total gets calculated wherever someone needs it, perhaps slightly differently each time. And in a big program, it becomes hard to remember which value means what. A class bundles data and rules together. An Order has lines, a number, and a total.
 
@@ -47,13 +52,24 @@ The real output: coffee costs 2.20 cake costs 3.75. Two objects, each keeping it
 
 ### The words of object-oriented programming
 
-{{picture 10-007-0 | The words of object-oriented programming. Word Meaning; class A blueprint for a type of object; Object/instance A thing created from a class, with its own values; Field A variable that belongs to an object Property A field with built-in get and set (coming next) Method Something an object can do; Member Any field, property or method of aclass; Example; class MenuItem; new MenuItem(); public decimal Price; Price get; set; cake.PriceWithVat()}}
+| Word | Meaning | Example |
+| --- | --- | --- |
+| Class | A blueprint for a type of object | `class MenuItem { … }` |
+| Object / instance | A thing created from a class, with its own values | `new MenuItem()` |
+| Field | A variable that belongs to an object | `public decimal Price;` |
+| Property | A field with built-in get and set (coming next) | `Price { get; set; }` |
+| Method | Something an object can do | `cake.PriceWithVat()` |
+| Member | Any field, property or method of a class |  |
 
 Here are the words of object-oriented programming, which you’ll hear constantly from now on. A class: a blueprint. An object, also called an instance: a thing created from a class with new, with its own values. A field: a variable that belongs to an object. A property: the C# way to expose an object’s data, which you’ll meet next. A method: something an object can do, like calculate its price with tax. And a member: any of these. Fields, properties, and methods are all members of a class.
 
 ### Finding classes: nouns and verbs
 
-{{picture 10-008-0 | Finding classes: nouns and verbs. "A customer orders coffee and cake. The order has lines. The till prints; Describe it a receipt. Nouns customer, order, line, menu item, receipt; Describing words >; properties a price, a quantity, a total; Verbs methods add an item, calculate the total, print the receipt; Rules > "a quantity must be from 1 to 20" goes inside the class}}
+1. **Describe it:** “A customer orders coffee and cake. The order has lines. The till prints a receipt.”
+2. **Nouns become classes:** customer, order, line, menu item, receipt.
+3. **Describing words become properties:** a name, a price, a quantity, a total.
+4. **Verbs become methods:** add an item, calculate the total, print the receipt.
+5. **Rules become checks:** “a quantity must be from 1 to 20” goes inside the class.
 
 Before writing more code, a question every beginner asks: how do I know which classes to create? Here’s a simple, reliable trick that professionals use too. Describe what happens in plain sentences, as if you were explaining it to a friend. A customer orders coffee and cake. The order has lines. The till prints a receipt. The nouns, the things, are candidates for classes: customer, order, line, `MenuItem`, receipt. Not every noun becomes a class.
 
@@ -63,7 +79,13 @@ You’ll see this exact design in the case study, and it’s how you’ll design
 
 ### You’ve been using classes all along
 
-{{picture 10-009-0 | You’ve been using classes all along. Type you've used What it really is; classes from .NET (generic: you choose the item type); decimal>; string A class whose objects can never be changed int, decimal, bool, DateTime Structs: value types; Console, Math Static classes: only static members; FormatException, ArgumentException classes that inherit from Exception}}
+| Type you’ve used | What it really is |
+| --- | --- |
+| `List<string>`, `Dictionary<string, decimal>` | Classes from .NET (generic: you choose the item type) |
+| `string` | A class whose objects can never be changed |
+| `int`, `decimal`, `bool`, `DateTime` | Structs: value types |
+| `Console`, `Math` | Static classes: only static members |
+| `FormatException`, `ArgumentException` | Classes that inherit from Exception |
 
 Before we go on, here’s something that might surprise you. You’ve been using classes since Chapter 5. They were written by the .NET team, with exactly the tools you’re about to learn. List and Dictionary are classes. The type in angle brackets makes them generic: the same class works for any item type you choose. That’s why new List of string creates an object. String is a class too, but a special one: once a string object is created, it can never be changed. ToUpper gives you a new string. Int, decimal, bool, and DateTime are structs, which are value types.
 
@@ -91,7 +113,13 @@ The real output. Tea at 1.80. A new price of 1.95 is accepted. Minus one is refu
 
 ### Kinds of property you’ll see
 
-{{picture 10-013-0 | Kinds of property you’ll see. You write Means; get; set; Anyone can read and change it; Anyone can read; only the class; t; privat can change it; Set only in the constructor, then; never changes; Set only when the object is; created; > expression Calculated every time it's read; Typical use; Simple data; Balance, IsDone; Id, Name; Settings, records; Total, LineCount}}
+| You write | Means | Typical use |
+| --- | --- | --- |
+| `{ get; set; }` | Anyone can read and change it | Simple data |
+| `{ get; private set; }` | Anyone can read; only the class can change it | Balance, IsDone |
+| `{ get; }` | Set only in the constructor, then never changes | Id, Name |
+| `{ get; init; }` | Set only when the object is created | Settings, records |
+| `=> expression` | Calculated every time it’s read | Total, LineCount |
 
 Here are the kinds of property you’ll see in real code. Get and set: anyone can read and change it. Good for simple data with no rules. Get and private set: anyone can read it, but only the class itself can change it. A bank balance should look like this: you can see it, but you can only change it through deposits and withdrawals. Get alone: it can only be set in the constructor, and never changes afterwards. Perfect for an id, which must never change. Get and init: it can be set only while the object is being created, for example in an object initializer.
 
@@ -117,7 +145,13 @@ And here’s what the compiler says when you break those rules. I built both for
 
 ### Constructor or object initializer?
 
-{{picture 10-016-0 | Constructor or object initializer? Constructor; new MenuItem("Coffee", 2.20m); The values it needs are impossible to forget; It can check values together; The order of arguments matters; Best for what an object must have; Object initializer; new MenuItem Name = "Coffee"; Set only what you need, by name Easy to read with many properties Use required to insist on a value; Best for optional settings}}
+| Constructor | Object initializer |
+| --- | --- |
+| `new MenuItem("Coffee", 2.20m)` | `new MenuItem { Name = "Coffee" }` |
+| The values it needs are impossible to forget | Set only what you need, by name |
+| It can check values together | Easy to read with many properties |
+| The order of arguments matters | Use `required` to insist on a value |
+| Best for what an object must have | Best for optional settings |
 
 You’ve now seen two ways to give an object its values: a constructor, and an object initializer. When should you use which? A constructor makes the needed values impossible to forget, because the code won’t build without them. It can check values together, for example that an end date is after a start date. The downside is that you must remember the order of the arguments. Use a constructor for the things an object must have to make sense. An object initializer sets properties by name, so it’s very readable when there are many of them, and you only set the ones you need. With required, it can insist on values too. Use it for optional settings.
 

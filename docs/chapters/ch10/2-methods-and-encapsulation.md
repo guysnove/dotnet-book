@@ -49,7 +49,12 @@ They’re used through the class name, just like `Math.Round`. The real output: 
 
 ### Expression-bodied members and this
 
-{{picture 10-027-0 | Expression-bodied members and this. public decimal Total > a + b; public decimal Total get return a + b; public string Describe() > $"..."; public string Describe() return $"..."; public void MarkDone() > IsDone = true; public void MarkDone() = true; this.percent = percent; the field percent = the parameter percent}}
+| You write | Means the same as |
+| --- | --- |
+| `public decimal Total => a + b;` | `public decimal Total { get { return a + b; } }` |
+| `public string Describe() => $"…";` | `public string Describe() { return $"…"; }` |
+| `public void MarkDone() => IsDone = true;` | `public void MarkDone() { IsDone = true; }` |
+| `this.percent = percent;` | the field percent = the parameter percent |
 
 You’ll see a lot of arrows in this chapter’s classes. They’re a shorter way of writing members whose body is one expression. Here’s how to read them. A property with an arrow is a calculated, read-only property. It’s the same as a get that returns the expression. A method with an arrow returns the expression, like a short return statement. And for a void method, the arrow just runs the expression. Nothing is returned. And the word this means: the current object. It’s mostly used when a parameter has the same name as a field, to say which one you mean.
 
@@ -65,8 +70,6 @@ Let’s practise static and instance members with a prediction. A Ticket class h
 
 {{code 10/PredictStatic/Program.cs 10-25}}
 
-{{code 10/PredictStatic/Program.cs 10-25}}
-
 There’s only one Issued, shared by all tickets. The constructor adds one to it first, and then uses it to work out this ticket’s number. So Ana’s ticket is 101, Ben’s is 102, and Carla’s is 103. And each ticket keeps its own number, even though Issued keeps changing afterwards, because the number was copied into the ticket’s own property.
 
 {{output 10/PredictStatic}}
@@ -79,9 +82,15 @@ The real output: ticket 101 for Ana, ticket 103 for Carla, and three issued. If 
 
 ### Exercise 1: a Book class
 
-{{picture 10-030-0 | Exercise 1: a Book class. Properties; Constructor; Method; ToString; Use it; Title, Author and Year, each with just get; Book(string title, string author, int year) sets all three; int year) returns how old the book is; Override it: "clean Code" by Robert C. Martin (2008); Create two books, print them, and print one book's age in 2026}}
+1. **Properties:** Title, Author and Year, each with just `{ get; }`.
+2. **Constructor:** `Book(string title, string author, int year)` sets all three.
+3. **Method:** `int AgeIn(int year)` returns how old the book is.
+4. **ToString:** override it: `"Clean Code" by Robert C. Martin (2008)`.
+5. **Use it:** create two books, print them, and print one book’s age in 2026.
 
 Guided exercise one: your own class, from scratch. Create a class called Book, with three read-only properties: Title, Author, and Year. Give it a constructor that takes all three and sets them. Add a method called AgeIn, which takes a year and returns how old the book is in that year. Override ToString, so a book prints nicely, with its title in quotes, the author, and the year in brackets. Then create two books, print them, and print one book’s age in 2026.
+
+[Write it here and check it](practice.md#book-class){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -99,7 +108,12 @@ The real output: both books printed nicely by ToString, and The Pragmatic Progra
 
 ### Encapsulation: the object guards its own data
 
-{{picture 10-033-0 | Encapsulation: the object guards its own data. Open data; anyone can change anything; order.Lines.Add(("Tea", -3, 1.80m)) order.Total = (now it's wrong); Rules repeated wherever data changes; One mistake anywhere breaks the order; Encapsulated; change only through methods; order.AddLine("Tea", 3, 1.80m) Total is calculated, never set Rules live in one place: the class; A broken order can't be created}}
+| Open data: anyone can change anything | Encapsulated: change only through methods |
+| --- | --- |
+| `order.Lines.Add(("Tea", -3, 1.80m))` | `order.AddLine("Tea", 3, 1.80m)` |
+| `order.Total = 0` (now it’s wrong) | Total is calculated, never set |
+| Rules repeated wherever data changes | Rules live in one place: the class |
+| One mistake anywhere breaks the order | A broken order can’t be created |
 
 Now for one of the big ideas of object-oriented programming: encapsulation. It’s a long word for a simple idea. Imagine an order whose list of lines is public, and whose total is a normal property anyone can set. Any code, anywhere in the program, could add a line with a quantity of minus three, or set the total to zero. Every place that changes an order would need to remember every rule. In a big program, someone, someday, will forget. Encapsulation means hiding an object’s data inside it, and only allowing changes through its own methods.
 
@@ -131,7 +145,13 @@ The only way in is still the Add method, with its checks. You get to share the d
 
 ### Access modifiers: who can see a member?
 
-{{picture 10-038-0 | Access modifiers: who can see a member? Modifier; public; private; internal; protected; (nothing); Who can use it; Any code, anywhere Only code inside the same class; Any code in the same project; The class and classes that inherit from it; Members are private by default; Use it for; What the object offers: AddLine, Total; The object's internal data: lines; Helpers you don't want to publish; Coming up, with inheritance; Be explicit: write private}}
+| Modifier | Who can use it | Use it for |
+| --- | --- | --- |
+| `public` | Any code, anywhere | What the object offers: AddLine, Total |
+| `private` | Only code inside the same class | The object’s internal data: lines |
+| `internal` | Any code in the same project | Helpers you don’t want to publish |
+| `protected` | The class and classes that inherit from it | Coming up, with inheritance |
+| (nothing) | Members are private by default | Be explicit: write private |
 
 Public and private are called access modifiers. They decide who can see a member. Here are the ones you’ll meet. Public: any code, anywhere, can use it. This is what an object offers to the world. Private: only code inside the same class. This is for the object’s own internal data. Internal: any code in the same project. Useful in bigger solutions with several projects. Protected: the class itself, and classes that inherit from it.
 
@@ -141,11 +161,17 @@ You’ll see inheritance shortly. And if you write nothing, a class member is pr
 
 ### Exercise 2: a BankAccount that can’t be broken
 
-{{picture 10-039-0 | Exercise 2: a BankAccount that can’t be broken. Properties; Deposit; Withdraw; Count; Test; Owner get; and Balance and TransactionCount with get; private set; Refuse amounts of zero or less (ArgumentException); Refuse zero or less, and refuse more than the balance (InvalidOperationException); Every successful deposit or withdrawal adds 1 to TransactionCount; Deposit 100, withdraw 30, then try withdrawing 500 and depositing -5}}
+1. **Properties:** `Owner { get; }`, and Balance and TransactionCount with `{ get; private set; }`.
+2. **Deposit:** refuse amounts of zero or less (ArgumentException).
+3. **Withdraw:** refuse zero or less, and refuse more than the balance (InvalidOperationException).
+4. **Count:** every successful deposit or withdrawal adds 1 to TransactionCount.
+5. **Test:** deposit 100, withdraw 30, then try withdrawing 500 and depositing -5.
 
 Guided exercise two: a bank account that can’t be broken. Banks are the classic example of encapsulation, because nobody should be able to just set their own balance. Give the class an Owner, set in the constructor, and a Balance and TransactionCount, which anyone can read but only the class can change. That’s private set. Deposit refuses amounts of zero or less, by throwing an ArgumentException. Withdraw refuses zero or less too, and also refuses taking out more than the balance.
 
 For that one, throw an InvalidOperationException, which means: this action isn’t allowed in the object’s current state. Each successful deposit or withdrawal adds one to the transaction count. Then test it: deposit a hundred, withdraw 30, and try two things that should be refused. Wrap each risky call in try and catch, like the Properties program did.
+
+[Write it here and check it](practice.md#bank-account){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -169,7 +195,13 @@ The real output: Ana has 70 euros after two transactions. The 500 withdrawal is 
 
 ### Questions beginners often ask
 
-{{picture 10-044-0 | Questions beginners often ask. Field or property? Private data: a field. Anything public: a property. Why not make everything public? Then nothing protects the object's rules. Throw an exception, or return false? Programming mistakes: throw. Normal outcomes: return. How many classes is too many? One clear job per class; split when one grows two jobs. Do need a class for everything? No: a few lines of logic can stay in a method.}}
+| Question | Short answer |
+| --- | --- |
+| Field or property? | Private data: a field. Anything public: a property. |
+| Why not make everything public? | Then nothing protects the object’s rules. |
+| Throw an exception, or return false? | Programming mistakes: throw. Normal outcomes: return. |
+| How many classes is too many? | One clear job per class; split when one grows two jobs. |
+| Do I need a class for everything? | No: a few lines of logic can stay in a method. |
 
 Let’s pause for some questions beginners often ask at this point. Field or property? Private data, used only inside the class, can be a field. Anything other code can see should be a property. That way, you can add a check later without changing the code that uses it. Why not make everything public? Because then nothing protects the object’s rules, and you lose the whole benefit of a class. Should a method throw an exception, or return false?
 
@@ -179,6 +211,12 @@ A useful rule: if it’s a programming mistake, like a negative quantity from co
 
 ### BankAccount: the test plan, run for real
 
-{{picture 10-045-0 | BankAccount: the test plan, run for real. Test; Deposit 100, withdraw 30; Withdraw 500; Deposit -5; Balance afterwards; account.Balance = 1000000m; Expected; Balance 70.00, 2 transactions; Refused; balance unchanged; Refused; Still 70.00; Doesn't build; Real result; balance 70.00, 2 transactions; Not enough money: balance is 70.00. A deposit must be more than zero. Balance is still 70.00; error (set accessor is inaccessible)}}
+| Test | Expected | Real result |
+| --- | --- | --- |
+| Deposit 100, withdraw 30 | Balance 70.00, 2 transactions | balance 70.00, 2 transactions |
+| Withdraw 500 | Refused; balance unchanged | Not enough money: balance is 70.00. |
+| Deposit -5 | Refused | A deposit must be more than zero. |
+| Balance afterwards | Still 70.00 | Balance is still 70.00 |
+| `account.Balance = 1000000m` | Doesn’t build | error CS0272 (set accessor is inaccessible) |
 
 When you build a class with rules, it’s worth writing a little test plan, and checking every rule. Here’s the bank account’s, with the real results. The normal case: a deposit and a withdrawal leave 70 euros, after two transactions. Withdrawing too much is refused, and the balance is unchanged. A negative deposit is refused. The balance is still 70 afterwards: failed actions changed nothing. And setting the balance directly doesn’t even build. I tried it, and got error CS0272 which you’ll see again in the common mistakes. Every rule tested, every result real. Notice that we tested the failures, not just the success. That’s where most bugs hide.

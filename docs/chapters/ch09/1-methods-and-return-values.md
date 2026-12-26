@@ -17,7 +17,12 @@ Here’s where we’re heading: this chapter’s case study, the next version of
 
 ### Why methods? The copying problem
 
-{{picture 09-003-0 | Why methods? The copying problem. Copy and paste the same lines in many places; The ask-until-valid loop, copied for every question; Fix a bug? Fix it in every copy; Miss one copy? The bug stays; Long programs, hard to read; A method; write it once, give ita name; int coffees = Readint("Coffees? 0, 20); Fix a bug once: every use is fixed The name says what it does; Short programs that read like a story}}
+| Copy and paste: the same lines in many places | A method: write it once, give it a name |
+| --- | --- |
+| The ask-until-valid loop, copied for every question | `int coffees = ReadInt("Coffees? ", 0, 20);` |
+| Fix a bug? Fix it in every copy | Fix a bug once: every use is fixed |
+| Miss one copy? The bug stays | The name says what it does |
+| Long programs, hard to read | Short programs that read like a story |
 
 Why do we need methods? In Chapter 8, the day till asked for coffees and cakes with two almost identical validation loops. If the café added tea and juice, that would be four copies. That’s the copying problem. With copy and paste, every fix must be made in every copy. Miss one, and the bug stays there. And the program gets long and repetitive, which makes it hard to read and easy to break. A method solves this.
 
@@ -25,7 +30,13 @@ You write the code once, give it a name, like ReadInt, and then use it wherever 
 
 ### Methods you’ve already been using
 
-{{picture 09-004-0 | Methods you’ve already been using. You wrote; Console.WriteLine("Hi"); int.Parse("42"); Math.Round(2.345m, 2); name.ToUpper(); class; Console; int; Math; string; DateTime; Method; WriteLine; Parse; Round; ToUpper; IsLeapYear; What it does; Prints a line; Turns text into a number; Rounds a number; Returns a capitalised copy; Answers true or false}}
+| You wrote | Class | Method | What it does |
+| --- | --- | --- | --- |
+| `Console.WriteLine("Hi")` | Console | WriteLine | Prints a line |
+| `int.Parse("42")` | int | Parse | Turns text into a number |
+| `Math.Round(2.345m, 2)` | Math | Round | Rounds a number |
+| `name.ToUpper()` | string | ToUpper | Returns a capitalised copy |
+| `DateTime.IsLeapYear(2024)` | DateTime | IsLeapYear | Answers true or false |
 
 You’ve actually been using methods since Chapter 5. Every one of these is a method that somebody at Microsoft wrote, so that you could use it with one line. `Console.WriteLine`: the class Console, the method WriteLine. It takes a string, and prints it. `int.Parse` takes text, and returns a number. `Math.Round` takes a number and a count of decimal places, and returns the rounded number. ToUpper is a little different: it’s called on a particular string, `name.ToUpper`.
 
@@ -47,7 +58,13 @@ The real output: the banner, order one, the banner again, order two, and the ban
 
 ### Reading a method header
 
-{{picture 09-007-0 | Reading a method header. Part; static; return type; name; parameters; body; Meaning; It can only use its own parameters and variables; What kind of value it gives back; void means nothing; What it does, in PascalCase, usually starting with a verb; The inputs it needs, each with a type and a name; The statements that run when it's called; Example; static; void, int, decimal; PrintBanner, ReadInt; (string name, int min)}}
+| Part | Meaning | Example |
+| --- | --- | --- |
+| `static` | It can only use its own parameters and variables | `static` |
+| return type | What kind of value it gives back; void means nothing | `void`, `int`, `decimal` |
+| name | What it does, in PascalCase, usually starting with a verb | `PrintBanner`, `ReadInt` |
+| ( parameters ) | The inputs it needs, each with a type and a name | `(string name, int min)` |
+| { body } | The statements that run when it’s called | `{ … }` |
 
 Every method header has the same parts. Let’s name them. Static. For a method like these, written at the bottom of a program, static means: this method can only use its own parameters and its own variables, not the variables of the code around it. That keeps each method independent, which is good practice, and you’ll see the real error message for breaking this rule later. In Chapter 10, static also appears inside classes, with a related meaning.
 
@@ -79,7 +96,7 @@ The call is replaced by the value it returns, 6.60 which is stored in coffee. A 
 
 {{output 09/ReturnValues}}
 
-The real output: coffee 6.60 cake 7.50 VAT 3.24 and the total 17 34, the same numbers as the bill in Chapter 6, now calculated with methods. And 2026 is not a leap year. We’ll look at that method next.
+The real output: coffee 6.60 cake 7.50 VAT 3.24 and the total 17.34, the same numbers as the bill in Chapter 6, now calculated with methods. And 2026 is not a leap year. We’ll look at that method next.
 
 ### Practice: predict the output
 
@@ -107,7 +124,7 @@ Line 4: Double of one is two, Double of two is four, and Add of two and four is 
 
 {{output 09/Nesting}}
 
-Methods can call other methods. That’s how big programs are built: big jobs made of smaller jobs. Here’s a program called Nesting. The main program makes one call: OrderTotal, three coffees and two cakes. OrderTotal calls LineTotal twice, adds the results, and then calls Vat. It doesn’t need to know how those work. It just uses them. And the two small methods do the detailed work. The real output: 17 34, the same as the bill in Chapter 6.
+Methods can call other methods. That’s how big programs are built: big jobs made of smaller jobs. Here’s a program called Nesting. The main program makes one call: OrderTotal, three coffees and two cakes. OrderTotal calls LineTotal twice, adds the results, and then calls Vat. It doesn’t need to know how those work. It just uses them. And the two small methods do the detailed work. The real output: 17.34, the same as the bill in Chapter 6.
 
 When the program runs, it goes from the main program into OrderTotal, then into LineTotal and back, LineTotal again and back, Vat and back, and finally back to the main program. The computer keeps track of where to return to with something called the call stack, which you’ll see in the debugger in Chapter 10.
 
