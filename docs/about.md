@@ -30,3 +30,7 @@ Your progress and your quiz answers are saved only in your browser. The book has
 ## Found a mistake?
 
 Please [open an issue on GitHub](https://github.com/guysnove/dotnet-book/issues) and say which lesson it is in.
+
+## About the author
+
+Guysnove created this course and its video lessons. You can find his other work on [GitHub](https://github.com/guysnove).
