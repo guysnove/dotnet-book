@@ -25,7 +25,12 @@ And afterwards, both paths join up again, and the program carries on as normal, 
 
 ### Decisions are everywhere in web applications
 
-{{picture 07-004-0 | Decisions are everywhere in web applications. Logged in? Show the dashboard, or send the visitor to the login page; Is the form valid? Save the data, or show the form again with error messages; Does the page exist? Send it with status 200, or reply 404 Not Found (Chapter 2); Is the task overdue? Show it in red in TaskFlow, or in the normal colour}}
+| The website asks | What it does |
+|---|---|
+| **Logged in?** | Show the dashboard, or send the visitor to the login page |
+| **Does the page exist?** | Send it with status 200, or reply 404 Not Found (Chapter 2) |
+| **Is the form valid?** | Save the data, or show the form again with error messages |
+| **Is the task overdue?** | Show it in red in TaskFlow, or in the normal colour |
 
 Before we write any code, let’s see why decisions matter so much for web development. Every one of these is a decision that a real web application makes, many times a second. Is the visitor logged in? If so, show their dashboard. If not, send them to the login page. Does the requested page exist? If so, send it with status 200. If not, reply 404 not found, exactly as you saw in Chapter 2. Is the form valid?
 
@@ -51,7 +56,34 @@ Whenever you write a condition with a number in it, test the number itself, and 
 
 ### if without else, and one-line blocks
 
-{{picture 07-007-0 | if without else, and one-line blocks. if on its own; do something extra, or nothing; if (total 15); Console.WriteLine("Free cookie!"); no else: if false, skip the block; Always use braces; even for a single statement if (isMember); discount = 0.10m; braces make the block's end obvious}}
+<div class="pair" markdown="1">
+<div markdown="1">
+
+**if on its own: do something extra, or nothing**
+
+```csharp
+if (total >= 15)
+{
+    Console.WriteLine("Free cookie!");
+}
+// no else: if false, skip the block
+```
+
+</div>
+<div markdown="1">
+
+**Always use braces, even for a single statement**
+
+```csharp
+if (isMember)
+{
+    discount = 0.10m;
+}
+// braces make the block's end obvious
+```
+
+</div>
+</div>
 
 Two more things about if. You don’t always need an else. Sometimes you just want to do something extra when a condition is true, and nothing otherwise. Here: if the total is 15 or more, print free cookie. If it isn’t, the block is skipped, and the program simply carries on. And a style rule that this course follows: always use curly braces, even when the block has only one statement. C# does allow you to leave them out for a single statement, and you’ll see that in other people’s code.
 
@@ -89,7 +121,14 @@ If a boundary is wrong, this is where you’ll catch it. A useful exercise: what
 
 ### Planning tests for a decision
 
-{{picture 07-012-0 | Planning tests for a decision. Test value Why this value? 95 Comfortably inside the A range 90 Exactly on the A boundary 89 Just below the A boundary 50 Exactly on the D boundary 49 Just below the lowest boundary -10, 150, abc Invalid input: should be refused; Expected; message}}
+| Test value | Why this value? | Expected |
+|---|---|---|
+| 95 | Comfortably inside the A range | A |
+| 90 | Exactly on the A boundary | A |
+| 89 | Just below the A boundary | B |
+| 50 | Exactly on the D boundary | D |
+| 49 | Just below the lowest boundary | F |
+| -10, 150, abc | Invalid input: should be refused | message |
 
 Let’s make that testing idea systematic. Before testing a decision, professional developers write a small test plan like this. For each test value, they write why it was chosen, and the answer they expect, before running anything. A value comfortably inside a range. A value exactly on a boundary. A value just below that boundary. Together, these two prove the boundary is in the right place. The same for the lowest boundary. And invalid input, which should be refused. Our Grades program fails that last row: it gives an A to a score of 150. Let’s fix that next, using a guard clause and a neater way to write the grades. Writing the expected answer first is important.
 
@@ -111,7 +150,32 @@ And now every row of the test plan passes. 150 minus ten, and abc are all refuse
 
 ### Order matters in an else-if chain
 
-{{picture 07-015-0 | Order matters in an else-if chain. Correct order; most demanding condition first; if (score 90) A else if (score 80) B else if (score 70) C; Wrong order; a general condition swallows the rest; if (score 70) C else if (score 80) B else if (score 90) A; e95 > C (never reaches A)}}
+<div class="pair" markdown="1">
+<div markdown="1">
+
+**Correct order: most demanding condition first**
+
+```csharp
+if (score >= 90) A
+else if (score >= 80) B
+else if (score >= 70) C
+// 95 gives A
+```
+
+</div>
+<div markdown="1">
+
+**Wrong order: a general condition swallows the rest**
+
+```csharp
+if (score >= 70) C
+else if (score >= 80) B
+else if (score >= 90) A
+// 95 gives C and never reaches A
+```
+
+</div>
+</div>
 
 {{code 07/BugHunt/Program.cs 1-16}}
 
@@ -124,6 +188,8 @@ The B and A branches can never run for anyone, because every score of 80 or 90 i
 {{code 07/BugHunt/Program.cs 1-16}}
 
 Here’s a bug hunt. A cinema’s rules are: children up to 12 pay 4.50 people 65 and over pay five euros, and everyone else pays nine. This program is supposed to follow those rules, but it has two bugs. Read it carefully, and find both.
+
+[Repair it here and check it](practice.md#bug-hunt){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

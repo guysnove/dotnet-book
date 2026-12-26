@@ -99,6 +99,16 @@ select,input,.md-typeset code,.md-typeset pre,.mono,.con,.vars,.ed,.ed pre,.ed t
 #gsearch{font:400 .9rem var(--head);padding:.55rem .8rem;border:2px solid var(--violet);width:min(100%,24rem);background:var(--page);color:var(--ink);border-radius:4px}
 .zoom{border:0;padding:.8rem;max-width:98vw;max-height:96vh;background:var(--page);color:var(--ink);overflow:auto}.zoom::backdrop{background:#120b24d9}.zoom img{display:block;width:min(92vw,1480px);height:auto;margin-top:.6rem}@media(max-width:700px){.zoom img{width:1000px;max-width:none}}
 
+/* questions inside lessons, and exercises that check themselves */
+.quiz .ask{margin-bottom:1.3rem}.quiz .ask legend{font-size:.88rem;margin-bottom:.35rem}.ask.short .opts{display:flex;flex-wrap:wrap;gap:.4rem}.ask.short label{margin:0}
+.exercise{margin:1.4rem 0 2.6rem;max-width:45rem;scroll-margin-top:6.5rem;border-top:4px solid var(--sun);background:var(--sheet);padding:1rem 1.2rem}.exercise .lab{padding:0;margin:0;background:none}.md-typeset .exercise h4{margin:0 0 .3rem;font-size:1.05rem;font-weight:800}
+.solved{font:600 .72rem var(--head);color:var(--page);background:var(--good);padding:.15rem .5rem;border-radius:3px;vertical-align:middle}
+.bar button.main{background:var(--sun);border-color:var(--sun);color:#231a3d}.result .score{font:600 .95rem var(--head);margin:.6rem 0 .3rem}.score.ok{color:var(--good)}.score.bad{color:var(--bad)}
+.result td:last-child{white-space:nowrap;font-weight:700}.result tr.ok td:last-child{color:var(--good)}.result tr.bad td:last-child{color:var(--bad)}.md-typeset .result .tbl table{font-family:var(--head);width:100%}.result td:nth-child(3){font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;min-width:9rem}
+.tip,.hints p{background:var(--page);border-left:4px solid var(--sun);padding:.6rem .9rem;margin:.6rem 0}.model{margin-top:1rem!important}
+.md-typeset table:not([class]){font-size:.78rem;border:1px solid var(--line)}.md-typeset table:not([class]) th{font-family:var(--head);background:var(--night);color:var(--nightink);min-width:0}.md-typeset table:not([class]) td{border-top:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:0 1.2rem;max-width:45rem}.pair>div{min-width:0}
+
 /* experiments */
 .sim{background:var(--sheet);padding:1.2rem 1.3rem;margin:2.2rem 0;border-radius:6px;max-width:45rem;scroll-margin-top:7rem}.md-typeset .sim h3{margin:0 0 .3rem;font-size:1.25rem;font-weight:800}.md-typeset .sim h4{margin:.9rem 0 .3rem}
 .row2 label{flex-wrap:wrap;max-width:100%}.sim input[type=text]{width:auto;min-width:0}.quiz label span,.quiz legend{overflow-wrap:anywhere;min-width:0}

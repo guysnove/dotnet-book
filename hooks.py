@@ -109,6 +109,24 @@ def quiz(n):
     return "".join(out) + "</div>"
 
 
+def ask(arg):
+    """Questions inside a lesson. The answer appears as soon as the reader chooses."""
+    out = []
+    for k, q in enumerate(S["questions"][arg.strip()], 1):
+        short = " short" if max(len(o) for o in q["options"]) < 26 else ""
+        opts = "".join(f'<label><input type="radio" name="{arg}-{k}"{" data-right" if i == q["right"] else ""}><span>{inline(o)}</span></label>' for i, o in enumerate(q["options"]))
+        out.append(f'<fieldset class="ask{short}"><legend>{k}. {inline(q["question"])}</legend><div class="opts">{opts}</div><div class="why" aria-live="polite" hidden data-why="{esc(inline(q["why"]), True)}"></div></fieldset>')
+    return f'<div class="quiz">{"".join(out)}</div>'
+
+
+def exercise(arg):
+    """An exercise that checks the reader's program."""
+    i = arg.strip(); x = S["exercises"][i]
+    data = {"start": x["start"], "hints": [inline(h) for h in x["hints"]], "solution": x["solution"], "tests": [{**t, "hint": inline(t["hint"])} for t in x["tests"]]}
+    return (f'<section class="exercise" id="{i}" data-id="{i}"><h4>{esc(x["title"])}</h4><p>{inline(x["task"])}</p><noscript>This part needs JavaScript.</noscript>'
+            f'<script type="application/json">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script></section>')
+
+
 def inline(t):
     t = esc(t, False); t = re.sub(r"(`+)(.+?)\1", lambda m: f"<code>{m[2].strip()}</code>", t); return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
 
@@ -136,13 +154,13 @@ def glossary():
 def on_pre_build(config):
     book = json.loads((ROOT / "data/book.json").read_text(encoding="utf-8"))
     S.update(book={int(k): v for k, v in book.items()}, pictures=json.loads((ROOT / "data/pictures.json").read_text()), runs=set(load("programs.yml")), outputs=json.loads((ROOT / "data/outputs.json").read_text(encoding="utf-8")),
-             videos=load("videos.yml"), quizzes=load("quizzes.yml"), taskflow=load("taskflow.yml"), words=load("glossary.yml"), used=set())
+             videos=load("videos.yml"), quizzes=load("quizzes.yml"), taskflow=load("taskflow.yml"), words=load("glossary.yml"), exercises=load("exercises.yml"), questions=load("questions.yml"), used=set())
     js = "/* Made automatically by hooks.py. */\nwindow.CHAPTERS=" + json.dumps({n: b["title"] for n, b in S["book"].items()}, ensure_ascii=False) + ";\nwindow.LESSONS=" + json.dumps({n: [[f[:-3], t] for f, t, m in b["lessons"]] for n, b in S["book"].items()}, ensure_ascii=False) + ";\nwindow.QCOUNT=" + json.dumps({n: len(q) for n, q in S["quizzes"].items()}) + ";\nwindow.QTEXT=" + json.dumps({f"{n}-{k}": q["question"] for n, qs in S["quizzes"].items() for k, q in enumerate(qs, 1)}, ensure_ascii=False) + ";\nwindow.WORDS=" + json.dumps({w["id"]: [w["name"], w["meaning"], w["chapter"]] for w in S["words"]}, ensure_ascii=False) + ";\n"
     out = ROOT / "docs/assets/js/data.js"
     if not out.exists() or out.read_text(encoding="utf-8") != js: out.write_text(js, encoding="utf-8")
 
 
-MARK = re.compile(r"^\{\{(code|output|picture|lessons|quiz|sim|sqlbox|contents|taskflow|glossary)(?: (.*?))?\}\}$", re.M)
+MARK = re.compile(r"^\{\{(code|output|picture|lessons|quiz|ask|exercise|sim|sqlbox|contents|taskflow|glossary)(?: (.*?))?\}\}$", re.M)
 
 
 def on_page_markdown(md, page, config, files):
@@ -152,7 +170,7 @@ def on_page_markdown(md, page, config, files):
 
     def one(m):
         kind, arg = m[1], m[2] or ""
-        h = {"code": lambda: code(arg), "output": lambda: output(arg), "picture": lambda: picture(arg, up), "lessons": lambda: lessons(n, up), "quiz": lambda: quiz(n),
+        h = {"code": lambda: code(arg), "output": lambda: output(arg), "picture": lambda: picture(arg, up), "lessons": lambda: lessons(n, up), "quiz": lambda: quiz(n), "ask": lambda: ask(arg), "exercise": lambda: exercise(arg),
              "sim": lambda: f'<section class="sim" data-sim="{arg}"><noscript>This part needs JavaScript.</noscript></section>', "sqlbox": lambda: '<section class="sqlbox"><noscript>This part needs JavaScript.</noscript></section>',
              "contents": lambda: contents(up), "taskflow": taskflow, "glossary": glossary}[kind]()
         page.slots.append(h)
@@ -171,7 +189,7 @@ def on_page_content(out, page, config, files):
 def on_post_build(config):
     """Write the programs that the labs load, and copy the web pages of chapters 11 to 15."""
     site = Path(config["site_dir"])
-    for r in S["runs"]:
+    for r in S["runs"] | {x["solution"] for x in S["exercises"].values()}:
         d = CODE / r; fs = sorted(d.rglob("*.cs"), key=lambda f: (f.name != "Program.cs", str(f)))
         out = site / "run" / f"{r}.json"; out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({"files": {f.relative_to(d).as_posix(): f.read_text(encoding="utf-8-sig").replace("\r", "") for f in fs}}, ensure_ascii=False), encoding="utf-8")

@@ -35,13 +35,25 @@ The real output. Priority one is High, shown in red. I also ran it with priority
 
 ### Which decision tool should I use?
 
-{{picture 07-057-0 | Which decision tool should I use? Situation Best tool; Do something, or not if; Two different actions if else; Several ranges if else if else Many exact values, run statements switch statement Choose a value by value or range switch expression Choose between two values; Example; if (total 15); adult > open account, else > refuse; score > grade; menu choice > action; age ticket price; count "item": "items"}}
+| Situation | Best tool | Example |
+|---|---|---|
+| Do something, or not | `if` | `if (total >= 15) { … }` |
+| Two different actions | `if` / `else` | adult: open the account, otherwise refuse |
+| Several ranges | `if` / `else if` / `else` | score to grade |
+| Many exact values, run statements | switch statement | menu choice to action |
+| Choose a value by value or range | switch expression | age to ticket price |
+| Choose between two values | `?:` | `count == 1 ? "item" : "items"` |
 
 You now know six ways to make decisions. Here’s a guide to choosing between them. To do something or nothing, a plain if. For two different actions, if and else. For several ranges, like scores or temperatures, an else if chain. For many exact values where you need to run statements, like a menu, a switch statement. To choose a value based on exact values or ranges, a switch expression. And to choose between just two values, inside a line, the conditional operator. Often more than one tool would work. Pick the one that makes the code easiest to read. In C#, that very often means a switch expression for choosing values, and if for choosing actions.
 
 ### Questions beginners often ask
 
-{{picture 07-058-0 | Questions beginners often ask. How many else ifs is too many? Can a condition call a method? Yes, if it returns a bool: name.StartsWith("A"), int.TryParse(...), If a chain compares one value with many options, a switch is usually clearer. Is return the same as break? Should every if have an else? No. break leaves a switch (or a loop). return No. Add else only when something different leaves the whole program here. must happen.}}
+| Question | Answer |
+|---|---|
+| **How many else ifs is too many?** | If a chain compares one value with many options, a switch is usually clearer. |
+| **Can a condition call a method?** | Yes, if it returns a bool: `name.StartsWith("A")`, `int.TryParse(…)`, `DateTime.IsLeapYear(…)`. |
+| **Is return the same as break?** | No. `break` leaves a switch (or a loop). `return` leaves the whole program here. |
+| **Should every if have an else?** | No. Add `else` only when something different must happen. |
 
 Here are four questions that beginners often ask about decisions. How many else ifs is too many? There’s no fixed number. But if a chain keeps comparing the same value with a list of options, a switch is usually clearer. Can a condition call a method? Yes, as long as the method returns a bool. StartsWith, TryParse, and `DateTime.IsLeapYear` all do. That’s very common. Is return the same as break? No. Break leaves a switch statement, or, as you’ll see next chapter, a loop. Return leaves the whole program, at least in a program with top-level statements.
 
@@ -57,9 +69,31 @@ So C# thinks the colon of the conditional operator is the start of a format. The
 
 ### Write conditions people can read
 
-{{picture 07-060-0 | Write conditions people can read. Hard to read; the reader must decode it; Easy to read; named steps, one idea each; if 8 19) 7 9 bool isWeekend = day is 6 or 7; int opens = isWeekend 8; int closes = isWeekend 17 19; bool isOpen = hour opens hour < closes; if (!isOpen)}}
+<div class="pair" markdown="1">
+<div markdown="1">
 
-{{picture 07-060-1 | Practice: which tool would you use? Situation A good choice}}
+**Hard to read: the reader must decode it**
+
+```csharp
+if (!(t >= 8 && t < 19) || d == 6 || d
+    == 7 && !(t >= 9 && t < 17))
+```
+
+</div>
+<div markdown="1">
+
+**Easy to read: named steps, one idea each**
+
+```csharp
+bool isWeekend = day is 6 or 7;
+int opens = isWeekend ? 9 : 8;
+int closes = isWeekend ? 17 : 19;
+bool isOpen = hour >= opens && hour < closes;
+if (!isOpen) { … }
+```
+
+</div>
+</div>
 
 One last piece of advice about conditions, which professional developers care about a lot: readability. On the left is a single condition that tries to decide whether the café is closed. It might even be correct, but nobody can tell at a glance. In fact, it has a bug. I tested it, and on a Saturday it says closed at every hour, even at ten in the morning. Can you see why? If finding the bug is hard, that’s exactly the problem. On the right, the same logic is broken into named steps, exactly like the opening hours exercise. `isWeekend`. Opens. Closes. `isOpen`. Each line holds one idea, and each name says what it means.
 
@@ -67,13 +101,11 @@ The final if reads like English: if not open. When a condition gets long, give i
 
 ### Practice: which tool would you use?
 
-{{picture 07-061-0 | Practice: which tool would you use? A picture. The text of the lesson describes it.}}
-
 Quick practice. For each of these five situations, which decision tool would you choose?
 
-<details class="answer" markdown="1"><summary>Show the answer</summary>
+{{ask ch7-tools}}
 
-{{picture 07-061-1 | Practice: which tool would you use? Show or "3 tasks"; Turn a country code (PT, ES, FR...) into a country name switch expression Refuse a quantity that isn't a number if + TryParse (guard) Keyboard menu: each option runs several statements switch statement; Shipping price by weight band (0-2 kg, 2-5 kg, 5+ kg) switch expression or else if}}
+<details class="answer" markdown="1"><summary>Show the answer</summary>
 
 Singular or plural: the conditional operator. Two values, one tiny choice. A country code to a country name: a switch expression. Many exact values, each giving a value. Refusing a quantity that isn’t a number: an if with TryParse, as a guard clause. A keyboard menu where each option does several things: a switch statement. And a price by weight band: a switch expression with relational patterns, or an else if chain. Both are fine. Choose the one you find easiest to read. There’s often more than one good answer.
 
@@ -83,11 +115,17 @@ Singular or plural: the conditional operator. Two values, one tiny choice. A cou
 
 ### Exercise 3: day names with a switch expression
 
-{{picture 07-062-0 | Exercise 3: day names with a switch expression. Create A console app called DayName Ask For a day number: 1 = Monday 7 = Sunday Switch expression "Monday", 2 > "Tuesday", > day"; Weekend? bool isWeekend = day is 6 or 7; then an if; Test and}}
+1. **Create** a console app called DayName.
+2. **Ask** for a day number: 1 is Monday, 7 is Sunday.
+3. **Switch expression:** `1 => "Monday"`, `2 => "Tuesday"`, and so on, then `_ => "not a day"`.
+4. **Weekend?** `bool isWeekend = day is 6 or 7;` and then an `if`.
+5. **Test** it with 3, 6 and 9.
 
 Guided exercise three practises the switch expression. Create a console app called DayName. Ask for a day number, where one is Monday and seven is Sunday. Use a switch expression to turn the number into the day’s name. The rules are exact values this time, not ranges: one arrow Monday, two arrow Tuesday, and so on. And the discard, `_`, for anything else: not a day. Then decide whether it’s the weekend. Here’s a new piece of syntax to try: day is six or seven.
 
 The word is checks a value against a pattern, and or combines patterns. It’s a neat way to write `day == 6 || day == 7`. If it’s the weekend, print a message. Test it with three, six, and nine.
+
+[Write it here and check it](practice.md#day-name){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -109,11 +147,17 @@ The real runs. Three is Wednesday. Six is Saturday, and the weekend message appe
 
 ### Exercise 4: is Sunny Café open?
 
-{{picture 07-066-0 | Exercise 4: is Sunny Café open? A day (1-7) and an hour (0-23), each with TryParse and a; Ask and validate range check; Weekend? bool isWeekend = day is 6 or 7; Choose the hours Weekdays 08:00-19:00, weekends 09:00-17:00 (use; Decide Open if hour opens hour < closes; Test Wed 8, Wed 19, Sat 8, Sun 16, day 9, hour 25}}
+1. **Ask and validate** a day (1 to 7) and an hour (0 to 23), each with `TryParse` and a range check.
+2. **Weekend?** `bool isWeekend = day is 6 or 7;`
+3. **Choose the hours:** weekdays 08:00 to 19:00, weekends 09:00 to 17:00. Use `?:`.
+4. **Decide:** open if `hour >= opens && hour < closes`.
+5. **Test** Wednesday 8, Wednesday 19, Saturday 8, Sunday 16, day 9 and hour 25.
 
 Here’s a fourth guided exercise, combining validation, patterns, the conditional operator, and if. Sunny Café wants a sign that says whether it’s open. Ask for a day from one to seven, and an hour from 0 to 23. Validate both, with TryParse and a range check. You can use the is pattern for the range. Work out whether it’s the weekend. Choose the opening hours with the conditional operator. Weekdays are 8 to 19, which is seven in the evening. Weekends are 9 to 17.
 
 The café is open if the hour is at least the opening hour, and before the closing hour. Think about that carefully: at exactly 19 o’clock, on a weekday, is it open? And test these six cases.
+
+[Write it here and check it](practice.md#opening-hours){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -175,7 +219,7 @@ Too short third. It even calculates how many characters are missing, and uses th
 
 {{picture 07-076-0 | PasswordCheck, tested. Terminal real output (seven separate runs; # shows what was typed); $ # (nothing); Please type a password. $ # sunny; Too short: add 7 more characters. $ # sunnycafe20; Too short: add 1 more character. $ # sunnycafe202; Strong enough. $ # PASSWORD123456; Too common - attackers try this one first. $ # Sunny2026Lisbon; Strong enough. $ # coffee cake and tea; Strong (a passphrase with spaces - great!)}}
 
-Seven real runs. Sunny: too short, add seven more characters. Sunny cafe 20 11 characters: add one more character, singular. The conditional operator got the grammar right. Sunny cafe 202 exactly 12 characters: strong enough. The boundary works. Password 123456, in capitals: too common. It’s 14 characters long, so if the length check had come first, it would have been accepted. The order of the checks really matters. And the last two are strong, with extra praise for the passphrase.
+Seven real runs. Sunny: too short, add seven more characters. sunnycafe20, 11 characters: add one more character, singular. The conditional operator got the grammar right. Sunny cafe 202 exactly 12 characters: strong enough. The boundary works. Password 123456, in capitals: too common. It’s 14 characters long, so if the length check had come first, it would have been accepted. The order of the checks really matters. And the last two are strong, with extra praise for the passphrase.
 
 A real password checker would use a long list of known common passwords, not just two. Storing and searching a list needs collections, which are coming in Chapter 9.
 
@@ -219,7 +263,13 @@ The compiler warns: CS8509, the switch expression is not exhaustive, and it even
 
 ### A friendly message, or an exception?
 
-{{picture 07-082-0 | A friendly message, or an exception? Show a message; for mistakes users make; Typing "two" instead of 2 Ascore of 150 form field; Expected, normal, often; Throw an exception; for things that should never happen; age reaching the price code; with no matching rule; in your own code; Unexpected, rare, must be noticed}}
+| Show a message | Throw an exception |
+|---|---|
+| For mistakes users make | For things that should never happen |
+| Typing “two” instead of 2 | A negative age reaching the price code |
+| A score of 150 | A switch with no matching rule |
+| An empty form field | A bug in your own code |
+| Expected, normal, often | Unexpected, rare, must be noticed |
 
 You’ve now seen two ways for a program to react to a problem: printing a friendly message, and throwing an exception. When should you use which? Show a message for mistakes that users make. Typing a word instead of a number, a score out of range, an empty field. These are normal. They happen all the time, and the user can fix them. Crashing would be rude. Throw an exception for situations that should never happen if the rest of the program is correct.
 

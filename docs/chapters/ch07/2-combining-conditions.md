@@ -45,7 +45,14 @@ A better rule would check for DR followed by a dot or a space. Rules about text 
 
 ### How && and || decide (and when they stop early)
 
-{{picture 07-025-0 | How && and || decide (and when they stop early). Expression Result Note; true true true needs both sides to be true; true false false; false false Right side is never checked: the answer is already known; false true true needs at least one side to be true; true true Right side is never checked; true false flips the value}}
+| Expression | Result | Note |
+|---|---|---|
+| `true && true` | true | `&&` needs both sides to be true |
+| `true && false` | false |  |
+| `false && …` | false | The right side is never checked: the answer is already known |
+| `false || true` | true | `||` needs at least one side to be true |
+| `true || …` | true | The right side is never checked |
+| `!true` | false | `!` flips the value |
 
 Here’s how and and or decide, in one table. There’s one detail here that’s important for writing safe conditions. And, two ampersands, is true only when both sides are true. And here’s the detail. If the left side of and is false, C# doesn’t even look at the right side, because the answer must be false whatever it says. This is called short-circuit evaluation. Or, two vertical bars, is true if at least one side is true.
 
@@ -65,15 +72,15 @@ The real output shows both forms give True, and the refusal message appears. The
 
 ### Practice: work out each condition
 
-{{picture 07-028-0 | Practice: work out each condition. a=4,b=9, ok = false Your answer Real result}}
-
 Let’s practise. A is four, b is nine, and ok is false. Work out whether each of these five conditions is true or false. The last one has a trap: and is worked out before or, just like multiplication before addition.
+
+Here `a` is 4, `b` is 9 and `ok` is false.
+
+{{ask ch7-conditions}}
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-{{picture 07-028-2 | Practice: work out each condition. A picture. The text of the lesson describes it.}}
-
-One. A greater than three is true, b greater than ten is false. True and false: false. Two. The same parts with or: true or false is true. Three. Not ok is true, `a =4` is true. True. Four. Inside the brackets, both are true, so and is true. Not true is false. And five. And goes first: b greater than five is true, ok is false, so that part is false. Then a greater than five, which is false, or false: false.
+One. A greater than three is true, b greater than ten is false. True and false: false. Two. The same parts with or: true or false is true. Three. Not ok is true, `a == 4` is true. True. Four. Inside the brackets, both are true, so and is true. Not true is false. And five. And goes first: b greater than five is true, ok is false, so that part is false. Then a greater than five, which is false, or false: false.
 
 If you read it left to right, you might have got a different answer. When you mix and and or, add brackets to make your meaning clear. I checked all five answers by running them in a small program.
 
@@ -91,9 +98,15 @@ But deeply nested code, with ifs inside ifs inside ifs, quickly becomes hard to 
 
 ### Exercise 1: even or odd, positive or negative
 
-{{picture 07-030-0 | Exercise 1: even or odd, positive or negative. Create A console app called EvenOdd; Ask For a whole number, and convert it with int.Parse; Even or odd? Use 2 and one if/else; Sign A second decision: positive, negative, or zero (if else if else); Test 7,-4 and}}
+1. **Create** a console app called EvenOdd.
+2. **Ask** for a whole number, and convert it with `int.Parse`.
+3. **Even or odd?** Use `% 2` and one `if` with an `else`.
+4. **Sign:** a second decision for positive, negative or zero, with `if`, `else if` and `else`.
+5. **Test** it with 7, -4 and 0.
 
 Time for guided exercise one. Create a console app called EvenOdd. Ask the user for a whole number, and convert it. Decide whether it’s even or odd, using the remainder operator from Chapter 6, and one if, else. Then make a second, separate decision: is it positive, negative, or zero? That needs three paths, so use if, else if, else. Test it with seven, minus four, and zero. Zero is the interesting one. Is zero even? Is it positive?
+
+[Write it here and check it](practice.md#even-odd){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -113,9 +126,9 @@ The real runs. Seven is odd, and positive. Minus four is even, and negative. Not
 
 ### Halfway check: four quick questions
 
-{{picture 07-034-0 | Halfway check: four quick questions. x is 5. What does if (x > 3) {A} else if (x run? Is false (10 > 1) crash? Why or why not? Rewrite !(a > 5 > 5) without the! Why does this course always use with if?}}
-
 Let’s check what’s stuck so far. Four quick questions. One. X is five. If x is greater than three, run A, else if x is greater than one, run B. Which runs? Two. Is false, and ten divided by zero greater than one, a crash? Why or why not? Three. Rewrite: not, a greater than five or b greater than five, without the not. Four. Why does this course always use curly braces with if?
+
+{{ask ch7-halfway}}
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 

@@ -29,6 +29,8 @@ After that, every change to the `main` branch publishes the book again.
 - **A piece of code:** change the file in `code/`. A line such as `{{code 07/AgeCheck/Program.cs 1-14}}` in a lesson shows lines 1 to 14 of that file.
 - **A video link:** open `data/videos.yml` and paste the YouTube address after the chapter number.
 - **A quiz question:** open `data/quizzes.yml`.
+- **An exercise that checks itself:** open `data/exercises.yml`.
+- **A question inside a lesson:** open `data/questions.yml`.
 
 ## See the book on your own computer
 

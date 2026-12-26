@@ -20,10 +20,40 @@
   }
   function zoom() { const F = $$(".pic img"); if (!F.length) return; const d = el("dialog", "zoom"), w = el("div"); d.append(btn("Close", () => d.close(), "btn"), w); d.addEventListener("click", e => { if (e.target === d) d.close(); }); D.body.append(d); F.forEach(i => { const b = el("button"); b.type = "button"; b.setAttribute("aria-label", "Enlarge the picture: " + i.alt.slice(0, 80)); i.replaceWith(b); b.append(i); b.onclick = () => { const c = i.cloneNode(); c.loading = "eager"; w.replaceChildren(c); d.showModal(); }; }); }
   function quiz() {
-    $$(".quiz fieldset").forEach(f => { const id = f.dataset.q, why = $(".why", f), save = v => { const s = store.get("quiz", {}); s[id] = v; store.set("quiz", s); };
+    $$(".quiz .ask").forEach(f => { const why = $(".why", f); $$("input", f).forEach(x => x.addEventListener("change", () => { const ok = x.hasAttribute("data-right"); $$("label", f).forEach(l => l.classList.remove("yes", "no")); x.parentNode.classList.add(ok ? "yes" : "no"); why.hidden = false; why.replaceChildren(el("strong", "", ok ? "Correct. " : "Not this one. ")); if (ok) { const t = el("span"); t.innerHTML = why.dataset.why; why.append(t); } else why.append("Look at it again, then try another answer."); })); });
+    $$(".quiz fieldset:not(.ask)").forEach(f => { const id = f.dataset.q, why = $(".why", f), save = v => { const s = store.get("quiz", {}); s[id] = v; store.set("quiz", s); };
       const link = () => { const a = el("a", "", f.dataset.title); a.href = f.dataset.read.startsWith("http") ? f.dataset.read : "../" + f.dataset.read; return a; };
       $$("input", f).forEach(x => x.addEventListener("change", () => { const ok = x.hasAttribute("data-right"); $$("label", f).forEach(l => l.classList.remove("yes", "no")); x.parentNode.classList.add(ok ? "yes" : "no"); const s = store.get("quiz", {}); if (!ok) save("miss"); else if (!f.dataset.tried || s[id] !== "miss") save("ok"); f.dataset.tried = 1; why.hidden = false; why.replaceChildren(el("strong", "", ok ? "Correct. " : "Not this one. ")); if (ok) { const t = el("span"); t.innerHTML = why.dataset.why; why.append(t); } else { why.append("Read “", link(), "” again, then try another answer."); } }));
       $$("[data-know]", f).forEach(b => b.onclick = () => { save(b.dataset.know); $$("[data-know]", f).forEach(x => x.setAttribute("aria-pressed", x === b)); $(".again", f)?.remove(); if (b.dataset.know === "miss") { const p = el("p", "again", "Read “"); p.append(link(), "” again."); f.append(p); } });
+    });
+  }
+  /* Exercises that check the reader's own program. */
+  function exercises() {
+    const plain = t => t.replace(/[\u0001\u0002\u0003\u0004]/g, ""), hasWord = (t, w) => new RegExp("(^|[^\\p{L}\\p{N}])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "(?![\\p{L}\\p{N}])", "iu").test(t), numbers = t => (t.match(/(?<![\p{L}\d.])-?\d+(?:\.\d+)?/gu) || []).map(Number), near = (ns, x) => ns.some(v => Math.abs(v - x) < 1e-6);
+    $$(".exercise").forEach(box => {
+      const d = JSON.parse($("script", box).textContent), id = box.dataset.id, files = { "Program.cs": d.start }, title = $("h4", box), badge = el("span", "solved", "solved"); let shown = 0, busy = false;
+      const L = csLab(files, null, { runText: "Run it", resetText: "Start again", onText: () => { const s = store.get("work", {}); s[id] = files["Program.cs"]; store.set("work", s); res.replaceChildren(); }, onReset: () => { const s = store.get("work", {}); delete s[id]; store.set("work", s); res.replaceChildren(); } });
+      const saved = store.get("work", {})[id]; if (saved) { files["Program.cs"] = saved; L.ed.show("Program.cs"); }
+      const mark = () => { if (store.get("solved", {})[id]) title.append(" ", badge); }; mark();
+      const res = el("div", "result"), hints = el("div", "hints"), check = btn("Check my answer", go, "main"), hint = btn("Give me a hint", () => { const p = el("p"); p.innerHTML = `<strong>Hint ${shown + 1}.</strong> ` + d.hints[shown++]; hints.append(p); if (shown >= d.hints.length) hint.disabled = true; }, "alt"), answer = btn("Show one answer", async () => { if ($(".model", box)) { $(".model", box).remove(); answer.textContent = "Show one answer"; return; } const f = (await (await fetch(`${base}run/${d.solution}.json`)).json()).files["Program.cs"], fig = el("figure", "code model"), pre = el("pre"), c = el("code"); c.innerHTML = LAB.paint(f.trimEnd(), "cs").split("\n").map((l, i) => `<span class="l" data-n="${i + 1}">${l}\n</span>`).join(""); pre.tabIndex = 0; pre.append(c); fig.append(pre); box.append(fig); answer.textContent = "Hide the answer"; }, "alt");
+      L.bar.prepend(check); $$("button", L.bar).forEach(b => { if (b.textContent === "Run it") b.classList.add("alt"); }); const more = el("div", "bar"); more.append(hint, answer); L.bar.after(res); res.setAttribute("aria-live", "polite"); L.lab.append(more, hints); box.append(L.lab);
+      async function go() {
+        if (busy) return; busy = true; check.disabled = true; L.probs.replaceChildren(); L.stepBox.hidden = true; L.ed.mark({}); L.con.replaceChildren(el("span", "hint", "Choose “Run it” to try the program yourself.")); res.replaceChildren(el("p", "small", "Checking. The first time, this downloads the C# compiler (about 10 MB)."));
+        const rows = []; let stop = null;
+        for (const t of d.tests) {
+          let r; try { r = await runCSharp(files, t.type.map(x => x + "\n").join(""), false, 1); } catch (e) { stop = e.message; if (/10 seconds/.test(stop)) { rows.push({ t, ok: false, out: "", note: stop }); stop = null; break; } break; }
+          const errs = r.problems.filter(p => p.error); if (errs.length) { L.ed.mark({ err: errs.map(p => p.line) }); const b = el("div", "probs"); errs.slice(0, 3).forEach(p => { const x = el("p"); x.append(el("strong", "", `Line ${p.line}, ${p.id}: `), p.message); if (LAB.HELP[p.id]) x.append(el("br"), LAB.HELP[p.id]); b.append(x); }); res.replaceChildren(el("p", "", "The program did not run yet, because the compiler found a mistake. Fix the first one, then check again."), b); check.disabled = false; busy = false; return; }
+          const all = r.text, k = all.lastIndexOf("\u0002"), out = plain(all.slice(k + 1)).trim(), crash = all.includes("\u0003"), ns = numbers(out); let note = "";
+          if (!all.includes("\u0002")) note = "Your program did not read the answer. Use Console.ReadLine()."; else if (crash) note = "Your program crashed."; else if (r.needsInput) note = "Your program asks for more answers than the exercise describes."; else if (!out) note = "Your program printed nothing after the answer.";
+          const ok = !note && (t.has || []).every(w => hasWord(out, w)) && !(t.not || []).some(w => hasWord(out, w)) && (t.num || []).every(x => near(ns, x)) && !(t.nonum || []).some(x => near(ns, x)); rows.push({ t, ok, out, note });
+        }
+        check.disabled = false; busy = false; if (stop) { res.replaceChildren(el("p", "", stop)); return; }
+        const good = rows.filter(r => r.ok).length, all = d.tests.length, done = good === all, head = el("p", "score " + (done ? "ok" : "bad"), done ? `All ${all} tests pass. Well done!` : good ? `${good} of ${all} tests pass. You are getting there.` : `No test passes yet. Look at the first one.`);
+        const wrap = el("div", "tbl"), tb = el("table"), h = el("tr"); ["You type", "A correct program", "Yours printed", "Result"].forEach(x => h.append(el("th", "", x))); tb.append(h);
+        rows.forEach(r => { const tr = el("tr", r.ok ? "ok" : "bad"); tr.append(el("td", "", r.t.label || r.t.type.join(", ")), el("td", "", r.t.say), el("td", "", r.out ? (r.out.length > 160 ? r.out.slice(0, 160) + "…" : r.out) : "(nothing)"), el("td", "", r.ok ? "✓ Right" : "✗ Not yet")); tb.append(tr); }); wrap.tabIndex = 0; wrap.append(tb); res.replaceChildren(head, wrap);
+        const first = rows.find(r => !r.ok); if (first) { const p = el("p", "tip"), s = el("span"); s.innerHTML = first.t.hint; p.append(el("strong", "", `About “${first.t.label || first.t.type.join(", ")}”: `), first.note ? first.note + " " : "", s); res.append(p); }
+        if (done) { const s = store.get("solved", {}); s[id] = 1; store.set("solved", s); mark(); }
+      }
     });
   }
   function progress() {
@@ -48,6 +78,6 @@
     const g = $("#gsearch"); if (g) g.addEventListener("input", () => { const q = g.value.trim().toLowerCase(); let k = 0; $$(".gloss>div").forEach(d => { const hit = d.textContent.toLowerCase().includes(q); d.hidden = !hit; k += hit; }); $("#gnone").hidden = k > 0; });
     $$(".sqlbox").forEach(b => { const L = sqlLab("SELECT Title, Priority, Due\nFROM Tasks\nWHERE Done = 0\nORDER BY Due;", "taskflow", { examples: [["Every task", "SELECT * FROM Tasks;", "taskflow"], ["High priority", "SELECT Title, Due FROM Tasks\nWHERE Priority = 'High';", "taskflow"], ["Count by priority", "SELECT Priority, COUNT(*) AS HowMany\nFROM Tasks\nGROUP BY Priority;", "taskflow"], ["Tasks with their project", "SELECT t.Title, p.Name AS Project\nFROM Tasks t\nLEFT JOIN Projects p ON p.Id = t.ProjectId;", "linked"], ["What Ana ordered", "SELECT o.Customer, m.Name, l.Quantity\nFROM OrderLines l\nJOIN Orders o ON o.Id = l.OrderId\nJOIN MenuItems m ON m.Id = l.MenuItemId\nWHERE o.Customer = 'Ana';", "cafe"]] }); b.replaceChildren(L.lab); });
   }
-  function start() { linesInText(); words(); zoom(); quiz(); progress(); home(); review(); sims(); misc(); if (/^#try-/.test(location.hash)) { const t = D.getElementById(location.hash.slice(1)); t && t.scrollIntoView(); } }
+  function start() { linesInText(); words(); zoom(); quiz(); exercises(); progress(); home(); review(); sims(); misc(); if (/^#try-/.test(location.hash)) { const t = D.getElementById(location.hash.slice(1)); t && t.scrollIntoView(); } }
   D.readyState === "loading" ? D.addEventListener("DOMContentLoaded", start) : start();
 })();

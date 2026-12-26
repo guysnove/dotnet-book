@@ -44,9 +44,9 @@
   }
   function csLab(files, open, o = {}) {
     const lab = el("div", "lab"); let answers = [], seed = 1, tick = 0, timer;
-    const ed = editor(files, open, w => { if (w === "text") { stepBox.hidden = true; } }), con = el("div", "con"), probs = el("div"), stepBox = el("div"), bar = el("div", "bar"); con.setAttribute("aria-live", "polite"); con.setAttribute("role", "region"); con.setAttribute("aria-label", "What the program prints"); con.tabIndex = 0; stepBox.hidden = true;
+    const ed = editor(files, open, w => { if (w === "text") { stepBox.hidden = true; o.onText && o.onText(); } }), con = el("div", "con"), probs = el("div"), stepBox = el("div"), bar = el("div", "bar"); con.setAttribute("aria-live", "polite"); con.setAttribute("role", "region"); con.setAttribute("aria-label", "What the program prints"); con.tabIndex = 0; stepBox.hidden = true;
     con.append(el("span", "hint", "Choose Run. What the program prints appears here."));
-    const run = btn(o.runText || "Run", () => { answers = []; seed = 1 + Math.floor(Math.random() * 1e6); go(false); }), step = btn("Step through", () => { if (!answers.length) seed = 1 + Math.floor(Math.random() * 1e6); go(true); }, "alt"), reset = btn("Undo my changes", () => { answers = []; ed.reset(); probs.replaceChildren(); stepBox.hidden = true; }, "alt");
+    const run = btn(o.runText || "Run", () => { answers = []; seed = 1 + Math.floor(Math.random() * 1e6); go(false); }), step = btn("Step through", () => { if (!answers.length) seed = 1 + Math.floor(Math.random() * 1e6); go(true); }, "alt"), reset = btn(o.resetText || "Undo my changes", () => { answers = []; ed.reset(); o.onReset && o.onReset(); probs.replaceChildren(); stepBox.hidden = true; }, "alt");
     bar.append(run, step, reset); if (o.close) bar.append(btn("Close", o.close, "alt")); lab.append(ed.box, bar, probs, stepBox, con);
     async function go(trace) {
       const t = ++tick; clearInterval(timer); stepBox.hidden = true; probs.replaceChildren(); ed.mark({}); run.disabled = step.disabled = true;
@@ -68,7 +68,7 @@
       const back = btn("Back", () => show(k - 1), "alt"), next = btn("Next step", () => show(k + 1)), play = btn("Play", () => { if (play.textContent === "Stop") { clearInterval(timer); play.textContent = "Play"; return; } if (k >= n) show(0); play.textContent = "Stop"; clearInterval(timer); timer = setInterval(() => show(k + 1), 700); }, "alt");
       slide.oninput = () => show(+slide.value); head.append(back, next, play, slide); tip.textContent = "The marked line runs next. A yellow edge shows a value that just changed."; stepBox.replaceChildren(info, vars, head, tip); stepBox.hidden = false; show(0);
     }
-    return { lab, run: () => run.click(), step: () => step.click(), ed };
+    return { lab, bar, probs, con, stepBox, run: () => run.click(), step: () => step.click(), ed };
   }
 
   /* Web pages and scripts run in a closed frame. */
@@ -114,7 +114,7 @@ addEventListener("submit",e=>{if(e.defaultPrevented)return;e.preventDefault();co
   }
   function statements(text, a, b) { const L = text.split("\n"); let s = a - 1, e = b - 1; while (s > 0 && !/;\s*(--.*)?$/.test(L[s - 1])) s--; while (e < L.length - 1 && !/;\s*(--.*)?$/.test(L[e])) e++; return L.slice(s, e + 1).join("\n").trim(); }
 
-  window.LAB = { base, el, btn, csLab, webLab, sqlLab, paint };
+  window.LAB = { HELP,  base, el, btn, csLab, webLab, sqlLab, paint };
   D.addEventListener("click", async e => {
     const b = e.target.closest("[data-act]"); if (!b) return; const fig = b.closest("figure.code"), act = b.dataset.act, path = fig.dataset.path;
     if (act === "copy") { const t = [...fig.querySelectorAll(".l")].map(l => l.textContent).join(""); try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch (x) { b.textContent = "Select the code to copy it"; } setTimeout(() => b.textContent = "Copy", 1800); return; }

@@ -1,0 +1,219 @@
+# Exercises that check themselves. Show one in a page with a line such as {{exercise even-odd}}.
+# The page runs the reader's program once for each test, types the "type" lines, and looks at what is printed after the last answer.
+#   has:   words that must be printed      not: words that must not be printed
+#   num:   numbers that must be printed    say: a sentence that tells the reader what the program should do
+#   hint:  shown when this test fails
+even-odd:
+  chapter: 7
+  title: Even or odd, positive or negative
+  task: Ask for a whole number. Print whether it is **even** or **odd**, and whether it is **positive**, **negative** or **zero**. Use exactly these words.
+  start: |
+    // Ask for a whole number.
+    Console.Write("Whole number: ");
+    int n = int.Parse(Console.ReadLine() ?? "0");
+
+    // Even or odd? Use n % 2 and an if with an else.
+
+
+    // Positive, negative or zero? You need three paths.
+
+  hints:
+    - "A number is even when the remainder is zero: `if (n % 2 == 0)`."
+    - "Three possibilities need `if`, `else if` and `else`. Check `n > 0` first, then `n < 0`. What is left is zero."
+  solution: 07/EvenOdd
+  tests:
+    - {type: ["7"], say: prints odd and positive, has: [odd, positive], not: [even, negative, zero], hint: "`7 % 2` is 1, so 7 is odd. It is also greater than zero."}
+    - {type: ["-4"], say: prints even and negative, has: [even, negative], not: [odd, positive, zero], hint: "`-4 % 2` is 0, so -4 is even. Do you check for `n < 0`?"}
+    - {type: ["0"], say: prints even and zero, has: [even, zero], not: [odd, positive, negative], hint: "Zero is even, but it is not positive and not negative. It needs its own path, the last `else`."}
+weather-advice:
+  chapter: 7
+  title: Weather advice
+  task: Ask for a temperature. Below 0 print **freezing**, below 15 print **cold**, below 25 print **pleasant**, and otherwise print **hot**. If the answer is not a number, print a message and stop.
+  start: |
+    // Ask for a temperature. It can have a decimal point, so use double.
+    Console.Write("Temperature in C: ");
+    string text = Console.ReadLine() ?? "";
+
+    // First, stop with a message if the text is not a number.
+
+
+    // Then choose the advice, lowest temperature first.
+
+  hints:
+    - "Start with a guard clause: `if (!double.TryParse(text, out double t))`. Print a message inside it, then `return;`."
+    - "After that, use a chain that starts with the lowest limit: `if (t < 0)`, then `else if (t < 15)`, and so on."
+  solution: 07/WeatherAdvice
+  tests:
+    - {type: ["-3"], say: prints freezing, has: [freezing], not: [cold, pleasant], hint: "-3 is below 0."}
+    - {type: ["0"], say: prints cold, has: [cold], not: [freezing, pleasant], hint: "0 is not below 0, so it is not freezing. Did you write `<=` where you need `<`?"}
+    - {type: ["14.9"], say: prints cold, has: [cold], not: [freezing, pleasant], hint: "14.9 is below 15. It has a decimal point, so the variable must be a double."}
+    - {type: ["15"], say: prints pleasant, has: [pleasant], not: [freezing, cold], hint: "15 is exactly on the limit. It is not below 15, so it belongs to the next group."}
+    - {type: ["30"], say: prints hot, has: [hot], not: [freezing, cold, pleasant], hint: "30 is not below any limit, so the last `else` must catch it."}
+    - {type: [warm], say: prints a message and gives no advice, some: true, not: [freezing, cold, pleasant, hot], hint: "`double.Parse` crashes on a word. `double.TryParse` returns false instead, so your program can print a message and stop."}
+day-name:
+  chapter: 7
+  title: Day names
+  task: "Ask for a day number, where 1 is Monday and 7 is Sunday. Print the **name of the day**. For days 6 and 7, also print the word **weekend**. For any other number, print a message without a day name."
+  start: |
+    // Ask for a day number.
+    Console.Write("Day number: ");
+    int day = int.Parse(Console.ReadLine() ?? "0");
+
+    // Choose the name with a switch expression.
+    string name = day switch
+    {
+        1 => "Monday",
+        // Add the other days here.
+        _ => "not a day"
+    };
+
+    Console.WriteLine($"Day {day} is {name}.");
+
+    // Is it the weekend?
+
+  hints:
+    - "Each day is one line in the switch expression, such as `2 => \"Tuesday\",`. The line with `_` stays last."
+    - "`day is 6 or 7` is true on the weekend, so you can write `if (day is 6 or 7)`."
+  solution: 07/DayName
+  tests:
+    - {type: ["1"], say: prints Monday, has: [Monday], not: [weekend], hint: "1 is Monday. It is not a weekend day."}
+    - {type: ["3"], say: prints Wednesday, has: [Wednesday], not: [weekend], hint: "Did you add a line for day 3 in the switch expression?"}
+    - {type: ["6"], say: prints Saturday and weekend, has: [Saturday, weekend], hint: "Day 6 needs its name and also the word weekend."}
+    - {type: ["7"], say: prints Sunday and weekend, has: [Sunday, weekend], hint: "Sunday belongs to the weekend too."}
+    - {type: ["9"], say: prints a message without a day name, some: true, not: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, weekend], hint: "There is no day 9. The line with `_` catches every other number."}
+opening-hours:
+  chapter: 7
+  title: Is Sunny Café open?
+  task: "Ask for a day (1 to 7) and then an hour (0 to 23). On weekdays the café is open from 8 to 19, and at weekends from 9 to 17. Print **open** or **closed**. At the closing hour itself, the café is closed. If the day or the hour is not possible, print a message without these two words."
+  start: |
+    // Ask for the day, and stop with a message if it is not 1 to 7.
+    Console.Write("Day (1 = Monday ... 7 = Sunday): ");
+    int day = int.Parse(Console.ReadLine() ?? "0");
+
+    // Ask for the hour, and stop with a message if it is not 0 to 23.
+    Console.Write("Hour (0-23): ");
+    int hour = int.Parse(Console.ReadLine() ?? "0");
+
+    // Choose the hours of the day, then decide.
+
+  hints:
+    - "Refuse a day that is not possible with `if (day < 1 || day > 7)`, a message, and `return;`."
+    - "Give the hours names: `int opens = isWeekend ? 9 : 8;` and `int closes = isWeekend ? 17 : 19;`."
+    - "The café is open when `hour >= opens && hour < closes`."
+  solution: 07/OpeningHours
+  tests:
+    - {type: ["3", "8"], label: "Wednesday, 8", say: prints open, has: [open], not: [closed], hint: "On weekdays the café opens at 8, and 8 itself counts as open. Use `>=`."}
+    - {type: ["3", "19"], label: "Wednesday, 19", say: prints closed, has: [closed], hint: "At the closing hour the café is closed. Use `<`, not `<=`."}
+    - {type: ["6", "8"], label: "Saturday, 8", say: prints closed, has: [closed], hint: "At weekends the café opens at 9."}
+    - {type: ["7", "16"], label: "Sunday, 16", say: prints open, has: [open], not: [closed], hint: "At weekends the café is open from 9 until 17."}
+    - {type: ["9", "10"], label: "day 9, 10", say: refuses the day, some: true, not: [open, closed], hint: "There is no day 9. Print a message and stop with `return;`."}
+    - {type: ["3", "25"], label: "Wednesday, 25", say: refuses the hour, some: true, not: [open, closed], hint: "There is no hour 25. Print a message and stop with `return;`."}
+bug-hunt:
+  chapter: 7
+  title: Find the two bugs
+  task: "Up to 12 years, a ticket costs 4.50. From 65 years, it costs 5.00. Everyone else pays 9.00. This program gets some ages wrong. Repair it."
+  start: |
+    Console.Write("Age: ");
+    int age = int.Parse(Console.ReadLine() ?? "0");
+    decimal price;
+
+    if (age > 12)
+    {
+        price = 9.00m;
+    }
+    else if (age > 65)
+    {
+        price = 5.00m;
+    }
+    else
+    {
+        price = 4.50m;
+    }
+
+    Console.WriteLine($"Age {age}: EUR {price:F2}");
+  hints:
+    - "Follow the program with age 70. Which condition is true first?"
+    - "The most demanding rule must come first, so check for 65 before you check for 12. Then look closely at the limit: does 65 itself get the lower price?"
+  solution: 07/BugHuntFixed
+  tests:
+    - {type: ["70"], say: prints 5.00, num: [5], hint: "70 is also greater than 12, so the first `if` already catches it. The order is wrong."}
+    - {type: ["65"], say: prints 5.00, num: [5], hint: "The rule says from 65, so 65 itself counts. Use `>=`."}
+    - {type: ["64"], say: prints 9.00, num: [9], hint: "64 is not yet 65, so it is the normal price."}
+    - {type: ["13"], say: prints 9.00, num: [9], hint: "13 is older than 12 and younger than 65."}
+    - {type: ["12"], say: prints 4.50, num: [4.5], hint: "Up to 12 means that 12 itself still pays 4.50."}
+leap-year:
+  chapter: 7
+  title: Leap year
+  task: "Ask for a year. Print **leap year** or **not a leap year**. A year that can be divided by 4 is a leap year. But a year that can be divided by 100 is not, unless it can also be divided by 400."
+  start: |
+    Console.Write("Year: ");
+    int year = int.Parse(Console.ReadLine() ?? "0");
+
+    // Write the whole rule in one bool, with %, &&, || and brackets.
+    bool isLeap = false;
+
+    // Print the answer.
+
+  hints:
+    - "“Can be divided by 4” is `year % 4 == 0`."
+    - "Two ways make a leap year. Either it can be divided by 4 and not by 100, or it can be divided by 400. Join the two with `||`."
+  solution: 07/LeapYear
+  tests:
+    - {type: ["2024"], say: prints leap year, has: [leap year], not: [not], hint: "2024 can be divided by 4 and not by 100."}
+    - {type: ["2026"], say: prints not a leap year, has: [not a leap year], hint: "2026 cannot be divided by 4."}
+    - {type: ["1900"], say: prints not a leap year, has: [not a leap year], hint: "1900 can be divided by 100 but not by 400."}
+    - {type: ["2000"], say: prints leap year, has: [leap year], not: [not], hint: "2000 can be divided by 400, so it is a leap year after all."}
+shipping:
+  chapter: 7
+  title: Shipping cost
+  task: "Ask for a weight in kg, then for a destination: PT, EU or WORLD, in small or capital letters. The base price is 3.50, 8.00 or 15.00. Above 2 kg, every extra kg costs 1.20. Print the **price**. For another destination, print the word **unknown**. For a weight of 0 or less, print a message and no price."
+  start: |
+    // Ask for the weight, and refuse anything that is not above 0.
+    Console.Write("Parcel weight in kg: ");
+    decimal kg = decimal.Parse(Console.ReadLine() ?? "0");
+
+    // Ask for the destination. ToUpper turns eu into EU.
+    Console.Write("Destination (PT, EU or WORLD): ");
+    string zone = (Console.ReadLine() ?? "").Trim().ToUpper();
+
+    // Choose the base price, add the extra kilos, and print the price.
+
+  hints:
+    - "Choose the base price with a switch expression on `zone`. Let the `_` line give -1, so you can see later that the destination was unknown."
+    - "The extra cost is `kg > 2 ? (kg - 2) * 1.20m : 0m`."
+    - "Print the price with two decimals: `{total:F2}`."
+  solution: 07/Shipping
+  tests:
+    - {type: ["1.5", pt], label: "1.5 kg to pt", say: prints 3.50, num: [3.5], hint: "Up to 2 kg there is only the base price. Small letters must work too."}
+    - {type: ["2", EU], label: "2 kg to EU", say: prints 8.00, num: [8], hint: "2 kg is exactly on the limit, so there are no extra kilos yet."}
+    - {type: ["4", EU], label: "4 kg to EU", say: prints 10.40, num: [10.4], hint: "4 kg is 2 kg above the limit: 8.00 + 2 × 1.20."}
+    - {type: ["1", WORLD], label: "1 kg to WORLD", say: prints 15.00, num: [15], hint: "The base price for WORLD is 15.00."}
+    - {type: ["1", mars], label: "1 kg to mars", say: prints unknown, has: [unknown], hint: "Every other destination should print the word unknown."}
+    - {type: ["0", PT], label: "0 kg to PT", say: prints a message and no price, some: true, nonum: [3.5], hint: "Check the weight before you calculate, print a message, and stop with `return;`."}
+calculator:
+  chapter: 7
+  title: Calculator
+  task: "Ask for a number, an operator (`+`, `-`, `*` or `/`) and a second number. Print the **result**. When someone divides by zero, print a message with the word **zero**. For another operator, print the word **unknown**."
+  start: |
+    Console.Write("First number: ");
+    double a = double.Parse(Console.ReadLine() ?? "0");
+
+    Console.Write("Operator (+ - * /): ");
+    string op = (Console.ReadLine() ?? "").Trim();
+
+    Console.Write("Second number: ");
+    double b = double.Parse(Console.ReadLine() ?? "0");
+
+    // Check for dividing by zero, then choose the calculation with switch.
+
+  hints:
+    - "Before the switch, write a guard clause: `if (op == \"/\" && b == 0)`, a message, and `return;`."
+    - "Each operator is one `case`, such as `case \"+\":`. The `default` case prints the word unknown."
+  solution: 07/Calculator
+  tests:
+    - {type: ["7", "+", "2"], label: "7 + 2", say: prints 9, num: [9], hint: "Is there a case for `+`?"}
+    - {type: ["7", "-", "9"], label: "7 - 9", say: prints -2, num: [-2], hint: "Is there a case for `-`?"}
+    - {type: ["6", "*", "7"], label: "6 * 7", say: prints 42, num: [42], hint: "Is there a case for `*`?"}
+    - {type: ["7", "/", "2"], label: "7 / 2", say: prints 3.5, num: [3.5], hint: "Use double, not int, or C# drops the part after the decimal point."}
+    - {type: ["7", "/", "0"], label: "7 / 0", say: prints a message with the word zero, has: [zero], hint: "Check for this case before you calculate."}
+    - {type: ["3", x, "4"], label: "3 x 4", say: prints unknown, has: [unknown], hint: "The `default` case, or the `_` line, catches every other operator."}

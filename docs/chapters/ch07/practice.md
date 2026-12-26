@@ -4,27 +4,39 @@ chapter: 7
 
 # Practice for chapter 7
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several test values and shows what works and what does not yet.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
 
 Create this chapter's projects in `projects/practice/ch07`. For every decision, **write the expected answers first**, then test on and around every boundary.
 
-## Guided exercises (talked through in the lessons)
+## Guided exercises
 
 ### Exercise 1 — Even or odd, positive or negative (`EvenOdd`)
 Ask for a whole number. Decide even/odd with `% 2`, then positive / negative / zero with `if / else if / else`. Test 7, -4 and 0.
 
+{{exercise even-odd}}
+
 ### Exercise 2 — Weather advice (`WeatherAdvice`)
 Validate a temperature with `double.TryParse` (message + `return` if it fails). Advice: below 0 freezing · below 15 cold · below 25 pleasant · otherwise hot. Test -3, 0, 14.9, 15, 30 and the word `warm`.
+
+{{exercise weather-advice}}
 
 ### Exercise 3 — Day names (`DayName`)
 Ask for a day number (1 = Monday … 7 = Sunday). Use a **switch expression** for the name (`_ => "not a day"`) and `bool isWeekend = day is 6 or 7;`. Test 3, 6 and 9. Extra: add a guard clause so 9 gets a clearer message.
 
+{{exercise day-name}}
+
 ### Exercise 4 — Is Sunny Cafe open? (`OpeningHours`)
 Ask for a day (1–7) and an hour (0–23), validating both. Weekdays 08:00–19:00, weekends 09:00–17:00 (choose with `?:`). Open if `hour >= opens && hour < closes`. Test Wed 8, Wed 19, Sat 8, Sun 16, day 9, hour 25.
 
+{{exercise opening-hours}}
+
 ### Practice — Work out each condition
-With `a = 4`, `b = 9`, `ok = false`: `a > 3 && b > 10` · `a > 3 || b > 10` · `!ok && a == 4` · `!(a > 3 && b > 3)` · `a > 5 || b > 5 && ok`
+Here `a` is 4, `b` is 9 and `ok` is false.
+
+{{ask ch7-conditions}}
 
 ### Practice — Bug hunt
 Rules: up to 12 → 4.50 · 65 and over → 5.00 · everyone else → 9.00. Find the two bugs:
@@ -37,19 +49,28 @@ else { price = 4.50m; }
 Console.WriteLine($"Age {age}: EUR {price:F2}");
 ```
 
+{{exercise bug-hunt}}
+
 ### Practice — Which tool would you use?
-Singular/plural label · country code → country name · refuse a non-number · keyboard menu with several statements per option · price by weight band.
+
+{{ask ch7-tools}}
 
 ### Challenge — Leap year (`LeapYear`)
 Divisible by 4 → leap year, except years divisible by 100, unless also divisible by 400. Write one `bool` expression with `%`, `&&`, `||` and brackets. Compare with `DateTime.IsLeapYear(year)`. Test 2024, 2026, 1900, 2000.
+
+{{exercise leap-year}}
 
 ## Independent practice
 
 ### Practice A — Shipping cost (`Shipping`)
 Validate a weight in kg (> 0). Destination `PT`, `EU` or `WORLD` (case-insensitive) chooses the base price with a switch expression (3.50 / 8.00 / 15.00). Parcels over 2 kg pay EUR 1.20 per kg above 2. Unknown destinations get a message.
 
+{{exercise shipping}}
+
 ### Practice B — Calculator (`Calculator`)
 Two numbers and an operator (`+ - * /`). Use `switch` to calculate; refuse division by zero; handle unknown operators.
+
+{{exercise calculator}}
 
 ## Real-world case study
 Sunny Cafe's owner adds a rule: "Students get 15% off, but never together with the loyalty discount — the customer gets whichever discount is bigger." (1) Extend the decision table to include this rule (how many combinations are there now?). (2) Write down the test orders you'd use. (3) Implement it in a copy of `CafeTill`.
@@ -116,8 +137,6 @@ Bug 1: `age > 12` is checked first, so seniors never reach their rule. Bug 2: `>
 
 `?:` · switch expression · `if` + `TryParse` guard · switch statement · switch expression (relational patterns) or else-if chain.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Challenge</summary>
@@ -156,8 +175,6 @@ else if (isMember) { … }
 else if (subtotal > BigOrderLimit) { … }
 ```
 (Because 15% is always bigger than 10%, "student first" gives "the bigger discount".)
-
-
 
 </details>
 

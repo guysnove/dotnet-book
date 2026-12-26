@@ -1,0 +1,22 @@
+# Questions inside the lessons. Show a group in a page with a line such as {{ask ch7-conditions}}.
+ch7-conditions:
+  - {question: "`a > 3 && b > 10`", options: ["true", "false"], right: 1, why: "`a > 3` is true, but `b > 10` is false. And needs both."}
+  - {question: "`a > 3 || b > 10`", options: ["true", "false"], right: 0, why: "One true side is enough for or."}
+  - {question: "`!ok && a == 4`", options: ["true", "false"], right: 0, why: "`ok` is false, so `!ok` is true. `a == 4` is true as well."}
+  - {question: "`!(a > 3 && b > 3)`", options: ["true", "false"], right: 1, why: "Both parts inside the brackets are true, and `!` turns true into false."}
+  - {question: "`a > 5 || b > 5 && ok`", options: ["true", "false"], right: 1, why: "And goes first: `b > 5 && ok` is false. `a > 5` is false too."}
+ch7-halfway:
+  - {question: "`x` is 5. What does `if (x > 3) { A } else if (x > 1) { B }` run?", options: ["Only A", "Only B", "A and then B", "Nothing"], right: 0, why: "5 is greater than 1 too, but the first true condition wins, so B is skipped."}
+  - {question: "`b` is 0. Does `false && (10 / b > 1)` crash?", options: ["Yes, because it divides by zero", "No, because the right side is never checked"], right: 1, why: "And stops at false, so the division never happens."}
+  - {question: "Which line means the same as `!(a > 5 || b > 5)`?", options: ["`a <= 5 || b <= 5`", "`a < 5 && b < 5`", "`a <= 5 && b <= 5`"], right: 2, why: "The not flips each comparison, and or becomes and."}
+  - {question: "Why does this course always use `{ }` with `if`?", options: ["The program runs faster with them", "Without them, only the next statement belongs to the `if`", "C# does not allow an `if` without them"], right: 1, why: "Without braces, the indentation can fool you: only the very next statement is controlled."}
+ch7-tools:
+  - {question: "Show “1 task” or “3 tasks”", options: ["`?:`", "switch expression", "switch statement", "`if` with `TryParse`"], right: 0, why: "Two values and one tiny choice."}
+  - {question: "Turn a country code (PT, ES, FR…) into a country name", options: ["`?:`", "switch expression", "switch statement", "`if` with `TryParse`"], right: 1, why: "Many exact values, and each one gives a value."}
+  - {question: "Refuse a quantity that is not a number", options: ["`?:`", "switch expression", "switch statement", "`if` with `TryParse`"], right: 3, why: "This is a guard clause."}
+  - {question: "A keyboard menu where each option runs several statements", options: ["`?:`", "switch expression", "switch statement", "`if` with `TryParse`"], right: 2, why: "You choose what to do, not a value."}
+  - {question: "A shipping price by weight: 0 to 2 kg, 2 to 5 kg, 5 kg or more", options: ["`?:`", "switch expression", "switch statement", "`if` with `TryParse`"], right: 1, why: "It chooses a value by range. An `else if` chain is fine too."}
+ch7-till:
+  - {question: "1 coffee, 0 cakes, with a card (`y`)", options: ["2.20, no cookie", "1.98, no cookie", "1.20, no cookie"], right: 1, why: "10% of 2.20 is 0.22, so the total is 1.98. That is below 15."}
+  - {question: "5 coffees, 3 cakes, without a card (`n`)", options: ["22.25, free cookie", "20.02, free cookie", "21.25, free cookie"], right: 2, why: "11.00 + 11.25 is 22.25. That is over 20, so 1.00 comes off. The total is over 15, so there is a cookie."}
+  - {question: "4 coffees, 0 cakes, with a card (a capital `Y`)", options: ["7.92, no cookie", "8.80, no cookie", "7.80, no cookie"], right: 0, why: "10% of 8.80 is 0.88. The capital Y counts, because the code turns the answer into small letters."}
