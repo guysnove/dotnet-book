@@ -77,7 +77,7 @@ To finish the case study, here’s TaskFlow’s complete `Program.cs` at the end
 
 ## Independent practice {: data-t="6736" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 - **A, Sunny Café’s menu in MVC:** a new project, CafeMvc: a MenuItem model, a MenuController with Index and Details, two views, and a Menu link.
 - **B, high-priority tasks:** a new action, `/Tasks/High`, that shows only High tasks and reuses the Index view with `View("Index", tasks)`.

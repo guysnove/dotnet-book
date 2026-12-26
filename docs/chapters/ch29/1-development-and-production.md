@@ -136,7 +136,7 @@ TaskFlow -> TaskFlow/bin/Release/net10.0/TaskFlow.dll
 TaskFlow -> pub/after/
 ```
 
-Step one: publishing. Dotnet publish builds the app in Release configuration, optimised and without debugging helpers, and copies everything a server needs into one folder. Dash c Release chooses the configuration, and `-o` the output folder. Two lines of interest: TaskFlow arrow, the dll in the usual bin folder, and then TaskFlow arrow the output folder. That folder is the deployable app. Nothing else from your project is needed on the server: no source code, no project file.
+Step one: publishing. `dotnet publish` builds the app in Release configuration, optimised and without debugging helpers, and copies everything a server needs into one folder. Dash c Release chooses the configuration, and `-o` the output folder. Two lines of interest: TaskFlow arrow, the dll in the usual bin folder, and then TaskFlow arrow the output folder. That folder is the deployable app. Nothing else from your project is needed on the server: no source code, no project file.
 
 ### Debug and Release
 
@@ -149,7 +149,7 @@ Step one: publishing. Dotnet publish builds the app in Release configuration, op
 
 `dotnet publish` uses Release by default since .NET 8; `-c Release` makes it explicit.
 
-Dotnet run builds in Debug. Publish builds in Release. What’s the difference? Debug is for developing: no optimisations, so the debugger can follow every line exactly as you wrote it. Release is for running: the compiler optimises the code, so it’s smaller and faster. That’s what users should get. Dotnet publish has used Release by default since .NET 8. Writing `-c` Release anyway makes the command clear to anyone reading it.
+`dotnet run` builds in Debug. Publish builds in Release. What’s the difference? Debug is for developing: no optimisations, so the debugger can follow every line exactly as you wrote it. Release is for running: the compiler optimises the code, so it’s smaller and faster. That’s what users should get. `dotnet publish` has used Release by default since .NET 8. Writing `-c` Release anyway makes the command clear to anyone reading it.
 
 ### What’s in the published folder
 
@@ -225,7 +225,7 @@ $ cat after/TaskFlow.runtimeconfig.json
 }
 ```
 
-`runtimeconfig.json` says which shared frameworks the app needs: `Microsoft.NETCore.App`, and `Microsoft.ASP`.`NETCore` dot App, version ten. This is a framework-dependent app: the server must have the ASP.`NETCore` runtime installed. It also switches on server garbage collection, a memory manager tuned for servers.
+`runtimeconfig.json` says which shared frameworks the app needs: `Microsoft.NETCore.App`, and `Microsoft.ASP`.`NETCore` dot App, version 10. This is a framework-dependent app: the server must have the ASP.`NETCore` runtime installed. It also switches on server garbage collection, a memory manager tuned for servers.
 
 ```text
 $ ls after/wwwroot/css

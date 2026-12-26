@@ -21,7 +21,7 @@ chapter: 17
 - Forms: `[HttpGet]` and `[HttpPost]`, anti-forgery tokens, Post-Redirect-Get
 - Services: AddSingleton or AddScoped, and how to debug by logging
 
-Let’s sum up. MVC splits the work: the controller receives the request and decides, the model is the data, and the view displays it. Dotnet new MVC creates the project, with folders for controllers, models, views, and public files. The default route turns an address into a controller, an action, and an optional id. Actions return results: a view, text, JSON, `NotFound`, or a redirect. Razor mixes HTML and C#, encodes every value, and uses tag helpers to write addresses for you.
+Let’s sum up. MVC splits the work: the controller receives the request and decides, the model is the data, and the view displays it. `dotnet new mvc` creates the project, with folders for controllers, models, views, and public files. The default route turns an address into a controller, an action, and an optional id. Actions return results: a view, text, JSON, `NotFound`, or a redirect. Razor mixes HTML and C#, encodes every value, and uses tag helpers to write addresses for you.
 
 The layout gives every page the same frame, chosen by view start, with shared using lines in view imports. `ViewData` passes small values, like the title, and `TempData` survives one redirect. Forms use separate GET and POST actions, an anti-forgery token, and the Post, Redirect, Get pattern. And a service’s lifetime matters: singleton for TaskFlow’s in-memory repository. When something mysterious happens, log, and look at the evidence.
 

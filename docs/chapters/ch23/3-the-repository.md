@@ -255,7 +255,7 @@ One statement, two parameters, exactly what execute update async promised. The S
 
 {{picture 23-066-0 | Screenshot of My tasks, after stopping and starting the app: 4 of 5 tasks still to do. Book dentist is still in the list, and Write report is still crossed out as done.}}
 
-And now the test this whole part of the course has been building towards. I stopped TaskFlow, and started it again. Here’s the list. Five tasks. Book dentist is still there. Write report is still done, at the bottom, crossed out. The menu says no overdue tasks. Compare that with the beginning of the last chapter, where book dentist vanished. The data now lives in a file on disk, and the app is just a way to see and change it. Restarts, new versions, even a computer being switched off: the tasks stay.
+And now the test this whole part of the book has been building towards. I stopped TaskFlow, and started it again. Here’s the list. Five tasks. Book dentist is still there. Write report is still done, at the bottom, crossed out. The menu says no overdue tasks. Compare that with the beginning of the last chapter, where book dentist vanished. The data now lives in a file on disk, and the app is just a way to see and change it. Restarts, new versions, even a computer being switched off: the tasks stay.
 
 ### What’s in the file now
 
@@ -312,7 +312,7 @@ Now, the database checks them too: a priority outside high, medium and low is re
 | 5 | Open /tasks | Book dentist is still there |
 | 6 | `sqlite3 taskflow.db "SELECT Id, Title FROM Tasks"` | the same rows, outside the app |
 
-Guided exercise three: prove it yourself. This is the test that matters. Step one: run your TaskFlow, and open the task list. Step two: add a task. Open its details page, and check the added date is today. Step three: while you add it, watch the console. Find the insert statement, and its parameters. Step four: stop the app, with control C, and start it again. This time, there’s no applying migration in the log, because the history table says both are done. Step five: open the list.
+Guided exercise three: prove it yourself. This is the test that matters. Step one: run your TaskFlow, and open the task list. Step two: add a task. Open its details page, and check the added date is today. Step three: while you add it, watch the console. Find the insert statement, and its parameters. Step four: stop the app, with Ctrl + C, and start it again. This time, there’s no applying migration in the log, because the history table says both are done. Step five: open the list.
 
 Your task is still there. And step six: look at the same rows with sqlite3, outside the app. If your task is missing after a restart, check two things. Is `Program.cs` registering EF Task Repository, and not the in-memory one? And does your Add Async call Save Changes Async? You’ll recognise that second mistake in the lab shortly.
 

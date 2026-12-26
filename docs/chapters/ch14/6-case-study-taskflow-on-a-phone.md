@@ -45,14 +45,14 @@ Here’s that real result: the wrapper has the focus outline, and the arrow keys
 
 ## Independent practice {: data-t="4047" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Practice | What to build |
 | --- | --- |
 | **A: About me, day and night** | Give your About me page a dark mode with custom properties, check every colour pair’s contrast, and pass axe. |
 | **B: The timetable and the club site** | Make the timetable usable on a 320px phone, and give the club site a dark mode. Test every page with the keyboard. |
 
-And two independent exercises, described fully in your practice materials, with solutions in the code folder. Practice A: give your About me page from Chapter 13 a dark mode, using custom properties and prefers color scheme. Check the contrast of every colour pair, in both modes, and make the page pass axe. Practice B: make the study timetable usable on a phone just 320 pixels wide, and give the garden club site a dark mode. Then test every page with only the keyboard.
+And two independent exercises, described fully on the [practice page](practice.md), with solutions in the code folder. Practice A: give your About me page from Chapter 13 a dark mode, using custom properties and prefers color scheme. Check the contrast of every colour pair, in both modes, and make the page pass axe. Practice B: make the study timetable usable on a phone just 320 pixels wide, and give the garden club site a dark mode. Then test every page with only the keyboard.
 
 [Write A here and check it](practice.md#dark-about){ .btn }
 

@@ -128,7 +128,7 @@ ASP.NET Core offers a second way to write an API, called minimal APIs. No contro
 
 The project came from dotnet new web, the emptiest template. Then the builder, with two services. `AddValidation`, new in .NET 10, checks validation attributes, like Required and Range, on minimal API parameters. Remember that line. And `AddProblemDetails`, for error answers in the `ProblemDetails` format. The data: a list in memory, with three items: espresso, cappuccino, croissant, with prices. It empties every time the app stops, which is fine for a lab. MenuItem is a record, declared at the bottom of the file.
 
-The simplest endpoint: Map Get slash, returning an anonymous object, with the café’s name and the number of items. Return any object, and it’s sent as JSON, with 200.
+The simplest endpoint: `MapGet("/")`, returning an anonymous object, with the café’s name and the number of items. Return any object, and it’s sent as JSON, with 200.
 
 {{code 26/MinimalApiLab/Program.cs 16-31}}
 

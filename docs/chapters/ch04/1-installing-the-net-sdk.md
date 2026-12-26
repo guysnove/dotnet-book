@@ -20,7 +20,7 @@ lesson: 1
 
 All of these are free. You’ll install four of them today. You already have a browser.
 
-A carpenter can’t build furniture without a workshop and tools. A developer is the same. Here are the tools you’ll use throughout this course. The .NET SDK. SDK stands for software development kit. It’s the set of tools that turns your C# code into a working program, and runs it. Think of it as the workshop’s power tools. Visual Studio Code, often just called VS Code. It’s an editor, the program where you write and organise your code.
+A carpenter can’t build furniture without a workshop and tools. A developer is the same. Here are the tools you’ll use throughout this book. The .NET SDK. SDK stands for software development kit. It’s the set of tools that turns your C# code into a working program, and runs it. Think of it as the workshop’s power tools. Visual Studio Code, often just called VS Code. It’s an editor, the program where you write and organise your code.
 
 Your workbench. The terminal, which lets you give instructions to the computer by typing. You met it briefly in Chapter 1. It’s like talking directly to the workshop manager, instead of pointing at things. Git, which saves snapshots of your work, so you can always go back to an earlier version. Like taking photos of each stage of a build. GitHub, a website that stores your Git snapshots online, keeps them safe if your laptop breaks, and lets you share your work with others.
 
@@ -33,7 +33,7 @@ And a web browser, to test your web applications. The showroom, where you see th
 - **Permission:** an account that’s allowed to install software (administrator).
 - **Internet:** to download the tools. After that, most work happens offline.
 
-Before installing anything, let’s check that your computer is ready. Four quick checks. One. Your operating system. You’ll need Windows 11, a recent version of mac OS, or a recent Linux, such as Ubuntu 24.04. Dot NET ten supports all of these. If you’re on an older system, the practice materials explain your options. Two. Free space. Make sure you have at least 5 gigabytes free, for the tools and your projects. You checked how much storage you have back in Chapter 1. Three. Permission. Installing software usually needs an administrator account. On a personal laptop, you probably have one. On a school or work computer, you may need to ask your IT department. And four. An internet connection, to download the tools. Once they’re installed, most of your work happens offline.
+Before installing anything, let’s check that your computer is ready. Four quick checks. One. Your operating system. You’ll need Windows 11, a recent version of macOS, or a recent Linux, such as Ubuntu 24.04. Dot NET ten supports all of these. If you’re on an older system, the [practice page](practice.md) explains your options. Two. Free space. Make sure you have at least 5 gigabytes free, for the tools and your projects. You checked how much storage you have back in Chapter 1. Three. Permission. Installing software usually needs an administrator account. On a personal laptop, you probably have one. On a school or work computer, you may need to ask your IT department. And four. An internet connection, to download the tools. Once they’re installed, most of your work happens offline.
 
 ### Package managers: app stores for developers
 
@@ -98,9 +98,9 @@ sudo apt-get install -y dotnet-sdk-10.0
 
 For other distributions, see Microsoft’s Linux install guide.
 
-On a Mac or on Linux, the steps are just as simple. On a Mac, go to the same download page, choose .NET 10 and download the SDK installer for mac OS. If your Mac has an Apple chip, such as M one, M two, or later, choose Arm 64. Older Macs with Intel processors need x 64. Open the downloaded package file, and follow the installer’s steps. On Ubuntu Linux 24.04, you can install it with the package manager.
+On a Mac or on Linux, the steps are just as simple. On a Mac, go to the same download page, choose .NET 10 and download the SDK installer for macOS. If your Mac has an Apple chip, such as M one, M two, or later, choose Arm 64. Older Macs with Intel processors need x 64. Open the downloaded package file, and follow the installer’s steps. On Ubuntu Linux 24.04, you can install it with the package manager.
 
-In a terminal, type sudo apt get update, and then sudo apt get install, `-y`, dotnet dash SDK dash 10.0. Sudo means: run this as an administrator, so it will ask for your password. For other Linux distributions, Microsoft’s Linux install guide lists the exact steps. In fact, the computer used to prepare this course’s examples is an Ubuntu 24.04 machine, and .NET was installed exactly this way. Not sure which kind of Mac you have? Click the Apple menu, then About This Mac. It will say Chip, followed by Apple M something, or Processor, followed by Intel.
+In a terminal, type sudo apt get update, and then sudo apt get install, `-y`, dotnet dash SDK dash 10.0. Sudo means: run this as an administrator, so it will ask for your password. For other Linux distributions, Microsoft’s Linux install guide lists the exact steps. In fact, the computer used to prepare this book’s examples is an Ubuntu 24.04 machine, and .NET was installed exactly this way. Not sure which kind of Mac you have? Click the Apple menu, then About This Mac. It will say Chip, followed by Apple M something, or Processor, followed by Intel.
 
 ### Check that it worked
 
@@ -113,7 +113,7 @@ $ dotnet --list-sdks
 
 Your numbers may be newer. Anything starting with 10 is correct.
 
-Now, the most important habit in this chapter: after installing something, check that it worked. Open a new terminal. On Windows, that’s PowerShell or Windows Terminal. On a Mac, it’s the Terminal app. We’ll explore the terminal properly in a moment. For now, just type what you see. Type dotnet, space, `--version`, and press enter. The computer answers with the version of the SDK: here, 10.0 point 114. This is real output, from the computer used to make this course.
+Now, the most important habit in this chapter: after installing something, check that it worked. Open a new terminal. On Windows, that’s PowerShell or Windows Terminal. On a Mac, it’s the Terminal app. We’ll explore the terminal properly in a moment. For now, just type what you see. Type dotnet, space, `--version`, and press enter. The computer answers with the version of the SDK: here, 10.0 point 114. This is real output, from the computer used to make this book.
 
 Then type dotnet, `--list` dash SDKs. It lists every SDK installed, and where. On Windows, the folder will look different, something like C, colon, Program Files, dotnet. That’s fine. Your version number may be newer, because Microsoft releases updates every month with security fixes. Anything that starts with ten is correct. If you see an error instead, don’t worry. We’ll cover the common problems in the troubleshooting section.
 
@@ -123,13 +123,13 @@ Then type dotnet, `--list` dash SDKs. It lists every SDK installed, and where. O
 
 Let’s pause and look at what the SDK actually put on your computer. Three main parts. The dotnet command, which you type in the terminal. It’s like a control panel, with sub-commands: new to create projects, build to build them, run to run them, and test to run tests, which you’ll use in Chapter 28. The compiler, which translates your C# source code into a form the runtime can execute. Remember the translator from Chapter 1? This is it.
 
-And the runtime, which actually runs your programs on your computer. The SDK also includes ready-made project templates, and the ASP.NET Core framework you saw in Chapters 2 and 3. So with this single installation, you’re ready to build every kind of application in this course.
+And the runtime, which actually runs your programs on your computer. The SDK also includes ready-made project templates, and the ASP.NET Core framework you saw in Chapters 2 and 3. So with this single installation, you’re ready to build every kind of application in this book.
 
 {{ask ch4-sdk}}
 
 ### Version numbers you’ll see (and how they fit)
 
-| Name | Version in this course | What it is |
+| Name | Version in this book | What it is |
 | --- | --- | --- |
 | .NET | 10 (LTS) | the platform: runtime, libraries, tools |
 | C# | 14 | the language; each .NET version brings a C# version |

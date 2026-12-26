@@ -11,7 +11,7 @@ lesson: 6
 
 {{code 13/Variables/style.css 1-16}}
 
-Imagine the café changes its brand colour. In a big stylesheet, the old red might appear 40 times. Custom properties, often called CSS variables, solve that. Here’s a stylesheet called Variables. The colon root selector matches the html element, the root of the page. Inside, custom properties: names that start with two dashes, like `--brand`, with a value. Because they’re on the root, every element inherits them.
+Imagine the café changes its brand colour. In a big stylesheet, the old red might appear 40 times. Custom properties, often called CSS variables, solve that. Here’s a stylesheet called Variables. The `:root` selector matches the html element, the root of the page. Inside, custom properties: names that start with two dashes, like `--brand`, with a value. Because they’re on the root, every element inherits them.
 
 {{code 13/Variables/style.css 10-30}}
 
@@ -21,7 +21,7 @@ And wherever the value is needed, you write var, and the name in brackets. The b
 
 {{picture 13-096-0 | Custom properties, in the browser. Screenshot. Chromium; Sunny Café; Our colours are defined once, at the top of the stylesheet. Order ahead}}
 
-The real screenshot. A pale banner with a red border, a red heading, and a red button. The browser computed the button’s background as RGB 181, 70, 43, which is the value of `--brand`, and its corner radius as eight pixels, from `--radius`. Now changing the brand colour means changing one line. And as you saw at the start of the chapter, changing the eight colour lines in the case study’s root rule created a whole night-time theme. Variables also give names to your design decisions: brand is much easier to understand than hash b 5462 b.
+The real screenshot. A pale banner with a red border, a red heading, and a red button. The browser computed the button’s background as RGB 181, 70, 43, which is the value of `--brand`, and its corner radius as eight pixels, from `--radius`. Now changing the brand colour means changing one line. And as you saw at the start of the chapter, changing the eight colour lines in the case study’s root rule created a whole night-time theme. Variables also give names to your design decisions: brand is much easier to understand than `#b5462b`.
 
 ### The case study’s colour variables
 

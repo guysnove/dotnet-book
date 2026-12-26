@@ -214,7 +214,7 @@ The final update: set title, and version, where the version is the current one. 
 | B saves (new title) | 1 | 2 | 0 rows: Conflict |
 | B saves again, from the conflict page | 2 | 2 → 3 | 1 row: saved |
 
-Here’s the whole story, as the version numbers saw it. Task two started at version one, because it had been edited once earlier in the run. Both forms are opened, both with version one. A saves. The form’s version matches the database’s, so the update changes one row, and the version becomes two. B saves, still with version one. The database says two. Zero rows: conflict. B saves again from the conflict page, whose hidden field now says two.
+Here’s the whole story, as the version numbers saw it. Task two started at version 1, because it had been edited once earlier in the run. Both forms are opened, both with version 1. A saves. The form’s version matches the database’s, so the update changes one row, and the version becomes two. B saves, still with version 1. The database says two. Zero rows: conflict. B saves again from the conflict page, whose hidden field now says two.
 
 It matches, and the version becomes three. Every successful save moves it on by one, so a form can only save over the exact version it was based on.
 

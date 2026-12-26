@@ -7,7 +7,7 @@ chapter: 9
 Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 Create this chapter's projects in `projects/practice/ch09`. Put methods **after** the top-level statements, give each one **one job**, and test with normal, empty and unusual inputs.
 

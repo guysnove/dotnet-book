@@ -19,7 +19,7 @@ Format the numbers with two decimal places, in fixed-width columns. And print th
 
 {{code 06/CafeBill/Program.cs 1-16}}
 
-Here’s the first part of CafeBill. Three constants: the price of a coffee, the price of a cake, and the tax rate, 23%, written as 0.23. All decimal, with the m suffix. The two questions. Notice that the questions themselves use interpolation with F two, so the prices are shown properly. Each answer is converted with `int.Parse`, using the pattern you now understand completely. Line 13 calculates the subtotal. Multiplication happens before addition, so this is coffees times the coffee price, plus cakes times the cake price.
+Here’s the first part of CafeBill. Three constants: the price of a coffee, the price of a cake, and the tax rate, 23%, written as 0.23. All decimal, with the m suffix. The two questions. Notice that the questions themselves use interpolation with `F2`, so the prices are shown properly. Each answer is converted with `int.Parse`, using the pattern you now understand completely. Line 13 calculates the subtotal. Multiplication happens before addition, so this is coffees times the coffee price, plus cakes times the cake price.
 
 Here, an int is multiplied by a decimal. That’s fine: C# converts the int to a decimal automatically, and the result is a decimal. Line 14 calculates the tax, and rounds it to two decimal places with `Math.Round`, comma two. 14.10 times 0.23 is 3.243, and you can’t pay three tenths of a cent. Rounding at this point means the total really is the sum of the numbers printed on the bill. Line 15 adds up the total, and line 16 counts the items.
 
@@ -68,20 +68,20 @@ Here’s this chapter’s challenge. A bill splitter, for friends sharing a meal
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-The solution, and a real run, are in the practice materials.
+The solution, and a real run, are on the [practice page](practice.md).
 
 </details>
 
 ## Independent practice {: data-t="5572" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Practice | What to build |
 | --- | --- |
 | **A: Unit converter** | Kilometres to miles and metres. Use a const for kilometres per mile, double for distances, and format the results. |
 | **B: Shopping total** | Price, quantity and a discount percentage. Print the total before discount, the discount, and the amount to pay, aligned. |
 
-And two independent exercises, described fully in your practice materials. Practice A: a unit converter, from kilometres to miles and metres. Use a constant for the number of kilometres in a mile, doubles for the distances, and format the results neatly. Try it with the length of a marathon: 42.195 kilometres. Practice B: a shopping total. Ask for a price, a quantity, and a discount percentage, then print the total before the discount, the discount itself, and the amount to pay, in aligned columns. Think carefully about which types to use for each value.
+And two independent exercises, described fully on the [practice page](practice.md). Practice A: a unit converter, from kilometres to miles and metres. Use a constant for the number of kilometres in a mile, doubles for the distances, and format the results neatly. Try it with the length of a marathon: 42.195 kilometres. Practice B: a shopping total. Ask for a price, a quantity, and a discount percentage, then print the total before the discount, the discount itself, and the amount to pay, in aligned columns. Think carefully about which types to use for each value.
 
 [Write A here and check it](practice.md#unit-converter){ .btn } [Write B here and check it](practice.md#shopping-total){ .btn }
 

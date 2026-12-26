@@ -33,7 +33,7 @@ The type says what you’re allowed to do with the value. You can multiply two n
 | `char` | One single character | `'A'` | Letters, symbols |
 | `string` | Text of any length | `"Lisbon"` | Names, messages |
 
-Here are the seven types you’ll use most often. There are others, but these cover almost everything in this course. Int, short for integer, holds whole numbers, from about minus 2.1 billion to plus 2.1 billion. It’s the default choice for counting things: ages, quantities, scores. Long holds much bigger whole numbers, for when 2 billion isn’t enough, like the world’s population. The underscores in the example are just for readability. C# ignores them, the same way we write commas in big numbers. Double holds numbers with decimal places, like 12.75. It’s very fast, and fine for measurements, but it’s approximate, as you’ll see shortly. Decimal also holds numbers with decimal places, but exactly.
+Here are the seven types you’ll use most often. There are others, but these cover almost everything in this book. Int, short for integer, holds whole numbers, from about minus 2.1 billion to plus 2.1 billion. It’s the default choice for counting things: ages, quantities, scores. Long holds much bigger whole numbers, for when 2 billion isn’t enough, like the world’s population. The underscores in the example are just for readability. C# ignores them, the same way we write commas in big numbers. Double holds numbers with decimal places, like 12.75. It’s very fast, and fine for measurements, but it’s approximate, as you’ll see shortly. Decimal also holds numbers with decimal places, but exactly.
 
 Decimal values are written with a letter m at the end. Use decimal for money, always. You’ll see why later in this chapter. Bool, short for Boolean, holds just true or false. It’s named after George Boole, a nineteenth-century mathematician who studied logic. Char holds one character, such as a letter or a digit, written in single quotes. That’s why single quotes around a whole word gave an error in Chapter 5. And string, which you already know, holds text of any length, in double quotes.
 
@@ -146,9 +146,9 @@ var label = "Tea"; // string
 
 `var` is still statically typed: the type is fixed. It just saves typing when the type is obvious.
 
-Writing the type every time can feel repetitive, especially when it’s obvious. So C# has a shortcut: the word var. On the left, the type is written explicitly: decimal, int, string. On the right, var is used instead. The compiler looks at the value on the right of the equals sign, and works out the type. 3.5 m is a decimal, so price is a decimal. Four is an int. Tea in double quotes is a string. This is called type inference.
+Writing the type every time can feel repetitive, especially when it’s obvious. So C# has a shortcut: the word var. On the left, the type is written explicitly: decimal, int, string. On the right, var is used instead. The compiler looks at the value on the right of the equals sign, and works out the type. `3.5m` is a decimal, so price is a decimal. Four is an int. Tea in double quotes is a string. This is called type inference.
 
-Here’s the important part. Var does not mean the variable can hold anything. The type is still fixed, forever, at the moment it’s declared. Var just saves typing. Because the compiler needs the value to work out the type, var always needs a value. Var x, on its own, is error CS0818: implicitly-typed variables must be initialized. In this course, I’ll use var when the type is obvious from the right-hand side, and write the type when it helps you learn.
+Here’s the important part. Var does not mean the variable can hold anything. The type is still fixed, forever, at the moment it’s declared. Var just saves typing. Because the compiler needs the value to work out the type, var always needs a value. Var x, on its own, is error CS0818: implicitly-typed variables must be initialized. In this book, I’ll use var when the type is obvious from the right-hand side, and write the type when it helps you learn.
 
 ### Proof: asking a variable its type
 
@@ -168,7 +168,7 @@ Let’s practise. For each of these six var lines, decide which type the compile
 
 {{code 06/WhatType/Program.cs 1-13}}
 
-A: ten divided by four. Both ints, so the result is an int: two. Even with var, integer division still applies. B: ten divided by 4.0. One side is a double, so the result is a double: 2.5. C: x in single quotes, a char. D: x in double quotes, a string. One character of difference in the code, a completely different type. E: 2.5 m, times two. A decimal times an int is a decimal: 5.0. The decimal even keeps one decimal place. F: three is greater than two. A comparison gives a bool: True.
+A: ten divided by four. Both ints, so the result is an int: two. Even with var, integer division still applies. B: ten divided by 4.0. One side is a double, so the result is a double: 2.5. C: x in single quotes, a char. D: x in double quotes, a string. One character of difference in the code, a completely different type. E: `2.5m`, times two. A decimal times an int is a decimal: 5.0. The decimal even keeps one decimal place. F: three is greater than two. A comparison gives a bool: True.
 
 {{output 06/WhatType}}
 

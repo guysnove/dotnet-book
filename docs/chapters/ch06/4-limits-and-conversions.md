@@ -77,7 +77,7 @@ The real output. Number plus one is 43: real arithmetic. Typed plus one is 421: 
 | string to number, safely | `TryParse` | `int.TryParse(s, out int n)` | Returns false |
 | anything to string | `ToString` or `$"…"` | `42.ToString()` | Always works |
 
-Conversions are easy to mix up, so here they all are in one table. It’s in your practice materials too. Smaller number types to bigger ones: automatic. It always works. Double to int: a cast. The decimals are cut off. Double to the nearest int: `Math.Round`. Halves go to the even number, unless you ask otherwise. You’ll see that surprise in a few minutes. Text to a number: Parse. If the text isn’t a number, it throws a FormatException. Text to a number, safely: TryParse.
+Conversions are easy to mix up, so here they all are in one table. Smaller number types to bigger ones: automatic. It always works. Double to int: a cast. The decimals are cut off. Double to the nearest int: `Math.Round`. Halves go to the even number, unless you ask otherwise. You’ll see that surprise soon. Text to a number: Parse. If the text isn’t a number, it throws a FormatException. Text to a number, safely: TryParse.
 
 If it can’t, it returns false instead of crashing. And anything to text: ToString, or simply interpolation, which calls ToString for you. That always works. If you remember just one thing from this table, remember this: text and numbers are different types, and moving between them needs Parse in one direction and ToString in the other.
 
@@ -175,11 +175,11 @@ And the `??` operator gives a default for display: if there’s no rating, show 
 
 > Parse uses your computer’s region settings. In many countries, 2,50 means two and a half, and 2.50 may be rejected.
 >
-> The examples in this course use a dot. If your computer uses a decimal comma, type a comma when your own program asks for a number. In the boxes of this book, always use a dot.
+> The examples in this book use a dot. If your computer uses a decimal comma, type a comma when your own program asks for a number. In the boxes of this book, always use a dot.
 
 Here’s an important warning, especially if you live outside the English-speaking world. Different countries write numbers differently. In the United States and the United Kingdom, two and a half is written 2.50. In Portugal, Brazil, Germany, France, and many other countries, it’s written two comma five zero. By default, `double.Parse` and `decimal.Parse` use your computer’s region settings. So on a computer set to Portuguese, typing 2.50 may cause a FormatException, or even be read as a completely different number.
 
-The recordings in this course were made on a computer that uses a dot. So if your computer uses a decimal comma, and a program asks you for a price, type it with a comma. The same settings affect how numbers are printed, as you’ll see in the formatting section. Later, when you build web applications, you’ll learn how to control this properly, because a website may have visitors from every country.
+I ran the programs in this book on a computer that uses a dot. So if your computer uses a decimal comma, and a program asks you for a price, type it with a comma. The same settings affect how numbers are printed, as you’ll see in the formatting section. Later, when you build web applications, you’ll learn how to control this properly, because a website may have visitors from every country.
 
 ## Guided exercise 3 {: data-t="3915" }
 
@@ -191,13 +191,13 @@ The recordings in this course were made on a computer that uses a dot. So if you
 4. **Calculate:** tip = bill × percentage / 100, total = bill + tip.
 5. **Print** the tip and the total with two decimal places: `{tip:F2}`.
 
-Guided exercise three combines everything so far. A tip calculator. Create a console app called TipCalculator. Ask for two things: the bill amount, and the tip percentage, as a whole number like 15. Use decimal, because it’s money. Convert both answers with `decimal.Parse`. Calculate the tip: the bill, times the percentage, divided by 100. Then the total: the bill plus the tip. And print the tip and the total, each with two decimal places, using colon F two. Test it with a bill of 48.60, and a 15% tip. You should get a tip of 7.29.
+Guided exercise three combines everything so far. A tip calculator. Create a console app called TipCalculator. Ask for two things: the bill amount, and the tip percentage, as a whole number like 15. Use decimal, because it’s money. Convert both answers with `decimal.Parse`. Calculate the tip: the bill, times the percentage, divided by 100. Then the total: the bill plus the tip. And print the tip and the total, each with two decimal places, using `:F2`. Test it with a bill of 48.60, and a 15% tip. You should get a tip of 7.29.
 
 [Write it here and check it](practice.md#tip-calculator){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-Here’s one answer. Two questions, each converted with `decimal.Parse`. The tip, and the total. And the output, with F two.
+Here’s one answer. Two questions, each converted with `decimal.Parse`. The tip, and the total. And the output, with `F2`.
 
 {{code 06/TipCalculator/Program.cs 1-12}}
 

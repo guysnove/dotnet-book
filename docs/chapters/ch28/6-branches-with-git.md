@@ -78,7 +78,7 @@ $ git check-ignore -v TaskFlow/bin TaskFlow/obj TaskFlow/taskflow.db
 .gitignore:34:[Oo]bj/   TaskFlow/obj
 ```
 
-The fix is a file called `.gitignore`, which lists patterns Git should ignore. Dotnet new gitignore creates one written for .NET projects. Now: 155 untracked files, and zero in bin or obj. But look at the last line. `taskflow.db` is still listed! I had created that file the way running TaskFlow does. The .NET gitignore template doesn’t ignore SQLite database files. Git check ignore dash v explains which rule ignores a path. Bin: line 33 of the file. Obj: line 34.
+The fix is a file called `.gitignore`, which lists patterns Git should ignore. `dotnet new gitignore` creates one written for .NET projects. Now: 155 untracked files, and zero in bin or obj. But look at the last line. `taskflow.db` is still listed! I had created that file the way running TaskFlow does. The .NET gitignore template doesn’t ignore SQLite database files. `git check-ignore -v` explains which rule ignores a path. Bin: line 33 of the file. Obj: line 34.
 
 And `taskflow.db`: no rule at all. That database contains every user’s email address and password hash. Committing it, and pushing it to GitHub, would publish them. Exactly the kind of leak we discussed in the last chapter.
 
@@ -192,7 +192,7 @@ $ git log --oneline
 d4f67bf TaskFlow with tests (Chapter 28)
 ```
 
-Git commit, `-am`: dash a stages every changed file Git already tracks, `-m` gives the message. Two commits in the log now, newest first. A good message says why, not just what: three days instead of two.
+`git commit -am`: `-a` stages every changed file Git already tracks, `-m` gives the message. Two commits in the log now, newest first. A good message says why, not just what: three days instead of two.
 
 ### Quick check
 
@@ -243,7 +243,7 @@ Git merge `feature/footer` brings the branch’s commits into main. Git says fas
 | `git merge <branch>` | bring a branch in |
 | `git revert <id>` | undo a commit with a new commit |
 
-Here are the commands you used, on one slide. They cover most of everyday Git. Status: what changed, and what’s staged. Add: stage changes. Commit: save a snapshot. Log: the history. Diff: the exact changes. Switch: create and change branches. Merge: bring a branch in. And revert: undo a commit, safely, with a new commit. You’ll see that one in the case study.
+Here are the commands you used, in one place. They cover most of everyday Git. Status: what changed, and what’s staged. Add: stage changes. Commit: save a snapshot. Log: the history. Diff: the exact changes. Switch: create and change branches. Merge: bring a branch in. And revert: undo a commit, safely, with a new commit. You’ll see that one in the case study.
 
 ### Undoing things in Git
 

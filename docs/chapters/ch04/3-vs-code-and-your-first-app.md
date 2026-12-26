@@ -13,9 +13,9 @@ lesson: 3
 >
 > Don’t confuse it with “Visual Studio”, a different and larger program for Windows.
 
-Next, the editor: Visual Studio Code. Visual Studio Code is a free code editor from Microsoft that works on Windows, mac OS, and Linux. It’s one of the most popular editors in the world, used for almost every programming language. You could write code in a plain text editor like Notepad, but a code editor colours your code, spots mistakes as you type, suggests what to type next, and runs your program, all in one window. Be careful with the name.
+Next, the editor: Visual Studio Code. Visual Studio Code is a free code editor from Microsoft that works on Windows, macOS, and Linux. It’s one of the most popular editors in the world, used for almost every programming language. You could write code in a plain text editor like Notepad, but a code editor colours your code, spots mistakes as you type, suggests what to type next, and runs your program, all in one window. Be careful with the name.
 
-There’s a different, much larger program called just Visual Studio, without the word Code. It’s a powerful tool, but it’s heavier, and mainly for Windows. This course uses Visual Studio Code, because it’s lightweight, and the same on every system.
+There’s a different, much larger program called just Visual Studio, without the word Code. It’s a powerful tool, but it’s heavier, and mainly for Windows. This book uses Visual Studio Code, because it’s lightweight, and the same on every system.
 
 ### Installing Visual Studio Code
 
@@ -68,7 +68,7 @@ And zoom. Control with `=` makes everything bigger, and Control with `-` makes i
 | Show or hide the terminal | Ctrl + backtick | Ctrl + backtick |
 | Start running (with the debugger) | F5 | F5 |
 
-VS Code has hundreds of keyboard shortcuts. You don’t need most of them. Here are six worth learning first. The command palette: control, shift, P, or command, shift, P on a Mac. It’s a search box for every command in VS Code. If you forget where something is, search for it here. Quick open: control P. Type part of a file’s name, and jump straight to it. In big projects, this saves a lot of clicking. Save: control S. Comment or uncomment a line: control and forward slash.
+VS Code has hundreds of keyboard shortcuts. You don’t need most of them. Here are six worth learning first. The command palette: control, shift, P, or command, shift, P on a Mac. It’s a search box for every command in VS Code. If you forget where something is, search for it here. Quick open: Ctrl + P. Type part of a file’s name, and jump straight to it. In big projects, this saves a lot of clicking. Save: Ctrl + S. Comment or uncomment a line: Ctrl + `/`.
 
 It adds or removes the two slashes at the start of the line. Very handy when experimenting. Show or hide the terminal: control and backtick, on every system. And F five starts running your program with the debugger, a tool that lets you pause your program and look inside it while it runs. You’ll learn to use it properly in Chapter 10.
 
@@ -81,9 +81,9 @@ It adds or removes the two slashes at the start of the line. Very handy when exp
 | You want other colours | Command Palette, then “Color Theme”: choose light or dark |
 | The text is too small | Settings (Ctrl + comma), then search “font size” |
 
-A few things you’ll meet the first time you use VS Code, and a couple of ways to make it comfortable. On a Mac, the first time you open VS Code, mac OS may warn that it was downloaded from the internet, and ask if you’re sure. Choose open. It’s a one-time safety check for any new app. When you open a folder, VS Code may ask: do you trust the authors of the files in this folder?
+A few things you’ll meet the first time you use VS Code, and a couple of ways to make it comfortable. On a Mac, the first time you open VS Code, macOS may warn that it was downloaded from the internet, and ask if you’re sure. Choose open. It’s a one-time safety check for any new app. When you open a folder, VS Code may ask: do you trust the authors of the files in this folder?
 
-For your own projects, choose yes. For code downloaded from strangers, choosing no is a sensible safety feature, because some extensions can run code from a project. To change the colours, open the command palette and search for colour theme. Pick light or dark, whichever is easier on your eyes. The course videos use a dark editor, but there’s no right answer. And to change the editor’s font size permanently, open settings with control and comma, and search for font size. A comfortable editor makes long study sessions much more pleasant.
+For your own projects, choose yes. For code downloaded from strangers, choosing no is a sensible safety feature, because some extensions can run code from a project. To change the colours, open the command palette and search for colour theme. Pick light or dark, whichever is easier on your eyes. The pictures in this book show a dark editor, but there’s no right answer. And to change the editor’s font size permanently, open settings with control and comma, and search for font size. A comfortable editor makes long study sessions much more pleasant.
 
 ### How VS Code helps you write C#
 
@@ -195,7 +195,7 @@ dotnet watch  Waiting for a file to change before restarting ...
 
 Stop watching with Ctrl + C. You’ll use dotnet watch a lot with web apps, from Chapter 17.
 
-Typing dotnet run after every change gets repetitive. There’s a helpful alternative: dotnet watch. Dotnet watch run builds and runs your program, just like dotnet run. Our program printed its two lines and finished. But look at the last line: waiting for a file to change before restarting. Dotnet watch keeps watching your project. Each time you save a change, it rebuilds and runs again, automatically. In the real terminal, these lines also have small coloured icons, which I’ve removed here so they display clearly. To stop watching, press control C. Dotnet watch really shines with web applications, where it can even update a running web page as you edit. You’ll use it a lot from Chapter 17.
+Typing dotnet run after every change gets repetitive. There’s a helpful alternative: dotnet watch. `dotnet watch run` builds and runs your program, just like dotnet run. Our program printed its two lines and finished. But look at the last line: waiting for a file to change before restarting. `dotnet watch` keeps watching your project. Each time you save a change, it rebuilds and runs again, automatically. In the real terminal, these lines also have small coloured icons, which I’ve removed here so they display clearly. To stop watching, press Ctrl + C. `dotnet watch` really shines with web applications, where it can even update a running web page as you edit. You’ll use it a lot from Chapter 17.
 
 ### Tip: use two terminals
 

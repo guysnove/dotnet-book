@@ -106,7 +106,7 @@ TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_NoDueDate_IsFalse
 TaskFlow.Tests.Unit.OverdueSummaryTests.Summary_CountsOverdueAndDueSoon
 ```
 
-Dotnet test, `--list` tests, shows every test it found, without running them. Here are the unit tests. Notice each theory appears once per Inline Data line, with its values in parentheses: priority High, priority Medium, and so on. 24 unit tests in all, including the Is `DueSoon` tests you’ll write test-first in a moment.
+`dotnet test`, `--list` tests, shows every test it found, without running them. Here are the unit tests. Notice each theory appears once per Inline Data line, with its values in parentheses: priority High, priority Medium, and so on. 24 unit tests in all, including the Is `DueSoon` tests you’ll write test-first in a moment.
 
 ```text
 # …continued

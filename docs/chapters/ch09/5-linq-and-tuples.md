@@ -68,7 +68,7 @@ The real output: the two priority one tasks first, the earlier due date first. T
 
 {{code 09/PredictLinq/Program.cs 1-6}}
 
-Here’s a LINQ cheat sheet, also in your practice materials. These eight lines cover most of the LINQ you’ll ever write. Where filters. Select transforms. OrderBy and ThenBy sort. First finds the first match, and FirstOrDefault does the same, but gives a default value instead of crashing when there’s no match. You’ll see that difference for real in a moment. Any asks whether at least one item matches. All asks whether every item does. Count, Sum, Average, Min, and Max reduce a whole collection to one number. Distinct removes duplicates.
+Here’s a LINQ cheat sheet. These eight lines cover most of the LINQ you’ll ever write. Where filters. Select transforms. OrderBy and ThenBy sort. First finds the first match, and FirstOrDefault does the same, but gives a default value instead of crashing when there’s no match. You’ll see that difference for real in a moment. Any asks whether at least one item matches. All asks whether every item does. Count, Sum, Average, Min, and Max reduce a whole collection to one number. Distinct removes duplicates.
 
 And ToList turns a LINQ result into a real list, which you need if you want to keep it, change it, or loop over it more than once.
 

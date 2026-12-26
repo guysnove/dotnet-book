@@ -69,7 +69,7 @@ You do the same thing to every item in a pile. That’s a foreach loop. And tast
 | **Checking a form** | Loop over every field and collect all the error messages |
 | **The server itself** | A web server is a loop: wait for a request, answer it, repeat |
 
-Loops aren’t just for console programs. Here’s where they appear in web applications. Showing a list. When TaskFlow shows 50 tasks, one loop produces 50 rows of HTML, one per task. Adding up an order. A shop loops over every line in your basket to calculate the total. Checking a form. The server loops over the fields, and collects every error message to show you together. And the server itself. Remember HelloServer from Chapter 2? Inside, a web server is a loop: wait for a request, answer it, and go back to waiting, for as long as it’s running. That’s why it keeps going until you press Control C.
+Loops aren’t just for console programs. Here’s where they appear in web applications. Showing a list. When TaskFlow shows 50 tasks, one loop produces 50 rows of HTML, one per task. Adding up an order. A shop loops over every line in your basket to calculate the total. Checking a form. The server loops over the fields, and collects every error message to show you together. And the server itself. Remember HelloServer from Chapter 2? Inside, a web server is a loop: wait for a request, answer it, and go back to waiting, for as long as it’s running. That’s why it keeps going until you press Ctrl + C.
 
 ### A loop goes round and round
 

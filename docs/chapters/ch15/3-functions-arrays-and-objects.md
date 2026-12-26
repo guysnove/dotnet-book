@@ -31,7 +31,7 @@ The expression’s value is returned automatically. And line 9: with exactly one
 
 {{code 15/Arrows/arrows.js 8-23}}
 
-Line 14 is the classic mistake: curly braces, but no return. Line 18: to return an object from a short arrow function, wrap it in round brackets, otherwise its curly braces would look like a function body. Inside, name, comma, cents is a shortcut for name colon name, cents colon cents. And line 22: no parameters, empty brackets.
+Line 14 is the classic mistake: curly braces, but no return. Line 18: to return an object from a short arrow function, wrap it in round brackets, otherwise its curly braces would look like a function body. Inside, name, comma, cents is a shortcut for `name: name, cents: cents`. And line 22: no parameters, empty brackets.
 
 {{picture 15-047-0 | Arrow functions, in detail. Terminal real output - Node.js 22.23.4; $ node arrows.js; 271 271 271 271; undefined; { name: 'Tea', cents: 180 }; 08:00}}
 
@@ -131,7 +131,7 @@ The real output: three euros 50, from the getter. Lemon tart, three euros 50, fr
 
 {{code 15/Json/json.js 1-10}}
 
-One more thing about objects, because it’s how JavaScript and C# will talk to each other later in the course: JSON. JSON stands for JavaScript Object Notation. It’s a way of writing objects and arrays as plain text, so they can be saved in a file, or sent across the internet. Line 3: `JSON.stringify` turns the order object into a string. Line 7 does the opposite: `JSON.parse` turns the text back into an object, so line 8 can read the first extra. And line 10 adds two more arguments, null and two, which mean: indent with two spaces, so it’s easy to read.
+One more thing about objects, because it’s how JavaScript and C# will talk to each other later in the book: JSON. JSON stands for JavaScript Object Notation. It’s a way of writing objects and arrays as plain text, so they can be saved in a file, or sent across the internet. Line 3: `JSON.stringify` turns the order object into a string. Line 7 does the opposite: `JSON.parse` turns the text back into an object, so line 8 can read the first extra. And line 10 adds two more arguments, null and two, which mean: indent with two spaces, so it’s easy to read.
 
 {{picture 15-068-0 | JSON: objects as text. Terminal real output Node.js 22.23.4; $ node json.js; const order = { drink: "Coffee", size: "large", extras: ["oat milk"], quantity: 2 }; string; oat milk; "drink": "Coffee", "size": "Large", "extras": [; "oat milk"; "quantity": 2}}
 

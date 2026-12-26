@@ -33,7 +33,7 @@ And LINQ lets you filter, transform, sort, and total collections in a single lin
 | 8 | loops |
 | 9 | methods, collections |
 
-Before the summary words, let’s look back at how far you’ve come in five chapters. Chapter 5: statements, input, and output. Chapter 6: types, and calculations with them. Chapter 7: decisions. Chapter 8: loops. And Chapter 9: methods and collections. Sunny Café’s till grew from a program that printed a receipt for one person, to one that serves a whole day of customers, with a menu, validated input, receipts, and a report. These are the core skills of programming, and they’re the same in almost every language. From here on, the course builds on them, first with objects, and then with the web.
+Before the summary words, let’s look back at how far you’ve come in five chapters. Chapter 5: statements, input, and output. Chapter 6: types, and calculations with them. Chapter 7: decisions. Chapter 8: loops. And Chapter 9: methods and collections. Sunny Café’s till grew from a program that printed a receipt for one person, to one that serves a whole day of customers, with a menu, validated input, receipts, and a report. These are the core skills of programming, and they’re the same in almost every language. From here on, the book builds on them, first with objects, and then with the web.
 
 ### Words to know from this chapter
 

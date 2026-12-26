@@ -44,7 +44,7 @@ You use forms every day, often without thinking of them as forms. A search box i
 
 {{picture 12-006-0 | Starting FormEcho. Terminal real output; $ cd FormEcho; $ dotnet run; Using Launch settings from ../FormEcho/Properties/LaunchSettings.json... Building... FormEcho is running. Open in your browser. Press Ctrl+C to stop.}}
 
-First, let’s start the server. FormEcho is in this chapter’s code folder. It’s a small ASP.NET Core program. You don’t need to understand its code yet: you’ll learn how it works from Chapter 16. For now, think of it as a helpful tool. Run it with dotnet run, just like your console programs. The real output says FormEcho is running: open http colon /slash `localhost:5080` , in your browser. Localhost means this computer, and five 08 oh is the port number, which you met in Chapter 2.
+First, let’s start the server. FormEcho is in this chapter’s code folder. It’s a small ASP.NET Core program. You don’t need to understand its code yet: you’ll learn how it works from Chapter 16. For now, think of it as a helpful tool. Run it with dotnet run, just like your console programs. The real output says FormEcho is running: open `http://localhost:5080` in your browser. Localhost means this computer, and five 08 oh is the port number, which you met in Chapter 2.
 
 FormEcho does two jobs. It serves the HTML pages in its wwwroot folder, so the form pages for this chapter go there. And it has an address, `/echo`, which shows you exactly what a form sent, both in the browser and in this terminal. Leave the terminal open while you work. To stop the server, press Control and C.
 
@@ -99,7 +99,7 @@ Here’s that label connection tested for real. In Chromium, I clicked the words
 
 Why bother with a label element, if plain text next to the box looks the same? With plain text, a screen reader user, tabbing into the box, just hears: edit text. Edit what? Clicking the words does nothing. And on a phone, the tiny box is the only place you can tap. With a real label, connected by matching for and id, a screen reader says: your name, edit text. Clicking the label puts the cursor in the box.
 
-And for checkboxes and radio buttons, which are tiny, the label makes the whole text tappable. So: every input gets a label, and every label’s for matches its input’s id. You can also wrap the input inside the label element, which connects them without for and id. This course uses for and id, because it’s the most common style.
+And for checkboxes and radio buttons, which are tiny, the label makes the whole text tappable. So: every input gets a label, and every label’s for matches its input’s id. You can also wrap the input inside the label element, which connects them without for and id. This book uses for and id, because it’s the most common style.
 
 ### What a screen reader typically announces
 
@@ -111,6 +111,6 @@ And for checkboxes and radio buttons, which are tiny, the label makes the whole 
 | radio buttons in a fieldset with a legend | “Size, Small, radio button, 1 of 3” |
 | `<button type="submit">Sign up</button>` | “Sign up, button” |
 
-To make labels feel real, here’s roughly what screen readers announce for different HTML. The exact words vary between screen readers, so treat these as typical examples, not recordings. A labelled text box: your name, edit text. An unlabelled one: just edit text. A required email box: email, required, edit text. The required attribute is announced too. A radio button in a fieldset: the legend, size, then the option, small, radio button, one of three.
+To make labels feel real, here’s roughly what screen readers announce for different HTML. The exact words vary between screen readers, so treat these as typical examples. A labelled text box: your name, edit text. An unlabelled one: just edit text. A required email box: email, required, edit text. The required attribute is announced too. A radio button in a fieldset: the legend, size, then the option, small, radio button, one of three.
 
 And a button: its text, then button. That’s why button text like Sign up matters. If you’d like to hear this yourself, Windows has a free screen reader called Narrator, and Macs have VoiceOver. Try one on your own forms: it’s the best accessibility lesson there is.

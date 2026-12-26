@@ -70,7 +70,7 @@ The backslash `\` means “the next character is special”. It’s called an es
 
 Here’s a puzzle. A string starts and ends with double quotes. So how do you print a double quote? And how do you put a new line in the middle of a string? The answer is escape sequences. Backslash n means a new line. Wherever you put it in a string, the text after it starts on the next line. So one WriteLine can print several lines. Backslash t means a tab. A tab jumps forward to the next column, which is handy for lining things up. Backslash, double quote, gives you a double quote inside a string, without ending the string.
 
-And because the backslash is now special, how do you print an actual backslash? Two of them. Backslash backslash prints one backslash. You’ll need this for Windows folder paths, which are full of backslashes. In each case, the backslash means: the next character is special, don’t treat it normally. The backslash is called the escape character, because it lets the next character escape its usual meaning. And together, the two characters are called an escape sequence.
+And because the backslash is now special, how do you print an actual backslash? Two of them. `\\` prints one backslash. You’ll need this for Windows folder paths, which are full of backslashes. In each case, the backslash means: the next character is special, don’t treat it normally. The backslash is called the escape character, because it lets the next character escape its usual meaning. And together, the two characters are called an escape sequence.
 
 ### Escape sequences in action
 
@@ -78,9 +78,9 @@ And because the backslash is now special, how do you print an actual backslash? 
 
 {{output 05/BusinessCard}}
 
-These are the last three lines of the BusinessCard program. Line 10 uses tabs and a new line. Name, colon, tab, Ana. Then backslash n, so City starts on a new line. Then another tab, and Lisbon. Line 11 prints a sentence with double quotes inside it. Each inner quote has a backslash in front. And line 12 prints a Windows folder path. Each backslash in the path is written as two. And here’s the real output. Name and City on separate lines, with Ana and Lisbon lined up in a column, thanks to the tabs. She said, hello, in quotes, to me.
+These are the last three lines of the BusinessCard program. Line 10 uses tabs and a new line. Name, colon, tab, Ana. Then `\n`, so City starts on a new line. Then another tab, and Lisbon. Line 11 prints a sentence with double quotes inside it. Each inner quote has a backslash in front. And line 12 prints a Windows folder path. Each backslash in the path is written as two. And here’s the real output. Name and City on separate lines, with Ana and Lisbon lined up in a column, thanks to the tabs. She said, hello, in quotes, to me.
 
-And the Windows path, with single backslashes. On screen, I’ve drawn each tab as spaces, because a tab’s width depends on your terminal.
+And the Windows path, with single backslashes. In the picture, I’ve drawn each tab as spaces, because a tab’s width depends on your terminal.
 
 ### Practice: predict the output
 
@@ -96,7 +96,7 @@ Here’s a quick practice exercise. This program has six lines. Before I show yo
 
 Let’s go through it. Line 1 writes A, and stays on the line. Line 2 writes B, and ends the line. So the first line of output is AB, together.
 
-Line 3 writes C, then a new line, then D, and stays on the line after D. Line 4, an empty WriteLine, ends that line. So we get C, and then D on the next line. Line 5: E, a tab, and F. And line 6 is the trick. It’s a verbatim string, with an at sign. In a verbatim string, backslash n is not special. So it prints G, backslash, n, H, exactly as written.
+Line 3 writes C, then a new line, then D, and stays on the line after D. Line 4, an empty WriteLine, ends that line. So we get C, and then D on the next line. Line 5: E, a tab, and F. And line 6 is the trick. It’s a verbatim string, with an at sign. In a verbatim string, `\n` is not special. So it prints `G\nH`, exactly as written.
 
 Here’s the real output. AB. C. D. E, tab, F. And `G\nH`. If you got all six right, excellent. If not, look at which ones surprised you, and run this program yourself. Predicting output before running code is one of the best ways to learn programming, because it shows you exactly what you do and don’t understand yet.
 
@@ -146,7 +146,7 @@ You’ll use a raw string literal in this chapter’s case study, to print a who
 
 Let’s talk about comments, because good programmers use them well. A comment is a note for humans. The compiler completely ignores it. Two slashes start a single-line comment. Everything after them, to the end of the line, is ignored. A comment can also come after some code, on the same line. The code runs, and the comment is ignored. For a longer note, a multi-line comment starts with `/*`, and ends with `*/`. Everything between them is ignored, however many lines that is. Three slashes start a documentation comment. These describe what a piece of code does, and your editor can show them as tooltips.
 
-You’ll see them in later chapters. And here’s a trick developers use every day. Putting two slashes in front of a line of code turns it into a comment, so it doesn’t run. That’s called commenting out. It’s a quick way to switch off a line while you test something, without deleting it. In VS Code, Control and slash, or Command and /on a Mac, comments out the current line, or uncomments it again.
+You’ll see them in later chapters. And here’s a trick developers use every day. Putting two slashes in front of a line of code turns it into a comment, so it doesn’t run. That’s called commenting out. It’s a quick way to switch off a line while you test something, without deleting it. In VS Code, Ctrl + `/`, or Command + `/` on a Mac, comments out the current line, or uncomments it again.
 
 ### What makes a good comment?
 
@@ -188,7 +188,7 @@ What makes a comment good? This comment isn’t helpful. It says print hello, ri
 4. **Combine:** use `Write` at least once, and `\n` or `\t` at least once.
 5. **Run:** use `dotnet run` and check the edges line up.
 
-Time for your first guided exercise. You’ll make your own business card. Here are the steps. Create a new console app called MyCard. Dotnet new console, `-o`, MyCard. Then cd MyCard, and code dot, to open it in VS Code. Delete the template code in `Program.cs`, and start with a comment saying what your program does. Print a business card with your name, a job title you’d like to have one day, and your city. Draw a border around it if you like. Use `Console.Write` at least once, and an escape sequence, backslash n or backslash t, at least once.
+Time for your first guided exercise. You’ll make your own business card. Here are the steps. Create a new console app called MyCard. `dotnet new console -o MyCard`. Then cd MyCard, and code dot, to open it in VS Code. Delete the template code in `Program.cs`, and start with a comment saying what your program does. Print a business card with your name, a job title you’d like to have one day, and your city. Draw a border around it if you like. Use `Console.Write` at least once, and an escape sequence, `\n` or `\t`, at least once.
 
 Then run it with dotnet run, and check that the edges of your card line up. If they don’t, count the spaces.
 
@@ -196,7 +196,7 @@ Then run it with dotnet run, and check that the edges of your card line up. If t
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-I’ll show you one possible answer afterwards. Welcome back. If your card printed, well done: you’ve written your first C# program from scratch. If the edges didn’t line up, that’s normal. Each line needs the same number of characters, so you have to count. One solution is in the practice materials. Every answer will look a bit different, and that’s fine, as long as it runs and does what you intended.
+If your card printed, well done: you’ve written your first C# program from scratch. If the edges didn’t line up, that’s normal. Each line needs the same number of characters, so you have to count. One solution is on the [practice page](practice.md). Every answer will look a bit different, and that’s fine, as long as it runs and does what you intended.
 
 {{code 05/MyCard/Program.cs 1-9}}
 

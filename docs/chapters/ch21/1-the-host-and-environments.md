@@ -65,7 +65,7 @@ Transfer-Encoding: chunked
 ArchLab is running.
 ```
 
-You’ve seen Kestrel’s name before, without noticing. Here’s a real response from `ArchLab`, with its headers. Server: Kestrel. Every response you’ve received with curl in this course was sent by Kestrel. Kestrel is ASP.NET Core’s own web server, built in, and it runs on Windows, Mac, and Linux. On your computer, it talks to the browser directly. On many real servers, another program sits in front of it, called a reverse proxy, which handles things like certificates, and passes requests on to Kestrel. Chapter 29 shows a real example. Your code doesn’t change either way.
+You’ve seen Kestrel’s name before, without noticing. Here’s a real response from `ArchLab`, with its headers. Server: Kestrel. Every response you’ve received with curl in this book was sent by Kestrel. Kestrel is ASP.NET Core’s own web server, built in, and it runs on Windows, Mac, and Linux. On your computer, it talks to the browser directly. On many real servers, another program sits in front of it, called a reverse proxy, which handles things like certificates, and passes requests on to Kestrel. Chapter 29 shows a real example. Your code doesn’t change either way.
 
 ### ArchLab: asking the host about itself
 
@@ -110,11 +110,11 @@ So `Program.cs` has two phases, separated by `builder.Build`. Before build, you 
 
 ### In older tutorials: Startup.cs
 
-| Before .NET 6 | Since .NET 6 (this course) |
+| Before .NET 6 | Since .NET 6 (this book) |
 | --- | --- |
 | Program.cs created the host; a Startup class had ConfigureServices (services) and Configure (pipeline). | Everything in Program.cs: `builder.Services…` for services, `app.Use…` for the pipeline. Same ideas, less code. |
 
-A note for when you search the web. Many tutorials, and many existing projects, were written for older versions of ASP.NET Core, and they look different. Before .NET 6, a class called Startup had two methods: `ConfigureServices`, where services were added, and Configure, where the pipeline was built. `Program.cs` only created the host. Since .NET 6, which this course uses, all of it lives in `Program.cs`: `builder.Services` for the services, and `app.Use` for the pipeline.
+A note for when you search the web. Many tutorials, and many existing projects, were written for older versions of ASP.NET Core, and they look different. Before .NET 6, a class called Startup had two methods: `ConfigureServices`, where services were added, and Configure, where the pipeline was built. `Program.cs` only created the host. Since .NET 6, which this book uses, all of it lives in `Program.cs`: `builder.Services` for the services, and `app.Use` for the pipeline.
 
 The ideas are exactly the same, so when you see a Startup class, translate: `ConfigureServices` is the part before build, and Configure is the part after. Older projects still work. They’re just organised differently.
 
@@ -124,7 +124,7 @@ The ideas are exactly the same, so when you see a Startup class, translate: `Con
 
 {{code 21/TaskFlow/Properties/launchSettings.json 1-12}}
 
-Now, environments. Remember the startup line, hosting environment: Development? Here’s where it comes from: `Properties/LaunchSettings.json`. It describes launch profiles: ways to start the app from your computer. The http profile, on lines 4 to 12: the address to listen on, line 8, and line 10: an environment variable, `ASPNETCORE_ENVIRONMENT`, equals Development. Dotnet run uses the first profile by default, so every time you’ve started TaskFlow, it ran in Development. `launchSettings.json` is only for your own computer: it isn’t used when an app is published and runs on a server.
+Now, environments. Remember the startup line, hosting environment: Development? Here’s where it comes from: `Properties/LaunchSettings.json`. It describes launch profiles: ways to start the app from your computer. The http profile, on lines 4 to 12: the address to listen on, line 8, and line 10: an environment variable, `ASPNETCORE_ENVIRONMENT`, equals Development. `dotnet run` uses the first profile by default, so every time you’ve started TaskFlow, it ran in Development. `launchSettings.json` is only for your own computer: it isn’t used when an app is published and runs on a server.
 
 There, the environment comes from a real environment variable, and if none is set, it’s Production. That’s the safe default you saw earlier.
 
@@ -138,7 +138,7 @@ info: Microsoft.Hosting.Lifetime[14]
 curl localhost:5399/  →  HTTP/1.1 200 OK
 ```
 
-Launch settings also gives the address. You can override it, because the address is configuration too: a key called urls. I started `MoreLab` with `--urls`, and a different port, on the command line. The host said: now listening on, port 5399, and a request to that port got 200 OK. That’s useful when a port is already taken by another app, which happened to me several times while making this course. And it’s how hosting platforms tell an app where to listen: often with an environment variable, `ASPNETCORE_URLS`, which is the same setting, from a different source.
+Launch settings also gives the address. You can override it, because the address is configuration too: a key called urls. I started `MoreLab` with `--urls`, and a different port, on the command line. The host said: now listening on, port 5399, and a request to that port got 200 OK. That’s useful when a port is already taken by another app, which happened to me several times while making this book. And it’s how hosting platforms tell an app where to listen: often with an environment variable, `ASPNETCORE_URLS`, which is the same setting, from a different source.
 
 ### TaskFlow’s /debug/routes, Development only
 

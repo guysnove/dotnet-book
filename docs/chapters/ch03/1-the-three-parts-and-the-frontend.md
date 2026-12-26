@@ -13,7 +13,7 @@ lesson: 1
 >
 > Checking the stock, calculating the total, taking the payment, saving the order, updating the page…
 
-Let’s start with a familiar moment. You’re on an online shop. You’ve put a pair of sunglasses in your cart, and you click Place order. A moment later, you see a page that says: thank you, your order number is 10:01. That one click sets off work in three different parts of the application, each with its own job. Someone has to check that the sunglasses are in stock. Someone has to calculate the total, including tax and delivery.
+Let’s start with a familiar moment. You’re on an online shop. You’ve put a pair of sunglasses in your cart, and you click Place order. A moment later, you see a page that says: thank you, your order number is 1001. That one click sets off work in three different parts of the application, each with its own job. Someone has to check that the sunglasses are in stock. Someone has to calculate the total, including tax and delivery.
 
 Someone has to take the payment, save the order so the warehouse can find it, and update the page you’re looking at. In this chapter, you’ll find out which part does each of these jobs, and why the work is divided this way.
 
@@ -40,7 +40,7 @@ And the database is where information is kept, permanently and in an organised w
 
 Let’s divide up the jobs from our order. Showing the cart and the Place order button is the frontend’s job. It’s what the user sees. Checking that the form is filled in properly is done in both places. The frontend checks quickly, so the user gets instant feedback. But the backend checks again, because anything coming from a browser could have been tampered with. You’ll implement both kinds of checking in Chapter 19. Checking stock and calculating the total is the backend’s job. These rules must be trusted.
 
-If the price were calculated in the browser, a clever user could change it to one cent. Taking the payment is also the backend’s job, because it needs secret keys to talk to the payment company, and secrets must never be sent to the browser, where anyone could read them. Saving the order is the database’s job. It must still be there tomorrow, and next year. And finally, showing thank you, order 10:01, is the frontend’s job again. It displays the answer the backend sent back. Notice the pattern: the frontend presents, the backend decides, and the database remembers.
+If the price were calculated in the browser, a clever user could change it to one cent. Taking the payment is also the backend’s job, because it needs secret keys to talk to the payment company, and secrets must never be sent to the browser, where anyone could read them. Saving the order is the database’s job. It must still be there tomorrow, and next year. And finally, showing thank you, order 1001, is the frontend’s job again. It displays the answer the backend sent back. Notice the pattern: the frontend presents, the backend decides, and the database remembers.
 
 ## The frontend {: data-t="310" }
 

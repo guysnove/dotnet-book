@@ -15,7 +15,7 @@ lesson: 2
 | `ASPNETCORE_HTTPS_PORT` | 443 | where HTTPS redirects point |
 | `DataProtection__KeysPath` | /srv/…/keys | where cookie keys live (new) |
 
-On a server, a published app is configured with environment variables, as you learned in Chapter 27. Here are the five used in this chapter. `ASPNETCORE_ENVIRONMENT`: Production. `ASPNETCORE_URLS`: where Kestrel, ASP.NET Core’s web server, listens. 127.0.0.1 means: only this machine. Only the proxy, running on the same server, can reach it. The connection string, with the double underscore, pointing at a database file in a folder for data, outside the app’s folder, so a new version of the app never overwrites it. `ASPNETCORE_HTTPS_PORT`: when Use Https Redirection redirects to HTTPS, which port to use. Four four three is HTTPS’s standard port.
+On a server, a published app is configured with environment variables, as you learned in Chapter 27. Here are the five used in this chapter. `ASPNETCORE_ENVIRONMENT`: Production. `ASPNETCORE_URLS`: where Kestrel, ASP.NET Core’s web server, listens. 127.0.0.1 means: only this machine. Only the proxy, running on the same server, can reach it. The connection string, with the double underscore, pointing at a database file in a folder for data, outside the app’s folder, so a new version of the app never overwrites it. `ASPNETCORE_HTTPS_PORT`: when Use Https Redirection redirects to HTTPS, which port to use. 443 is HTTPS’s standard port.
 
 It plays a big part in the case study. And a new one, which you’ll add in this chapter: where to keep the keys that protect cookies.
 
@@ -105,7 +105,7 @@ Here are the fields in each JSON log line. Event Id: a number identifying the ki
 
 ### Log levels: what to keep in Production
 
-| Level | Example from this course | In Production |
+| Level | Example from this book | In Production |
 | --- | --- | --- |
 | Trace / Debug | very detailed internals | off |
 | Information | “First user 1 adopted…”, “Now listening on” | on for your app |

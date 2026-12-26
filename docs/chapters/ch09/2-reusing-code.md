@@ -17,7 +17,7 @@ Notice that the error message uses min and max, so it always describes the right
 
 {{picture 09-020-0 | Readint, running. Terminal - real output (typed: 3, x, 25, 2, 5); dotnet run; How many coffees? 3; How many cakes? x; Please enter a whole number from 0 to 20. How many cakes? 25; Please enter a whole number from 0 to 20. How many cakes? 2; Table number? 5; Table 5: 3 coffee(s), 2 cake(s)}}
 
-A real run. Three coffees, accepted first time. For cakes, x, then 25: both refused, with the right range in the message. Then two. And the table number, five, from 1 to 12. Same method, three different questions, all validated. From now on, whenever this course needs a number from the user, it’ll use ReadInt, and you’ll find it in the practice code, ready to copy into your own projects.
+A real run. Three coffees, accepted first time. For cakes, x, then 25: both refused, with the right range in the message. Then two. And the table number, five, from 1 to 12. Same method, three different questions, all validated. From now on, whenever this book needs a number from the user, it’ll use ReadInt, and you’ll find it in the practice code, ready to copy into your own projects.
 
 ### Same types, wrong order
 

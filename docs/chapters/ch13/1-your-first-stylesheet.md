@@ -66,7 +66,7 @@ And links are blue and underlined. Your stylesheet doesn’t replace these defau
 
 {{picture 13-009-0 | After: with style.css. Screenshot. Chromium; Sunny Café Fresh coffee and cake in the heart of town. Open every day from 8:00.}}
 
-And with the stylesheet. A cream background, Arial, a red heading, and larger, dark grey paragraphs. Notice that both paragraphs changed, with one rule, because the selector p matches every paragraph. To be sure the rules were applied, I asked the browser for the final, computed values. The h1’s color: RGB 181, 70, 43, which is the hex colour hash b 5462 b. The paragraphs: 20 pixels. The browser converts every colour to RGB numbers when it reports them. If your stylesheet seems to do nothing, check the link’s href first: a wrong path is the most common reason.
+And with the stylesheet. A cream background, Arial, a red heading, and larger, dark grey paragraphs. Notice that both paragraphs changed, with one rule, because the selector p matches every paragraph. To be sure the rules were applied, I asked the browser for the final, computed values. The h1’s color: RGB 181, 70, 43, which is the hex colour `#b5462b`. The paragraphs: 20 pixels. The browser converts every colour to RGB numbers when it reports them. If your stylesheet seems to do nothing, check the link’s href first: a wrong path is the most common reason.
 
 ### The anatomy of a CSS rule
 
@@ -98,4 +98,4 @@ There are three ways to add CSS to a page. This page, ThreeWays, uses all three.
 
 {{picture 13-013-0 | ThreeWays, in the browser. Inline: on the element itself Internal: in a style element in the head; External: in a separate .css file (the best way)}}
 
-The real screenshot: green from the inline style, orange from the internal style element, and purple from the external file. All three work. But inline styles mix looks back into the HTML, and they’re hard to change across a whole site. So in this course, you’ll put nearly all CSS in external files. You’ll still see inline styles sometimes, for example when a program sets a style for one element. And one thing to know for later: if rules disagree, an inline style beats rules from style sheets. You’ll see why when we reach specificity.
+The real screenshot: green from the inline style, orange from the internal style element, and purple from the external file. All three work. But inline styles mix looks back into the HTML, and they’re hard to change across a whole site. So in this book, you’ll put nearly all CSS in external files. You’ll still see inline styles sometimes, for example when a program sets a style for one element. And one thing to know for later: if rules disagree, an inline style beats rules from style sheets. You’ll see why when we reach specificity.

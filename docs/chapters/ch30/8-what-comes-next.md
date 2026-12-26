@@ -5,15 +5,15 @@ lesson: 8
 
 # What comes next
 
-### You’ve finished the course
+### You’ve finished the book
 
 > **From “what is a computer?” to a tested, secured, deployed web application.**
 >
 > That’s the whole path of a web developer, in miniature. Now it’s yours to extend.
 
-And that’s the end of the capstone, and of the course. Instead of a preview of the next chapter, let’s talk about what comes next for you. You started with: what is a computer? You’ve finished with a web application that is tested, secured and deployed, with accounts, a database, an API, and a real upgrade. That’s the whole path of a web developer, in miniature. Every professional project uses the same pieces, just more of them.
+And that’s the end of the capstone, and of the book. Instead of a preview of the next chapter, let’s talk about what comes next for you. You started with: what is a computer? You’ve finished with a web application that is tested, secured and deployed, with accounts, a database, an API, and a real upgrade. That’s the whole path of a web developer, in miniature. Every professional project uses the same pieces, just more of them.
 
-### The course in ten ideas (1)
+### The book in ten ideas (1)
 
 | Idea | Where you met it |
 | --- | --- |
@@ -23,9 +23,9 @@ And that’s the end of the capstone, and of the course. Instead of a preview of
 | Classes group data with the code that uses it | Chapter 10 |
 | HTML is structure, CSS is looks, JavaScript is behaviour | Chapters 11–15 |
 
-Before we look ahead, let’s gather the course into ten ideas. If you remember only these, you remember what matters. One. Computers follow instructions exactly, and programs are those instructions. Every bug is the computer doing exactly what it was told. Two. The web is requests and responses. Every page, every form, every API call in this course was one request, and one response. Three. Data has types, and code makes decisions and repeats things. Everything else is built from those. Four. Classes group data with the code that uses it. Task item and its Is Overdue method, for example. Five. HTML is structure, CSS is looks, and JavaScript is behaviour. Keep them separate, and each stays simple.
+Before we look ahead, let’s gather the book into ten ideas. If you remember only these, you remember what matters. One. Computers follow instructions exactly, and programs are those instructions. Every bug is the computer doing exactly what it was told. Two. The web is requests and responses. Every page, every form, every API call in this book was one request, and one response. Three. Data has types, and code makes decisions and repeats things. Everything else is built from those. Four. Classes group data with the code that uses it. Task item and its Is Overdue method, for example. Five. HTML is structure, CSS is looks, and JavaScript is behaviour. Keep them separate, and each stays simple.
 
-### The course in ten ideas (2)
+### The book in ten ideas (2)
 
 | Idea | Where you met it |
 | --- | --- |
@@ -46,9 +46,9 @@ And the second five. Six. Separate the layers. Controllers decide, repositories 
 - Leave a comment where the next person would stumble.
 - Be honest about what you haven’t checked.
 
-And a few habits. None of them is about a particular tool; all of them will outlive the tools. Read the error message, slowly, all of it. In this course, the message usually told us exactly what was wrong: partial view not found, pending model changes. Make it work, then make it right, in small steps, committing each one. When you fix a bug, first write the test that would have caught it. For every new endpoint, ask: who else could call this, and what would happen? Leave a comment where the next person would stumble: why a full path, why the user’s id.
+And a few habits. None of them is about a particular tool; all of them will outlive the tools. Read the error message, slowly, all of it. In this book, the message usually told us exactly what was wrong: partial view not found, pending model changes. Make it work, then make it right, in small steps, committing each one. When you fix a bug, first write the test that would have caught it. For every new endpoint, ask: who else could call this, and what would happen? Leave a comment where the next person would stumble: why a full path, why the user’s id.
 
-And be honest about what you haven’t checked. In this course, I told you when something was done by hand, or couldn’t be run. Do the same in your own work: it’s how teams trust each other.
+And be honest about what you haven’t checked. In this book, I told you when something was done by hand, or couldn’t be run. Do the same in your own work: it’s how teams trust each other.
 
 ### Practice the planning: the next request
 
@@ -77,7 +77,7 @@ You’d need something TaskFlow doesn’t have yet: code that runs on a schedule
 | Operations | containers, a cloud platform, monitoring | running apps for real users |
 | Craft | reading other people’s code, code review, design patterns | working well in a team |
 
-Here are five directions you could take next. You don’t need all of them; pick the one that interests you most. More ASP.NET Core: Razor Pages, a simpler page-based model; Blazor, interactive pages written in C#; and ASP.NET Core Identity, the full-featured version of the accounts you built by hand. Databases: a server database like SQL Server or PostgreSQL, and how indexes and query plans make big tables fast. The browser: a front-end framework, and end-to-end tests with Playwright, which drive a real browser, like the screenshots in this course were made. Operations: containers, a cloud platform, and monitoring, so you hear about problems before your users do.
+Here are five directions you could take next. You don’t need all of them; pick the one that interests you most. More ASP.NET Core: Razor Pages, a simpler page-based model; Blazor, interactive pages written in C#; and ASP.NET Core Identity, the full-featured version of the accounts you built by hand. Databases: a server database like SQL Server or PostgreSQL, and how indexes and query plans make big tables fast. The browser: a front-end framework, and end-to-end tests with Playwright, which drive a real browser, like the screenshots in this book were made. Operations: containers, a cloud platform, and monitoring, so you hear about problems before your users do.
 
 And craft: reading other people’s code, giving and receiving code reviews, and the design patterns experienced developers use. This one matters in every direction.
 
@@ -120,7 +120,7 @@ And the second part. Partition key: what a rate limiter counts by. An address, o
 | A team’s tracker | TaskFlow, shared: teams, invitations, permissions per project |
 | A personal tool | a reading list, a habit tracker, a recipe box: deployed, for you and a few friends |
 
-What could you build now, on your own, with what you know? More than you might think. Four examples. A booking system, for a club’s courts or a salon’s appointments: users, a table of bookings, and a rule that two bookings can’t overlap. A small shop’s catalogue: products, categories, an admin area, and an API for a phone app. A team’s tracker: TaskFlow, shared. Teams, invitations, and permissions per project. The ownership rules get more interesting. Or a personal tool, a reading list, a habit tracker, a recipe box, deployed, for you and a few friends. Every one of these uses exactly the pieces of this course.
+What could you build now, on your own, with what you know? More than you might think. Four examples. A booking system, for a club’s courts or a salon’s appointments: users, a table of bookings, and a rule that two bookings can’t overlap. A small shop’s catalogue: products, categories, an admin area, and an API for a phone app. A team’s tracker: TaskFlow, shared. Teams, invitations, and permissions per project. The ownership rules get more interesting. Or a personal tool, a reading list, a habit tracker, a recipe box, deployed, for you and a few friends. Every one of these uses exactly the pieces of this book.
 
 ### A project of your own
 
@@ -143,12 +143,12 @@ And show it: on GitHub, with a short description. A working project you built, d
 - A community
 - Small, regular practice
 
-And finally, how to keep learning once the course is over. The official documentation, at `learn.microsoft.com`, for ASP.NET Core and EF Core. Every chapter’s resources list points into it. It’s long, but it’s accurate, and it’s updated with every version. Error messages, searched exactly, in quotes. Someone has almost always met your error before. Other people’s code: open-source projects on GitHub. Reading good code is how you learn to write it. A community: a local meetup, an online forum. Explaining your problem to someone else often solves it before they answer. And small, regular practice. Half an hour a day on your own project teaches more than a weekend once a month.
+And finally, how to keep learning once the book is over. The official documentation, at `learn.microsoft.com`, for ASP.NET Core and EF Core. Every chapter’s resources list points into it. It’s long, but it’s accurate, and it’s updated with every version. Error messages, searched exactly, in quotes. Someone has almost always met your error before. Other people’s code: open-source projects on GitHub. Reading good code is how you learn to write it. A community: a local meetup, an online forum. Explaining your problem to someone else often solves it before they answer. And small, regular practice. Half an hour a day on your own project teaches more than a weekend once a month.
 
 ### Thank you
 
-> **Thank you for learning with this course.**
+> **Thank you for learning with this book.**
 >
 > Keep building. Keep testing. And when something breaks, read the message slowly, one problem at a time.
 
-Thank you for learning with this course. 30 chapters is a long road, and you’ve walked all of it. Keep building. Keep testing. And when something breaks, and it will, remember what this chapter showed: read the message slowly, investigate one problem at a time, write a test that proves it, and fix it. That’s what developers do every day. You’re one of them now. Good luck.
+Thank you for learning with this book. 30 chapters is a long road, and you’ve walked all of it. Keep building. Keep testing. And when something breaks, and it will, remember what this chapter showed: read the message slowly, investigate one problem at a time, write a test that proves it, and fix it. That’s what developers do every day. You’re one of them now. Good luck.

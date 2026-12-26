@@ -103,13 +103,13 @@ Here’s this chapter’s challenge. It’s a classic, because the rule has exce
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-The solution is in the practice materials.
+The solution is on the [practice page](practice.md).
 
 </details>
 
 ## Independent practice {: data-t="4763" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Practice | What to build |
 |---|---|
@@ -118,7 +118,7 @@ The solution is in the practice materials.
 
 [Write A here and check it](practice.md#shipping){ .btn } [Write B here and check it](practice.md#calculator){ .btn }
 
-And two independent exercises, described fully in the practice materials. Practice A is a shipping cost calculator. The parcel weight must be validated. The destination, Portugal, Europe, or the rest of the world, chooses the base price with a switch expression. And parcels over two kilos pay extra for every kilo above two. Practice B is a simple calculator. Two numbers, and an operator: plus, minus, times, or divide. Use a switch to choose the calculation. Refuse to divide by zero, and handle an operator you don’t recognise. Both are perfect for practising guard clauses.
+And two independent exercises, described fully on the [practice page](practice.md). Practice A is a shipping cost calculator. The parcel weight must be validated. The destination, Portugal, Europe, or the rest of the world, chooses the base price with a switch expression. And parcels over two kilos pay extra for every kilo above two. Practice B is a simple calculator. Two numbers, and an operator: plus, minus, times, or divide. Use a switch to choose the calculation. Refuse to divide by zero, and handle an operator you don’t recognise. Both are perfect for practising guard clauses.
 
 ## Common mistakes {: data-t="4814" }
 

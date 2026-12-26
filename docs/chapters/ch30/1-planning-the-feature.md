@@ -27,9 +27,9 @@ And on her task list, see her progress at a glance: two of four steps done. It s
 6. **Case study, tests:** what they found.
 7. **Git and review:** branch, commits, merge.
 8. **Deploying the upgrade:** backup, migrate, roll back.
-9. **Where next:** after this course.
+9. **Where next:** after this book.
 
-Here’s the plan. First, a look back at TaskFlow: how it grew over the course, and how its parts fit together. Then planning: what exactly are we building, and how will we know it’s done? The data: a new table, and a migration. The logic, with a test written first, and a repository that only ever shows you your own data. The pages, for people, and the API, for programs. The case study: the integration tests, and the three real problems they found. Git: the branch, the commits, a review, and the merge. Deploying the upgrade to a server that already has users and data. And finally, where to go after this course.
+Here’s the plan. First, a look back at TaskFlow: how it grew over the book, and how its parts fit together. Then planning: what exactly are we building, and how will we know it’s done? The data: a new table, and a migration. The logic, with a test written first, and a repository that only ever shows you your own data. The pages, for people, and the API, for programs. The case study: the integration tests, and the three real problems they found. Git: the branch, the commits, a review, and the merge. Deploying the upgrade to a server that already has users and data. And finally, where to go after this book.
 
 ### How to get the most from this chapter
 

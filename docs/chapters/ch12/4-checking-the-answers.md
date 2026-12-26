@@ -46,7 +46,7 @@ It can’t check that the address really exists. 12 guests, when the maximum is 
 | `pattern` | text, tel, email, password | Must match a regular expression |
 | `type="email"` / `"url"` | input | Must look like an email address / a web address |
 
-Here are the validation attributes, in one place, for reference. They’re also in your materials. Required, on almost every control. On a checkbox, it means the box must be ticked. Minlength and maxlength, for text. Min and max, for numbers, dates, and times. Step, for the allowed steps between values. You’ll use it in a practice exercise. Pattern, for a regular expression. And the email and url input types, which check the basic shape of an email address, or a web address. Combine them freely: an input can be required, have a maximum length, and a pattern, all at once.
+Here are the validation attributes, in one place, for reference. Required, on almost every control. On a checkbox, it means the box must be ticked. Minlength and maxlength, for text. Min and max, for numbers, dates, and times. Step, for the allowed steps between values. You’ll use it in a practice exercise. Pattern, for a regular expression. And the email and url input types, which check the basic shape of an email address, or a web address. Combine them freely: an input can be required, have a maximum length, and a pattern, all at once.
 
 ### With valid values, the form is sent
 
@@ -153,6 +153,6 @@ To make the point completely clear, here are four ways around browser validation
 
 {{picture 12-055-0 | What if someone types HTML? A screenshot of the page in the browser. The text of the lesson describes it.}}
 
-One more security preview. What if someone types HTML tags into a form? I sent the message: less-than b, Hello, and less-than i, there, with closing tags. Here’s FormEcho’s page, for real. The tags are shown as text, not as bold and italic. That’s because FormEcho encodes everything it puts in a page, turning each less-than sign into ampersand l t, as you learned in Chapter 11. If it didn’t, someone could put a script into a page that other people see.
+One more security preview. What if someone types HTML tags into a form? I sent the message: `<b>Hello</b> <i>there</i>`. Here’s FormEcho’s page, for real. The tags are shown as text, not as bold and italic. That’s because FormEcho encodes everything it puts in a page, turning each less-than sign into ampersand l t, as you learned in Chapter 11. If it didn’t, someone could put a script into a page that other people see.
 
 That attack is called cross-site scripting, and it’s one of the most common on the web. ASP.NET Core encodes output for you automatically, and Chapter 27 covers it in detail.

@@ -37,7 +37,7 @@ There’s a simple fix. This page has two boxes with the same width, padding, an
 
 {{picture 13-035-0 | box-sizing, measured. content-box: 300 + 2x20 + 2x5 = 350px wide; border-box: exactly 300px wide}}
 
-The real screenshot, and the browser’s real measurements: the content box is 350 pixels wide, and the border box exactly 300. The padding was squeezed inside. Border box is so much easier that most professional stylesheets start with a rule like star, open brace, box sizing border box. The star is the universal selector: it matches every element. The case study’s stylesheet starts exactly like that, and so will TaskFlow’s.
+The real screenshot, and the browser’s real measurements: the content box is 350 pixels wide, and the border box exactly 300. The padding was squeezed inside. Border box is so much easier that most professional stylesheets start with a rule like `* { box-sizing: border-box; }`. The star is the universal selector: it matches every element. The case study’s stylesheet starts exactly like that, and so will TaskFlow’s.
 
 ### Writing padding and margin
 

@@ -136,7 +136,7 @@ $ Menu__1="Hot chocolate" dotnet run
 Tea, Hot chocolate, Cake
 ```
 
-Normally: tea, coffee, cake. Then with an environment variable, Menu, two underscores, one. Inside configuration, a list is stored as keys numbered from zero: Menu colon zero, Menu colon one, and so on. So Menu colon one is coffee, and the variable replaced just that item: tea, hot chocolate, cake. The other items still came from the file.
+Normally: tea, coffee, cake. Then with an environment variable, Menu, two underscores, one. Inside configuration, a list is stored as keys numbered from zero: `Menu:0`, `Menu:1`, and so on. So `Menu:1` is coffee, and the variable replaced just that item: tea, hot chocolate, cake. The other items still came from the file.
 
 ### A typo in a key
 
@@ -178,7 +178,7 @@ $ dotnet user-secrets set "Cafe:ApiKey" "demo-1234-not-a-real-key"
 Successfully saved Cafe:ApiKey to the secret store.
 ```
 
-Two commands, in the project folder. First, dotnet user secrets init. It adds an id to the project file, a random GUID, which names this project’s secrets. Then, dotnet user secrets set, the key, and the value. The value went into a file called `secrets.json`, in a folder named after that id: on Windows, under your app data folder, and on Mac and Linux, under a hidden folder in your home directory called `.microsoft`. My value says demo, not a real key, on purpose. Never show a real key in a video, a screenshot, or a chat message.
+Two commands, in the project folder. First, dotnet user secrets init. It adds an id to the project file, a random GUID, which names this project’s secrets. Then, dotnet user secrets set, the key, and the value. The value went into a file called `secrets.json`, in a folder named after that id: on Windows, under your app data folder, and on Mac and Linux, under a hidden folder in your home directory called `.microsoft`. My value says demo, not a real key, on purpose. Never show a real key in a book, a screenshot, or a chat message.
 
 ### Development reads it; Production doesn’t
 
@@ -189,7 +189,7 @@ ApiKey is set: demo…
 ApiKey is not set
 ```
 
-`ArchLab`’s `/secret` endpoint says whether the key is set, showing only its first four characters. Even in a demo, an app should never print a whole secret. In Development: `ApiKey` is set, demo, then an ellipsis. In Production: `ApiKey` is not set. User secrets are a development tool only. Because the secret isn’t in the project, someone who downloads this course’s code won’t have it: they need to run the set command themselves. That’s not a bug. It’s exactly the point.
+`ArchLab`’s `/secret` endpoint says whether the key is set, showing only its first four characters. Even in a demo, an app should never print a whole secret. In Development: `ApiKey` is set, demo, then an ellipsis. In Production: `ApiKey` is not set. User secrets are a development tool only. Because the secret isn’t in the project, someone who downloads this book’s code won’t have it: they need to run the set command themselves. That’s not a bug. It’s exactly the point.
 
 ## The options pattern {: data-t="4367" }
 

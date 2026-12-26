@@ -36,7 +36,7 @@ The key terms, one sentence each. Unit test: checks one small piece on its own. 
 
 Here’s how it all fits together, in a normal working day. Pull the latest main, and create a branch for your task. Write a test for what you’re about to build, and see it fail. Write the code until it’s green, then tidy up. Run all the tests, not just yours: your change might break something elsewhere. Commit in small steps, with clear messages, and push. And open a pull request, where CI and a colleague check it, before it’s merged. That’s the professional workflow, in six steps.
 
-### This chapter’s materials
+### This chapter’s code
 
 | File or folder | What’s inside |
 | --- | --- |
@@ -44,10 +44,8 @@ Here’s how it all fits together, in a normal working day. Pull the latest main
 | code/.gitignore | the .NET template + *.db lines |
 | code/.github/workflows/ci.yml | the CI workflow |
 | code/Solutions | solutions A and B |
-| exercises.md | guided exercises + the debugger walk-through |
-| quiz.md, solutions.md, resources.md | quiz, worked solutions, links |
 
-The materials. The app, the 30 tests, and the solution file. The gitignore, with the database lines. The CI workflow, ready for GitHub. The solutions. The exercises, including the debugger walk-through I couldn’t record. And the quiz, the worked solutions, and links, including the free Pro Git book, the best way to go further with Git.
+You find all this in the `code/28` folder of the [book’s code](https://github.com/guysnove/dotnet-book/tree/main/code/28). The app, the 30 tests, and the solution file. The gitignore, with the database lines. The CI workflow, ready for GitHub. And the solutions. The exercises are on the [practice page](practice.md), with the debugger walk-through. The free Pro Git book is the best way to go further with Git.
 
 ### What you learned in this chapter
 

@@ -54,7 +54,7 @@ You visit a page that doesn’t exist: 404 not found. You create a new task and 
 
 ### Exercise 3: put the journey in order
 
-Exercise three. These five steps have been shuffled: drawing the page, sending get slash, connecting, the DNS lookup, and the server sending its response. Put them in the right order.
+Exercise three. These five steps have been shuffled: drawing the page, sending `GET /`, connecting, the DNS lookup, and the server sending its response. Put them in the right order.
 
 {{ask ch2-order}}
 
@@ -115,9 +115,9 @@ A certificate warning means the TLS handshake found a problem with the server’
 2. **DNS lookup:** in a terminal, run `nslookup example.com`. It works on Windows, macOS and Linux.
 3. **URL hunt:** copy five URLs from sites you use. Label the scheme, host, path and query string of each.
 
-Now some practice to do on your own. One. Open a news website with the developer tools open on the Network tab. Count how many requests it makes. Find at least one 200 response, and one in the three hundreds, such as 304 which means not modified: your browser already has a fresh copy. Two. Do a DNS lookup yourself. Open a terminal and type nslookup `example.com`. This works on Windows, mac OS, and Linux, and shows the IP addresses behind the name. Three. Collect five URLs from websites you use, and label the scheme, host, path, and query string of each.
+Now some practice to do on your own. One. Open a news website with the developer tools open on the Network tab. Count how many requests it makes. Find at least one 200 response, and one in the three hundreds, such as 304 which means not modified: your browser already has a fresh copy. Two. Do a DNS lookup yourself. Open a terminal and type nslookup `example.com`. This works on Windows, macOS, and Linux, and shows the IP addresses behind the name. Three. Collect five URLs from websites you use, and label the scheme, host, path, and query string of each.
 
-Look for search pages, which usually have interesting query strings. You’ll find step-by-step instructions and model answers in the practice materials for this chapter.
+Look for search pages, which usually have interesting query strings. You’ll find step-by-step instructions and model answers on the [practice page](practice.md) for this chapter.
 
 ## Case study {: data-t="3745" }
 
@@ -164,4 +164,4 @@ When you send a friend a link to localhost, it points at their computer, not you
 
 Here are this chapter’s new words in one place. You may want to copy them into your notes. Client and server: the one who asks, and the one who answers. IP address and port: which computer, and which program on it. DNS: the system that turns domain names into IP addresses. URL: scheme, host, port, path, query string, and fragment. HTTP request and response. A request has a method, path, headers, and body. A response has a status, headers, and body. Status code: three digits. Two hundreds mean success, four hundreds mean a problem with the request, and five hundreds mean a problem on the server. HTTPS and TLS: HTTP inside an encrypted, verified connection.
 
-And a cookie: a small token that the browser sends back to the same website with every request. That’s a lot of new vocabulary, and you’ll use every word of it repeatedly in this course.
+And a cookie: a small token that the browser sends back to the same website with every request. That’s a lot of new vocabulary, and you’ll use every word of it repeatedly in this book.

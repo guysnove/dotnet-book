@@ -63,7 +63,7 @@ And the submit listener sends the new task with fetch and POST, like SendOrder i
 
 The real page, after the browser added book the plumber. There are 6 tasks: the four starting tasks, order new cups, which curl had added, and the new one. The page and curl both talked to the same server, so they see the same data. After a reload, the list still had 6 tasks, because they’re on the server now, not in one browser. Any browser, on any device, that opens this address sees the same list.
 
-But this case study also shows the limits, honestly. The tasks are kept in a list in the server’s memory, so when the app stops, everything added is lost. There’s no checking off, no editing, no users, and anyone can add tasks. Fixing each of those is the rest of this course: MVC pages next chapter, forms and validation, a real database in Chapters 22 to 24, and logins in Chapter 25.
+But this case study also shows the limits, honestly. The tasks are kept in a list in the server’s memory, so when the app stops, everything added is lost. There’s no checking off, no editing, no users, and anyone can add tasks. Fixing each of those is the rest of this book: MVC pages next chapter, forms and validation, a real database in Chapters 22 to 24, and logins in Chapter 25.
 
 ### Stop the server, and the new tasks are gone
 
@@ -79,7 +79,7 @@ To prove that limit, rather than just claim it, I tested it. First run: add a ta
 
 ## Independent practice {: data-t="4565" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 - **A, greetings and prices:** `GET /greet?name=…` (with a default), and `GET /cents/{euros:decimal}`, which refuses negative prices.
 - **B, a tiny cake API:** `GET /api/cakes` returns an array. `GET /api/cakes/{index:int}` returns one cake, or 404 with a helpful message.

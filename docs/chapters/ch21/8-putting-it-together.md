@@ -126,7 +126,7 @@ When you release a new version, the platform asks the old one to stop. The stopp
 >
 > Then: change a log level with an environment variable, and stop the app with Ctrl+C to see the service stop.
 
-Guided exercise four. In TaskFlow, ask for `ILogger` of tasks controller, and log the three events: a missing task, as a warning; a task created; and a task marked done. Use templates with named placeholders, never dollar signs. Add the two health check lines, and visit `/health`. Then, in Arch Lab or your own empty project, write a background service that logs a message every five seconds, register it, and watch it in the console. Press control C, and check that its last message appears.
+Guided exercise four. In TaskFlow, ask for `ILogger` of tasks controller, and log the three events: a missing task, as a warning; a task created; and a task marked done. Use templates with named placeholders, never dollar signs. Add the two health check lines, and visit `/health`. Then, in Arch Lab or your own empty project, write a background service that logs a message every five seconds, register it, and watch it in the console. Press Ctrl + C, and check that its last message appears.
 
 Finally, start TaskFlow with the variable `Logging__LogLevel__TaskFlow`, set to Warning, and confirm that the information messages disappear, while the warning stays.
 

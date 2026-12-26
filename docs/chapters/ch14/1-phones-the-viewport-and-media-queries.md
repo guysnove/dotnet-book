@@ -54,7 +54,7 @@ Here’s the plan. First, the viewport line. Then media queries, which change th
 
 Here’s the line that made the difference. This is the page that looked right on the phone. Line 5: a meta element, in the head, with `name="viewport"`. The viewport is the area of the screen where the page is drawn. The content attribute gives two settings, separated by a comma. `width=device` width means: make the page as wide as the device’s screen, in CSS pixels. On our phone, that’s 390. And `initial-scale=1` means: start at normal size, with no zooming in or out. Without this line, phone browsers assume the page was designed for a desktop screen. They draw it about 980 pixels wide, which is what Chromium did here, and shrink it down.
 
-That made sense for old websites, before phones existed. For a page you write today, it’s always wrong. So here’s a simple rule: put this exact line in the head of every page you write, right after the meta charset line. You’ll find it in every page of this chapter. And when you create ASP.NET Core projects later in the course, you’ll find this same line already in the shared layout that all their pages use.
+That made sense for old websites, before phones existed. For a page you write today, it’s always wrong. So here’s a simple rule: put this exact line in the head of every page you write, right after the meta charset line. You’ll find it in every page of this chapter. And when you create ASP.NET Core projects later in the book, you’ll find this same line already in the shared layout that all their pages use.
 
 ### CSS pixels are not screen dots
 

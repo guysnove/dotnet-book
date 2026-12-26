@@ -13,7 +13,7 @@ lesson: 1
 
 Let’s start with something you have probably done. You open a food delivery app on your phone, choose a meal, and tap the button that says Order. It feels like one simple tap. But in the next second or so, a surprising amount of work happens. First, your phone notices your finger and works out which button you pressed. Then it packages up your order: what you chose, where you live, and how you want to pay.
 
-It sends that package across the internet, to a computer that belongs to the delivery company. That computer might be in a building hundreds of miles away. That distant computer checks that the restaurant is open, checks the prices, and charges your card. It tells the restaurant, so the order appears on a screen in their kitchen. And finally, it sends a message back to your phone, which shows you: order confirmed. Every single one of those steps is a computer following instructions that a person wrote. By the end of this course, you will be able to write instructions like these yourself. In fact, you will build an application that works in a very similar way.
+It sends that package across the internet, to a computer that belongs to the delivery company. That computer might be in a building hundreds of miles away. That distant computer checks that the restaurant is open, checks the prices, and charges your card. It tells the restaurant, so the order appears on a screen in their kitchen. And finally, it sends a message back to your phone, which shows you: order confirmed. Every single one of those steps is a computer following instructions that a person wrote. By the end of this book, you will be able to write instructions like these yourself. In fact, you will build an application that works in a very similar way.
 
 ## What is a computer? {: data-t="345" }
 
@@ -36,7 +36,7 @@ So, what exactly is a computer? You might think of a laptop or a desktop machine
 
 With that definition in mind, look around. Computers are everywhere. Laptops and desktop computers are the obvious ones. Your smartphone is a computer too. In fact, a modern phone is more powerful than the computers that guided astronauts to the Moon. A smartwatch is a computer. It takes in information from its sensors, like your heartbeat and your movement, and shows you a result. A modern car contains dozens of small computers. They control the engine, the brakes, and the screen on the dashboard. Even a washing machine has a small computer inside, following a program for each wash cycle. That is why the cycles are literally called programs.
 
-And then there are servers. A server is a computer whose job is to serve information to other computers. When you visit a website, a server somewhere sends it to you. Servers will be very important in this course, because web applications run on them.
+And then there are servers. A server is a computer whose job is to serve information to other computers. When you visit a website, a server somewhere sends it to you. Servers will be very important in this book, because web applications run on them.
 
 ### Input > Process > Output
 
@@ -149,6 +149,6 @@ The same piano can play thousands of different songs, just by changing the sheet
 | System software | runs the computer itself | the operating system: Windows, macOS, Linux, Android, iOS |
 | Application software | helps you do a task | a browser, a word processor, a game, a banking app |
 
-In this course, you will write application software.
+In this book, you will write application software.
 
-Software comes in two big families. System software runs the computer itself. The most important example is the operating system, like Windows, mac OS, Linux, Android, or iOS. We will look at operating systems closely in a few minutes. Application software, often just called apps, helps you do a particular task. A web browser, a word processor, a game, and a banking app are all applications. In this course, you will be writing application software. Specifically, web applications: programs that people use through a web browser.
+Software comes in two big families. System software runs the computer itself. The most important example is the operating system, like Windows, macOS, Linux, Android, or iOS. We will look at operating systems closely in a few minutes. Application software, often just called apps, helps you do a particular task. A web browser, a word processor, a game, and a banking app are all applications. In this book, you will be writing application software. Specifically, web applications: programs that people use through a web browser.

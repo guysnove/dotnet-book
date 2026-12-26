@@ -107,7 +107,7 @@ If you’d written dollar sign, Order, curly brackets, `OrderId`, the template w
 
 {{code 21/MoreLab/Program.cs 47-58}}
 
-One more logging skill: recording an exception you’ve caught. `MoreLab`’s `/fail` endpoint tries to turn the text 12, spelled out, into a number, which throws a format exception. Line 55: log error, with the exception as the first argument, then the template, then the value. Passing the exception itself, rather than just its message, keeps its type and its stack trace in the log, which is what you’ll need when investigating.
+One more logging skill: recording an exception you’ve caught. `MoreLab`’s `/fail` endpoint tries to turn the text `twelve` into a number, which throws a format exception. Line 55: log error, with the exception as the first argument, then the template, then the value. Passing the exception itself, rather than just its message, keeps its type and its stack trace in the log, which is what you’ll need when investigating.
 
 ### What it wrote
 

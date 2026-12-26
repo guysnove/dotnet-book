@@ -24,7 +24,7 @@ Here, the server builds the whole page in C#, with the tasks already inside the 
 | JavaScript builds the list in the page | The browser receives a finished page |
 | Without JavaScript: an empty list | Works even with JavaScript turned off |
 
-Let’s compare the two approaches, because both are common, and you’ll use both in this course. On the left, Chapter 16’s way. The server sends a fixed HTML file. JavaScript, running in the browser, fetches the data as JSON, and builds the list. If JavaScript fails, or is turned off, the visitor sees an empty list. On the right, this chapter’s way, called server-side rendering. The browser asks for `/Tasks`. C# code on the server gets the data, and a view, which is a template of HTML, fills it in.
+Let’s compare the two approaches, because both are common, and you’ll use both in this book. On the left, Chapter 16’s way. The server sends a fixed HTML file. JavaScript, running in the browser, fetches the data as JSON, and builds the list. If JavaScript fails, or is turned off, the visitor sees an empty list. On the right, this chapter’s way, called server-side rendering. The browser asks for `/Tasks`. C# code on the server gets the data, and a view, which is a template of HTML, fills it in.
 
 The browser receives a finished page, ready to display. Search engines can read it, and it works even without JavaScript. Neither way is always better. Server-built pages are simpler to write, and they’re a great place to start. Data sent as JSON is what you’ll use for web APIs, in Chapter 26, and for pages that update without reloading. Many real applications mix both.
 
@@ -168,7 +168,7 @@ warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
 
 Now let’s run it. Change into the TaskFlow folder, with cd TaskFlow, and type dotnet run. Here’s the real console output. Now listening on: HTTP, localhost, colon 5135. The template picked this port at random when it created the project, so your number will almost certainly be different. Always read this line, and use your own number. Application started. Hosting environment: Development. And the content root path: the project’s folder. I’ve shortened the start of that path.
 
-The folder is called `TaskFlow_0_Template`, because I kept an untouched copy of the fresh project, so that you can compare it with the finished TaskFlow. It’s in this chapter’s code folder. And then a warning, in yellow on most terminals: failed to determine the HTTPS port for redirect. This comes from the HTTPS redirection line in `Program.cs`. Dotnet run used the HTTP launch profile, which only has an HTTP address. So the middleware has nowhere to redirect to.
+The folder is called `TaskFlow_0_Template`, because I kept an untouched copy of the fresh project, so that you can compare it with the finished TaskFlow. It’s in this chapter’s code folder. And then a warning, in yellow on most terminals: failed to determine the HTTPS port for redirect. This comes from the HTTPS redirection line in `Program.cs`. `dotnet run` used the HTTP launch profile, which only has an HTTP address. So the middleware has nowhere to redirect to.
 
 It logs this warning once, and lets the request continue on HTTP. For learning on your own computer, this warning is harmless, and you can ignore it. If you’d like it to go away, run with the HTTPS profile, with dotnet run `--launch` profile HTTPS, as you saw in Chapter 16. In this chapter, I’ll keep using plain HTTP, because it makes the requests easier to read.
 
@@ -193,7 +193,7 @@ The view describes only the middle of the page. Everything around it comes from 
 3. **Restart:** did you change a `.cs` or `.cshtml` file? Press Ctrl+C, then `dotnet run` again.
 4. **“Address already in use”?** Another copy is still running. Stop it first.
 
-A quick reminder of the routine you’ll repeat many times in this chapter, because it trips up almost every beginner. Dotnet run builds the project, which compiles your C# and your views, and then starts it. Control and C, in the same terminal, stops it. The console says: application is shutting down. After changing a C# file, or a view, stop the app, and run it again. A running app doesn’t notice your changes. I tested this for views too, and you’ll see the real result in the debugging section.
+A quick reminder of the routine you’ll repeat many times in this chapter, because it trips up almost every beginner. `dotnet run` builds the project, which compiles your C# and your views, and then starts it. Control and C, in the same terminal, stops it. The console says: application is shutting down. After changing a C# file, or a view, stop the app, and run it again. A running app doesn’t notice your changes. I tested this for views too, and you’ll see the real result in the debugging section.
 
 And if dotnet run says the address is already in use, an earlier copy is still running, maybe in another terminal window. Stop that one first.
 

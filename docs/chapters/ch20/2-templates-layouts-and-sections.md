@@ -25,7 +25,7 @@ The partial, in `Views/Shared`. Line 1: `@model` string, the badge’s text. Lin
 
 {{code 20/UiLab/Views/Lab/Badges.cshtml 1-7}}
 
-And the page that uses it three times. Line 4: the badge New, with no view data, so it gets the default grey. Lines 5 and 6: Vegan and Sold out, each with a new `ViewDataDictionary`, made from the page’s own view data, with one extra entry: the colour, success or danger. Copying the page’s view data first means the partial still sees everything else, like the title. The model, at, opening bracket, quotes, is just how you pass a plain piece of text as a model.
+And the page that uses it three times. Line 4: the badge New, with no view data, so it gets the default grey. Lines 5 and 6: Vegan and Sold out, each with a new `ViewDataDictionary`, made from the page’s own view data, with one extra entry: the colour, success or danger. Copying the page’s view data first means the partial still sees everything else, like the title. The model, written `@("…")`, is just how you pass a plain piece of text as a model.
 
 ### Three badges from one partial
 
@@ -86,7 +86,7 @@ Here’s the result in Chromium. Lemon tart, three euros 75, Saturday seven Nove
 <td><time datetime="2026-11-06">Friday 6 November</time>
 ```
 
-And the HTML: span class price, and time with `datetime="2026-11-07"`. The day names are in English because this app runs with the default culture settings. Showing dates in your visitor’s own language is called localisation, and it’s outside this course. Display templates are found the same way as partials: first in the current controller’s folder, Views `/Lab/Display` Templates, then in `Views/Shared` `/Display` Templates. Change the template, and every date shown with `DisplayFor` changes with it.
+And the HTML: span class price, and time with `datetime="2026-11-07"`. The day names are in English because this app runs with the default culture settings. Showing dates in your visitor’s own language is called localisation, and it’s outside this book. Display templates are found the same way as partials: first in the current controller’s folder, Views `/Lab/Display` Templates, then in `Views/Shared` `/Display` Templates. Change the template, and every date shown with `DisplayFor` changes with it.
 
 ### Display template or tag helper, for formatting?
 

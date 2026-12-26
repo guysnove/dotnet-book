@@ -7,7 +7,7 @@ chapter: 28
 Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 In this chapter you write tests, and the page checks your tests. It runs them with the right code, and with copies that have a mistake. Good tests accept the first, and refuse the others. Each box has a tiny copy of xUnit. `Tests.Run()` works like `dotnet test`. Git, the debugger and the integration tests still need your own computer.
 
@@ -47,7 +47,7 @@ All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114 and 
 3. Test Explorer / Testing view → right-click the Ben test → **Debug**. Execution pauses at the breakpoint.
 4. Step over (F10) the `FindAsync` line; in **Locals**, `task` is not null for Ben's request.
 5. Debug again and step into (F11) `FindAsync`: the query is built without `MyTasks()`. Undo the change.
-(Not recorded in the lessons: the debugger is an interactive window.)
+(The lessons don’t show this part, because the debugger is an interactive window.)
 
 ## Independent exercises
 - **A.** Unit tests for `TaskDto.From`: copies the project name; no project → null name; `TaskDto` has no `UserId` property.

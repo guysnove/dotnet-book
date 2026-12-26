@@ -106,7 +106,7 @@ In Chapter 28, you’ll write automated tests that request TaskFlow’s pages an
 
 ## Independent practice {: data-t="4282" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 - **A: a count per priority.** A view component with a parameter: `<vc:task-count priority="High">` shows “2 High”. Use it three times above the list.
 - **B: `<due-date>`.** A tag helper that writes a `<time>` element: “today”, “tomorrow”, a short date, or “—” when there’s no date.

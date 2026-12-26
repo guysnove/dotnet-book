@@ -7,7 +7,7 @@ chapter: 29
 Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 A web page can’t run a server, a proxy or Linux commands. So here you write the rules behind them: which address to believe, which backups to delete, which settings are missing. The health page has a tiny copy of ASP.NET Core. Publishing, the proxy and the real backup still need your own computer.
 
@@ -47,9 +47,9 @@ Solutions: `code/Solutions/TaskFlowPractice` (Program.cs) and `code/Solutions/ba
 
 {{exercise old-backups}}
 
-## Not run in the lessons (read and try on your own machine)
+## Not run for this book (read and try on your own machine)
 `code/Deploy/Dockerfile` (+ `code/.dockerignore`), `code/Deploy/taskflow.service`, `code/Deploy/nginx-taskflow.conf`.
-The recording environment could not download Microsoft's container images:
+The computer used for this book could not download Microsoft's container images:
 ```
 Error response from daemon: failed to resolve reference "mcr.microsoft.com/dotnet/aspnet:10.0": failed to do request: Head "https://mcr.microsoft.com/v2/dotnet/aspnet/manifests/10.0": Forbidden
 ```

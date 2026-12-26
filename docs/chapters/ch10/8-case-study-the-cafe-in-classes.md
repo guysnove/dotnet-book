@@ -116,7 +116,7 @@ Step, which is step into, takes us inside AddMore, in `OrderLine.cs`, line 15. Q
 
 Here’s the till’s test plan, with real results from both versions. Notice how a written plan makes a bug obvious. Merging two coffee requests: the working till gives three coffees. The buggy one gives one. A muffin is refused by both: the bug doesn’t affect the menu. The total: 10.35, versus 5.95. And zero teas are refused by both. So the plan narrows the bug down too: only the merge test fails, which points straight at the code that merges lines.
 
-In Chapter 9 you ran a test plan like this by hand. Later in the course, you’ll turn plans like this into automated tests that run in seconds.
+In Chapter 9 you ran a test plan like this by hand. Later in the book, you’ll turn plans like this into automated tests that run in seconds.
 
 ### Extending the till: IDiscount.cs
 
@@ -155,7 +155,7 @@ The real output. Order one has no discount, and looks exactly as before: 10.35. 
 
 No design is ever finished. Professional teams regularly review their code and ask: what could still be better? Here’s a short design review of our till. Order numbers. `Program.cs` picks them, so two orders could get the same number. The till should assign the next number itself, perhaps with a static counter, like the Ticket class. Receipt formatting. Order both calculates totals and formats text. If you later need a receipt as a web page, you’d want the formatting in a separate class, so Order only deals with the business rules. Price changes. Each line refers to the `MenuItem` record. Because records can’t change, a new price would be a new record, so old orders keep their old price.
 
-That’s a good property of our design, and it’s worth knowing it’s there on purpose. And saving. Everything disappears when the program ends. That needs files or a database, which you’ll learn later in the course, for TaskFlow. Reviewing like this isn’t criticism. It’s how you decide what to improve next.
+That’s a good property of our design, and it’s worth knowing it’s there on purpose. And saving. Everything disappears when the program ends. That needs files or a database, which you’ll learn later in the book, for TaskFlow. Reviewing like this isn’t criticism. It’s how you decide what to improve next.
 
 {{ask ch10-bug}}
 
@@ -187,7 +187,7 @@ This chapter’s challenge: a small library system, with two classes working tog
 
 The next screen shows what a working solution prints.
 
-Here’s the real output of the solution in your practice materials. Ana borrows Refactoring. Ben can’t, because Ana has it. Design Patterns isn’t in the library. Ana returns it, and then Ben borrows it. And the list at the end, sorted, shows who has what. If yours behaves the same way, well done. Then compare your code with the solution: there’s more than one good design, and comparing is how you learn new ideas.
+Here’s the real output of the solution on the [practice page](practice.md). Ana borrows Refactoring. Ben can’t, because Ana has it. Design Patterns isn’t in the library. Ana returns it, and then Ben borrows it. And the list at the end, sorted, shows who has what. If yours behaves the same way, well done. Then compare your code with the solution: there’s more than one good design, and comparing is how you learn new ideas.
 
 {{picture 10-172-0 | Challenge: what a solution prints. Terminal. $ dotnet run; Ana borrowed "Refactoring".; "Refactoring" is already borrowed by Ana.; Sorry, we don't have "Design Patterns".; Ana returned "Refactoring".; Ben borrowed "Refactoring".; clean Code available; Refactoring borrowed by Ben; The Pragmatic Programmer available}}
 
@@ -227,14 +227,14 @@ And look: BorrowedBy is an empty string, two quote marks with nothing between. N
 
 ## Independent practice {: data-t="7590" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Practice | What to build |
 | --- | --- |
 | **A: Shapes** | An IShape interface with Name and `Area()`. Implement Rectangle and Circle, put them in one `List<IShape>`, and print each area and the total. |
 | **B: Student scores** | A Student class that owns a private list of scores: AddScore refuses anything outside 0–100; Average and Best are calculated, and work with no scores. |
 
-And two independent exercises, described fully in the practice materials, with solutions. Practice A: shapes. Write an interface called IShape, with a Name and an Area method. Implement it in a Rectangle class and a Circle class. Put several shapes in one list, and print each one’s area and the total. A rectangle whose sides are equal could call itself a square. Practice B: student scores. A Student class owns a private list of scores. AddScore refuses anything outside zero to a hundred. Average and Best are calculated properties. And think about the edge case: what should they return for a student with no scores yet? Without care, that crashes.
+And two independent exercises, described fully on the [practice page](practice.md), with solutions. Practice A: shapes. Write an interface called IShape, with a Name and an Area method. Implement it in a Rectangle class and a Circle class. Put several shapes in one list, and print each one’s area and the total. A rectangle whose sides are equal could call itself a square. Practice B: student scores. A Student class owns a private list of scores. AddScore refuses anything outside zero to a hundred. Average and Best are calculated properties. And think about the edge case: what should they return for a student with no scores yet? Without care, that crashes.
 
 [Write A here and check it](practice.md#shapes){ .btn } [Write B here and check it](practice.md#student){ .btn }
 

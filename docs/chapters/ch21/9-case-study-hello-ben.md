@@ -121,7 +121,7 @@ So TaskFlow is fine today. But notice: in Chapter 25, when TaskFlow gets users, 
 
 ## Independent practice {: data-t="7179" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 - **A: a limit on open tasks.** Add MaxOpenTasks (1–100, default 10) to TaskFlowOptions. Refuse to add a task when that many are unfinished, with a clear message.
 - **B: your own health check.** `OverdueHealthCheck : IHealthCheck`. Healthy with no overdue tasks, Degraded otherwise, with a description.

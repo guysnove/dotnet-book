@@ -88,7 +88,7 @@ Here’s the real result. The HTML says good day, but the page shows: Good morni
 
 {{picture 15-085-0 | Without defer: the script runs too early. Real output: the browser's console, for TooEarly/index.html; $ # the same script, in the head, without defer; The script is running; Uncaught TypeError: Cannot set properties of null (setting ''textContent'); $ # the paragraph still says; Good day!}}
 
-Now the same script, in the same place in the head, but without the word defer. Here’s what the console really showed: the first message, the script is running. Then an error: cannot set properties of null, setting text content. And the paragraph still said: good day. What happened? Without defer, the browser runs the script the moment it reaches the script element, in the head, before it has read the body. So query selector looked for hash greeting, found nothing, and returned null.
+Now the same script, in the same place in the head, but without the word defer. Here’s what the console really showed: the first message, the script is running. Then an error: cannot set properties of null, setting text content. And the paragraph still said: good day. What happened? Without defer, the browser runs the script the moment it reaches the script element, in the head, before it has read the body. So query selector looked for `#greeting`, found nothing, and returned null.
 
 And you can’t set the text of null. This is one of the most common JavaScript mistakes of all. The fix is to add defer, or to put the script element at the very end of the body. Defer is the modern choice. And notice the error message: null, setting text content. Whenever you see null near query selector, check two things: does the element exist yet, and is the selector spelled correctly?
 

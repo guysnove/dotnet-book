@@ -13,7 +13,7 @@ lesson: 7
 >
 > Accounts, password rules, lockout, email confirmation, password reset, two-factor sign-in, external logins.
 
-Everything in this chapter was written by hand, so you understand each piece. Microsoft also provides a complete system, called ASP.NET Core Identity. The quickest way to see it: create a project from the template with accounts built in. Dotnet new mvc, `--auth`, Individual. That’s Identity Demo. It includes registration, sign-in, password rules, lockout, email confirmation, password reset, two-factor sign-in, and sign-in with external accounts like Google, all ready-made. Let’s look at it running.
+Everything in this chapter was written by hand, so you understand each piece. Microsoft also provides a complete system, called ASP.NET Core Identity. The quickest way to see it: create a project from the template with accounts built in. `dotnet new mvc --auth Individual`. That’s Identity Demo. It includes registration, sign-in, password rules, lockout, email confirmation, password reset, two-factor sign-in, and sign-in with external accounts like Google, all ready-made. Let’s look at it running.
 
 ### Identity’s register page
 
@@ -110,7 +110,7 @@ Guided exercise six: create and try the Identity template yourself, to compare w
 | Two-factor, Google sign-in | no | yes |
 | Understanding it | every line is yours | a large library to learn |
 
-So which should you use? Here’s an honest comparison. Password hashing: the same code. Lockout: both, Identity’s configurable. Email confirmation and password reset: only Identity. Making old cookies stop working: only Identity, with its security stamp. Two-factor sign-in and external accounts: only Identity. And understanding: our version is small, and every line is yours. For learning, that’s why we built it. For a real product with real users, use Identity, or a hosted sign-in service, rather than growing your own. The concepts you learned today, hashes, cookies, claims, policies, ownership checks, are exactly the ones Identity is built from.
+So which should you use? Here’s an honest comparison. Password hashing: the same code. Lockout: both, Identity’s configurable. Email confirmation and password reset: only Identity. Making old cookies stop working: only Identity, with its security stamp. Two-factor sign-in and external accounts: only Identity. And understanding: our version is small, and every line is yours. For learning, that’s why we built it. For a real product with real users, use Identity, or a hosted sign-in service, rather than growing your own. The concepts you learned in this chapter, hashes, cookies, claims, policies, ownership checks, are exactly the ones Identity is built from.
 
 ### Choosing, for a real project
 
@@ -118,7 +118,7 @@ So which should you use? Here’s an honest comparison. Password hashing: the sa
 - **A real product:** ASP.NET Core Identity: reset, confirmation, 2FA.
 - **Many apps, one sign-in:** a hosted identity service (sign in with Microsoft, Google…).
 
-A simple way to choose. For learning, or a tiny internal tool, a hand-made version like ours is fine, because you understand every line. For a real product with real users, use ASP.NET Core Identity: password reset, email confirmation and two-factor sign-in are hard to get right, and it already has them. And when several apps should share one sign-in, or you’d rather not store passwords at all, use a hosted identity service, where people sign in with an existing account. Your app then receives claims, just like the ones you built today.
+A simple way to choose. For learning, or a tiny internal tool, a hand-made version like ours is fine, because you understand every line. For a real product with real users, use ASP.NET Core Identity: password reset, email confirmation and two-factor sign-in are hard to get right, and it already has them. And when several apps should share one sign-in, or you’d rather not store passwords at all, use a hosted identity service, where people sign in with an existing account. Your app then receives claims, just like the ones you built in this chapter.
 
 ### Identity: what to remember
 

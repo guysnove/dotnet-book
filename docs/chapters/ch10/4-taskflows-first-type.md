@@ -116,7 +116,7 @@ That gives you one place to add rules later. For example, you might record when 
 Here’s where TaskItem is going. In Chapter 17 TaskFlow becomes a real ASP.NET Core project in its own repository, and a class very much like this one moves into its Models folder. Later chapters store tasks in a database, show them on web pages, and let users add, edit, and complete them. The details will grow: a database needs a few extra things, and web pages need validation. But the core ideas you’ve used today stay the same: an id that never changes, a title that can’t be blank, a nullable due date, a priority enum, and methods that protect the rules. Keep your TaskItemExtended project. It’s a good reference.
 
 !!! tip "A good place to pause"
-    You have just built the most important class of the course. The next two lessons, about inheritance and exceptions, are new ground. Take a break here, or come back tomorrow.
+    You have just built the most important class of the book. The next two lessons, about inheritance and exceptions, are new ground. Take a break here, or come back tomorrow.
 
 ### TaskQueries: LINQ on your own objects
 

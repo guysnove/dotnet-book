@@ -181,7 +181,7 @@ In Chapter 28, you wrote a continuous integration workflow for GitHub. I didn’
 >
 > The same commands ran locally; the “server” was a folder on this machine, behind Chapter 29’s proxy; images can’t be pulled here.
 
-In the spirit of honesty that runs through this course, here’s what this chapter did not run. GitHub’s own continuous integration: the same commands ran here instead. A real internet-facing server: the server was a folder on this machine, running the published app in Production, behind Chapter 29’s small proxy. And a container build, which, as Chapter 29 explained, my recording environment can’t do, because it can’t download Microsoft’s base images. Everything else you’ve seen in this chapter was really run, and the outputs are the real ones.
+In the spirit of honesty that runs through this book, here’s what this chapter did not run. GitHub’s own continuous integration: the same commands ran here instead. A real internet-facing server: the server was a folder on this machine, running the published app in Production, behind Chapter 29’s small proxy. And a container build, which, as Chapter 29 explained, the computer I used for this book can’t do, because it can’t download Microsoft’s base images. Everything else you’ve seen in this chapter was really run, and the outputs are the real ones.
 
 When you do these steps for real, expect small differences: different paths, different timings, and, I hope, no surprises you weren’t prepared for.
 
@@ -522,7 +522,7 @@ Here are the solution’s tests, really run. 47 passed: the 41 from the chapter,
 
 ## Independent practice {: data-t="7560" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Exercise | What to build |
 | --- | --- |

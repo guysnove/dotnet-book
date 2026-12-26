@@ -5,7 +5,7 @@ lesson: 0
 
 # 27. Security Best Practices for Web Applications
 
-You’ve already met security many times in this course: hashed passwords, sign-in cookies, anti-forgery tokens, checking who owns each task, and refusing extra fields in JSON. In this chapter, we look at the rest of the picture, and bring it together. You’ll see injection attacks on a real database, cross-site scripting in a real page, security headers that tell the browser to be stricter, HTTPS and HSTS, limits on how fast someone can try passwords, and how to keep secrets out of your code.
+You’ve already met security many times in this book: hashed passwords, sign-in cookies, anti-forgery tokens, checking who owns each task, and refusing extra fields in JSON. In this chapter, we look at the rest of the picture, and bring it together. You’ll see injection attacks on a real database, cross-site scripting in a real page, security headers that tell the browser to be stricter, HTTPS and HSTS, limits on how fast someone can try passwords, and how to keep secrets out of your code.
 { .lead }
 
 And the case study shows one dangerous line in a view, what it lets an attacker do, and how two separate layers stop it. As always, every attack and every defence you’ll see was really run. Some results surprised me, and those surprises are among the most useful parts of the chapter.

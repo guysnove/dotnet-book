@@ -20,7 +20,7 @@ chapter: 29
 - Migrations as a watched step (efbundle); safe, checked SQLite backups.
 - Containers, systemd, nginx: the same settings in different places.
 
-Let’s summarise. Production differs from Development: settings, error pages, real data, and HTTPS usually handled by a proxy. Dotnet publish makes the files a server runs: framework-dependent, self-contained, or a single file. Configure with environment variables, and use a Production settings file for things like JSON logs. Behind a proxy: `UseForwardedHeaders`, first, trusting only known proxies. Keep data protection keys in lasting storage, or everyone is signed out. Run migrations as a watched step, and make safe, checked backups. And containers, systemd and nginx are just different places to put the same settings.
+Let’s summarise. Production differs from Development: settings, error pages, real data, and HTTPS usually handled by a proxy. `dotnet publish` makes the files a server runs: framework-dependent, self-contained, or a single file. Configure with environment variables, and use a Production settings file for things like JSON logs. Behind a proxy: `UseForwardedHeaders`, first, trusting only known proxies. Keep data protection keys in lasting storage, or everyone is signed out. Run migrations as a watched step, and make safe, checked backups. And containers, systemd and nginx are just different places to put the same settings.
 
 ### A deployment checklist for TaskFlow
 
@@ -65,7 +65,7 @@ And the key terms, one sentence each. Publish: build the exact files a server ru
 
 The real surprises from this chapter. All 30 tests passed, every time. Each problem appeared only when the app ran the way production runs it. Behind the proxy, every request got 307, even the health check. One client’s sign-in attempts gave a completely different client 429. The first real user adopted four sample tasks, and two sample projects. And a restart with a fresh home folder signed everyone out.
 
-### This chapter’s materials
+### This chapter’s code
 
 | File or folder | What’s inside |
 | --- | --- |
@@ -73,6 +73,5 @@ The real surprises from this chapter. All 30 tests passed, every time. Each prob
 | code/Deploy | proxy.py, Dockerfile, taskflow.service, nginx-taskflow.conf |
 | code/TaskFlow.Tests | the 30 tests, still green |
 | code/Solutions | TaskFlowPractice (JSON health), backup.sh |
-| exercises.md, quiz.md, solutions.md, resources.md | everything as text, with links |
 
-The materials: TaskFlow with this chapter’s changes. The Deploy folder: the experiment proxy, and the three example files. The tests. The solutions. And the text files, with links to Microsoft’s documentation on hosting, proxies, data protection and containers.
+You find all this in the `code/29` folder of the [book’s code](https://github.com/guysnove/dotnet-book/tree/main/code/29). TaskFlow with this chapter’s changes. The Deploy folder: the experiment proxy, and the three example files. The tests. And the solutions. To read more, use Microsoft’s documentation on hosting, proxies, data protection and containers.

@@ -54,4 +54,4 @@ Before the next chapter, check your TaskFlow against this list. Signed out, only
 - **Chapter 27: Security.** XSS, CSRF, uploads, injection: the rest of the threat list.
 - **Chapter 28: Tests.** The two-account test and lockout, automated.
 
-Today’s work continues in the next three chapters. In Chapter 26, the API will apply the same ownership rules, to programs instead of browsers. In Chapter 27, security covers the rest of the threat list, such as scripts injected into pages, which Http Only was protecting against. And in Chapter 28, the two-account test and the lockout will become automated tests, using a fake current user and a fake clock.
+This work continues in the next three chapters. In Chapter 26, the API will apply the same ownership rules, to programs instead of browsers. In Chapter 27, security covers the rest of the threat list, such as scripts injected into pages, which Http Only was protecting against. And in Chapter 28, the two-account test and the lockout will become automated tests, using a fake current user and a fake clock.

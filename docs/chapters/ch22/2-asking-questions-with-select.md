@@ -319,7 +319,7 @@ sqlite> SELECT COUNT(*) AS Tasks, SUM(Done) AS Finished FROM Tasks;
 +-------+----------+
 ```
 
-SQL can also calculate. `COUNT(*)` counts the rows: four tasks. Sum of Done adds up the Done column: zero, because no task is finished yet. Since done is zero or one, its sum is the number of finished tasks, which is a neat trick. As gives a result column a name, called an alias. Without it, the column would be called count, opening bracket, star, close bracket. Other functions like these are AVG for the average, and MIN and MAX for the smallest and largest values. Functions like these, which turn many rows into one value, are called aggregate functions.
+SQL can also calculate. `COUNT(*)` counts the rows: four tasks. Sum of Done adds up the Done column: zero, because no task is finished yet. Since done is zero or one, its sum is the number of finished tasks, which is a neat trick. As gives a result column a name, called an alias. Without it, the column would be called `COUNT(*)`. Other functions like these are AVG for the average, and MIN and MAX for the smallest and largest values. Functions like these, which turn many rows into one value, are called aggregate functions.
 
 ### MIN, MAX and AVG, on the café’s menu
 
@@ -462,7 +462,7 @@ sqlite> SELECT ROUND(100.0 * SUM(Done) / COUNT(*), 1) AS PercentDone FROM Tasks;
 +-------------+
 ```
 
-Question two: what percentage of tasks is done? A hundred point zero, times the sum of done, divided by the count, rounded to one decimal place. One task out of four: 25%.
+Question two: what percentage of tasks is done? `100.0` times the sum of done, divided by the count, rounded to one decimal place. One task out of four: 25%.
 
 ```text
 sqlite> SELECT 1 / 3 AS WholeNumbers, 1.0 / 3 AS WithDecimals;
@@ -473,7 +473,7 @@ sqlite> SELECT 1 / 3 AS WholeNumbers, 1.0 / 3 AS WithDecimals;
 +--------------+-------------------+
 ```
 
-Why 100 point zero, and not 100? Because of a trap you met in C# in Chapter 6: dividing whole numbers gives a whole number. One divided by three, in SQLite: zero. 1.0 divided by three: zero point 333. Writing one value with a decimal point makes the whole calculation decimal.
+Why `100.0`, and not `100`? Because of a trap you met in C# in Chapter 6: dividing whole numbers gives a whole number. One divided by three, in SQLite: zero. 1.0 divided by three: zero point 333. Writing one value with a decimal point makes the whole calculation decimal.
 
 ### 3. Which unfinished task is the oldest?
 

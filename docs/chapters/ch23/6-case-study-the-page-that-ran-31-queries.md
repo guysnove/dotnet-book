@@ -242,7 +242,7 @@ And never: the Raw methods with values joined into the text. That’s the inject
 
 ## Independent practice {: data-t="6130" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 - **A: Search.** `GET /tasks/search?q=…`: tasks whose title contains the text, ignoring capitals, sorted by title.
 - **B: Statistics.** `GET /tasks/stats`: per priority, the number of tasks and how many are done, with one GROUP BY query.

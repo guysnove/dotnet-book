@@ -39,7 +39,7 @@ Lines 21 to 34: the main loop. Take the next address, send a GET request, and pr
 
 {{code 18/LinkCrawler/Program.cs 46-61}}
 
-Lines 36 to 48: collect the next addresses. For a redirect, its Location. For an HTML page, every H ref inside an a tag, found with a regular expression. A regular expression is fine for a quick tool like this one. For a serious project, you’d use a proper HTML parser.
+Lines 36 to 48: collect the next addresses. For a redirect, its Location. For an HTML page, every `href` inside an a tag, found with a regular expression. A regular expression is fine for a quick tool like this one. For a serious project, you’d use a proper HTML parser.
 
 ### Step 4: the crawler’s report on CaseLinks
 
@@ -92,7 +92,7 @@ A tool is only useful if you know its limits. Here’s what this crawler can’t
 1. **Fix the link:** in About.cshtml, write `<a asp-controller="Tasks" asp-action="Create">`. The routing system writes `/tasks/new`.
 2. **Keep old addresses alive:** in OldLinksController, `/Tasks/Create` and `/Tasks/Details/{id}` answer 301, to the new addresses.
 
-Step five: fix it, in two layers. First, the link itself: replace the hand-typed H ref with a tag helper, `asp-controller` Tasks, `asp-action` Create. Now it can never go out of date. Second, for every copy of the old address outside the app, in bookmarks, emails, and search engines: the `OldLinksController` you saw earlier, with its 301 redirects. That’s why TaskFlow has it. Either fix alone would leave a gap. Together, they cover both the links you control, and the ones you don’t.
+Step five: fix it, in two layers. First, the link itself: replace the hand-typed `href` with a tag helper, `asp-controller` Tasks, `asp-action` Create. Now it can never go out of date. Second, for every copy of the old address outside the app, in bookmarks, emails, and search engines: the `OldLinksController` you saw earlier, with its 301 redirects. That’s why TaskFlow has it. Either fix alone would leave a gap. Together, they cover both the links you control, and the ones you don’t.
 
 ### Step 6: check the fix
 
@@ -148,7 +148,7 @@ Here’s a complete test plan for your TaskFlow at the end of this chapter. Ever
 
 ## Independent practice {: data-t="4915" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 - **A, tasks by priority:** `GET /tasks/priority/{level}`: only high, medium or low (a regex constraint). Anything else is 404. Reuse the Index view.
 - **B, search:** `GET /tasks/search?q=…`: tasks whose title contains q (any case). An empty q redirects to `/tasks`. Add a small GET form on the list.

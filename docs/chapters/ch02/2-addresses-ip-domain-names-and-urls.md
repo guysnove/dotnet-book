@@ -25,7 +25,7 @@ We said the client sends a request to the server. But the internet connects bill
 
 Humans almost never type IP addresses. That’s what domain names are for.
 
-Here’s what IP addresses look like. The older and still very common kind is called IP version four. It’s four numbers, each from zero to 255, separated by dots. That gives roughly 4 billion possible addresses. 4 billion sounded like plenty when it was designed, but the world ran out. So a newer kind was created, IP version six. Its addresses are much longer, written with letters and numbers separated by colons, and there are enough of them for every grain of sand on Earth many times over. Both kinds are used today, side by side.
+Here’s what IP addresses look like. The older and still very common kind is called IP version 4, or IPv4. It’s four numbers, each from zero to 255, separated by dots. That gives roughly 4 billion possible addresses. 4 billion sounded like plenty when it was designed, but the world ran out. So a newer kind was created, IP version 6, or IPv6. Its addresses are much longer, written with letters and numbers separated by colons, and there are enough of them for every grain of sand on Earth many times over. Both kinds are used today, side by side.
 
 And one very special address: 127.0.0.1, which has the name localhost. It always means this same computer. Remember the server we just ran? It listened on localhost, which is why the request never left the laptop. You’ll use localhost constantly while developing TaskFlow. But be honest: would you like to type 203.0.113.10 every time you wanted to visit a website? Of course not. Humans are bad at remembering numbers like that. That’s the problem domain names solve.
 
@@ -47,7 +47,7 @@ One more detail before we move on. A single server can run several programs that
 
 Your router shares one public address among all your devices, and remembers who asked for what.
 
-Here’s a detail that explains something you may have noticed. Your laptop, phone, and smart TV all have IP addresses. But there aren’t enough IP version four addresses for every device on Earth. So how does this work? Inside your home, your devices get private IP addresses, often starting with 192.168. These addresses only mean something inside your own network. Millions of homes use exactly the same private addresses, and that’s fine, because they never appear on the public internet.
+Here’s a detail that explains something you may have noticed. Your laptop, phone, and smart TV all have IP addresses. But there aren’t enough IPv4 addresses for every device on Earth. So how does this work? Inside your home, your devices get private IP addresses, often starting with 192.168. These addresses only mean something inside your own network. Millions of homes use exactly the same private addresses, and that’s fine, because they never appear on the public internet.
 
 Your router, the Wi-Fi box, gets one public IP address from your internet provider. That’s the address the rest of the internet sees. Servers that host websites have public addresses too, so anyone can reach them. When your laptop sends a request, the router swaps the private address for the public one, sends it out, and remembers which device asked. When the response comes back, the router passes it to the right device. This trick is called network address translation. It’s also why someone on the internet can’t simply connect to your laptop: it has no public address of its own.
 
@@ -134,7 +134,7 @@ Let’s practise. For each URL, find the host, the path, and the query string.
 | `https://search.example.com/?q=cats` | `search.example.com` | `/` | `q=cats` |
 | `http://localhost:5050/time` | `localhost` (port 5050) | `/time` | none |
 
-The first one. The host is `www.example.org`, the path is `/about`, and there’s no query string. The second. The host is `search.example.com`. The path is just slash, the home page. And the query string is `q=cats`, meaning: search for cats. And the third is our own little server. The host is localhost, on port 5050 the path is `/time`, and there’s no query string. Notice this one uses plain HTTP, not HTTPS. That’s acceptable on your own computer while developing, but never for a real website, as we’ll see shortly.
+The first one. The host is `www.example.org`, the path is `/about`, and there’s no query string. The second. The host is `search.example.com`. The path is just `/`, the home page. And the query string is `q=cats`, meaning: search for cats. And the third is our own little server. The host is localhost, on port 5050 the path is `/time`, and there’s no query string. Notice this one uses plain HTTP, not HTTPS. That’s acceptable on your own computer while developing, but never for a real website, as we’ll see shortly.
 
 </details>
 
@@ -149,8 +149,8 @@ The first one. The host is `www.example.org`, the path is `/about`, and there’
 3. **Point it:** add DNS records that say which IP address (or service) the name should lead to.
 4. **Wait a little:** changes spread through DNS caches, often within minutes, sometimes hours.
 
-You don’t need this for the course: a free cloud address, like `yourapp.azurewebsites.net`, works fine.
+You don’t need this for the book: a free cloud address, like `yourapp.azurewebsites.net`, works fine.
 
 You might be wondering: how does someone get a domain name of their own? Here are the steps, in plain terms. First, choose a name, and an ending, such as `.com`, `.org`, `.dev`, or a country ending like `.ca` for Canada. The ending is called a top-level domain. Second, register it. You don’t buy a domain forever. You rent it, usually by the year, from a company called a registrar, which is approved to sell domain names. Popular names are often already taken.
 
-Third, point it at your server, by adding DNS records. A record simply says: this name leads to that IP address, or to that cloud service. And fourth, wait a little. Because DNS answers are cached all over the world, a change can take anything from a few minutes to a few hours to be seen everywhere. For this course, you don’t need your own domain at all. When you deploy TaskFlow, the cloud provider will give you a free address of its own, and that works perfectly well.
+Third, point it at your server, by adding DNS records. A record simply says: this name leads to that IP address, or to that cloud service. And fourth, wait a little. Because DNS answers are cached all over the world, a change can take anything from a few minutes to a few hours to be seen everywhere. For this book, you don’t need your own domain at all. When you deploy TaskFlow, the cloud provider will give you a free address of its own, and that works perfectly well.

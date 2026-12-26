@@ -100,20 +100,20 @@ Here’s this chapter’s challenge, which uses almost everything: a shopping li
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-A solution, with a real run, is in the practice materials.
+A solution, with a real run, is on the [practice page](practice.md).
 
 </details>
 
 ## Independent practice {: data-t="5477" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Practice | What to build |
 | --- | --- |
 | **A: Grade statistics** | Write Average, Highest and CountAtLeast methods that take a `List<int>` of scores. Compare your results with LINQ’s Average and Max. |
 | **B: Word counter** | Split a sentence into words and count each one with a `Dictionary<string, int>`. Print the words, most frequent first. |
 
-And two independent exercises, described fully in the practice materials. Practice A: grade statistics. Write methods that take a list of scores, and return the average, the highest score, and how many scores are at least a given number. Then check your methods against LINQ’s Average and Max, which should give the same answers. Practice B: a word counter. Split a sentence into words, with Split, and count how many times each word appears, using a dictionary from words to counts.
+And two independent exercises, described fully on the [practice page](practice.md). Practice A: grade statistics. Write methods that take a list of scores, and return the average, the highest score, and how many scores are at least a given number. Then check your methods against LINQ’s Average and Max, which should give the same answers. Practice B: a word counter. Split a sentence into words, with Split, and count how many times each word appears, using a dictionary from words to counts.
 
 Then print them, most frequent first. Word counting like this is the first step in how search engines work out what a page is about.
 

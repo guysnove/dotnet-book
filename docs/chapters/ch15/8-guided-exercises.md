@@ -29,7 +29,7 @@ First, the HTML. Each option now carries its price, in a `data-price` attribute.
 
 Here’s `order.js`. Lines 4 to 6 find the form and the total paragraph, and create a number formatter for euros. Intl, short for internationalisation, knows how every country writes money. `en-IE` means English, as written in Ireland, which uses the euro. Lines 8 to 12: the `calculateTotal` function. Selected options, square brackets zero, is the chosen option. `dataset.price` reads its `data-price` attribute. If it’s empty, because no drink is chosen yet, return null: there’s no total yet.
 
-Line 14: start with the drink’s price, converted with Number, because every attribute value is text. Then lines 16 to 19 find the checked size, with a CSS selector that includes colon checked, and add its price, if one is chosen.
+Line 14: start with the drink’s price, converted with Number, because every attribute value is text. Then lines 16 to 19 find the checked size, with a CSS selector that includes `:checked`, and add its price, if one is chosen.
 
 {{code 15/SunnyCafe/js/order.js 16-31}}
 
@@ -112,7 +112,7 @@ Then save, render, reset the form, and put the focus back in the title box, read
 
 {{picture 15-146-0 | The task list, as it starts. Screenshot. localhost:5090/TaskList/ Chromium; TaskFlow; My tasks Projects Sign out; My tasks; New task; Priority {Medium Due mm/dd/yyyy; Show only open tasks; 4 open tasks, 2 overdue; Write report (High) due 2026-11-02, overdue; Call supplier (High) due 2026-11-05; Renew licence (Medium) due 2026-11-03, overdue; Plan team lunch (Low); TaskFlow - a browser-only preview, built in Chapter 15}}
 
-Here’s the real page, with an empty local storage, so the starting tasks are shown. The summary: 4 open tasks, 2 overdue, because today, when I recorded this, was 2026-11-05, and two of the due dates are earlier.
+Here’s the real page, with an empty local storage, so the starting tasks are shown. The summary: 4 open tasks, 2 overdue, because I ran it on 2026-11-05, and two of the due dates are earlier.
 
 ### After adding a task, and ticking one off
 
@@ -230,4 +230,4 @@ And the script. Line 4 reads any saved choice from `localStorage`. Line 5 asks t
 
 {{picture 15-164-0 | Light, then dark, then remembered. Screenshot. localhost:5090/ThemeToggle/ Chromium - after one click; Sunny Café; <p>Fresh coffee and homemade cake, every day.</p>}}
 
-The real results. With the device in light mode, and nothing saved, the page started light, with `aria-pressed` false: cream, with a red heading and button. Then one click, and here’s the page: data theme became dark, `aria-pressed` became true, and local storage held dark. After a reload, the page was still dark, and axe found 0 violations. And with the device itself in dark mode, and nothing saved, the page started dark. Exactly the behaviour we planned: the device’s choice by default, and the visitor’s choice when they make one. To add this to Sunny Café, you’d move the dark colours from the prefers color scheme media query into a data theme rule, and add the button to every page. That’s a challenge in your practice materials.
+The real results. With the device in light mode, and nothing saved, the page started light, with `aria-pressed` false: cream, with a red heading and button. Then one click, and here’s the page: data theme became dark, `aria-pressed` became true, and local storage held dark. After a reload, the page was still dark, and axe found 0 violations. And with the device itself in dark mode, and nothing saved, the page started dark. Exactly the behaviour we planned: the device’s choice by default, and the visitor’s choice when they make one. To add this to Sunny Café, you’d move the dark colours from the prefers color scheme media query into a data theme rule, and add the button to every page. That’s a challenge on the [practice page](practice.md).

@@ -9,7 +9,7 @@ ch7-halfway:
   - {question: "`x` is 5. What does `if (x > 3) { A } else if (x > 1) { B }` run?", options: ["Only A", "Only B", "A and then B", "Nothing"], right: 0, why: "5 is greater than 1 too, but the first true condition wins, so B is skipped."}
   - {question: "`b` is 0. Does `false && (10 / b > 1)` crash?", options: ["Yes, because it divides by zero", "No, because the right side is never checked"], right: 1, why: "And stops at false, so the division never happens."}
   - {question: "Which line means the same as `!(a > 5 || b > 5)`?", options: ["`a <= 5 || b <= 5`", "`a < 5 && b < 5`", "`a <= 5 && b <= 5`"], right: 2, why: "The not flips each comparison, and or becomes and."}
-  - {question: "Why does this course always use `{ }` with `if`?", options: ["The program runs faster with them", "Without them, only the next statement belongs to the `if`", "C# does not allow an `if` without them"], right: 1, why: "Without braces, the indentation can fool you: only the very next statement is controlled."}
+  - {question: "Why does this book always use `{ }` with `if`?", options: ["The program runs faster with them", "Without them, only the next statement belongs to the `if`", "C# does not allow an `if` without them"], right: 1, why: "Without braces, the indentation can fool you: only the very next statement is controlled."}
 ch7-tools:
   - {question: "Show “1 task” or “3 tasks”", options: ["`?:`", "switch expression", "switch statement", "`if` with `TryParse`"], right: 0, why: "Two values and one tiny choice."}
   - {question: "Turn a country code (PT, ES, FR…) into a country name", options: ["`?:`", "switch expression", "switch statement", "`if` with `TryParse`"], right: 1, why: "Many exact values, and each one gives a value."}
@@ -232,7 +232,7 @@ ch2-sort:
 ch2-web:
   - {question: "Reading a news article in Chrome", options: ["The web", "The internet, but not the web"], right: 0, why: "Pages in a browser are the web."}
   - {question: "Sending an email from a phone’s mail app", options: ["The web", "The internet, but not the web"], right: 1, why: "Email is its own service on the internet."}
-  - {question: "A lesson call in a dedicated app", options: ["The web", "The internet, but not the web"], right: 1, why: "Live sound and video travel over the internet, without a web page."}
+  - {question: "A video call in a dedicated app", options: ["The web", "The internet, but not the web"], right: 1, why: "Live sound and video travel over the internet, without a web page."}
   - {question: "Online banking in a browser", options: ["The web", "The internet, but not the web"], right: 0, why: "It is a web application."}
   - {question: "A multiplayer game on a console", options: ["The web", "The internet, but not the web"], right: 1, why: "The players’ moves travel over the internet, but there is no web page."}
 ch2-urls:
@@ -277,7 +277,7 @@ ch3-language:
   - {question: "Add a heading and a paragraph to a page", options: ["HTML", "CSS", "JavaScript", "C#", "SQL"], right: 0, why: "HTML is the structure."}
   - {question: "Make all headings dark green", options: ["HTML", "CSS", "JavaScript", "C#", "SQL"], right: 1, why: "CSS is the appearance."}
   - {question: "Find every task due this week", options: ["HTML", "CSS", "JavaScript", "C#", "SQL"], right: 4, why: "SQL asks the database a question."}
-  - {question: "Calculate the price of an order on the server", options: ["HTML", "CSS", "JavaScript", "C#", "SQL"], right: 3, why: "In this course, the backend is written in C#."}
+  - {question: "Calculate the price of an order on the server", options: ["HTML", "CSS", "JavaScript", "C#", "SQL"], right: 3, why: "In this book, the backend is written in C#."}
   - {question: "Open a pop-up when a button is clicked", options: ["HTML", "CSS", "JavaScript", "C#", "SQL"], right: 2, why: "JavaScript is the page’s behaviour."}
 ch3-framework:
   - {question: "C#", options: ["Language", "Framework"], right: 0, why: "It has words and grammar for writing instructions."}
@@ -1289,7 +1289,7 @@ ch28-q74:
   - CI can't run .NET
   - Yes, .NET only runs on Windows
   right: 1
-  why: 'No: .NET is cross-platform, and this whole course was recorded on Linux. Running tests on a different system is even useful: it catches assumptions, like backslashes hard-coded in file paths.'
+  why: 'No: .NET is cross-platform, and every program in this book was run on Linux. Running tests on a different system is even useful: it catches assumptions, like backslashes hard-coded in file paths.'
 ch28-q75:
 - question: The CI workflow runs on every pull request. What's the main benefit?
   options:

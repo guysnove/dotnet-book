@@ -76,9 +76,9 @@ You’ve now seen both ways of changing data with `EntityFrameworkCore`. Let’s
 7. **GET /tasks/5:** FindAsync, with the steps.
 8. **Details + _Steps:** ✓ and “1 of 4 steps done”.
 
-Let’s follow one tick all the way, because it uses almost every chapter of the course. Ana clicks the circle next to buy boxes. Her browser posts the little form: `/tasks/5/steps/1/toggle`, with the hidden anti-forgery token. The middleware: authentication reads her cookie, and now the request belongs to Ana. The rate limiter counts it. Routing picks Steps Controller’s toggle action, and the anti-forgery filter checks the token. `ToggleAsync` runs the select, joined with Tasks, filtered by Ana’s id. Save changes sends one update.
+Let’s follow one tick all the way, because it uses almost every chapter of the book. Ana clicks the circle next to buy boxes. Her browser posts the little form: `/tasks/5/steps/1/toggle`, with the hidden anti-forgery token. The middleware: authentication reads her cookie, and now the request belongs to Ana. The rate limiter counts it. Routing picks Steps Controller’s toggle action, and the anti-forgery filter checks the token. `ToggleAsync` runs the select, joined with Tasks, filtered by Ana’s id. Save changes sends one update.
 
-The action answers 302, to the task’s page, at the checklist. The browser follows it with a get. `FindAsync` loads the task, its project, and its steps, in order. And the details view, with the `_steps` partial, draws a tick, and one of four steps done. About ten chapters of the course, in less than a tenth of a second.
+The action answers 302, to the task’s page, at the checklist. The browser follows it with a get. `FindAsync` loads the task, its project, and its steps, in order. And the details view, with the `_steps` partial, draws a tick, and one of four steps done. About ten chapters of the book, in less than a tenth of a second.
 
 ### The SQL behind one tick
 

@@ -15,7 +15,7 @@ lesson: 6
 
 Time for the guided exercises. The finished projects are in this chapter’s code folder. Exercise one: build CafeApi yourself, from an empty project, without copying. Run dotnet new web, `-n` CafeApi. Add the menu item record at the bottom of `Program.cs`, and the list. Then add the endpoints one at a time, running the app and testing each one before writing the next: `/menu`, `/menu/id`, `/Hello/name`, and `/search`. For each, try a normal request, and one that should fail.
 
-The real results you saw earlier are your answers. Two tips. After changing the code, stop the app with Control and C, and run it again: a running app doesn’t notice your changes. Dotnet watch can restart automatically, but in my recording environment it didn’t detect the file changes, so I can’t show you that. And if dotnet run says the address is already in use, an earlier copy is still running in another terminal. Stop that one first.
+The real results you saw earlier are your answers. Two tips. After changing the code, stop the app with Control and C, and run it again: a running app doesn’t notice your changes. `dotnet watch` can restart automatically, but on the computer I used for this book it didn’t detect the file changes, so I can’t show you that. And if dotnet run says the address is already in use, an earlier copy is still running in another terminal. Stop that one first.
 
 [Write it here and check it](practice.md#cafe-menu-api){ .btn }
 
@@ -49,7 +49,7 @@ Exercise two: move Sunny Café’s website into an ASP.NET Core app. Create an e
 
 {{code 16/SunnyCafeSite/Program.cs 5-20}}
 
-Here’s the solution’s `Program.cs`. Lines 5 and 6. Use default files means: when a request is for a folder, like slash, look for `index.html`. Use static files then sends it. The order matters: default files must come first, because it only changes the path; static files does the sending. Lines 10 to 20: GET `/api/open` now. The parameter at is a nullable date and time, read from the query string. If it’s missing, use the current time.
+Here’s the solution’s `Program.cs`. Lines 5 and 6. Use default files means: when a request is for a folder, like `/`, look for `index.html`. Use static files then sends it. The order matters: default files must come first, because it only changes the path; static files does the sending. Lines 10 to 20: GET `/api/open` now. The parameter at is a nullable date and time, read from the query string. If it’s missing, use the current time.
 
 Then return an anonymous object, with new and curly braces, which becomes JSON: open, a message, and the moment that was checked. The optional at parameter makes the endpoint easy to test, for any day and time.
 

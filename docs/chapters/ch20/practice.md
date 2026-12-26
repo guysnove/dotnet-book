@@ -7,7 +7,7 @@ chapter: 20
 Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. Pictures, `.cshtml` views and real addresses still need your own computer.
 

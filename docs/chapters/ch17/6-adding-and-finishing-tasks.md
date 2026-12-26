@@ -41,7 +41,7 @@ Then three fields, each with a label connected by for and id, as in Chapter 12. 
 
 And lines 29 and 30: a submit button, and a Cancel link back to the list.
 
-And here’s the start and the end of the form in the real HTML. The form tag helper wrote `action="/Tasks/Create"`. The cancel link’s H ref is `/Tasks`. And at the end, the hidden input, `__RequestVerificationToken`, with its long random value, which I’ve shortened. The server also sent a cookie with a matching secret. When the form is posted, the validate anti-forgery token attribute checks that the two match. A form on another website can’t know the value, so it can’t trick a logged-in visitor’s browser into posting to TaskFlow. This protects against an attack called cross-site request forgery, covered in Chapter 27.
+And here’s the start and the end of the form in the real HTML. The form tag helper wrote `action="/Tasks/Create"`. The cancel link’s `href` is `/Tasks`. And at the end, the hidden input, `__RequestVerificationToken`, with its long random value, which I’ve shortened. The server also sent a cookie with a matching secret. When the form is posted, the validate anti-forgery token attribute checks that the two match. A form on another website can’t know the value, so it can’t trick a logged-in visitor’s browser into posting to TaskFlow. This protects against an attack called cross-site request forgery, covered in Chapter 27.
 
 ### /Tasks/Create
 
@@ -80,7 +80,7 @@ The list came back, still with five tasks, so nothing was added twice, thanks to
 
 Here’s the whole add-a-task journey in one picture. First, GET `/Tasks/Create`: the first Create action shows the empty form, with its hidden token. The visitor fills it in, and clicks Add task. The browser sends POST `/Tasks/Create`, with the fields and the token. The second Create action checks the token, checks the title, adds the task to the repository, and leaves a message in Temp Data. It answers 302, with Location `/tasks`. And the browser follows, with GET `/tasks`, which shows the list, and the message, once.
 
-If the title had been blank, the journey would have stopped at the POST, which would have shown the form again, with the red message. Every form you build in this course will follow this same shape.
+If the title had been blank, the journey would have stopped at the POST, which would have shown the form again, with the red message. Every form you build in this book will follow this same shape.
 
 ## Marking tasks done {: data-t="5409" }
 

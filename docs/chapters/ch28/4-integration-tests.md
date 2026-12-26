@@ -96,7 +96,7 @@ A warning about a common problem: flaky tests. A flaky test sometimes passes and
 >
 > Page tests can check that a page returns 200 and contains key text. Or use Playwright for real clicks.
 
-An honest look at what’s missing. Our integration tests check status codes, headers, and the API. The HTML pages themselves, the task list, the forms, the projects, have almost no tests. The coverage numbers you’ll see confirm it. There are two ways to add them. Integration tests can request a page and check that it returns 200 and contains key text, like a task’s title. Or end-to-end tests, with Playwright, can click and type in a real browser, the way this course’s screenshots were made. Start with the first: they’re fast, and they’d catch most broken pages. It’s a good exercise to try after this chapter.
+An honest look at what’s missing. Our integration tests check status codes, headers, and the API. The HTML pages themselves, the task list, the forms, the projects, have almost no tests. The coverage numbers you’ll see confirm it. There are two ways to add them. Integration tests can request a page and check that it returns 200 and contains key text, like a task’s title. Or end-to-end tests, with Playwright, can click and type in a real browser, the way this book’s screenshots were made. Start with the first: they’re fast, and they’d catch most broken pages. It’s a good exercise to try after this chapter.
 
 ### The test that guards against IDOR
 

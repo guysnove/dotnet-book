@@ -88,7 +88,7 @@ The browser stores that cookie. And from then on, it automatically attaches it t
 | `image/png`, `image/jpeg` | Pictures | Every page with images |
 | `application/json` | Structured data | Web APIs, in Chapter 26 |
 
-We saw the content type header earlier. It tells the receiver what kind of thing is in the body, so it knows how to handle it. Here are the ones you’ll meet in this course. `text/html`, a web page. Your ASP.NET Core pages in Chapter 17 will send this. `text/css`, styling rules, which you’ll write in Chapter 13. `text/javascript`, code that runs in the browser, from Chapter 15. `image/png` and `image/jpeg`, pictures. And `application/json`, structured data. JSON is a simple text format for data, like a list of tasks with their titles and due dates. It’s how browsers and servers exchange data in modern web applications, and you’ll use it heavily when you build TaskFlow’s API in Chapter 26.
+We saw the content type header earlier. It tells the receiver what kind of thing is in the body, so it knows how to handle it. Here are the ones you’ll meet in this book. `text/html`, a web page. Your ASP.NET Core pages in Chapter 17 will send this. `text/css`, styling rules, which you’ll write in Chapter 13. `text/javascript`, code that runs in the browser, from Chapter 15. `image/png` and `image/jpeg`, pictures. And `application/json`, structured data. JSON is a simple text format for data, like a list of tasks with their titles and due dates. It’s how browsers and servers exchange data in modern web applications, and you’ll use it heavily when you build TaskFlow’s API in Chapter 26.
 
 ## HTTP status codes {: data-t="2303" }
 
@@ -184,6 +184,6 @@ It does not prove the website itself is honest. A scam website can have HTTPS to
 
 Methods, headers and status codes mean the same in every version. What you learn works everywhere.
 
-You may have noticed that our requests said `HTTP/1` point one. HTTP has had several versions over the years. The good news is that they all speak the same language. HTTP 1.1, from 1997 lets one connection be reused for many requests. It’s still everywhere, including in our curl demonstrations. HTTP two, from 2015 lets many requests travel at the same time over a single connection, which makes busy pages load much faster. And HTTP three, from 2022 runs over a newer transport called QUIC, and copes better with slow or patchy networks, like a phone on a train.
+You may have noticed that our requests said `HTTP/1.1`. HTTP has had several versions over the years. The good news is that they all speak the same language. HTTP 1.1, from 1997 lets one connection be reused for many requests. It’s still everywhere, including in our curl demonstrations. HTTP/2, from 2015, lets many requests travel at the same time over a single connection, which makes busy pages load much faster. And HTTP/3, from 2022, runs over a newer transport called QUIC, and copes better with slow or patchy networks, like a phone on a train.
 
 Here’s what matters for you. Methods, headers, and status codes mean exactly the same thing in every version. Browsers and servers agree on the version automatically. So everything you learn in this chapter works everywhere.

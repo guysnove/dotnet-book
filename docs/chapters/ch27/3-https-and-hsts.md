@@ -100,7 +100,7 @@ $ curl … https://taskflow.example:7176/
 (no Strict-Transport-Security header)
 ```
 
-To see HSTS, I need Production. So I set the environment variable, `ASPNETCORE_ENVIRONMENT`, to Production, and ran with the launch profile. The log said: hosting environment: Development. Why? The launch profile, in Properties `/launchSettings.json`, contains its own value for that same variable: Development. Dotnet run applies the profile’s variables after yours, so the profile won. No error, no warning. If you’ve ever wondered why your Production settings were ignored on your computer, this is a common reason. The fix: dotnet run `--no` launch profile, and give the addresses yourself with `--urls`.
+To see HSTS, I need Production. So I set the environment variable, `ASPNETCORE_ENVIRONMENT`, to Production, and ran with the launch profile. The log said: hosting environment: Development. Why? The launch profile, in Properties `/launchSettings.json`, contains its own value for that same variable: Development. `dotnet run` applies the profile’s variables after yours, so the profile won. No error, no warning. If you’ve ever wondered why your Production settings were ignored on your computer, this is a common reason. The fix: dotnet run `--no` launch profile, and give the addresses yourself with `--urls`.
 
 ### Surprise 2: no HSTS on localhost
 

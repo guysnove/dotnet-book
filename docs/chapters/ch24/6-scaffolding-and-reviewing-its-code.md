@@ -31,7 +31,7 @@ info : PackageReference for package 'Microsoft.VisualStudio.Web.CodeGeneration.D
       version '10.0.2' added to file '…/CafeAdmin.csproj'.
 ```
 
-First, the tool, installed once per computer, like dotnet ef: dotnet tool install, global, dotnet aspnet codegenerator. Version 10.0 point two. And a package it needs inside the project: `Microsoft.VisualStudio.Web.CodeGeneration.Design`. Despite the name, it doesn’t need `VisualStudio`.
+First, the tool, installed once per computer, like dotnet ef: dotnet tool install, global, dotnet aspnet codegenerator. Version 10.0.2. And a package it needs inside the project: `Microsoft.VisualStudio.Web.CodeGeneration.Design`. Despite the name, it doesn’t need `VisualStudio`.
 
 ### Two real failures before it worked
 

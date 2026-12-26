@@ -135,7 +135,7 @@ Sun 8 Nov
 </tr>
 ```
 
-Let’s look at the HTML of one row, as the browser received it. This is the row for Call supplier. The class attribute is empty, because the task isn’t done. The link’s H ref is `/Tasks/Details/2`, written by the tag helper. The date became Sun eight Nov. There’s no badge, because it isn’t overdue. And the form: method post, action `/Tasks/Done/2`. Inside it, after the button, there’s an input you didn’t write: type hidden, name `__RequestVerificationToken`, with a long, random value. I’ve shortened it.
+Let’s look at the HTML of one row, as the browser received it. This is the row for Call supplier. The class attribute is empty, because the task isn’t done. The link’s `href` is `/Tasks/Details/2`, written by the tag helper. The date became Sun eight Nov. There’s no badge, because it isn’t overdue. And the form: method post, action `/Tasks/Done/2`. Inside it, after the button, there’s an input you didn’t write: type hidden, name `__RequestVerificationToken`, with a long, random value. I’ve shortened it.
 
 The form tag helper added it automatically. It’s a security measure, and you’ll see what it does at the end of this section.
 

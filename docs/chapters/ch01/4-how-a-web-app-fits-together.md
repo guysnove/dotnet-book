@@ -23,11 +23,11 @@ In software, the hidden part that does the real work, checking passwords, calcul
 | Backend developer | the hidden logic on the server, and the work with databases, with languages like C# and SQL |
 | Full-stack developer | both the frontend and the backend |
 
-This course teaches you to work across the full stack.
+This book teaches you to work across the full stack.
 
 So now these job titles make sense. A frontend developer builds what users see and interact with in the web browser. They use three languages: HTML for the content of a page, CSS for how it looks, and JavaScript for how it behaves when you click things. A backend developer builds the hidden logic that runs on the server, and works with the database. They use languages like C#, which runs the logic, and SQL, which talks to databases.
 
-And a full stack developer is comfortable working on both the frontend and the backend. The word stack refers to all the layers of technology piled on top of each other in an application. This course teaches you to work across the full stack. That doesn’t mean you must know everything about everything. Nobody does. It means you’ll understand how all the pieces fit together, and be able to build each of them.
+And a full stack developer is comfortable working on both the frontend and the backend. The word stack refers to all the layers of technology piled on top of each other in an application. This book teaches you to work across the full stack. That doesn’t mean you must know everything about everything. Nobody does. It means you’ll understand how all the pieces fit together, and be able to build each of them.
 
 ### How TaskFlow will fit together
 
@@ -41,7 +41,7 @@ And the backend stores your tasks, projects, and user account in a database, so 
 
 ### Your turn
 
-Now it’s your turn. We’ll do three guided exercises together. For each one, I’ll show the question. Work out your answer before you open it. Then press play, and we’ll check it together, including the reasoning.
+Now it’s your turn. We’ll do three guided exercises together. Each one starts with the question. Work out your own answer first. Then open mine, and compare the two, including the reasoning.
 
 ### Exercise 1: hardware or software?
 
@@ -108,7 +108,7 @@ Exercise three. What kind of file is each of these? `holiday.jpg`. `Program.cs`.
 
 Here are some exercises to do on your own, after this chapter. First. Write 8 to 12 precise steps for brushing your teeth, as if for a robot that has never seen a toothbrush. Then ask a friend or family member to read your steps, and look for anything vague or missing. You’ll be surprised how many gaps they find. This is exactly what programmers experience when computers follow their instructions too literally. Second. Explore your own computer. Find out which operating system and version you have, how much memory it has, and how much storage.
 
-Then turn on file extensions, using the steps we covered earlier. And third. Using your normal file manager, create a folder called my course, with a notes folder and a code folder inside it, and save a text file of notes from this chapter in the notes folder. You will reuse this folder throughout the course. You’ll find full instructions, hints, and model answers in this chapter’s practice materials.
+Then turn on file extensions, using the steps we covered earlier. And third. Using your normal file manager, create a folder called my course, with a notes folder and a code folder inside it, and save a text file of notes from this chapter in the notes folder. You will reuse this folder throughout the book. You’ll find full instructions, hints, and model answers on the [practice page](practice.md).
 
 ## Case study {: data-t="3087" }
 
@@ -120,7 +120,7 @@ Let’s bring everything together with a real world case study: a hospital appoi
 
 The backend is the process step. It checks that the time slot is still free, because someone else might have just taken it, and then books it. The backend reads and saves information in the database: the list of doctors, their available slots, and every appointment. That’s storage, kept safely even if the server restarts. Finally, the backend sends back a response, which the browser shows as a confirmation page. Later, a reminder message is sent. That’s the output.
 
-Notice how every idea from this chapter appears here. Input, process, output, and storage. Hardware and software. Frontend, backend, and a database. And the engineering cycle: someone had to understand the hospital’s needs, design this, build it, test it, release it, and maintain it. By the end of this course, you’ll be able to build a system just like this one.
+Notice how every idea from this chapter appears here. Input, process, output, and storage. Hardware and software. Frontend, backend, and a database. And the engineering cycle: someone had to understand the hospital’s needs, design this, build it, test it, release it, and maintain it. By the end of this book, you’ll be able to build a system just like this one.
 
 ## Common mistakes {: data-t="3186" }
 
@@ -136,4 +136,4 @@ Notice how every idea from this chapter appears here. Input, process, output, an
 
 Before we finish, let’s look at some common mistakes and misunderstandings, so you can avoid them. Mistake one: thinking memory and storage are the same thing. They are not. Memory is the fast, temporary desk. Storage is the long-term filing cabinet. When someone says my computer has 16 gigabytes, ask: memory or storage? Mistake two: thinking computers are smart. They are fast, but they follow instructions exactly, including the mistakes. When a program does something strange, the cause is almost always in the instructions. Mistake three: thinking that renaming a file converts it. Changing `.jpg` to `.txt` only changes the label, not what’s inside. Mistake four: thinking that bugs mean you’re bad at programming.
 
-Every programmer writes bugs. Debugging is a normal skill that you’ll practise throughout this course. And mistake five: thinking full stack means knowing everything. It doesn’t. It means understanding how the layers connect, and being able to build each one. That’s exactly what this course will give you.
+Every programmer writes bugs. Debugging is a normal skill that you’ll practise throughout this book. And mistake five: thinking full stack means knowing everything. It doesn’t. It means understanding how the layers connect, and being able to build each one. That’s exactly what this book will give you.

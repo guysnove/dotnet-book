@@ -54,7 +54,7 @@ And `_ViewImports.cshtml`. Its lines apply to every view in the folder, and its 
 
 You’ve now seen several ways for a controller, or a view, to pass data along. Let’s compare them, because beginners often mix them up. The model: the controller passes it with View, and the view declares its type with `@model`. The compiler checks every use, as you’ll see in the debugging section. Use the model for the page’s main data. This should be your first choice. `ViewData`: a dictionary of named values. Fine for small extras, like the page’s title.
 
-But the name is just text in quotes, so a spelling mistake isn’t caught: you just get nothing. `ViewBag`: the same storage as `ViewData`, written with a dot instead of square brackets. It’s dynamic, which means the compiler doesn’t check it either. You’ll see it in older examples online. This course uses `ViewData`, because it’s clearer that the values aren’t checked. And `TempData`, which keeps a value until the next request reads it, even across a redirect. You’ll use it in TaskFlow for a success message, shown once, after adding a task.
+But the name is just text in quotes, so a spelling mistake isn’t caught: you just get nothing. `ViewBag`: the same storage as `ViewData`, written with a dot instead of square brackets. It’s dynamic, which means the compiler doesn’t check it either. You’ll see it in older examples online. This book uses `ViewData`, because it’s clearer that the values aren’t checked. And `TempData`, which keeps a value until the next request reads it, even across a redirect. You’ll use it in TaskFlow for a success message, shown once, after adding a task.
 
 {{ask ch17-layout}}
 
@@ -141,7 +141,7 @@ Step three: the menu, in the layout. Three list items, each with a link. Home: h
 </ul>
 ```
 
-And here’s the menu’s real HTML, as the browser received it. The tag helpers produced three H refs: slash, `/Tasks`, and `/Home/About`. One warning: tag helpers don’t check that the controller really exists. I tested it: a link with `asp-controller="Nope"`, a controller that doesn’t exist, became `href="/Nope"`, with no error at all. Clicking it gives a 404. So after changing the menu, click every link.
+And here’s the menu’s real HTML, as the browser received it. The tag helpers produced three `href` values: `/`, `/Tasks`, and `/Home/About`. One warning: tag helpers don’t check that the controller really exists. I tested it: a link with `asp-controller="Nope"`, a controller that doesn’t exist, became `href="/Nope"`, with no error at all. Clicking it gives a 404. So after changing the menu, click every link.
 
 ### The About page
 

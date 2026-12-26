@@ -51,7 +51,7 @@ So the real target is the box and its label together. That’s one more reason w
 
 {{code 14/SunnyCafe/css/style.css 16-24}}
 
-Next, focus. The element that receives key presses has the focus, and keyboard users need to see where it is, just as mouse users need to see the pointer. Browsers draw a focus outline by default, but some designs remove it, which is a serious problem. Sunny Café’s stylesheet now makes it stronger. Line 21 uses the pseudo class colon focus visible. It matches the focused element when the browser decides the focus should be visible: always for keyboard users, and usually not when you click with a mouse.
+Next, focus. The element that receives key presses has the focus, and keyboard users need to see where it is, just as mouse users need to see the pointer. Browsers draw a focus outline by default, but some designs remove it, which is a serious problem. Sunny Café’s stylesheet now makes it stronger. Line 21 uses the pseudo-class `:focus-visible`. It matches the focused element when the browser decides the focus should be visible: always for keyboard users, and usually not when you click with a mouse.
 
 It draws a thick orange outline, two pixels away from the element. Never write outline none, unless you replace it with something just as clear.
 
@@ -65,4 +65,4 @@ And this is a skip link. It’s the very first link on each page, with the class
 
 {{picture 14-052-0 | Press Tab once: the skip link appears. Screenshot. Chromium after pressing Tab; Home Menu Contact; Fresh coffee, homemade cake}}
 
-Here’s the real result. I opened the home page, and pressed Tab once. The focused element was the link named Skip to main content, and there it is, in the top left corner, with the orange focus outline. Then I pressed Enter. The address changed to index.html hash main, because the link’s href is hash main, which is the id of the main element. And the next Tab went straight to the first link inside the content: See today’s menu. Home, Menu, and Contact were skipped. On a site with a big menu, that saves a keyboard user dozens of key presses, on every page.
+Here’s the real result. I opened the home page, and pressed Tab once. The focused element was the link named Skip to main content, and there it is, in the top left corner, with the orange focus outline. Then I pressed Enter. The address changed to `index.html#main`, because the link’s href is `#main`, which is the id of the main element. And the next Tab went straight to the first link inside the content: See today’s menu. Home, Menu, and Contact were skipped. On a site with a big menu, that saves a keyboard user dozens of key presses, on every page.

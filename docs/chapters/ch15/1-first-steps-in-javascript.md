@@ -66,13 +66,13 @@ To make the comparison concrete, here’s one small job written in both language
 
 {{output 15/CSharpTotal}}
 
-A dictionary of decimal prices, an array of the order’s parts, a quantity, a foreach loop that adds the prices, and an interpolated string with F two for two decimals. The real output: total, nine euros.
+A dictionary of decimal prices, an array of the order’s parts, a quantity, a foreach loop that adds the prices, and an interpolated string with `F2` for two decimals. The real output: total, nine euros.
 
 ### ...-and in JavaScript
 
 {{code 15/JsTotal/total.js 1-11}}
 
-And the same job in JavaScript. Line 2: an object instead of a dictionary, with prices in cents, because JavaScript has no decimal type. Line 3: an array, in square brackets. Line 4: no int, just const. Lines 6 to 9: let instead of decimal, and for, const part, of order, instead of foreach. Square brackets look up a property by its name, like a dictionary. And line 11: a template literal with backticks, instead of a dollar string, and `toFixed` two instead of F two. The real output: exactly the same. Same idea, slightly different words. That’s most of what this chapter is about.
+And the same job in JavaScript. Line 2: an object instead of a dictionary, with prices in cents, because JavaScript has no decimal type. Line 3: an array, in square brackets. Line 4: no int, just const. Lines 6 to 9: let instead of decimal, and for, const part, of order, instead of foreach. Square brackets look up a property by its name, like a dictionary. And line 11: a template literal with backticks, instead of a dollar string, and `toFixed` two instead of `F2`. The real output: exactly the same. Same idea, slightly different words. That’s most of what this chapter is about.
 
 ## Getting set up {: data-t="572" }
 

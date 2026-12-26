@@ -7,7 +7,7 @@ chapter: 15
 Write your page in the box and select “Check my answer”. You see your page while you type, and the check tells you what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 ## Getting ready
 - **Node.js (optional)**: install the LTS version from https://nodejs.org. Run a file with `node file.js`. If you skip Node, paste the same code into the browser console instead (F12 → Console).

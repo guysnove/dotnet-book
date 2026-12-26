@@ -141,7 +141,7 @@ And the server’s log, the most useful part, which the test output hides by def
 
 {{code 30/TaskFlow/Views/Tasks/Details.cshtml 49-50}}
 
-The fix: give the partial’s full path, starting with tilde slash, the root of the project. A full path is found the same way, whichever controller is running. The same change went `into_Steps`, `for_Add` Step. And a comment explains why, so nobody shortens it back.
+The fix: give the partial’s full path, starting with `~/`, the root of the project. A full path is found the same way, whichever controller is running. The same change went `into_Steps`, `for_Add` Step. And a comment explains why, so nobody shortens it back.
 
 ### Problem 3: a page that looked fine
 

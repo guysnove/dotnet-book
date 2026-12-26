@@ -63,7 +63,7 @@ In Chapter 9, you’ll see that inside a method, return leaves just that method.
 
 {{picture 07-059-0 | Why the brackets around ?: inside { }. Real compiler output (path shortened, first two of four errors); $ # Console.WriteLine($"{count == 1? "item": "items"}"); Program.cs(2,20): error CS8076: Missing close delimiter for interpolated expression started with; Program.cs(2,22): error CS8361: A conditional expression cannot be used directly in a string; interpolation because the ':' ends the interpolation. Parenthesize the conditional expression.}}
 
-You may have noticed that in the Ternary program, the conditional operator inside the curly braces was wrapped in round brackets. Here’s why. I removed the brackets and built it. Four errors, and the second one explains everything: CS8361, a conditional expression cannot be used directly in a string interpolation, because the colon ends the interpolation. Parenthesize the conditional expression. Remember the colon in curly price colon F two? Inside interpolation braces, a colon starts a format.
+You may have noticed that in the Ternary program, the conditional operator inside the curly braces was wrapped in round brackets. Here’s why. I removed the brackets and built it. Four errors, and the second one explains everything: CS8361, a conditional expression cannot be used directly in a string interpolation, because the colon ends the interpolation. Parenthesize the conditional expression. Remember the colon in `{price:F2}`? Inside interpolation braces, a colon starts a format.
 
 So C# thinks the colon of the conditional operator is the start of a format. The fix is exactly what the message says: put round brackets around the whole conditional expression.
 
@@ -181,7 +181,7 @@ The real results. Wednesday at eight: open. Wednesday at 19: closed, exactly at 
 
 {{code 07/TaskStatus/Program.cs 1-16}}
 
-Let’s look ahead to the course project. TaskFlow will show each task with a status: done, overdue, due today, and so on. That’s a decision, and here it is, as a small program called TaskStatus. It uses the DateTime type from Chapter 6. The data: today’s date, a due date of the second of November, and a done flag. The due date is a nullable DateTime, because, as you learned, not every task has a deadline.
+Let’s look ahead to the book project. TaskFlow will show each task with a status: done, overdue, due today, and so on. That’s a decision, and here it is, as a small program called TaskStatus. It uses the DateTime type from Chapter 6. The data: today’s date, a due date of the second of November, and a done flag. The due date is a nullable DateTime, because, as you learned, not every task has a deadline.
 
 The first check: if the task is done, nothing else matters. Its status is just Done. Putting this first is an important design choice. A finished task should never be shown as overdue. Next: due is null means there’s no deadline. Is null is the recommended way to check for null in modern C#.
 
@@ -241,7 +241,7 @@ Mistake two is sneakier. A semicolon at the end of the if line. This builds, wit
 
 {{picture 07-079-0 | Mistake 3: no braces, and misleading indentation. Text in a terminal window. The text of the lesson describes it.}}
 
-Mistake three is the reason this course always uses braces. Without braces, an if controls only the single next statement. Look at the indentation. It looks as if both lines belong to the if. But they don’t. Only the first one does. X is two, which isn’t bigger than three, so big is skipped. But really big is printed anyway, because it’s not part of the if at all. Indentation means nothing to the compiler. Only braces define a block.
+Mistake three is the reason this book always uses braces. Without braces, an if controls only the single next statement. Look at the indentation. It looks as if both lines belong to the if. But they don’t. Only the first one does. X is two, which isn’t bigger than three, so big is skipped. But really big is printed anyway, because it’s not part of the if at all. Indentation means nothing to the compiler. Only braces define a block.
 
 A bug exactly like this, in Apple’s software in 2014, became famous as the goto fail bug, and it weakened the security of millions of devices. So: always use braces.
 

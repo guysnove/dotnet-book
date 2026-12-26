@@ -126,7 +126,7 @@ The real runs. Seven is odd, and positive. Minus four is even, and negative. Not
 
 ### Halfway check: four quick questions
 
-Let’s check what’s stuck so far. Four quick questions. One. X is five. If x is greater than three, run A, else if x is greater than one, run B. Which runs? Two. Is false, and ten divided by zero greater than one, a crash? Why or why not? Three. Rewrite: not, a greater than five or b greater than five, without the not. Four. Why does this course always use curly braces with if?
+Let’s check what’s stuck so far. Four quick questions. One. X is five. If x is greater than three, run A, else if x is greater than one, run B. Which runs? Two. Is false, and ten divided by zero greater than one, a crash? Why or why not? Three. Rewrite: not, a greater than five or b greater than five, without the not. Four. Why does this book always use curly braces with if?
 
 {{ask ch7-halfway}}
 

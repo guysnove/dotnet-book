@@ -67,7 +67,7 @@ And a language for questions. Instead of scrolling and filtering by hand, you as
 - **Phones and browsers:** many apps keep their data in SQLite, on the device itself.
 - **Data work:** tools for data analysis, and many cloud services, accept SQL.
 
-One more reason this chapter is worth your effort: SQL is useful far beyond building web apps. People who analyse data, in finance, marketing, or science, write SQL every day, to answer questions like sales per month. Many phone and desktop apps keep their data in SQLite, on the device itself. And many data tools and cloud services accept SQL as their query language. Of everything in this course, SQL may be the skill you use in the most different places. It’s also one of the most stable: queries written decades ago still run today.
+One more reason this chapter is worth your effort: SQL is useful far beyond building web apps. People who analyse data, in finance, marketing, or science, write SQL every day, to answer questions like sales per month. Many phone and desktop apps keep their data in SQLite, on the device itself. And many data tools and cloud services accept SQL as their query language. Of everything in this book, SQL may be the skill you use in the most different places. It’s also one of the most stable: queries written decades ago still run today.
 
 ### SQL
 
@@ -111,7 +111,7 @@ A word of warning before we start: the core of SQL is shared, but each database 
 | document | JSON-like documents, flexible shape | MongoDB, Cosmos DB |
 | key-value | a value per key, very fast | Redis |
 
-You’ll also hear about databases that aren’t relational, often called NoSQL. Briefly, so you can place them. Relational databases, this chapter’s subject, store tables with fixed columns, linked by keys, and use SQL. Document databases store JSON-like documents, whose shape can vary from one to the next. Key-value stores keep a value for each key, very fast, and are often used as caches. Each has its uses. For data with clear structure and relationships, like tasks, projects, users, and orders, a relational database is the usual choice, and it’s what this course uses.
+You’ll also hear about databases that aren’t relational, often called NoSQL. Briefly, so you can place them. Relational databases, this chapter’s subject, store tables with fixed columns, linked by keys, and use SQL. Document databases store JSON-like documents, whose shape can vary from one to the next. Key-value stores keep a value for each key, very fast, and are often used as caches. Each has its uses. For data with clear structure and relationships, like tasks, projects, users, and orders, a relational database is the usual choice, and it’s what this book uses.
 
 ## Your tools {: data-t="737" }
 
@@ -126,7 +126,7 @@ You’ll also hear about databases that aren’t relational, often called NoSQL.
 
 To practise SQL, you’ll use sqlite3, SQLite’s official command-line tool. It lets you type SQL and see the results immediately. On a Mac, it’s already installed. On Ubuntu or Debian Linux: sudo apt install sqlite3. On Windows, go to `sqlite.org/download.html`, and download the zip file of command-line tools for Windows. Open the zip, and copy the file `sqlite3.exe` into the Sql folder of this chapter’s code. In a terminal in that folder, start it with `.\sqlite3`.
 
-If you’d like to use it from any folder, you can add its folder to the PATH setting, but it isn’t necessary for this course. Then check it with sqlite3, `--version`. In this chapter, the tool was version 3.45.1. A slightly different version will give the same results for everything here.
+If you’d like to use it from any folder, you can add its folder to the PATH setting, but it isn’t necessary for this book. Then check it with sqlite3, `--version`. In this chapter, the tool was version 3.45.1. A slightly different version will give the same results for everything here.
 
 ### Where the database sits in a web app
 
@@ -162,7 +162,7 @@ If you prefer windows and buttons, there are graphical tools for SQLite too. The
 
 {{code 22/Sql/01_schema.sql 1-10}}
 
-Now let’s create TaskFlow’s first table. Here’s the file, `01_schema.sql`. Schema means the design of the database: which tables, which columns, and which rules. Line 1 is a comment: in SQL, comments start with two dashes. Line 2: create table, Tasks. By convention in this course, table names are plural, because a table holds many tasks, and words are written in capital letters for SQL keywords, so you can tell them from names. SQL doesn’t actually care about capitals in keywords.
+Now let’s create TaskFlow’s first table. Here’s the file, `01_schema.sql`. Schema means the design of the database: which tables, which columns, and which rules. Line 1 is a comment: in SQL, comments start with two dashes. Line 2: create table, Tasks. By convention in this book, table names are plural, because a table holds many tasks, and words are written in capital letters for SQL keywords, so you can tell them from names. SQL doesn’t actually care about capitals in keywords.
 
 Line 3: Id, integer, primary key. In SQLite, an integer primary key is special: if you don’t give a value, SQLite chooses the next number for you. You’ll see it. Line 4: Title, text, not null. Not null is a rule: every row must have a title. Remember NULL means no value; not null means a value is required. It’s the database version of the Required attribute from Chapter 19. Lines 5 and 6: Priority, text, not null, default Medium.
 
@@ -249,7 +249,7 @@ And `.schema` Tasks shows the statement that created it, comments included. SQLi
 | `.nullvalue NULL` | shows NULL as the word NULL instead of nothing |
 | Ctrl+C, or `.quit` | cancels a statement, or leaves sqlite3 |
 
-A few tips that make sqlite3 much more pleasant. The up arrow brings back the previous command, so you can fix a typo and run it again, instead of retyping it. If the prompt shows three dots, sqlite3 is waiting for the end of a statement: type a semicolon and press Enter. `.help` lists every dot command. And `.nullvalue`, followed by a word, shows that word wherever a value is NULL, instead of an empty cell. In this chapter’s results, NULL is shown as empty, which is the default. And control C cancels, `.quit` leaves.
+A few tips that make sqlite3 much more pleasant. The up arrow brings back the previous command, so you can fix a typo and run it again, instead of retyping it. If the prompt shows three dots, sqlite3 is waiting for the end of a statement: type a semicolon and press Enter. `.help` lists every dot command. And `.nullvalue`, followed by a word, shows that word wherever a value is NULL, instead of an empty cell. In this chapter’s results, NULL is shown as empty, which is the default. And Ctrl + C cancels, `.quit` leaves.
 
 ## Adding rows {: data-t="1303" }
 

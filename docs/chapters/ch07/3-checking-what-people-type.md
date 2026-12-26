@@ -32,7 +32,7 @@ Four real runs. Three coffees: everything is fine, 6.60. The word three: not a w
 | Easy to switch off or bypass | Can’t be bypassed by the user |
 | A convenience, not protection | This is the real protection |
 
-Input validation becomes even more important when you move to the web, so here’s a preview of a rule you’ll hear many times in this course. Web pages can check input in the browser, with HTML and JavaScript, which you’ll learn in Chapters 12 and 15. That gives fast, friendly feedback while the user types. But the browser is on the user’s computer. Anyone can switch those checks off, or send a request to your server without using your page at all.
+Input validation becomes even more important when you move to the web, so here’s a preview of a rule you’ll hear many times in this book. Web pages can check input in the browser, with HTML and JavaScript, which you’ll learn in Chapters 12 and 15. That gives fast, friendly feedback while the user types. But the browser is on the user’s computer. Anyone can switch those checks off, or send a request to your server without using your page at all.
 
 So the server must always check everything again, in C#, with exactly the kind of guard clauses you’ve just written. That’s the real protection. In Chapter 19 ASP.NET Core will help you validate form data, and in Chapter 27 on security, you’ll see what can go wrong when a server trusts its input. The habit you’re building today, never trust input, is one of the most important habits in web development.
 
@@ -102,7 +102,7 @@ Three real runs. Choosing two shows the menu. Choosing q says goodbye, thanks to
 
 Very often, the point of a decision is to choose a value: a price, a label, a colour. For that, modern C# has a shorter form: the switch expression. Here’s a cinema `TicketPrice` program. Line 5 reads: decimal `price = age` switch. The value comes first, then the word switch, then curly braces with a list of rules. The whole thing produces one value, which goes into price. Each rule is a pattern, an arrow made of an equals sign and a greater-than sign, and the result. These are relational patterns: less than four, less than 13, and 65 or more. Rules are checked from top to bottom, and the first match wins, just like else if.
 
-So under four is free, 4 to 12 is 4.50, and 65 and over is five euros. The underscore is called the discard pattern. It means: anything else. It’s the switch expression’s version of default. Every switch expression should have one, or the compiler warns you. Line 7 handles impossible input. A negative age makes no sense, so instead of choosing a price, it throws an exception: it stops the program with an error message. Throwing an exception is how code says: something is wrong, and I refuse to continue. Later in the course, you’ll learn to catch exceptions and handle them gracefully.
+So under four is free, 4 to 12 is 4.50, and 65 and over is five euros. The underscore is called the discard pattern. It means: anything else. It’s the switch expression’s version of default. Every switch expression should have one, or the compiler warns you. Line 7 handles impossible input. A negative age makes no sense, so instead of choosing a price, it throws an exception: it stops the program with an error message. Throwing an exception is how code says: something is wrong, and I refuse to continue. Later in the book, you’ll learn to catch exceptions and handle them gracefully.
 
 And line 14 uses the conditional operator, which I’ll explain in a moment, to show the word free instead of zero euros.
 

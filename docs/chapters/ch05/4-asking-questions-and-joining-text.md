@@ -89,7 +89,7 @@ Most modern C# code uses interpolation. Know both, prefer interpolation.
 
 Greeter built sentences in two different ways. Both are worth knowing. The first is called concatenation, which means joining strings end to end. The plus sign joins them. So, the string Hello comma space, plus the value in name, plus an exclamation mark, gives Hello, Ana, exclamation mark. Notice the quotes go around the fixed text, but not around name. Name is a variable, so we want its value, not the word name. The downside of concatenation is that it’s easy to forget spaces, and with many pieces it gets hard to read.
 
-The second is called string interpolation. You put a dollar sign right before the opening quote. Then, inside the string, anything in curly braces is replaced by its value. So, So you live in, curly city, comma, curly name, becomes So you live in Lisbon, Ana. It reads almost exactly like the final sentence, so it’s easier to get right. Most modern C# code uses interpolation, and so will this course. But you’ll see concatenation in older code, and it’s useful for simple joins, so it’s good to recognise both.
+The second is called string interpolation. You put a dollar sign right before the opening quote. Then, inside the string, anything in curly braces is replaced by its value. So, So you live in, curly city, comma, curly name, becomes So you live in Lisbon, Ana. It reads almost exactly like the final sentence, so it’s easier to get right. Most modern C# code uses interpolation, and so will this book. But you’ll see concatenation in older code, and it’s useful for simple joins, so it’s good to recognise both.
 
 ### A first look at numbers and strings together
 
@@ -151,7 +151,7 @@ There’s a second, stranger kind of nothing, called null. An empty string is a 
 
 What happens if you leave the question mark out? Here’s a real experiment. I wrote `string name = Console.ReadLine()`, with no question mark, and built it. The build succeeded, with one warning and zero errors. It’s warning CS8600: converting null literal or possible null value to non-nullable type. In plain words: ReadLine might give you null, but you’ve said this box can never hold null. That might cause a problem later. The fix is simply to add the question mark: `string?`.
 
-This feature is called nullable reference types. It’s switched on in every new project, by the line Nullable enable in the project file, which you saw in Chapter 4. It’s there to catch one of the most common bugs in all of programming: using something that turns out to be null. You’ll get better at handling null throughout the course. For now, when you read a line with ReadLine, use `string?`.
+This feature is called nullable reference types. It’s switched on in every new project, by the line Nullable enable in the project file, which you saw in Chapter 4. It’s there to catch one of the most common bugs in all of programming: using something that turns out to be null. You’ll get better at handling null throughout the book. For now, when you read a line with ReadLine, use `string?`.
 
 ## Guided exercise 3 {: data-t="3541" }
 
@@ -171,7 +171,7 @@ For example: Ana, I hope you eat pizza in Tokyo one day. Then test it. Run it tw
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-How did it go? The most common problems with this exercise are a missing dollar sign, so the braces are printed, and a misspelled variable name inside the braces, which gives the error, the name does not exist in the current context. If you got either of those, you now know exactly what they mean. A complete solution is in the practice materials.
+How did it go? The most common problems with this exercise are a missing dollar sign, so the braces are printed, and a misspelled variable name inside the braces, which gives the error, the name does not exist in the current context. If you got either of those, you now know exactly what they mean. A complete solution is on the [practice page](practice.md).
 
 {{code 05/Questions/Program.cs 1-13}}
 
@@ -179,6 +179,6 @@ Here’s one possible answer to exercise three. Three questions, each with Write
 
 {{picture 05-049-0 | Exercise 3, running. Terminal - real output (typed: Ana, pizza, Tokyo); $ dotnet run; What's your name? Ana; What's your favourite food? pizza; Where would you like to visit? Tokyo; Ana, I hope you eat pizza in Tokyo one day. Travel tip: say "hello" to the locals in!}}
 
-And here’s a real run, answering Ana, pizza, and Tokyo. Each answer appears exactly where it was meant to. Notice how small this program is, just 13 lines, and yet it feels like a real conversation. That’s the power of input and output. If your version works, commit it to Git: git init, git add dot, and git commit with a message. It’s good practice, and you’ll have a record of your progress through the course.
+And here’s a real run, answering Ana, pizza, and Tokyo. Each answer appears exactly where it was meant to. Notice how small this program is, just 13 lines, and yet it feels like a real conversation. That’s the power of input and output. If your version works, commit it to Git: git init, git add dot, and git commit with a message. It’s good practice, and you’ll have a record of your progress through the book.
 
 </details>

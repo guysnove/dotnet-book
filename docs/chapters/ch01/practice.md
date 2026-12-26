@@ -7,11 +7,11 @@ chapter: 1
 Choose an answer, and the page tells you at once whether it is right, and why. For the exercises without choices, write your answer down first.
 { .lead }
 
-The course’s own answers are at the end of the page, and each one opens only when you select it.
+The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 Getting something wrong and then understanding why is how you learn.
 
-## Guided exercises (done together in the lessons)
+## Guided exercises (explained in the lessons)
 
 ### Exercise 1 — Hardware or software?
 For each item, write **hardware** or **software**, and one sentence explaining why.
@@ -86,7 +86,7 @@ Using your normal file manager (no terminal needed yet):
 3. In `notes`, create a text file called `chapter1.txt` and write five things you learned in this chapter, in your own words.
 4. Write down the **full path** to `chapter1.txt`.
 
-You will keep using this folder for the rest of the course.
+You will keep using this folder for the rest of the book.
 
 ## Real-world case study
 Think of an app you use often (a banking app, a food delivery app, a school portal, a hospital booking site). Write a short paragraph that identifies:
@@ -123,7 +123,7 @@ Think of an app you use often (a banking app, a food delivery app, a school port
 
 <details class="answer" markdown="1"><summary>Exercise 3 — File types</summary>
 
-`holiday.jpg` → picture · `Program.cs` → C# source code · `index.html` → web page · `lecture.mp4` → lesson · `styles.css` → web page styling (colours, fonts, layout).
+`holiday.jpg` → picture · `Program.cs` → C# source code · `index.html` → web page · `lecture.mp4` → video · `styles.css` → web page styling (colours, fonts, layout).
 
 </details>
 

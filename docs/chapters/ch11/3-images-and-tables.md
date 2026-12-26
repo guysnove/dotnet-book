@@ -11,7 +11,7 @@ lesson: 3
 
 {{code 11/Images/index.html 4-19}}
 
-Next, images. Here’s a page called Images. The two pictures are simple drawings I created with code for this course, saved as PNG files in a folder called images. Line 9 is an img element. It’s a void element: no closing tag. Src, for source, is the path to the image file, a relative path like a link. Width and height give its size in pixels. Including them lets the browser reserve the right space before the image has loaded, so the page doesn’t jump around.
+Next, images. Here’s a page called Images. The two pictures are simple drawings I created with code for this book, saved as PNG files in a folder called images. Line 9 is an img element. It’s a void element: no closing tag. Src, for source, is the path to the image file, a relative path like a link. Width and height give its size in pixels. Including them lets the browser reserve the right space before the image has loaded, so the page doesn’t jump around.
 
 And alt is the alternative text: a description of the image in words. It’s read aloud by screen readers, shown if the image can’t load, and used by search engines. It’s not optional. Describe what matters about the picture, as you would to a friend on the phone. Lines 11 to 14 wrap an image in a figure, with a figcaption: a caption that belongs to the image. And line 17 points to `muffin.png`, which doesn’t exist. I’ve done that on purpose, so you can see what happens.
 
@@ -60,7 +60,7 @@ And GIF, an old format, mostly used today for small animations. Whatever you cho
 
 {{code 11/Media/index.html 1-16}}
 
-Video and audio work much like images. Here’s a page called Media, with a six-second test video and a three-second tone that I generated for this course. The video element has a src, a size, and the controls attribute, which tells the browser to show play, pause, and volume buttons. Controls is a boolean attribute: it has no value. Being there means yes. The text inside the lesson element is a fallback, only shown by browsers that can’t play video at all.
+Video and audio work much like images. Here’s a page called Media, with a six-second test video and a three-second tone that I generated for this book. The video element has a src, a size, and the controls attribute, which tells the browser to show play, pause, and volume buttons. Controls is a boolean attribute: it has no value. Being there means yes. The text inside the lesson element is a fallback, only shown by browsers that can’t play video at all.
 
 It offers a download link instead. And audio works the same way. The video is a WebM file, a free video format that every modern browser can play.
 
@@ -68,7 +68,7 @@ It offers a download link instead. And audio works the same way. The video is a 
 
 {{picture 11-038-0 | Video and audio, in the browser. A picture. The text of the lesson describes it.}}
 
-The real screenshot. The browser drew its own player for each one, with a play button, the length, zero colon 6 and zero colon 3, a volume button, and a menu. You didn’t write any of that: the controls attribute asked for it. Real videos are large, so websites usually host them on a video service, or a special file server, and embed them. And never make a video play automatically with sound: it’s one of the things people hate most on the web.
+The real screenshot. The browser drew its own player for each one, with a play button, the length, 0:06 and 0:03, a volume button, and a menu. You didn’t write any of that: the controls attribute asked for it. Real videos are large, so websites usually host them on a video service, or a special file server, and embed them. And never make a video play automatically with sound: it’s one of the things people hate most on the web.
 
 ## Tables {: data-t="2012" }
 

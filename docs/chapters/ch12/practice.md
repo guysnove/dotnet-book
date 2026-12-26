@@ -7,7 +7,7 @@ chapter: 12
 Write your page in the box and select “Check my answer”. You see your page while you type, and the check tells you what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 **Setup:** in `code/FormEcho`, run `dotnet run`, then open http://localhost:5080/ in your browser. Save your own pages in `FormEcho/wwwroot`, and set every form's `action` to `/echo`. FormEcho shows what it received, both in the browser and in the terminal. Stop it with Ctrl+C. Every solution below is already in `FormEcho/wwwroot`.
 

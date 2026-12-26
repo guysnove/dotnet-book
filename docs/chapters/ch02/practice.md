@@ -7,9 +7,9 @@ chapter: 2
 Choose an answer, and the page tells you at once whether it is right, and why. For the exercises without choices, write your answer down first.
 { .lead }
 
-The course’s own answers are at the end of the page, and each one opens only when you select it.
+The book’s own answers are at the end of the page, and each one opens only when you select it.
 
-## Guided exercises (talked through in the lessons)
+## Guided exercises (explained in the lessons)
 
 ### Exercise 1 — Take apart a URL
 `https://tickets.example.org:8443/events/2026?city=Boston#seats`

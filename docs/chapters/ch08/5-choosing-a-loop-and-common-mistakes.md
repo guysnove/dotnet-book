@@ -39,7 +39,7 @@ The real output: a week starting on Wednesday the fourth of November, with the t
 
 Just for fun: how fast is a loop? This program adds up the numbers from zero to a hundred million minus one, and times itself with a Stopwatch, a class from .NET for measuring time. The sum is stored in a long, because the answer is far too big for an int. Remember int’s limit of about 2 billion from Chapter 6. With an int, the sum would overflow silently. I ran it with dotnet run, `-c`, Release, which builds an optimised version of the program.
 
-The real result: a hundred million additions in about a fifth of a second. A second run took a little longer, because this computer was busy with other work, so times like these always vary. Loops are fast. When a program is slow, the cause is almost never a simple loop. It’s usually waiting for something: the network, a disk, or a database. You’ll learn to find those bottlenecks later in the course.
+The real result: a hundred million additions in about a fifth of a second. A second run took a little longer, because this computer was busy with other work, so times like these always vary. Loops are fast. When a program is slow, the cause is almost never a simple loop. It’s usually waiting for something: the network, a disk, or a database. You’ll learn to find those bottlenecks later in the book.
 
 ### Loops and decisions together: counting grades
 
@@ -77,9 +77,9 @@ The real output: an average of 18 degrees, and the warmest day was Thursday, at 
 
 {{picture 08-082-0 | Mistake 1: the infinite loop. Terminal - real output (stopped with Ctrl+C); $ cat Program.cs; int count = 0; while (count <= 3); Console.WriteLine($"Count is {count}"); $ dotnet run; Count is 1; Count is 1; Count is 1; Count is 1; Count is 1; (more than 300,000 Lines in about two seconds); AG}}
 
-Now the common loop mistakes, made on purpose. Mistake one is the most famous: the infinite loop. This loop prints count while count is three or less. But nothing inside the loop ever changes count. It’s always one, so the condition is always true, and the loop never ends. When I ran it, it printed count is one more than 300,000 times in about two seconds, until I stopped it with Control C. That’s how fast a computer is, and why an infinite loop can make a program freeze, or fill a disk with output.
+Now the common loop mistakes, made on purpose. Mistake one is the most famous: the infinite loop. This loop prints count while count is three or less. But nothing inside the loop ever changes count. It’s always one, so the condition is always true, and the loop never ends. When I ran it, it printed count is one more than 300,000 times in about two seconds, until I stopped it with Ctrl + C. That’s how fast a computer is, and why an infinite loop can make a program freeze, or fill a disk with output.
 
-If your program ever seems stuck, press Control C, and then check every loop: does something inside it change the condition, so it can eventually become false? The fix here is `count++` inside the loop.
+If your program ever seems stuck, press Ctrl + C, and then check every loop: does something inside it change the condition, so it can eventually become false? The fix here is `count++` inside the loop.
 
 ### Mistake 2: off by one
 

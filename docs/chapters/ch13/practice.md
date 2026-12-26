@@ -7,7 +7,7 @@ chapter: 13
 Write your page in the box and select “Check my answer”. You see your page while you type, and the check tells you what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 Open any `.html` file in `code/` by double-clicking it. After each change, save your `.css` file and refresh the browser (Ctrl+F5 or Cmd+Shift+R forces a fresh copy). Check every stylesheet with stylelint.
 

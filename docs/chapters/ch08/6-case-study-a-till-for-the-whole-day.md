@@ -74,20 +74,20 @@ Here’s this chapter’s challenge. It’s called FizzBuzz, and it’s famous, 
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-The answer, and its real output, are in the practice materials.
+The answer, and its real output, are on the [practice page](practice.md).
 
 </details>
 
 ## Independent practice {: data-t="4308" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Practice | What to build |
 | --- | --- |
 | **A: Three attempts** | A password prompt that allows 3 attempts with a for loop, then says the account is locked. Use `break` on success. |
 | **B: Savings table** | EUR 1000 at 3% a year: print 5 years of interest and balance, then use a while loop to find how many years it takes to double. |
 
-And two independent exercises, fully described in the practice materials. Practice A: a password prompt that allows three attempts, using a for loop, and break when the password is right. After three wrong attempts, it says the account is locked. Real login pages do exactly this, to slow down attackers who try to guess passwords. Practice B: a savings table. A thousand euros, at 3% interest a year. Print five years of interest and balance in neat columns, using decimal for the money.
+And two independent exercises, fully described on the [practice page](practice.md). Practice A: a password prompt that allows three attempts, using a for loop, and break when the password is right. After three wrong attempts, it says the account is locked. Real login pages do exactly this, to slow down attackers who try to guess passwords. Practice B: a savings table. A thousand euros, at 3% interest a year. Print five years of interest and balance in neat columns, using decimal for the money.
 
 Then use a while loop to find out how many years it takes for the money to double. The answer might surprise you.
 

@@ -22,9 +22,9 @@ The last tool for today is Git. It’s a version control system, which sounds co
 | Linux (Ubuntu) | `sudo apt-get install -y git` |
 | Check | `git --version` prints something like `git version 2.43.0` |
 
-First, install Git. On Windows, go to `git-scm.com`, download Git for Windows, and run the installer. The installer asks many questions, but the default answers are fine for this course. Or use winget, as shown. On a Mac, open Terminal and type git, `--version`. If Git isn’t installed, mac OS offers to install its command line developer tools, which include Git. Accept, and wait a few minutes. On Ubuntu Linux, sudo apt get install, `-y`, git.
+First, install Git. On Windows, go to `git-scm.com`, download Git for Windows, and run the installer. The installer asks many questions, but the default answers are fine for this book. Or use winget, as shown. On a Mac, open Terminal and type git, `--version`. If Git isn’t installed, macOS offers to install its command line developer tools, which include Git. Accept, and wait a few minutes. On Ubuntu Linux, sudo apt get install, `-y`, git.
 
-Then check it worked, in a new terminal: git, `--version`. On the computer used for this course, it printed git version 2.43 point zero. Any version two is fine.
+Then check it worked, in a new terminal: git, `--version`. On the computer used for this book, it printed git version 2.43.0. Any version 2 is fine.
 
 ### Git for Windows: the installer questions that matter
 
@@ -136,7 +136,7 @@ dotnet new gitignore
 
 > Creates a complete `.gitignore` for .NET projects, on Windows, macOS and Linux alike.
 
-Remember the gitignore template we spotted in the template list? Here’s where it comes in handy. Instead of writing a `.gitignore` file by hand, you can type dotnet new gitignore inside your project folder. It creates a complete, professional `.gitignore` for .NET projects, which ignores bin and obj, plus many other generated files you’ll meet later. And because it’s a dotnet command, it works the same way on Windows, mac OS, and Linux. We’ll use it for TaskFlow.
+Remember the gitignore template we spotted in the template list? Here’s where it comes in handy. Instead of writing a `.gitignore` file by hand, you can type dotnet new gitignore inside your project folder. It creates a complete, professional `.gitignore` for .NET projects, which ignores bin and obj, plus many other generated files you’ll meet later. And because it’s a dotnet command, it works the same way on Windows, macOS, and Linux. We’ll use it for TaskFlow.
 
 ### Git vs. GitHub
 
@@ -187,7 +187,7 @@ git remote add origin https://github.com/ana-learner/HelloDotnet.git
 git push -u origin main
 ```
 
-How does your project get from your laptop to GitHub? Here’s a quick preview. You’ll do this properly, step by step, in Chapter 28. Unlike most commands in this chapter, these are an example, not a recording, because they need a real GitHub account. First, on the GitHub website, you create a new, empty repository, with the same name as your project. Then, in your project folder, git remote add origin, followed by the repository’s address, tells your local Git where the online copy lives. Origin is the conventional nickname for it.
+How does your project get from your laptop to GitHub? Here’s a quick preview. You’ll do this properly, step by step, in Chapter 28. Unlike most commands in this chapter, these are an example, not real output, because they need a real GitHub account. First, on the GitHub website, you create a new, empty repository, with the same name as your project. Then, in your project folder, git remote add origin, followed by the repository’s address, tells your local Git where the online copy lives. Origin is the conventional nickname for it.
 
 And git push sends your commits up to GitHub. The first time, Git will ask you to sign in to GitHub, usually through your browser. After that, every time you commit, you can push, and your work is backed up online.
 

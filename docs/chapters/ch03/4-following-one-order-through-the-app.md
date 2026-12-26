@@ -13,7 +13,7 @@ lesson: 4
 
 Let’s bring everything together and trace a single order through all three tiers, step by step. One. In the browser, you click Place order. JavaScript notices the click. Two. JavaScript sends a post request to `/api/orders`, with the order as JSON in the body. Product two, quantity three. Three. On the server, the backend receives the request and checks it. Is the user logged in? Does the product exist? Is the quantity sensible? Four. It applies the business rules. Is there enough stock?
 
-What’s the total, using the real price from the database? Five. It saves the order in the database, using an SQL insert statement. Six. It sends back a response: 201 created, with the order’s details as JSON. And seven. Back in the browser, JavaScript reads the response and updates the page: thank you, your order number is 10:01. Three tiers, five languages, one click. And by the end of this course, you’ll be able to build every one of these steps yourself.
+What’s the total, using the real price from the database? Five. It saves the order in the database, using an SQL insert statement. Six. It sends back a response: 201 created, with the order’s details as JSON. And seven. Back in the browser, JavaScript reads the response and updates the page: thank you, your order number is 1001. Three tiers, five languages, one click. And by the end of this book, you’ll be able to build every one of these steps yourself.
 
 ## TaskFlow preview {: data-t="2969" }
 
@@ -159,7 +159,7 @@ It’s a list, because it starts and ends with square brackets. There are three 
 2. **Spot the JSON:** in the Network tab, find a response with the Content-Type `application/json`, and read it.
 3. **Trace:** write the 7 steps of “Add a comment” on a social media post, like our order trace.
 
-Independent practice for after this chapter. One. Pick an app you use often, and draw its three tiers. Label what the frontend shows, what the backend probably decides, and what the database stores. Two. With the browser’s developer tools open on the Network tab, browse a busy website, and find a response whose content type is `application/json`. Click it, and read the data. Can you work out what it’s for? Three. Write out the seven steps that happen when you add a comment to a social media post, following the same pattern as our order trace. As always, you’ll find full instructions and model answers in the practice materials.
+Independent practice for after this chapter. One. Pick an app you use often, and draw its three tiers. Label what the frontend shows, what the backend probably decides, and what the database stores. Two. With the browser’s developer tools open on the Network tab, browse a busy website, and find a response whose content type is `application/json`. Click it, and read the data. Can you work out what it’s for? Three. Write out the seven steps that happen when you add a comment to a social media post, following the same pattern as our order trace. As always, you’ll find full instructions and model answers on the [practice page](practice.md).
 
 ### Optional: run Sunny Shop yourself (after Chapter 4)
 
@@ -168,7 +168,7 @@ Independent practice for after this chapter. One. Pick an app you use often, and
 3. Open `http://localhost:5080` in your browser.
 4. Change a price in `Program.cs`, stop the app (Ctrl + C), run it again, and refresh.
 
-Here’s an optional bonus. Once you’ve installed the tools in Chapter 4, come back and run Sunny Shop on your own computer. Its complete code is in this chapter’s code folder. Get the code folder called ShopServer. In a terminal, move into that folder, and type dotnet run. Then open your browser at `localhost:5080`. You’ll see the same shop you saw in this chapter, running on your own machine. And then experiment. Change a price in `Program.cs`, stop the app with control C, run it again, and refresh the page. Seeing your change appear in the browser is a great feeling, and a perfect preview of the course ahead.
+Here’s an optional bonus. Once you’ve installed the tools in Chapter 4, come back and run Sunny Shop on your own computer. Its complete code is in this chapter’s code folder. Get the code folder called ShopServer. In a terminal, move into that folder, and type dotnet run. Then open your browser at `localhost:5080`. You’ll see the same shop you saw in this chapter, running on your own machine. And then experiment. Change a price in `Program.cs`, stop the app with Ctrl + C, run it again, and refresh the page. Seeing your change appear in the browser is a great feeling, and a perfect preview of the book ahead.
 
 ## Case study {: data-t="3558" }
 
@@ -213,4 +213,4 @@ And thinking of HTML as a programming language. HTML describes structure. It can
 
 This chapter introduced quite a few new words. Here they are in one place. You may want to copy them into your notes. Frontend and backend: the part in the browser, and the part on the server. An endpoint: a path the backend answers, like get `/api/products`. An API: an agreed list of requests a program will answer. JSON: a text format for data, with names and values in curly brackets, and lists in square brackets. Business rules: the rules of the business itself, like prices, limits, and permissions. Tables, rows, and columns: how a relational database organises its data.
 
-A primary key: a value that uniquely identifies each row. And a framework: a ready-made structure that calls your code. If any of these still feel fuzzy, that’s fine. Every one of them will come back, with practice, later in the course.
+A primary key: a value that uniquely identifies each row. And a framework: a ready-made structure that calls your code. If any of these still feel fuzzy, that’s fine. Every one of them will come back, with practice, later in the book.

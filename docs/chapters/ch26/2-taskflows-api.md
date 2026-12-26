@@ -42,7 +42,7 @@ Gone: userId, user, project (a whole object). Added: projectName (just the text)
 
 Here’s the difference in practice, from two real answers you’ll see later in the chapter. On the left, the field names an entity produces when it’s sent as JSON, from the case study: id, title, priority, and so on, plus project, `UserId`, and user. Project and user are whole objects, with their own fields and lists. On the right, the DTO’s field names, from TaskFlow’s real answer. The same useful information. No `UserId`. No user.
 
-And instead of a whole project object, just its name. Small differences on a slide. As the case study shows, big differences in practice.
+And instead of a whole project object, just its name. Small differences on paper. As the case study shows, big differences in practice.
 
 ### Quick check
 

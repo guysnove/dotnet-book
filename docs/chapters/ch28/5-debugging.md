@@ -138,11 +138,11 @@ One kind of evidence you already know: the log. When the tests run with normal v
 | Step into | go inside the method called on this line | F11 |
 | Locals / Watch / Call stack | see variables’ values, and how you got here | (windows) |
 
-The other great tool is the debugger, built into Visual Studio and VS Code. I haven’t recorded it here, because it’s an interactive window; the materials have a short walk-through you can follow. Here are the five words you need. A breakpoint: click in the margin next to a line, or press F nine. When the program reaches it, it pauses. Continue, F five: run until the next breakpoint. Step over, F ten: run the current line, and stop on the next one. Step into, F 11: go inside the method this line calls.
+The other great tool is the debugger, built into Visual Studio and VS Code. I can’t show it here, because it’s an interactive window, but there is a short walk-through below that you can follow. Here are the five words you need. A breakpoint: click in the margin next to a line, or press F9. When the program reaches it, it pauses. Continue, F5: run until the next breakpoint. Step over, F10: run the current line, and stop on the next one. Step into, F11: go inside the method this line calls.
 
 And the windows: locals and watch show variables’ values; the call stack shows how the program got here. You can debug a test directly: in Test Explorer, right-click a test, and choose Debug. Put a breakpoint in Find Async, debug the failing test, and you’d see Ben’s request arrive, and the query being built without My Tasks.
 
-### A debugger walk-through you can follow (in the materials)
+### A debugger walk-through you can follow
 
 | Step | Do this | Look at |
 | --- | --- | --- |
@@ -152,7 +152,7 @@ And the windows: locals and watch show variables’ values; the call stack shows
 | 4 | Step over (F10); look at Locals: id, task | task is not null, for Ben |
 | 5 | Step into (F11) FindAsync | the query without MyTasks() |
 
-Since I couldn’t record the debugger, here’s a walk-through to try on your own computer. It’s also in the exercises file. Break `FindAsync` on purpose, the way the case study does, and run the tests: the Ben test fails. Set a breakpoint on the first line of Get By Id, in the API controller. In Test Explorer, right-click the Ben test, and choose Debug. The test runs, and pauses at your breakpoint, in the middle of a real request. Step over the `FindAsync` line, and look at Locals: for Ben’s request, task is not null. That’s the bug, caught in the act. Then debug again, and step into `FindAsync`: you’ll see the query, built without `MyTasks`. Undo the change afterwards.
+Here’s a walk-through to try on your own computer. Break `FindAsync` on purpose, the way the case study does, and run the tests: the Ben test fails. Set a breakpoint on the first line of Get By Id, in the API controller. In Test Explorer, right-click the Ben test, and choose Debug. The test runs, and pauses at your breakpoint, in the middle of a real request. Step over the `FindAsync` line, and look at Locals: for Ben’s request, task is not null. That’s the bug, caught in the act. Then debug again, and step into `FindAsync`: you’ll see the query, built without `MyTasks`. Undo the change afterwards.
 
 ### When you’re stuck: a checklist
 

@@ -26,7 +26,7 @@ Here’s what the page really showed. Just a coffee: 2.2, with a missing zero, b
 
 {{picture 15-167-0 | Finding the cause with console.log. Real output: the browser's console, after choosing Coffee, then Small; $ # version 1, with two console.log lines added; drink: string 2.20; drink: string 2.20; after size: string 2.200.00}}
 
-How would you find that cause, if you didn’t already know? With `console.log`. This copy of version one, in the step one debug folder, logs the type and the value of total, after reading the drink, and after adding the size. I chose coffee, then small. Here’s the real console. After choosing coffee: drink, string, 2.20. The word string already tells the whole story: the price is text. After choosing small, the input event ran the function again: drink, string, 2.20, and then after size: string, 2.200 point 0. Two pieces of text, joined together. Two lines of `console.log`, and the mystery is solved. Always log the type, with typeof, as well as the value.
+How would you find that cause, if you didn’t already know? With `console.log`. This copy of version 1, in the step one debug folder, logs the type and the value of total, after reading the drink, and after adding the size. I chose coffee, then small. Here’s the real console. After choosing coffee: drink, string, 2.20. The word string already tells the whole story: the price is text. After choosing small, the input event ran the function again: drink, string, 2.20, and then after size: string, 2.200 point 0. Two pieces of text, joined together. Two lines of `console.log`, and the mystery is solved. Always log the type, with typeof, as well as the value.
 
 ### Version 2: converting with Number()
 
@@ -61,7 +61,7 @@ Next, a debugging challenge. Here’s another version of the loyalty card, in th
 
 {{picture 15-171-0 | Bug 1: nothing happens, and the console explains. Text in a terminal window. The text of the lesson describes it.}}
 
-When I clicked the button, nothing changed on the page. But the console showed this real error: cannot read properties of null, reading dataset. Null again, so check the query selector. Line 2 says query selector, stamps: without the hash sign. That’s a selector for an element called stamps, like p or li, and there isn’t one. It should be hash stamps, for the id. Fix one: add the hash.
+When I clicked the button, nothing changed on the page. But the console showed this real error: cannot read properties of null, reading dataset. Null again, so check the query selector. Line 2 says query selector, stamps: without the hash sign. That’s a selector for an element called stamps, like p or li, and there isn’t one. It should be `#stamps`, for the id. Fix one: add the hash.
 
 ### Bugs 2 and 3: wrong answers, and no errors
 
@@ -79,14 +79,14 @@ And here’s the real ESLint report, for both versions. On the buggy one: line 9
 
 ## Independent practice {: data-t="7584" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Practice | What to build |
 | --- | --- |
 | **A: Split the bill** | A bill, a tip percentage and a number of people: show the total and each person’s share, live, in cents. |
 | **B: A quiz page** | Build the questions from an array of objects, with radio buttons in fieldsets, and show the score on submit. |
 
-And two independent exercises, described fully in your practice materials, with solutions in the code folder. Practice A: a bill splitter. A bill amount, a tip, and the number of people, with the total and each person’s share updated live. Use whole cents, and round each share up, so the bill is always covered. Practice B: a quiz page. The questions are an array of objects. The script builds a fieldset with radio buttons for each one, and the submit event shows the score.
+And two independent exercises, described fully on the [practice page](practice.md), with solutions in the code folder. Practice A: a bill splitter. A bill amount, a tip, and the number of people, with the total and each person’s share updated live. Use whole cents, and round each share up, so the bill is always covered. Practice B: a quiz page. The questions are an array of objects. The script builds a fieldset with radio buttons for each one, and the submit event shows the score.
 
 [Write A here and check it](practice.md#split-bill){ .btn } [Write B here and check it](practice.md#quiz-page){ .btn }
 
@@ -125,7 +125,7 @@ And lines 20 to 31 test it with fixed dates, so the results don’t depend on wh
 
 {{picture 15-180-0 | Practice C: is the café open now? Terminal real output - Node.js 22.23.4; $ node opening.js; Thu 07:59 closed; Thu 08:00 open; Thu 17:59 open; Thu 18:00 closed; Sat 10:00 open; Sat 17:30 closed; Sun 12:00 closed}}
 
-The real output: 7:59 on Thursday, closed. Eight o’clock, open. 5:59 open. Six o’clock, closed. Saturday at ten, open, at 5:30 closed, and Sunday, closed. Testing the edges like this is the best way to catch an off-by-one mistake, like using less than or equal instead of less than. In your practice materials, the next step is to show open now, or closed now, on the café’s contact page.
+The real output: 7:59 on Thursday, closed. Eight o’clock, open. 5:59 open. Six o’clock, closed. Saturday at ten, open, at 5:30 closed, and Sunday, closed. Testing the edges like this is the best way to catch an off-by-one mistake, like using less than or equal instead of less than. On the [practice page](practice.md), the next step is to show open now, or closed now, on the café’s contact page.
 
 [Write C here and check it](practice.md#open-now){ .btn }
 
@@ -183,7 +183,7 @@ And here are the JavaScript words from this chapter, in one place, so you can re
 
 A promise: a value that arrives later. Async marks a function that can wait, and await waits. And a module: a file that exports things for other files to import.
 
-### Where JavaScript appears in the rest of the course
+### Where JavaScript appears in the rest of the book
 
 | Where | What you’ll use |
 | --- | --- |
@@ -192,6 +192,6 @@ A promise: a value that arrives later. Async marks a function that can wait, and
 | Chapter 26 | web APIs: C# sends JSON, and fetch in the browser reads it |
 | Chapter 27 | security: XSS, and why the server never trusts the browser |
 
-Here’s where you’ll use this chapter’s JavaScript later in the course. In TaskFlow’s pages, from Chapter 17: small scripts for live checks, showing and hiding things, and asking for confirmation before deleting. In Chapter 19 on forms and validation, ASP.NET Core can add browser-side checks for you, based on your C# rules, using JavaScript like what you wrote today. In Chapter 26 web APIs: your C# code sends JSON, and fetch reads it, exactly as with the menu.
+Here’s where you’ll use this chapter’s JavaScript later in the book. In TaskFlow’s pages, from Chapter 17: small scripts for live checks, showing and hiding things, and asking for confirmation before deleting. In Chapter 19 on forms and validation, ASP.NET Core can add browser-side checks for you, based on your C# rules, using JavaScript like what you wrote today. In Chapter 26 web APIs: your C# code sends JSON, and fetch reads it, exactly as with the menu.
 
 And in Chapter 27 security, where cross-site scripting, and the rule that the server never trusts the browser, come back in detail.

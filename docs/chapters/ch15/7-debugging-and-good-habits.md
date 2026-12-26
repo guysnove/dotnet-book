@@ -17,7 +17,7 @@ lesson: 7
 
 When a page doesn’t work, here’s how to investigate in the browser’s developer tools. First, the console. Read any red error: its type, its message, and the file and line number. Click the file name, and the tools jump to that line. Second, `console.log`. Print the values your code is really working with. Is that number really a number, or the text 2.2? Log it, and see. Third, the Sources panel, which is a real debugger, like the one you used in Chapter 10. Find your script, and click a line number to set a breakpoint.
 
-Then use the page. When that line is about to run, everything pauses. Hover over a variable to see its value, and use the step buttons to run one line at a time. And the Elements panel shows the live DOM, so you can check whether your code really added that class or that list item. I’m describing these tools rather than showing recordings, but you’ll see the effects of the same techniques in the case study.
+Then use the page. When that line is about to run, everything pauses. Hover over a variable to see its value, and use the step buttons to run one line at a time. And the Elements panel shows the live DOM, so you can check whether your code really added that class or that list item. I’m describing these tools rather than showing them, but you’ll see the effects of the same techniques in the case study.
 
 ### ESLint: finding mistakes before they run
 

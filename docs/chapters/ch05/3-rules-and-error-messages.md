@@ -97,13 +97,13 @@ Guided exercise two. This program has four lines, and every line has a mistake. 
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-Then come back, and I’ll show you something surprising that happens along the way.
+Something surprising happens along the way.
 
 {{code 05/Mistakes/Program.cs 1-4}}
 
 {{picture 05-032-1 | Errors come in waves. Terminal real output (paths shortened, # notes added); $ dotnet build # first build: the broken program; Program.cs(1,43): error CS1002:; expected; Program.cs(3,19): error Too many characters in character literal; Program.cs(4,19): error CS1010: Newline in constant; Program.cs(4,29): error CS1002:; expected; Program.cs(4,29): error CS1026: ) expected; $ dotnet build # after fixing those; Program.cs(1,1): error CS0103: The name does not exist in the current context … The picture shows more.}}
 
-Welcome back. Here’s what really happened when I did this exercise. This surprises almost every beginner. The first build reported five errors. A missing semicolon on line 1. The single quotes on line 3. And three errors on line 4, all caused by the missing closing quote. But look closely. Nothing about the small c in console, on line 1, or the small l in Writeline, on line 2. Why not? Because the compiler works in stages.
+Here’s what really happened when I did this exercise. This surprises almost every beginner. The first build reported five errors. A missing semicolon on line 1. The single quotes on line 3. And three errors on line 4, all caused by the missing closing quote. But look closely. Nothing about the small c in console, on line 1, or the small l in Writeline, on line 2. Why not? Because the compiler works in stages.
 
 First, it checks the grammar: semicolons, quotes, and brackets. Only when the grammar is correct does it check the meaning: does a thing called console exist? So after I fixed the punctuation, I built again, and two new errors appeared. Console doesn’t exist, and Writeline isn’t defined. I fixed those two: a capital C, and a capital L. And this time, dotnet run printed all four lines. Welcome to my program. Today we learn C#. Have fun. Goodbye.
 
@@ -135,4 +135,4 @@ There’s one more kind of problem. Some mistakes can’t be caught by the compi
 
 The program built successfully, because the code follows all the rules. It started running, and printed Start. Then, on line 2, it crashed. Unhandled exception: index out of range. Index was outside the bounds of the array. And it tells you where: in `Program.cs`, line 2. End was never printed, because the program stopped at the crash. So now you know all three kinds of problem. Errors stop the build. Warnings let it build, but point at risks.
 
-And exceptions happen while the program runs, and stop it at that line. In Chapter 10, you’ll learn to use the debugger to investigate exceptions, and later in the course, how to handle them gracefully, so your program doesn’t crash.
+And exceptions happen while the program runs, and stop it at that line. In Chapter 10, you’ll learn to use the debugger to investigate exceptions, and later in the book, how to handle them gracefully, so your program doesn’t crash.

@@ -21,7 +21,7 @@ How it looks, the colours, fonts, and layout, is the job of CSS, which you’ll 
 
 First, what actually happens when you open a web page? An HTML file is just a text file, like a C# file. You can write it in VS Code, or even Notepad. Its name usually ends in `.html`. The browser opens the file and reads it, from top to bottom. In Chapter 2, you saw the browser download pages from a server. In this chapter, it opens them straight from a folder on your computer, which works exactly the same way for HTML. From the tags, the browser builds a tree of elements in memory, called the DOM, short for Document Object Model.
 
-A heading inside the body, a list item inside a list. You’ll use the DOM with JavaScript later in the course. And finally, it draws that tree on the screen. Unlike C#, there’s no compiling and no dotnet run: you save the file, refresh the browser, and see the change.
+A heading inside the body, a list item inside a list. You’ll use the DOM with JavaScript later in the book. And finally, it draws that tree on the screen. Unlike C#, there’s no compiling and no dotnet run: you save the file, refresh the browser, and see the change.
 
 ### HTML compared with C#
 
@@ -32,7 +32,7 @@ A heading inside the body, a list item inside a list. You’ll use the DOM with 
 | Mistakes stop the build | Mistakes are silently repaired |
 | Loops, decisions, variables | No loops, no variables: just content |
 
-If you’ve followed the course so far, you know C#. HTML is a very different kind of language, and it helps to see how. C# is a programming language. It gives the computer instructions, step by step, with variables, decisions, and loops. It’s compiled with dotnet build, and mistakes stop the build with an error. HTML is a markup language: the ML in its name. It doesn’t give instructions. It marks up content, labelling each piece: this is a heading, this is a list.
+If you’ve followed the book so far, you know C#. HTML is a very different kind of language, and it helps to see how. C# is a programming language. It gives the computer instructions, step by step, with variables, decisions, and loops. It’s compiled with dotnet build, and mistakes stop the build with an error. HTML is a markup language: the ML in its name. It doesn’t give instructions. It marks up content, labelling each piece: this is a heading, this is a list.
 
 The browser opens it directly, with no build step, and it quietly repairs mistakes instead of stopping. HTML stands for HyperText Markup Language. Hypertext means text with links to other text, which is the whole idea of the web.
 
@@ -46,7 +46,7 @@ The browser opens it directly, with no build step, and it quietly repairs mistak
 | 2014 | HTML5 becomes an official W3C Recommendation |
 | Today | HTML is a “living standard”, maintained by WHATWG and updated continuously |
 
-A tiny bit of history, so the names you’ll hear make sense. In 1991 Tim Berners-Lee, who invented the web at CERN, published the first description of HTML’s tags. In the nineties, browsers competed by inventing their own tags, so a page could look completely different, or not work at all, in another browser. In the two thousands, standards organisations pushed for one shared set of rules that every browser follows. In 2014 HTML five became an official recommendation of the W3C, the World Wide Web Consortium. That’s why you’ll often hear modern HTML called HTML five.
+A tiny bit of history, so the names you’ll hear make sense. In 1991 Tim Berners-Lee, who invented the web at CERN, published the first description of HTML’s tags. In the nineties, browsers competed by inventing their own tags, so a page could look completely different, or not work at all, in another browser. In the two thousands, standards organisations pushed for one shared set of rules that every browser follows. In 2014 HTML5 became an official recommendation of the W3C, the World Wide Web Consortium. That’s why you’ll often hear modern HTML called HTML5.
 
 And today, HTML is a living standard, maintained by a group called WHATWG, and updated continuously, rather than in big numbered versions. The doctype html line on every page simply means: modern HTML.
 

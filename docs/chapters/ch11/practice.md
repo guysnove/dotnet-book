@@ -7,7 +7,7 @@ chapter: 11
 Write your page in the box and select “Check my answer”. You see your page while you type, and the check tells you what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 Every exercise has a solution in `code/` (named below). Open any `.html` file in a browser by double-clicking it. Type your pages yourself, and check each one with a validator, either https://validator.w3.org/ or `html-validate`.
 

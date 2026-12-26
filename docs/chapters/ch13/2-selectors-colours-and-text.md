@@ -135,7 +135,7 @@ The lead paragraph is larger and bold. And the small print is smaller, grey, and
 
 {{picture 13-029-0 | Text and fonts, in the browser. Screenshot. Chromium; OUR STORY; Sunny Café opened in 2019 with one coffee machine and three tables. Today we serve over two hundred customers a day. Every cake is baked here, every morning, from simple ingredients. Prices include VAT.}}
 
-The real screenshot. OUR STORY in capitals, though the HTML says Our story. A bold lead paragraph, a normal paragraph, and the small print on the right. The browser’s computed sizes confirm the rem arithmetic: the heading is 40 pixels, which is 2.5 times 16. The lead is 22.4 pixels, and the small print, 12.8. One more note: the fonts you can rely on are the ones installed on people’s devices, like Arial and Georgia. Websites can also download fonts, which you can explore later with the web font resources in the materials.
+The real screenshot. OUR STORY in capitals, though the HTML says Our story. A bold lead paragraph, a normal paragraph, and the small print on the right. The browser’s computed sizes confirm the rem arithmetic: the heading is 40 pixels, which is 2.5 times 16. The lead is 22.4 pixels, and the small print, 12.8. One more note: the fonts you can rely on are the ones installed on people’s devices, like Arial and Georgia. Websites can also download fonts, which you can explore later with a free service such as Google Fonts.
 
 ### Fonts you can rely on
 

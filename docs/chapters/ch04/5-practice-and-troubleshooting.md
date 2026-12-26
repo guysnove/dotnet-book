@@ -19,7 +19,7 @@ Guided exercise one: check your whole toolkit. Open a new terminal and run three
 | `git --version` | git version 2.something |
 | `code --version` | VS Code’s version (if “Add to PATH” was ticked) |
 
-Dotnet `--version` should print 10.0, point something. Git `--version` should print git version two, point something. And code `--version` should print VS Code’s version number. If it says command not found, VS Code is probably installed, but wasn’t added to the PATH. On a Mac, open VS Code, press command, shift, and P, type shell command, and choose install code command in PATH. On Windows, re-run the installer and tick add to PATH.
+Dotnet `--version` should print 10.0 and one more number. Git `--version` should print `git version 2` and some more numbers. And code `--version` should print VS Code’s version number. If it says command not found, VS Code is probably installed, but wasn’t added to the PATH. On a Mac, open VS Code, press command, shift, and P, type shell command, and choose install code command in PATH. On Windows, re-run the installer and tick add to PATH.
 
 </details>
 
@@ -108,7 +108,7 @@ Exercise three, putting it all together. Create a second app from scratch, calle
 4. Edit `Program.cs` to print 3 lines about yourself.
 5. `dotnet run`, then `git init`, `dotnet new gitignore`, `git add .` and `git commit -m "First version of AboutMe"`.
 
-First, go into your projects folder, and check where you are with PWD. Create the app: dotnet new console, `-o`, AboutMe. Move into it, and open it in VS Code by typing code, space, dot. Edit `Program.cs`, using three `Console.WriteLine` lines. Don’t forget the quotes, the brackets, and the semicolons. Run it with dotnet run. When it works, git init, create the `.gitignore` file, git add dot, and git commit with a message. If you got stuck anywhere, that’s exactly what the troubleshooting section is for, coming up next.
+First, go into your projects folder, and check where you are with PWD. Create the app: dotnet new console, `-o`, AboutMe. Move into it, and open it in VS Code by typing code, space, dot. Edit `Program.cs`, using three `Console.WriteLine` lines. Don’t forget the quotes, the brackets, and the semicolons. Run it with dotnet run. When it works, git init, create the `.gitignore` file, `git add .`, and git commit with a message. If you got stuck anywhere, that’s exactly what the troubleshooting section is for, coming up next.
 
 </details>
 
@@ -128,7 +128,7 @@ Exercise four: be the debugger. Each of these commands has a mistake. Find it, a
 | `git commit "first"` | `-m` is missing before the message | `git commit -m "first"` |
 | `$ dotnet --version` | the prompt (`$`) was typed too | `dotnet --version` |
 
-Dotnet new consle: the template name is misspelled. It should be console. The SDK would tell you no template was found, and might even suggest the right one. Dotnet run, typed without a space. Commands and their parts must be separated by spaces. Cd My Projects: the folder name has a space, so the terminal sees two separate words. Put it in quotes. Git commit, then a message in quotes: it’s missing `-m`, which tells Git that what follows is the message. Without it, Git gets confused, or opens a text editor and waits for you to type a message there.
+`dotnet new` consle: the template name is misspelled. It should be console. The SDK would tell you no template was found, and might even suggest the right one. `dotnet run`, typed without a space. Commands and their parts must be separated by spaces. Cd My Projects: the folder name has a space, so the terminal sees two separate words. Put it in quotes. Git commit, then a message in quotes: it’s missing `-m`, which tells Git that what follows is the message. Without it, Git gets confused, or opens a text editor and waits for you to type a message there.
 
 And the last one includes the dollar sign from the prompt. Never type the prompt. Spotting small mistakes like these quickly is a real skill, and you just practised it.
 
@@ -145,7 +145,7 @@ Exercise five: build the Git habit. Using your AboutMe app, make three commits, 
 3. Add a silly line, then undo it with `git restore Program.cs`. Check that `git status` is clean.
 4. Run `git log --oneline`. You should see 3 commits: your first one and the two new ones.
 
-First, add a line about your favourite food. Save, then git status, git diff, git add dot, and git commit with the message add favourite food. Reading the diff before every commit is the important part. Second, add a line about a place you’d like to visit, and commit again, with a clear message. Third, add a silly line, and then undo it with git restore. Check that git status shows no changes. Finally, run `git log --oneline`.
+First, add a line about your favourite food. Save, then git status, git diff, `git add .`, and git commit with the message add favourite food. Reading the diff before every commit is the important part. Second, add a line about a place you’d like to visit, and commit again, with a clear message. Third, add a silly line, and then undo it with git restore. Check that git status shows no changes. Finally, run `git log --oneline`.
 
 You should see your new commits listed, newest first. If you can do this comfortably, you already know the Git commands that professionals use most often every day.
 
@@ -161,7 +161,7 @@ You should see your new commits listed, newest first. If you can do this comfort
 
 Here’s practice to do on your own, after this chapter. One, a terminal tour. Using only the terminal, navigate to your Documents folder, list what’s in it, and create a new folder there. Then open your file manager, and confirm that the folder really appeared. Two, a README. Add a `README.md` file to your AboutMe project, with a heading, a sentence about the project, and a how to run it section. Commit it. Three, to GitHub. Create an empty, private repository on GitHub called AboutMe, and push your project to it, following the preview steps from earlier.
 
-Then refresh the page on GitHub, and see your files and your README appear. If it doesn’t work the first time, that’s normal, and the practice materials walk through the common problems. As always, detailed instructions, hints, and model answers are in this chapter’s practice materials.
+Then refresh the page on GitHub, and see your files and your README appear. If it doesn’t work the first time, that’s normal, and the [practice page](practice.md) walks through the common problems. As always, detailed instructions, hints, and model answers are on the [practice page](practice.md).
 
 ## Troubleshooting {: data-t="4644" }
 
@@ -192,9 +192,9 @@ Updating within .NET 10 should not break your projects. Moving to a new major ve
 
 Software tools get updated regularly, mostly to fix security problems. Here’s how to keep yours current, without stress. The .NET SDK gets security updates every month. On Windows, winget upgrade, followed by the package’s name, updates it. Or download and run the latest installer from the same page as before. On Linux, your package manager’s normal updates include it. VS Code updates itself. When it says an update is ready, just restart it. Extensions, like the C# Dev Kit, update automatically by default.
 
-And Git updates occasionally. Re-run its installer, or use your package manager. Updates within .NET 10 like going from 10.0.1 to 10.0 point two, never break your projects. Moving to a completely new major version, like .NET 11 or 12, is a deliberate decision you’d make later, and the course code is written for .NET 10.
+And Git updates occasionally. Re-run its installer, or use your package manager. Updates within .NET 10 like going from 10.0.1 to 10.0.2, never break your projects. Moving to a completely new major version, like .NET 11 or 12, is a deliberate decision you’d make later, and the book code is written for .NET 10.
 
-### Your working routine for the rest of the course
+### Your working routine for the rest of the book
 
 1. Open your project folder in VS Code (File, then Open Folder, or `code .`).
 2. Open the integrated terminal (Ctrl + backtick).
@@ -213,11 +213,11 @@ And when something works, commit it. Status, diff, add, commit. Write a little, 
 3. **Look in the docs:** the official ones are at learn.microsoft.com/dotnet.
 4. **Ask well:** say what you tried, what you expected and what happened, and paste the exact error.
 
-Every developer gets stuck, every day. What separates experienced developers is how they get unstuck. Here’s the process. Step one: read the whole error message, slowly. As you’ve seen today, error messages usually say exactly what’s wrong, and where. Step two: search for it. Copy the exact message into a search engine, but remove your own folder names and personal details, which make the search less useful. Error codes, like CS1002, are especially good search terms. Step three: check the official documentation, at `learn.microsoft.com/dotnet`. It’s free, detailed, and kept up to date. Each chapter’s resources page lists the relevant sections.
+Every developer gets stuck, every day. What separates experienced developers is how they get unstuck. Here’s the process. Step one: read the whole error message, slowly. As you’ve seen in this chapter, error messages usually say exactly what’s wrong, and where. Step two: search for it. Copy the exact message into a search engine, but remove your own folder names and personal details, which make the search less useful. Error codes, like CS1002, are especially good search terms. Step three: check the official documentation, at `learn.microsoft.com/dotnet`. It’s free, detailed, and kept up to date. Each chapter’s resources page lists the relevant sections.
 
 And step four, if you still need help, ask well. Whether you’re asking a classmate, a forum, or an AI assistant, say what you were trying to do, what you expected, what actually happened, and paste the exact error message. A clear question usually gets a good answer quickly, and very often, writing the question clearly helps you spot the answer yourself.
 
-### No laptop? Options for following the course
+### No laptop? Options for following the book
 
 | You can follow fully | You need another way |
 | --- | --- |
@@ -227,9 +227,9 @@ And step four, if you still need help, ask well. Whether you’re asking a class
 
 The other way: cloud environments, such as GitHub Codespaces, run VS Code in your browser. Check their current free limits.
 
-What if you don’t have a computer where you can install software? You can follow this course fully on a Windows 11 computer, a reasonably recent Mac, or a Linux PC. You can’t install these tools on tablets or phones, on most Chromebooks, although some can run Linux apps, or on school and work computers that are locked down. If that’s your situation, one option is a cloud development environment, such as GitHub Codespaces, which runs VS Code and a terminal inside your browser, on a computer in the cloud. Free usage limits change over time, so check the current details before relying on it. The practice materials for this chapter have more on this.
+What if you don’t have a computer where you can install software? You can follow this book fully on a Windows 11 computer, a reasonably recent Mac, or a Linux PC. You can’t install these tools on tablets or phones, on most Chromebooks, although some can run Linux apps, or on school and work computers that are locked down. If that’s your situation, one option is a cloud development environment, such as GitHub Codespaces, which runs VS Code and a terminal inside your browser, on a computer in the cloud. Free usage limits change over time, so check the current details before relying on it. The [practice page](practice.md) has more on this.
 
-### Cheat sheet: today’s commands
+### Cheat sheet: this chapter’s commands
 
 | Command | What it does |
 | --- | --- |
@@ -250,9 +250,9 @@ What if you don’t have a computer where you can install software? You can foll
 | `git log --oneline` | show the history |
 | `git restore file` | undo changes to a file that are not committed |
 
-Here’s a cheat sheet of every command from today, in one place. It’s also in the practice materials, so you can print it or keep it next to your keyboard. Moving around: PWD, LS, CD, and cd ... Working with files and folders: MKDIR, CP, MV, and RM, carefully. Checking .NET: dotnet `--version`. Creating an app: dotnet new console, `-o`, and a name. Running and building: dotnet run, dotnet build, and dotnet watch run. Starting with Git, and checking changes: git init, git status, and git diff. Saving snapshots: git add dot, and git commit `-m` with a message.
+Here’s a cheat sheet of every command from this chapter, in one place. You can print this page, or keep it open next to your work. Moving around: `pwd`, `ls`, `cd`, and `cd ..`. Working with files and folders: `mkdir`, `cp`, `mv`, and `rm`, carefully. Checking .NET: dotnet `--version`. Creating an app: dotnet new console, `-o`, and a name. Running and building: dotnet run, dotnet build, and dotnet watch run. Starting with Git, and checking changes: git init, git status, and git diff. Saving snapshots: `git add .`, and git commit `-m` with a message.
 
-And looking back or undoing: `git log --oneline`, and git restore. That’s fewer than 20 commands, and they’ll carry you through the entire course. You’ll add a few more as we go.
+And looking back or undoing: `git log --oneline`, and git restore. That’s fewer than 20 commands, and they’ll carry you through the entire book. You’ll add a few more as we go.
 
 ## Case study {: data-t="5074" }
 
@@ -266,7 +266,7 @@ One more short case study, about why version control matters so much. It’s Fri
 
 {{picture 04-076-0 | Five steps. 1: install the .NET SDK, VS Code and Git. 2: get access: your GitHub account is added to the team. 3: git clone the team’s repository. 4: dotnet build and dotnet run. 5: your first commit, a tiny fix, reviewed by a teammate.}}
 
-Here’s why this chapter matters in the real world. Imagine your first day as a junior developer at a company that builds a hospital appointment system with .NET. Your first task is usually exactly what you did today: install the .NET SDK, an editor, and Git. A teammate adds your GitHub account to the company’s organisation, so you can see the code. You clone the team’s repository, which means downloading the project, with its full history, using git clone.
+Here’s why this chapter matters in the real world. Imagine your first day as a junior developer at a company that builds a hospital appointment system with .NET. Your first task is usually exactly what you did in this chapter: install the .NET SDK, an editor, and Git. A teammate adds your GitHub account to the company’s organisation, so you can see the code. You clone the team’s repository, which means downloading the project, with its full history, using git clone.
 
 You run dotnet build and dotnet run, to check that everything works on your machine. And then, often on day one, you make a tiny change, maybe fixing a typo on a page, commit it, and a teammate reviews it. This process is called onboarding. Every skill in it, you practised today. Many new developers say their first day was easier than expected, because they’d already done exactly this.
 
@@ -277,12 +277,12 @@ You run dotnet build and dotnet run, to check that everything works on your mach
 | Mistake | What to know |
 | --- | --- |
 | Installing only the runtime | Developers need the SDK. The runtime alone can’t build programs. |
-| Mixing up Visual Studio and VS Code | This course uses Visual Studio Code, not Visual Studio. |
+| Mixing up Visual Studio and VS Code | This book uses Visual Studio Code, not Visual Studio. |
 | Typing the prompt | Don’t type the `$` or `PS C:\>` part. Only the command. |
 | Committing `bin` and `obj` | Use `.gitignore`. Generated files don’t belong in Git. |
 | Using `rm` without thinking | `rm` deletes permanently. Check `pwd` and the name first. |
 
-A quick review of common mistakes. Installing only the runtime. Developers need the SDK. The runtime alone can’t build programs. Installing Visual Studio instead of Visual Studio Code. This course uses VS Code. Typing the prompt. When instructions show a dollar sign or PS, C colon, and so on, don’t type that part. Only the command after it. Committing the bin and obj folders. Use a `.gitignore` file. Generated files don’t belong in Git. And using RM without thinking. It deletes permanently. Check where you are, and the file name, first.
+A quick review of common mistakes. Installing only the runtime. Developers need the SDK. The runtime alone can’t build programs. Installing Visual Studio instead of Visual Studio Code. This book uses VS Code. Typing the prompt. When instructions show a dollar sign or PS, C colon, and so on, don’t type that part. Only the command after it. Committing the bin and obj folders. Use a `.gitignore` file. Generated files don’t belong in Git. And using RM without thinking. It deletes permanently. Check where you are, and the file name, first.
 
 ## New words {: data-t="5252" }
 

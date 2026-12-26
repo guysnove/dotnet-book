@@ -5,7 +5,7 @@ lesson: 0
 
 # 30. Capstone — Build a Complete Web Application
 
-Welcome to Chapter 30, the last chapter of the course: the capstone. A capstone is the final stone placed on top of a wall. It holds the others together. In this chapter you won’t learn many new tools. Instead, you’ll use almost everything you’ve learned, together, on one piece of work. That piece of work is a new feature for TaskFlow: checklists.
+Welcome to Chapter 30, the last chapter of the book: the capstone. A capstone is the final stone placed on top of a wall. It holds the others together. In this chapter you won’t learn many new tools. Instead, you’ll use almost everything you’ve learned, together, on one piece of work. That piece of work is a new feature for TaskFlow: checklists.
 { .lead }
 
 A task like pack the old office is big. With a checklist, you break it into small steps, buy boxes, pack books, label every box, and tick them off as you go. You’ll build it all the way: plan it, store it in the database, show it on pages, offer it through the API, secure it, test it, keep it in Git, and deploy it to a server that already has real users. Everything you’ll see was really built, run and tested for this chapter, commit by commit, including the mistakes.

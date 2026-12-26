@@ -25,7 +25,7 @@ And the percent sign is the remainder operator, also called modulo. `7 % 2` mean
 
 {{code 06/Arithmetic/Program.cs 1-12}}
 
-Here’s a program called Arithmetic, which tries every operator. Lines 2 to 6 print the results of the five operators, using seven and two. Line 7 divides 7.0 by two. Notice the point zero. And lines 9 to 12 use division and remainder together, to turn a number of minutes into hours and minutes.
+Here’s a program called Arithmetic, which tries every operator. Lines 2 to 6 print the results of the five operators, using seven and two. Line 7 divides 7.0 by two. Notice the `.0`. And lines 9 to 12 use division and remainder together, to turn a number of minutes into hours and minutes.
 
 {{picture 06-027-0 | Arithmetic: the operators in action. Text in a terminal window. The text of the lesson describes it.}}
 
@@ -130,7 +130,7 @@ You’ll use `++` all the time in Chapter 8, for counting in loops. The real out
 
 You’ll see `++` written in two ways: after the variable, and before it. On a line of its own, they do exactly the same thing. They only differ when used inside a bigger expression. Here’s a real test. `a++`, with the plus signs after, is called post-increment. It gives you the old value first, and then adds one. So b gets five, and then a becomes six. `++` c, with the plus signs before, is pre-increment.
 
-It adds one first, and then gives you the new value. So c becomes six, and d gets six. The real output confirms it. A six, b five. C six, d six. My advice: avoid using `PlusPlus` inside bigger expressions. Put it on its own line, where the two forms are identical, and nobody has to think about it. Clear code beats clever code.
+It adds one first, and then gives you the new value. So c becomes six, and d gets six. The real output confirms it. A six, b five. `c` six, `d` six. My advice: avoid using `PlusPlus` inside bigger expressions. Put it on its own line, where the two forms are identical, and nobody has to think about it. Clear code beats clever code.
 
 ## Guided exercise 1 {: data-t="2193" }
 
@@ -144,7 +144,7 @@ It adds one first, and then gives you the new value. So c becomes six, and d get
 
 Time for your first guided exercise. You’ll write a temperature converter, from Celsius to Fahrenheit. Create a console app called TempConverter. Ask the user for a temperature in Celsius. The answer is text, so you need to turn it into a number. I’ll explain this line properly later in the chapter. For now, type it exactly as shown: double `celsius = double.Parse`, and inside the brackets, `Console.ReadLine`, two question marks, and zero in quotes. Calculate Fahrenheit, using the formula: Celsius times nine, divided by five, plus 32. Store it in a double variable called fahrenheit.
 
-And print the result with one decimal place. Inside the curly braces, after the variable name, put a colon and F one. That’s a format, which you’ll learn about later too.
+And print the result with one decimal place. Inside the curly braces, after the variable name, put `:F1`. That’s a format, which you’ll learn about later too.
 
 [Write it here and check it](practice.md#temp-converter){ .btn }
 
@@ -154,7 +154,7 @@ Test it with zero, which should give 32 and 100, which should give 212.
 
 {{code 06/TempConverter/Program.cs 1-7}}
 
-Here’s one possible answer. The question, and the conversion of the answer into a double. The formula. Celsius times nine, divided by five, plus 32. Because celsius is a double, the whole calculation is done with decimals. And the output, with F one for one decimal place.
+Here’s one possible answer. The question, and the conversion of the answer into a double. The formula. Celsius times nine, divided by five, plus 32. Because celsius is a double, the whole calculation is done with decimals. And the output, with `F1` for one decimal place.
 
 {{picture 06-037-2 | Exercise 1, running, and a trap. Terminal real output; $ dotnet run; Temperature in Celsius: 0 C = 32.0 F; 21.5 = 70.7 F; # the same formula, written as 9 / 5 celsius + 32}}
 
@@ -172,7 +172,7 @@ We’re about halfway through the chapter. Let’s check what’s stuck so far, 
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-The answers. One: the third line is wrong, because n is declared twice. The second line is fine; it just assigns a new value. Two: 4.0 is a double, and 4.0 m is a decimal. Three: 20 divided by six is three, with integer division, and `20 % 6` is two, because three sixes are 18, leaving two. Four: three times two is six, plus one is seven. If any of these tripped you up, go back to that section before continuing. The second half of the chapter builds on all of them.
+The answers. One: the third line is wrong, because n is declared twice. The second line is fine; it just assigns a new value. Two: 4.0 is a double, and `4.0m` is a decimal. Three: 20 divided by six is three, with integer division, and `20 % 6` is two, because three sixes are 18, leaving two. Four: three times two is six, plus one is seven. If any of these tripped you up, go back to that section before continuing. The second half of the chapter builds on all of them.
 
 </details>
 
@@ -214,7 +214,7 @@ And lines 12 and 13 do the same division a second time, but by 3.0 instead of th
 
 The real output says the sum is 23. Correct. But the average is seven. Wrong! Because we printed both steps, we know the sum is fine, so the bug must be in the division. And now you can see it: sum is an int, and three is an int. So it’s integer division, giving seven, and only then is seven stored in the double. Storing the result in a double doesn’t help. The decimals were already lost.
 
-The fixed version divides by 3.0. Now it’s a double division, giving 7.66 repeating, printed as 7.67 with F two. Printing intermediate values like this is the simplest form of debugging, and professional developers still use it every day. In Chapter 10, you’ll learn to use the debugger, which lets you pause a program and look at every variable without changing the code.
+The fixed version divides by 3.0. Now it’s a double division, giving 7.66 repeating, printed as 7.67 with `F2`. Printing intermediate values like this is the simplest form of debugging, and professional developers still use it every day. In Chapter 10, you’ll learn to use the debugger, which lets you pause a program and look at every variable without changing the code.
 
 ## double vs. decimal {: data-t="2726" }
 

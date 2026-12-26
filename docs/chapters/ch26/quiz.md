@@ -60,9 +60,9 @@ And over-posting: a client setting fields it shouldn’t, by adding them to the 
 - OpenAPI first described Create as 200, not 201.
 - An internal record silently disabled minimal API validation.
 
-Before the quiz, let’s remember the four real surprises from this chapter. None of them came with an error message. Each one was found by looking carefully at a real answer. Dot NET ten answers 401, not a redirect, for API endpoints: a recent change that older tutorials won’t mention. The friendly status code pages from [Chapter 18](../ch18/5-friendly-error-pages.md) turned the API’s 401 into an HTML page, until Skip Status Code Pages. The OpenAPI document first described Create as 200, until the code declared the truth. And one missing word, public, silently switched off validation in the minimal API.
+Before the quiz, let’s remember the four real surprises from this chapter. None of them came with an error message. Each one was found by looking carefully at a real answer. .NET 10 answers 401, not a redirect, for API endpoints: a recent change that older tutorials won’t mention. The friendly status code pages from [Chapter 18](../ch18/5-friendly-error-pages.md) turned the API’s 401 into an HTML page, until Skip Status Code Pages. The OpenAPI document first described Create as 200, until the code declared the truth. And one missing word, public, silently switched off validation in the minimal API.
 
-### This chapter’s materials
+### This chapter’s code
 
 | File or folder | What’s inside |
 | --- | --- |
@@ -70,7 +70,5 @@ Before the quiz, let’s remember the four real surprises from this chapter. Non
 | code/CaseEntityApi | the case study’s shortcut API |
 | code/MinimalApiLab | the café menu |
 | code/Solutions/TaskFlowPractice | solutions A and B |
-| exercises.md, quiz.md, solutions.md | everything from the video, to work through at your own pace |
-| resources.md | Microsoft’s documentation pages used in this chapter |
 
-Everything from this chapter is in the materials. TaskFlow, with the API and the Quick list. Case Entity API, so you can reproduce the case study yourself, with curl. Minimal API Lab, the café menu. The solutions to the independent exercises. The exercises, the quiz, and worked solutions, as text files. And the resources: links to Microsoft’s documentation, including the page about the .NET 10 change to cookie redirects.
+Everything is in the `code/26` folder of the [book’s code](https://github.com/guysnove/dotnet-book/tree/main/code/26). TaskFlow, with the API and the Quick list. Case Entity API, so you can reproduce the case study yourself, with curl. Minimal API Lab, the café menu. And the solutions to the independent exercises. The exercises themselves are on the [practice page](practice.md).

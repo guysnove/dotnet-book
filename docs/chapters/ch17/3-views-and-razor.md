@@ -55,7 +55,7 @@ Lines 16 to 23: an if and else, written exactly as in C#, but starting with an a
 
 {{code 17/MvcBasics/Views/Hello/Razor.cshtml 20-35}}
 
-Line 32 writes the visitor’s comment, with its script tag. Line 34 is an email address. It contains an at sign, but Razor recognises email addresses and leaves them alone. If you ever need an at sign that Razor would misunderstand, write two at signs. And line 35: a link, but with no H ref. Instead, it has three attributes starting with asp dash: `asp-controller`, `asp-action`, and `asp-route` name. These are tag helpers. Let’s see what all of this produced.
+Line 32 writes the visitor’s comment, with its script tag. Line 34 is an email address. It contains an at sign, but Razor recognises email addresses and leaves them alone. If you ever need an at sign that Razor would misunderstand, write two at signs. And line 35: a link, but with no `href`. Instead, it has three attributes starting with asp dash: `asp-controller`, `asp-action`, and `asp-route` name. These are tag helpers. Let’s see what all of this produced.
 
 ### Razor.cshtml in the browser
 
@@ -87,7 +87,7 @@ This is the main part of the real response, from curl. All the C# has gone. The 
 
 And the quote marks became codes too. This is called HTML encoding. Razor does it automatically for every value you write with an at sign. The browser displays these codes as the characters, but never treats them as tags, so the script can’t run. This protects your site from an attack called cross-site scripting, where someone types a script into a form, hoping it will run in other visitors’ browsers. You’ll study it properly in Chapter 27. Razor has a way to switch encoding off, called `Html.Raw`. Avoid it, especially for anything a visitor could have typed.
 
-And finally, the link. The tag helper turned `asp-controller` hello, `asp-action` greet, and `asp-route` name Ana into a real H ref: `/Hello/Greet?name=Ana`. The routing system wrote the address for us.
+And finally, the link. The tag helper turned `asp-controller` hello, `asp-action` greet, and `asp-route` name Ana into a real `href`: `/Hello/Greet?name=Ana`. The routing system wrote the address for us.
 
 ### Razor in one table
 

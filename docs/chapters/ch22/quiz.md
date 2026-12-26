@@ -56,4 +56,4 @@ CREATE INDEX IX_Tasks_Due ON Tasks (Due);
 PRAGMA foreign_keys = ON;   -- SQLite only
 ```
 
-And a one-page cheat sheet, with the shapes of everything you’ve used, also in your materials. Reading: select with where, order by and limit; grouping; and a left join. Changing, inside a transaction: insert, update, delete, each with where, and commit, or rollback. And design: create table, create index, and SQLite’s foreign key pragma. Keep it next to you while you practise. After a few days, you won’t need it.
+That is a one-page cheat sheet, with the shapes of everything you’ve used. Reading: select with where, order by and limit; grouping; and a left join. Changing, inside a transaction: insert, update, delete, each with where, and commit, or rollback. And design: create table, create index, and SQLite’s foreign key pragma. Keep it next to you while you practise. After a few days, you won’t need it.

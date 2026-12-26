@@ -7,7 +7,7 @@ chapter: 23
 Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 A web page can’t open a real SQLite file. So each box has one more file: a tiny copy of EF Core, with a database in memory. Your code is the same as in a real project. `Db.Show = true` prints each command that goes to the database, in short form. Migrations, `dotnet ef` and the real SQL still need your own computer.
 

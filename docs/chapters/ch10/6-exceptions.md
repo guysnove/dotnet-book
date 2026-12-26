@@ -75,7 +75,7 @@ And CheckQuantity throws.
 
 {{output 10/Bubbling}}
 
-The real output. CheckQuantity throws. The exception leaves CheckQuantity immediately. PlaceOrder has no catch, so it leaves PlaceOrder too, skipping its next line, but its finally runs on the way out. It reaches the main code, which has a matching catch, so it’s caught there. And the program carries on. This is called bubbling up. An exception rises through the methods until something catches it. If nothing does, the program crashes, and you get a stack trace. That’s why you don’t need a try and catch in every method. Catch where you can actually do something useful, often near the top, where you can show a message to the user. ASP.NET Core does this for you on every web request, which you’ll see later in the course.
+The real output. CheckQuantity throws. The exception leaves CheckQuantity immediately. PlaceOrder has no catch, so it leaves PlaceOrder too, skipping its next line, but its finally runs on the way out. It reaches the main code, which has a matching catch, so it’s caught there. And the program carries on. This is called bubbling up. An exception rises through the methods until something catches it. If nothing does, the program crashes, and you get a stack trace. That’s why you don’t need a try and catch in every method. Catch where you can actually do something useful, often near the top, where you can show a message to the user. ASP.NET Core does this for you on every web request, which you’ll see later in the book.
 
 ### Exceptions you’ll meet most often
 

@@ -123,14 +123,14 @@ Without the enctype, the form still submits without any error. But the server re
 
 ## Independent practice {: data-t="3705" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Practice | What to build |
 | --- | --- |
 | **A: A customer survey** | A 1-to-5 rating with radio buttons in a fieldset, checkboxes for what people had, a date of visit, and a textarea for ideas. |
 | **B: Book a meeting room** | A required room drop-down, a date no earlier than 9 November, a start time on the half hour (step), 1 to 4 hours, and an optional checkbox. |
 
-And two independent exercises, described fully in the practice materials, with solutions in FormEcho’s wwwroot folder. Practice A: a customer survey. A rating from one to five, as radio buttons in a fieldset. Checkboxes for what the customer had. A date of visit, and a text area for ideas. Practice B: a meeting room booking form. A required drop-down for the room. A date that can’t be earlier than the ninth of November. A start time that must be on the hour or half hour: look up the step attribute on MDN. A number of hours, from one to four. And an optional checkbox for coffee.
+And two independent exercises, described fully on the [practice page](practice.md), with solutions in FormEcho’s wwwroot folder. Practice A: a customer survey. A rating from one to five, as radio buttons in a fieldset. Checkboxes for what the customer had. A date of visit, and a text area for ideas. Practice B: a meeting room booking form. A required drop-down for the room. A date that can’t be earlier than the ninth of November. A start time that must be on the hour or half hour: look up the step attribute on MDN. A number of hours, from one to four. And an optional checkbox for coffee.
 
 [Write A here and check it](practice.md#survey-form){ .btn } [Write B here and check it](practice.md#booking-form){ .btn }
 

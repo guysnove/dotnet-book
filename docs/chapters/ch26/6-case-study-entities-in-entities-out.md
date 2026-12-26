@@ -278,7 +278,7 @@ A stale version on update: 409. And, for an API that uses cookies, a request wit
 >
 > Versioning (/api/v2/…) and paging (?page=2&pageSize=20). TaskFlow doesn’t need them yet.
 
-Two questions every growing API meets, which TaskFlow doesn’t need yet, but you should recognise. First, changes. Once a phone app depends on your API, removing or renaming a field breaks it. Teams handle this with versions: the old addresses keep working, and new ones, like `/api/v` two, offer the changes. Second, long lists. Sending 10,000 tasks in one answer is slow. Instead, the client asks for a page at a time, with query values like `page=2`, and `pageSize=20`. Both ideas build directly on what you learned today: addresses, query strings, and DTOs that don’t change by accident.
+Two questions every growing API meets, which TaskFlow doesn’t need yet, but you should recognise. First, changes. Once a phone app depends on your API, removing or renaming a field breaks it. Teams handle this with versions: the old addresses keep working, and new ones, like `/api/v` two, offer the changes. Second, long lists. Sending 10,000 tasks in one answer is slow. Instead, the client asks for a page at a time, with query values like `page=2`, and `pageSize=20`. Both ideas build directly on what you learned in this chapter: addresses, query strings, and DTOs that don’t change by accident.
 
 ### Create, two ways
 

@@ -154,7 +154,7 @@ Let’s collect the case study’s lessons in one place. One: bind forms to inpu
 
 ## Independent practice {: data-t="5055" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 - **A: Sunny Café’s contact form.** Name, Email (required), Topic (from a list), Message (10–1000 characters), and a “you may reply” box that must be ticked.
 - **B: No shouting.** A custom validation attribute, `[NoShouting]`, that refuses a TaskFlow title written entirely in capital letters.

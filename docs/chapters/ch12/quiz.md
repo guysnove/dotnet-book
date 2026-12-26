@@ -62,4 +62,4 @@ Then a list of tuples, from Chapter 9. Loops add each query string value, then e
 
 {{code 12/FormEcho/Program.cs 26-41}}
 
-And the rest builds an HTML page with a StringBuilder, from Chapter 10, encoding every value with HtmlEncode, which is why the tags you typed appeared as text. So a web server is just a C# program that receives requests and returns HTML. That’s what you’ll build for the rest of this course.
+And the rest builds an HTML page with a StringBuilder, from Chapter 10, encoding every value with HtmlEncode, which is why the tags you typed appeared as text. So a web server is just a C# program that receives requests and returns HTML. That’s what you’ll build for the rest of this book.

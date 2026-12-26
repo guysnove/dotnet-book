@@ -25,7 +25,7 @@ chapter: 27
 | Secrets outside the code | ready | user secrets set up; none needed yet |
 | Automated tests for all of this | ✗ | next chapter |
 
-Here’s a security review of TaskFlow, as it stands, with the evidence for each line, all from real tests in this course. Passwords: salted, slow hashes, and lockout. Tested in Chapter 25. Sign-in for every page, and owner filters. Ben got 404. Anti-forgery tokens on forms and the API: 400 without one. SQL only through EF Core, with parameters. You saw at Trim in the log. No `Html.Raw`, and text content in JavaScript. The search found none, and Ben’s name appeared as text. Security headers, and the Content Security Policy, which blocked the handler. HTTPS redirection, and HSTS in production. Rate limits, with real 420 nines. Secrets: ready. User secrets are set up, though TaskFlow doesn’t need any yet.
+Here’s a security review of TaskFlow, as it stands, with the evidence for each line, all from real tests in this book. Passwords: salted, slow hashes, and lockout. Tested in Chapter 25. Sign-in for every page, and owner filters. Ben got 404. Anti-forgery tokens on forms and the API: 400 without one. SQL only through EF Core, with parameters. You saw at Trim in the log. No `Html.Raw`, and text content in JavaScript. The search found none, and Ben’s name appeared as text. Security headers, and the Content Security Policy, which blocked the handler. HTTPS redirection, and HSTS in production. Rate limits, with real 420 nines. Secrets: ready. User secrets are set up, though TaskFlow doesn’t need any yet.
 
 And the one cross: automated tests. Every check here was done by hand, or by a script. If someone breaks one next month, nobody will notice until it’s too late. That’s the next chapter.
 
@@ -45,7 +45,7 @@ It’s worth knowing which protections the framework gives you for free, and whi
 
 A Content Security Policy and the other headers: not on by default. You added them in this chapter. And rate limiting: also not on by default. The defaults are good, but not complete. The gaps are exactly what this chapter filled.
 
-### Every real attack in this course, and what stopped it
+### Every real attack in this book, and what stopped it
 
 | Attack (real test) | Stopped by |
 | --- | --- |
@@ -56,7 +56,7 @@ A Content Security Policy and the other headers: not on by default. You added th
 | HTML in a display name (this chapter) | encoding; and CSP if encoding fails |
 | Rapid sign-in attempts (this chapter) | rate limiter: 429; lockout |
 
-To close the loop, here’s every attack you’ve seen tried against TaskFlow in this course, and what stopped it. Ben opening Ana’s task: the owner filter, 404. Forged form posts: the anti-forgery token, 400. Extra JSON fields: the input model, which ignored them. SQL injection in a search: parameters, zero rows. HTML in a display name: encoding, and the policy when encoding was switched off. And rapid sign-in attempts: the rate limiter, and the lockout. Six attacks, six defences, every one tested for real. Next, we’ll make those tests automatic.
+To close the loop, here’s every attack you’ve seen tried against TaskFlow in this book, and what stopped it. Ben opening Ana’s task: the owner filter, 404. Forged form posts: the anti-forgery token, 400. Extra JSON fields: the input model, which ignored them. SQL injection in a search: parameters, zero rows. HTML in a display name: encoding, and the policy when encoding was switched off. And rapid sign-in attempts: the rate limiter, and the lockout. Six attacks, six defences, every one tested for real. Next, we’ll make those tests automatic.
 
 ### What you learned in this chapter
 
@@ -114,9 +114,9 @@ And the real surprises from this chapter. None of them came with an error. Each 
 >
 > Security is a big field. These three are free, practical, and written for developers.
 
-Security is a big field, and this chapter is an introduction. Three free resources, all linked in the materials, to go further. The OWASP Cheat Sheet Series: short, practical pages on one topic each, like cross-site scripting, or password storage. The OWASP Application Security Verification Standard, a long checklist that teams use to review an app. And Microsoft’s own ASP.NET Core security documentation, which explains each feature you used today in more depth.
+Security is a big field, and this chapter is an introduction. Here are three free resources to go further. The OWASP Cheat Sheet Series: short, practical pages on one topic each, like cross-site scripting, or password storage. The OWASP Application Security Verification Standard, a long checklist that teams use to review an app. And Microsoft’s own ASP.NET Core security documentation, which explains each feature you used in this chapter in more depth.
 
-### This chapter’s materials
+### This chapter’s code
 
 | File or folder | What’s inside |
 | --- | --- |
@@ -124,7 +124,5 @@ Security is a big field, and this chapter is an introduction. Three free resourc
 | code/SecurityLab | injection and encoding experiments |
 | code/CaseStoredXss | the case study, with the headers switch |
 | code/Solutions/TaskFlowPractice | solutions A and B |
-| exercises.md, quiz.md, solutions.md | everything from the video, as text |
-| resources.md | documentation and OWASP links |
 
-Everything is in the materials. TaskFlow, with the headers, the policy, and the rate limits. Security Lab, for the injection experiments. Case Stored XSS, to reproduce the case study. The solutions. The exercises, quiz and solutions, as text, including Ben’s sixty-character name. And resources: Microsoft’s documentation for each feature, and the OWASP Cheat Sheet Series, which has a short, practical page on almost every topic in this chapter. It’s one of the best free security references for developers.
+Everything is in the `code/27` folder of the [book’s code](https://github.com/guysnove/dotnet-book/tree/main/code/27). TaskFlow, with the headers, the policy, and the rate limits. Security Lab, for the injection experiments. Case Stored XSS, to reproduce the case study. The solutions. The exercises are on the [practice page](practice.md), including Ben’s sixty-character name. To read more, use Microsoft’s documentation for each feature, and the OWASP Cheat Sheet Series, which has a short, practical page on almost every topic in this chapter. It’s one of the best free security references for developers.

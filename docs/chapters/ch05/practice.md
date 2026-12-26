@@ -7,7 +7,7 @@ chapter: 5
 Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 Create every project for this chapter inside a folder such as `projects/practice/ch05`.
 Remember the loop: **create → edit → save → run**.
@@ -235,7 +235,7 @@ Ask Sam about playing guitar - you'll be there for hours.
 
 1. *Takeaway / Eat in*: new input from a question (`Console.Write` + `ReadLine` into `string? orderType`); add a line `Order:     {orderType}` to the receipt.
 2. *Staff member*: changes per shift, not per customer, so a command-line argument suits it (`dotnet run -- Maria`); add `Served by: {staff}` to the receipt, with a default such as "our team" when no argument is given.
-3. *Changeable welcome*: also a command-line argument (or, later in the course, a configuration file — Chapter 21). Only the welcome line changes.
+3. *Changeable welcome*: also a command-line argument (or, later in the book, a configuration file — Chapter 21). Only the welcome line changes.
 
 
 

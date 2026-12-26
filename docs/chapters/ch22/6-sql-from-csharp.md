@@ -196,7 +196,7 @@ SQL sent: SELECT Id, Title FROM Tasks WHERE Title = $title;   ($title = x' OR '1
 Tasks in the table now: 4
 ```
 
-With the safe version, a normal search for write report works as before: found task one. And the attack text: no task has exactly that title. The database looked for a task whose title is literally x, quote, or, quote, one, and so on, and found none. Four tasks still in the table. The attack became a harmless, unusual search. So the rule, for this course and for your whole career: never build SQL by joining strings with values. Always use parameters. Entity Framework Core, in the next chapter, uses parameters automatically, which is one of its biggest benefits. Chapter 27 returns to injection, among other attacks.
+With the safe version, a normal search for write report works as before: found task one. And the attack text: no task has exactly that title. The database looked for a task whose title is literally `x' OR '1'…` and found none. Four tasks still in the table. The attack became a harmless, unusual search. So the rule, for this book and for your whole career: never build SQL by joining strings with values. Always use parameters. Entity Framework Core, in the next chapter, uses parameters automatically, which is one of its biggest benefits. Chapter 27 returns to injection, among other attacks.
 
 {{ask ch22-inject}}
 

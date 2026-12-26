@@ -51,16 +51,16 @@ The debugger works on web applications too: you can pause in the middle of a web
 | Composition | Objects made of other objects: “has a” |
 | Breakpoint / step | Pause at a line / run one line at a time |
 
-And here are this chapter’s key words, in one place. They’re also in your materials, as a glossary. Encapsulation: hiding data, and changing it only through methods with rules. A reference type: the variable holds an arrow to an object. Classes are reference types. A value type: the variable holds the value itself, like int, decimal, or a struct. Null: a reference to no object at all. Inheritance: a class built on another, for is a kind of. Polymorphism: one call, with different behaviour for each type. Composition: objects made of other objects, for has a. And a breakpoint pauses at a line, while stepping runs one line at a time.
+And here are this chapter’s key words, in one place. The [word list](../../glossary.md) has them too. Encapsulation: hiding data, and changing it only through methods with rules. A reference type: the variable holds an arrow to an object. Classes are reference types. A value type: the variable holds the value itself, like int, decimal, or a struct. Null: a reference to no object at all. Inheritance: a class built on another, for is a kind of. Polymorphism: one call, with different behaviour for each type. Composition: objects made of other objects, for has a. And a breakpoint pauses at a line, while stepping runs one line at a time.
 
-### Your practice materials for this chapter
+### What to practise with
 
 | Material | What is in it |
 | --- | --- |
 | Exercises | The three guided exercises, the library challenge, Practice A and B, and debugging hunts such as DebugMe and LibraryBug |
-| Quiz | The questions of this chapter plus more, with answers |
+| Quiz | The questions on this page, with answers |
 | Solutions | Every solution as a runnable project, with its real output |
 | Code and resources | Every program from this chapter, the debugger commands used, and links to the official docs |
 
-Here’s what’s waiting in your practice materials for this chapter. The exercises: the three guided exercises, the library challenge, the two independent practice exercises, and two debugging hunts, DebugMe and LibraryBug. Try the hunts in VS Code, with real breakpoints. Don’t read the answers first. A quiz, with the questions from this chapter and more, each with an explanation. Solutions, as projects you can run, with their real output, so you can compare yours. And all the code from this chapter, the debugger commands I used, and links to Microsoft’s official documentation on classes, records, interfaces, exceptions, and debugging in VS Code. This was a big chapter. Take your time with it: everything that follows builds on these ideas.
+Here’s what’s waiting for you. The [practice page](practice.md) has the exercises, and the `code/10` folder of the [book’s code](https://github.com/guysnove/dotnet-book/tree/main/code/10) has the programs. The exercises: the three guided exercises, the library challenge, the two independent practice exercises, and two debugging hunts, DebugMe and LibraryBug. Try the hunts in VS Code, with real breakpoints. Don’t read the answers first. The quiz on this page, each question with an explanation. Solutions, as projects you can run, with their real output, so you can compare yours. And all the code from this chapter. When you want more, read to Microsoft’s official documentation on classes, records, interfaces, exceptions, and debugging in VS Code. This was a big chapter. Take your time with it: everything that follows builds on these ideas.
 

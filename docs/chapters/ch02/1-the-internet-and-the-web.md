@@ -73,7 +73,7 @@ Is this the web, or another service on the internet?
 
 Here’s a very short history, so you can see how the pieces arrived. In 1969 a United States research network called ARPANET sent its first message between two research sites in California. That network grew into the internet. In 1983 the network switched to a set of rules called TCP/IP. You’ll meet both of those protocols later in this chapter. The internet still runs on them today. Between 1989 and 1991 Tim Berners-Lee invented the web.
 
-In that short time he created the first versions of HTML, URLs, HTTP, a web browser, and a web server. Every one of those is something you’ll work with in this course. In the 1990s, browsers spread to homes and offices, and the first online shops and search engines appeared. And from 2007 onwards, smartphones put the web into everyone’s pocket. That’s why the pages you build must work well on small screens, which you’ll learn in Chapter 14.
+In that short time he created the first versions of HTML, URLs, HTTP, a web browser, and a web server. Every one of those is something you’ll work with in this book. In the 1990s, browsers spread to homes and offices, and the first online shops and search engines appeared. And from 2007 onwards, smartphones put the web into everyone’s pocket. That’s why the pages you build must work well on small screens, which you’ll learn in Chapter 14.
 
 ## Websites vs. web applications {: data-t="427" }
 
@@ -90,7 +90,7 @@ These are not two separate boxes. Many sites are a bit of both.
 
 Next, two terms you’ll hear a lot: website, and web application. What’s the difference? A website is mostly for reading. It shows information, and everyone who visits sees roughly the same page. A restaurant’s page with its menu and opening hours is a website. So is a news article. A web application is for doing things. You log in, you create things, change them, and save them. What you see depends on who you are. Online banking is a web application: your page shows your accounts, not anyone else’s. Email in a browser, online shopping carts, and TaskFlow, the app you’ll build, are all web applications.
 
-In reality, it’s a spectrum rather than two separate boxes. A news site is mostly a website, but if it lets you log in and save articles, it has a bit of a web application inside it. What matters for you is this: web applications need a backend, the hidden part that remembers each user’s information. That’s the part we’ll spend most of this course building.
+In reality, it’s a spectrum rather than two separate boxes. A news site is mostly a website, but if it lets you log in and save articles, it has a bit of a web application inside it. What matters for you is this: web applications need a backend, the hidden part that remembers each user’s information. That’s the part we’ll spend most of this book building.
 
 ### Sort these: website or web app?
 
@@ -122,7 +122,7 @@ Now let’s meet the two main characters of the web: the client and the server. 
 
 The waiter carries the order to the kitchen and brings the food back. On the web, that’s the communication between the two, the HTTP language travelling over the internet. The kitchen is where the real work happens. On the web, that’s the server, and the backend code running on it. It reads the request and decides what to send back. And the prepared meal is the response: what the server sends back. Often it’s a web page, but it can also be a picture, a file, or some data.
 
-So the whole relationship is simple. The client asks. The server answers. The client always speaks first, and the server waits for requests. Keep this picture in your mind for the rest of the course, because every web application works this way.
+So the whole relationship is simple. The client asks. The server answers. The client always speaks first, and the server waits for requests. Keep this picture in your mind for the rest of the book, because every web application works this way.
 
 ### Request and response
 
@@ -171,7 +171,7 @@ Here’s an idea that surprises many beginners. Client and server are roles, not
 
 {{code 02/HelloServer/Program.cs 1-8}}
 
-Here is a complete, working web server, written in C# with ASP.NET Core. It’s only a few lines long. You don’t need to understand the code yet. You’ll write servers like this yourself from Chapter 16. Just follow the idea. These two lines create the web application. This line says: when a request arrives for the home page, the path called slash, answer with a small piece of HTML that says Hello from a web server.
+Here is a complete, working web server, written in C# with ASP.NET Core. It’s only a few lines long. You don’t need to understand the code yet. You’ll write servers like this yourself from Chapter 16. Just follow the idea. These two lines create the web application. This line says: when a request arrives for the home page, the path called `/`, answer with a small piece of HTML that says Hello from a web server.
 
 This line says: when a request arrives for `/time`, answer with the server’s current time. And this last line starts the server, and tells it to listen for requests on this computer, at an address called localhost, using the number 5050. We’ll explain both of those very soon.
 
@@ -191,6 +191,6 @@ $ curl -v http://localhost:5050/
 <h1>Hello from a web server!</h1>
 ```
 
-With that server running, I sent it a request using a terminal program called curl, which is like a browser without any pictures. It sends a request and shows us exactly what comes back. Everything you are about to see is real output. The lines starting with an arrow pointing right are the request that curl sent. The first line says get slash, HTTP 1.1. In plain English: please give me the home page. The next lines add details: which host we’re talking to, which program is asking, and what kinds of answer it accepts.
+With that server running, I sent it a request using a terminal program called curl, which is like a browser without any pictures. It sends a request and shows us exactly what comes back. Everything you are about to see is real output. The lines starting with an arrow pointing right are the request that curl sent. The first line says `GET / HTTP/1.1`. In plain English: please give me the home page. The next lines add details: which host we’re talking to, which program is asking, and what kinds of answer it accepts.
 
 The lines with an arrow pointing left are the server’s response. 200 OK means: success, here you go. Content type `text/html` says the answer is a web page. Server Kestrel is the .NET web server introducing itself. And the last line is the actual content: Hello from a web server. That’s it. That’s the whole web, in miniature. A client sent a request, and a server sent back a response. Every website you have ever visited worked like this. In the second half of this chapter, we’ll study these messages piece by piece.

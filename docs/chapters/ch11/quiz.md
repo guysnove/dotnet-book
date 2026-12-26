@@ -36,7 +36,7 @@ And semantic elements give a page its structure, for screen readers, search engi
 | Validator | A tool that checks HTML against the rules |
 | Alt text | A text description of an image |
 
-And here are this chapter’s key words, in one place. They’re also in your materials. An element: one piece of a page, with an opening tag, content, and a closing tag. An attribute: extra information in the opening tag, a name and a value in quotes. A void element: one with no content and no closing tag, like img and br. The DOM: the tree of elements the browser builds from your HTML. Semantic: describing what something is, not how it looks.
+And here are this chapter’s key words, in one place. The [word list](../../glossary.md) has them too. An element: one piece of a page, with an opening tag, content, and a closing tag. An attribute: extra information in the opening tag, a name and a value in quotes. A void element: one with no content and no closing tag, like img and br. The DOM: the tree of elements the browser builds from your HTML. Semantic: describing what something is, not how it looks.
 
 A relative link: a path from the current page. A validator: a tool that checks HTML against the rules. And alt text: a text description of an image.
 
@@ -50,4 +50,4 @@ A relative link: a path from the current page. A validator: a tool that checks H
 
 There are over a hundred HTML elements, and nobody remembers them all. Professionals look things up constantly. The best free reference is MDN Web Docs, by Mozilla, at developer dot `mozilla.org`. Here’s how to use it. Search for mdn, plus the element’s name. For example, mdn figcaption. At the top of each element’s page, there’s a one-sentence summary, and usually a live example you can edit right there. Then a list of the attributes it accepts, and what each one does. Most pages have a section on using the element accessibly.
 
-And near the bottom, a browser compatibility table, showing which browsers support it. Everything in this chapter works in every modern browser. Make looking things up on MDN a habit: it’s how you’ll keep learning long after this course.
+And near the bottom, a browser compatibility table, showing which browsers support it. Everything in this chapter works in every modern browser. Make looking things up on MDN a habit: it’s how you’ll keep learning long after this book.

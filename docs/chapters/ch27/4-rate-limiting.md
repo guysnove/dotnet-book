@@ -41,7 +41,7 @@ And a policy named api: 20 requests per ten seconds, with one counter per signed
 [EnableRateLimiting("signin")]          // Chapter 27: slows down password guessing
 ```
 
-The policies apply only where you ask, with `EnableRateLimiting` and the policy’s name. On the POST actions for registering and signing in: the sign in policy. Notice: both actions use the same policy, so they share the same counter. Remember that; it matters in a moment. The API controller gets `EnableRateLimiting`, api, on the class. And in the pipeline, `UseRateLimiter`, placed after `UseRouting`, `UseAuthentication` and `UseAuthorization`, so it knows which endpoint was chosen, and who’s asking. You’ll see that line in the materials.
+The policies apply only where you ask, with `EnableRateLimiting` and the policy’s name. On the POST actions for registering and signing in: the sign in policy. Notice: both actions use the same policy, so they share the same counter. Remember that; it matters in a moment. The API controller gets `EnableRateLimiting`, api, on the class. And in the pipeline, `UseRateLimiter`, placed after `UseRouting`, `UseAuthentication` and `UseAuthorization`, so it knows which endpoint was chosen, and who’s asking. You’ll see that line in the code of this chapter.
 
 ### Quick check
 

@@ -50,9 +50,9 @@ And how could they try? Guess passwords, change ids in addresses, inject code or
 
 A common thought: nobody would bother attacking my little app. Unfortunately, most attacks aren’t chosen by a person at all. Automated programs scan the internet constantly, trying common passwords on sign-in pages, known bugs in popular software, and leaked keys. They don’t care what your app does; they try everyone. That’s why the basics in this chapter matter even for a course project, the moment it’s online, and why we add them before Chapter 29 gets TaskFlow ready for the internet.
 
-### Common risks, and where this course covers them
+### Common risks, and where this book covers them
 
-| Risk (OWASP-style name) | Where in this course |
+| Risk (OWASP-style name) | Where in this book |
 | --- | --- |
 | Broken access control | Ch 25 (IDOR, owner filters), Ch 26 (API) |
 | Injection (SQL, scripts) | this chapter; Ch 23 (EF parameters) |

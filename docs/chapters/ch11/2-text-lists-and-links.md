@@ -149,7 +149,7 @@ And here’s the team page, really open in the browser, after following the link
 | `/index.html` | from the root of the website (on a server) |
 | `#hours` | the element with `id="hours"` on this page |
 
-Relative paths confuse everyone at first. Here’s how to read them. A file name on its own means: in the same folder as this page. A folder name, a slash, and a file: go into that folder first. Dot dot `/`: go up one folder first. You can repeat it: dot dot `/dot` dot `/` goes up two. A path starting with a single /means: from the root, the top folder of the website. That’s very useful on a real web server, as you’ll see with ASP.NET Core.
+Relative paths confuse everyone at first. Here’s how to read them. A file name on its own means: in the same folder as this page. A folder name, a slash, and a file: go into that folder first. `../`: go up one folder first. You can repeat it: dot dot `/dot` dot `/` goes up two. A path starting with a single /means: from the root, the top folder of the website. That’s very useful on a real web server, as you’ll see with ASP.NET Core.
 
 But on your own disk it means the top of the whole drive, which is why our pages use relative paths. And a hash and an id: a place on this page. Always use forward slashes in web paths, even on Windows.
 

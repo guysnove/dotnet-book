@@ -17,9 +17,9 @@ lesson: 2
 | Each click often loads a new page | More JavaScript to write |
 | Example: ASP.NET Core MVC | Examples: React, Angular, Blazor |
 
-This course starts with server-rendered pages, then adds JavaScript and an API.
+This book starts with server-rendered pages, then adds JavaScript and an API.
 
-That brings us to frontend architecture. Architecture just means the overall design: how the pieces are arranged and how they work together. There are two main ways to build a frontend. The first is server-rendered pages. The server builds each complete HTML page and sends it to the browser, ready to display. This is simple, and pages load quickly. The downside is that many clicks load a whole new page. In this course, you’ll use ASP.NET Core MVC, which works this way, starting in Chapter 17.
+That brings us to frontend architecture. Architecture just means the overall design: how the pieces are arranged and how they work together. There are two main ways to build a frontend. The first is server-rendered pages. The server builds each complete HTML page and sends it to the browser, ready to display. This is simple, and pages load quickly. The downside is that many clicks load a whole new page. In this book, you’ll use ASP.NET Core MVC, which works this way, starting in Chapter 17.
 
 The second is a client-rendered application. The server mostly sends data, and JavaScript in the browser builds and updates the page, just like Sunny Shop’s product list. This feels smooth, like an app on your phone, but it needs more JavaScript. Popular tools for this include React and Angular, and in the .NET world, Blazor. Many real applications mix both approaches, and so will TaskFlow. You’ll start with server-rendered pages, because they’re the easiest way to learn. Then you’ll add JavaScript and an API that sends data, in Chapters 15 and 26.
 
@@ -58,7 +58,7 @@ The clever part is that the HTML is identical in all three cases. Only the CSS r
 >
 > Users never see it. They only see its answers.
 
-Now, the backend. This is where you’ll spend most of your time in this course, writing C#. The backend is the part of the application that runs on the server. If the frontend presents, the backend decides, protects, and remembers, by working with the database. Users never see the backend directly. They only see its answers. In the restaurant, customers never see the kitchen. They only see the meals that come out of it.
+Now, the backend. This is where you’ll spend most of your time in this book, writing C#. The backend is the part of the application that runs on the server. If the frontend presents, the backend decides, protects, and remembers, by working with the database. Users never see the backend directly. They only see its answers. In the restaurant, customers never see the kitchen. They only see the meals that come out of it.
 
 ### What the backend does
 
@@ -169,7 +169,7 @@ It doesn’t know anything about HTTP or databases. It just applies the rules. A
 
 The ideas are the same in every language. What you learn here transfers.
 
-Backends can be written in many languages. In this course, you’ll use C# with ASP.NET Core, which is fast, secure, and widely used in banking, healthcare, government, and many other industries. Here’s C#, with its framework, ASP.NET Core. Java, with a framework called Spring, is popular with large companies. Python, with Django or Fast API, is popular with startups and data companies. JavaScript, and its stricter cousin TypeScript, can also run on servers, using `Node.js`.
+Backends can be written in many languages. In this book, you’ll use C# with ASP.NET Core, which is fast, secure, and widely used in banking, healthcare, government, and many other industries. Here’s C#, with its framework, ASP.NET Core. Java, with a framework called Spring, is popular with large companies. Python, with Django or Fast API, is popular with startups and data companies. JavaScript, and its stricter cousin TypeScript, can also run on servers, using `Node.js`.
 
 And Go is popular for cloud infrastructure. Here’s the reassuring part. The ideas are the same in every language: requests, responses, endpoints, validation, business rules, and databases. Once you understand them in C#, learning another backend language is mostly learning new spelling.
 

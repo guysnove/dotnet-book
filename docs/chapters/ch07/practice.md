@@ -7,7 +7,7 @@ chapter: 7
 Write your program in the box and select “Check my answer”. The page runs it with several test values and shows what works and what does not yet.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 Create this chapter's projects in `projects/practice/ch07`. For every decision, **write the expected answers first**, then test on and around every boundary.
 

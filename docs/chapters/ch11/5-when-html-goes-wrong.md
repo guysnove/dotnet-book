@@ -65,13 +65,13 @@ The Elements panel shows the live DOM: the tree the browser actually built, incl
 | --- | --- |
 | Upper or lower case tags? | Lowercase: `<p>`, not `<P>`. Both work, but lowercase is the convention |
 | Do attributes need quotes? | Not always, but always use double quotes anyway |
-| `<br>` or `<br />`? | Both are valid. This course uses `<br>` |
+| `<br>` or `<br />`? | Both are valid. This book uses `<br>` |
 | Why does my page look so plain? | That’s normal: looks come from CSS, in Chapter 13 |
 | Do I need a server? | Not for HTML files. ASP.NET Core will be your server from Chapter 16 |
 
 Here are some questions beginners often ask at this point. Upper or lower case tags? Browsers accept both, but the convention is lowercase, so use lowercase. Do attribute values need quotes? Not always, technically. But values with spaces break without them, so always use double quotes, and you’ll never have to think about it. Br, or br with a /before the greater-than sign? Both are valid in modern HTML. The /is an older style you’ll see in many pages.
 
-This course leaves it out. Why does my page look so plain? That’s completely normal. The browser’s default style is deliberately simple. The look comes from CSS, in Chapter 13. And do I need a web server? Not for plain HTML files: the browser opens them from your disk. From Chapter 16 ASP.NET Core will be your web server, and it will create pages for you.
+This book leaves it out. Why does my page look so plain? That’s completely normal. The browser’s default style is deliberately simple. The look comes from CSS, in Chapter 13. And do I need a web server? Not for plain HTML files: the browser opens them from your disk. From Chapter 16 ASP.NET Core will be your web server, and it will create pages for you.
 
 ## Guided exercise 1 {: data-t="3295" }
 

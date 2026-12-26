@@ -134,14 +134,14 @@ And the real results of all three checks. The validator is silent, which means n
 
 ## Independent practice {: data-t="4301" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Practice | What to build |
 | --- | --- |
 | **A: A study timetable** | A table with times down the side (`th scope="row"`) and days across the top. One activity spans two hours with rowspan. |
 | **B: A three-page club site** | Home, Events and Contact pages for an invented club, sharing a header, nav and footer. Validate it, and run LinkChecker on it. |
 
-And two independent exercises, described in full in the practice materials, with solutions. Practice A: a study timetable. Put times down the left side, as header cells with `scope="row"`, and days across the top. Make one activity stretch across two time slots, with rowspan. Practice B: a three-page website for an invented club, with home, events, and contact pages, all sharing the same header, nav, and footer. Then validate it, and run this chapter’s LinkChecker on its folder.
+And two independent exercises, described in full on the [practice page](practice.md), with solutions. Practice A: a study timetable. Put times down the left side, as header cells with `scope="row"`, and days across the top. Make one activity stretch across two time slots, with rowspan. Practice B: a three-page website for an invented club, with home, events, and contact pages, all sharing the same header, nav, and footer. Then validate it, and run this chapter’s LinkChecker on its folder.
 
 [Write A here and check it](practice.md#study-timetable){ .btn }
 

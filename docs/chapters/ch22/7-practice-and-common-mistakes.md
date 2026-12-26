@@ -75,7 +75,7 @@ sqlite> SELECT Name, printf('%.2f', PriceCents / 100.0) AS Price
 +--------+-------+
 ```
 
-Solution one: drinks with a price under 250 cents, ordered by price. Printf, with percent dot two f, formats the cents divided by a hundred as a price with two decimals: tea at 1.80 coffee at 220.
+Solution one: drinks with a price under 250 cents, ordered by price. Printf, with `%.2f`, formats the cents divided by a hundred as a price with two decimals: tea at 1.80 coffee at 220.
 
 ### Solution 2
 
@@ -215,7 +215,7 @@ menu_extra.csv:4: expected 4 columns but found 3 - filling the rest with NULL
 menu_extra.csv:4: INSERT failed: datatype mismatch
 ```
 
-Second: importing data from a CSV file, the format any spreadsheet can save. The café’s manager gave me menu extra dot csv: three new items, with a name, a category, and a price in cents. `.import`, with `--csv`, and skip one to skip the heading row, straight into menu items. It failed, for every row: expected four columns but found three, then insert failed, datatype mismatch. The table has four columns, including the id, but the file has three. Sqlite3 filled the missing one with NULL, and NULL can’t go into the id. Nothing was imported. Reading the first error usually explains all the rest.
+Second: importing data from a CSV file, the format any spreadsheet can save. The café’s manager gave me `menu-extra.csv`: three new items, with a name, a category, and a price in cents. `.import`, with `--csv`, and skip one to skip the heading row, straight into menu items. It failed, for every row: expected four columns but found three, then insert failed, datatype mismatch. The table has four columns, including the id, but the file has three. Sqlite3 filled the missing one with NULL, and NULL can’t go into the id. Nothing was imported. Reading the first error usually explains all the rest.
 
 ### Importing, the reliable way
 

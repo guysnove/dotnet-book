@@ -7,7 +7,7 @@ chapter: 14
 Write your page in the box and select “Check my answer”. You see your page while you type, and the check tells you what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 Open any `.html` file in `code/` by double-clicking it. To test phone widths, open the developer tools (F12) and turn on the **device toolbar** (Ctrl+Shift+M, or Cmd+Shift+M on a Mac). To test dark mode or reduced motion without changing your whole computer, open the DevTools menu (⋮) → **More tools** → **Rendering**, and use *Emulate CSS media feature*.
 

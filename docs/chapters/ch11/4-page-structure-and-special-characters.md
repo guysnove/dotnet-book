@@ -37,7 +37,7 @@ The real screenshot. And here’s the surprise: it looks exactly like a page mad
 | Tables | table, caption, thead, tbody, tfoot, tr, th, td |
 | General containers | div (block), span (inline) |
 
-There are over a hundred HTML elements, but a small set covers nearly everything. Here’s the set you’ll use most, grouped by purpose. It’s also in your materials, as a reference. The page skeleton, which every page has. The structure elements, which you’ve just met. Text elements: headings, paragraphs, breaks, and the inline tags for meaning. Lists. Links and media. Tables. And the two general containers, div and span, for when nothing else fits. Next chapter adds one more important group: forms.
+There are over a hundred HTML elements, but a small set covers nearly everything. Here’s the set you’ll use most, grouped by purpose. The page skeleton, which every page has. The structure elements, which you’ve just met. Text elements: headings, paragraphs, breaks, and the inline tags for meaning. Lists. Links and media. Tables. And the two general containers, div and span, for when nothing else fits. Next chapter adds one more important group: forms.
 
 ### A typical page layout
 
@@ -81,7 +81,7 @@ So, again: tools help, but they don’t think for you. Choose headings for their
 
 How do you write a less-than sign in a page, when less-than starts a tag? With an entity: an ampersand, a name, and a semicolon. Here’s a page called Entities. Line 8 is a comment. It starts with less-than, exclamation mark, two dashes, and ends with two dashes and greater-than. The browser doesn’t show it. It’s for notes to other developers, like //in C#. But remember that anyone can see comments by viewing the page’s source, so never put passwords or secrets in them. Ampersand lt semicolon makes a less-than sign.
 
-And gt makes greater-than. Ampersand amp makes an ampersand itself. Copy makes the copyright sign. NBSP is a non-breaking space: a space where the line is never allowed to break, so five and km always stay together. And euro makes the euro sign. And line 12 types special characters directly. That works because of the meta charset utf eight line in the head, and because VS Code saves files as UTF eight. So you only really need entities for the less-than sign, the ampersand, and sometimes the non-breaking space.
+And gt makes greater-than. Ampersand amp makes an ampersand itself. Copy makes the copyright sign. NBSP is a non-breaking space: a space where the line is never allowed to break, so five and km always stay together. And euro makes the euro sign. And line 12 types special characters directly. That works because of the meta charset utf eight line in the head, and because VS Code saves files as UTF-8. So you only really need entities for the less-than sign, the ampersand, and sometimes the non-breaking space.
 
 ### Entities, in the browser
 
@@ -93,7 +93,7 @@ The real screenshot. The comment is invisible. The less-than and greater-than si
 
 {{picture 11-055-0 | A page without meta charset. A picture. The text of the lesson describes it.}}
 
-What does meta charset actually do? I made a page called NoCharset, without that line, containing an é, a euro sign, an ï, and a coffee emoji. Here’s the real screenshot. Honestly, it displays correctly. Chromium looked at the file and guessed, correctly, that it was UTF eight. But that’s a guess. The HTML standard requires you to declare the encoding, and a different browser, a different computer’s settings, or a web server sending its own encoding information can lead to garbled characters, like a capital A with a squiggle in place of an é.
+What does meta charset actually do? I made a page called NoCharset, without that line, containing an é, a euro sign, an ï, and a coffee emoji. Here’s the real screenshot. Honestly, it displays correctly. Chromium looked at the file and guessed, correctly, that it was UTF-8. But that’s a guess. The HTML standard requires you to declare the encoding, and a different browser, a different computer’s settings, or a web server sending its own encoding information can lead to garbled characters, like a capital A with a squiggle in place of an é.
 
 The validator doesn’t flag it either. So never rely on the guess: always put `<meta charset="utf-8">` as the first thing in your head.
 

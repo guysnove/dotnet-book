@@ -69,7 +69,7 @@ Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration:
 2392022 is the first bad commit
 ```
 
-Then git bisect run, with the test command. Dotnet test exits with zero when tests pass, and with another number when they fail, and git bisect uses exactly that: zero means good, and a number from 1 to 127 means bad. There is one special number: 125 means “I can’t test this version, skip it”. I filtered to just the Ben test, so each step is quick. Watch it work. It ran the test on the middle commit: passed, so that commit is good. It jumped to a newer one: failed, bad. Then the one in between: failed.
+Then git bisect run, with the test command. `dotnet test` exits with zero when tests pass, and with another number when they fail, and git bisect uses exactly that: zero means good, and a number from 1 to 127 means bad. There is one special number: 125 means “I can’t test this version, skip it”. I filtered to just the Ben test, so each step is quick. Watch it work. It ran the test on the middle commit: passed, so that commit is good. It jumped to a newer one: failed, bad. Then the one in between: failed.
 
 And the verdict: 2392022 is the first bad commit. Simplify Find Async. 3 test runs, no thinking required, and the answer is exact.
 
@@ -198,7 +198,7 @@ If any step fails, the whole run is marked red, and GitHub shows a red cross nex
 
 {{code 28/.github/workflows/ci.yml 5-20}}
 
-And a last step from the previous chapter: the check for vulnerable packages, every time. One honest note: this course’s code isn’t hosted on GitHub, so I haven’t run this workflow there. What I could do is run its commands, in the same order, on a fresh copy. That’s next.
+And a last step from the previous chapter: the check for vulnerable packages, every time. One honest note: this book’s code isn’t hosted on GitHub, so I haven’t run this workflow there. What I could do is run its commands, in the same order, on a fresh copy. That’s next.
 
 ### Quick check
 

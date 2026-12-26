@@ -51,7 +51,7 @@ Then more middleware, in order: redirect to HTTPS, routing, and authorization, w
 
 Here’s the MVC template, really running: a navigation bar, a welcome heading, and a footer, styled with Bootstrap. I also ran the Razor Pages template, and its first page looks exactly the same, apart from the name in the corner. The difference is inside. In MVC, a request goes to a controller, which chooses a view. In Razor Pages, each page is a file in a Pages folder, with its own small C# class next to it. Both are good, and both use Razor.
 
-This course uses MVC for TaskFlow, because it separates the parts clearly, which helps as an application grows, and because it’s the most common style in job adverts and existing projects.
+This book uses MVC for TaskFlow, because it separates the parts clearly, which helps as an application grows, and because it’s the most common style in job adverts and existing projects.
 
 ### A first look at publishing
 
@@ -63,7 +63,7 @@ Determining projects to restore...
   HelloWeb -> …/publish/
 ```
 
-Before we move to the exercises, a first look at where all this ends up. Dotnet publish, with `-c` Release, builds an optimised version of the app, and copies everything a server needs into one folder. Here’s the real output for HelloWeb.
+Before we move to the exercises, a first look at where all this ends up. `dotnet publish -c Release`, builds an optimised version of the app, and copies everything a server needs into one folder. Here’s the real output for HelloWeb.
 
 ```text
 # the files in publish
@@ -90,7 +90,7 @@ And the files: 9 of them, about 105 kilobytes. `HelloWeb.dll` is your compiled c
 
 A few tips for working on web apps in VS Code. If you haven’t already, install the C# Dev Kit extension from Microsoft. It shows errors as you type, suggests names, and adds a Solution Explorer. F5 starts the app with the debugger attached. Set a breakpoint inside an endpoint, as you learned in Chapter 10 then send a request from the browser or curl: the app pauses on that line, and you can inspect the request’s values. Control and the backtick key opens a terminal inside VS Code, where you can run dotnet run in one terminal, and curl in another.
 
-And on Windows, Visual Studio, whose Community edition is free for learning, does all of this too, with more built-in tools. Everything in this course works with either. I’m describing these editors rather than recording them.
+And on Windows, Visual Studio, whose Community edition is free for learning, does all of this too, with more built-in tools. Everything in this book works with either. I’m describing these editors, not showing them.
 
 ### Which template, when?
 
@@ -102,7 +102,7 @@ And on Windows, Visual Studio, whose Community edition is free for learning, doe
 | Web API | `webapi` | JSON for apps and JavaScript (Chapter 26) |
 | Blazor Web App | `blazor` | interactive pages written in C# instead of JavaScript |
 
-Here’s a summary of when to use each template. Empty, for learning and very small services, as in this chapter. MVC, for web sites with many pages. That’s TaskFlow, from the next chapter. Razor Pages, for page-focused sites, with a simpler structure. Web API, for applications that only send and receive JSON, for phone apps, or for JavaScript in the browser. That’s Chapter 26. And Blazor, which lets you write interactive pages in C# instead of JavaScript. It’s outside this course, but worth knowing about. All of them are the same ASP.NET Core underneath: the same builder, pipeline, settings, and services.
+Here’s a summary of when to use each template. Empty, for learning and very small services, as in this chapter. MVC, for web sites with many pages. That’s TaskFlow, from the next chapter. Razor Pages, for page-focused sites, with a simpler structure. Web API, for applications that only send and receive JSON, for phone apps, or for JavaScript in the browser. That’s Chapter 26. And Blazor, which lets you write interactive pages in C# instead of JavaScript. It’s outside this book, but worth knowing about. All of them are the same ASP.NET Core underneath: the same builder, pipeline, settings, and services.
 
 ### You’ve already used ASP.NET Core: ServeHere
 

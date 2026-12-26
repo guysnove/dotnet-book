@@ -130,7 +130,7 @@ The real output, line by line. Four orders: coffee, cake, tea, coffee. After rem
 | `list.Count` | How many items (a property, no brackets) | 4 |
 | `list[i]` | The item at position i (read or change it) | `list[0] = "Tea";` |
 
-Here are the list members you’ll use most, in one table. It’s in your practice materials too. Add, at the end. Remove, the first matching item. It returns true if it found something to remove, and false if not, which is handy for messages. RemoveAt and Insert work with positions. Contains answers yes or no. IndexOf gives a position, or minus one if the item isn’t there. Minus one is a common way for methods to say: not found. Count is a property, so no brackets.
+Here are the list members you’ll use most, in one table. Add, at the end. Remove, the first matching item. It returns true if it found something to remove, and false if not, which is handy for messages. RemoveAt and Insert work with positions. Contains answers yes or no. IndexOf gives a position, or minus one if the item isn’t there. Minus one is a common way for methods to say: not found. Count is a property, so no brackets.
 
 And square brackets with a position read an item, or change it, exactly like an array. With these eight, you can do almost anything with a list.
 
@@ -180,7 +180,7 @@ The arrow inside the brackets is a lambda, a tiny method without a name. You’l
 
 Writing List of string twice on the same line gets tiring. Modern C# offers shorter ways, and you’ll see all of them in real code. Line 2 is the full form. Line 3 uses var, so the type is written only on the right. Line 4 writes the type only on the left, and uses new with empty brackets. That’s called target-typed new. And lines 5 and 6 use square brackets: a collection expression, a recent addition to C#, which works for lists and arrays.
 
-The real output confirms they all work. Which should you use? Any of them. Teams usually pick one style and stick to it. In this course, I’ll mostly use the full form while you’re learning, because it shows every part.
+The real output confirms they all work. Which should you use? Any of them. Teams usually pick one style and stick to it. In this book, I’ll mostly use the full form while you’re learning, because it shows every part.
 
 ## Guided exercise 2 {: data-t="3233" }
 

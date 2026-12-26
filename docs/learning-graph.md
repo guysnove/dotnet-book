@@ -23,7 +23,7 @@ The learning graph is an idea and a method by **[Dan McCreary](https://github.co
 
 From his work we use:
 
-- the method: list the ideas of the course, connect each one to the ideas it needs, and never make a circle
+- the method: list the ideas of the book, connect each one to the ideas it needs, and never make a circle
 - the file format of the graph
 - the Concept Impact Score, which finds the ideas that many others need
 - the search and the colour list, which his graph viewer has too

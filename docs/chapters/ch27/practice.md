@@ -7,7 +7,7 @@ chapter: 27
 Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 A web page can’t run a real server. So two of the boxes have a tiny copy of ASP.NET Core. `Server.Headers(…)` shows the headers of an answer, like `curl -D -`. HTTPS, user secrets and the attacks on a real browser still need your own computer.
 
@@ -18,7 +18,7 @@ Only run these attacks against your own apps on your own computer.
 1. Run TaskFlow; `curl -s -D - -o /dev/null localhost:5135/` → Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, Permissions-Policy.
 2. Browser: F12 → Network → reload → first request → Response Headers: the same four.
 3. Open `/account/register`, F12 → Console: "Applying inline style violates … 'style-src 'self''" (from the validation summary's `<li style="display:none">`).
-4. Try `Content-Security-Policy-Report-Only` as the header name in `SecurityHeadersMiddleware`; look at the console again (not shown in the lessons — discover it), then change it back.
+4. Try `Content-Security-Policy-Report-Only` as the header name in `SecurityHeadersMiddleware`; look at the console again (the lessons don’t show the result, so discover it), then change it back.
 
 {{exercise safe-headers}}
 

@@ -46,7 +46,7 @@ But wait. If a computer can only store ones and zeros, how does it store a lette
 
 {{output 01/LettersAreNumbers}}
 
-You don’t have to take my word for it. Here is a small program, written in C#, that asks the computer to reveal the number behind each letter of the word Hi. You are not expected to understand the code yet. We will learn every piece of it in Part Two of the course. For now, just follow the idea. Line 1 starts with two slashes. That is a comment, a note for humans that the computer ignores.
+You don’t have to take my word for it. Here is a small program, written in C#, that asks the computer to reveal the number behind each letter of the word Hi. You are not expected to understand the code yet. We will learn every piece of it in Part Two of the book. For now, just follow the idea. Line 1 starts with two slashes. That is a comment, a note for humans that the computer ignores.
 
 Line 2 stores the word Hi. Line 3 says: for each letter in that word, do the steps inside the curly brackets. Inside, the program gets the letter’s number, turns that number into eight bits, and prints all three on the screen. And here is what happened when I ran this program with .NET 10. 72 and 105 exactly the numbers in our table. The computer really does store letters as numbers.
 
@@ -62,7 +62,7 @@ The processor carries the instruction out. Step four: it moves on to the next in
 
 {{picture 01-021-0 | Source code, written by a person, for example in C#, goes to a translator, the compiler and runtime. The result is machine code: numbers that the processor runs.}}
 
-Now, nobody wants to write programs as long lists of ones and zeros. Early programmers did, and it was slow and very easy to make mistakes. So we invented programming languages. A programming language lets a person write instructions using words and symbols that humans can read, like `Console.WriteLine`. Instructions written this way are called source code. C#, which you will learn in this course, is one of these languages. Then a special program called a translator turns the source code into instructions the processor understands.
+Now, nobody wants to write programs as long lists of ones and zeros. Early programmers did, and it was slow and very easy to make mistakes. So we invented programming languages. A programming language lets a person write instructions using words and symbols that humans can read, like `Console.WriteLine`. Instructions written this way are called source code. C#, which you will learn in this book, is one of these languages. Then a special program called a translator turns the source code into instructions the processor understands.
 
 For C#, this job is done by a compiler together with the .NET runtime. Don’t worry about these names yet. We will explore them properly in Chapter 5. The result is machine code: the numbers that the processor fetches, decodes, and executes. So here is the big picture. Programmers write in languages humans can read. Tools translate those words into numbers the machine can run. That is what makes programming possible.
 
@@ -99,7 +99,7 @@ And the operating system talks to the hardware, the processor, memory, storage, 
 
 Here are the main jobs an operating system does for us. It runs programs. It starts and stops applications, and it shares the processor between them. When you have music playing while you browse the web, the operating system is switching the processor between those programs so quickly that they seem to run at the same time. It manages memory, giving each program its own space so programs don’t accidentally overwrite each other’s information. It manages files, keeping everything in storage organised into files and folders. We will look at those next.
 
-It talks to devices, like the keyboard, the screen, the printer, the speakers, and the Wi-Fi. It keeps things secure, with user accounts, passwords, and permissions that control who is allowed to do what. Security will be a big topic later in this course. And it gives you an interface, a way to interact with the computer. That could be the familiar desktop with windows and icons, or the text-based terminal that programmers love. You’ll start using the terminal in Chapter 4.
+It talks to devices, like the keyboard, the screen, the printer, the speakers, and the Wi-Fi. It keeps things secure, with user accounts, passwords, and permissions that control who is allowed to do what. Security will be a big topic later in this book. And it gives you an interface, a way to interact with the computer. That could be the familiar desktop with windows and icons, or the text-based terminal that programmers love. You’ll start using the terminal in Chapter 4.
 
 ### Operating systems you may already know
 
@@ -113,9 +113,9 @@ It talks to devices, like the keyboard, the screen, the printer, the speakers, a
 
 Good news: .NET, the platform we’ll use, runs on Windows, macOS and Linux.
 
-You have almost certainly used at least one of these operating systems. Windows, made by Microsoft, runs on most desktop and laptop PCs. mac OS, made by Apple, runs on Mac computers. Linux is free and open source, built by a worldwide community. You might not have seen it on a laptop, but it runs most of the web servers on the internet. So when you visit a website, there’s a good chance a Linux computer is answering you.
+You have almost certainly used at least one of these operating systems. Windows, made by Microsoft, runs on most desktop and laptop PCs. macOS, made by Apple, runs on Mac computers. Linux is free and open source, built by a worldwide community. You might not have seen it on a laptop, but it runs most of the web servers on the internet. So when you visit a website, there’s a good chance a Linux computer is answering you.
 
-Android, from Google, runs on most of the world’s smartphones. Fun fact: it is built on top of Linux. And iOS, from Apple, runs on iPhones. Here’s the good news for you. `.NET`, the platform we will use to build our applications, works on Windows, mac OS, and Linux. So whatever computer you have, you can follow this course.
+Android, from Google, runs on most of the world’s smartphones. Fun fact: it is built on top of Linux. And iOS, from Apple, runs on iPhones. Here’s the good news for you. `.NET`, the platform we will use to build our applications, works on Windows, macOS, and Linux. So whatever computer you have, you can follow this book.
 
 ## Software meets hardware {: data-t="1586" }
 

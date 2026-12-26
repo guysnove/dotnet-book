@@ -51,7 +51,7 @@ And finally, this chapter’s real surprises, in one table. Each one was found b
 - **Chapters 23–24:** TaskInput is saved to a real database; rules that need data.
 - **Chapters 26–27:** the same validation for Web APIs, and a deeper look at security.
 
-Everything in this chapter comes back later in the course. In Chapter 20 the duplicated fields in the add and edit forms become one reusable partial view. In Chapters 23 and 24 task input is saved to a real database, and you’ll write rules that need data, like making sure a project’s name isn’t already used. And in Chapters 26 and 27 the same validation attributes check data sent to Web APIs, and you’ll look at form security, including uploads and overposting, in more depth.
+Everything in this chapter comes back later in the book. In Chapter 20 the duplicated fields in the add and edit forms become one reusable partial view. In Chapters 23 and 24 task input is saved to a real database, and you’ll write rules that need data, like making sure a project’s name isn’t already used. And in Chapters 26 and 27 the same validation attributes check data sent to Web APIs, and you’ll look at form security, including uploads and overposting, in more depth.
 
 ### A checklist for every form you build
 

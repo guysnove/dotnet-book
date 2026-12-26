@@ -7,7 +7,7 @@ chapter: 22
 Write your SQL in the box and select “Check my answer”. The page tries it on the sample data, and often on other data too, and shows what works and what does not yet. An exercise without a box is for sqlite3 on your own computer.
 { .lead }
 
-Every check starts with fresh data, so you can’t break anything. Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Every check starts with fresh data, so you can’t break anything. Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 ## Before you start
 - Install sqlite3: macOS has it; Ubuntu/Debian `sudo apt install sqlite3`; Windows: sqlite.org/download.html → "sqlite-tools-win-x64" zip → copy `sqlite3.exe` into the `Sql` folder and run `.\sqlite3`.

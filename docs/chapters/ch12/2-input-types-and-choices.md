@@ -39,7 +39,7 @@ And the slider sent five: its middle value, because nobody moved it. Every value
 
 {{picture 12-019-0 | How special characters travel. Real output: the address after a GET search for café & cake 50%; $ # get-post.html: search for café & cake 50%; http://Localhost :5080/echo ?q=caf%C3%A9+%26+cake+50%25; GET /echo?q=caf%C3%A9+%26+cake+50%25; q = "café & cake 50%"}}
 
-What happens to special characters in a GET address? I searched for café, ampersand, cake, 50%. Here’s the real address. Spaces became plus signs. The é became percent C three, percent A nine: the two bytes that UTF eight uses for é, written as codes. The ampersand became `%26`, because a real ampersand separates fields in a query string. And the percent sign itself became `%25`. This is URL encoding, and the browser does it for you.
+What happens to special characters in a GET address? I searched for café, ampersand, cake, 50%. Here’s the real address. Spaces became plus signs. The é became `%C3%A9`: the two bytes that UTF-8 uses for é, written as codes. The ampersand became `%26`, because a real ampersand separates fields in a query string. And the percent sign itself became `%25`. This is URL encoding, and the browser does it for you.
 
 And the server decoded it all back to exactly what was typed: café and cake 50%. You’ll almost never need to encode by hand, but now you know why addresses sometimes look like this. If you ever see `%20` in an address, that’s a space, as you saw in Chapter 11.
 

@@ -18,11 +18,11 @@ lesson: 2
 | Console App | `console` | C#, F#, VB |
 | xUnit Test Project | `xunit` | C#, F#, VB |
 
-These are the lines used in this course, from `dotnet new list`.
+These are the lines used in this book, from `dotnet new list`.
 
-Let’s create a web application. In Chapter 4, you created console apps with dotnet new console. The SDK includes many more templates: starting points for different kinds of project. Here’s part of the real list, from dotnet new list. The ones that matter for this course: ASP.NET Core Empty, short name web, the smallest possible web app. Web API, for apps that send and receive JSON. Model View Controller, short name MVC, and Razor Pages, short name webapp: two ways of building web sites whose pages are made by C#.
+Let’s create a web application. In Chapter 4, you created console apps with dotnet new console. The SDK includes many more templates: starting points for different kinds of project. Here’s part of the real list, from dotnet new list. The ones that matter for this book: ASP.NET Core Empty, short name web, the smallest possible web app. Web API, for apps that send and receive JSON. Model View Controller, short name MVC, and Razor Pages, short name webapp: two ways of building web sites whose pages are made by C#.
 
-And Console App, Class Library, and xUnit Test Project, which you know or will meet in Chapter 28. Today we start with the empty one, because it has the least code, so you can see every part clearly.
+And Console App, Class Library, and xUnit Test Project, which you know or will meet in Chapter 28. We start with the empty one, because it has the least code, so you can see every part clearly.
 
 ### dotnet new web
 
@@ -62,7 +62,7 @@ First, the project file. You’ve seen project files since Chapter 4, and this o
 
 And here’s the whole application: `Program.cs`. Five lines of code. Let’s read them carefully, because every ASP.NET Core application starts this way. Line 1: `WebApplication.CreateBuilder`. A builder is an object for setting things up before the app starts. `CreateBuilder` reads the settings files, sets up logging, and prepares the Kestrel web server. Args are the command-line arguments, passed in so they can change settings too. Line 2: `builder.Build` creates the application itself, called app. Between these two lines is where you’ll later add services, like a database connection.
 
-Line 4 is an endpoint: `MapGet`. It means: when a GET request arrives for the path slash, run this lambda, and send back what it returns: the text hello world. Lambdas, with the arrow, are exactly like the ones you wrote in C#, and like the arrow functions in JavaScript. And line 6: `app.Run` starts the web server, and waits for requests, forever, until you stop it. Any code after Run would only run when the server stops.
+Line 4 is an endpoint: `MapGet`. It means: when a GET request arrives for the path `/`, run this lambda, and send back what it returns: the text hello world. Lambdas, with the arrow, are exactly like the ones you wrote in C#, and like the arrow functions in JavaScript. And line 6: `app.Run` starts the web server, and waits for requests, forever, until you stop it. Any code after Run would only run when the server stops.
 
 ### Properties/launchSettings.json
 
@@ -86,7 +86,7 @@ info: Microsoft.Hosting.Lifetime[0]
       Application is shutting down...
 ```
 
-Now run it. In the terminal, go into the project folder, and type dotnet run. It builds the project, then starts it. Here’s the real output, from start to finish. Using launch settings: it found the profile. Then four messages from the app itself. Now listening on: `http://localhost:5020`. That’s the address to use. Application started: press Control C to shut down. Hosting environment: Development, from the launch settings. And the content root path: the project’s folder.
+Now run it. In the terminal, go into the project folder, and type dotnet run. It builds the project, then starts it. Here’s the real output, from start to finish. Using launch settings: it found the profile. Then four messages from the app itself. Now listening on: `http://localhost:5020`. That’s the address to use. Application started: press Ctrl + C to shut down. Hosting environment: Development, from the launch settings. And the content root path: the project’s folder.
 
 Notice that the command doesn’t finish, like a console app does. The server keeps running, waiting for requests. When you press Control and C, it stops, and prints application is shutting down, which is the last line here. While it’s running, open a second terminal, or the browser, to send it requests.
 
@@ -128,7 +128,7 @@ Server: Kestrel
 Allow: GET
 ```
 
-You’ve already seen the response for `/`: 200 OK, hello world. Here are two more real requests to the same app. Slash nothing: 404 not found, with a content length of zero: no body at all. There’s no endpoint for that path, so ASP.NET Core answered not found by itself. And a POST to slash. Dash capital X POST tells curl to use the POST method. The answer: 405 method not allowed, with a header called allow: GET.
+You’ve already seen the response for `/`: 200 OK, hello world. Here are two more real requests to the same app. Slash nothing: 404 not found, with a content length of zero: no body at all. There’s no endpoint for that path, so ASP.NET Core answered not found by itself. And a POST to `/`. `-X POST` tells curl to use the POST method. The answer: 405 method not allowed, with a header called allow: GET.
 
 The path exists, but only for GET, because the endpoint was created with map get. Even this tiny app follows the HTTP rules exactly.
 
@@ -159,6 +159,6 @@ server: Kestrel
 Hello World!
 ```
 
-And curl, with `-k`, which tells curl to accept the untrusted certificate. The answer: HTTP/2, 200 hello world. Over HTTPS, curl and Kestrel agreed to use HTTP version two, a faster version, so the headers are written in lower case. The content is identical. In this course, the HTTP profile is enough on your own computer, and Chapter 29 sets up HTTPS for real.
+And curl, with `-k`, which tells curl to accept the untrusted certificate. The answer: HTTP/2, 200 hello world. Over HTTPS, curl and Kestrel agreed to use HTTP/2, a faster version, so the headers are written in lower case. The content is identical. In this book, the HTTP profile is enough on your own computer, and Chapter 29 sets up HTTPS for real.
 
 {{ask ch16-run}}

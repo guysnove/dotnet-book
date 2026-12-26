@@ -40,7 +40,7 @@ If you saved hundreds of files in one place, it would quickly become a mess. So 
 
 Read a path like directions: start at the top folder and go down one folder at a time.
 
-Every file has an address that tells the computer exactly where to find it. This address is called a path. A path lists the folders you must go through, from the top, to reach the file. On Windows, paths start with a drive letter, usually C, and the folders are separated with back slashes. So a file might live at C, colon, back slash, Users, back slash, Ana, back slash, Documents, and so on. On mac OS and Linux, paths start with a single forward slash, which means the very top of the tree, and folders are separated with forward slashes. Don’t try to memorise the details. Just read a path like directions.
+Every file has an address that tells the computer exactly where to find it. This address is called a path. A path lists the folders you must go through, from the top, to reach the file. On Windows, paths start with a drive letter, usually C, and the folders are separated with backslashes. So a file might live at `C:\Users\Ana\Documents`. On macOS and Linux, paths start with a single forward slash, which means the very top of the tree, and folders are separated with forward slashes. Don’t try to memorise the details. Just read a path like directions.
 
 Start at the top folder, and go down one folder at a time until you reach the file. You will type paths often in the terminal, and you’ll see them in error messages, so being comfortable reading them is genuinely useful.
 
@@ -56,16 +56,16 @@ Start at the top folder, and go down one folder at a time until you reach the fi
 | `.html`, `.css`, `.js` | web page files | browser, code editor |
 | `.json` | structured data | code editor, programs |
 
-Look at a file name like `chapter1.txt`. The part after the final dot is called the file extension. It tells you, and the computer, what kind of file this is, and which program should open it. Dot TXT means plain text. Just letters, nothing fancy. Any text editor can open it. `.jpg` and `.png` are pictures. `.mp4` is video. In fact, the lesson version of this lesson is an MP4 file. Dot PDF is a document that looks the same on every computer.
+Look at a file name like `chapter1.txt`. The part after the final dot is called the file extension. It tells you, and the computer, what kind of file this is, and which program should open it. Dot TXT means plain text. Just letters, nothing fancy. Any text editor can open it. `.jpg` and `.png` are pictures. `.mp4` is video. The films and clips on your phone are often MP4 files. Dot PDF is a document that looks the same on every computer.
 
-Now the ones that matter for us. Dot CS is C# source code. You will write hundreds of these files during this course. `.html`, `.css`, and `.js` are the files that make up web pages. We will learn all three in Part Three of the course. `And.JSON` holds structured data. You’ll meet it when we connect web pages to servers.
+Now the ones that matter for us. Dot CS is C# source code. You will write hundreds of these files during this book. `.html`, `.css`, and `.js` are the files that make up web pages. We will learn all three in Part Three of the book. `And.JSON` holds structured data. You’ll meet it when we connect web pages to servers.
 
 ### Two things beginners should know about extensions
 
 - **They may be hidden:** Windows and macOS often hide extensions. Turn them on, because programmers need to see them. Windows: File Explorer, View, Show, File name extensions. macOS: Finder, Settings, Advanced.
 - **Renaming is not converting:** changing `photo.jpg` to `photo.txt` only changes the label.
 
-Two practical warnings about extensions. First, Windows and mac OS often hide extensions by default, so a file just looks like chapter one, with no `.txt`. As a programmer, you need to see them, because the difference between `Program.cs` and `Program.cs` dot TXT matters a lot. So please turn them on. Second, renaming a file does not convert it. If you rename `photo.jpg` to `photo.txt`, the picture inside is still a picture. You’ve only changed the label, and now the computer will try to open it with the wrong program. To really convert a file, you need a program that rewrites its contents.
+Two practical warnings about extensions. First, Windows and macOS often hide extensions by default, so a file just looks like chapter one, with no `.txt`. As a programmer, you need to see them, because the difference between `Program.cs` and `Program.cs` dot TXT matters a lot. So please turn them on. Second, renaming a file does not convert it. If you rename `photo.jpg` to `photo.txt`, the picture inside is still a picture. You’ve only changed the label, and now the computer will try to open it with the wrong program. To really convert a file, you need a program that rewrites its contents.
 
 Here is how to show extensions. On Windows 11, open File Explorer, click View, then Show, then tick File name extensions. On a Mac, open Finder, choose Settings, then Advanced, and tick Show all filename extensions.
 
@@ -164,4 +164,4 @@ So what does a software engineer actually do all day? Many people imagine someon
 
 Second, design. Plan how the software will work before building it. What screens are needed? What information must be stored? Third, build. Write the code. Fourth, test. Check that the software really works, including in unusual situations, and fix the bugs you find. What happens if two patients try to book the same slot at the same time? Fifth, release. Put the software where people can use it. For web applications, that means putting it on a server on the internet, which is called deploying.
 
-You’ll do that in Chapter 29. And sixth, maintain. Real software keeps changing. Users ask for new features, and new problems appear. So the cycle starts again. Software engineers also spend lots of time working with other people: reviewing each other’s code, discussing designs, and writing documentation. Communication is one of the most valuable skills an engineer can have. This course will give you practice with every stage of this cycle, ending with the capstone project in Chapter 30.
+You’ll do that in Chapter 29. And sixth, maintain. Real software keeps changing. Users ask for new features, and new problems appear. So the cycle starts again. Software engineers also spend lots of time working with other people: reviewing each other’s code, discussing designs, and writing documentation. Communication is one of the most valuable skills an engineer can have. This book will give you practice with every stage of this cycle, ending with the capstone project in Chapter 30.

@@ -247,7 +247,7 @@ SHA-256:        1,000,000 guesses in 1,410 ms
 PasswordHasher: 20 guesses in 1,830 ms (about 91.5 ms each)
 ```
 
-Why slow? This experiment measures it, on the computer that made this course. 1,000,000 guesses in 1,410 milliseconds for plain SHA 256. And `PasswordHasher`: 20 guesses in 1,830 milliseconds (about 91.5 milliseconds each). For your app, a fraction of a second per sign-in doesn’t matter: people sign in rarely. For an attacker trying millions of guesses against a leaked hash, it’s the difference between minutes and years. Attackers use much faster hardware than this, so the absolute numbers change, but the ratio is the point: each guess costs the attacker the same hundred thousand rounds that your server pays once.
+Why slow? This experiment measures it, on the computer that made this book. 1,000,000 guesses in 1,410 milliseconds for plain SHA 256. And `PasswordHasher`: 20 guesses in 1,830 milliseconds (about 91.5 milliseconds each). For your app, a fraction of a second per sign-in doesn’t matter: people sign in rarely. For an attacker trying millions of guesses against a leaked hash, it’s the difference between minutes and years. Attackers use much faster hardware than this, so the absolute numbers change, but the ratio is the point: each guess costs the attacker the same hundred thousand rounds that your server pays once.
 
 ### Guided exercise 1: run the password experiments
 

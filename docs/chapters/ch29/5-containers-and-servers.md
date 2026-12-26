@@ -13,7 +13,7 @@ lesson: 5
 >
 > Build it once; run the same image on your laptop, a test server, or any cloud.
 
-Containers are the most popular way to deploy web apps today. A container image is a package containing a small operating system layer, the .NET runtime, your published app, and its default settings. Docker is the best-known tool for building and running them. Build the image once, and the same image runs on your laptop, on a test server, or on any cloud. No more: it works on my machine. One honest note: I couldn’t build an image in my recording environment.
+Containers are the most popular way to deploy web apps today. A container image is a package containing a small operating system layer, the .NET runtime, your published app, and its default settings. Docker is the best-known tool for building and running them. Build the image once, and the same image runs on your laptop, on a test server, or on any cloud. No more: it works on my machine. One honest note: I couldn’t build an image on the computer I used for this book.
 
 Its network only allows package registries, and when I tried to download Microsoft’s base image, the answer was: Forbidden. So the Dockerfile you’re about to see is real and standard, but untested here.
 
@@ -39,7 +39,7 @@ You’ll hear containers compared with virtual machines. A virtual machine simul
 
 Containers make one more thing easy: running several copies of the app, behind a load balancer, when one isn’t enough. That’s called scaling out. It only works if the copies share everything that matters. One database, which rules out a SQLite file on one machine. One data protection key ring, as you learned. And any uploaded files, in shared storage. TaskFlow, as it stands, is a one-copy app, which is perfectly fine for its size, and now you know exactly what would need to change.
 
-### Deploy/Dockerfile (not built in this course)
+### Deploy/Dockerfile (not built in this book)
 
 {{code 29/Deploy/Dockerfile 4-19}}
 
@@ -89,7 +89,7 @@ On your own Linux server, something must start TaskFlow at boot, and restart it 
 | `sudo systemctl restart taskflow` | restart (after deploying a new version) |
 | `journalctl -u taskflow -f` | follow the logs |
 
-Once the service file is in place, four commands cover daily life. Again, a standard pattern, not run in this chapter. Enable `--now`: start it now, and at every boot. Status: is it running, since when, and its last log lines. Restart: after copying a new version. And journalctl, dash u taskflow, `-f`: follow the logs, which systemd collects from the app’s console output, our JSON lines.
+Once the service file is in place, four commands cover daily life. Again, a standard pattern, not run in this chapter. Enable `--now`: start it now, and at every boot. Status: is it running, since when, and its last log lines. Restart: after copying a new version. And `journalctl -u taskflow -f`: follow the logs, which systemd collects from the app’s console output, our JSON lines.
 
 ### Quick check
 

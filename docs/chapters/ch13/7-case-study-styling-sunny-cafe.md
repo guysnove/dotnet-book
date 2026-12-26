@@ -165,14 +165,14 @@ And the night order form, scrolled down. The buttons, borders, and legends all f
 
 ## Independent practice {: data-t="5301" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Practice | What to build |
 | --- | --- |
 | **A: Style the timetable** | Chapter 11’s study timetable: collapsed borders, a dark header row, light row headings, and the rowspan cell highlighted with an attribute selector. |
 | **B: A theme for the club site** | Chapter 11’s three-page club site: one shared stylesheet built on three custom properties, with a coloured header and a centred white main card. |
 
-And two independent exercises, described in full in the practice materials, with solutions. Practice A: style Chapter 11’s study timetable, with collapsed borders, a dark header row, and light row headings. Highlight the cell that spans two rows, using the attribute selector `td[rowspan]`, which matches any td that has a rowspan attribute. Practice B: give Chapter 11’s garden club site a shared stylesheet, built on three custom properties: a leaf green, a pale green, and a soil brown.
+And two independent exercises, described in full on the [practice page](practice.md), with solutions. Practice A: style Chapter 11’s study timetable, with collapsed borders, a dark header row, and light row headings. Highlight the cell that spans two rows, using the attribute selector `td[rowspan]`, which matches any td that has a rowspan attribute. Practice B: give Chapter 11’s garden club site a shared stylesheet, built on three custom properties: a leaf green, a pale green, and a soil brown.
 
 [Write A here and check it](practice.md#style-timetable){ .btn }
 
@@ -242,7 +242,7 @@ You can click any value to change it, and see the result immediately, or untick 
 
 {{picture 13-159-0 | stylelint finds both. Terminal - real output (stylelint 16.26.1); $ stylelint "Typo/style.css"; Typo/style.css; x Unexpected unknown property "colour" property-no-unknown; 7:14 Unexpected unknown value "24" for property "font-size" declaration-property-value-no-unknown; x 2 problems (2 errors, 0 warnings)}}
 
-And stylelint finds both, for real: an unknown property colour on line 2, and an unknown value for font size on line 7. The materials explain how to install and run it. VS Code also underlines unknown properties in CSS files as you type, so watch for wavy lines. When a style doesn’t seem to work, the browser’s developer tools are the other great help. In the Elements panel, the Styles pane shows every rule that applies to the selected element. Declarations that lost to a stronger rule are crossed out, and invalid ones show a warning sign. That’s where you discover a specificity problem, or a typo, in seconds.
+And stylelint finds both, for real: an unknown property colour on line 2, and an unknown value for font size on line 7. The [stylelint website](https://stylelint.io) explains how to install and run it. VS Code also underlines unknown properties in CSS files as you type, so watch for wavy lines. When a style doesn’t seem to work, the browser’s developer tools are the other great help. In the Elements panel, the Styles pane shows every rule that applies to the selected element. Declarations that lost to a stronger rule are crossed out, and invalid ones show a warning sign. That’s where you discover a specificity problem, or a typo, in seconds.
 
 ## Debugging exercise {: data-t="5632" }
 
@@ -260,7 +260,7 @@ Your turn to debug. The HTML is a div with class card, all in lowercase, contain
 
 {{picture 13-161-1 | Fix this stylesheet: the evidence. Screenshot. Real output: Chromium's computed values, then stylelint; $ # computed: .card border-top-width, .title color and font-size; card: border; title: rgb(0, 0, 0), 24px; $ stylelint "FixMeCss/style.css"; FixMeCss/style.css; 7:17 Missed semicolon CssSyntaxError; x 1 problem (1 error, 0 warnings)}}
 
-Here’s the real evidence. The browser computed a border width of zero for the card, and the title is black, at 24 pixels, the default h2 size. Stylelint finds one mistake: a missed semicolon on line 7, after the colour. Without it, the browser reads color, colon, hash two e eight b five seven font size colon two rem, as one value, which is invalid, so it throws the whole thing away. Both the colour and the size are lost, and the h2 rule’s black wins.
+Here’s the real evidence. The browser computed a border width of zero for the card, and the title is black, at 24 pixels, the default h2 size. Stylelint finds one mistake: a missed semicolon on line 7, after the colour. Without it, the browser reads `color: #2e8b57 font-size: 2rem` as one value, which is invalid, so it throws the whole thing away. Both the colour and the size are lost, and the h2 rule’s black wins.
 
 But stylelint can’t see the other mistake, because it doesn’t read the HTML. The selector is `.Card`, with a capital C, and the HTML says card, lowercase. Class names are case-sensitive, so the rule matches nothing. The developer tools would show you: the card’s Styles pane has no `.Card` rule at all.
 

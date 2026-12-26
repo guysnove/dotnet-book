@@ -81,7 +81,7 @@ In PercentDiscount, notice `this.percent` on line 30. This means: the object its
 
 {{output 10/Interfaces}}
 
-And the loop treats all three the same way: as IDiscounts. The real output: 24.45, 22.01, and 23.45. 10% of 24.45 is 2.445, which `Math.Round` makes 244, using banker’s rounding, as you saw in Chapter 7. Interfaces are everywhere in ASP.NET Core. Later in the course, TaskFlow will have an interface for storing tasks, and the web pages will only know about that interface. That will let you swap a simple list for a real database, without changing a single page. Keep this idea in mind: code that depends on a promise, not on a particular class.
+And the loop treats all three the same way: as IDiscounts. The real output: 24.45, 22.01, and 23.45. 10% of 24.45 is 2.445, which `Math.Round` makes 244, using banker’s rounding, as you saw in Chapter 7. Interfaces are everywhere in ASP.NET Core. Later in the book, TaskFlow will have an interface for storing tasks, and the web pages will only know about that interface. That will let you swap a simple list for a real database, without changing a single page. Keep this idea in mind: code that depends on a promise, not on a particular class.
 
 ### Sorting: keeping a promise .NET defines
 

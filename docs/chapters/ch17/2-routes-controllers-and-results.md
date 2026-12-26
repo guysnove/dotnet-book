@@ -29,7 +29,7 @@ The equals signs give default values. If the address has no controller part, the
 | `/Tasks/Details/2` | TasksController | Details | 2 |
 | `/Hello/Greet?name=Ana` | HelloController | Greet | none (name = Ana) |
 
-Here are some addresses, and where the default route sends them. Just slash, with nothing after it. There’s no controller part, so it’s the default, Home. And no action, so Index. The home controller’s index method answers it. That’s the home page you just saw. `/Home/Privacy`: the home controller, and its privacy method. Notice that the address says Home, but the class is called `HomeController`. ASP.NET Core adds the word Controller for you. You never write it in addresses. `/Tasks`: a tasks controller, and the default action, Index.
+Here are some addresses, and where the default route sends them. Just `/`, with nothing after it. There’s no controller part, so it’s the default, Home. And no action, so Index. The home controller’s index method answers it. That’s the home page you just saw. `/Home/Privacy`: the home controller, and its privacy method. Notice that the address says Home, but the class is called `HomeController`. ASP.NET Core adds the word Controller for you. You never write it in addresses. `/Tasks`: a tasks controller, and the default action, Index.
 
 The template doesn’t have a tasks controller yet. You’ll write it later in this chapter. `/Tasks/Details/2`: the tasks controller, the details method, and `id = 2`. The method will receive the number two, and show task number two. And `/Hello/Greet?name=Ana`. The part after the question mark is the query string, from Chapter 16. It isn’t part of the route, but an action can still read it, as you’ll see in a moment.
 

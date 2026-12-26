@@ -45,7 +45,7 @@ And the browser draws the page. While it reads the HTML, it finds the stylesheet
 
 Before we look at a real request, let’s take an address apart, because every part of it matters to a server. The scheme, HTTP or HTTPS. The host: which computer to contact, like a domain name, or localhost. The port: which program on that computer. For normal web sites, 80 or 443 which browsers hide. The path: what you want from that program. The query string, after a question mark: extra name and value pairs, joined with ampersands, as you saw with GET forms in Chapter 12.
 
-And the fragment, after a hash: a place inside the page, like the skip link’s hash main in Chapter 14. The fragment is never sent to the server: the browser keeps it for itself.
+And the fragment, after a hash: a place inside the page, like the skip link’s `#main` in Chapter 14. The fragment is never sent to the server: the browser keeps it for itself.
 
 ## HTTP {: data-t="364" }
 
@@ -127,7 +127,7 @@ And codes in the five hundreds mean the server itself failed: 500 internal serve
 | GET | `/css/style.css` | 200 | text/css |
 | GET | `/images/coffee.png` | 200 | image/png |
 
-Remember that one page means several requests. I recorded every request Chromium made while loading Sunny Café’s home page from its C# server. Here they are, for real. 3 requests. First, slash, which became `index.html`, with content type `text/html`. Then, while reading the HTML, the browser found the image and the stylesheet, and asked for each one: `image/png`, and `text/css`. All 200 OK. You can watch this yourself in any browser: open the developer tools, choose the Network panel, and reload the page. Every request appears as a row, with its method, status, type, size, and how long it took.
+Remember that one page means several requests. I recorded every request Chromium made while loading Sunny Café’s home page from its C# server. Here they are, for real. 3 requests. First, `/`, which became `index.html`, with content type `text/html`. Then, while reading the HTML, the browser found the image and the stylesheet, and asked for each one: `image/png`, and `text/css`. All 200 OK. You can watch this yourself in any browser: open the developer tools, choose the Network panel, and reload the page. Every request appears as a row, with its method, status, type, size, and how long it took.
 
 When a stylesheet or image doesn’t appear on your page, the Network panel usually shows a red 404, with the exact path the browser asked for.
 
@@ -136,7 +136,7 @@ When a stylesheet or image doesn’t appear on your page, the Network panel usua
 - **Stateless:** each request stands alone. The server doesn’t remember the previous one.
 - **So how do logins work?** The browser sends a small token with every request: a cookie.
 - **Cookies:** set by the server in a response header, and sent back by the browser automatically.
-- **Later in the course:** ASP.NET Core manages cookies for logins in Chapter 25.
+- **Later in the book:** ASP.NET Core manages cookies for logins in Chapter 25.
 
 One more property of HTTP that shapes every web application: it has no memory. Each request stands alone. When your browser asks for the menu, the server doesn’t automatically know that the same browser asked for the home page a second ago. This is called being stateless. So how does a site remember that you’re logged in? The browser sends a small piece of identifying information with every request. That’s usually a cookie: a small value that the server sets in a response header, and that the browser then sends back, automatically, with every request to that site.
 
@@ -167,11 +167,11 @@ You installed the SDK in Chapter 4. And ASP.NET Core is the part of .NET for web
 | 2016 | .NET Core and ASP.NET Core: rebuilt, open source, for every system |
 | 2020 | .NET 5: one name again; “Core” was dropped from .NET, but kept in ASP.NET Core |
 | Every November | a new version: even numbers are LTS (long-term support), odd numbers are STS |
-| November 2025 | .NET 10, an LTS version: the one this course uses |
+| November 2025 | .NET 10, an LTS version: the one this book uses |
 
 A little history explains the names you’ll see in documentation and job adverts. In 2002 Microsoft released the .NET Framework, and ASP.NET. They only ran on Windows. You’ll still find many older applications built with them. In 2016 came .NET Core and ASP.NET Core: a complete rebuild, open source, and able to run on Windows, Mac, and Linux. In 2020 the word Core was dropped from .NET itself, starting with .NET 5, so there’s just one .NET again.
 
-But the web framework kept its name: ASP.NET Core. Since then, a new version has come out every November. Even-numbered versions are long-term support, LTS, with security updates for three years. Odd-numbered ones are standard-term support, for a shorter time. This course uses .NET 10, released in November 2025 a long-term support version. When you search for help, check that an answer is about ASP.NET Core and a recent .NET, not the old Framework, which works differently.
+But the web framework kept its name: ASP.NET Core. Since then, a new version has come out every November. Even-numbered versions are long-term support, LTS, with security updates for three years. Odd-numbered ones are standard-term support, for a shorter time. This book uses .NET 10, released in November 2025 a long-term support version. When you search for help, check that an answer is about ASP.NET Core and a recent .NET, not the old Framework, which works differently.
 
 ### What’s installed on this computer
 
@@ -185,7 +185,7 @@ Microsoft.AspNetCore.App 10.0.14 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.Ap
 Microsoft.NETCore.App 10.0.14 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]
 ```
 
-You can check what’s installed with three commands. Here’s their real output on the computer I used. Dotnet `--list-sdks`: one SDK, version 10.0 point 114. The numbers after the first ten change with each monthly update, which includes security fixes. And `--list` dash runtimes shows two runtimes: `Microsoft.NETCore.App`, for every .NET program, and `Microsoft.ASP`.`NETCore` dot App, for web applications. Both version ten. Your exact numbers may be a little different, and that’s fine, as long as they start with ten.
+You can check what’s installed with three commands. Here’s their real output on the computer I used. Dotnet `--list-sdks`: one SDK, version 10.0 point 114. The numbers after the first ten change with each monthly update, which includes security fixes. And `--list` dash runtimes shows two runtimes: `Microsoft.NETCore.App`, for every .NET program, and `Microsoft.ASP`.`NETCore` dot App, for web applications. Both version 10. Your exact numbers may be a little different, and that’s fine, as long as they start with ten.
 
 ### The dotnet commands you’ll use
 
@@ -199,4 +199,4 @@ You can check what’s installed with three commands. Here’s their real output
 | `dotnet test` | run the tests (Chapter 28) |
 | `dotnet publish -c Release` | prepare the finished app for a server (Chapter 29) |
 
-Here are the dotnet commands you’ll use in the rest of the course. You already know three of them from the first chapters. Dotnet new, with a template, creates a project. Dotnet build compiles it and shows any errors. Dotnet run builds and starts it. Dotnet watch runs the app, and watches your files, restarting or updating the app when you save a change. Dotnet add package adds a library, which you’ll see in a moment. Dotnet test runs automated tests, in Chapter 28 and dotnet publish prepares the finished app for a real server, in Chapter 29.
+Here are the dotnet commands you’ll use in the rest of the book. You already know three of them from the first chapters. `dotnet new`, with a template, creates a project. `dotnet build` compiles it and shows any errors. `dotnet run` builds and starts it. `dotnet watch` runs the app, and watches your files, restarting or updating the app when you save a change. `dotnet add package` adds a library, which you’ll see in a moment. `dotnet test` runs automated tests, in Chapter 28 and dotnet publish prepares the finished app for a real server, in Chapter 29.

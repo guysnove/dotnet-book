@@ -1103,7 +1103,7 @@
   read:
   - 3-vs-code-and-your-first-app.md
   - VS Code and your first app
-- question: On Windows, which shell should you use for this course?
+- question: On Windows, which shell should you use with this book?
   options:
   - Command Prompt
   - PowerShell
@@ -1147,7 +1147,7 @@
   - 3-images-and-tables.md
   - Images and tables
 - question: You forget to close an `<h1>`. What does the browser do?
-  answer: '**It silently guesses. In the video, it put the rest of the page inside the heading.**'
+  answer: '**It silently guesses. In our example, it put the rest of the page inside the heading.**'
   read:
   - 5-when-html-goes-wrong.md
   - When HTML goes wrong

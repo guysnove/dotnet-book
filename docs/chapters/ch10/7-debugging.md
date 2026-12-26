@@ -43,7 +43,7 @@ Step out finishes the current method, and pauses back where it was called from. 
 5. **Watch and Call Stack:** type an expression to watch it, and see which methods led here.
 6. **Hover** over any variable in the code to see its value.
 
-Here’s what debugging looks like in VS Code, with the C# Dev Kit from Chapter 4. This screen is a description, not a recording: menus can move a little between versions. After this, I’ll show you a real debugging session, recorded with a command-line debugger, so you can see the real values. Click to the left of a line number. A red dot appears: that’s your breakpoint. Press F5, or open the Run and Debug view on the left, and click its button.
+Here’s what debugging looks like in VS Code, with the C# Dev Kit from Chapter 4. This is a description of the screen: menus can move a little between versions. After this, I’ll show you a real debugging session, from a command-line debugger, so you can see the real values. Click to the left of a line number. A red dot appears: that’s your breakpoint. Press F5, or open the Run and Debug view on the left, and click its button.
 
 The first time, VS Code may ask you to choose C#, and which project to run. When the program reaches the breakpoint, it pauses. The line about to run is highlighted, and a small toolbar appears, with buttons for continue, step over, step into, step out, restart, and stop. On the left, the Variables panel shows every local variable and its current value. Objects can be expanded with a little arrow, to see their properties. This is where your ToString overrides pay off. Below it, the Watch panel lets you type any expression, like total plus one, and see its value change as you step.
 
@@ -118,7 +118,7 @@ I pressed continue twice, which I’ve combined into one line here to save space
 
 Here’s a debugging routine that works for any bug, in any program. Reproduce: find exactly which input shows the bug, every time. A bug you can’t reproduce is very hard to fix. Expect: write down what should happen, with real numbers. 14.10, not 7.50. Without an expectation, you can’t spot the difference. Narrow: put a breakpoint close to where the wrong value is produced. If you don’t know where, start early, and step forward. Look: step through, and compare each value with what you expected.
 
-The first place they differ is your bug. Fix one thing: change only the line that causes it, then run again. Changing several things at once makes it impossible to know which one helped. And keep a test: keep that failing input, and check it after every future change, so the bug never sneaks back. In Chapter 9, you saw a test plan catch a real bug. Later in the course, you’ll write automated tests that do this for you.
+The first place they differ is your bug. Fix one thing: change only the line that causes it, then run again. Changing several things at once makes it impossible to know which one helped. And keep a test: keep that failing input, and check it after every future change, so the bug never sneaks back. In Chapter 9, you saw a test plan catch a real bug. Later in the book, you’ll write automated tests that do this for you.
 
 ## Debugging exercise {: data-t="6108" }
 

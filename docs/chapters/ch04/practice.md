@@ -7,11 +7,11 @@ chapter: 4
 Choose an answer, and the page tells you at once whether it is right, and why. For the exercises without choices, write your answer down first.
 { .lead }
 
-The course’s own answers are at the end of the page, and each one opens only when you select it.
+The book’s own answers are at the end of the page, and each one opens only when you select it.
 
-Do these on your own computer. Each one builds a habit you'll use for the rest of the course.
+Do these on your own computer. Each one builds a habit you'll use for the rest of the book.
 
-## Guided exercises (talked through in the lessons)
+## Guided exercises (explained in the lessons)
 
 ### Exercise 1 — Check your toolkit
 In a **new** terminal, run:

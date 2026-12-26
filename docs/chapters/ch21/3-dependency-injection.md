@@ -58,7 +58,7 @@ The old task repository class is renamed: `InMemoryTaskRepository`, which says h
 
 {{code 21/TaskFlow/Program.cs 11-15}}
 
-And the registration, in `Program.cs`. Line 12: add singleton, with two types: `ITaskRepository`, and `InMemoryTaskRepository`. Read it as: when anyone asks for an `ITaskRepository`, give them the single `InMemoryTaskRepository`. In Chapter 23, the second type will change. Line 15: add singleton, `TimeProvider.System`. `TimeProvider` is a class built into .NET, since version eight, that answers what time is it. `TimeProvider.System` is the real clock. Here, instead of a type, we give the container a ready-made object.
+And the registration, in `Program.cs`. Line 12: add singleton, with two types: `ITaskRepository`, and `InMemoryTaskRepository`. Read it as: when anyone asks for an `ITaskRepository`, give them the single `InMemoryTaskRepository`. In Chapter 23, the second type will change. Line 15: add singleton, `TimeProvider.System`. `TimeProvider` is a class built into .NET, since version 8, that answers what time is it. `TimeProvider.System` is the real clock. Here, instead of a type, we give the container a ready-made object.
 
 ### What the container does for GET /tasks
 
@@ -91,7 +91,7 @@ Views can ask for services too. Line 2 of the details view: `@inject`, `TimeProv
 
 ### Four places where services are given to you
 
-| Where | How | In this course |
+| Where | How | In this book |
 | --- | --- | --- |
 | Controllers, view components, middleware, services | constructor parameters | TasksController, InMemoryTaskRepository |
 | Minimal API endpoints | parameters of the function | ArchLab’s /host, /lifetimes |

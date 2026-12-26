@@ -48,7 +48,7 @@ Notice the statements inside are indented, pushed four spaces to the right. The 
 
 ### AgeCheck, running three times
 
-{{picture 07-006-0 | AgeCheck, running three times. Terminal real output (answers typed: 25, 16, 18); $ dotnet run; How old are you? 25; You can open an account. Thank you for visiting. dotnet run; How old are you? 16; Sorry, you must be 18 or older. Thank you for visiting. $ dotnet run; How old are you? 18; YoU can open an account. Thank you for visiting.}}
+{{picture 07-006-0 | AgeCheck, running three times. Terminal real output (answers typed: 25, 16, 18); $ dotnet run; How old are you? 25; You can open an account. Thank you for visiting. dotnet run; How old are you? 16; Sorry, you must be 18 or older. Thank you for visiting. $ dotnet run; How old are you? 18; You can open an account. Thank you for visiting.}}
 
 Here are three real runs. 25: the condition is true, so we get, you can open an account. Then the thank-you line. 16: the condition is false, so the else block runs: sorry, you must be 18 or older. And then the same thank-you line. And 18 exactly. This is the important test. Is 18 greater than or equal to 18? Yes, so the account can be opened. If I’d written greater than, without the equals sign, an eighteen-year-old would have been refused. That’s a classic bug, called an off-by-one error.
 
@@ -85,7 +85,7 @@ if (isMember)
 </div>
 </div>
 
-Two more things about if. You don’t always need an else. Sometimes you just want to do something extra when a condition is true, and nothing otherwise. Here: if the total is 15 or more, print free cookie. If it isn’t, the block is skipped, and the program simply carries on. And a style rule that this course follows: always use curly braces, even when the block has only one statement. C# does allow you to leave them out for a single statement, and you’ll see that in other people’s code.
+Two more things about if. You don’t always need an else. Sometimes you just want to do something extra when a condition is true, and nothing otherwise. Here: if the total is 15 or more, print free cookie. If it isn’t, the block is skipped, and the program simply carries on. And a style rule that this book follows: always use curly braces, even when the block has only one statement. C# does allow you to leave them out for a single statement, and you’ll see that in other people’s code.
 
 But it’s the cause of a famous kind of bug, which I’ll show you, for real, in the common mistakes section. Braces make it completely clear where the block ends.
 

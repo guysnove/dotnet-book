@@ -49,7 +49,7 @@ Now the views. The checklist is a partial view, `_Steps`, shown on a task’s pa
 
 {{code 30/TaskFlow/Views/Tasks/_Steps.cshtml 23-38}}
 
-Then one list item per step. Each tick is a form with one button, posting to the toggle action. The tag helpers build the address from `asp-controller`, `asp-action`, and the two route values. The button shows a tick or a circle. But a symbol alone tells a screen reader nothing useful. So `aria-pressed` says whether it’s on, and visually hidden text, from Chapter 17, gives the button a real name: done, buy boxes. And at `step.Text`, written with an at sign, is encoded automatically, as you saw in Chapter 27: a step called less than b greater than will show those characters, not bold text.
+Then one list item per step. Each tick is a form with one button, posting to the toggle action. The tag helpers build the address from `asp-controller`, `asp-action`, and the two route values. The button shows a tick or a circle. But a symbol alone tells a screen reader nothing useful. So `aria-pressed` says whether it’s on, and visually hidden text, from Chapter 17, gives the button a real name: done, buy boxes. And at `step.Text`, written with an at sign, is encoded automatically, as you saw in Chapter 27: a step called `<b>` will show those characters, not bold text.
 
 The remove form, the message for an empty checklist, and finally the add form, as another partial. Its model is the step input from `ViewData`, if the add action put one there, or else a new, empty one.
 
@@ -131,7 +131,7 @@ Something I didn’t write myself: the input tag helper read string length 120 f
 
 {{picture 30-094-0 | Screenshot. A fifth step was added through the API. The page shows its text as plain characters: <b>Bold?</b>. It isn’t bold.}}
 
-And one more test of the pages: a step, added through the API, with the text: less than b greater than, bold, question mark, and the closing tag. On the page, it appears exactly as typed, tags and all, not in bold. Razor encoded it. If this had been a script tag, it would have been just as harmless: text, not code.
+And one more test of the pages: a step, added through the API, with the text `<b>bold?</b>`. On the page, it appears exactly as typed, tags and all, not in bold. Razor encoded it. If this had been a script tag, it would have been just as harmless: text, not code.
 
 ### On a phone
 

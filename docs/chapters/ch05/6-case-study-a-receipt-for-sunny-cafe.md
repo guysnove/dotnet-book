@@ -41,7 +41,7 @@ The values drop into place. And the closing three quotes, followed by the bracke
 
 {{picture 05-059-0 | CafeReceipt, running. Terminal real output (answers typed: Ben, Iced latte); $ dotnet run; Welcome to SUNNY CAFE! Your name: Ben; Your drink: Iced Latte; SUNNY CAFE; Date: 2026-11-04; Customer: Ana; Drink: Iced Latte; Thank you,! Enjoy.}}
 
-And here’s the real result, the same run you saw at the start of the chapter. Now you understand every line that produced it. The welcome. The two questions, answered with Ben, and Iced latte. Then the receipt: today’s date, the fourth of November, 2026 which was the day this was recorded. Customer Ben. Drink Iced latte. And a personal thank-you. When you run it, you’ll see your own date. Let’s think like the café owner for a moment.
+And here’s the real result, the same run you saw at the start of the chapter. Now you understand every line that produced it. The welcome. The two questions, answered with Ben, and Iced latte. Then the receipt: today’s date, the fourth of November, 2026 the day I ran the program. Customer Ben. Drink Iced latte. And a personal thank-you. When you run it, you’ll see your own date. Let’s think like the café owner for a moment.
 
 What would they ask for next? Probably prices, and a total. That needs numbers and arithmetic, which is exactly what Chapter 6 teaches. Then they’d want to handle a customer who types nothing, which needs decisions, from Chapter 7. And then, several drinks per order, which needs loops and lists, from Chapters 8 and 9. Each new chapter will give you the tool for the next request. That’s how real software grows.
 
@@ -70,22 +70,22 @@ Look back at ArgsDemo for how to do that safely. And a stretch goal: add a short
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-A model answer is in the practice materials.
+A model answer is on the [practice page](practice.md).
 
 </details>
 
 ## Independent practice {: data-t="4576" }
 
-### Independent practice (in your practice materials)
+### Independent practice (on the [practice page](practice.md))
 
 | Practice | What to build |
 | --- | --- |
 | **A: Story maker** | Ask for a name, an animal, a colour and a place. Print a four-sentence silly story using all the answers. |
 | **B: Introduce a friend** | Take a friend’s name and hobby as command-line arguments, and print an introduction. Handle the case where no arguments are given. |
 
-There are two independent exercises in your practice materials. Independent means there are no step-by-step instructions. You decide how to build them. Practice A is a story maker. Your program asks for a name, an animal, a colour, and a place, and then prints a short, silly four-sentence story that uses all the answers. This is a classic beginner program, and a fun one to show friends. Practice B: introduce a friend. This time, the friend’s name and hobby come from command-line arguments, not questions.
+There are two independent exercises on the [practice page](practice.md). Independent means there are no step-by-step instructions. You decide how to build them. Practice A is a story maker. Your program asks for a name, an animal, a colour, and a place, and then prints a short, silly four-sentence story that uses all the answers. This is a classic beginner program, and a fun one to show friends. Practice B: introduce a friend. This time, the friend’s name and hobby come from command-line arguments, not questions.
 
-And your program must not crash when no arguments are given. Both are described in full in the practice materials, along with example solutions to check against once you’ve tried.
+And your program must not crash when no arguments are given. Both are described in full on the [practice page](practice.md), along with example solutions to check against once you’ve tried.
 
 [Write A here and check it](practice.md#story-maker){ .btn }
 
@@ -127,4 +127,4 @@ And commit working code with Git, which you learned in Chapter 4. Each time a pr
 
 Let’s finish this section with a reading exercise. Professional developers spend more time reading code than writing it. This program uses almost everything from this chapter. Read it, and predict the exact output, before I reveal it. There are two small traps. Lines 1 and 2 create two string variables, with values. They don’t have a question mark, because they’re given text directly, so they can never be null. Notice that porto is written with a small p.
 
-Lines 3 and 4. Write prints Order colon space, and stays on the line. Then WriteLine joins drink with space x two. So: Order: Tea x two. Line 5 uses ToUpper inside the curly braces. You can call methods inside interpolation. So: From PORTO, in capitals, with love. Line 6 is the first trap. It’s commented out, so it doesn’t run. Done is never printed. And line 7 is the second trap. Two sets of braces, side by side: the length of Tea, which is three, and the length of porto, which is five. Interpolation puts them next to each other as text, so it prints 35. Not eight, because nothing adds them. Here’s the real output. Order: Tea x two. From PORTO, with love. 35. How did you do?
+Lines 3 and 4. Write prints `Order: `, and stays on the line. Then WriteLine joins drink with space x two. So: Order: Tea x two. Line 5 uses ToUpper inside the curly braces. You can call methods inside interpolation. So: From PORTO, in capitals, with love. Line 6 is the first trap. It’s commented out, so it doesn’t run. Done is never printed. And line 7 is the second trap. Two sets of braces, side by side: the length of Tea, which is three, and the length of porto, which is five. Interpolation puts them next to each other as text, so it prints 35. Not eight, because nothing adds them. Here’s the real output. Order: Tea x two. From PORTO, with love. 35. How did you do?

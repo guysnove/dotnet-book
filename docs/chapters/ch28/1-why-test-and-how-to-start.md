@@ -78,9 +78,9 @@ Here’s what this chapter really does: it turns careful manual experiments from
 | --- | --- | --- | --- |
 | Unit | one small piece, alone | milliseconds | `TaskItem.IsOverdue` |
 | Integration | pieces working together: HTTP, database | seconds | Ben gets 404 for Ana’s task |
-| End-to-end | the real app, through a real browser | slowest | Playwright, as in this course’s captures |
+| End-to-end | the real app, through a real browser | slowest | Playwright, as in this book’s captures |
 
-There are three main kinds of tests. Unit tests check one small piece of code, on its own: one method, one class. No web server, often no database. They run in milliseconds. Is Overdue is a perfect example. Integration tests check pieces working together: routing, middleware, controllers, the database. They take longer, but they find problems unit tests can’t, like a missing filter in a query. Ben getting 404 is an integration test. End-to-end tests drive the real app through a real browser, clicking and typing. Every screenshot in this course was made that way, with a tool called Playwright. They’re the slowest, and the most fragile. Most teams write many unit tests, fewer integration tests, and only a handful of end-to-end tests. People draw that as a pyramid.
+There are three main kinds of tests. Unit tests check one small piece of code, on its own: one method, one class. No web server, often no database. They run in milliseconds. Is Overdue is a perfect example. Integration tests check pieces working together: routing, middleware, controllers, the database. They take longer, but they find problems unit tests can’t, like a missing filter in a query. Ben getting 404 is an integration test. End-to-end tests drive the real app through a real browser, clicking and typing. Every screenshot in this book was made that way, with a tool called Playwright. They’re the slowest, and the most fragile. Most teams write many unit tests, fewer integration tests, and only a handful of end-to-end tests. People draw that as a pyramid.
 
 ### Quick check
 
@@ -103,7 +103,7 @@ $ dotnet add package Microsoft.Extensions.TimeProvider.Testing
 Reference `..\TaskFlow\TaskFlow.csproj` added to the project.
 ```
 
-Setting up takes four commands. Dotnet new xunit creates a test project, using xUnit, a popular test framework for .NET. Dotnet new sln creates a solution: in .NET 10 it’s a short XML file with the extension slnx. And dotnet sln add puts both projects in it. Then, in the test project: a reference to TaskFlow, so tests can use its classes. The package `Microsoft.ASP`.NET Core dot `Mvc.Testing`, for integration tests. And `TimeProvider.Testing`, which gives us a fake clock. You’ll see both in use.
+Setting up takes four commands. `dotnet new xunit` creates a test project, using xUnit, a popular test framework for .NET. `dotnet new sln` creates a solution: in .NET 10 it’s a short XML file with the extension slnx. And dotnet sln add puts both projects in it. Then, in the test project: a reference to TaskFlow, so tests can use its classes. The package `Microsoft.ASP`.NET Core dot `Mvc.Testing`, for integration tests. And `TimeProvider.Testing`, which gives us a fake clock. You’ll see both in use.
 
 ### How the tests are organised
 
@@ -121,11 +121,11 @@ Here’s how the test project is organised. Mirroring the app’s structure, or 
 
 | Framework | A test is… | Notes |
 | --- | --- | --- |
-| xUnit (this course) | `[Fact]`, `[Theory]` | used by the ASP.NET Core team; new class instance per test |
+| xUnit (this book) | `[Fact]`, `[Theory]` | used by the ASP.NET Core team; new class instance per test |
 | NUnit | `[Test]`, `[TestCase]` | older, very popular |
 | MSTest | `[TestMethod]`, `[DataRow]` | Microsoft’s own; built into Visual Studio |
 
-There are three main test frameworks for .NET. They’re more alike than different. xUnit, which this course uses: Fact and Theory. A new instance of the test class for every test, which keeps tests independent. NUnit: Test and `TestCase`. Older, and very widely used. MSTest: `TestMethod` and `DataRow`, Microsoft’s own. All three work with dotnet test, Visual Studio and VS Code. If you join a team, you’ll use whichever it already uses; the ideas transfer directly.
+There are three main test frameworks for .NET. They’re more alike than different. xUnit, which this book uses: Fact and Theory. A new instance of the test class for every test, which keeps tests independent. NUnit: Test and `TestCase`. Older, and very widely used. MSTest: `TestMethod` and `DataRow`, Microsoft’s own. All three work with dotnet test, Visual Studio and VS Code. If you join a team, you’ll use whichever it already uses; the ideas transfer directly.
 
 ### TaskFlow.Tests.csproj
 

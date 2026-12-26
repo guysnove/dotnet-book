@@ -142,7 +142,7 @@ So which should you use? There’s no single right answer, but here’s a practi
 >
 > Three small controllers (Blog, Constraints, Lab), for trying every routing feature safely.
 
-As in the last chapter, we’ll experiment in a playground first, and then apply what we learn to TaskFlow. I created RoutingLab, with dotnet new MVC, and added three small controllers: Blog, Constraints, and Lab. It’s in this chapter’s code folder. Every answer you’ll see comes from running it, and asking it with curl. To keep the screens readable, I’ll show just the status, and the body of each response.
+As in the last chapter, we’ll experiment in a playground first, and then apply what we learn to TaskFlow. I created RoutingLab, with dotnet new MVC, and added three small controllers: Blog, Constraints, and Lab. It’s in this chapter’s code folder. Every answer you’ll see comes from running it, and asking it with curl. To keep the results readable, I’ll show just the status, and the body of each response.
 
 ### RoutingLab: a second conventional route
 
@@ -195,6 +195,6 @@ Lab/Bind + sort:    /lab/bind/7?sort=due
 Constraints/Int, id='abc': /Constraints/Int/abc
 ```
 
-Here’s the real answer. Home Index: just slash, because both are defaults. Home Privacy: `/Home/Privacy`, from the default route. Blog Post, with a year, a month, and a slug: `/blog/2026/11/opening-day`. The routing system chose the blog route, because it fits those values. And the route name gives the same shape, for December. Constraints Int with id five: `/c/int/5`, from the attribute route. And Lab Bind with an id and a sort: the id went into the path, and sort, which isn’t in the route, became a query string.
+Here’s the real answer. Home Index: just `/`, because both are defaults. Home Privacy: `/Home/Privacy`, from the default route. Blog Post, with a year, a month, and a slug: `/blog/2026/11/opening-day`. The routing system chose the blog route, because it fits those values. And the route name gives the same shape, for December. Constraints Int with id five: `/c/int/5`, from the attribute route. And Lab Bind with an id and a sort: the id went into the path, and sort, which isn’t in the route, became a query string.
 
 And the trick question. With id abc, the attribute route couldn’t be used, because of its int constraint. So the routing system fell back to the default conventional route, and produced `/Constraints/Int/abc`. But that address won’t work: the Int action has an attribute route, so the conventional route can’t reach it. I’d guessed it would return nothing, and I was wrong. The lesson: a generated address isn’t guaranteed to work. Generate addresses from correct values, and test them, as the case study will show.

@@ -76,9 +76,9 @@ A more powerful question. For each order, show the order’s id, the product’s
 
 Both understand SQL. Others you’ll hear of: PostgreSQL, MySQL, and non-relational (NoSQL) databases.
 
-There are many database products. In this course, you’ll meet two. SQLite is small and simple. The whole database is a single file, and there’s no separate server to install, which makes it perfect for learning and for small applications. It’s also hidden inside nearly every smartphone and web browser. TaskFlow will use SQLite while you develop it. SQL Server is Microsoft’s professional database. It runs as its own server, handles many users and huge amounts of data, and is very common in companies that use .NET.
+There are many database products. In this book, you’ll meet two. SQLite is small and simple. The whole database is a single file, and there’s no separate server to install, which makes it perfect for learning and for small applications. It’s also hidden inside nearly every smartphone and web browser. TaskFlow will use SQLite while you develop it. SQL Server is Microsoft’s professional database. It runs as its own server, handles many users and huge amounts of data, and is very common in companies that use .NET.
 
-Its cloud version on Azure is called Azure SQL. Both understand SQL, so what you learn works with both. You’ll also hear of PostgreSQL and My SQL, other popular relational databases, and of non-relational databases, often called No SQL, which store data in other shapes, such as JSON documents. The relational ideas you’ll learn are the best foundation for all of them.
+Its cloud version on Azure is called Azure SQL. Both understand SQL, so what you learn works with both. You’ll also hear of PostgreSQL and MySQL, other popular relational databases, and of non-relational databases, often called NoSQL, which store data in other shapes, such as JSON documents. The relational ideas you’ll learn are the best foundation for all of them.
 
 ### How the backend talks to the database
 
@@ -159,7 +159,7 @@ You’ll hear the words language and framework constantly, so let’s make the d
 
 It already knows how to receive HTTP requests, read headers, send responses, serve files, and much more. Remember the 404 in Chapter 2 that we got for free? That was the framework at work. It’s like a house kit with the frame already standing: you add the rooms that make your house unique. You’ll also hear the word library. A library is a toolbox of ready-made code that you call when you choose to. A framework is the other way around: it runs the show, and calls your code when it needs it. Don’t worry if that distinction feels subtle right now. It’ll become natural as you use them.
 
-### The five languages of this course
+### The five languages of this book
 
 | Language | Job | Runs in | Chapters |
 | --- | --- | --- | --- |
@@ -169,7 +169,7 @@ It already knows how to receive HTTP requests, read headers, send responses, ser
 | C# | backend logic, with ASP.NET Core | server | 5 to 10, and 16 to 30 |
 | SQL | store and query data | database | 22 to 24 |
 
-Here are the five languages you’ll learn in this course, and where they fit. HTML, for the structure and content of pages. It runs in the browser. Chapters 11 and 12. CSS, for how pages look. Also in the browser. Chapters 13 and 14. JavaScript, for how pages behave. In the browser. Chapter 15. C#, for the backend logic, using the ASP.NET Core framework. It runs on the server. You’ll start learning it in Chapter 5, and use it for the rest of the course.
+Here are the five languages you’ll learn in this book, and where they fit. HTML, for the structure and content of pages. It runs in the browser. Chapters 11 and 12. CSS, for how pages look. Also in the browser. Chapters 13 and 14. JavaScript, for how pages behave. In the browser. Chapter 15. C#, for the backend logic, using the ASP.NET Core framework. It runs on the server. You’ll start learning it in Chapter 5, and use it for the rest of the book.
 
 And SQL, to store and query data in the database. Chapters 22 to 24. Five languages may sound like a lot. But HTML and CSS are simpler than general programming languages, and the big ideas, like variables, conditions, and loops, are shared between C# and JavaScript. Learning one makes the next much easier.
 
@@ -184,8 +184,8 @@ And SQL, to store and query data in the database. Chapters 22 to 24. Five langua
 | QA or test engineer | finds problems before users do |
 | DevOps or platform engineer | deployment, servers, monitoring |
 
-On small teams, one full-stack developer may do many of these jobs. That’s what this course prepares you for.
+On small teams, one full-stack developer may do many of these jobs. That’s what this book prepares you for.
 
 On a real software team, the work across the tiers is often shared between people with different roles. Knowing these roles helps you understand job adverts, and the people you’ll work with. A UX or UI designer decides how the application should look and feel, and designs the screens, often before any code is written. A frontend developer builds those screens with HTML, CSS, and JavaScript. A backend developer builds the server logic and the API, for example in C#.
 
-A database specialist designs the tables, and keeps the data fast and safe. AQA or test engineer finds problems before users do. QA stands for quality assurance. And a dev ops or platform engineer looks after deployment, servers, and monitoring. On a small team or in a startup, one full stack developer may do many of these jobs. That’s exactly what this course prepares you for: you’ll design, build, test, and deploy TaskFlow yourself. And when you join a bigger team, you’ll understand what everyone else is doing.
+A database specialist designs the tables, and keeps the data fast and safe. AQA or test engineer finds problems before users do. QA stands for quality assurance. And a dev ops or platform engineer looks after deployment, servers, and monitoring. On a small team or in a startup, one full stack developer may do many of these jobs. That’s exactly what this book prepares you for: you’ll design, build, test, and deploy TaskFlow yourself. And when you join a bigger team, you’ll understand what everyone else is doing.

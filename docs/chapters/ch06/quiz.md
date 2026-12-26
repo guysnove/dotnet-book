@@ -38,5 +38,5 @@ You can convert between types: with casts, rounding, Parse, ToString, and TryPar
 
 And here are the key words from this chapter, for review. Declare and assign: create a variable, and put a new value in it. A data type: the kind of value a variable holds. A literal: a value written directly in code. An operator: a symbol that works on values. Integer division: dividing two ints, which throws away the decimals. A cast: an explicit conversion, written with the type in brackets. Parse: turning text into a number.
 
-And immutable: can’t be changed once created, like strings. If any of these is unclear, go back to that section, or look it up in the practice materials.
+And immutable: can’t be changed once created, like strings. If any of these is unclear, go back to that section, or look it up on the [practice page](practice.md).
 

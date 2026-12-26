@@ -7,7 +7,7 @@ chapter: 10
 Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
 
-Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
 Every exercise also has a runnable solution in `code/` (named below). Try each one yourself first. An unfinished attempt teaches you more than a solution you only read.
 

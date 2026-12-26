@@ -19,9 +19,9 @@ It takes input, here from the keyboard. It processes that input, here by putting
 
 {{picture 05-003-0 | How to follow along: your coding loop. Create Edit Save Run; dotnet new console Program.cs in VS Ctrl+S Cmd+S dotnet run, read the -o Name Code output; Then back to Edit, again and again. Keep this chapter's projects in projects/practice/ch05.}}
 
-Before we write any code, let’s agree on how you’ll follow along. You’ll repeat the same small loop many times in this chapter, and for the rest of the course. Create. Each new program starts with dotnet new console, `-o`, and a name. That makes a folder and a project. Then cd into the folder. Edit. Open the folder in VS Code with code dot, and edit `Program.cs`. Save. This is the step beginners forget most.
+Before we write any code, let’s agree on how you’ll follow along. You’ll repeat the same small loop many times in this chapter, and for the rest of the book. Create. Each new program starts with dotnet new console, `-o`, and a name. That makes a folder and a project. Then cd into the folder. Edit. Open the folder in VS Code with code dot, and edit `Program.cs`. Save. This is the step beginners forget most.
 
-If you don’t save, dotnet run builds the old version of your file, and you’ll wonder why nothing changed. Press Control S, or Command S on a Mac. A white dot on the file’s tab in VS Code means it has unsaved changes. You can also turn on Auto Save, in the File menu. Run. Type dotnet run in VS Code’s terminal, and read the output carefully. Then go back, change something, save, and run again. Programmers go round this loop hundreds of times a day. Small changes, run often.
+If you don’t save, dotnet run builds the old version of your file, and you’ll wonder why nothing changed. Press Ctrl + S, or Command + S on a Mac. A white dot on the file’s tab in VS Code means it has unsaved changes. You can also turn on Auto Save, in the File menu. Run. Type dotnet run in VS Code’s terminal, and read the output carefully. Then go back, change something, save, and run again. Programmers go round this loop hundreds of times a day. Small changes, run often.
 
 That way, when something breaks, you know it was the last small thing you changed. To stay organised, I suggest making a folder called ch 5 inside your practice folder, and creating all of this chapter’s projects in there.
 
@@ -35,7 +35,7 @@ That way, when something breaks, you know it was the last small thing you change
 
 Let’s start with the basics. What actually is a program? A program is a list of instructions for a computer. Like a recipe is a list of instructions for a cook. But a cook can deal with vague instructions, like, add a pinch of salt. A computer can’t. Every instruction must be exact, and written in a language with strict rules. That language, for us, is C#. In C#, each instruction is called a statement.
 
-And the computer runs the statements in order, from the top of the file to the bottom, one at a time. It never skips ahead, and it never guesses what you meant. If your instructions are in the wrong order, the program does things in the wrong order. Later in the course, you’ll learn how to make decisions and repeat things, but the starting point is always this: top to bottom, one statement at a time.
+And the computer runs the statements in order, from the top of the file to the bottom, one at a time. It never skips ahead, and it never guesses what you meant. If your instructions are in the wrong order, the program does things in the wrong order. Later in the book, you’ll learn how to make decisions and repeat things, but the starting point is always this: top to bottom, one statement at a time.
 
 ### Statements run in order, top to bottom
 
@@ -55,7 +55,7 @@ It just does exactly what it’s told, in exactly the order it’s told. That’
 
 Let’s look again at the program dotnet created in Chapter 4, and read it slowly, piece by piece. This is the same file. I created a fresh copy with dotnet new console, in a folder called HelloWorld. The first line starts with two slashes. Two slashes start a comment. A comment is a note for humans. The computer ignores everything after the two slashes, to the end of the line. This one just tells you where to read more about the template.
 
-You can delete it, and the program works exactly the same. The second line is the only real statement. `Console.WriteLine`, an opening bracket, the text Hello, World in double quotes, a closing bracket, and a semicolon. We’ll take this apart in a moment. And here’s what happens when you run it. Dotnet run, and the output is Hello, World. One statement, one line of output.
+You can delete it, and the program works exactly the same. The second line is the only real statement. `Console.WriteLine`, an opening bracket, the text Hello, World in double quotes, a closing bracket, and a semicolon. We’ll take this apart in a moment. And here’s what happens when you run it. `dotnet run`, and the output is Hello, World. One statement, one line of output.
 
 ### Taking one statement apart
 
@@ -109,7 +109,7 @@ And a string: a piece of text in double quotes. Don’t worry about memorising a
 
 What actually happens when you type dotnet run? Remember from Chapter 1 that a computer’s processor only understands machine code, ones and zeros. Your C# file is just text. So something has to translate it. Your code lives in a file called `Program.cs`. To the computer, it’s just text, like a letter. First, a program called the compiler reads your code. It checks that it follows all the rules of C#. If anything is wrong, it stops and reports errors.
 
-If everything is fine, it translates your code. The translation is saved in a file ending in `.dll`. It contains your program in a form called Intermediate Language, a compact set of instructions that’s halfway between C# and machine code. Finally, the .NET runtime loads that file, and turns the Intermediate Language into machine code for your particular processor, while the program runs. That’s why the same `.dll` file works on Windows, Mac, and Linux. Dotnet run does all of this for you in one command.
+If everything is fine, it translates your code. The translation is saved in a file ending in `.dll`. It contains your program in a form called Intermediate Language, a compact set of instructions that’s halfway between C# and machine code. Finally, the .NET runtime loads that file, and turns the Intermediate Language into machine code for your particular processor, while the program runs. That’s why the same `.dll` file works on Windows, Mac, and Linux. `dotnet run` does all of this for you in one command.
 
 It builds, which means compiles, and then it runs. When you’re learning, that’s all you need. But knowing that there are two stages, building and running, will help you understand error messages. Some errors happen while building, and some happen while running.
 
