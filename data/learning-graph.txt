@@ -1,0 +1,355 @@
+# The ideas of this book, and what you should know before each one.
+# One line for each idea:   key | Name | chapter/lesson | keys of the ideas to learn first
+# An idea can only need ideas from the lines above it, so there can never be a circle.
+# The format of the finished graph, and the method, come from Dan McCreary's work. See docs/learning-graph.md.
+
+@ BASIC | Computer Basics
+computer | Computer | 1/1 |
+ipo | Input, Process, Output | 1/1 | computer
+memory | Memory and Storage | 1/1 | computer
+software | Hardware and Software | 1/1 | computer
+binary | Bits and Bytes | 1/2 | computer
+machine | Machine Code | 1/2 | binary software
+os | Operating System | 1/2 | software
+file | Files | 1/3 | memory os
+folder | Folders and Paths | 1/3 | file
+extension | File Extensions | 1/3 | file
+program | Program | 1/3 | machine ipo
+bug | Bug | 1/3 | program
+webapp | Web Application | 1/4 | software
+
+@ WEB | How the Web Works
+internet | Internet | 2/1 | computer
+web | World Wide Web | 2/1 | internet
+server | Client and Server | 2/1 | web
+browser | Browser | 2/1 | web
+ip | IP Address | 2/2 | internet
+port | Port | 2/2 | ip
+dns | Domain Name and DNS | 2/2 | ip
+url | URL | 2/2 | dns port
+http | HTTP | 2/3 | server url
+request | Request and Response | 2/3 | http
+method | HTTP Methods | 2/3 | request
+status | Status Codes | 2/3 | request
+header | HTTP Headers | 2/3 | request
+cookie | Cookies | 2/3 | header
+https | HTTPS | 2/3 | http
+cache | Cache | 2/4 | request
+frontend | Frontend | 3/1 | browser webapp
+backend | Backend | 3/2 | server webapp
+json | JSON | 3/2 | frontend backend
+api | API | 3/2 | json method
+tiers | Three Tiers | 3/3 | frontend backend
+flow | One Order, All Tiers | 3/4 | tiers request
+
+@ TOOLS | Tools and Teamwork
+sdk | .NET SDK | 4/1 | program
+terminal | Terminal | 4/2 | folder
+workdir | Working Folder | 4/2 | terminal
+vscode | VS Code | 4/3 | file extension
+project | C# Project | 4/3 | sdk folder
+dotnetrun | dotnet run | 4/3 | project terminal
+git | Git | 4/4 | terminal
+commit | Commit | 4/4 | git
+github | GitHub | 4/4 | commit internet
+
+@ CSB | First Steps in C#
+statement | Statement | 5/1 | dotnetrun
+compiler | Compiler | 5/1 | statement machine
+print | Printing Text | 5/2 | statement
+escape | Escape Sequences | 5/2 | print
+comment | Comments | 5/2 | statement
+errormsg | Compiler Errors | 5/3 | compiler
+runtimeerror | Runtime Errors | 5/3 | errormsg
+readline | Reading Input | 5/4 | print
+string | String | 5/4 | print
+interpolation | String Interpolation | 5/4 | string
+main | Main and Arguments | 5/5 | statement
+variable | Variable | 6/1 | statement
+scope | Scope | 6/1 | variable
+type | Data Types | 6/2 | variable
+int | Whole Numbers | 6/2 | type
+double | double | 6/2 | type
+decimal | decimal | 6/2 | type double
+char | char | 6/2 | type string
+var | var | 6/2 | type
+const | const | 6/2 | variable
+operators | Arithmetic Operators | 6/3 | int
+intdivision | Integer Division | 6/3 | operators
+rounding | Rounding | 6/3 | decimal operators
+overflow | Overflow | 6/4 | int
+cast | Casts | 6/4 | int double
+tryparse | TryParse | 6/4 | readline int
+nullableint | Nullable Values | 6/4 | type
+bool | bool | 6/5 | type
+compare | Comparison Operators | 6/5 | bool operators
+stringmethods | String Methods | 6/5 | string
+format | Formatting Numbers | 6/5 | interpolation decimal
+datetime | Dates and Times | 6/5 | type
+
+@ CSL | Decisions, Loops and Methods
+if | if and else | 7/1 | compare
+elseif | else if Chain | 7/1 | if
+andor | and, or, not | 7/2 | if
+nestedif | Nested if | 7/2 | if
+validateinput | Input Validation | 7/3 | tryparse if
+switch | switch | 7/3 | elseif
+pattern | Patterns with is | 7/3 | switch andor
+ternary | Ternary Operator | 7/4 | if
+while | while Loop | 8/1 | if
+dowhile | do-while Loop | 8/1 | while
+for | for Loop | 8/2 | while
+breakcontinue | break and continue | 8/2 | for
+accumulator | Totals and Counts | 8/3 | for
+nestedloop | Nested Loops | 8/4 | for
+foreach | foreach Loop | 8/4 | for
+infinite | Infinite Loops | 8/5 | while
+offbyone | Off-by-one Mistakes | 8/5 | for
+methodcs | C# Method | 9/1 | statement scope
+parameter | Parameters | 9/1 | methodcs
+return | Return Values | 9/1 | methodcs
+overload | Overloading | 9/2 | parameter
+out | out Parameters | 9/2 | parameter tryparse
+refactor | Refactoring | 9/2 | parameter return
+
+@ CSO | Collections and Objects
+array | Array | 9/3 | foreach
+index | Index | 9/3 | array offbyone
+list | List | 9/3 | array
+dictionary | Dictionary | 9/4 | list
+lambda | Lambda | 9/5 | return parameter
+linq | LINQ | 9/5 | list lambda
+tuple | Tuple | 9/5 | return
+class | Class | 10/1 | type methodcs
+object | Object | 10/1 | class
+property | Property | 10/1 | class
+constructor | Constructor | 10/1 | object parameter
+static | static | 10/2 | class
+encapsulation | Encapsulation | 10/2 | property
+reference | References | 10/3 | object
+null | null | 10/3 | reference nullableint
+record | Record | 10/3 | property
+enum | Enum | 10/3 | type switch
+taskitem | TaskItem | 10/4 | property enum datetime
+inheritance | Inheritance | 10/5 | class
+polymorphism | Polymorphism | 10/5 | inheritance
+interface | Interface | 10/5 | class
+exception | Exceptions | 10/6 | runtimeerror object
+trycatch | try and catch | 10/6 | exception
+stacktrace | Stack Trace | 10/6 | exception
+debugger | Debugger | 10/7 | variable vscode bug
+breakpoint | Breakpoint | 10/7 | debugger
+
+@ HTML | HTML and Forms
+html | HTML | 11/1 | frontend vscode
+element | Elements and Attributes | 11/1 | html
+head | Page Head | 11/1 | element
+heading | Headings | 11/2 | element
+listhtml | HTML Lists | 11/2 | element
+link | Links | 11/2 | element url
+relativepath | Relative Paths | 11/2 | link folder
+image | Images | 11/3 | element
+alt | Alt Text | 11/3 | image
+tablehtml | HTML Tables | 11/3 | element
+semantic | Semantic Elements | 11/4 | heading
+entity | Entities | 11/4 | element
+validator | HTML Validator | 11/5 | element
+form | Forms | 12/1 | element request
+label | Labels | 12/1 | form
+name | The name Attribute | 12/1 | form
+inputtype | Input Types | 12/2 | form
+choices | Radio Buttons and Lists | 12/2 | form label
+getpost | GET and POST | 12/3 | form method
+htmlvalidation | Browser Validation | 12/4 | inputtype
+fileform | File Upload Form | 12/6 | getpost
+
+@ CSS | CSS and Design
+css | CSS | 13/1 | html
+rule | CSS Rule | 13/1 | css
+selector | Selectors | 13/2 | rule
+color | Colours | 13/2 | rule
+unit | CSS Units | 13/2 | rule
+box | Box Model | 13/3 | rule unit
+cascade | Cascade | 13/3 | selector
+specificity | Specificity | 13/3 | cascade
+display | display | 13/4 | box
+position | position | 13/4 | display
+flex | Flexbox | 13/5 | display
+grid | CSS Grid | 13/5 | display
+customprop | CSS Variables | 13/6 | rule cascade
+viewport | Viewport | 14/1 | head unit
+mediaquery | Media Queries | 14/1 | viewport
+responsive | Responsive Design | 14/2 | mediaquery flex grid
+darkmode | Dark Mode | 14/2 | mediaquery customprop
+a11y | Accessibility | 14/3 | semantic label alt
+contrast | Contrast | 14/3 | color a11y
+landmark | Landmarks | 14/4 | semantic a11y
+focus | Keyboard Focus | 14/4 | a11y
+
+@ JS | JavaScript
+js | JavaScript | 15/1 | html variable
+letconst | let and const | 15/1 | js
+jsequal | Strict Equality | 15/2 | js compare
+jsnumber | Text to Number in JavaScript | 15/2 | js
+arrow | Arrow Functions | 15/3 | js lambda
+jsarray | JavaScript Arrays | 15/3 | letconst array
+jsobject | JavaScript Objects | 15/3 | letconst json
+dom | DOM | 15/4 | js element
+event | Events | 15/5 | dom arrow
+textcontent | Safe Text | 15/6 | dom
+asyncjs | async and await in JavaScript | 15/6 | js
+fetch | fetch | 15/6 | asyncjs request json
+devtools | Developer Tools | 15/7 | js browser
+localstorage | localStorage | 15/8 | js json
+
+@ ASP | ASP.NET Core
+aspnet | ASP.NET Core | 16/1 | backend class request
+kestrel | Kestrel | 16/2 | aspnet port
+programcs | Program.cs | 16/2 | aspnet
+endpoint | Endpoint | 16/3 | programcs lambda
+routeparam | Route Parameters | 16/3 | endpoint url
+middleware | Middleware | 16/3 | programcs
+staticfiles | Static Files | 16/3 | middleware
+nuget | NuGet Packages | 16/5 | project
+environment | Environments | 16/4 | programcs
+pipeline | Request Pipeline | 21/2 | middleware
+di | Dependency Injection | 21/3 | interface constructor programcs
+lifetime | Service Lifetimes | 21/4 | di
+captive | Captive Dependency | 21/4 | lifetime
+config | Configuration | 21/5 | environment json
+options | Options Pattern | 21/6 | config di
+logging | Logging | 21/7 | di
+loglevel | Log Levels | 21/7 | logging
+background | Background Services | 21/7 | lifetime
+
+@ MVC | Pages with MVC
+mvc | MVC | 17/1 | aspnet tiers
+controller | Controller | 17/2 | mvc
+action | Action | 17/2 | controller methodcs
+actionresult | Action Results | 17/2 | action status
+view | View | 17/3 | mvc html
+razor | Razor | 17/3 | view foreach
+viewmodel | Model for a View | 17/3 | razor property
+layout | Layout | 17/4 | razor
+bootstrap | Bootstrap | 17/4 | css layout
+repository | Repository | 17/5 | list taskitem
+prg | Post, Redirect, Get | 17/6 | getpost actionresult
+antiforgery | Anti-forgery Token | 17/6 | form cookie
+routing | Routing | 18/1 | action url
+constraint | Route Constraints | 18/2 | routing
+attributeroute | Attribute Routes | 18/2 | routing
+redirect | Redirects | 18/3 | routing status
+querystring | Query String | 18/3 | routing
+bindingsource | Binding Sources | 18/4 | querystring routeparam
+errorpage | Error Pages | 18/5 | routing middleware
+modelbinding | Model Binding | 19/2 | bindingsource form
+annotations | Validation Attributes | 19/1 | property htmlvalidation
+modelstate | ModelState | 19/2 | modelbinding annotations
+taghelper | Tag Helpers | 19/1 | razor form
+upload | File Uploads | 19/3 | fileform modelbinding
+inputmodel | Input Model | 19/4 | modelstate
+overposting | Overposting | 19/6 | inputmodel
+partial | Partial View | 20/1 | razor
+displaytemplate | Display Templates | 20/2 | partial
+section | Layout Sections | 20/2 | layout
+owntag | Your Own Tag Helper | 20/3 | taghelper class
+viewcomponent | View Component | 20/4 | partial class
+
+@ DATA | Databases
+database | Database | 22/1 | tiers file
+table | Table, Row, Column | 22/1 | database
+primarykey | Primary Key | 22/1 | table
+sql | SQL | 22/2 | table
+select | SELECT and WHERE | 22/2 | sql
+sqlnull | NULL in SQL | 22/2 | select null
+groupby | Counting and Grouping | 22/2 | select
+insert | INSERT, UPDATE, DELETE | 22/3 | sql primarykey
+dbconstraint | Database Constraints | 22/3 | table
+transaction | Transaction | 22/3 | insert
+foreignkey | Foreign Key | 22/4 | primarykey dbconstraint
+join | JOIN | 22/4 | foreignkey select
+dbindex | Database Index | 22/5 | select
+sqlfromcs | SQL from C# | 22/6 | select nuget
+sqlparam | SQL Parameters | 22/6 | sqlfromcs
+orm | Entity Framework Core | 23/1 | sqlfromcs class
+dbcontext | DbContext | 23/1 | orm lifetime
+migration | Migrations | 23/2 | dbcontext
+asynccs | async and await | 23/3 | methodcs request
+efrepository | Repository with EF Core | 23/3 | dbcontext repository asynccs
+efquery | LINQ to SQL | 23/4 | dbcontext linq select
+tracking | Change Tracking | 23/5 | dbcontext
+savechanges | SaveChanges | 23/5 | tracking insert
+include | Related Data with Include | 23/6 | efquery join
+nplusone | N+1 Problem | 23/6 | include
+crud | CRUD | 24/1 | efrepository prg inputmodel
+relation | One-to-many Relation | 24/1 | foreignkey dbcontext
+unique | Unique Names | 24/2 | dbconstraint migration
+delete | Deleting Safely | 24/4 | crud relation
+concurrency | Lost Updates and Versions | 24/5 | crud savechanges
+scaffold | Scaffolding | 24/6 | crud
+
+@ APIS | Web APIs
+restapi | Web API | 26/1 | api crud
+idempotent | Safe to Repeat | 26/1 | method
+apicontroller | API Controller | 26/2 | restapi controller
+dto | DTO | 26/2 | restapi record
+problemdetails | ProblemDetails | 26/2 | apicontroller status
+created | 201 Created and Location | 26/2 | apicontroller
+apifetch | Calling the API with fetch | 26/4 | fetch restapi textcontent
+openapi | OpenAPI | 26/5 | apicontroller
+minimalapi | Minimal API | 26/5 | endpoint restapi
+
+@ SEC | Accounts and Security
+hash | Hashing | 25/1 | string
+salt | Salt and Slow Hashes | 25/1 | hash
+authentication | Authentication | 25/1 | cookie
+register | Registering | 25/2 | salt crud
+lockout | Lockout | 25/2 | register
+claims | Claims | 25/3 | authentication
+signin | Signing In with a Cookie | 25/3 | claims register pipeline
+fallback | Private by Default | 25/3 | signin
+openredirect | Safe Return Address | 25/3 | signin redirect
+httponly | HttpOnly Cookies | 25/4 | signin
+authorization | Authorization | 25/5 | signin
+ownership | Whose Data? | 25/5 | authorization efquery
+roles | Roles | 25/5 | authorization
+idor | IDOR | 25/6 | ownership
+identity | ASP.NET Core Identity | 25/7 | authorization
+injection | SQL Injection | 27/1 | sqlparam
+xss | Cross-site Scripting | 27/2 | textcontent razor
+encoding | HTML Encoding | 27/2 | xss entity
+csp | Content Security Policy | 27/2 | xss header
+hsts | HTTPS Redirect and HSTS | 27/3 | https pipeline
+csrf | Cross-site Request Forgery | 26/3 | antiforgery signin
+ratelimit | Rate Limiting | 27/4 | lockout pipeline
+secrets | Secrets | 27/5 | config git
+vulnerable | Checking Packages | 27/5 | nuget
+layers | Security in Layers | 27/6 | encoding csp
+
+@ SHIP | Testing and Going Live
+test | Automatic Test | 28/1 | methodcs project
+unittest | Unit Test | 28/2 | test di
+theory | Test with Data | 28/2 | unittest
+boundary | Boundary Values | 28/3 | theory offbyone
+tdd | Red, Green, Refactor | 28/3 | unittest refactor
+integration | Integration Test | 28/4 | unittest signin ownership
+systematicdebug | Method for Any Bug | 28/5 | stacktrace debugger logging
+branch | Git Branches | 28/6 | commit
+gitignore | .gitignore | 28/6 | git
+bisect | git bisect | 28/7 | branch test
+ci | Continuous Integration | 28/7 | github test
+production | Production Settings | 29/1 | environment config
+publish | dotnet publish | 29/1 | dotnetrun production
+proxy | Reverse Proxy | 29/2 | kestrel https
+forwarded | Forwarded Headers | 29/3 | proxy header
+dpkeys | Data Protection Keys | 29/4 | httponly production
+backup | Database Backup | 29/4 | database migration
+container | Container | 29/5 | publish os
+deploy | Deployment | 29/6 | publish proxy ci secrets
+health | Health Check | 29/6 | endpoint deploy
+rollback | Rolling Back | 29/6 | deploy backup
+userstory | Planning a Feature | 30/1 | crud
+vertical | Feature Through Every Layer | 30/3 | userstory restapi efrepository view
+acceptance | Acceptance Criteria | 30/6 | userstory integration
+review | Code Review | 30/7 | branch vertical
+capstone | TaskFlow, Complete | 30/8 | acceptance review deploy layers

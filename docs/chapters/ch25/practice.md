@@ -4,8 +4,12 @@ chapter: 25
 
 # Practice for chapter 25
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. `Server.SignIn(2, "Ben")` signs somebody in for the next requests. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 ## Before you start
 - .NET 10 SDK, `dotnet-ef`, sqlite3. Code in `ch25/code`: TaskFlow (port 5135), PasswordLab, CaseIdor (port 5431), IdentityDemo (port 5168), Solutions/TaskFlowPractice (port 5441).
@@ -15,14 +19,24 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 ## Guided exercise 1 — the password experiments
 `cd PasswordLab; dotnet build`, then `dotnet run -- <name>` for: plain, sha256, lookup, hash-twice, verify, inside, speed. Check: identical SHA-256 hashes for identical passwords; different PasswordHasher results every time (all starting `AQAAAAIAAYag`); 100,000 iterations; 16-byte salt.
 
+{{exercise password-book}}
+
 ## Guided exercise 2 — users in your TaskFlow
 User entity (Email, DisplayName, PasswordHash, IsAdmin, CreatedOn, FailedSignIns, LockedUntil); `UserId`/`User` on TaskItem and Project; context: relationships (Restrict), Email NOCASE + unique, Projects unique on (UserId, Name). Back up, `dotnet ef migrations add AddUsers`, read it, apply it, check `.schema Users`.
+
+{{exercise five-tries}}
 
 ## Guided exercise 3 — sign in, and look at the cookie
 AddAuthentication + AddCookie, the fallback policy, UseAuthentication before UseAuthorization, `MapStaticAssets().AllowAnonymous()`, `MapHealthChecks(...).AllowAnonymous()`, [AllowAnonymous] on Home and Account. Then: open /tasks signed out (→ sign-in with ReturnUrl); register; in the developer tools check TaskFlow.SignIn (HttpOnly, SameSite Lax); `document.cookie` doesn't list it; wrong password and unknown email give the same message; `?returnUrl=https://example.com` lands on /tasks.
 
+{{exercise private-by-default}}
+
+{{exercise back-to-the-page}}
+
 ## Guided exercise 4 — the two-account test
 ICurrentUser, MyTasks(), MyProjects(), UserId set in AddAsync. Two accounts; as B, try A's ids in /tasks/{id}, /edit, /delete, /projects/{id}… → 404 every time; A's project id in B's form → "Please choose a project from the list."
+
+{{exercise my-tasks}}
 
 ## Guided exercise 5 — an admin page
 IsAdmin (first user), Role claim at sign-in, AdminController with `[Authorize(Roles = "Admin")]`, `show-when="admin"` in the menu. As B: /admin/users → /account/denied. Then set B's IsAdmin = 1 in sqlite3 and reload: predict, then check; sign out and in again.
@@ -36,6 +50,8 @@ Bad registrations · the same email in other capitals · wrong password vs unkno
 ## Independent practice (solution: Solutions/TaskFlowPractice)
 - **A — Change your name:** GET/POST /me. The menu must show the new name immediately (sign in again with new claims, keeping "remember me").
 - **B — Change your password:** GET/POST /me/password: current password + new one twice; a wrong current password is refused.
+
+{{exercise my-account}}
 
 ## Challenges (no solution provided)
 1. Show `TempData["Message"]` on the home page, so "You've signed out." appears (a real bug found while making this chapter).
@@ -97,8 +113,6 @@ derived key:     32 bytes
 SHA-256:        1,000,000 guesses in 1,410 ms
 PasswordHasher: 20 guesses in 1,830 ms (about 91.5 ms each)
 ```
-
-
 
 </details>
 
@@ -207,8 +221,6 @@ CREATE TABLE IF NOT EXISTS "Users" (
 );
 CREATE UNIQUE INDEX "IX_Users_Email" ON "Users" ("Email");
 ```
-
-
 
 </details>
 
@@ -323,8 +335,6 @@ SQL> UPDATE "Tasks" AS "t"
      parameters: @p='?' (DbType = Int32)
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 4 — the two-account test</summary>
@@ -374,8 +384,6 @@ SQL> SELECT "t"."Id", "t"."CreatedOn", "t"."Done", "t"."Due", "t"."Notes", "t"."
      ORDER BY "t"."Done", "t"."Due" IS NULL, "t"."Due"
      parameters: @userId='?' (DbType = Int32)
 ```
-
-
 
 </details>
 
@@ -433,8 +441,6 @@ Database at the end of the run:
 +----+------------------+--------+
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Case study</summary>
@@ -468,8 +474,6 @@ Sorry, there's nothing at this address. It may have moved, or there may be a typ
 Go to my tasks or the home page.
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>The limits of a cookie</summary>
@@ -488,8 +492,6 @@ Ana
 Sign out
 ```
 A cookie saved before signing out, used afterwards: HTTP/1.1 200 OK
-
-
 
 </details>
 
@@ -526,8 +528,6 @@ AspNetUserClaims       AspNetUserTokens
 | ana@example.com | 0              | AQAAAAIAAYagAAAAEEqS51Cj… | 1              | 0                 |
 +-----------------+----------------+---------------------------+----------------+-------------------+
 ```
-
-
 
 </details>
 
@@ -589,8 +589,6 @@ Your name
 Save Change my password
 ```
 Signing in with the new password, fresh browser → http://localhost:5441/tasks
-
-
 
 </details>
 

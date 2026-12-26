@@ -7383,3 +7383,2242 @@ cafe-admin:
     rx: 'Index: Tea, Hacked, Lemon tart[^]*404 Not Found'
     say: item 2 changed, and 404 for item 99
     hint: Use only the parameter id, and check for null.
+password-book:
+  chapter: 25
+  title: Never store a password
+  task: 'This class stores passwords as they are typed, and its messages tell a stranger too much. Repair it. **Register** stores a hash, and gives false when the email address is already there. **SignIn** gives “Welcome!”, or for a wrong password **and** for an unknown email address: “Email or password is incorrect.”'
+  start:
+    PasswordBook.cs: |
+      using Microsoft.AspNetCore.Identity;
+
+      public class PasswordBook
+      {
+          // The table that could leak one day: an email address, and what is stored for it.
+          public Dictionary<string, string> Table { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+          private readonly PasswordHasher<string> _hasher = new();
+
+          // Adds an account. False if there is already an account with this email address.
+          public bool Register(string email, string password)
+          {
+              Table[email] = password;   // never do this!
+              return true;
+          }
+
+          public string SignIn(string email, string password)
+          {
+              return Table[email] == password ? "Welcome!" : "Wrong password.";
+          }
+      }
+    Program.cs: |
+      var book = new PasswordBook();
+      Console.WriteLine(book.Register("ana@example.com", "sunflower-2026"));
+      Console.WriteLine(book.Register("ANA@example.com", "another-password"));
+
+      Console.WriteLine(book.SignIn("ana@example.com", "sunflower-2026"));
+      Console.WriteLine(book.SignIn("ana@example.com", "Sunflower-2026"));
+
+      // This is what a thief would see:
+      foreach (var row in book.Table)
+      {
+          Console.WriteLine($"{row.Key}: {row.Value}");
+      }
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`_hasher.HashPassword(email, password)` makes the text that you may store.'
+  - You can’t compare two hashes yourself, because each one has its own salt. Use `_hasher.VerifyHashedPassword(email, hash, password)`. It gives `Success` or `Failed`.
+  - '`Table.TryGetValue(email, out string? hash)` gives false for an unknown address. `Table.TryAdd(…)` gives false if the key is already there.'
+  model:
+    PasswordBook.cs: |
+      using Microsoft.AspNetCore.Identity;
+
+      public class PasswordBook
+      {
+          // The table that could leak one day: an email address, and what is stored for it.
+          public Dictionary<string, string> Table { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+          private readonly PasswordHasher<string> _hasher = new();
+
+          // Adds an account. False if there is already an account with this email address.
+          public bool Register(string email, string password)
+          {
+              return Table.TryAdd(email.Trim(), _hasher.HashPassword(email, password));
+          }
+
+          public string SignIn(string email, string password)
+          {
+              if (!Table.TryGetValue(email.Trim(), out string? hash)
+                  || _hasher.VerifyHashedPassword(email, hash, password) == PasswordVerificationResult.Failed)
+              {
+                  return "Email or password is incorrect.";
+              }
+              return "Welcome!";
+          }
+      }
+  tests:
+  - label: what is stored?
+    main: |-
+      var book = new PasswordBook(); book.Register("ana@example.com", "sunflower-2026");
+      §
+      string s = book.Table["ana@example.com"]; Console.WriteLine($"{(s.Contains("sunflower") ? "the password!" : "no password")}, {s.Length} characters");
+    rx: ^no password, 84 characters$
+    say: no password, 84 characters
+    hint: Store the result of HashPassword, not the password.
+  - label: two people, one password
+    main: |-
+      var book = new PasswordBook(); book.Register("ana@example.com", "sunflower-2026");
+      §
+      book.Register("ben@example.com", "sunflower-2026"); Console.WriteLine(book.Table["ana@example.com"] == book.Table["ben@example.com"] ? "the same text" : "two different texts");
+    rx: ^two different texts$
+    say: two different texts
+    hint: PasswordHasher makes a new salt each time.
+  - label: the right password
+    main: |-
+      var book = new PasswordBook(); book.Register("ana@example.com", "sunflower-2026");
+      §
+      Console.WriteLine($"{book.SignIn("ana@example.com", "sunflower-2026")} In the table: {(book.Table["ana@example.com"].Contains("sunflower") ? "the password" : "a hash")}");
+    rx: '^Welcome! In the table: a hash$'
+    say: Welcome! And a hash in the table
+    hint: Use VerifyHashedPassword.
+  - label: a wrong password
+    main: |-
+      var book = new PasswordBook(); book.Register("ana@example.com", "sunflower-2026");
+      §
+      Console.WriteLine(book.SignIn("ana@example.com", "Sunflower-2026"));
+    say: Email or password is incorrect.
+    hint: Don’t say which of the two is wrong.
+    lines:
+    - Email or password is incorrect.
+  - label: an unknown email address
+    main: |-
+      var book = new PasswordBook(); book.Register("ana@example.com", "sunflower-2026");
+      §
+      Console.WriteLine(book.SignIn("cleo@example.com", "sunflower-2026"));
+    say: Email or password is incorrect.
+    hint: Use TryGetValue, and give exactly the same message.
+    lines:
+    - Email or password is incorrect.
+  - label: the same address, in capitals
+    main: |-
+      var book = new PasswordBook(); book.Register("ana@example.com", "sunflower-2026");
+      §
+      Console.WriteLine($"{book.Register("ANA@example.com", "another-password")}, and the first password: {book.SignIn("ana@example.com", "sunflower-2026")}");
+    rx: '^False, and the first password: Welcome!$'
+    say: False, and the first password still works
+    hint: TryAdd never replaces a row. The indexer does.
+five-tries:
+  chapter: 25
+  title: Five wrong passwords
+  task: 'Somebody tries one password after another. Finish **Check**: after five wrong passwords in a row, the account is locked for five minutes. During that time, even the right password gives `LockedOut`. A successful sign-in starts the count again from zero.'
+  start:
+    AccountService.cs: |
+      using Microsoft.AspNetCore.Identity;
+
+      public class AccountService
+      {
+          public const int MaxFailedSignIns = 5;
+          public static readonly TimeSpan LockoutTime = TimeSpan.FromMinutes(5);
+
+          private readonly Users _users;
+          private readonly IPasswordHasher<User> _hasher;
+          private readonly TimeProvider _time;
+
+          public AccountService(Users users, IPasswordHasher<User> hasher, TimeProvider time)
+          {
+              _users = users;
+              _hasher = hasher;
+              _time = time;
+          }
+
+          public SignInCheck Check(string email, string password)
+          {
+              var user = _users.ByEmail(email);
+              if (user is null)
+              {
+                  _hasher.HashPassword(new User(), password);   // take about as long as a real check
+                  return SignInCheck.Failed;
+              }
+              var now = _time.GetUtcNow();
+
+              // 1. Is the account locked right now?
+
+              if (_hasher.VerifyHashedPassword(user, user.PasswordHash, password) == PasswordVerificationResult.Failed)
+              {
+                  // 2. Count the wrong password. After five, lock the account.
+
+                  return SignInCheck.Failed;
+              }
+
+              // 3. The right password: forget the wrong ones.
+
+              return SignInCheck.Success;
+          }
+      }
+    Program.cs: |
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var clock = new TestClock();
+      var ben = new User { Id = 2, Email = "ben@example.com" };
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+      var service = new AccountService(new Users { ben }, hasher, clock);
+
+      for (int i = 1; i <= 5; i++)
+      {
+          Console.WriteLine($"wrong password {i}: {service.Check("ben@example.com", "password1")}");
+      }
+      Console.WriteLine($"right password: {service.Check("ben@example.com", "blue-bicycle-77")}");
+
+      clock.Now += TimeSpan.FromMinutes(6);
+      Console.WriteLine($"six minutes later: {service.Check("ben@example.com", "blue-bicycle-77")}");
+    Accounts.cs: '@@Accounts.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`if (user.LockedUntil > now)` is false when LockedUntil is null. So it works for an account that was never locked.'
+  - '`user.FailedSignIns++;` and then `if (user.FailedSignIns >= MaxFailedSignIns)`: set `LockedUntil = now + LockoutTime`, and set the count to 0 again.'
+  - Check the lock **before** the password. Otherwise the right password would open a locked account.
+  model:
+    AccountService.cs: |
+      using Microsoft.AspNetCore.Identity;
+
+      public class AccountService
+      {
+          public const int MaxFailedSignIns = 5;
+          public static readonly TimeSpan LockoutTime = TimeSpan.FromMinutes(5);
+
+          private readonly Users _users;
+          private readonly IPasswordHasher<User> _hasher;
+          private readonly TimeProvider _time;
+
+          public AccountService(Users users, IPasswordHasher<User> hasher, TimeProvider time)
+          {
+              _users = users;
+              _hasher = hasher;
+              _time = time;
+          }
+
+          public SignInCheck Check(string email, string password)
+          {
+              var user = _users.ByEmail(email);
+              if (user is null)
+              {
+                  _hasher.HashPassword(new User(), password);   // take about as long as a real check
+                  return SignInCheck.Failed;
+              }
+              var now = _time.GetUtcNow();
+
+              // 1. Is the account locked right now?
+              if (user.LockedUntil > now)
+              {
+                  return SignInCheck.LockedOut;
+              }
+
+              if (_hasher.VerifyHashedPassword(user, user.PasswordHash, password) == PasswordVerificationResult.Failed)
+              {
+                  // 2. Count the wrong password. After five, lock the account.
+                  user.FailedSignIns++;
+                  if (user.FailedSignIns >= MaxFailedSignIns)
+                  {
+                      user.LockedUntil = now + LockoutTime;
+                      user.FailedSignIns = 0;
+                  }
+
+                  return SignInCheck.Failed;
+              }
+
+              // 3. The right password: forget the wrong ones.
+              user.FailedSignIns = 0;
+              user.LockedUntil = null;
+
+              return SignInCheck.Success;
+          }
+      }
+  tests:
+  - label: four wrong, then the right one
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+      var hasher = new PasswordHasher<User>(); var clock = new TestClock(); var ben = new User { Id = 2, Email = "ben@example.com" }; ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+      var service = new AccountService(new Users { ben }, hasher, clock); SignInCheck Good() => service.Check("ben@example.com", "blue-bicycle-77"); string Bad(int n) => string.Join(" ", Enumerable.Range(1, n).Select(_ => service.Check("ben@example.com", "password1")).Distinct());
+      §
+      Console.WriteLine($"{Bad(4)}, then {Good()}, count {ben.FailedSignIns}");
+    rx: ^Failed, then Success, count 0$
+    say: Failed, then Success, count 0
+    hint: Four are allowed. And a success sets the count to 0.
+  - label: five wrong, then the right one
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+      var hasher = new PasswordHasher<User>(); var clock = new TestClock(); var ben = new User { Id = 2, Email = "ben@example.com" }; ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+      var service = new AccountService(new Users { ben }, hasher, clock); SignInCheck Good() => service.Check("ben@example.com", "blue-bicycle-77"); string Bad(int n) => string.Join(" ", Enumerable.Range(1, n).Select(_ => service.Check("ben@example.com", "password1")).Distinct());
+      §
+      Console.WriteLine($"{Bad(5)}, then {Good()}");
+    rx: ^Failed, then LockedOut$
+    say: Failed, then LockedOut
+    hint: The fifth wrong password locks the account.
+  - label: 4 minutes later
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+      var hasher = new PasswordHasher<User>(); var clock = new TestClock(); var ben = new User { Id = 2, Email = "ben@example.com" }; ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+      var service = new AccountService(new Users { ben }, hasher, clock); SignInCheck Good() => service.Check("ben@example.com", "blue-bicycle-77"); string Bad(int n) => string.Join(" ", Enumerable.Range(1, n).Select(_ => service.Check("ben@example.com", "password1")).Distinct());
+      §
+      Bad(5); clock.Now += TimeSpan.FromMinutes(4); Console.WriteLine(Good());
+    rx: ^LockedOut$
+    say: LockedOut
+    hint: The lock lasts for LockoutTime, five minutes.
+  - label: 6 minutes later, one wrong, one right
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+      var hasher = new PasswordHasher<User>(); var clock = new TestClock(); var ben = new User { Id = 2, Email = "ben@example.com" }; ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+      var service = new AccountService(new Users { ben }, hasher, clock); SignInCheck Good() => service.Check("ben@example.com", "blue-bicycle-77"); string Bad(int n) => string.Join(" ", Enumerable.Range(1, n).Select(_ => service.Check("ben@example.com", "password1")).Distinct());
+      §
+      Bad(5); clock.Now += TimeSpan.FromMinutes(6); Bad(1); var a = Good(); Bad(5); Console.WriteLine($"{a}. Five more wrong ones: {Good()}");
+    rx: '^Success\. Five more wrong ones: LockedOut$'
+    say: 'Success. Five more wrong ones: LockedOut'
+    hint: Compare LockedUntil with the time now. And after a lock, the count starts at 0 again.
+  - label: 4 wrong, 1 right, 4 wrong
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+      var hasher = new PasswordHasher<User>(); var clock = new TestClock(); var ben = new User { Id = 2, Email = "ben@example.com" }; ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+      var service = new AccountService(new Users { ben }, hasher, clock); SignInCheck Good() => service.Check("ben@example.com", "blue-bicycle-77"); string Bad(int n) => string.Join(" ", Enumerable.Range(1, n).Select(_ => service.Check("ben@example.com", "password1")).Distinct());
+      §
+      Bad(4); Good(); Bad(4); var a = Good(); Bad(5); Console.WriteLine($"{a}. Then five in a row: {Good()}");
+    rx: '^Success\. Then five in a row: LockedOut$'
+    say: 'Success. Then five in a row: LockedOut'
+    hint: Only wrong passwords in a row count. Set FailedSignIns to 0 after a success.
+  - label: an unknown email address
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+      var hasher = new PasswordHasher<User>(); var clock = new TestClock(); var ben = new User { Id = 2, Email = "ben@example.com" }; ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+      var service = new AccountService(new Users { ben }, hasher, clock); SignInCheck Good() => service.Check("ben@example.com", "blue-bicycle-77"); string Bad(int n) => string.Join(" ", Enumerable.Range(1, n).Select(_ => service.Check("ben@example.com", "password1")).Distinct());
+      §
+      Console.WriteLine($"{service.Check("cleo@example.com", "x")}. Ben, after five: {Bad(5)}, {Good()}");
+    rx: '^Failed\. Ben, after five: Failed, LockedOut$'
+    say: 'Failed. Ben, after five: Failed, LockedOut'
+    hint: 'The unknown address stays as it is: Failed.'
+private-by-default:
+  chapter: 25
+  title: Private by default
+  task: At the moment, everybody can open every page. Change three things. **1.** Add a fallback policy in Program.cs, so that a page is private when nobody said anything. **2.** Put the two middleware lines in the right order. **3.** Mark the public pages with `[AllowAnonymous]`, and the admin page with `[Authorize(Roles = "Admin")]`.
+  start:
+    Program.cs: |
+      using Microsoft.AspNetCore.Authentication.Cookies;
+      using Microsoft.AspNetCore.Authorization;
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+          .AddCookie(options =>
+          {
+              options.LoginPath = "/account/signin";
+              options.AccessDeniedPath = "/account/denied";
+          });
+      builder.Services.AddAuthorization();
+
+      var app = builder.Build();
+      app.UseRouting();
+      app.UseAuthorization();
+      app.UseAuthentication();
+      app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
+      app.Run();
+
+      Server.Get("/tasks");
+      Server.SignIn(2, "Ben");
+      Server.Get("/tasks");
+      Server.Get("/admin/users");
+      Server.SignIn(1, "Ana", "Admin");
+      Server.Get("/admin/users");
+    Controllers.cs: |
+      using Microsoft.AspNetCore.Authorization;
+      using Microsoft.AspNetCore.Mvc;
+
+      // For everyone, also without an account.
+      public class HomeController : Controller
+      {
+          public IActionResult Index() => Content("Welcome to TaskFlow");
+          public IActionResult Privacy() => Content("Privacy");
+      }
+
+      // For everyone: you can't sign in to reach the sign-in page.
+      [Route("account")]
+      public class AccountController : Controller
+      {
+          [HttpGet("signin")]
+          public IActionResult SignIn(string? returnUrl) => Content("Please sign in");
+
+          [HttpGet("denied")]
+          public IActionResult Denied() => Content("Sorry, you can't open that page");
+      }
+
+      // For every signed-in user.
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          [HttpGet("")]
+          public IActionResult Index() => Content($"The tasks of {User.Identity!.Name}");
+      }
+
+      // Only for administrators.
+      [Route("admin/users")]
+      public class AdminController : Controller
+      {
+          [HttpGet("")]
+          public IActionResult Users() => Content("All accounts");
+      }
+
+      // Somebody added this one yesterday, and forgot every attribute. Leave it like this.
+      [Route("reports")]
+      public class ReportsController : Controller
+      {
+          [HttpGet("")]
+          public IActionResult Index() => Content("Secret numbers");
+      }
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`builder.Services.AddAuthorization(options => { options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build(); });`'
+  - 'First “who is it?”, then “may they?”: `UseAuthentication()` comes before `UseAuthorization()`.'
+  - An attribute above the class counts for all its actions. The class name must keep its other attribute, such as `[Route("account")]`.
+  model:
+    Program.cs: |
+      using Microsoft.AspNetCore.Authentication.Cookies;
+      using Microsoft.AspNetCore.Authorization;
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+          .AddCookie(options =>
+          {
+              options.LoginPath = "/account/signin";
+              options.AccessDeniedPath = "/account/denied";
+          });
+      builder.Services.AddAuthorization(options =>
+      {
+          options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build();
+      });
+
+      var app = builder.Build();
+      app.UseRouting();
+      app.UseAuthentication();   // who is it?
+      app.UseAuthorization();    // may they?
+      app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
+      app.Run();
+
+      Server.Get("/tasks");
+      Server.SignIn(2, "Ben");
+      Server.Get("/tasks");
+      Server.Get("/admin/users");
+      Server.SignIn(1, "Ana", "Admin");
+      Server.Get("/admin/users");
+    Controllers.cs: |
+      using Microsoft.AspNetCore.Authorization;
+      using Microsoft.AspNetCore.Mvc;
+
+      // For everyone, also without an account.
+      [AllowAnonymous]
+      public class HomeController : Controller
+      {
+          public IActionResult Index() => Content("Welcome to TaskFlow");
+          public IActionResult Privacy() => Content("Privacy");
+      }
+
+      // For everyone: you can't sign in to reach the sign-in page.
+      [AllowAnonymous]
+      [Route("account")]
+      public class AccountController : Controller
+      {
+          [HttpGet("signin")]
+          public IActionResult SignIn(string? returnUrl) => Content("Please sign in");
+
+          [HttpGet("denied")]
+          public IActionResult Denied() => Content("Sorry, you can't open that page");
+      }
+
+      // For every signed-in user.
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          [HttpGet("")]
+          public IActionResult Index() => Content($"The tasks of {User.Identity!.Name}");
+      }
+
+      // Only for administrators.
+      [Authorize(Roles = "Admin")]
+      [Route("admin/users")]
+      public class AdminController : Controller
+      {
+          [HttpGet("")]
+          public IActionResult Users() => Content("All accounts");
+      }
+
+      // Somebody added this one yesterday, and forgot every attribute. Leave it like this.
+      [Route("reports")]
+      public class ReportsController : Controller
+      {
+          [HttpGet("")]
+          public IActionResult Index() => Content("Secret numbers");
+      }
+  tests:
+  - label: /tasks, not signed in
+    add: |-
+      Server.SignOut();
+      Server.Get("/tasks");
+    say: 302 to the sign-in page
+    hint: A page without any attribute must be private. That’s the fallback policy.
+    has:
+    - '302 Found, Location: /account/signin?ReturnUrl=%2Ftasks'
+  - label: the public pages
+    add: |-
+      Server.SignOut();
+      Server.Get("/"); Server.Get("/account/signin"); Server.Get("/tasks");
+    say: 200 for the first two, and 302 for /tasks
+    hint: '`[AllowAnonymous]` on HomeController and AccountController.'
+    has:
+    - GET / -> 200 OK
+    - GET /account/signin -> 200 OK
+    - GET /tasks -> 302
+  - label: /tasks, as Ben
+    add: |-
+      Server.SignOut();
+      Server.SignIn(2, "Ben"); Server.Get("/tasks"); Server.SignOut(); Server.Get("/tasks");
+    say: The tasks of Ben, and 302 after signing out
+    hint: If Ben is sent to the sign-in page, look at the order of the two middleware lines.
+    has:
+    - 200 OK, The tasks of Ben
+    - 302 Found
+  - label: /admin/users, as Ben
+    add: |-
+      Server.SignOut();
+      Server.SignIn(2, "Ben"); Server.Get("/admin/users");
+    say: 302 to /account/denied
+    hint: Signed in, but not an admin.
+    has:
+    - '302 Found, Location: /account/denied'
+  - label: /admin/users, as Ana, an admin
+    add: |-
+      Server.SignOut();
+      Server.SignIn(1, "Ana", "Admin"); Server.Get("/admin/users"); Server.SignOut(); Server.Get("/admin/users");
+    say: 200 for Ana, and the sign-in page for a stranger
+    hint: '`[Authorize(Roles = "Admin")]`'
+    has:
+    - 200 OK, All accounts
+    - 'Location: /account/signin?ReturnUrl=%2Fadmin%2Fusers'
+  - label: the forgotten page /reports
+    add: |-
+      Server.SignOut();
+      Server.Get("/reports"); Server.SignIn(2, "Ben"); Server.Get("/reports");
+    say: 302 for a stranger, 200 for Ben
+    hint: This page has no attribute, so only the fallback policy can protect it.
+    has:
+    - 302 Found
+    - 200 OK, Secret numbers
+back-to-the-page:
+  chapter: 25
+  title: Sign in, and back to the page
+  task: This sign-in works, but two things are wrong. The cookie doesn’t know the user’s name or role. And a link such as `/account/signin?returnUrl=https://evil.example.com` sends people to a stranger’s site. Add the claims, and go back only to a page of this site. Otherwise go to `/tasks`.
+  start:
+    AccountController.cs: |
+      using System.Security.Claims;
+      using Microsoft.AspNetCore.Authentication;
+      using Microsoft.AspNetCore.Authentication.Cookies;
+      using Microsoft.AspNetCore.Authorization;
+      using Microsoft.AspNetCore.Identity;
+      using Microsoft.AspNetCore.Mvc;
+
+      [AllowAnonymous]
+      [Route("account")]
+      public class AccountController : Controller
+      {
+          private readonly Users _users;
+          private readonly IPasswordHasher<User> _hasher;
+
+          public AccountController(Users users, IPasswordHasher<User> hasher)
+          {
+              _users = users;
+              _hasher = hasher;
+          }
+
+          [HttpPost("signin")]
+          [ValidateAntiForgeryToken]
+          public async Task<IActionResult> SignIn(SignInInput input, string? returnUrl)
+          {
+              if (!ModelState.IsValid)
+              {
+                  return View(input);
+              }
+              var user = _users.ByEmail(input.Email);
+              if (user is null || _hasher.VerifyHashedPassword(user, user.PasswordHash, input.Password!)
+                                  == PasswordVerificationResult.Failed)
+              {
+                  ModelState.AddModelError("", "Email or password is incorrect.");
+                  return View(input);
+              }
+
+              var claims = new List<Claim>
+              {
+                  new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                  // Add the name. And the role "Admin", but only for an administrator.
+              };
+              var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+              await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
+                                            new ClaimsPrincipal(identity));
+
+              return Redirect(returnUrl ?? "/tasks");   // to any address in the world!
+          }
+      }
+    Program.cs: |
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana", IsAdmin = true };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      var app = builder.Build();
+      app.Run();
+
+      string form = "Email=ana@example.com&Password=sunflower-2026";
+      Server.Post("/account/signin?returnUrl=/projects", form);
+      Server.Post("/account/signin?returnUrl=https://evil.example.com/login", form);
+      Console.WriteLine($"Signed in: {Server.User.Identity?.Name}, admin: {Server.User.IsInRole("Admin")}");
+    Accounts.cs: '@@Accounts.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`new(ClaimTypes.Name, user.DisplayName)` is one more claim in the list. For the role, use `if (user.IsAdmin)` and `claims.Add(…)`.'
+  - '`Url.IsLocalUrl(returnUrl)` is true only for a path on this site. It’s false for null too.'
+  - 'Don’t check with `StartsWith("/")`: the address `//evil.example.com` starts with a slash too, and leads to another site.'
+  model:
+    AccountController.cs: |
+      using System.Security.Claims;
+      using Microsoft.AspNetCore.Authentication;
+      using Microsoft.AspNetCore.Authentication.Cookies;
+      using Microsoft.AspNetCore.Authorization;
+      using Microsoft.AspNetCore.Identity;
+      using Microsoft.AspNetCore.Mvc;
+
+      [AllowAnonymous]
+      [Route("account")]
+      public class AccountController : Controller
+      {
+          private readonly Users _users;
+          private readonly IPasswordHasher<User> _hasher;
+
+          public AccountController(Users users, IPasswordHasher<User> hasher)
+          {
+              _users = users;
+              _hasher = hasher;
+          }
+
+          [HttpPost("signin")]
+          [ValidateAntiForgeryToken]
+          public async Task<IActionResult> SignIn(SignInInput input, string? returnUrl)
+          {
+              if (!ModelState.IsValid)
+              {
+                  return View(input);
+              }
+              var user = _users.ByEmail(input.Email);
+              if (user is null || _hasher.VerifyHashedPassword(user, user.PasswordHash, input.Password!)
+                                  == PasswordVerificationResult.Failed)
+              {
+                  ModelState.AddModelError("", "Email or password is incorrect.");
+                  return View(input);
+              }
+
+              var claims = new List<Claim>
+              {
+                  new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                  new(ClaimTypes.Name, user.DisplayName),
+              };
+              if (user.IsAdmin)
+              {
+                  claims.Add(new Claim(ClaimTypes.Role, "Admin"));
+              }
+              var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+              await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
+                                            new ClaimsPrincipal(identity));
+
+              // Only ever go back to a page of this site.
+              if (Url.IsLocalUrl(returnUrl))
+              {
+                  return LocalRedirect(returnUrl!);
+              }
+              return Redirect("/tasks");
+          }
+      }
+  tests:
+  - label: back to /projects
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana", IsAdmin = true };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Build();
+      const string Ana = "Email=ana@example.com&Password=sunflower-2026", Ben = "Email=ben@example.com&Password=blue-bicycle-77";
+      §
+      Server.Post("/account/signin?returnUrl=/projects", Ana); Server.Post("/account/signin?returnUrl=https://evil.example.com", Ana);
+    say: /projects, and then /tasks
+    hint: '`LocalRedirect(returnUrl)`'
+    has:
+    - 'Location: /projects'
+    - 'Location: /tasks'
+  - label: https://evil.example.com/login
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana", IsAdmin = true };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Build();
+      const string Ana = "Email=ana@example.com&Password=sunflower-2026", Ben = "Email=ben@example.com&Password=blue-bicycle-77";
+      §
+      Server.Post("/account/signin?returnUrl=https://evil.example.com/login", Ana);
+    say: '302, Location: /tasks'
+    hint: Check with Url.IsLocalUrl before you go there.
+    has:
+    - '302 Found, Location: /tasks'
+  - label: //evil.example.com/login
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana", IsAdmin = true };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Build();
+      const string Ana = "Email=ana@example.com&Password=sunflower-2026", Ben = "Email=ben@example.com&Password=blue-bicycle-77";
+      §
+      Server.Post("/account/signin?returnUrl=//evil.example.com/login", Ana);
+    say: '302, Location: /tasks'
+    hint: Two slashes mean another site. IsLocalUrl knows this trick.
+    has:
+    - '302 Found, Location: /tasks'
+  - label: the name in the cookie
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana", IsAdmin = true };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Build();
+      const string Ana = "Email=ana@example.com&Password=sunflower-2026", Ben = "Email=ben@example.com&Password=blue-bicycle-77";
+      §
+      Server.Send("POST", "/account/signin", Ana); Console.WriteLine($"{Server.User.Identity!.Name}, admin: {Server.User.IsInRole("Admin")}");
+    rx: '^Ana, admin: True$'
+    say: 'Ana, admin: True'
+    hint: Add the claims Name and Role.
+  - label: Ben is not an admin
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana", IsAdmin = true };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Build();
+      const string Ana = "Email=ana@example.com&Password=sunflower-2026", Ben = "Email=ben@example.com&Password=blue-bicycle-77";
+      §
+      Server.Send("POST", "/account/signin", Ben); Console.WriteLine($"{Server.User.Identity!.Name}, admin: {Server.User.IsInRole("Admin")}");
+    rx: '^Ben, admin: False$'
+    say: 'Ben, admin: False'
+    hint: Add the role only if `user.IsAdmin` is true.
+  - label: a wrong password
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana", IsAdmin = true };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Build();
+      const string Ana = "Email=ana@example.com&Password=sunflower-2026", Ben = "Email=ben@example.com&Password=blue-bicycle-77";
+      §
+      Server.SignOut(); Server.Post("/account/signin?returnUrl=/projects", "Email=ana@example.com&Password=nope"); Console.WriteLine($"signed in: {Server.User.Identity!.IsAuthenticated}"); Server.Post("/account/signin", Ana); Console.WriteLine(Server.User.Identity!.Name);
+    say: the form again, and nobody is signed in. Then Ana
+    hint: This part worked already. Keep it.
+    has:
+    - 200 OK
+    - 'signed in: False'
+    - Ana
+my-tasks:
+  chapter: 25
+  title: Only your own tasks
+  task: In this repository, Ben can read, change and delete Ana’s tasks. He only needs to type another id. Write one private method, `MyTasks()`, which gives the tasks of the signed-in user, and start **every** query from it. A new task belongs to the person who adds it.
+  start:
+    EfTaskRepository.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class EfTaskRepository
+      {
+          private readonly TaskFlowDbContext _db;
+          private readonly ICurrentUser _user;
+
+          public EfTaskRepository(TaskFlowDbContext db, ICurrentUser user)
+          {
+              _db = db;
+              _user = user;
+          }
+
+          public async Task<List<TaskItem>> GetAllAsync()
+          {
+              return await _db.Tasks.OrderBy(t => t.Id).ToListAsync();
+          }
+
+          public async Task<TaskItem?> FindAsync(int id)
+          {
+              return await _db.Tasks.FirstOrDefaultAsync(t => t.Id == id);
+          }
+
+          public async Task<TaskItem> AddAsync(TaskInput input)
+          {
+              var task = new TaskItem { Title = input.Title!, Priority = input.Priority };
+              _db.Tasks.Add(task);
+              await _db.SaveChangesAsync();
+              return task;
+          }
+
+          public async Task<bool> UpdateAsync(int id, TaskInput input)
+          {
+              var task = await _db.Tasks.FindAsync(id);
+              if (task is null)
+              {
+                  return false;
+              }
+              task.Title = input.Title!;
+              task.Priority = input.Priority;
+              await _db.SaveChangesAsync();
+              return true;
+          }
+
+          public async Task<bool> DeleteAsync(int id)
+          {
+              return await _db.Tasks.Where(t => t.Id == id).ExecuteDeleteAsync() > 0;
+          }
+      }
+    Program.cs: |
+      var db = await TaskFlowDbContext.CreateAsync();   // Ana has the tasks 1 to 3, and Ben has task 4
+      var ben = new EfTaskRepository(db, new Asking(2));
+
+      foreach (var task in await ben.GetAllAsync())
+      {
+          Console.WriteLine($"{task.Id}: {task.Title}");
+      }
+      Console.WriteLine((await ben.FindAsync(1))?.Title ?? "not found");
+    TaskFlow.cs: '@@TaskFlow25.cs'
+    EntityFrameworkCore.cs: '@@EntityFrameworkCore.cs'
+  hints:
+  - '`private IQueryable<TaskItem> MyTasks() => _db.Tasks.Where(t => t.UserId == _user.Id);`'
+  - FindAsync of the DbSet can search only by the key. Use `MyTasks().FirstOrDefaultAsync(t => t.Id == id)`.
+  - In AddAsync, set `UserId = _user.Id`. The id comes from the sign-in, and never from the form.
+  model:
+    EfTaskRepository.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class EfTaskRepository
+      {
+          private readonly TaskFlowDbContext _db;
+          private readonly ICurrentUser _user;
+
+          public EfTaskRepository(TaskFlowDbContext db, ICurrentUser user)
+          {
+              _db = db;
+              _user = user;
+          }
+
+          // The starting point of every query: only the tasks of the person who is asking.
+          private IQueryable<TaskItem> MyTasks() => _db.Tasks.Where(t => t.UserId == _user.Id);
+
+          public async Task<List<TaskItem>> GetAllAsync()
+          {
+              return await MyTasks().OrderBy(t => t.Id).ToListAsync();
+          }
+
+          public async Task<TaskItem?> FindAsync(int id)
+          {
+              return await MyTasks().FirstOrDefaultAsync(t => t.Id == id);
+          }
+
+          public async Task<TaskItem> AddAsync(TaskInput input)
+          {
+              var task = new TaskItem { Title = input.Title!, Priority = input.Priority, UserId = _user.Id };
+              _db.Tasks.Add(task);
+              await _db.SaveChangesAsync();
+              return task;
+          }
+
+          public async Task<bool> UpdateAsync(int id, TaskInput input)
+          {
+              var task = await MyTasks().FirstOrDefaultAsync(t => t.Id == id);
+              if (task is null)
+              {
+                  return false;
+              }
+              task.Title = input.Title!;
+              task.Priority = input.Priority;
+              await _db.SaveChangesAsync();
+              return true;
+          }
+
+          public async Task<bool> DeleteAsync(int id)
+          {
+              return await MyTasks().Where(t => t.Id == id).ExecuteDeleteAsync() > 0;
+          }
+      }
+  tests:
+  - label: the two lists
+    main: |-
+      var db = await TaskFlowDbContext.CreateAsync(); var ana = new EfTaskRepository(db, new Asking(1)); var ben = new EfTaskRepository(new TaskFlowDbContext(), new Asking(2)); async Task<string> Title(int id) => (await new TaskFlowDbContext().Tasks.FindAsync(id))?.Title ?? "deleted";
+      §
+      Console.WriteLine($"Ana {string.Join(",", (await ana.GetAllAsync()).Select(t => t.Id))} | Ben {string.Join(",", (await ben.GetAllAsync()).Select(t => t.Id))}");
+    rx: ^Ana 1,2,3 \| Ben 4$
+    say: Ana 1,2,3 | Ben 4
+    hint: Start from the tasks where UserId is the id of the person who is asking.
+  - label: Ben opens task 1
+    main: |-
+      var db = await TaskFlowDbContext.CreateAsync(); var ana = new EfTaskRepository(db, new Asking(1)); var ben = new EfTaskRepository(new TaskFlowDbContext(), new Asking(2)); async Task<string> Title(int id) => (await new TaskFlowDbContext().Tasks.FindAsync(id))?.Title ?? "deleted";
+      §
+      Console.WriteLine($"{(await ben.FindAsync(1))?.Title ?? "not found"}. Ana: {(await ana.FindAsync(1))?.Title ?? "not found"}");
+    rx: '^not found\. Ana: Write report$'
+    say: 'not found. Ana: Write report'
+    hint: FindAsync must start from MyTasks() too.
+  - label: Ben changes task 1
+    main: |-
+      var db = await TaskFlowDbContext.CreateAsync(); var ana = new EfTaskRepository(db, new Asking(1)); var ben = new EfTaskRepository(new TaskFlowDbContext(), new Asking(2)); async Task<string> Title(int id) => (await new TaskFlowDbContext().Tasks.FindAsync(id))?.Title ?? "deleted";
+      §
+      var ok = await ben.UpdateAsync(1, new TaskInput { Title = "Hacked" }); Console.WriteLine($"{ok}, {await Title(1)}");
+    rx: ^False, Write report$
+    say: False, Write report
+    hint: UpdateAsync must start from MyTasks() too.
+  - label: Ben deletes task 1
+    main: |-
+      var db = await TaskFlowDbContext.CreateAsync(); var ana = new EfTaskRepository(db, new Asking(1)); var ben = new EfTaskRepository(new TaskFlowDbContext(), new Asking(2)); async Task<string> Title(int id) => (await new TaskFlowDbContext().Tasks.FindAsync(id))?.Title ?? "deleted";
+      §
+      var ok = await ben.DeleteAsync(1); Console.WriteLine($"{ok}, {await Title(1)}");
+    rx: ^False, Write report$
+    say: False, Write report
+    hint: DeleteAsync must start from MyTasks() too.
+  - label: Ben adds a task
+    main: |-
+      var db = await TaskFlowDbContext.CreateAsync(); var ana = new EfTaskRepository(db, new Asking(1)); var ben = new EfTaskRepository(new TaskFlowDbContext(), new Asking(2)); async Task<string> Title(int id) => (await new TaskFlowDbContext().Tasks.FindAsync(id))?.Title ?? "deleted";
+      §
+      var t = await ben.AddAsync(new TaskInput { Title = "Buy candles" }); Console.WriteLine($"owner {t.UserId}, Ben has {(await ben.GetAllAsync()).Count}, Ana has {(await ana.GetAllAsync()).Count}");
+    rx: ^owner 2, Ben has 2, Ana has 3$
+    say: owner 2, Ben has 2, Ana has 3
+    hint: Set UserId when you make the new task.
+  - label: Ana, with her own task
+    main: |-
+      var db = await TaskFlowDbContext.CreateAsync(); var ana = new EfTaskRepository(db, new Asking(1)); var ben = new EfTaskRepository(new TaskFlowDbContext(), new Asking(2)); async Task<string> Title(int id) => (await new TaskFlowDbContext().Tasks.FindAsync(id))?.Title ?? "deleted";
+      §
+      var a = await ana.UpdateAsync(1, new TaskInput { Title = "Send report" }); var b = await ana.DeleteAsync(2); Console.WriteLine($"{a} {b}, {await Title(1)}, {await Title(2)}, and Ben sees {(await ben.GetAllAsync()).Count}");
+    rx: ^True True, Send report, deleted, and Ben sees 1$
+    say: True True, Send report, deleted, and Ben sees 1
+    hint: For the owner, everything works as before.
+my-account:
+  chapter: 25
+  title: 'My account: a new name, a new password'
+  task: The two forms of the independent practice. **A:** after saving the name, sign in again, so that the menu shows the new name at once. **B:** change the password only if the current one is right. Otherwise show the form again, with the message “That isn’t your current password.” at the field CurrentPassword. The work is in both files.
+  start:
+    AccountService.cs: |
+      using Microsoft.AspNetCore.Identity;
+
+      public class AccountService
+      {
+          private readonly Users _users;
+          private readonly IPasswordHasher<User> _hasher;
+
+          public AccountService(Users users, IPasswordHasher<User> hasher)
+          {
+              _users = users;
+              _hasher = hasher;
+          }
+
+          // Changes the name. Gives the user, or null if there is no user with this id.
+          public User? Rename(int id, string displayName)
+          {
+              return null;
+          }
+
+          // False if the current password is wrong. The new one is stored as a hash.
+          public bool ChangePassword(int id, string current, string newPassword)
+          {
+              return false;
+          }
+      }
+    MeController.cs: |
+      using System.Security.Claims;
+      using Microsoft.AspNetCore.Authentication;
+      using Microsoft.AspNetCore.Authentication.Cookies;
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("me")]
+      public class MeController : Controller
+      {
+          private readonly AccountService _accounts;
+          private readonly ICurrentUser _user;   // _user.Id: whose account? From the cookie.
+
+          public MeController(AccountService accounts, ICurrentUser user)
+          {
+              _accounts = accounts;
+              _user = user;
+          }
+
+          [HttpGet("")]
+          public IActionResult Profile() => View(new ProfileInput { DisplayName = User.Identity!.Name });
+
+          // A: save the name, and sign in again: the name in the cookie is a copy.
+          [HttpPost("")]
+          [ValidateAntiForgeryToken]
+          public async Task<IActionResult> Profile(ProfileInput input)
+          {
+              if (!ModelState.IsValid)
+              {
+                  return View(input);
+              }
+
+              TempData["Message"] = "Your name was saved.";
+              return RedirectToAction(nameof(Profile));
+          }
+
+          // B: a wrong current password brings the form back, with an error for CurrentPassword.
+          [HttpPost("password")]
+          [ValidateAntiForgeryToken]
+          public IActionResult Password(ChangePasswordInput input)
+          {
+              if (!ModelState.IsValid)
+              {
+                  return View(input);
+              }
+
+              TempData["Message"] = "Your password was changed.";
+              return RedirectToAction(nameof(Profile));
+          }
+
+          private async Task SignInWithCookieAsync(User user)
+          {
+              var claims = new List<Claim>
+              {
+                  new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                  new(ClaimTypes.Name, user.DisplayName),
+              };
+              var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+              await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
+                                            new ClaimsPrincipal(identity));
+          }
+      }
+    Program.cs: |
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana" };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddHttpContextAccessor();
+      builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Services.AddScoped<AccountService>();
+      var app = builder.Build();
+      app.Run();
+
+      Server.SignIn(1, "Ana");
+      Server.Post("/me", "DisplayName=Ana Banks");
+      Console.WriteLine($"The menu shows: {Server.User.Identity!.Name}");
+      Server.Post("/me/password", "CurrentPassword=wrong&NewPassword=green-garden-88&NewPasswordAgain=green-garden-88");
+      Server.Post("/me/password", "CurrentPassword=sunflower-2026&NewPassword=green-garden-88&NewPasswordAgain=green-garden-88");
+    Accounts.cs: '@@Accounts.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`_users.Find(u => u.Id == id)` gives the user, or null.'
+  - 'In the controller: `var user = _accounts.Rename(_user.Id, input.DisplayName!);`, and then `await SignInWithCookieAsync(user);`'
+  - Check the current password with `VerifyHashedPassword`, and store the result of `HashPassword` for the new one.
+  - '`ModelState.AddModelError(nameof(input.CurrentPassword), "That isn''t your current password.");` and then `return View(input);`'
+  model:
+    AccountService.cs: |
+      using Microsoft.AspNetCore.Identity;
+
+      public class AccountService
+      {
+          private readonly Users _users;
+          private readonly IPasswordHasher<User> _hasher;
+
+          public AccountService(Users users, IPasswordHasher<User> hasher)
+          {
+              _users = users;
+              _hasher = hasher;
+          }
+
+          // Changes the name. Gives the user, or null if there is no user with this id.
+          public User? Rename(int id, string displayName)
+          {
+              var user = _users.Find(u => u.Id == id);
+              if (user is not null)
+              {
+                  user.DisplayName = displayName.Trim();
+              }
+              return user;
+          }
+
+          // False if the current password is wrong. The new one is stored as a hash.
+          public bool ChangePassword(int id, string current, string newPassword)
+          {
+              var user = _users.Find(u => u.Id == id);
+              if (user is null || _hasher.VerifyHashedPassword(user, user.PasswordHash, current)
+                                  == PasswordVerificationResult.Failed)
+              {
+                  return false;
+              }
+              user.PasswordHash = _hasher.HashPassword(user, newPassword);
+              return true;
+          }
+      }
+    MeController.cs: |
+      using System.Security.Claims;
+      using Microsoft.AspNetCore.Authentication;
+      using Microsoft.AspNetCore.Authentication.Cookies;
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("me")]
+      public class MeController : Controller
+      {
+          private readonly AccountService _accounts;
+          private readonly ICurrentUser _user;   // _user.Id: whose account? From the cookie.
+
+          public MeController(AccountService accounts, ICurrentUser user)
+          {
+              _accounts = accounts;
+              _user = user;
+          }
+
+          [HttpGet("")]
+          public IActionResult Profile() => View(new ProfileInput { DisplayName = User.Identity!.Name });
+
+          // A: save the name, and sign in again: the name in the cookie is a copy.
+          [HttpPost("")]
+          [ValidateAntiForgeryToken]
+          public async Task<IActionResult> Profile(ProfileInput input)
+          {
+              if (!ModelState.IsValid)
+              {
+                  return View(input);
+              }
+              var user = _accounts.Rename(_user.Id, input.DisplayName!);
+              if (user is null)
+              {
+                  return NotFound();
+              }
+              await SignInWithCookieAsync(user);
+              TempData["Message"] = "Your name was saved.";
+              return RedirectToAction(nameof(Profile));
+          }
+
+          // B: a wrong current password brings the form back, with an error for CurrentPassword.
+          [HttpPost("password")]
+          [ValidateAntiForgeryToken]
+          public IActionResult Password(ChangePasswordInput input)
+          {
+              if (!ModelState.IsValid)
+              {
+                  return View(input);
+              }
+              if (!_accounts.ChangePassword(_user.Id, input.CurrentPassword!, input.NewPassword!))
+              {
+                  ModelState.AddModelError(nameof(input.CurrentPassword), "That isn't your current password.");
+                  return View(input);
+              }
+              TempData["Message"] = "Your password was changed.";
+              return RedirectToAction(nameof(Profile));
+          }
+
+          private async Task SignInWithCookieAsync(User user)
+          {
+              var claims = new List<Claim>
+              {
+                  new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                  new(ClaimTypes.Name, user.DisplayName),
+              };
+              var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+              await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
+                                            new ClaimsPrincipal(identity));
+          }
+      }
+  tests:
+  - label: a new name
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana" };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddHttpContextAccessor();
+      builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Services.AddScoped<AccountService>();
+      builder.Build(); Server.SignIn(1, "Ana"); bool Works(User u, string p) => hasher.VerifyHashedPassword(u, u.PasswordHash, p) != PasswordVerificationResult.Failed; string Pw(string a, string b, string c) => $"CurrentPassword={a}&NewPassword={b}&NewPasswordAgain={c}";
+      §
+      Server.Post("/me", "DisplayName=Ana Banks"); Console.WriteLine($"in the list: {ana.DisplayName}, Ben: {ben.DisplayName}");
+    say: 302 to /me, and “Ana Banks” in the list
+    hint: Rename must change DisplayName, for the user with the id from the cookie.
+    has:
+    - '302 Found, Location: /me'
+    - 'in the list: Ana Banks, Ben: Ben'
+  - label: the name in the menu
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana" };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddHttpContextAccessor();
+      builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Services.AddScoped<AccountService>();
+      builder.Build(); Server.SignIn(1, "Ana"); bool Works(User u, string p) => hasher.VerifyHashedPassword(u, u.PasswordHash, p) != PasswordVerificationResult.Failed; string Pw(string a, string b, string c) => $"CurrentPassword={a}&NewPassword={b}&NewPasswordAgain={c}";
+      §
+      Server.Send("POST", "/me", "DisplayName=Ana Banks"); Console.WriteLine($"menu: {Server.User.Identity!.Name}");
+    rx: '^menu: Ana Banks$'
+    say: 'menu: Ana Banks'
+    hint: The cookie holds a copy. Call SignInWithCookieAsync with the changed user.
+  - label: a wrong current password
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana" };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddHttpContextAccessor();
+      builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Services.AddScoped<AccountService>();
+      builder.Build(); Server.SignIn(1, "Ana"); bool Works(User u, string p) => hasher.VerifyHashedPassword(u, u.PasswordHash, p) != PasswordVerificationResult.Failed; string Pw(string a, string b, string c) => $"CurrentPassword={a}&NewPassword={b}&NewPasswordAgain={c}";
+      §
+      Server.Post("/me/password", Pw("nope", "green-garden-88", "green-garden-88")); Console.WriteLine($"the old one works: {Works(ana, "sunflower-2026")}");
+    say: the form with the message, and the old password still works
+    hint: ChangePassword gives false. Then add the model error, and show the form.
+    has:
+    - '[CurrentPassword: That isn''t your current password.]'
+    - 'the old one works: True'
+  - label: the right current password
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana" };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddHttpContextAccessor();
+      builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Services.AddScoped<AccountService>();
+      builder.Build(); Server.SignIn(1, "Ana"); bool Works(User u, string p) => hasher.VerifyHashedPassword(u, u.PasswordHash, p) != PasswordVerificationResult.Failed; string Pw(string a, string b, string c) => $"CurrentPassword={a}&NewPassword={b}&NewPasswordAgain={c}";
+      §
+      Server.Post("/me/password", Pw("sunflower-2026", "green-garden-88", "green-garden-88")); Console.WriteLine($"old: {Works(ana, "sunflower-2026")}, new: {Works(ana, "green-garden-88")}, Ben’s: {Works(ben, "blue-bicycle-77")}");
+    say: 302 to /me. Only the new one works, and Ben’s didn’t change
+    hint: Hash the new password, and store it.
+    has:
+    - '302 Found, Location: /me'
+    - 'old: False, new: True, Ben’s: True'
+  - label: two different new passwords
+    main: |-
+      using Microsoft.AspNetCore.Identity;
+
+      var hasher = new PasswordHasher<User>();
+      var ana = new User { Id = 1, Email = "ana@example.com", DisplayName = "Ana" };
+      var ben = new User { Id = 2, Email = "ben@example.com", DisplayName = "Ben" };
+      ana.PasswordHash = hasher.HashPassword(ana, "sunflower-2026");
+      ben.PasswordHash = hasher.HashPassword(ben, "blue-bicycle-77");
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddHttpContextAccessor();
+      builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+      builder.Services.AddSingleton(new Users { ana, ben });
+      builder.Services.AddSingleton<IPasswordHasher<User>>(hasher);
+      builder.Services.AddScoped<AccountService>();
+      builder.Build(); Server.SignIn(1, "Ana"); bool Works(User u, string p) => hasher.VerifyHashedPassword(u, u.PasswordHash, p) != PasswordVerificationResult.Failed; string Pw(string a, string b, string c) => $"CurrentPassword={a}&NewPassword={b}&NewPasswordAgain={c}";
+      §
+      Server.Post("/me/password", Pw("sunflower-2026", "green-garden-88", "green-garden-89")); Console.WriteLine($"old: {Works(ana, "sunflower-2026")}"); Server.Send("POST", "/me/password", Pw("sunflower-2026", "green-garden-88", "green-garden-88")); Console.WriteLine($"then new: {Works(ana, "green-garden-88")}");
+    say: the form with a message, and nothing changes
+    hint: Keep the check of ModelState at the start.
+    has:
+    - The two passwords don't match.
+    - 'old: True'
+    - 'then new: True'
+task-dto:
+  chapter: 26
+  title: Send a DTO, not the entity
+  task: '`GET /api/tasks` returns the entities, and it crashes: a task has a project, the project has tasks, and so on for ever. Finish the record **TaskDto**: Id, Title, Priority, Due, Done, ProjectId, ProjectName, Version. No UserId. Send DTOs from GetAll. Then write **GetById** for `/api/tasks/{id}`, with 404 for a missing task.'
+  start:
+    TasksApiController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      // What the API sends for a task. Choose the fields on purpose.
+      public record TaskDto(int Id, string Title);
+
+      [ApiController]
+      [Route("api/tasks")]
+      public class TasksApiController : ControllerBase
+      {
+          private readonly ITaskRepository _tasks;
+
+          public TasksApiController(ITaskRepository tasks)
+          {
+              _tasks = tasks;
+          }
+
+          // GET /api/tasks
+          [HttpGet]
+          public async Task<IEnumerable<TaskItem>> GetAll()
+          {
+              return await _tasks.GetAllAsync();
+          }
+
+          // GET /api/tasks/2
+
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      var app = builder.Build();
+      app.Run();
+
+      Server.SignIn(1, "Ana");
+      Server.Get("/api/tasks");
+      Server.Get("/api/tasks/2");
+      Server.Get("/api/tasks/4");   // Ben's task
+    TaskFlow.cs: '@@TaskFlow26.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - 'A static method keeps the copying in one place: `public static TaskDto From(TaskItem task) => new(task.Id, task.Title, …);`'
+  - The name of the project is `task.Project?.Name`. The question mark gives null for a task without a project.
+  - '`return tasks.Select(TaskDto.From);` makes one DTO for each task.'
+  - GetById has the attribute `[HttpGet("{id:int}")]` and the type `Task<ActionResult<TaskDto>>`. So it can return a DTO, or `NotFound()`.
+  model:
+    TasksApiController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      // What the API sends for a task. Choose the fields on purpose.
+      public record TaskDto(int Id, string Title, string Priority, DateOnly? Due, bool Done,
+                            int? ProjectId, string? ProjectName, int Version)
+      {
+          public static TaskDto From(TaskItem task) => new(
+              task.Id, task.Title, task.Priority, task.Due, task.Done,
+              task.ProjectId, task.Project?.Name, task.Version);
+      }
+
+      [ApiController]
+      [Route("api/tasks")]
+      public class TasksApiController : ControllerBase
+      {
+          private readonly ITaskRepository _tasks;
+
+          public TasksApiController(ITaskRepository tasks)
+          {
+              _tasks = tasks;
+          }
+
+          // GET /api/tasks
+          [HttpGet]
+          public async Task<IEnumerable<TaskDto>> GetAll()
+          {
+              var tasks = await _tasks.GetAllAsync();
+              return tasks.Select(TaskDto.From);
+          }
+
+          // GET /api/tasks/2
+          [HttpGet("{id:int}")]
+          public async Task<ActionResult<TaskDto>> GetById(int id)
+          {
+              var task = await _tasks.FindAsync(id);
+              if (task is null)
+              {
+                  return NotFound();
+              }
+              return TaskDto.From(task);
+          }
+      }
+  tests:
+  - label: GET /api/tasks/2
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.Get("/api/tasks/2");
+    say: task 2, with the name of its project
+    hint: The names in the JSON come from the names in your record.
+    has:
+    - 200 OK, {"id":2,"title":"Call supplier","priority":"High","due":null,"done":false,"projectId":1,"projectName":"Office move","version":0}
+  - label: the list
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.Get("/api/tasks");
+    say: three tasks, as DTOs
+    hint: Return `tasks.Select(TaskDto.From)`.
+    has:
+    - '"title":"Write report"'
+    - '"due":"2026-11-06"'
+    - '"title":"Pack boxes"'
+    not:
+    - '500'
+    - Order cake
+  - label: nothing about the owner
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      string all = Server.Send("GET", "/api/tasks", ""); Console.WriteLine($"{all[..3]}, {(all.Contains("userId", StringComparison.OrdinalIgnoreCase) ? "with userId" : "no userId")}, {(all.Contains("\"project\"") ? "whole projects" : "no whole project")}");
+    rx: ^200, no userId, no whole project$
+    say: 200, no userId, no whole project
+    hint: A client doesn’t need UserId.
+  - label: task 99, and Ben’s task 4
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.Get("/api/tasks/99"); Server.Get("/api/tasks/4"); Server.Get("/api/tasks/1");
+    say: 404 Not Found twice, and 200 for task 1
+    hint: FindAsync gives null for both. Then return `NotFound()`.
+    has:
+    - GET /api/tasks/99 -> 404 Not Found
+    - GET /api/tasks/4 -> 404 Not Found
+    - GET /api/tasks/1 -> 200 OK
+tasks-api:
+  chapter: 26
+  title: Create, change and delete
+  task: 'Reading works. Now write the four other actions of TaskFlow’s API. Each one gives the status code that says exactly what happened: **201** with the address of the new task, **200**, **204** when there is nothing to send, **404** for a missing task, and **409** when the version is old.'
+  start:
+    TasksApiController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      // What the API sends for a task. Choose the fields on purpose.
+      public record TaskDto(int Id, string Title, string Priority, DateOnly? Due, bool Done,
+                            int? ProjectId, string? ProjectName, int Version)
+      {
+          public static TaskDto From(TaskItem task) => new(
+              task.Id, task.Title, task.Priority, task.Due, task.Done,
+              task.ProjectId, task.Project?.Name, task.Version);
+      }
+
+      [ApiController]
+      [Route("api/tasks")]
+      public class TasksApiController : ControllerBase
+      {
+          private readonly ITaskRepository _tasks;
+
+          public TasksApiController(ITaskRepository tasks)
+          {
+              _tasks = tasks;
+          }
+
+          // GET /api/tasks
+          [HttpGet]
+          public async Task<IEnumerable<TaskDto>> GetAll()
+          {
+              var tasks = await _tasks.GetAllAsync();
+              return tasks.Select(TaskDto.From);
+          }
+
+          // GET /api/tasks/2
+          [HttpGet("{id:int}")]
+          public async Task<ActionResult<TaskDto>> GetById(int id)
+          {
+              var task = await _tasks.FindAsync(id);
+              if (task is null)
+              {
+                  return NotFound();
+              }
+              return TaskDto.From(task);
+          }
+
+          // POST /api/tasks: 201 Created, the address of the new task, and the task as a DTO.
+
+
+          // PUT /api/tasks/2: 200 with the new DTO, or 404, or 409 with a problem.
+
+
+          // POST /api/tasks/2/done: 204, or 404.
+
+
+          // DELETE /api/tasks/2: 204, or 404.
+
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      var app = builder.Build();
+      app.Run();
+
+      Server.SignIn(1, "Ana");
+      Server.Post("/api/tasks", """{"title": "Order chairs", "priority": "High"}""");
+      Server.Put("/api/tasks/2", """{"title": "Call Mr. Smith", "priority": "High", "version": 0}""");
+      Server.Put("/api/tasks/2", """{"title": "Call nobody", "priority": "Low", "version": 0}""");
+      Server.Post("/api/tasks/1/done");
+      Server.Delete("/api/tasks/1");
+    TaskFlow.cs: '@@TaskFlow26.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`return CreatedAtAction(nameof(GetById), new { id = task.Id }, TaskDto.From(task));` gives 201, the header Location, and the body.'
+  - The attributes are `[HttpPost]`, `[HttpPut("{id:int}")]`, `[HttpPost("{id:int}/done")]` and `[HttpDelete("{id:int}")]`.
+  - '`return await _tasks.DeleteAsync(id) ? NoContent() : NotFound();` needs the return type `Task<IActionResult>`.'
+  - 'For 409: `return Problem(statusCode: StatusCodes.Status409Conflict, title: "…", detail: "…");`'
+  model:
+    TasksApiController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      // What the API sends for a task. Choose the fields on purpose.
+      public record TaskDto(int Id, string Title, string Priority, DateOnly? Due, bool Done,
+                            int? ProjectId, string? ProjectName, int Version)
+      {
+          public static TaskDto From(TaskItem task) => new(
+              task.Id, task.Title, task.Priority, task.Due, task.Done,
+              task.ProjectId, task.Project?.Name, task.Version);
+      }
+
+      [ApiController]
+      [Route("api/tasks")]
+      public class TasksApiController : ControllerBase
+      {
+          private readonly ITaskRepository _tasks;
+
+          public TasksApiController(ITaskRepository tasks)
+          {
+              _tasks = tasks;
+          }
+
+          // GET /api/tasks
+          [HttpGet]
+          public async Task<IEnumerable<TaskDto>> GetAll()
+          {
+              var tasks = await _tasks.GetAllAsync();
+              return tasks.Select(TaskDto.From);
+          }
+
+          // GET /api/tasks/2
+          [HttpGet("{id:int}")]
+          public async Task<ActionResult<TaskDto>> GetById(int id)
+          {
+              var task = await _tasks.FindAsync(id);
+              if (task is null)
+              {
+                  return NotFound();
+              }
+              return TaskDto.From(task);
+          }
+
+          // POST /api/tasks: 201 Created, the address of the new task, and the task as a DTO.
+          [HttpPost]
+          public async Task<ActionResult<TaskDto>> Create(TaskInput input)
+          {
+              var task = await _tasks.AddAsync(input);
+              return CreatedAtAction(nameof(GetById), new { id = task.Id }, TaskDto.From(task));
+          }
+
+          // PUT /api/tasks/2: 200 with the new DTO, or 404, or 409 with a problem.
+          [HttpPut("{id:int}")]
+          public async Task<ActionResult<TaskDto>> Update(int id, TaskInput input)
+          {
+              var result = await _tasks.UpdateAsync(id, input);
+              if (result == SaveResult.NotFound)
+              {
+                  return NotFound();
+              }
+              if (result == SaveResult.Conflict)
+              {
+                  return Problem(statusCode: StatusCodes.Status409Conflict,
+                                 title: "The task was changed by someone else.",
+                                 detail: "Fetch it again, apply your change, and send it with the new Version.");
+              }
+              var saved = await _tasks.FindAsync(id);
+              return TaskDto.From(saved!);
+          }
+
+          // POST /api/tasks/2/done: 204, or 404.
+          [HttpPost("{id:int}/done")]
+          public async Task<IActionResult> MarkDone(int id)
+          {
+              return await _tasks.MarkDoneAsync(id) ? NoContent() : NotFound();
+          }
+
+          // DELETE /api/tasks/2: 204, or 404.
+          [HttpDelete("{id:int}")]
+          public async Task<IActionResult> Delete(int id)
+          {
+              return await _tasks.DeleteAsync(id) ? NoContent() : NotFound();
+          }
+
+      }
+  tests:
+  - label: create a task
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.Post("/api/tasks", """{"title": "Order chairs", "priority": "High"}""");
+    say: '201 Created, Location: /api/tasks/5, and the task'
+    hint: Use CreatedAtAction.
+    has:
+    - '201 Created, Location: /api/tasks/5, {"id":5,"title":"Order chairs","priority":"High"'
+  - label: the title “ab”
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.Post("/api/tasks", """{"title": "ab"}"""); Server.Post("/api/tasks", """{"title": "abc"}""");
+    say: 400 with the message, then 201 for “abc”
+    hint: '`[ApiController]` checks the rules for you, before your action runs.'
+    has:
+    - 400 Bad Request
+    - A title needs 3 to 80 characters.
+    - 201 Created
+  - label: extra fields in the JSON
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.Post("/api/tasks", """{"title": "Extra fields", "id": 1, "userId": 2, "done": true, "version": 50}""");
+    say: 201, id 5, not done, version 0
+    hint: The parameter must be a TaskInput, never the entity.
+    has:
+    - 201 Created
+    - '"id":5'
+    - '"done":false'
+    - '"version":0'
+  - label: two changes, from the same version
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.Put("/api/tasks/2", """{"title": "Call Mr. Smith", "priority": "High", "version": 0}"""); Server.Put("/api/tasks/2", """{"title": "Call nobody", "priority": "Low", "version": 0}""");
+    say: 200 with version 1, then 409 Conflict
+    hint: UpdateAsync gives SaveResult.Conflict. Answer with Problem(…).
+    has:
+    - 200 OK, {"id":2,"title":"Call Mr. Smith"
+    - '"version":1'
+    - 409 Conflict
+    - '"status":409'
+  - label: done, twice deleted
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.Post("/api/tasks/1/done"); Server.Delete("/api/tasks/1"); Server.Delete("/api/tasks/1");
+    say: 204, 204, and then 404
+    hint: 'A finished DELETE has nothing to send back: NoContent().'
+    has:
+    - POST /api/tasks/1/done -> 204 No Content
+    - DELETE /api/tasks/1 -> 204 No Content
+    - DELETE /api/tasks/1 -> 404 Not Found
+  - label: Ben, and Ana’s task 2
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.SignIn(2, "Ben"); Server.Delete("/api/tasks/2"); Server.Put("/api/tasks/2", """{"title": "Hacked"}"""); Server.Post("/api/tasks/2/done"); Server.Delete("/api/tasks/4");
+    say: 404 three times, and 204 for his own task
+    hint: The repository finds only his own tasks. Pass its answer on.
+    has:
+    - DELETE /api/tasks/2 -> 404
+    - PUT /api/tasks/2 -> 404
+    - POST /api/tasks/2/done -> 404
+    - DELETE /api/tasks/4 -> 204
+cafe-api:
+  chapter: 26
+  title: The café menu, as a minimal API
+  task: 'No controllers this time: each endpoint is one `Map…` call with a lambda. Finish the four endpoints. The rules for a new item are already in Models.cs, and `AddValidation()` checks them for you.'
+  start:
+    MenuApi.cs: |
+      using Microsoft.AspNetCore.Http.HttpResults;
+
+      public static class MenuApi
+      {
+          public static void MapMenu(this WebApplication app)
+          {
+              var menu = new List<MenuItem>
+              {
+                  new(1, "Espresso", 2.20m),
+                  new(2, "Cappuccino", 3.10m),
+                  new(3, "Croissant", 2.50m),
+              };
+
+              var group = app.MapGroup("/menu");   // every address below starts with /menu
+
+              // GET /menu: the whole menu. GET /menu?max=3: only the items up to this price.
+              group.MapGet("/", () => menu);
+
+              // GET /menu/2: 200 with the item, or 404.
+
+
+              // POST /menu: 201, the address of the new item, and the item.
+
+
+              // DELETE /menu/2: 204, or 404.
+          }
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddValidation();   // checks the rules in Models.cs
+      var app = builder.Build();
+      app.MapMenu();
+      app.Run();
+
+      Server.Get("/menu?max=3");
+      Server.Get("/menu/2");
+      Server.Post("/menu", """{"name": "Flat white", "price": 3.40}""");
+      Server.Post("/menu", """{"name": "", "price": 99}""");
+      Server.Delete("/menu/1");
+    Models.cs: |
+      using System.ComponentModel.DataAnnotations;
+
+      // What the API sends.
+      public record MenuItem(int Id, string Name, decimal Price);
+
+      // What a client may send: only these two fields, with rules.
+      public record NewMenuItem(
+          [Required, StringLength(40, MinimumLength = 2)] string? Name,
+          [Range(0.5, 50)] decimal Price);
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`(decimal? max) => …`: a simple parameter that isn’t in the address is read from the query string. It’s null when it isn’t there.'
+  - '`group.MapGet("/{id:int}", Results<Ok<MenuItem>, NotFound> (int id) => { … });` says which two answers are possible. Return `TypedResults.Ok(item)` or `TypedResults.NotFound()`.'
+  - '`return TypedResults.Created($"/menu/{item.Id}", item);`'
+  - '`menu.RemoveAll(m => m.Id == id)` gives the number of removed items.'
+  model:
+    MenuApi.cs: |
+      using Microsoft.AspNetCore.Http.HttpResults;
+
+      public static class MenuApi
+      {
+          public static void MapMenu(this WebApplication app)
+          {
+              var menu = new List<MenuItem>
+              {
+                  new(1, "Espresso", 2.20m),
+                  new(2, "Cappuccino", 3.10m),
+                  new(3, "Croissant", 2.50m),
+              };
+
+              var group = app.MapGroup("/menu");   // every address below starts with /menu
+
+              // GET /menu: the whole menu. GET /menu?max=3: only the items up to this price.
+              group.MapGet("/", (decimal? max) =>
+                  max is null ? menu : menu.Where(m => m.Price <= max).ToList());
+
+              // GET /menu/2: 200 with the item, or 404.
+              group.MapGet("/{id:int}", Results<Ok<MenuItem>, NotFound> (int id) =>
+              {
+                  var item = menu.FirstOrDefault(m => m.Id == id);
+                  return item is null ? TypedResults.NotFound() : TypedResults.Ok(item);
+              });
+
+              // POST /menu: 201, the address of the new item, and the item.
+              group.MapPost("/", Created<MenuItem> (NewMenuItem input) =>
+              {
+                  var item = new MenuItem(menu.Max(m => m.Id) + 1, input.Name!, input.Price);
+                  menu.Add(item);
+                  return TypedResults.Created($"/menu/{item.Id}", item);
+              });
+
+              // DELETE /menu/2: 204, or 404.
+              group.MapDelete("/{id:int}", Results<NoContent, NotFound> (int id) =>
+                  menu.RemoveAll(m => m.Id == id) > 0 ? TypedResults.NoContent() : TypedResults.NotFound());
+          }
+      }
+  tests:
+  - label: GET /menu?max=3
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddValidation();   // checks the rules in Models.cs
+      var app = builder.Build();
+      app.MapMenu();
+      §
+      Server.Get("/menu?max=3");
+    say: Espresso and Croissant
+    hint: '`m.Price <= max`'
+    has:
+    - '"name":"Espresso"'
+    - '"name":"Croissant"'
+    not:
+    - Cappuccino
+  - label: GET /menu/2 and /menu/9
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddValidation();   // checks the rules in Models.cs
+      var app = builder.Build();
+      app.MapMenu();
+      §
+      Server.Get("/menu/2"); Server.Get("/menu/9");
+    say: the cappuccino, and 404
+    hint: 'Look for the item. No item: TypedResults.NotFound().'
+    has:
+    - GET /menu/2 -> 200 OK, {"id":2,"name":"Cappuccino"
+    - GET /menu/9 -> 404 Not Found
+  - label: a flat white
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddValidation();   // checks the rules in Models.cs
+      var app = builder.Build();
+      app.MapMenu();
+      §
+      Server.Post("/menu", """{"name": "Flat white", "price": 3.40}"""); Server.Get("/menu/" + "4");
+    say: 201 Created, its address, and it’s on the menu
+    hint: The new id is one more than the highest one.
+    has:
+    - '201 Created, Location: /menu/4'
+    - '"name":"Flat white"'
+    - GET /menu/4 -> 200 OK
+  - label: a name of nothing, for 99
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddValidation();   // checks the rules in Models.cs
+      var app = builder.Build();
+      app.MapMenu();
+      §
+      Server.Post("/menu", """{"name": "", "price": 99}"""); Server.Post("/menu", """{"name": "Tea", "price": 1.90}""");
+    say: 400 for both mistakes, then 201 for the tea
+    hint: The parameter must have the type NewMenuItem, because the rules are there.
+    has:
+    - 400 Bad Request
+    - '"Name":'
+    - '"Price":'
+    - 201 Created
+  - label: delete, twice
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddValidation();   // checks the rules in Models.cs
+      var app = builder.Build();
+      app.MapMenu();
+      §
+      Server.Delete("/menu/1"); Server.Delete("/menu/1"); Server.Get("/menu/1");
+    say: 204, then 404, and it’s gone
+    hint: '`TypedResults.NoContent()`'
+    has:
+    - DELETE /menu/1 -> 204 No Content
+    - DELETE /menu/1 -> 404 Not Found
+    - GET /menu/1 -> 404
+projects-api:
+  chapter: 26
+  title: An API for the projects
+  task: 'Write the whole controller yourself. `GET /api/projects` gives the user’s projects, with the number of tasks. `GET /api/projects/{id}` gives one project, with its tasks as DTOs. For somebody else’s project, the answer is 404. `IProjectRepository` already has the two methods: `GetSummariesAsync` and `FindWithTasksAsync`.'
+  start:
+    ProjectsApiController.cs: |+
+      using Microsoft.AspNetCore.Mvc;
+
+      public record TaskDto(int Id, string Title, string Priority, bool Done)
+      {
+          public static TaskDto From(TaskItem task) => new(task.Id, task.Title, task.Priority, task.Done);
+      }
+
+      // Write the record ProjectDto and the class ProjectsApiController here.
+
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      var app = builder.Build();
+      app.Run();
+
+      Server.SignIn(1, "Ana");
+      Server.Get("/api/projects");
+      Server.Get("/api/projects/1");
+      Server.Get("/api/projects/2");   // Ben's project
+    TaskFlow.cs: '@@TaskFlow26.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - Begin with `[ApiController]`, `[Route("api/projects")]`, and a class that inherits from `ControllerBase`. Its constructor asks for an `IProjectRepository`.
+  - 'The list can be sent directly: ProjectSummary has only fields that a client may see.'
+  - '`public record ProjectDto(int Id, string Name, string? Description, List<TaskDto> Tasks);`'
+  - '`project.Tasks.Select(TaskDto.From).ToList()` makes the DTOs of the tasks.'
+  model:
+    ProjectsApiController.cs: |+
+      using Microsoft.AspNetCore.Mvc;
+
+      public record TaskDto(int Id, string Title, string Priority, bool Done)
+      {
+          public static TaskDto From(TaskItem task) => new(task.Id, task.Title, task.Priority, task.Done);
+      }
+
+      public record ProjectDto(int Id, string Name, string? Description, List<TaskDto> Tasks);
+
+      [ApiController]
+      [Route("api/projects")]
+      public class ProjectsApiController : ControllerBase
+      {
+          private readonly IProjectRepository _projects;
+
+          public ProjectsApiController(IProjectRepository projects)
+          {
+              _projects = projects;
+          }
+
+          // GET /api/projects. ProjectSummary has only safe, chosen fields, so it can be sent.
+          [HttpGet]
+          public async Task<List<ProjectSummary>> GetAll()
+          {
+              return await _projects.GetSummariesAsync();
+          }
+
+          // GET /api/projects/1
+          [HttpGet("{id:int}")]
+          public async Task<ActionResult<ProjectDto>> GetById(int id)
+          {
+              var project = await _projects.FindWithTasksAsync(id);
+              if (project is null)
+              {
+                  return NotFound();
+              }
+              return new ProjectDto(project.Id, project.Name, project.Description,
+                                    project.Tasks.Select(TaskDto.From).ToList());
+          }
+      }
+
+  tests:
+  - label: GET /api/projects
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.Get("/api/projects");
+    say: 'Office move: 2 tasks, 1 open'
+    hint: Return the result of GetSummariesAsync.
+    has:
+    - 200 OK, [{"id":1,"name":"Office move","description":"To the new building","tasks":2,"open":1}]
+  - label: GET /api/projects/1
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.Get("/api/projects/1");
+    say: the project, with its two tasks
+    hint: A record with a `List<TaskDto> Tasks`.
+    has:
+    - 200 OK
+    - '"name":"Office move"'
+    - '"tasks":[{"id":2,"title":"Call supplier"'
+    - '"title":"Pack boxes"'
+  - label: nothing about the owner
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      string one = Server.Send("GET", "/api/projects/1", ""); Console.WriteLine($"{one[..3]}, {(one.Contains("userId", StringComparison.OrdinalIgnoreCase) ? "with userId" : "no userId")}");
+    rx: ^200, no userId$
+    say: 200, no userId
+    hint: Send DTOs, not the entities.
+  - label: Ben’s project 2, and project 99
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.Get("/api/projects/2"); Server.Get("/api/projects/99"); Server.Get("/api/projects/1");
+    say: 404 twice, and 200 for her own
+    hint: FindWithTasksAsync gives null for both.
+    has:
+    - /api/projects/2 -> 404 Not Found
+    - /api/projects/99 -> 404 Not Found
+    - /api/projects/1 -> 200
+  - label: Ben
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton(new Data());
+      builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+      builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+      builder.Build(); Server.SignIn(1, "Ana");
+      §
+      Server.SignIn(2, "Ben"); Server.Get("/api/projects"); Server.Get("/api/projects/1");
+    say: only Birthday, and 404 for project 1
+    hint: The repository knows who is asking.
+    has:
+    - '"name":"Birthday"'
+    - /api/projects/1 -> 404
+    not:
+    - Office move
+quick-delete:
+  chapter: 26
+  title: A Delete button on the Quick list
+  task: Every task gets a button **Delete**, also a finished one. A click sends `DELETE /api/tasks/{id}` with the token in the header `X-CSRF-TOKEN`, and then the list is drawn again. If the answer isn’t 204, `#quick-message` shows “Not deleted”, and the status code. The file server.js plays the server.
+  web: true
+  start:
+    quick.js: |
+      const list = document.getElementById("quick-list");
+      const message = document.getElementById("quick-message");
+      const token = document.querySelector("input[name='__RequestVerificationToken']").value;
+
+      // GET /api/tasks, then draw one <li> for each task.
+      async function loadTasks() {
+        const response = await fetch("/api/tasks");
+        const tasks = await response.json();
+        list.replaceChildren();
+        for (const task of tasks) {
+          const item = document.createElement("li");
+          const title = document.createElement("span");
+          title.textContent = task.title;   // textContent, never innerHTML: titles are text
+          if (task.done) title.className = "done";
+          item.append(title);
+          if (!task.done) {
+            const button = document.createElement("button");
+            button.textContent = "Done";
+            button.addEventListener("click", () => markDone(task.id));
+            item.append(button);
+          }
+          // Add a Delete button here, for every task.
+
+          list.append(item);
+        }
+      }
+
+      // POST /api/tasks/1/done: 204, nothing to read.
+      async function markDone(id) {
+        await fetch(`/api/tasks/${id}/done`, { method: "POST", headers: { "X-CSRF-TOKEN": token } });
+        await loadTasks();
+      }
+
+      // DELETE /api/tasks/1: 204 when deleted, 404 if it was already gone.
+      async function deleteTask(id) {
+
+      }
+
+      loadTasks();
+    index.html: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <title>Quick list</title>
+        <style>.done { text-decoration: line-through; } button { margin-left: 8px; }</style>
+        <script src="server.js"></script>
+        <script src="quick.js" defer></script>
+      </head>
+      <body>
+        <h1>Quick list</h1>
+        <input type="hidden" name="__RequestVerificationToken" value="secret-token-198">
+        <p id="quick-message" role="status"></p>
+        <ul id="quick-list"></ul>
+      </body>
+      </html>
+    server.js: |
+      // This plays the server: TaskFlow's API, with three tasks. You don't need to change it.
+      const TOKEN = "secret-token-198";
+      let tasks = [
+        { id: 1, title: "Write report", done: false },
+        { id: 2, title: "Plan team lunch", done: false },
+        { id: 4, title: "Call supplier", done: true },
+      ];
+      window.requests = [];   // every request that arrives
+      const answer = (status, body) => new Response(body === undefined ? null : JSON.stringify(body), { status });
+
+      window.fetch = async (address, options = {}) => {
+        const method = options.method ?? "GET";
+        const headers = new Headers(options.headers);
+        window.requests.push(`${method} ${address}`);
+        if (method === "GET" && address === "/api/tasks") return answer(200, tasks);
+        if (headers.get("X-CSRF-TOKEN") !== TOKEN) return answer(400, { title: "Bad Request", status: 400 });
+        const id = Number(address.split("/")[3]);
+        if (!tasks.some((t) => t.id === id)) return answer(404, { title: "Not Found", status: 404 });
+        if (method === "DELETE") tasks = tasks.filter((t) => t.id !== id);
+        else if (method === "POST" && address.endsWith("/done")) tasks.find((t) => t.id === id).done = true;
+        else return answer(405);
+        return answer(204);
+      };
+  hints:
+  - Copy the way the Done button is made, but outside the `if`, so that finished tasks get one too.
+  - '`await fetch(`/api/tasks/${id}`, { method: "DELETE", headers: { "X-CSRF-TOKEN": token } });`'
+  - '`response.status === 204` means deleted. After that, call `await loadTasks();`.'
+  model:
+    quick.js: |
+      const list = document.getElementById("quick-list");
+      const message = document.getElementById("quick-message");
+      const token = document.querySelector("input[name='__RequestVerificationToken']").value;
+
+      // GET /api/tasks, then draw one <li> for each task.
+      async function loadTasks() {
+        const response = await fetch("/api/tasks");
+        const tasks = await response.json();
+        list.replaceChildren();
+        for (const task of tasks) {
+          const item = document.createElement("li");
+          const title = document.createElement("span");
+          title.textContent = task.title;   // textContent, never innerHTML: titles are text
+          if (task.done) title.className = "done";
+          item.append(title);
+          if (!task.done) {
+            const button = document.createElement("button");
+            button.textContent = "Done";
+            button.addEventListener("click", () => markDone(task.id));
+            item.append(button);
+          }
+          // Add a Delete button here, for every task.
+          const remove = document.createElement("button");
+          remove.textContent = "Delete";
+          remove.addEventListener("click", () => deleteTask(task.id));
+          item.append(remove);
+
+          list.append(item);
+        }
+      }
+
+      // POST /api/tasks/1/done: 204, nothing to read.
+      async function markDone(id) {
+        await fetch(`/api/tasks/${id}/done`, { method: "POST", headers: { "X-CSRF-TOKEN": token } });
+        await loadTasks();
+      }
+
+      // DELETE /api/tasks/1: 204 when deleted, 404 if it was already gone.
+      async function deleteTask(id) {
+        const response = await fetch(`/api/tasks/${id}`, { method: "DELETE", headers: { "X-CSRF-TOKEN": token } });
+        message.textContent = response.status === 204 ? "" : `Not deleted (${response.status}).`;
+        await loadTasks();
+      }
+
+      loadTasks();
+  tests:
+  - label: the buttons
+    say: a Delete button for each of the 3 tasks
+    js: const D=()=>$$('#quick-list li').map(l=>[l,[...l.querySelectorAll('button')].find(b=>/delete/i.test(b.textContent))]);await wait(60);const n=D().filter(x=>x[1]).length;return [n===3, n+' of '+D().length]
+    hint: The finished task needs one too, so put it after the if.
+  - label: delete “Plan team lunch”
+    say: two tasks are left
+    js: const D=()=>$$('#quick-list li').map(l=>[l,[...l.querySelectorAll('button')].find(b=>/delete/i.test(b.textContent))]);await wait(60);const b=D()[1]&&D()[1][1];if(!b)return [false,'no button'];b.click();await wait(80);const t=$$('#quick-list li span').map(x=>x.textContent);return [t.join()==='Write report,Call supplier', t.join(', ')]
+    hint: Send the DELETE, and draw the list again with loadTasks().
+  - label: the requests
+    say: DELETE /api/tasks/2, then GET /api/tasks
+    js: const D=()=>$$('#quick-list li').map(l=>[l,[...l.querySelectorAll('button')].find(b=>/delete/i.test(b.textContent))]);await wait(60);const b=D()[1]&&D()[1][1];if(!b)return [false,'no button'];window.requests.length=0;b.click();await wait(80);const r=window.requests.join(', then ');return [r==='DELETE /api/tasks/2, then GET /api/tasks', r||'no request']
+    hint: The id belongs in the address. Then load the list from the server again.
+  - label: a task that is already gone
+    say: a message with 404
+    js: const D=()=>$$('#quick-list li').map(l=>[l,[...l.querySelectorAll('button')].find(b=>/delete/i.test(b.textContent))]);await wait(60);const b=D()[0]&&D()[0][1];if(!b)return [false,'no button'];await fetch('/api/tasks/1',{method:'DELETE',headers:{'X-CSRF-TOKEN':'secret-token-198'}});b.click();await wait(80);const m=$('#quick-message').textContent;return [/404/.test(m), m||'(no message)']
+    hint: Look at response.status. Everything but 204 needs a message.

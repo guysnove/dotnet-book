@@ -27,7 +27,7 @@ theme:
 
 hooks: [hooks.py]
 extra_css: [assets/css/book.css]
-extra_javascript: [assets/js/data.js, assets/js/lab.js, assets/js/sims.js, assets/js/book.js]
+extra_javascript: [assets/js/data.js, assets/js/lab.js, assets/js/sims.js, assets/js/book.js, assets/js/graph.js]
 
 markdown_extensions:
   - admonition
@@ -362,6 +362,7 @@ nav:
               - "What comes next": chapters/ch30/8-what-comes-next.md
               - "Practice": chapters/ch30/practice.md
               - "Quiz and summary": chapters/ch30/quiz.md
+  - Learning graph: learning-graph.md
   - TaskFlow: taskflow.md
   - Experiments: experiments.md
   - Words: glossary.md

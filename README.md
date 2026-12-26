@@ -31,6 +31,7 @@ After that, every change to the `main` branch publishes the book again.
 - **A quiz question:** open `data/quizzes.yml`.
 - **An exercise that checks itself:** open `data/exercises.yml`.
 - **A question inside a lesson:** open `data/questions.yml`.
+- **An idea on the learning graph:** open `data/learning-graph.txt`.
 
 ## See the book on your own computer
 
@@ -42,6 +43,10 @@ mkdocs serve
 ```
 
 Then open http://127.0.0.1:8000/dotnet-book/ in your browser.
+
+## Learning graph: thanks to Dan McCreary
+
+The [learning graph](https://guysnove.github.io/dotnet-book/learning-graph/) uses the method, the file format and the Concept Impact Score of Dan McCreary: [Building Intelligent Textbooks With AI](https://github.com/dmccreary/intelligent-textbooks) and [Agent Skills for Intelligent Textbooks](https://github.com/dmccreary/ibook-skills). His work has the licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). `data/learning-graph.txt`, `docs/learning-graph.md`, `docs/assets/js/graph.js` and the graph files made from them have the same licence.
 
 ## Tools used
 

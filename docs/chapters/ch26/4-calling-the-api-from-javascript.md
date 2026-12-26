@@ -7,7 +7,9 @@ lesson: 4
 
 ### A page that uses the API
 
-{{picture 26-074-0 | A page that uses the API. The Quick list: add and finish tasks without reloading the page. The browser downloads the page once. After that, JavaScript calls /api/tasks and redraws the list.}}
+> **The Quick list: add and finish tasks without reloading the page.**
+>
+> The browser downloads the page once. After that, JavaScript calls /api/tasks and redraws the list.
 
 Curl is great for testing. But the most common client of an API is JavaScript, running in a page. So TaskFlow gets a new page, the Quick list, at `/tasks/quick`. You can add a task, and mark tasks done, and the page never reloads. Here’s the idea. The browser downloads the page once, with an empty list. Then JavaScript asks the API for the tasks, and draws them. When you add one, JavaScript posts it to the API, and draws the list again. This is how many modern web apps work, and how a phone app would use the same API.
 
@@ -33,21 +35,11 @@ Now `quick.js`, in `wwwroot/js`. Three constants: the list, the message paragrap
 
 Then empty the list, and for each task, create a list item. The title goes into a span, with `textContent`. Not `innerHTML`. Text content treats the title as plain text. If someone named a task with HTML or a script tag in it, it would show as text, and never run. That’s the JavaScript version of what Razor does automatically, which you learned in [Chapter 17](../ch17/3-views-and-razor.md).
 
-### CHECKPOINT - PAUSE AND THINK
-
-{{picture 26-078-0 | Question: A task is titled <img src=x onerror=alert(1)>. What does quick.js show? A) A broken image, and an alert box. B) The text <img src=x onerror=alert(1)>, exactly as typed. C) Nothing: the task is skipped. D) An error in the console.}}
-
 Notice `task.Title`, and `task.Done`: the JSON names, with small letters. Done tasks get crossed out. Open tasks get a Done button, which calls `markDone` with the task’s id.
 
-{{picture 26-079-0 | Question: A task is titled <img src=x onerror=alert(1)>. What does quick.js show? A) A broken image, and an alert box. B) The text <img src=x onerror=alert(1)>, exactly as typed. C) Nothing: the task is skipped. D) An error in the console. Note: textContent never interprets HTML. innerHTML would have run the attacker's code.}}
+### Quick check
 
-A checkpoint. Someone creates a task whose title is an HTML image tag, with an on error attribute that runs JavaScript. What does the Quick list show?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-B. The text, exactly as typed. `textContent` never treats text as HTML. With `innerHTML`, the browser would create the image, fail to load it, and run the attacker’s code. That’s cross-site scripting, which you’ll study properly in the next chapter.
-
-</details>
+{{ask ch26-q41}}
 
 ### quick.js: POST with fetch
 
@@ -61,43 +53,61 @@ Then redraw. And the form. When it’s submitted, `event.preventDefault` stops t
 
 ### The Quick list: drawn by JavaScript
 
-{{picture 26-081-0 | The Quick list: drawn by JavaScript. Screenshot. Chromium Ana opens /tasks/quick; Home My Projects Accounts About due in the next 2 tasks task days; io IS; Ana; TaskFlow (dev); Quick list; This page never reloads: JavaScript talks to /api/tasks and redraws the list. New task title Add; Write report Done Call supplier Done; Renew licence Done; Plan team lunch Done; Back to my tasks; 2026 - TaskFlow - Privacy - Chapter 26}}
+{{picture 26-081-0 | Screenshot. Ana opens /tasks/quick: the Quick list. A box “New task title” with the button Add, and four tasks, each with a button Done.}}
 
 Here it is, running, signed in as Ana. The four sample tasks, each with a Done button. The page arrived with an empty list. Everything you see in the list was drawn by `quick.js`, from the JSON.
 
 ### The Tasks page and the Quick list
 
-{{picture 26-082-0 | The Tasks page and the Quick list. /tasks (Chapters 17-25) /tasks/quick (this chapter); server-rendered JavaScript + API; the server builds the HTML the server sends JSON; each click: a new page each click: a small request; works without JavaScript needs JavaScript; simple to build and test more code, smoother feel; Both are valid. Many sites mix them: pages first, JavaScript where it really helps.}}
+| What to compare | /tasks (Chapters 17–25) | /tasks/quick (this chapter) |
+| --- | --- | --- |
+| Who builds the HTML | the server | JavaScript; the server sends JSON |
+| Each click | a new page | a small request |
+| Without JavaScript | it works | it doesn’t |
+| In practice | simple to build and test | more code, smoother feel |
+
+Both are valid. Many sites mix them: pages first, JavaScript where it really helps.
 
 Now TaskFlow has two ways of showing tasks. Let’s compare them honestly. The tasks page, which you’ve built since Chapter 17 is server-rendered: the server builds the HTML, and each click loads a new page. It works even with JavaScript turned off, and it’s simple to build and test. The Quick list uses JavaScript and the API: the server sends JSON, and each click is a small request. It feels smoother, but it needs JavaScript, and it’s more code: drawing the list, showing errors, keeping things in sync. Neither is better in general. Many good sites start with server-rendered pages, and add JavaScript where it really helps, like a quick add box. Frameworks like React, or Microsoft’s Blazor, take the JavaScript side much further.
 
 ### Adding a task
 
-{{picture 26-083-0 | Adding a task. Screenshot. Chromium - after typing "Book meeting room" and clicking Add; Home My Projects Accounts About 1overdue due in the next 2 Ana Sign tasks task days out; TaskFlow (dev); Quick list; This page never reloads: JavaScript talks to /api/tasks and redraws the list. New task title Add; Write report Call supplier Renew licence Plan team lunch; Book meeting room; Back to my tasks; - TaskFlow - Privacy - Chanter 26}}
+{{picture 26-083-0 | Screenshot. The Quick list after typing “Book meeting room” and clicking Add. The new task is at the end of the list, and the page didn’t reload.}}
 
 I typed book meeting room, and clicked Add. The new task appears at the end of the list, and the box is empty again. The address didn’t change, and the page didn’t reload.
 
 ### A title that’s too short
 
-{{picture 26-084-0 | A title that’s too short. Home My Projects Accounts About 1overdue in the next 2 Ana Sig tasks task days out; TaskFlow (dev); Quick list; This page never reloads: JavaScript talks to /api/tasks and redraws the list. ab Add A title needs 3 to 80 characters. Write report Call supplier Renew licence; Plan team lunch; Book meeting room; Back to my tasks}}
+{{picture 26-084-0 | Screenshot. The Quick list after typing “ab” and clicking Add. Red text says “A title needs 3 to 80 characters.” The list is unchanged.}}
 
 Then a title that’s too short: ab. The API answered 400, and the page shows the message from the `ProblemDetails`: A title needs 3 to 80 characters. The rule lives in one place, Task Input, and both the form page and the Quick list show it.
 
 ### Done
 
-{{picture 26-085-0 | Done. Screenshot. Chromium - after clicking Done next to "Call supplier"; Home My Projects Accounts About in the next 2 Ana Sign tasks task days out; TaskFlow (dev); Quick list; This page never reloads: JavaScript talks to /api/tasks and redraws the list. ab Ad; A title needs 3 to 80 characters. Write report Done; Renew licence Done; Plan team lunch Done; Book meeting room Done; Back to my tasks}}
+{{picture 26-085-0 | Screenshot. The Quick list after clicking Done next to “Call supplier”: it’s crossed out, at the end of the list. The old text “ab” and the red message are still there.}}
 
 And Done, next to call supplier. It’s crossed out now, and without a button. It moved to the end, because the repository sorts open tasks first. Three details worth noticing. The old error message, and the ab in the box, are still there; clearing them after a successful action would be a small improvement. The Renew licence button looks filled only because the mouse pointer ended up over it. And the summary at the top still says one due in the next two days: that was drawn by the server, when the page loaded, and JavaScript doesn’t update it. On a page like this, the parts drawn by the server and the parts drawn by JavaScript can disagree, until the next reload.
 
 ### What the page really sent
 
-{{picture 26-086-0 | What the page really sent. Text in a terminal window. The text of the lesson describes it.}}
+```text
+# Add "Book meeting room", Add "ab", Done on "Call supplier"
+POST  /api/tasks             X-CSRF-TOKEN ✓  → 201
+      body: {"title":"Book meeting room","priority":"Medium"}
+GET   /api/tasks                             → 200
+POST  /api/tasks             X-CSRF-TOKEN ✓  → 400
+      body: {"title":"ab","priority":"Medium"}
+POST  /api/tasks/4/done      X-CSRF-TOKEN ✓  → 204
+GET   /api/tasks                             → 200
+```
 
 And here’s what the page really sent, recorded while I clicked. In your own browser, you can see the same thing in the developer tools, on the Network tab: press F 12. Adding: a POST, with the token, and the JSON body. 201. Then a GET of the list, 200. The failed add: POST, 400 and no GET, because nothing changed. And Done: a POST to `/api/tasks/4/done`, with the token. 204. Then the list again. Every click is a small request, and a small JSON answer, instead of a whole page.
 
 ### Same site, and other sites
 
-{{picture 26-087-0 | Same site, and other sites. fetch("/api/tasks") sends TaskFlow's cookie because the page and the API share an origin. A page on another origin calling TaskFlow's API would need CORS: the server's permission, given in headers.}}
+> **`fetch("/api/tasks")` sends TaskFlow’s cookie because the page and the API share an origin.**
+>
+> A page on another origin calling TaskFlow’s API would need CORS: the server’s permission, given in headers.
 
 One more idea about JavaScript and APIs. An origin is the combination of the scheme, the host, and the port: here, HTTP, localhost, 5135. The Quick list and the API share one origin. So fetch sends the cookie, and the page can read the answers. If a page on a different origin, say a separate front-end app on another port, called TaskFlow’s API, the browser would block it from reading the answers, unless TaskFlow says it’s allowed, with special headers.
 

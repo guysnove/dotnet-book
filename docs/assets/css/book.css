@@ -133,3 +133,23 @@ select,input,.md-typeset code,.md-typeset pre,.mono,.con,.vars,.ed,.ed pre,.ed t
 }
 .result .sql td:nth-child(2) { font-family: var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .result .sql td div + div { border-top: 1px solid var(--line, #d5cdea); margin-top: .25em; padding-top: .25em; }
+
+/* the learning graph */
+#graph .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#graph i{display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-right:.4rem;flex:none}
+#graph .pick{max-width:37rem;position:relative}#graph .pick label{display:block;font-family:var(--head);font-weight:600;margin-bottom:.25rem}
+#graph .pick input{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:.55rem .7rem;color:var(--ink);background:var(--page);border:2px solid var(--violet);border-radius:0}
+#graph .found{position:absolute;z-index:3;left:0;right:0;margin:0;padding:.3rem;list-style:none;background:var(--page);border:2px solid var(--violet);border-top:0}#graph .found li{margin:.15rem 0;font-size:.74rem;color:var(--soft)}
+#graph .chip{font-family:var(--head);font-weight:600;font-size:.76rem;line-height:1.25;text-align:left;color:var(--ink);background:var(--sheet);border:1px solid var(--line);padding:.35rem .6rem;cursor:pointer;margin:.12rem 0}#graph .chip:hover{border-color:var(--violet)}
+#graph .tick{color:var(--good)}#graph .tries{font-size:.8rem;color:var(--soft)}
+#graph .idea:empty{display:none}#graph .idea{margin:1.4rem 0;padding:1rem 1.2rem;border:2px solid var(--violet)}
+#graph .around{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:1.4rem;align-items:center}#graph .around ul,#graph .legend ul{list-style:none;margin:0;padding:0}#graph .around li{margin:0}#graph .around h4{margin:0 0 .4rem;font-size:.8rem}#graph .now{text-align:center;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:.6rem 1rem}#graph .now h3{margin:0;font-size:1.25rem}
+#graph .steps{margin-top:1rem;background:none;border:0;box-shadow:none;padding:0;font-size:inherit}#graph .steps summary,#graph .legend summary{padding:.4rem .6rem .4rem 2rem;background:none;cursor:pointer;font-family:var(--head)}#graph .steps summary::before,#graph .legend summary::before{left:.6rem;top:.55rem}#graph .steps li{margin-bottom:.5rem}#graph .steps li.done>a::after{content:" ✓";color:var(--good)}
+#graph .legend{border:1px solid var(--line);box-shadow:none;font-size:.76rem}#graph .legend ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));padding:.4rem}#graph .legend li{margin:0}#graph .legend label{display:flex;align-items:center;gap:.25rem;cursor:pointer;padding:.2rem 0}
+#graph .map{overflow-x:auto;border:1px solid var(--line);background:var(--sheet)}#graph .cols{position:relative;display:flex;gap:2.4rem;width:max-content;padding:1rem 1.4rem 1.4rem}#graph .cols svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#graph section{width:8.6rem;flex:none}#graph section h3{margin:0 0 .6rem;font-size:.72rem;line-height:1.25;min-height:3.6em;font-weight:600}#graph section h3 b{display:block;font-size:1.1rem;font-weight:800;color:var(--violet)}#graph section.here h3{box-shadow:0 3px 0 var(--sun)}
+#graph section ul{list-style:none;margin:0;padding:0}#graph section li{margin:0 0 .35rem}
+#graph section a{position:relative;display:block;font-family:var(--head);font-weight:600;font-size:.68rem;line-height:1.25;color:var(--ink);background:var(--page);border:1px solid var(--line);padding:.32rem .45rem}#graph section a:hover{border-color:var(--violet)}
+#graph .some a{opacity:.5}#graph .some a.before,#graph .some a.after,#graph .some a.this{opacity:1}#graph .some a.before{border-color:var(--violet)}#graph .some a.after{border-color:var(--sun)}#graph .some a.this{background:var(--violet);color:var(--page);border-color:var(--violet)}
+#graph path{fill:none;stroke:var(--violet)}#graph path.far{stroke-width:1;opacity:.35}#graph path.in{stroke-width:2.5}#graph path.out{stroke:var(--sun);stroke-width:2.5}
+@media (max-width:44rem){#graph .around{grid-template-columns:1fr}#graph .now{border:solid var(--line);border-width:1px 0}}

@@ -23,6 +23,10 @@ Programs are stopped after 10 seconds. If a program shows the date or the time, 
 
 Some lessons show attacks, such as SQL injection. They are there so that you can protect your own apps. Try them only on programs that belong to you.
 
+## Thanks to Dan McCreary
+
+The [learning graph](learning-graph.md) follows the method and the file format of [Dan McCreary](https://github.com/dmccreary), from his work [Building Intelligent Textbooks With AI](https://dmccreary.github.io/intelligent-textbooks/) and his [Agent Skills for Intelligent Textbooks](https://github.com/dmccreary/ibook-skills). His books also gave ideas for this one. His work has the licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), and the learning graph of this book has the same licence.
+
 ## Your data
 
 Your progress and your quiz answers are saved only in your browser. The book has no accounts and no tracking of its own.

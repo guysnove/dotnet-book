@@ -93,7 +93,7 @@ def lessons(n, up):
     v = video(n); watch = f'<p><a class="btn alt" href="{esc(v, True)}">Watch the video lesson</a></p>' if v else ""
     grows = S["taskflow"].get(n)
     tf = f'<div class="grows"><h2 id="taskflow">TaskFlow after this chapter</h2><p>{esc(grows["now"])}</p><p><a href="{up}taskflow/#ch{n}">See how TaskFlow grows</a></p></div>' if grows else ""
-    return f'<h2 id="lessons">Lessons</h2><ol class="lessons" data-chapter="{n}">{rows}</ol><ul class="lessons more">{extra}</ul>{watch}{tf}'
+    return f'<h2 id="lessons">Lessons</h2><ol class="lessons" data-chapter="{n}">{rows}</ol><ul class="lessons more">{extra}</ul>{watch}<p><a href="{up}learning-graph/#ch-{n}">See the ideas of this chapter on the learning graph</a></p>{tf}'
 
 
 def quiz(n):
@@ -157,6 +157,48 @@ def glossary():
     return '<dl class="gloss">' + "".join(rows) + "</dl>"
 
 
+def learning_graph():
+    """The ideas of the book from data/learning-graph.txt, in the format of Dan McCreary's learning graphs."""
+    groups, nodes, group = {}, {}, ""
+    for l in (ROOT / "data/learning-graph.txt").read_text(encoding="utf-8").split("\n"):
+        if not l.strip() or l.startswith("#"): continue
+        if l.startswith("@"): group, name = [x.strip() for x in l[1:].split("|")]; groups[group] = name; continue
+        key, label, place, needs = [x.strip() for x in l.split("|")]; ch, le = map(int, place.split("/"))
+        if key in nodes or le > len(S["book"][ch]["lessons"]): raise ValueError(f"learning-graph.txt: look at the idea {key}")
+        for x in needs.split():
+            if x not in nodes: raise ValueError(f"learning-graph.txt: {key} needs {x}, but {x} is not in a line above it")
+        nodes[key] = {"id": len(nodes) + 1, "key": key, "label": label, "group": group, "chapter": ch, "lesson": le, "needs": needs.split(), "cis": 1}
+    # The Concept Impact Score (Dan McCreary): 1, plus the scores of all ideas that need this one directly.
+    for v in reversed(nodes.values()):
+        for x in v["needs"]: nodes[x]["cis"] += v["cis"]
+    return groups, nodes
+
+
+COLORS = ["SteelBlue", "Teal", "DimGray", "MediumPurple", "DarkOrchid", "Indigo", "Coral", "HotPink", "Gold", "DodgerBlue", "LimeGreen", "DarkGoldenrod", "OliveDrab", "Crimson", "Tomato"]
+
+
+def graph_files(site):
+    groups, nodes = learning_graph(); d = site / "learning-graph"; d.mkdir(parents=True, exist_ok=True); num = lambda k: nodes[k]["id"]
+    (d / "learning-graph.json").write_text(json.dumps({
+        "metadata": {"title": "C# and ASP.NET Core: From Zero to a Real Web App", "description": "The ideas of a free interactive book, and what to learn before each one.", "creator": "Guysnove", "version": "1.0", "format": "Learning Graph JSON v1.0",
+                     "schema": "https://raw.githubusercontent.com/dmccreary/learning-graphs/refs/heads/main/src/schema/learning-graph-schema.json", "license": "CC BY-NC-SA 4.0 DEED"},
+        "groups": {g: {"classifierName": n, "color": COLORS[i]} for i, (g, n) in enumerate(groups.items())},
+        "nodes": [{k: v[k] for k in ("id", "label", "group", "cis", "chapter", "lesson")} for v in nodes.values()],
+        "edges": [{"from": v["id"], "to": num(x)} for v in nodes.values() for x in v["needs"]]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    rows = [f'{v["id"]},"{v["label"]}",{"|".join(str(num(x)) for x in v["needs"])},{v["group"]}' for v in nodes.values()]
+    (d / "learning-graph.csv").write_text("ConceptID,ConceptLabel,Dependencies,TaxonomyID\n" + "\n".join(rows) + "\n", encoding="utf-8")
+
+
+def graph(up):
+    """All ideas, one column for each chapter. graph.js adds the search, the lines and the steps."""
+    groups, nodes = learning_graph(); color = dict(zip(groups, COLORS)); out = []
+    for ch, b in sorted(S["book"].items()):
+        lis = "".join(f'<li><a href="{up}chapters/ch{ch:02d}/{b["lessons"][v["lesson"] - 1][0][:-3]}/" data-id="{v["id"]}" data-group="{v["group"]}" data-lesson="{v["lesson"]}" data-needs="{" ".join(str(nodes[x]["id"]) for x in v["needs"])}" data-cis="{v["cis"]}"><i style="background:{color[v["group"]]}"></i>{esc(v["label"])}</a></li>' for v in sorted((v for v in nodes.values() if v["chapter"] == ch), key=lambda v: (v["lesson"], v["id"])))
+        out.append(f'<section id="ch-{ch}" data-ch="{ch}"><h3><b>{ch}</b> {esc(b["title"])}</h3><ul>{lis}</ul></section>')
+    legend = "".join(f'<li><label><input type="checkbox" checked value="{g}"><i style="background:{color[g]}"></i>{esc(n)} <span>({sum(v["group"] == g for v in nodes.values())})</span></label></li>' for g, n in groups.items())
+    return f'<div id="graph" data-count="{len(nodes)}"><div class="pick"></div><div class="idea" aria-live="polite"></div><h2 id="all">All {len(nodes)} ideas</h2><p>Each column is a chapter. Select an idea to see what it needs, and what needs it.</p><details class="legend"><summary>Colours: choose the subjects to show</summary><ul>{legend}</ul></details><div class="map" tabindex="0" role="region" aria-label="All ideas, one column for each chapter"><div class="cols">{"".join(out)}</div></div></div>'
+
+
 def on_pre_build(config):
     book = json.loads((ROOT / "data/book.json").read_text(encoding="utf-8"))
     S.update(book={int(k): v for k, v in book.items()}, pictures=json.loads((ROOT / "data/pictures.json").read_text()), runs=set(load("programs.yml")), outputs=json.loads((ROOT / "data/outputs.json").read_text(encoding="utf-8")),
@@ -166,7 +208,7 @@ def on_pre_build(config):
     if not out.exists() or out.read_text(encoding="utf-8") != js: out.write_text(js, encoding="utf-8")
 
 
-MARK = re.compile(r"^\{\{(code|output|picture|lessons|quiz|ask|exercise|sim|sqlbox|contents|taskflow|glossary)(?: (.*?))?\}\}$", re.M)
+MARK = re.compile(r"^\{\{(code|output|picture|lessons|quiz|ask|exercise|sim|sqlbox|contents|taskflow|glossary|graph)(?: (.*?))?\}\}$", re.M)
 
 
 def tidy(md, n):
@@ -191,7 +233,7 @@ def on_page_markdown(md, page, config, files):
         kind, arg = m[1], m[2] or ""
         h = {"code": lambda: code(arg), "output": lambda: output(arg), "picture": lambda: picture(arg, up), "lessons": lambda: lessons(n, up), "quiz": lambda: quiz(n), "ask": lambda: ask(arg), "exercise": lambda: exercise(arg),
              "sim": lambda: f'<section class="sim" data-sim="{arg}"><noscript>This part needs JavaScript.</noscript></section>', "sqlbox": lambda: '<section class="sqlbox"><noscript>This part needs JavaScript.</noscript></section>',
-             "contents": lambda: contents(up), "taskflow": taskflow, "glossary": glossary}[kind]()
+             "contents": lambda: contents(up), "taskflow": taskflow, "glossary": glossary, "graph": lambda: graph(up)}[kind]()
         page.slots.append(h)
         return f'\n<div class="slot-{len(page.slots) - 1}"></div>\n'
     return MARK.sub(one, tidy(md, n))
@@ -207,7 +249,7 @@ def on_page_content(out, page, config, files):
 
 def on_post_build(config):
     """Write the programs that the labs load, and copy the web pages of chapters 11 to 15."""
-    site = Path(config["site_dir"])
+    site = Path(config["site_dir"]); graph_files(site)
     for r in S["runs"] | {x["solution"] for x in S["exercises"].values() if "solution" in x}:
         d = CODE / r; fs = sorted(d.rglob("*.cs"), key=lambda f: (f.name != "Program.cs", str(f)))
         out = site / "run" / f"{r}.json"; out.parent.mkdir(parents=True, exist_ok=True)

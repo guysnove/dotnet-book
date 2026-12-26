@@ -32,6 +32,7 @@ for (int cup = 1; cup <= 3; cup++)
 - **Step through a program.** You see which line runs next, and how each variable changes.
 - **Change the web pages** in chapters 11 to 15, and see the result at once.
 - **Try each exercise first.** The answers stay closed until you open them.
+- **Choose your own path.** The [learning graph](learning-graph.md) shows what to learn before each idea.
 - **Take the quiz** at the end of each chapter. [Your review](review.md) then shows which questions to repeat.
 
 From chapter 16 on, you build web servers. Those programs need a real computer, so you run them on your own. The lessons show the real results.

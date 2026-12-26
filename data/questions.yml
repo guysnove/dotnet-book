@@ -514,3 +514,337 @@ ch24-version:
 ch24-review:
   - {question: "The generated Edit uses `_context.Update(menuItem)`. Only the price changed. What does the UPDATE write?", options: ["Only the price", "Every column"], right: 1, why: "EF Core never saw the old values, so it writes all of them, also over somebody else’s change."}
   - {question: "Two tabs show the same delete page. Both click Delete. What does the generated code answer the second time?", options: ["404", "A redirect, as if it had worked", "An exception"], right: 1, why: "It skips the missing item silently. A 404 is more honest."}
+
+ch25-q11:
+- question: A leaked table has SHA-256 hashes of passwords. Why is that almost as bad as plain passwords?
+  options:
+  - The hashes contain the email
+  - It isn’t bad
+  - SHA-256 can be decrypted
+  - Common passwords can be looked up in a table made in advance
+  right: 3
+  why: 'Hashes can’t be decrypted, but they don’t need to be: common passwords are hashed in advance, and looked up. Our five-word table found two of the three. Attackers’ tables have millions.'
+ch25-q12:
+- question: The salt is stored openly inside the hash string. Is that a problem?
+  options:
+  - Only on SQLite
+  - 'No: its job is to make each hash unique, not to be secret'
+  - 'Yes: it should be secret'
+  - Only for admins
+  right: 1
+  why: 'No. The salt isn’t a secret: its job is to make every hash unique, so precomputed tables are useless and every password must be attacked separately, slowly.'
+ch25-q21:
+- question: Why did the unique index on project names become `(UserId, Name)`?
+  options:
+  - Because SQLite requires two columns
+  - To make it faster
+  - So different users may each have a project with the same name
+  - To allow duplicates for one user
+  right: 2
+  why: So that different users may each have their own Office move, while one user still can’t have two projects with the same name.
+ch25-q22:
+- question: Why does `CheckAsync` hash the typed password even when no user has that email?
+  options:
+  - To create the account
+  - To log it
+  - So both answers take about the same time
+  - By mistake
+  right: 2
+  why: So that both answers take about the same time. Otherwise, an attacker could tell from the speed of the reply whether an email has an account, even though the message is identical.
+ch25-q31:
+- question: With the fallback policy, a new controller is added and its author forgets any attribute. Who can use it?
+  options:
+  - Everyone
+  - Only signed-in users
+  - Only admins
+  - Nobody
+  right: 1
+  why: Only signed-in users. Forgetting an attribute now makes a page too private, which is noticed immediately, instead of too public.
+ch25-q32:
+- question: What would happen if `UseAuthorization` came before `UseAuthentication`?
+  options:
+  - Everyone is an admin
+  - Nothing changes
+  - 'Every visitor looks signed out to authorization: private pages always redirect'
+  - The app won't start
+  right: 2
+  why: Authorization would check before the cookie had been read, so every request would look signed out, and every private page would send you to the sign-in page, forever. Order matters in the pipeline.
+ch25-q33:
+- question: After adding the fallback policy, the sign-in page looked unstyled. What was the real cause?
+  options:
+  - Static files are endpoints, and the policy required sign-in for them too
+  - The browser blocked CSS
+  - The CSS file was deleted
+  - Bootstrap needs a cookie
+  right: 0
+  why: '`MapStaticAssets` turns files into endpoints, and the fallback policy applies to every endpoint without an attribute, including style sheets. The browser was redirected to the sign-in page when it asked for the CSS.'
+ch25-q34:
+- question: Why is the user's id read from the cookie's NameIdentifier claim, never from a form field?
+  options:
+  - EF Core requires it
+  - Forms are slower
+  - Claims are shorter
+  - Form fields can be changed by the visitor; the cookie can’t
+  right: 3
+  why: The visitor can change any form field, but not the encrypted cookie. An id in a form would let anyone act as anyone.
+ch25-q35:
+- question: Which of these return addresses does `Url.IsLocalUrl` accept?
+  options:
+  - '`/projects`'
+  - '`//evil.example.com/login`'
+  - '`https://evil.example.com/login`'
+  - All of them
+  right: 0
+  why: 'Only `/projects`, a path on this site. The second one, starting with two slashes, is a trick: browsers treat it as another site, with the same protocol. `IsLocalUrl` rejects it too. So use it, and don’t check for a starting `/` yourself.'
+ch25-q41:
+- question: The cookie is HttpOnly. What does that prevent?
+  options:
+  - Sending it over HTTP
+  - Other sites linking to TaskFlow
+  - JavaScript on the page reading it
+  - The server reading it
+  right: 2
+  why: 'JavaScript on the page reading it, so a malicious script can’t steal it. Despite the name, it isn’t about HTTP versus HTTPS: that’s the Secure flag.'
+ch25-q42:
+- question: Remember me was left unticked. What kind of cookie did TaskFlow create?
+  options:
+  - No cookie
+  - A persistent cookie, 14 days
+  - A session cookie (no expiry date)
+  - Two cookies
+  right: 2
+  why: 'A session cookie, with no expiry date, which the browser deletes when it closes. The real capture showed expires: when the browser closes.'
+ch25-q51:
+- question: On the public home page, some code calls `_user.Id`. What happens?
+  options:
+  - It signs the visitor in
+  - It returns 0
+  - 'It throws: “No user is signed in.”'
+  - It returns null
+  right: 2
+  why: It throws an exception, on purpose. Returning zero would quietly query user zero’s tasks, and hide the bug. The overdue component was the first place this showed up, and it was fixed by checking `IsSignedIn` first.
+ch25-q52:
+- question: Why can't `UpdateAsync` keep using `_db.Tasks.FindAsync(id)`?
+  options:
+  - '`FindAsync` only searches by key: it can''t also check the owner'
+  - '`FindAsync` is slow'
+  - '`FindAsync` doesn''t track'
+  - It can
+  right: 0
+  why: '`FindAsync` only searches by the primary key. There’s nowhere to add: and it belongs to this user. So it would find anyone’s task.'
+ch25-q53:
+- question: Ana's task 1 exists. For Ben, why is 404 better than 403 Forbidden?
+  options:
+  - Browsers hide 403
+  - 403 would confirm that task 1 exists
+  - 404 is faster
+  - There is no difference
+  right: 1
+  why: Forbidden would confirm that task one exists, and belongs to someone. Not found reveals nothing.
+ch25-q54:
+- question: Ben isn't signed in at all and opens `/admin/users`. Where does he go?
+  options:
+  - '404'
+  - '`/account/denied`'
+  - The admin page
+  - '`/account/signin?ReturnUrl=/admin/users`'
+  right: 3
+  why: To the sign-in page, with the return address. First, who are you; only after that, are you allowed. As Ben was signed in, he went to the denied page instead.
+ch25-q55:
+- question: Why does TaskFlow refuse even the correct password during a lockout?
+  options:
+  - It's a bug
+  - Otherwise the lockout wouldn't stop guessing
+  - To annoy users
+  - Because the hash changes
+  right: 1
+  why: 'Otherwise the lockout would mean nothing: an attacker would simply keep guessing, and the right guess would still get in.'
+ch25-q61:
+- question: In CaseIdor, Ben's own task list is empty and correct. Does that prove he can't see Ana's tasks?
+  options:
+  - 'Yes'
+  - Only if he's not an admin
+  - Only on SQLite
+  - 'No: the list uses `GetAllAsync`; details pages use `FindAsync`'
+  right: 3
+  why: No. The list uses one query; the details page uses another. A correct list proves only that the list’s query is correct. Let’s see the details page.
+ch25-q62:
+- question: Ben can read Ana's task in CaseIdor but not save it. Why?
+  options:
+  - SQLite refused
+  - The anti-forgery token failed
+  - '`UpdateAsync` starts from `MyTasks()`; only `FindAsync` forgot'
+  - Saving needs an admin
+  right: 2
+  why: '`UpdateAsync` starts from `MyTasks`, and only `FindAsync` had the bug. The protection was there in one method, and missing in another: exactly why checks shouldn’t depend on every method remembering.'
+ch25-q63:
+- question: Ana changes her name in the database. Where does the menu read her name from?
+  options:
+  - The database, on every page
+  - The Users table cache
+  - The browser's history
+  - The Name claim in her cookie
+  right: 3
+  why: The Name claim in her cookie, made when she signed in. That’s why it didn’t change.
+ch25-q64:
+- question: An admin removes Ben's Admin role in the database. When does Ben lose access to admin pages?
+  options:
+  - Never
+  - When his cookie is replaced (next sign-in, or expiry)
+  - After a server restart
+  - Immediately
+  right: 1
+  why: When their cookie is replaced, because the role is a claim copied into it at sign-in. For permissions that must change instantly, real systems re-check the database, like Identity’s security stamp.
+ch25-q71:
+- question: In Solution A, why does the code call `SignInWithCookieAsync` again after saving the name?
+  options:
+  - To log the change
+  - To replace the cookie, whose Name claim is a copy
+  - To check the password
+  - To clear TempData
+  right: 1
+  why: To replace the cookie. The name in the menu comes from the cookie’s Name claim, which is a copy. A new sign-in writes a new copy, with the new name.
+ch26-q11:
+- question: Which of these is valid JSON?
+  options:
+  - '`{title: ''Plan lunch''}`'
+  - '`{"title": "Plan lunch", done}`'
+  - '`<task title="Plan lunch" />`'
+  - '`{"title": "Plan lunch", "done": false}`'
+  right: 3
+  why: In JSON, names and text values need double quotes, not single quotes, and every name needs a value. The last one is XML, an older format that some APIs still use.
+ch26-q12:
+- question: A phone app loses its connection right after sending `POST /api/tasks`. Is it safe to just send it again?
+  options:
+  - No, POST can only be sent once per day
+  - 'Not necessarily: the first POST may have created the task already'
+  - Yes, the server ignores duplicates
+  - Yes, POST is idempotent
+  right: 1
+  why: Not necessarily. The first request may have reached the server, and created the task, before the connection dropped. Sending it again creates a second one. A careful app first reads the list, to check.
+ch26-q13:
+- question: Ben is signed in and sends `GET /api/tasks/2`, which is Ana’s task. What should he get?
+  options:
+  - 403 Forbidden
+  - 404 Not Found
+  - 200 with the task
+  - 401 Unauthorized
+  right: 1
+  why: 404. Not 401 because he is signed in. And 404 rather than 403 so the API doesn’t confirm that task two exists. You’ll see this answer for real in a few minutes.
+ch26-q21:
+- question: Which field should a task DTO for TaskFlow's API NOT include?
+  options:
+  - Due
+  - UserId
+  - Title
+  - Version
+  right: 1
+  why: '`UserId`. The client is the signed-in user; the server already knows who that is. Version stays, because a client must send it back when updating.'
+ch26-q22:
+- question: Why does TasksApiController inherit from ControllerBase rather than Controller?
+  options:
+  - Controller can't return JSON
+  - An API never returns views, and Controller only adds view support
+  - '`[ApiController]` requires it'
+  - ControllerBase is faster
+  right: 1
+  why: 'Controller is `ControllerBase`, plus support for views: the View method, `ViewData`, `TempData`. An API never returns views, so it doesn’t need them. Controller would also work; `ControllerBase` simply says clearly: no pages here.'
+ch26-q23:
+- question: What does `CreatedAtAction(nameof(GetById), new { id = task.Id }, dto)` produce?
+  options:
+  - 200 OK, and the DTO
+  - 302 to GetById
+  - 201 Created, a Location header for GetById's address, and the DTO
+  - 201 Created, with no body
+  right: 2
+  why: '201 Created; a Location header with `GetById`’s address for that id; and the DTO as the body. Not a redirect: the client decides whether to follow the Location.'
+ch26-q31:
+- question: Why does a GET `/api/tasks` NOT need the anti-forgery token?
+  options:
+  - The token only works with forms
+  - GET must never change data, so forging one changes nothing
+  - GET requests can't carry headers
+  - GET requests aren't signed in
+  right: 1
+  why: A GET must never change data, so a forged GET can’t do any harm. Another site also can’t read TaskFlow’s JSON answer, because browsers keep the answers of one site away from another site’s pages. That rule is called the same-origin policy.
+ch26-q32:
+- question: Where must `quick.js` put the anti-forgery token?
+  options:
+  - In the address, as ?token=
+  - In the `X-CSRF-TOKEN` header
+  - In the JSON body, as "token"
+  - 'Nowhere: the cookie is enough'
+  right: 1
+  why: In the X CSRF token header, because that’s the name `Program.cs` gave. In the body, ASP.NET Core wouldn’t look for it. And in the address, it could end up in logs and browser history.
+ch26-q33:
+- question: Ben DELETEs `/api/tasks/2` (Ana's task) with his own valid token. What happens, and why?
+  options:
+  - '204: the token is valid'
+  - '404: `DeleteAsync` only finds Ben''s own tasks'
+  - '409: the version changed'
+  - '401: he isn''t Ana'
+  right: 1
+  why: 404, which you saw for real. The token only proves that the request came from one of TaskFlow’s own pages. It says nothing about which tasks Ben may touch. Ownership is a separate check, done by the repository. Each protection answers one question.
+ch26-q41:
+- question: A task is titled `<img src=x onerror=alert(1)>`. What does `quick.js` show?
+  options:
+  - 'Nothing: the task is skipped'
+  - The text `<img src=x onerror=alert(1)>`, exactly as typed
+  - A broken image, and an alert box
+  - An error in the console
+  right: 1
+  why: The text, exactly as typed. `textContent` never treats text as HTML. With `innerHTML`, the browser would create the image, fail to load it, and run the attacker’s code. That’s cross-site scripting, which you’ll study properly in the next chapter.
+ch26-q51:
+- question: You delete `[ProducesResponseType(201)]` from Create. What changes when a client POSTs a valid task?
+  options:
+  - It gets 500
+  - 'Nothing: it still gets 201; only the OpenAPI document changes'
+  - It now gets 200
+  - The Location header disappears
+  right: 1
+  why: Nothing, for the client. `CreatedAtAction` still sends 201 with a Location. Only the OpenAPI document changes, and goes back to describing it wrongly. The attribute describes; the code decides.
+ch26-q52:
+- question: '`var group = app.MapGroup("/menu"); group.MapDelete("/{id:int}", …)`. Which address does it answer?'
+  options:
+  - '`GET /menu/{id}`'
+  - '`DELETE /group/{id}`'
+  - '`DELETE /menu/{id}`'
+  - '`DELETE /{id}`'
+  right: 2
+  why: Delete `/menu/id`. The group adds its prefix to every endpoint mapped on it, like Route on a controller class. Change the prefix in one place, and every endpoint follows.
+ch26-q53:
+- question: '`group.MapGet("/", (decimal? max) => …)`. Where does `max` come from in `GET /menu?max=3`?'
+  options:
+  - The JSON body
+  - The route
+  - The query string
+  - A header
+  right: 2
+  why: 'The query string. A simple parameter, like a number, that isn’t named in the route template, is read from the query string. That’s why max is nullable: without it, the whole menu comes back.'
+ch26-q54:
+- question: In a minimal API, which return type lets OpenAPI see both 200 and 404?
+  options:
+  - '`Task`'
+  - '`object`'
+  - '`IResult`'
+  - '`Results<Ok<MenuItem>, NotFound>`'
+  right: 3
+  why: '`Results<Ok<MenuItem>, NotFound>`. The possible answers are part of the type, so the compiler checks them, and OpenAPI can read them.'
+ch26-q61:
+- question: Which single change fixes BOTH the planted task and the orphan task?
+  options:
+  - Turn off JSON cycles detection
+  - Accept an input model, and set UserId from the signed-in user
+  - Add `[Required]` to UserId
+  - Use PUT instead of POST
+  right: 1
+  why: Accept an input model, without `UserId`, and set the owner on the server, from the signed-in user. That’s exactly what Task Input and Add Async do. Adding Required to `UserId` would only force the attacker to send one.
+ch26-q62:
+- question: Why can GetAll return `List<ProjectSummary>` directly, without a new DTO?
+  options:
+  - Lists are never serialized
+  - ProjectSummary already contains only safe, chosen fields
+  - '`[ApiController]` removes UserId automatically'
+  - ProjectSummary is an entity
+  right: 1
+  why: '`ProjectSummary` already contains only chosen, safe fields: id, name, description, and counts. It’s a DTO in everything but name. Writing another class with the same fields would add nothing. `ApiController` certainly doesn’t remove fields for you.'

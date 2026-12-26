@@ -4,8 +4,12 @@ chapter: 26
 
 # Practice for chapter 26
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does, and `Server.Post(…)`, `Server.Put(…)` and `Server.Delete(…)` send the others. Error answers are shorter than the real ones: they have no `type` and no `traceId`. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 All results quoted here were produced by the code in `code/` on Sunday 08 November 2026 with .NET SDK 10.0.114.
 
@@ -21,6 +25,14 @@ All results quoted here were produced by the code in `code/` on Sunday 08 Novemb
 3. Click the POST → Headers (find `X-CSRF-TOKEN`) and Payload (your JSON).
 4. Add "ab" → POST 400; Response shows the ProblemDetails with "A title needs 3 to 80 characters."
 
+## Build the API yourself
+
+Two steps from the lessons, before you use the real one.
+
+{{exercise task-dto}}
+
+{{exercise tasks-api}}
+
 ## Guided exercise 3 — a body for the minimal API's 404
 1. Run `code/MinimalApiLab`; `curl -i localhost:5461/menu/9` → 404, `Content-Length: 0`.
 2. In `Program.cs`, right after `var app = builder.Build();`, add `app.UseStatusCodePages();`.
@@ -33,13 +45,19 @@ Content-Type: application/problem+json
 ```
 4. Remove `public` from `NewMenuItem`, rebuild, POST `{"name":"","price":99}` → **201** (no validation!). Put `public` back and check you get 400 again.
 
+{{exercise cafe-api}}
+
 ## Independent exercise A — a projects API
 Add `GET /api/projects` (the signed-in user's projects with task counts) and `GET /api/projects/{id}` (the project and its tasks as `TaskDto`s). Other users' projects → 404. Hint: `IProjectRepository` already has `GetSummariesAsync` and `FindWithTasksAsync`.
+
+{{exercise projects-api}}
 
 ## Independent exercise B — a Delete button on the Quick list
 Add a Delete button to every line of the Quick list. It sends `DELETE /api/tasks/{id}` with the `X-CSRF-TOKEN` header, then redraws the list.
 
 Test both as Ana and as Ben (two accounts). Solutions: `code/Solutions/TaskFlowPractice`, and the answers at the end of this page.
+
+{{exercise quick-delete}}
 
 ## Challenges (no solutions provided)
 - Make every unknown `/api/…` address answer with a JSON 404 (hint: look up `MapFallback`).
@@ -168,8 +186,6 @@ GET /api/projects/99
 
 As Ben: `GET /api/projects` → 200 `[]`; `GET /api/projects/1` → 404 Not Found.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>B. Delete button (wwwroot/js/quick.js)</summary>
@@ -191,8 +207,6 @@ async function deleteTask(id) {
 }
 ```
 Tested: clicking Delete next to "Plan team lunch" sent: DELETE /api/tasks/2 -> 204, GET /api/tasks -> 200. Remaining list: Write report, Call supplier, Renew licence.
-
-
 
 </details>
 
@@ -217,8 +231,6 @@ Transfer-Encoding: chunked
 {"id":4,"name":"","price":99}
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Reference: every TaskFlow API answer captured for the chapter</summary>
@@ -242,8 +254,6 @@ Transfer-Encoding: chunked
 | `DELETE /api/tasks/2` (ben_delete2) | 404 Not Found |
 | `PUT /api/tasks/2` (ben_put2) | 404 Not Found |
 | `DELETE /api/tasks/2` (ben_with_ana_token) | 400 Bad Request |
-
-
 
 </details>
 
@@ -271,8 +281,6 @@ Database afterwards:
 | 6  | Surprise from Ana | 1    | 2      |
 +----+-------------------+------+--------+
 ```
-
-
 
 </details>
 
