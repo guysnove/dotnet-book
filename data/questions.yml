@@ -1305,3 +1305,550 @@ ch27-nosniff:
 ch28-factory:
   - {question: "Why does TaskFlowFactory override the connection string?", options: ["SQLite needs it", "To make tests faster", "So that tests never read or change your real taskflow.db", "WebApplicationFactory requires it"], right: 2, why: "Imagine a test that deletes tasks, run against your real data. Each factory gets its own temporary file, deleted afterwards."}
   - {question: "Why is the factory’s database file deleted in Dispose?", options: ["So that every run starts clean, and no test data is left behind", "Only to save disk space", "SQLite requires it", "To hide the tests"], right: 0, why: "Leftover files would pile up in the temporary folder. Worse, a later run could accidentally depend on them."}
+
+ch29-q11:
+- question: You forget to set `ASPNETCORE_ENVIRONMENT` on a server. Which environment does the app use?
+  options:
+  - Production
+  - Development
+  - Staging
+  - 'None: it refuses to start'
+  right: 0
+  why: 'Production. It’s the default when nothing is set, which is the safe choice: no detailed error pages for strangers. On your computer, the launch profile is what sets Development, as you discovered in Chapter 27.'
+ch29-q12:
+- question: Which option leaves you responsible for operating-system security updates?
+  options:
+  - Containers on a managed platform
+  - Platform as a service
+  - Your own Linux server (VPS)
+  - None of them
+  right: 2
+  why: Your own Linux server. With a platform as a service, or a managed container platform, the provider patches the operating system. With a server of your own, that’s your job, and forgetting it is a classic way to get hacked.
+ch29-q13:
+- question: A platform's health check calls `/health` and gets 307. What will the platform probably do?
+  options:
+  - Follow the redirect forever
+  - Nothing
+  - Fix the app
+  - Consider the app unhealthy, and restart or replace it
+  right: 3
+  why: Consider the app unhealthy, and restart it, or refuse to send it traffic. That’s what made the case study’s first problem so serious.
+ch29-q14:
+- question: Which of these do you need to copy to the server?
+  options:
+  - bin/ and obj/
+  - The .git folder
+  - Only the published folder
+  - The whole project with .cs files
+  right: 2
+  why: Only the published folder. No source code, no bin or obj, no Git history. For a framework-dependent app, the server also needs the ASP.NET Core runtime installed.
+ch29-q15:
+- question: Why does the published wwwroot contain site.css.br and site.css.gz?
+  options:
+  - They're backups
+  - For old browsers only
+  - Pre-compressed copies, sent to browsers that accept Brotli or gzip
+  - Leftovers from the build
+  right: 2
+  why: They’re compressed copies, made once when publishing, and sent to browsers that accept Brotli or gzip. Smaller downloads, without compressing on every request.
+ch29-q16:
+- question: The self-contained output is 127 MB, framework-dependent 53 MB. Where does the difference come from?
+  options:
+  - The .NET runtime itself, included in the self-contained output
+  - Bigger images
+  - Debug symbols
+  - Duplicate files
+  right: 0
+  why: 'The .NET and ASP.NET Core runtimes themselves, included in the self-contained output, so the server needs nothing installed. That’s the trade: bigger files, no installation.'
+ch29-q17:
+- question: Why couldn’t `libe_sqlite3.so` be packed inside the single file?
+  options:
+  - It's a native library the operating system must load from a real file
+  - It's too big
+  - It's a text file
+  - It's optional
+  right: 0
+  why: It’s a native library, machine code for Linux, which the operating system loads itself, from a real file on disk. Single-file publishing packs the .NET code, not native libraries, unless you ask it to extract them at run time.
+ch29-q18:
+- question: You publish with `-r linux-x64 --self-contained`, and copy the result to a Windows server. What happens?
+  options:
+  - 'It doesn''t run: it was built for Linux on x64'
+  - It converts itself
+  - It runs
+  - It downloads .NET
+  right: 0
+  why: It doesn’t run. Self-contained output contains a runtime for one operating system and processor. For Windows you’d publish with `-r win-x64`. Framework-dependent output doesn’t have this problem.
+ch29-q21:
+- question: Why does the chapter use `http://127.0.0.1:5000` instead of `http://0.0.0.0:5000`?
+  options:
+  - Only programs on the same machine (the proxy) can reach the app
+  - 0.0.0.0 doesn't work on Linux
+  - Kestrel requires it
+  - It's faster
+  right: 0
+  why: So only programs on the same machine, like the proxy, can reach the app. Nobody on the internet can bypass the proxy and its HTTPS. In a container, you’d use `0.0.0.0` instead, because the container’s network is already private.
+ch29-q22:
+- question: Why does the connection string point to a data folder outside the app's folder?
+  options:
+  - It's faster
+  - SQLite requires it
+  - So deploying a new version (replacing the app folder) never touches the data
+  - For HTTPS
+  right: 2
+  why: So deploying a new version, which replaces the app folder, never touches the data. Code is replaceable. Data isn’t.
+ch29-q23:
+- question: On the server, which command starts the framework-dependent TaskFlow?
+  options:
+  - '`dotnet run`'
+  - '`dotnet build`'
+  - '`dotnet TaskFlow.dll`'
+  - '`dotnet publish`'
+  right: 2
+  why: '`dotnet TaskFlow.dll`. The command `dotnet run` needs the project and builds it, which doesn’t belong on a production server. On Linux, `./TaskFlow`, the launcher, works too.'
+ch29-q24:
+- question: Why does appsettings.Production.json set `Microsoft.EntityFrameworkCore` to Warning?
+  options:
+  - To hide errors
+  - SQL is secret
+  - Logging every SQL command in production is noisy and costs time
+  - EF Core requires it
+  right: 2
+  why: 'Logging every SQL command is useful while developing, but in production it’s noise, and it costs time and storage. Warnings and errors still appear, like the migration warnings we read. You saw the difference: 473 lines, against 100.'
+ch29-q25:
+- question: '`ASPNETCORE_HTTPS_PORT` isn’t set, and the app listens only on HTTP. What does `UseHttpsRedirection` do?'
+  options:
+  - Switches to HTTPS itself
+  - Logs a warning and doesn't redirect
+  - Crashes
+  - Redirects to port 443
+  right: 1
+  why: It logs a warning, failed to determine the HTTPS port, and doesn’t redirect. Quiet, but visible in the log for anyone who reads it.
+ch29-q26:
+- question: Behind a proxy, without forwarded headers, what does TaskFlow see as the client's address?
+  options:
+  - The proxy's address
+  - The browser's address
+  - Nothing
+  - 0.0.0.0
+  right: 0
+  why: The proxy’s address, for every request, from every user. Keep that in mind; it explains one of the three problems you’re about to see.
+ch29-q31:
+- question: The thirty tests passed. Why didn't they catch the sample-data problem?
+  options:
+  - They run in Development, where samples are expected
+  - xUnit skips data
+  - The tests were wrong
+  - Sample data can't be tested
+  right: 0
+  why: The integration tests run in Development, where samples are expected. Nothing tested Production’s behaviour. A test that starts the factory with the Production environment, registers a user, and expects an empty list, would have caught it. That’s a good exercise.
+ch29-q32:
+- question: Without forwarded headers, how many sign-in rate-limit counters did TaskFlow have?
+  options:
+  - One per client address
+  - 'One: the proxy''s address'
+  - One per user
+  - None
+  right: 1
+  why: 'One: the proxy’s address. Every client shared it. The limit that protected individual users in Chapter 27 became a switch that any single client could flip for everyone.'
+ch29-q33:
+- question: The proxy's log shows client addresses .3 and .4. Why did TaskFlow treat them as one client?
+  options:
+  - TaskFlow only saw the proxy’s connection, 127.0.0.1, and ignored `X-Forwarded-For`
+  - The log was wrong
+  - curl hid them
+  - They were the same person
+  right: 0
+  why: TaskFlow only looked at its own connection, which came from the proxy, 127.0.0.1. The `X-Forwarded-For` header was there, but without the middleware, it was just text that nobody read.
+ch29-q34:
+- question: 'An attacker on the internet sends `X-Forwarded-For: 1.2.3.4` directly to your proxy. What does TaskFlow use as their address?'
+  options:
+  - Nothing
+  - 127.0.0.1
+  - The attacker’s real address, appended by the proxy and read from the right
+  - 1.2.3.4
+  right: 2
+  why: Their real address. A real proxy appends the address it actually saw, and the middleware reads from the right, believing only entries added by trusted proxies. The false 1.2.3.4, at the start of the list, is ignored.
+ch29-q35:
+- question: What would happen if `UseForwardedHeaders` were placed **after** `UseHttpsRedirection`?
+  options:
+  - Nothing different
+  - Only HSTS would break
+  - 'The redirection would still see HTTP and redirect: the loop returns'
+  - The app wouldn't start
+  right: 2
+  why: 'The redirection middleware would run first, still see plain HTTP, and redirect: the loop would be back. Middleware order, from [Chapter 21](../ch21/2-the-pipeline-in-depth.md), matters here more than anywhere.'
+ch29-q36:
+- question: Through the proxy the home page is 200, but directly on port 5000 it's still 307. Is that a bug?
+  options:
+  - 'No: port 5000 is special'
+  - 'Yes: the proxy is broken'
+  - 'No: direct requests have no forwarded headers, so they really are plain HTTP'
+  - 'Yes: both should be 200'
+  right: 2
+  why: No. A direct request has no forwarded headers, so it really is plain HTTP, and redirecting it is correct. In production, only the proxy can reach that port anyway, because the app listens on 127.0.0.1.
+ch29-q41:
+- question: A user had the add-task form open during a deployment that lost the keys. What happens when they click Add?
+  options:
+  - '500'
+  - '400: the anti-forgery token can''t be read'
+  - The task is added
+  - The form clears
+  right: 1
+  why: '400: the anti-forgery token in the form was protected with the old keys, and can’t be read. Then they’d discover they’ve been signed out too.'
+ch29-q42:
+- question: Why did run 2 send Ana to the sign-in page, when the database still had her account?
+  options:
+  - Her password was deleted
+  - Her account was locked
+  - The database was reset
+  - The new key ring couldn't decrypt her cookie
+  right: 3
+  why: Her account was fine. Her cookie was encrypted with the old key ring, which was gone, so the new one couldn’t read it, and she counted as signed out. She could simply sign in again; but every user, after every restart, would have to.
+ch29-q43:
+- question: Why does the code call `SetApplicationName("TaskFlow")`?
+  options:
+  - To change the page title
+  - It's required for cookies
+  - To name the database
+  - So every copy of the app uses the same key ring, wherever it's installed
+  right: 3
+  why: So every copy of the app uses the same key ring, wherever it’s installed. Without it, the name depends on details like the app’s folder, and two copies in different folders would refuse each other’s cookies.
+ch29-q44:
+- question: In the Dockerfile, where do the keys go, and why there?
+  options:
+  - '`/app/keys`, next to the code'
+  - In memory
+  - In the image
+  - '`/data/keys`, on the volume, so they outlive the container'
+  right: 3
+  why: In `/data/keys`, on the volume, so they outlive the container, together with the database. Never in the image, and never in the app folder, which is replaced by every new version.
+ch29-q45:
+- question: Why is it safe to run efbundle on every deployment, even when nothing changed?
+  options:
+  - It checks `__EFMigrationsHistory`, and applies only missing migrations
+  - It deletes the database first
+  - It asks for confirmation
+  - It’s not safe
+  right: 0
+  why: 'It reads the migrations history table, and applies only migrations that are missing. The second run said: no migrations were applied, the database is already up to date.'
+ch29-q46:
+- question: Which is **not** a reason to run migrations as a separate step?
+  options:
+  - Migrations are faster that way
+  - You can take a backup right before
+  - The app can run with fewer database rights
+  - Several copies of the app might migrate at once
+  right: 0
+  why: 'Speed isn’t the point. A bundle applies the same SQL as `MigrateAsync`. The reasons are control and safety: one runner, a fresh backup, and an app account with fewer rights.'
+ch29-q47:
+- question: Why not just copy taskflow.db with `cp` while TaskFlow runs?
+  options:
+  - SQLite locks the file forever
+  - cp is slow
+  - The copy might be taken mid-write, and recent changes may be in the `-wal` file
+  - cp can’t copy databases
+  right: 2
+  why: The copy might be taken in the middle of a write, and recent changes may still be in the separate write-ahead log file. `.backup` takes care of both, and produces a consistent copy.
+ch29-q51:
+- question: Why does the Dockerfile copy TaskFlow.csproj and run `dotnet restore` before copying the rest of the code?
+  options:
+  - To make the image smaller
+  - To hide the code
+  - So Docker can reuse the cached restore step when only code changes
+  - The SDK requires it
+  right: 2
+  why: So Docker can reuse that step from its cache. Restoring packages is slow, and only depends on the project file. If only your code changed, Docker skips straight to the publish step.
+ch29-q52:
+- question: TaskFlow crashes at 3 a.m. on a server with this service file. What happens?
+  options:
+  - It stays down until someone notices
+  - The server reboots
+  - systemd restarts it after 5 seconds
+  - nginx restarts it
+  right: 2
+  why: systemd restarts it after five seconds, because of `Restart=always`. The crash is still in the logs, so someone can find out why the next morning.
+ch29-q53:
+- question: nginx sends `X-Forwarded-Proto $scheme`. Over HTTPS, what value does TaskFlow receive?
+  options:
+  - http
+  - '443'
+  - nginx
+  - https
+  right: 3
+  why: https. `$scheme` is the scheme the browser used to reach nginx. That’s exactly what our tiny proxy imitated, and what `UseForwardedHeaders` reads.
+ch29-q61:
+- question: The database file is deleted by mistake while TaskFlow runs. What should `/health` report?
+  options:
+  - 'Unhealthy: the database check fails'
+  - 'Healthy: the process is alive'
+  - Nothing
+  - A redirect
+  right: 0
+  why: 'Unhealthy, with 503, because the database check fails. That’s exactly why TaskFlow’s health check includes the database: an app that’s alive but can’t reach its data isn’t really working.'
+ch29-q62:
+- question: In the continuous deployment flow, why does CI test before publishing?
+  options:
+  - So only versions that passed every test can reach users
+  - Publishing deletes tests
+  - It doesn't matter
+  - Testing is faster after
+  right: 0
+  why: So only versions that passed every test can ever reach users. The pipeline stops at the first red step. And the case study showed why a staging check after deployment still matters too.
+ch30-q11:
+- question: A new page needs data from the database. Which layer should run the query?
+  options:
+  - The controller, with the DbContext directly
+  - A repository, used by the controller
+  - The middleware
+  - The Razor view
+  right: 1
+  why: A repository, which the controller receives through dependency injection. The view only displays; the controller decides; the repository knows the database. And the ownership rule lives in the repository, in one place.
+ch30-q12:
+- question: When is the cheapest moment to change your mind about who may see a step?
+  options:
+  - After deploying
+  - During code review
+  - While planning, on paper
+  - When a user complains
+  right: 2
+  why: While planning, on paper. In code review, it means rewriting code. After deploying, it may mean a migration, a security incident, and an apology.
+ch30-q13:
+- question: Which of these is a testable acceptance criterion?
+  options:
+  - '"Steps should look nice"'
+  - '"Deleting a task deletes its steps"'
+  - '"The checklist should feel fast"'
+  - '"Users will like it"'
+  right: 1
+  why: 'Deleting a task deletes its steps. You can check it: delete a task, then count its steps in the database. Feel fast, look nice, users will like it: all good goals, but nobody can say yes or no to them without more detail.'
+ch30-q14:
+- question: Why not give Steps its own `UserId` column too?
+  options:
+  - The owner is already known through the task; storing it twice lets the two disagree
+  - It would be slower to read
+  - SQLite can't
+  - It's required
+  right: 0
+  why: 'The owner is already known through the task. Storing it twice creates a chance for the two to disagree: a step owned by Ben, on Ana’s task. Keeping one fact in one place is a basic rule of database design, from Chapter 22.'
+ch30-q15:
+- question: Ben asks for a step on Ana's task. Why answer 404 rather than 403 Forbidden?
+  options:
+  - Browsers can't show 403
+  - 404 is faster
+  - 403 would confirm that the step exists
+  - 403 isn't allowed in APIs
+  right: 2
+  why: '403 would say: this exists, but it isn’t yours. That’s information. Ben could try every number, and learn how many tasks and steps exist. 404 says the same as for an id that really doesn’t exist: nothing.'
+ch30-q16:
+- question: 'Halfway through, you think: "Reordering would be easy to add now." What should you do?'
+  options:
+  - Ask Git
+  - Start over with a bigger plan
+  - 'Add it: it''s easy'
+  - Write it down for later, and finish the agreed scope
+  right: 3
+  why: Write it down, and finish what was agreed. Easy additions are how features double in size and arrive late. In this chapter, reordering became an exercise, done separately, with its own tests.
+ch30-q21:
+- question: A project is deleted. TaskFlow’s tasks use `Restrict` for their project. What happens if the project still has tasks?
+  options:
+  - The tasks are deleted too
+  - 'Nothing: the project stays and the tasks stay'
+  - The tasks lose their project
+  - The delete is refused
+  right: 3
+  why: The delete is refused. TaskFlow checks first and shows a friendly message, as you built in Chapter 24. And the database’s rule is the safety net underneath.
+ch30-q22:
+- question: Why read a migration before applying it?
+  options:
+  - To translate it
+  - To check it does only what you intended, and especially nothing destructive
+  - EF Core requires it
+  - To make it faster
+  right: 1
+  why: To check it does only what you intended. EF Core writes what the model’s differences imply, and a renamed property, for example, can come out as a dropped column and a new one, which loses data. Reading takes a minute.
+ch30-q23:
+- question: Why does `StepProgress()` return null for a task without steps, instead of “0 of 0 steps done”?
+  options:
+  - The database requires it
+  - null is faster
+  - C# can't divide by zero
+  - So the page can show nothing at all for those tasks
+  right: 3
+  why: So the pages can show nothing at all for those tasks. Most tasks have no steps. A list full of “0 of 0 steps done” would be noise. And no division happens here, so nothing is divided by zero.
+ch30-q31:
+- question: Ben sends a toggle for Ana’s step, through `MySteps()`. What does the SELECT return?
+  options:
+  - An error
+  - Ana's step
+  - 'No row: the WHERE needs Ben''s user id on the task'
+  - All of Ana's steps
+  right: 2
+  why: No row. The where clause requires the task’s user id to be Ben’s id, and Ana’s task has Ana’s id. So the select finds nothing, toggle returns null, and the controller answers 404. Nothing is updated.
+ch30-q32:
+- question: Why does `MySteps()` join the Tasks table?
+  options:
+  - Steps have no Text without it
+  - 'Steps have no UserId: the owner is found through the task'
+  - To sort the steps
+  - SQLite requires joins
+  right: 1
+  why: Steps don’t store a user id. A step’s owner is its task’s owner, so the query must reach the task to check it. One fact, stored in one place.
+ch30-q33:
+- question: Why is EfStepRepository registered with `AddScoped`, not `AddSingleton`?
+  options:
+  - Singletons are slower
+  - It uses the DbContext and the current user, which belong to one request
+  - AddSingleton doesn't work with interfaces
+  - Scoped is the default
+  right: 1
+  why: The repository uses the DbContext and the current user, and both belong to one request. A singleton would keep the first ones forever, for every visitor. In Development, ASP.NET Core would refuse to start, as you saw in Chapter 21.
+ch30-q41:
+- question: The redirect goes to `/tasks/5#steps`. Does the server ever see `#steps`?
+  options:
+  - 'No: the browser keeps the fragment, and scrolls to `id="steps"`'
+  - Yes, in a header
+  - Yes, in the path
+  - Only in Production
+  right: 0
+  why: 'No. The fragment is for the browser only: it requests `/tasks/5`, then scrolls to the element with the id `steps`. That’s why the section needs that exact id.'
+ch30-q42:
+- question: A step’s text is `<script>alert(1)</script>`. What does `@step.Text` put in the page?
+  options:
+  - An error
+  - A running script
+  - 'The characters, encoded: `&lt;script&gt;…`'
+  - Nothing
+  right: 2
+  why: The characters, encoded, so the browser shows them as text. Only `Html.Raw` would output them as HTML, which is exactly Chapter 27’s stored XSS case study.
+ch30-q43:
+- question: Each tick is a small `<form method="post">`. Why not a link like `<a href="/tasks/5/steps/1/toggle">`?
+  options:
+  - Links don’t work in Razor
+  - Links can’t have buttons
+  - A link sends GET, and changing data with GET is unsafe
+  - Forms are faster
+  right: 2
+  why: A link sends a GET request, and a GET must never change data. Browsers prefetch links, crawlers follow them, and another site could trigger them with an image tag. A POST with a token is the safe way.
+ch30-q44:
+- question: The add form has `maxlength="120"`. Why does the server still check the length?
+  options:
+  - It doesn't need to
+  - In case the browser is old
+  - The database is slower without it
+  - Anyone can remove the attribute, or send a request without a browser
+  right: 3
+  why: Anyone can remove the attribute, as I just did, or send a request without a browser at all, with curl or a script. The server is the only place you control.
+ch30-q51:
+- question: What would go wrong if the API returned TaskStep entities directly?
+  options:
+  - Nothing
+  - JSON can’t hold booleans
+  - The TaskItem navigation could pull in the task, its user, and cycles
+  - It would be slower to compile
+  right: 2
+  why: The task item navigation property could pull in the task, then its user, with the password hash, and loops back to the steps. Chapter 26’s case study saw exactly that kind of cycle. A DTO sends only what you choose.
+ch30-q52:
+- question: Why does StepsApiController use StepInput and not TaskStep as its parameter?
+  options:
+  - No reason
+  - Records are required
+  - A program could otherwise set Done, Position or TaskItemId (over-posting)
+  - TaskStep is too big
+  right: 2
+  why: With `TaskStep`, a program could send done, position, or even another task’s id, and they’d be bound. That’s over-posting. `StepInput` accepts only the text.
+ch30-q53:
+- question: A program sends `DELETE /api/tasks/3/steps/7` twice. What are the two answers?
+  options:
+  - 204, then 404
+  - 204, then 204
+  - 200, then 500
+  - 404, then 204
+  right: 0
+  why: 204, then 404, exactly as you saw. The end state is the same, the step is gone, so it’s safe for a program to retry a delete when it isn’t sure the first one arrived.
+ch30-q61:
+- question: The tests hit the sign-in rate limit. Which fix keeps the tests honest?
+  options:
+  - Turn rate limiting off when testing
+  - Remove the rate limiter
+  - Make the limit a setting, and raise it in the test factory
+  - Run fewer tests
+  right: 2
+  why: Make the limit a setting, and raise it in the test factory, with a comment. The rate limiter still runs in every test, with the same code as production. Only one number differs, on purpose, and in writing.
+ch30-q62:
+- question: Why write the "two Sams" test before fixing the partition key?
+  options:
+  - To make the build slower
+  - Fixing first is impossible
+  - Tests must come first by law
+  - 'To see it fail: proof that it really detects the bug, and a guard against its return'
+  right: 3
+  why: 'To see it fail. A failing test proves it really detects the bug. After the fix, it turns green, and stays in the suite as a regression test: if anyone ever partitions by name again, it fails at once.'
+ch30-q63:
+- question: A view is shown by two controllers. Which link is safe in it?
+  options:
+  - '`<a href="Edit">`'
+  - '`<a asp-controller="Tasks" asp-action="Edit">`'
+  - '`<a asp-action="Edit">`'
+  - All of them
+  right: 1
+  why: 'The one that names the controller. `asp-action` alone means: an action of whichever controller is running. And a hand-written relative link, `href="Edit"`, depends on the current address, which is just as fragile.'
+ch30-q71:
+- question: 'A colleague suggests: "Skip the anti-forgery check on the toggle form, it''s only a tick." Why not?'
+  options:
+  - Ticks are slow
+  - It's required by SQLite
+  - Another site could make a signed-in user's browser tick or untick steps
+  - The token makes the page prettier
+  right: 2
+  why: 'Without it, any web page Ana visits could make her browser send that POST, with her cookie, and change her data. Small changes are still changes. The rule from Chapter 24: every request that changes data is a POST, and every POST is protected.'
+ch30-q72:
+- question: Why work on `feature/checklist` instead of committing straight to main?
+  options:
+  - To hide the work from colleagues
+  - Main stays working and deployable while the feature is unfinished
+  - Branches are faster
+  - Git requires it
+  right: 1
+  why: 'So main always works, and could be deployed at any moment, even while the feature is half done. Remember the three broken commits in the case study: they never reached main.'
+ch30-q73:
+- question: Why was Ana still signed in after the upgrade?
+  options:
+  - The database stores her session
+  - She signed in again
+  - Cookies never expire
+  - The new version used the same data protection keys folder
+  right: 3
+  why: The new version used the same data protection keys folder, so it could still decrypt her sign-in cookie. If the keys had been lost, everyone would have been signed out, as Chapter 29 showed.
+ch30-q74:
+- question: The new version has a bug, and users have added steps since the upgrade. What's the least destructive way back?
+  options:
+  - Do nothing
+  - Delete the Steps table
+  - Start the old version on the current database (the migration only added a table)
+  - Restore the backup at once
+  right: 2
+  why: 'Start the old version on the current database. Rehearsal one proved it works, and nothing is lost: the steps simply wait in their table until the fixed version returns. Restoring the backup would lose every change since the upgrade.'
+ch30-q75:
+- question: After an upgrade, the log says nothing about the migration. How do you check it ran?
+  options:
+  - Read the source code
+  - Restart the app
+  - Delete the database
+  - Look in the `__EFMigrationsHistory` table
+  right: 3
+  why: Look in the `__EFMigrationsHistory` table, or run `dotnet ef migrations list` against the database. Production logs Entity Framework only at Warning level, so applying a migration doesn’t appear. The database is the source of truth.
+ch29-adopted:
+  - question: Which part of TaskFlow put the sample tasks into the first user’s account?
+    options: ["The database migration, when the app started", "Chapter 25’s rule: the first user adopts the tasks that belong to nobody", "The rate limiter, after five attempts", "The proxy, with its extra headers"]
+    right: 1
+    why: "The samples had no owner, and the first user adopts tasks without an owner. Two reasonable features, combined into a bad surprise. Many real bugs are like that."
+ch29-loop:
+  - question: Which item on the checklist would have prevented the redirect loop?
+    options: ["Logs written as JSON", "Backups, checked every night", "Forwarded headers, trusting only your proxy", "A Release build"]
+    right: 2
+    why: "`UseForwardedHeaders`, first in the pipeline. Then the app knows that the visitor already uses HTTPS. One line, in the right place."
+ch30-revert:
+  - question: "Two weeks later, checklists cause a serious problem. The branch was merged with `--no-ff`. How do you remove the whole feature quickly?"
+    options: ["Delete the repository, and start again", "Edit each of the 24 files by hand", "It can’t be undone after a merge", "Revert the merge commit with `git revert -m 1`"]
+    right: 3
+    why: "The merge was a single commit, so undoing the feature is a single commit too. But Git doesn’t undo the migration: the Steps table stays. That does no harm, because the old code ignores it."

@@ -10579,3 +10579,1118 @@ dto-tests:
     rx: ^found$
     say: your tests find it
     hint: Use a task with `Version = 3`.
+client-address:
+  chapter: 29
+  title: Who is the real visitor?
+  task: Behind a proxy, every connection comes from the proxy. The header `X-Forwarded-For` holds the visitor’s address, but anyone can write that header. Repair the method. Start with the address of the connection. **While that address is a trusted proxy**, take the next address of the header, from right to left. Stop at the first address that isn’t a trusted proxy.
+  start:
+    ClientAddress.cs: |
+      public static class ClientAddress
+      {
+          // connection: the address that opened the connection to TaskFlow.
+          // forwardedFor: the header X-Forwarded-For, for example "203.0.113.7, 10.0.0.5".
+          // Each proxy adds, on the right, the address it received the request from.
+          public static string Find(string connection, string? forwardedFor, ICollection<string> trustedProxies)
+          {
+              if (forwardedFor is null)
+              {
+                  return connection;
+              }
+              return forwardedFor.Split(',')[0];      // believes everything the header says
+          }
+      }
+    Program.cs: |
+      string[] trusted = { "127.0.0.1", "10.0.0.5" };
+
+      // The normal case: the visitor, then our own proxy.
+      Console.WriteLine(ClientAddress.Find("127.0.0.1", "203.0.113.7", trusted));
+
+      // An attacker wrote "1.2.3.4" into the header. The proxy added the real address.
+      Console.WriteLine(ClientAddress.Find("127.0.0.1", "1.2.3.4, 203.0.113.7", trusted));
+  hints:
+  - If the connection itself doesn’t come from a trusted proxy, the header proves nothing. The answer is the connection’s address.
+  - '`forwardedFor.Split('','')` gives the addresses. Remove the spaces with `Trim()`, or with `StringSplitOptions.TrimEntries`.'
+  - 'A loop from the last index down to 0: while `client` is in `trustedProxies`, `client` becomes the next address.'
+  model:
+    ClientAddress.cs: |
+      public static class ClientAddress
+      {
+          // connection: the address that opened the connection to TaskFlow.
+          // forwardedFor: the header X-Forwarded-For, for example "203.0.113.7, 10.0.0.5".
+          // Each proxy adds, on the right, the address it received the request from.
+          public static string Find(string connection, string? forwardedFor, ICollection<string> trustedProxies)
+          {
+              string client = connection;
+              var list = (forwardedFor ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+              // From right to left: only a trusted proxy may tell us who came before it.
+              for (int i = list.Length - 1; i >= 0 && trustedProxies.Contains(client); i--)
+              {
+                  client = list[i];
+              }
+              return client;
+          }
+      }
+  tests:
+  - label: one visitor behind the proxy
+    main: |-
+      §
+      Console.WriteLine(ClientAddress.Find("127.0.0.1", "203.0.113.7", new[] { "127.0.0.1" }));
+    rx: ^203\.0\.113\.7$
+    say: 203.0.113.7
+    hint: The connection is a trusted proxy, so read one address from the header.
+  - label: no header at all
+    main: |-
+      §
+      Console.WriteLine(ClientAddress.Find("127.0.0.1", null, new[] { "127.0.0.1" }));
+    rx: ^127\.0\.0\.1$
+    say: 127.0.0.1
+    hint: Without a header, use the connection’s address.
+  - label: a visitor who comes directly, with a false header
+    main: |-
+      §
+      Console.WriteLine(ClientAddress.Find("198.51.100.9", "1.2.3.4", new[] { "127.0.0.1" }));
+    rx: ^198\.51\.100\.9$
+    say: 198.51.100.9
+    hint: 198.51.100.9 isn’t a trusted proxy. So don’t believe its header.
+  - label: a false address on the left
+    main: |-
+      §
+      Console.WriteLine(ClientAddress.Find("127.0.0.1", "1.2.3.4, 203.0.113.7", new[] { "127.0.0.1" }));
+    rx: ^203\.0\.113\.7$
+    say: 203.0.113.7, not 1.2.3.4
+    hint: Read from the right. The left part was written by the visitor.
+  - label: two trusted proxies
+    main: |-
+      §
+      Console.WriteLine(ClientAddress.Find("127.0.0.1", "1.2.3.4, 203.0.113.7, 10.0.0.5", new[] { "127.0.0.1", "10.0.0.5" }));
+    rx: ^203\.0\.113\.7$
+    say: 203.0.113.7
+    hint: Go on while the address is a trusted proxy.
+  - label: every address is a trusted proxy
+    main: |-
+      §
+      Console.WriteLine(ClientAddress.Find("127.0.0.1", "10.0.0.5", new[] { "127.0.0.1", "10.0.0.5" }));
+    rx: ^10\.0\.0\.5$
+    say: 10.0.0.5, and no crash
+    hint: Stop when the list is empty.
+old-backups:
+  chapter: 29
+  title: Which backups may go?
+  task: A backup every night fills the disk one day. Write the rule that keeps the **newest** ones, and gives the names of the others. The files come in any order. And the folder also holds files that aren’t backups, such as `taskflow.db` itself. Never put those on the list!
+  start:
+    Backups.cs: |
+      public static class Backups
+      {
+          // The names look like this: taskflow-20261108-140843.db (year, month, day, then the time).
+          // Which of these files can be deleted? Keep the newest "keep" backups.
+          public static List<string> ToDelete(IEnumerable<string> files, int keep)
+          {
+              return files.Skip(keep).ToList();
+          }
+      }
+    Program.cs: |
+      string[] files =
+      {
+          "taskflow-20261107-020000.db",
+          "taskflow.db",
+          "taskflow-20261109-020000.db",
+          "readme.txt",
+          "taskflow-20261108-020000.db",
+      };
+
+      foreach (string name in Backups.ToDelete(files, 2))
+      {
+          Console.WriteLine($"delete {name}");
+      }
+  hints:
+  - 'Year, month, day, time: names like these are in the order of time when you sort them as text. `OrderByDescending(f => f)` puts the newest first.'
+  - 'First keep only the real backups: `Where(f => f.StartsWith("taskflow-") && f.EndsWith(".db"))`.'
+  - Then `Skip(keep)` jumps over the newest ones. What is left can go.
+  model:
+    Backups.cs: |
+      public static class Backups
+      {
+          // The names look like this: taskflow-20261108-140843.db (year, month, day, then the time).
+          // Which of these files can be deleted? Keep the newest "keep" backups.
+          public static List<string> ToDelete(IEnumerable<string> files, int keep)
+          {
+              return files.Where(f => f.StartsWith("taskflow-") && f.EndsWith(".db"))   // nothing else is ours to delete
+                          .OrderByDescending(f => f)                                   // the date is in the name: newest first
+                          .Skip(keep)
+                          .ToList();
+          }
+      }
+  tests:
+  - label: 3 backups, keep 2, in a mixed order
+    main: |-
+      var gone = Backups.ToDelete(new[] { "taskflow-20261107-020000.db", "taskflow-20261109-020000.db", "taskflow-20261108-020000.db" }, 2);
+      §
+      Console.WriteLine(string.Join(", ", gone));
+    rx: ^taskflow-20261107-020000\.db$
+    say: only taskflow-20261107-020000.db
+    hint: Sort them first, the newest at the front.
+  - label: fewer backups than you want to keep
+    main: |-
+      var gone = Backups.ToDelete(new[] { "taskflow-20261107-020000.db", "taskflow-20261109-020000.db" }, 7);
+      §
+      Console.WriteLine(gone.Count);
+    rx: ^0$
+    say: nothing to delete
+    hint: Skip more than there are gives an empty list.
+  - label: nine backups, keep 7
+    main: |-
+      var nine = Enumerable.Range(1, 9).Select(d => $"taskflow-202611{d:00}-020000.db").ToList();
+      var gone = Backups.ToDelete(nine, 7).OrderBy(f => f).ToList();
+      §
+      Console.WriteLine(string.Join(", ", gone));
+    rx: ^taskflow-20261101-020000\.db, taskflow-20261102-020000\.db$
+    say: the backups of 1 and 2 November
+    hint: The two oldest must go.
+  - label: the same day, twice
+    main: |-
+      var gone = Backups.ToDelete(new[] { "taskflow-20261108-090000.db", "taskflow-20261108-210000.db" }, 1);
+      §
+      Console.WriteLine(string.Join(", ", gone));
+    rx: ^taskflow-20261108-090000\.db$
+    say: the one from 9 in the morning
+    hint: The time is in the name too.
+  - label: other files in the folder
+    main: |-
+      var gone = Backups.ToDelete(new[] { "taskflow.db", "readme.txt", "taskflow-20261108-020000.db", "zebra.db", "taskflow-notes.txt" }, 0);
+      §
+      Console.WriteLine(string.Join(", ", gone));
+    rx: ^taskflow-20261108-020000\.db$
+    say: only the real backup, even with keep = 0
+    hint: The live database must never be on the list!
+health-json:
+  chapter: 29
+  title: A health page that says what is wrong
+  task: '`/health` always answers “Healthy”, even when the database is gone. Make it honest. It answers JSON: the `status` of the whole app, and `checks` with the `name` and `status` of each check. The status is “Healthy” or “Unhealthy”. If one check fails, the answer has the code **503**, because a platform looks at the number. Keep the details out: strangers can open this page.'
+  start:
+    HealthEndpoint.cs: |
+      public static class HealthEndpoint
+      {
+          public static void Map(WebApplication app)
+          {
+              app.MapGet("/health", () => "Healthy");
+          }
+      }
+
+      // The checks. Detail is for the log, and for you. It isn't for strangers.
+      public record Check(string Name, bool Ok, string Detail);
+
+      public static class Checks
+      {
+          public static List<Check> All { get; set; } = new()
+          {
+              new("database", true, "Data Source=/srv/data/taskflow.db"),
+              new("disk", true, "12 GB free"),
+          };
+      }
+    Program.cs: |
+      var app = WebApplication.CreateBuilder(args).Build();
+      HealthEndpoint.Map(app);
+      app.Run();
+
+      Server.Get("/health");
+
+      // Now the database can't be reached.
+      Checks.All[0] = new("database", false, "Data Source=/srv/data/taskflow.db: unable to open");
+      Server.Get("/health");
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`Checks.All.All(c => c.Ok)` is true when every check is good.'
+  - 'An object without a class is enough: `new { status = …, checks = Checks.All.Select(c => new { name = c.Name, status = … }) }`.'
+  - '`Results.Json(answer, statusCode: 503)` sends the object with another number than 200.'
+  model:
+    HealthEndpoint.cs: |
+      public static class HealthEndpoint
+      {
+          public static void Map(WebApplication app)
+          {
+              app.MapGet("/health", () =>
+              {
+                  bool ok = Checks.All.All(c => c.Ok);
+                  var answer = new
+                  {
+                      status = ok ? "Healthy" : "Unhealthy",
+                      checks = Checks.All.Select(c => new { name = c.Name, status = c.Ok ? "Healthy" : "Unhealthy" }),
+                  };
+                  return Results.Json(answer, statusCode: ok ? 200 : 503);
+              });
+          }
+      }
+
+      // The checks. Detail is for the log, and for you. It isn't for strangers.
+      public record Check(string Name, bool Ok, string Detail);
+
+      public static class Checks
+      {
+          public static List<Check> All { get; set; } = new()
+          {
+              new("database", true, "Data Source=/srv/data/taskflow.db"),
+              new("disk", true, "12 GB free"),
+          };
+      }
+  tests:
+  - label: everything works
+    main: |-
+      HealthEndpoint.Map(WebApplication.CreateBuilder(args).Build());
+      §
+      Server.Get("/health");
+    rx: 200 OK[\s\S]*"status":"Healthy"[\s\S]*"name":"database","status":"Healthy"[\s\S]*"name":"disk","status":"Healthy"
+    say: 200, "status":"Healthy", and both checks
+    hint: The names are status, checks, and name and status inside each check.
+  - label: the database fails
+    main: |-
+      HealthEndpoint.Map(WebApplication.CreateBuilder(args).Build());
+      Checks.All[0] = new("database", false, "unable to open");
+      §
+      Server.Get("/health");
+    rx: 503[\s\S]*"status":"Unhealthy"[\s\S]*"name":"database","status":"Unhealthy"[\s\S]*"name":"disk","status":"Healthy"
+    say: 503, "status":"Unhealthy", and disk is still Healthy
+    hint: One bad check makes the whole app Unhealthy. But each check has its own status.
+  - label: only the last check fails
+    main: |-
+      HealthEndpoint.Map(WebApplication.CreateBuilder(args).Build());
+      Checks.All[1] = new("disk", false, "0 GB free");
+      §
+      Server.Get("/health");
+    rx: 503[\s\S]*"status":"Unhealthy"[\s\S]*"name":"database","status":"Healthy"[\s\S]*"name":"disk","status":"Unhealthy"
+    say: 503, and disk is Unhealthy
+    hint: Look at all the checks, not only the first.
+  - label: no secrets in the answer
+    main: |-
+      HealthEndpoint.Map(WebApplication.CreateBuilder(args).Build());
+      Checks.All.Add(new("mail", false, "SECRET-42"));
+      §
+      Server.Get("/health");
+    say: the check “mail” is there, but not its detail
+    hint: Send only the name and the status.
+    has:
+    - '"name":"mail"'
+    not:
+    - SECRET-42
+    - taskflow.db
+startup-check:
+  chapter: 29
+  title: Check the settings before the app starts
+  task: 'The two worst surprises of this chapter were settings: no folder for the keys, and sample data for a real user. Let the app say so **before** it starts. Outside Development, these are problems, in this order: `ConnectionStrings:TaskFlow` or `DataProtection:KeysPath` is missing or empty (“… is missing”), and `SampleData` is true (“SampleData must be off”). In Development, everything is fine.'
+  start:
+    StartupCheck.cs: |
+      public static class StartupCheck
+      {
+          // What is wrong with these settings? An empty list means: ready to start.
+          public static List<string> Problems(string environment, IReadOnlyDictionary<string, string> settings)
+          {
+              var problems = new List<string>();
+
+              return problems;
+          }
+      }
+    Program.cs: |
+      var settings = new Dictionary<string, string>
+      {
+          ["ConnectionStrings:TaskFlow"] = "Data Source=/srv/data/taskflow.db",
+          ["SampleData"] = "true",
+      };
+
+      foreach (string problem in StartupCheck.Problems("Production", settings))
+      {
+          Console.WriteLine($"Can't start: {problem}");
+      }
+  hints:
+  - 'Start with the easy case: in “Development”, return the empty list at once.'
+  - '`settings.TryGetValue(name, out string? value)` is false when the setting doesn’t exist. `string.IsNullOrWhiteSpace(value)` finds the empty ones.'
+  - Settings are texts. “true” and “True” mean the same, so compare without capitals.
+  model:
+    StartupCheck.cs: |
+      public static class StartupCheck
+      {
+          // What is wrong with these settings? An empty list means: ready to start.
+          public static List<string> Problems(string environment, IReadOnlyDictionary<string, string> settings)
+          {
+              var problems = new List<string>();
+              if (environment == "Development")
+              {
+                  return problems;
+              }
+              foreach (string name in new[] { "ConnectionStrings:TaskFlow", "DataProtection:KeysPath" })
+              {
+                  if (!settings.TryGetValue(name, out string? value) || string.IsNullOrWhiteSpace(value))
+                  {
+                      problems.Add($"{name} is missing");
+                  }
+              }
+              if (settings.TryGetValue("SampleData", out string? samples) && samples.ToLowerInvariant() == "true")
+              {
+                  problems.Add("SampleData must be off");
+              }
+              return problems;
+          }
+      }
+  tests:
+  - label: Production, all settings there
+    main: |-
+      var s = new Dictionary<string, string> { ["ConnectionStrings:TaskFlow"] = "Data Source=/srv/data/taskflow.db", ["DataProtection:KeysPath"] = "/srv/keys" };
+      §
+      Console.WriteLine(string.Join(" | ", StartupCheck.Problems("Production", s)) is "" ? "ready" : string.Join(" | ", StartupCheck.Problems("Production", s)));
+    rx: ^ready$
+    say: no problems
+    hint: Don’t report what is fine.
+  - label: Production, no folder for the keys
+    main: |-
+      var s = new Dictionary<string, string> { ["ConnectionStrings:TaskFlow"] = "Data Source=x.db" };
+      §
+      Console.WriteLine(string.Join(" | ", StartupCheck.Problems("Production", s)) is "" ? "ready" : string.Join(" | ", StartupCheck.Problems("Production", s)));
+    rx: ^DataProtection:KeysPath is missing$
+    say: DataProtection:KeysPath is missing
+    hint: Write the name of the setting, then “is missing”.
+  - label: Production, no settings at all
+    main: |-
+      var s = new Dictionary<string, string> {  };
+      §
+      Console.WriteLine(string.Join(" | ", StartupCheck.Problems("Production", s)) is "" ? "ready" : string.Join(" | ", StartupCheck.Problems("Production", s)));
+    rx: ^ConnectionStrings:TaskFlow is missing \| DataProtection:KeysPath is missing$
+    say: two problems, in the right order
+    hint: Report every problem, not only the first.
+  - label: an empty text
+    main: |-
+      var s = new Dictionary<string, string> { ["ConnectionStrings:TaskFlow"] = "Data Source=/srv/data/taskflow.db", ["DataProtection:KeysPath"] = "  " };
+      §
+      Console.WriteLine(string.Join(" | ", StartupCheck.Problems("Production", s)) is "" ? "ready" : string.Join(" | ", StartupCheck.Problems("Production", s)));
+    rx: ^DataProtection:KeysPath is missing$
+    say: DataProtection:KeysPath is missing
+    hint: A text with only spaces is as good as nothing.
+  - label: sample data in Production, written “True”
+    main: |-
+      var s = new Dictionary<string, string> { ["ConnectionStrings:TaskFlow"] = "Data Source=/srv/data/taskflow.db", ["DataProtection:KeysPath"] = "/srv/keys", ["SampleData"] = "True" };
+      §
+      Console.WriteLine(string.Join(" | ", StartupCheck.Problems("Production", s)) is "" ? "ready" : string.Join(" | ", StartupCheck.Problems("Production", s)));
+    rx: ^SampleData must be off$
+    say: SampleData must be off
+    hint: Compare without capitals.
+  - label: SampleData is false
+    main: |-
+      var s = new Dictionary<string, string> { ["ConnectionStrings:TaskFlow"] = "Data Source=/srv/data/taskflow.db", ["DataProtection:KeysPath"] = "/srv/keys", ["SampleData"] = "false" };
+      §
+      Console.WriteLine(string.Join(" | ", StartupCheck.Problems("Production", s)) is "" ? "ready" : string.Join(" | ", StartupCheck.Problems("Production", s)));
+    rx: ^ready$
+    say: no problems
+    hint: The setting may exist. Only “true” is a problem.
+  - label: Staging has the same rules
+    main: |-
+      var s = new Dictionary<string, string> { ["ConnectionStrings:TaskFlow"] = "Data Source=/srv/data/taskflow.db", ["DataProtection:KeysPath"] = "/srv/keys", ["SampleData"] = "true" };
+      §
+      Console.WriteLine(string.Join(" | ", StartupCheck.Problems("Staging", s)) is "" ? "ready" : string.Join(" | ", StartupCheck.Problems("Staging", s)));
+    rx: ^SampleData must be off$
+    say: SampleData must be off
+    hint: The rule is “not Development”. Staging is a copy of Production.
+  - label: Development, no settings
+    main: |-
+      var s = new Dictionary<string, string> { ["SampleData"] = "true" };
+      §
+      Console.WriteLine(string.Join(" | ", StartupCheck.Problems("Development", s)) is "" ? "ready" : string.Join(" | ", StartupCheck.Problems("Development", s)));
+    rx: ^ready$
+    say: no problems
+    hint: On your own computer, sample data is welcome.
+step-progress:
+  chapter: 30
+  title: “2 of 4 steps done”
+  task: 'Write the two pieces of pure logic of the checklist. **StepProgress** gives “2 of 4 steps done”, and “0 of 1 step done” when there is only one step. A task without steps gives null. **SuggestDone** is true when every step is ticked, but the task isn’t done yet. The page can then ask: “Mark the whole task as done?”'
+  start:
+    TaskItem.cs: |
+      public class TaskStep
+      {
+          public string Text { get; set; } = "";
+          public bool Done { get; set; }
+      }
+
+      public class TaskItem
+      {
+          public string Title { get; set; } = "";
+          public bool Done { get; set; }
+          public List<TaskStep> Steps { get; set; } = new();
+
+          // "2 of 4 steps done", or null for a task without steps.
+          public string? StepProgress()
+          {
+              return "";
+          }
+
+          // Every step is ticked, but the task itself isn't done yet.
+          public bool SuggestDone()
+          {
+              return false;
+          }
+      }
+    Program.cs: |
+      var task = new TaskItem { Title = "Pack the old office" };
+      task.Steps.Add(new TaskStep { Text = "Buy boxes", Done = true });
+      task.Steps.Add(new TaskStep { Text = "Pack books" });
+
+      Console.WriteLine(task.StepProgress());
+      Console.WriteLine(task.SuggestDone());
+
+      task.Steps[1].Done = true;
+      Console.WriteLine(task.StepProgress());
+      Console.WriteLine(task.SuggestDone());
+  hints:
+  - '`Steps.Count(s => s.Done)` counts the ticked steps. `Steps.Count`, without brackets, counts all of them.'
+  - 'Choose the word with `Steps.Count == 1 ? "step" : "steps"`. The number of all steps decides, not the number of ticked ones.'
+  - '`Steps.All(s => s.Done)` is also true for an **empty** list! So check that there are steps.'
+  model:
+    TaskItem.cs: |
+      public class TaskStep
+      {
+          public string Text { get; set; } = "";
+          public bool Done { get; set; }
+      }
+
+      public class TaskItem
+      {
+          public string Title { get; set; } = "";
+          public bool Done { get; set; }
+          public List<TaskStep> Steps { get; set; } = new();
+
+          // "2 of 4 steps done", or null for a task without steps.
+          public string? StepProgress()
+          {
+              if (Steps.Count == 0)
+              {
+                  return null;
+              }
+              int done = Steps.Count(s => s.Done);
+              string word = Steps.Count == 1 ? "step" : "steps";
+              return $"{done} of {Steps.Count} {word} done";
+          }
+
+          // Every step is ticked, but the task itself isn't done yet.
+          public bool SuggestDone()
+          {
+              return !Done && Steps.Count > 0 && Steps.All(s => s.Done);
+          }
+      }
+  tests:
+  - label: 2 of 4
+    main: |-
+      TaskItem Make(bool taskDone, params bool[] steps) => new() { Title = "Pack", Done = taskDone, Steps = steps.Select(d => new TaskStep { Text = "x", Done = d }).ToList() };
+      §
+      Console.WriteLine(Make(false, true, true, false, false).StepProgress());
+    rx: ^2 of 4 steps done$
+    say: 2 of 4 steps done
+    hint: Count the ticked steps, then all of them.
+  - label: one step
+    main: |-
+      TaskItem Make(bool taskDone, params bool[] steps) => new() { Title = "Pack", Done = taskDone, Steps = steps.Select(d => new TaskStep { Text = "x", Done = d }).ToList() };
+      §
+      Console.WriteLine(Make(false, false).StepProgress());
+      Console.WriteLine(Make(false, true).StepProgress());
+    say: 0 of 1 step done, and 1 of 1 step done
+    hint: One step, without an s.
+    lines:
+    - 0 of 1 step done
+    - 1 of 1 step done
+  - label: 1 of 3
+    main: |-
+      TaskItem Make(bool taskDone, params bool[] steps) => new() { Title = "Pack", Done = taskDone, Steps = steps.Select(d => new TaskStep { Text = "x", Done = d }).ToList() };
+      §
+      Console.WriteLine(Make(false, true, false, false).StepProgress());
+    rx: ^1 of 3 steps done$
+    say: 1 of 3 steps done
+    hint: There are three steps, so the word is “steps”.
+  - label: no steps
+    main: |-
+      TaskItem Make(bool taskDone, params bool[] steps) => new() { Title = "Pack", Done = taskDone, Steps = steps.Select(d => new TaskStep { Text = "x", Done = d }).ToList() };
+      §
+      Console.WriteLine(Make(false).StepProgress() is null ? "null" : "a text");
+    rx: ^null$
+    say: 'null'
+    hint: Return null, so that the page shows nothing.
+  - label: 'suggest: all ticked, or not yet'
+    main: |-
+      TaskItem Make(bool taskDone, params bool[] steps) => new() { Title = "Pack", Done = taskDone, Steps = steps.Select(d => new TaskStep { Text = "x", Done = d }).ToList() };
+      §
+      Console.WriteLine($"{Make(false, true, true).SuggestDone()}, {Make(false, true, false).SuggestDone()}");
+    rx: ^True, False$
+    say: True, then False
+    hint: All the steps must be ticked.
+  - label: 'suggest: the task is already done'
+    main: |-
+      TaskItem Make(bool taskDone, params bool[] steps) => new() { Title = "Pack", Done = taskDone, Steps = steps.Select(d => new TaskStep { Text = "x", Done = d }).ToList() };
+      §
+      Console.WriteLine(Make(true, true, true).SuggestDone());
+    rx: ^False$
+    say: 'False'
+    hint: Nothing is left to suggest.
+  - label: 'suggest: a task without steps'
+    main: |-
+      TaskItem Make(bool taskDone, params bool[] steps) => new() { Title = "Pack", Done = taskDone, Steps = steps.Select(d => new TaskStep { Text = "x", Done = d }).ToList() };
+      §
+      Console.WriteLine(Make(false).SuggestDone());
+    rx: ^False$
+    say: 'False'
+    hint: '`All` is true for an empty list.'
+steps-repository:
+  chapter: 30
+  title: The steps in the database
+  task: 'Three methods are missing in the step repository. **AddAsync** puts a new step last: its position is one more than the highest so far, or 1 for the first step. **MoveUpAsync** swaps the positions of a step and the one above it. **ClearDoneAsync** removes the ticked steps of one task. In all three, nobody may touch the steps of another person’s task.'
+  start:
+    EfStepRepository.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class EfStepRepository
+      {
+          private readonly TaskFlowDbContext _db;
+          private readonly ICurrentUser _user;
+
+          public EfStepRepository(TaskFlowDbContext db, ICurrentUser user)
+          {
+              _db = db;
+              _user = user;
+          }
+
+          // Only steps of tasks that belong to the signed-in user.
+          private IQueryable<TaskStep> MySteps()
+          {
+              int userId = _user.Id;
+              return _db.Steps.Where(s => s.TaskItem!.UserId == userId);
+          }
+
+          // The new step goes last. Null means: you have no such task.
+          public async Task<TaskStep?> AddAsync(int taskId, string text)
+          {
+              return null;
+          }
+
+          // Swaps the step with the one just above it. The first step stays first, and that's fine: true.
+          // False means: you have no such step.
+          public async Task<bool> MoveUpAsync(int taskId, int stepId)
+          {
+              return false;
+          }
+
+          // Removes every ticked step of one task, and says how many.
+          public async Task<int> ClearDoneAsync(int taskId)
+          {
+              return 0;
+          }
+      }
+    Program.cs: |
+      await using var db = await TaskFlowDbContext.CreateAsync();
+      var ana = new EfStepRepository(db, new Asking(1));
+      var ben = new EfStepRepository(db, new Asking(2));
+
+      // Task 1 is Ana's: 1 Buy boxes (ticked), 2 Pack books, 4 Book the van. There is no position 3.
+      await ana.AddAsync(1, "Return the keys");
+      await ana.MoveUpAsync(1, 3);
+      await TaskFlowDbContext.ShowAsync(1);
+
+      Console.WriteLine($"cleared: {await ana.ClearDoneAsync(1)}");
+      await TaskFlowDbContext.ShowAsync(1);
+    TaskFlow.cs: '@@TaskFlow30.cs'
+    EntityFrameworkCore.cs: '@@EntityFrameworkCore.cs'
+  hints:
+  - 'In AddAsync, first ask: `await _db.Tasks.AnyAsync(t => t.Id == taskId && t.UserId == userId)`. If not, return null.'
+  - 'The highest position: `await _db.Steps.Where(s => s.TaskItemId == taskId).MaxAsync(s => (int?)s.Position) ?? 0`. The `int?` gives null for a task without steps.'
+  - “The one above” is the step with the **highest** position that is still lower. Positions can have gaps, so `Position - 1` isn’t enough.
+  - Start MoveUpAsync and ClearDoneAsync with `MySteps()`. Then the owner is always checked.
+  model:
+    EfStepRepository.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class EfStepRepository
+      {
+          private readonly TaskFlowDbContext _db;
+          private readonly ICurrentUser _user;
+
+          public EfStepRepository(TaskFlowDbContext db, ICurrentUser user)
+          {
+              _db = db;
+              _user = user;
+          }
+
+          // Only steps of tasks that belong to the signed-in user.
+          private IQueryable<TaskStep> MySteps()
+          {
+              int userId = _user.Id;
+              return _db.Steps.Where(s => s.TaskItem!.UserId == userId);
+          }
+
+          // The new step goes last. Null means: you have no such task.
+          public async Task<TaskStep?> AddAsync(int taskId, string text)
+          {
+              int userId = _user.Id;
+              if (!await _db.Tasks.AnyAsync(t => t.Id == taskId && t.UserId == userId))
+              {
+                  return null;
+              }
+              int last = await _db.Steps.Where(s => s.TaskItemId == taskId).MaxAsync(s => (int?)s.Position) ?? 0;
+              var step = new TaskStep { TaskItemId = taskId, Text = text.Trim(), Position = last + 1 };
+              _db.Steps.Add(step);
+              await _db.SaveChangesAsync();
+              return step;
+          }
+
+          // Swaps the step with the one just above it. The first step stays first, and that's fine: true.
+          // False means: you have no such step.
+          public async Task<bool> MoveUpAsync(int taskId, int stepId)
+          {
+              var step = await MySteps().FirstOrDefaultAsync(s => s.Id == stepId && s.TaskItemId == taskId);
+              if (step is null)
+              {
+                  return false;
+              }
+              var above = await MySteps().Where(s => s.TaskItemId == taskId && s.Position < step.Position)
+                                         .OrderByDescending(s => s.Position)
+                                         .FirstOrDefaultAsync();
+              if (above is not null)
+              {
+                  (step.Position, above.Position) = (above.Position, step.Position);
+                  await _db.SaveChangesAsync();
+              }
+              return true;
+          }
+
+          // Removes every ticked step of one task, and says how many.
+          public async Task<int> ClearDoneAsync(int taskId)
+          {
+              return await MySteps().Where(s => s.TaskItemId == taskId && s.Done).ExecuteDeleteAsync();
+          }
+      }
+  tests:
+  - label: add a step
+    main: |-
+      await using var db = await TaskFlowDbContext.CreateAsync();
+      var ana = new EfStepRepository(db, new Asking(1));
+      var ben = new EfStepRepository(db, new Asking(2));
+      var step = await ana.AddAsync(1, "  Return the keys ");
+      §
+      Console.WriteLine($"{step?.Text}|{step?.Position}");
+      await TaskFlowDbContext.ShowAsync(1);
+    say: “Return the keys” at position 5, after Book the van
+    hint: One more than the highest position. And cut the spaces at the ends.
+    lines:
+    - Return the keys|5
+    - 1 Buy boxes (done)
+    - 2 Pack books
+    - 4 Book the van
+    - 5 Return the keys
+  - label: the first step of a task
+    main: |-
+      await using var db = await TaskFlowDbContext.CreateAsync();
+      var ana = new EfStepRepository(db, new Asking(1));
+      var ben = new EfStepRepository(db, new Asking(2));
+      await ana.AddAsync(2, "Find the number");
+      §
+      await TaskFlowDbContext.ShowAsync(2);
+    say: position 1
+    hint: Without steps, the highest position is null. Then start at 1.
+    lines:
+    - 1 Find the number
+  - label: Ben adds a step to Ana’s task
+    main: |-
+      await using var db = await TaskFlowDbContext.CreateAsync();
+      var ana = new EfStepRepository(db, new Asking(1));
+      var ben = new EfStepRepository(db, new Asking(2));
+      var step = await ben.AddAsync(1, "Ben was here");
+      var none = await ana.AddAsync(99, "Nowhere");
+      §
+      Console.WriteLine($"{step is null}, {none is null}, {TaskFlowDbContext.CountSteps(1, 99)}");
+    rx: ^True, True, 3$
+    say: null, and nothing is added
+    hint: Check that the task is theirs before you add.
+  - label: move “Book the van” up
+    main: |-
+      await using var db = await TaskFlowDbContext.CreateAsync();
+      var ana = new EfStepRepository(db, new Asking(1));
+      var ben = new EfStepRepository(db, new Asking(2));
+      bool ok = await ana.MoveUpAsync(1, 3);
+      §
+      Console.WriteLine(ok);
+      await TaskFlowDbContext.ShowAsync(1);
+    say: Book the van is now second
+    hint: Its neighbour has position 2, although its own is 4.
+    lines:
+    - 'True'
+    - 1 Buy boxes (done)
+    - 2 Book the van
+    - 4 Pack books
+  - label: move the first step up
+    main: |-
+      await using var db = await TaskFlowDbContext.CreateAsync();
+      var ana = new EfStepRepository(db, new Asking(1));
+      var ben = new EfStepRepository(db, new Asking(2));
+      bool ok = await ana.MoveUpAsync(1, 1);
+      §
+      Console.WriteLine(ok);
+      await TaskFlowDbContext.ShowAsync(1);
+    say: true, and nothing changes
+    hint: There is no step above. That isn’t an error.
+    lines:
+    - 'True'
+    - 1 Buy boxes (done)
+    - 2 Pack books
+    - 4 Book the van
+  - label: Ben moves Ana’s step
+    main: |-
+      await using var db = await TaskFlowDbContext.CreateAsync();
+      var ana = new EfStepRepository(db, new Asking(1));
+      var ben = new EfStepRepository(db, new Asking(2));
+      bool ok = await ben.MoveUpAsync(1, 3), wrongTask = await ana.MoveUpAsync(2, 3);
+      §
+      Console.WriteLine($"{ok}, {wrongTask}");
+      await TaskFlowDbContext.ShowAsync(1);
+    say: false, and nothing changes
+    hint: Start from MySteps(). And the step must belong to the task in the address.
+    lines:
+    - False, False
+    - 1 Buy boxes (done)
+    - 2 Pack books
+    - 4 Book the van
+  - label: clear the ticked steps
+    main: |-
+      await using var db = await TaskFlowDbContext.CreateAsync();
+      var ana = new EfStepRepository(db, new Asking(1));
+      var ben = new EfStepRepository(db, new Asking(2));
+      int n = await ana.ClearDoneAsync(1);
+      §
+      Console.WriteLine(n);
+      await TaskFlowDbContext.ShowAsync(1);
+      await TaskFlowDbContext.ShowAsync(3);
+    say: 1 step removed, and the other tasks are untouched
+    hint: Only ticked steps, and only of this task.
+    lines:
+    - '1'
+    - 2 Pack books
+    - 4 Book the van
+    - 1 Choose a cake (done)
+  - label: Ben clears Ana’s steps
+    main: |-
+      await using var db = await TaskFlowDbContext.CreateAsync();
+      var ana = new EfStepRepository(db, new Asking(1));
+      var ben = new EfStepRepository(db, new Asking(2));
+      int n = await ben.ClearDoneAsync(1);
+      §
+      Console.WriteLine($"{n}, {TaskFlowDbContext.CountSteps(1, 2, 3)}");
+    rx: ^0, 4$
+    say: 0, and all four steps are still there
+    hint: Start from MySteps().
+steps-api:
+  chapter: 30
+  title: The checklist for programs
+  task: 'The two GET addresses work. Add the other three: **add** a step (201, with the new step and its address), **tick or untick** one (200, with the step), and **remove** one (204). If the task or the step doesn’t exist, or belongs to someone else, the answer is 404. The repository already checks the owner.'
+  start:
+    StepsApiController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      [ApiController]
+      [Route("api/tasks/{taskId:int}/steps")]
+      public class StepsApiController : ControllerBase
+      {
+          private readonly IStepRepository _steps;
+
+          public StepsApiController(IStepRepository steps)
+          {
+              _steps = steps;
+          }
+
+          // GET /api/tasks/1/steps: 200 with the list, or 404
+          [HttpGet]
+          public async Task<ActionResult<List<StepDto>>> GetAll(int taskId)
+          {
+              var steps = await _steps.GetForTaskAsync(taskId);      // null: you have no such task
+              return steps is null ? NotFound() : steps.Select(StepDto.From).ToList();
+          }
+
+          // GET /api/tasks/1/steps/2: 200, or 404
+          [HttpGet("{stepId:int}")]
+          public async Task<ActionResult<StepDto>> GetOne(int taskId, int stepId)
+          {
+              var step = await _steps.FindAsync(taskId, stepId);
+              return step is null ? NotFound() : StepDto.From(step);
+          }
+
+          // POST /api/tasks/1/steps: 201 with the new step, 400 or 404
+
+          // POST /api/tasks/1/steps/2/toggle: 200 with the step, or 404
+
+          // DELETE /api/tasks/1/steps/2: 204, or 404
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton<IStepRepository, StepRepository>();
+      var app = builder.Build();
+      app.MapControllers();
+      app.Run();
+
+      Server.SignIn(1, "Ana");
+      Server.Post("/api/tasks/1/steps", """{"text": "Return the keys"}""");
+      Server.Post("/api/tasks/1/steps/2/toggle", "");
+      Server.Delete("/api/tasks/1/steps/1");
+      Server.Get("/api/tasks/1/steps");
+    Steps.cs: '@@Steps30.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`[HttpPost]` stands above `Add(int taskId, StepInput input)`. The number comes from the address, and the input from the JSON. `[ApiController]` answers 400 for a wrong text by itself.'
+  - '201 with an address: `CreatedAtAction(nameof(GetOne), new { taskId, stepId = step.Id }, StepDto.From(step))`.'
+  - '`[HttpPost("{stepId:int}/toggle")]` and `[HttpDelete("{stepId:int}")]`. For the delete: `NoContent()` if it worked, otherwise `NotFound()`.'
+  model:
+    StepsApiController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      [ApiController]
+      [Route("api/tasks/{taskId:int}/steps")]
+      public class StepsApiController : ControllerBase
+      {
+          private readonly IStepRepository _steps;
+
+          public StepsApiController(IStepRepository steps)
+          {
+              _steps = steps;
+          }
+
+          // GET /api/tasks/1/steps: 200 with the list, or 404
+          [HttpGet]
+          public async Task<ActionResult<List<StepDto>>> GetAll(int taskId)
+          {
+              var steps = await _steps.GetForTaskAsync(taskId);      // null: you have no such task
+              return steps is null ? NotFound() : steps.Select(StepDto.From).ToList();
+          }
+
+          // GET /api/tasks/1/steps/2: 200, or 404
+          [HttpGet("{stepId:int}")]
+          public async Task<ActionResult<StepDto>> GetOne(int taskId, int stepId)
+          {
+              var step = await _steps.FindAsync(taskId, stepId);
+              return step is null ? NotFound() : StepDto.From(step);
+          }
+
+          // POST /api/tasks/1/steps: 201 with the new step, 400 or 404
+          [HttpPost]
+          public async Task<ActionResult<StepDto>> Add(int taskId, StepInput input)
+          {
+              var step = await _steps.AddAsync(taskId, input.Text!);
+              return step is null
+                  ? NotFound()
+                  : CreatedAtAction(nameof(GetOne), new { taskId, stepId = step.Id }, StepDto.From(step));
+          }
+
+          // POST /api/tasks/1/steps/2/toggle: 200 with the step, or 404
+          [HttpPost("{stepId:int}/toggle")]
+          public async Task<ActionResult<StepDto>> Toggle(int taskId, int stepId)
+          {
+              var step = await _steps.ToggleAsync(taskId, stepId);
+              return step is null ? NotFound() : StepDto.From(step);
+          }
+
+          // DELETE /api/tasks/1/steps/2: 204, or 404
+          [HttpDelete("{stepId:int}")]
+          public async Task<IActionResult> Delete(int taskId, int stepId)
+          {
+              return await _steps.DeleteAsync(taskId, stepId) ? NoContent() : NotFound();
+          }
+      }
+  tests:
+  - label: add a step
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton<IStepRepository, StepRepository>();
+      var app = builder.Build();
+      app.MapControllers();
+      Server.SignIn(1, "Ana");
+      §
+      Server.Post("/api/tasks/1/steps", """{"text": "Return the keys"}""");
+    rx: 201 Created[\s\S]*/api/tasks/1/steps/5[\s\S]*"text":"Return the keys","done":false,"position":4
+    say: 201, the address /api/tasks/1/steps/5, and the new step
+    hint: Use CreatedAtAction with the name of GetOne.
+  - label: add an empty text
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton<IStepRepository, StepRepository>();
+      var app = builder.Build();
+      app.MapControllers();
+      Server.SignIn(1, "Ana");
+      §
+      Server.Post("/api/tasks/1/steps", """{"text": ""}""");
+    rx: 400[\s\S]*Please write what the step is
+    say: 400, with the message
+    hint: The parameter must be a StepInput.
+  - label: add to a task that isn’t there
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton<IStepRepository, StepRepository>();
+      var app = builder.Build();
+      app.MapControllers();
+      Server.SignIn(1, "Ana");
+      §
+      Server.Post("/api/tasks/99/steps", """{"text": "Nowhere"}""");
+    rx: '404'
+    say: '404'
+    hint: AddAsync gives null then.
+  - label: tick, then untick
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton<IStepRepository, StepRepository>();
+      var app = builder.Build();
+      app.MapControllers();
+      Server.SignIn(1, "Ana");
+      §
+      Server.Post("/api/tasks/1/steps/2/toggle", "");
+      Server.Post("/api/tasks/1/steps/2/toggle", "");
+    rx: 200 OK[\s\S]*"text":"Pack books","done":true[\s\S]*200 OK[\s\S]*"text":"Pack books","done":false
+    say: 200 with done:true, then done:false
+    hint: Return the step that ToggleAsync gives you.
+  - label: remove, twice
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton<IStepRepository, StepRepository>();
+      var app = builder.Build();
+      app.MapControllers();
+      Server.SignIn(1, "Ana");
+      §
+      Server.Delete("/api/tasks/1/steps/1");
+      Server.Delete("/api/tasks/1/steps/1");
+      Server.Get("/api/tasks/1/steps/1");
+    rx: ^(?=[\s\S]*204[\s\S]*404[\s\S]*404)(?![\s\S]*204[\s\S]*204)
+    say: 204, then 404
+    hint: The second time, there is nothing to remove.
+  - label: Ben tries Ana’s steps
+    main: |-
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllers();
+      builder.Services.AddSingleton<IStepRepository, StepRepository>();
+      var app = builder.Build();
+      app.MapControllers();
+      Server.SignIn(2, "Ben");
+      §
+      Server.Post("/api/tasks/1/steps", """{"text": "Ben was here"}""");
+      Server.Post("/api/tasks/1/steps/2/toggle", "");
+      Server.Delete("/api/tasks/1/steps/2");
+    rx: 404[\s\S]*404[\s\S]*404
+    say: 404, three times
+    hint: The repository gives null or false. Turn both into NotFound().
+missing-test:
+  chapter: 30
+  title: 'The missing test: removing a step'
+  task: Criterion 3, “I can remove a step”, has no test yet. Write the tests that would notice a mistake. After a delete, the right step is gone and **the others are still there**. Someone else’s step can’t be removed. And a step that doesn’t exist gives false. You decide the names of the tests.
+  start:
+    RemoveStepTests.cs: |
+      public class RemoveStepTests
+      {
+          // Ana is user 1. Her task 1 has the steps 1 Buy boxes, 2 Pack books and 3 Book the van.
+          // Ben is user 2. His task 3 has the step 4 Choose a cake.
+          private readonly StepRepository _ana = new(1);
+
+          [Fact]
+          public async Task Delete_YourOwnStep_SaysTrue()
+          {
+              Assert.True(await _ana.DeleteAsync(1, 2));
+          }
+
+          // What else must be true after a step was removed?
+
+      }
+    Program.cs: |
+      Tests.Run();   // like "dotnet test"
+    Steps.cs: '@@StepsToTest30.cs'
+    Xunit.cs: '@@Xunit.cs'
+  hints:
+  - '`await _ana.GetForTaskAsync(1)` gives the steps that are left. Compare their texts: `Assert.Equal(new[] { … }, left!.Select(s => s.Text))`.'
+  - '`_ana.As(2)` is the same data, seen by Ben. Let Ana try to remove step 4 of task 3. Then look as Ben: is it still there?'
+  - 'A step number that doesn’t belong to the task in the address counts as unknown too: `DeleteAsync(2, 1)`.'
+  model:
+    RemoveStepTests.cs: |
+      public class RemoveStepTests
+      {
+          // Ana is user 1. Her task 1 has the steps 1 Buy boxes, 2 Pack books and 3 Book the van.
+          // Ben is user 2. His task 3 has the step 4 Choose a cake.
+          private readonly StepRepository _ana = new(1);
+
+          [Fact]
+          public async Task Delete_YourOwnStep_SaysTrue()
+          {
+              Assert.True(await _ana.DeleteAsync(1, 2));
+          }
+
+          [Fact]
+          public async Task Delete_RemovesOnlyThatStep()
+          {
+              await _ana.DeleteAsync(1, 2);
+
+              var left = await _ana.GetForTaskAsync(1);
+              Assert.Equal(new[] { "Buy boxes", "Book the van" }, left!.Select(s => s.Text));
+          }
+
+          [Fact]
+          public async Task Delete_SomeoneElsesStep_IsRefused()
+          {
+              Assert.False(await _ana.DeleteAsync(3, 4));
+
+              var ben = _ana.As(2);
+              Assert.Single((await ben.GetForTaskAsync(3))!);
+          }
+
+          [Fact]
+          public async Task Delete_StepOfAnotherTask_IsRefused()
+          {
+              Assert.False(await _ana.DeleteAsync(2, 1));
+          }
+
+          [Fact]
+          public async Task Delete_UnknownStep_SaysFalse()
+          {
+              Assert.False(await _ana.DeleteAsync(1, 99));
+          }
+
+      }
+  tests:
+  - label: the right code
+    main: |-
+      §
+      var r = Tests.Run(true); Console.WriteLine($"failed: {r.Failed}, {(r.Passed >= 3 ? "enough tests" : $"only {r.Passed} passed")}");
+    rx: '^failed: 0, enough tests$'
+    say: at least 3 tests, and none fails
+    hint: A test that fails with the right code is wrong itself. Read its message.
+  - label: 'mistake: it says true, but removes nothing'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(1));
+    rx: ^found$
+    say: your tests find it
+    hint: Look at the list after the delete.
+  - label: 'mistake: it removes every step of the task'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(2));
+    rx: ^found$
+    say: your tests find it
+    hint: Check that the others are still there.
+  - label: 'mistake: it removes the first step, not the chosen one'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(3));
+    rx: ^found$
+    say: your tests find it
+    hint: Compare the texts, not only the number of steps. And don’t choose the first step.
+  - label: 'mistake: anyone can remove anyone’s steps'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(4));
+    rx: ^found$
+    say: your tests find it
+    hint: Let Ana try to remove Ben’s step 4 from task 3.
+  - label: 'mistake: an unknown step gives true'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(5));
+    rx: ^found$
+    say: your tests find it
+    hint: Use a number that doesn’t exist, such as 99.

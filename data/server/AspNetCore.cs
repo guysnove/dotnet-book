@@ -62,7 +62,7 @@ namespace Microsoft.AspNetCore.Http
     public static class Results
     {
         public static IResult Ok(object? value = null) => new Answer(200, value);
-        public static IResult Json(object? value) => new Answer(200, value);
+        public static IResult Json(object? value, object? options = null, string? contentType = null, int? statusCode = null) => new Answer(statusCode ?? 200, value);
         public static IResult Text(string text) => new Answer(200, text, Plain: true);
         public static IResult Content(string text, string? contentType = null) => new Answer(200, text, Plain: true);
         public static IResult Created(string? uri, object? value) => new Answer(201, value, uri);

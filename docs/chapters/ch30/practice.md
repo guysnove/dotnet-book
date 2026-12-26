@@ -4,8 +4,12 @@ chapter: 30
 
 # Practice for chapter 30
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+These are the pieces of the checklist feature, one for each layer: the logic, the repository, the API, and the missing test. The database, the server and xUnit are tiny copies. The pages, the migration, Git and the upgrade still need your own computer.
 
 All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114 and EF Core 10.0.14.
 Start from the finished code in `code/TaskFlow` (or your own build of the checklist feature).
@@ -18,6 +22,8 @@ Run the tests with `dotnet test` in `code/` before you start: everything should 
 4. In `TaskItem.StepProgress()`, choose `"step"` or `"steps"` with `Steps.Count == 1 ? … : …`.
 5. `dotnet test` → green. Commit.
 
+{{exercise step-progress}}
+
 ## Guided exercise 2 — "Clear ticked steps"
 1. `IStepRepository`: `Task<int?> ClearDoneAsync(int taskId);` (null = no such task of yours).
 2. `EfStepRepository`: check `TaskIsMineAsync`, then one `ExecuteDeleteAsync` over `MySteps()` for this task's done steps.
@@ -25,10 +31,14 @@ Run the tests with `dotnet test` in `code/` before you start: everything should 
 4. `_Steps.cshtml`: a form with a "Clear ticked steps" button, only when `Model.Steps.Any(s => s.Done)`.
 5. Integration test: three steps, tick the first and last, post, check that only the middle one is left.
 
+{{exercise steps-repository}}
+
 ## Guided exercise 3 — progress in the API
 1. Add `int StepsDone, int StepsTotal` at the end of `TaskDto`, and fill them in `From()` from `task.Steps`.
 2. Integration test: two steps, tick one, `GET /api/tasks/{id}` → `stepsDone: 1`, `stepsTotal: 2`.
 3. Why is adding fields to an API answer safe, and renaming one not?
+
+{{exercise steps-api}}
 
 ## Independent exercises
 - **A. Move a step up.** An ↑ button on every step but the first; `POST /tasks/{taskId}/steps/{stepId}/up` swaps its `Position` with the step just above it (the highest position lower than its own). Moving the first step up does nothing and is not an error. Test both.
@@ -49,6 +59,8 @@ Every acceptance criterion has an automated test, except number 3: removing a st
 2. A second user can’t remove the step: the answer is 404, and the step is still there.
 3. You have seen the test fail once. Break the remove action on purpose, run the test, then repair it.
 4. You can explain in two sentences which future mistake this test would catch.
+
+{{exercise missing-test}}
 
 ## Final assignment — archive a project
 This time there are no steps to follow, and no solution. A user wants to **archive** a finished project, and to **restore** it later.
@@ -95,8 +107,6 @@ All solutions live in `code/Solutions/Practice`, a full copy of TaskFlow. `dotne
 ```
 Tests: `StepProgress_OneStepDone_IsSingular` added; `"0 of 1 steps done"` became `"0 of 1 step done"` in two tests.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided 2 — clear ticked steps</summary>
@@ -121,8 +131,6 @@ Tests: `StepProgress_OneStepDone_IsSingular` added; `"0 of 1 steps done"` became
     }
 ```
 View: a form posting to `asp-action="ClearDone"`, shown when `Model.Steps.Any(s => s.Done)`. Test: `G2_ClearDone_RemovesOnlyTickedSteps`.
-
-
 
 </details>
 
@@ -156,8 +164,6 @@ public record TaskDto(
 ```
 Adding fields is safe: existing clients ignore unknown fields. Renaming or removing one breaks them. Test: `G3_TaskDto_IncludesStepCounts`.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Independent A — move a step up</summary>
@@ -184,8 +190,6 @@ Adding fields is safe: existing clients ignore unknown fields. Renaming or remov
 ```
 Tests: `IA_MoveUp_SwapsWithTheStepAbove`, `IA_MoveUp_FirstStep_StaysFirst`.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Independent B — "All steps are done"</summary>
@@ -203,23 +207,17 @@ Tests: `IA_MoveUp_SwapsWithTheStepAbove`, `IA_MoveUp_FirstStep_StaysFirst`.
 ```
 Test: `IB_AllStepsDone_SuggestsMarkingTheTaskDone`.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Case study fix also in the solution</summary>
 
 The rate-limit fix (partition the API limit by `ClaimTypes.NameIdentifier`, not `Identity.Name`) is in both `code/TaskFlow` and the solution. Without it, these practice tests got 429, because every test user is named "Pat".
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Quiz answers</summary>
 
 Every answer, with its reason, appears in the [quiz of this chapter](quiz.md) as soon as you choose.
-
-
 
 </details>
 

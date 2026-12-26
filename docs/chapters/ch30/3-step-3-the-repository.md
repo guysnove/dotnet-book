@@ -31,7 +31,9 @@ And add: check the task, then find the highest position so far. `MaxAsync` of an
 
 ### A question worth asking: two adds at the same moment?
 
-{{picture 30-061-0 | A question worth asking: two adds at the same moment? Two requests read "highest position = 4" at the same time — both new steps get position 5. Result: two steps with equal positions; their order is undecided. Annoying, not dangerous — so it's accepted, and written down.}}
+> **Two requests read “highest position = 4” at the same time, and both new steps get position 5.**
+>
+> Result: two steps with equal positions; their order is undecided. Annoying, not dangerous. So it’s accepted, and written down.
 
 A question a good reviewer would ask about `AddAsync`. What if two requests add a step to the same task at exactly the same moment? Both read: the highest position is four. Both save position five. The result: two steps with the same position, so their order isn’t defined. That’s annoying, but not dangerous: no data is lost, and nobody sees someone else’s steps. For a personal checklist, where one person adds steps by hand, it’s very unlikely.
 
@@ -47,15 +49,32 @@ Toggle: find the step, through `MySteps`, flip Done, with the not operator, and 
 
 And delete, with `ExecuteDeleteAsync`, the sister of the Execute Update Async that marks a task done in the task repository: one delete statement, sent straight to the database, without loading the step first. It returns how many rows were deleted: one means it worked; zero means there was no such step, of yours.
 
+[Write it here and check it](practice.md#steps-repository){ .btn }
+
 ### Two ways to change data with EF Core
 
-{{picture 30-064-0 | Two ways to change data with EF Core. Load, change, SaveChanges; ToggleAsync; a SELECT, then an UPDATE EF tracks what changed the changed entity can be returned; concurrency tokens are checked; ExecuteUpdate ExecuteDelete; DeleteAsync; one statement, nothing loaded fast, even for many rows returns only a row count; tracked entities aren't updated; Toggle needs the step afterwards (the API returns it), so it loads it. Delete only needs "did it work?".}}
+| What to compare | Load, change, SaveChanges | ExecuteUpdate / ExecuteDelete |
+| --- | --- | --- |
+| Used in | `ToggleAsync` | `DeleteAsync` |
+| SQL | a SELECT, then an UPDATE | one statement, nothing loaded |
+| Good at | EF tracks what changed | fast, even for many rows |
+| You get back | the changed entity | only a row count |
+| Watch out | concurrency tokens are checked | tracked entities aren’t updated |
+
+Toggle needs the step afterwards (the API returns it), so it loads it. Delete only needs “did it work?”.
 
 You’ve now seen both ways of changing data with `EntityFrameworkCore`. Let’s compare them. Load, change, save changes: a select, then an update. EF tracks what changed, and you have the changed object afterwards. Toggle uses it, because the API returns the step’s new state. Execute update and execute delete: one statement, nothing loaded, fast even for thousands of rows. But all you get back is a number of rows. So the choice follows from what you need afterwards. Toggle needs the step. Delete only needs to know whether it worked.
 
 ### One tick, from click to page
 
-{{picture 30-065-0 | One tick, from click to page. A picture. The text of the lesson describes it.}}
+1. **Click the ○ button:** POST /tasks/5/steps/1/toggle.
+2. **Middleware:** cookie → Ana; rate limits.
+3. **Routing + anti-forgery:** StepsController.Toggle, token OK.
+4. **ToggleAsync:** SELECT … JOIN Tasks … UserId.
+5. **SaveChanges:** UPDATE Steps SET Done.
+6. **302 → /tasks/5#steps:** Post/Redirect/Get.
+7. **GET /tasks/5:** FindAsync, with the steps.
+8. **Details + _Steps:** ✓ and “1 of 4 steps done”.
 
 Let’s follow one tick all the way, because it uses almost every chapter of the course. Ana clicks the circle next to buy boxes. Her browser posts the little form: `/tasks/5/steps/1/toggle`, with the hidden anti-forgery token. The middleware: authentication reads her cookie, and now the request belongs to Ana. The rate limiter counts it. Routing picks Steps Controller’s toggle action, and the anti-forgery filter checks the token. `ToggleAsync` runs the select, joined with Tasks, filtered by Ana’s id. Save changes sends one update.
 
@@ -63,51 +82,64 @@ The action answers 302, to the task’s page, at the checklist. The browser foll
 
 ### The SQL behind one tick
 
-{{picture 30-066-0 | The SQL behind one tick. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 - TaskFlow's console, Development, Ana ticks "Buy boxes"; $ # SELECT: find the step, only through my tasks; SELECT "s"."Id", "s"."Done", "s"."Position", "s"."TaskItemId", "s"."Text"; FROM "Steps" AS "s"; INNER JOIN "Tasks" AS "t" ON "S"."TaskItemId" = "t"."Id"; WHERE "t"."UserId" = @userId AND "s"."Id" = @stepId AND "s"."TaskItemId" = @taskId; -- parameters: @userId='?' (DbType = Int32), @stepId='?' (DbType = Int32), @taskId='?'; (DbType = Int32) … The picture shows more.}}
-
-{{picture 30-066-1 | Question: Ben sends a toggle for Ana's step, through MySteps(). What does the SELECT return? A) Ana's step. B) No row: the WHERE needs Ben's user id on the task. C) An error. D) All of Ana's steps.}}
+```text
+# SELECT: find the step, only through my tasks
+SELECT "s"."Id", "s"."Done", "s"."Position", "s"."TaskItemId", "s"."Text"
+FROM "Steps" AS "s"
+INNER JOIN "Tasks" AS "t" ON "s"."TaskItemId" = "t"."Id"
+WHERE "t"."UserId" = @userId AND "s"."Id" = @stepId AND "s"."TaskItemId" = @taskId
+LIMIT 1
+-- parameters: @userId='?' (DbType = Int32), @stepId='?' (DbType = Int32), @taskId='?'
+  (DbType = Int32)
+# UPDATE: one column
+UPDATE "Steps" SET "Done" = @p0
+WHERE "Id" = @p1
+RETURNING 1;
+-- parameters: @p1='?' (DbType = Int32), @p0='?' (DbType = Boolean)
+```
 
 Here’s the real SQL, from TaskFlow’s console in Development, when Ana ticked buy boxes. First, the select. Look for the inner join with Tasks, on the task’s id. And the where clause: the step’s id, the task’s id, and the task’s user id, all three as parameters. That’s `MySteps`, turned into SQL. Then the update: one column, Done, for one row, by its id. Entity Framework only sends what changed.
 
-### CHECKPOINT - PAUSE AND THINK
+### Quick check
 
-{{picture 30-067-0 | Question: Ben sends a toggle for Ana's step, through MySteps(). What does the SELECT return? A) Ana's step. B) No row: the WHERE needs Ben's user id on the task. C) An error. D) All of Ana's steps. Note: The user id is part of the WHERE: no row matches, so ToggleAsync returns null > 404.}}
-
-A checkpoint. Ben sends a toggle for Ana’s step. What does the select return?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-B. No row. The where clause requires the task’s user id to be Ben’s id, and Ana’s task has Ana’s id. So the select finds nothing, toggle returns null, and the controller answers 404. Nothing is updated.
-
-</details>
+{{ask ch30-q31}}
 
 ### The task list: one query, not one per task
 
-{{picture 30-068-0 | The task list: one query, not one per task. Text in a terminal window. The text of the lesson describes it.}}
+```text
+# GetAllAsync, with Include(Project) and Include(Steps)
+SELECT "t"."Id", "t"."CreatedOn", "t"."Done", "t"."Due", "t"."Notes", "t"."Priority",
+  "t"."ProjectId", "t"."Title", "t"."UserId", "t"."Version", "p"."Id", "p"."Description",
+  "p"."Name", "p"."UserId", "s"."Id", "s"."Done", "s"."Position", "s"."TaskItemId",
+  "s"."Text"
+FROM "Tasks" AS "t"
+LEFT JOIN "Projects" AS "p" ON "t"."ProjectId" = "p"."Id"
+LEFT JOIN "Steps" AS "s" ON "t"."Id" = "s"."TaskItemId"
+WHERE "t"."UserId" = @userId
+ORDER BY "t"."Done", "t"."Due" IS NULL, "t"."Due", "t"."Id", "p"."Id"
+-- parameters: @userId='?' (DbType = Int32)
+```
 
 And here’s the query behind the task list, now that it includes the steps. One query, with two left joins: one to Projects, one to Steps. Left join, because a task with no project, or no steps, must still appear. Entity Framework then groups the rows back into tasks, each with its list of steps. A task with four steps comes back as four rows, which EF turns into one task object. The alternative, one extra query per task to fetch its steps, is a classic performance mistake called N plus one. Include avoids it.
 
 ### Is loading every step just to count them wasteful?
 
-{{picture 30-069-0 | Is loading every step just to count them wasteful? Include(t > t.Steps); what TaskFlow does; simple: StepProgress() works everywhere; loads every step's text, too; fine for dozens of steps per user; the same code for the page and the list; Count in the database a projection; Select(t > new {t, Done = t.Steps.Count(s > s.Done), only two numbers per task better for thousands of steps; more code: a separate view model; Start simple. Measure. Optimise when the numbers say so — not before.}}
+| What to compare | `Include(t => t.Steps)` | Count in the database |
+| --- | --- | --- |
+| What it is | what TaskFlow does | a projection: `Select(t => new { t, Done = t.Steps.Count(s => s.Done), … })` |
+| What it loads | every step’s text, too | only two numbers per task |
+| Fits | dozens of steps per user | thousands of steps |
+| Code | simple: `StepProgress()` works everywhere | more: a separate view model |
 
-{{picture 30-069-1 | Question: Why does MySteps() join the Tasks table? A) Steps have no Text without it. B) Steps have no UserId: the owner is found through the task. C) SQLite requires joins. D) To sort the steps.}}
+Start simple. Measure. Optimise when the numbers say so, not before.
 
 A fair review question: the list only needs two numbers per task. Isn’t loading every step’s text wasteful? Including the steps is simple: `StepProgress` works the same everywhere. It does load every step’s text, which is fine for the dozens of steps a person typically has. The alternative: ask the database to count, with a projection, a Select that builds just the numbers you need. Only two numbers per task cross the wire. Better for thousands of steps, but more code, and a separate view model.
 
 The professional answer: start simple, measure, and optimise when the numbers say so. The request timing middleware from Chapter 21 already logs how long each page takes. If the task list ever gets slow, you’ll see it there first.
 
-### CHECKPOINT - PAUSE AND THINK
+### Quick check
 
-{{picture 30-070-0 | Question: Why does MySteps() join the Tasks table? A) Steps have no Text without it. B) Steps have no UserId: the owner is found through the task. C) SQLite requires joins. D) To sort the steps. Note: Ownership lives on the task; the join reaches it.}}
-
-A checkpoint. Why does the query for `MySteps` join the Tasks table?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-B. Steps don’t store a user id. A step’s owner is its task’s owner, so the query must reach the task to check it. One fact, stored in one place.
-
-</details>
+{{ask ch30-q32}}
 
 ### One change to the task repository
 
@@ -117,20 +149,19 @@ One more change, in the existing task repository. The task list needs each task�
 
 ### Registering it: a one-line diff
 
-{{picture 30-072-0 | Registering it: a one-line diff. Real output - .NET SDK 10.0.114 git diff, before the commit; $ git diff -U1 TaskFlow/Program.cs; diff --git a/TaskFlow/Program.cs b/TaskFlow/Program.cs; index 25b6181..c046073 100644; --- a/TaskFlow/Program.cs; +++ b/TaskFlow/Program.cs; @@ -33,2 +33,3 @@ builder.Services.AddScoped<ITaskRepository, EfTaskRepository>(); builder.Services.AddScoped<IProjectRepository, EfProjectRepository>(); // Chapter 24; builder.Services.AddScoped<IStepRepository, EfStepRepository>(); // Chapter 30}}
-
-{{picture 30-072-1 | Question: Why is EfStepRepository registered with AddScoped, not AddSingleton? A) Singletons are slower. B) It uses the DbContext and the current user which belong to one request. C) AddSingleton doesn't work with interfaces. D) Scoped is the default.}}
+```text
+$ git diff -U1 TaskFlow/Program.cs
+diff --git a/TaskFlow/Program.cs b/TaskFlow/Program.cs
+index 25b6181..c046073 100644
+--- a/TaskFlow/Program.cs
++++ b/TaskFlow/Program.cs
+@@ -33,2 +33,3 @@ builder.Services.AddScoped<ITaskRepository, EfTaskRepository>();
+ builder.Services.AddScoped<IProjectRepository, EfProjectRepository>();   // Chapter 24
++builder.Services.AddScoped<IStepRepository, EfStepRepository>();         // Chapter 30
+```
 
 And the repository must be registered with dependency injection. Here’s the change as Git shows it, with git diff. Lines starting with a plus were added. One line: add scoped, `IStepRepository`, `EfStepRepository`. Scoped, like the DbContext it uses, as you learned in Chapter 21. Reading your own diff before every commit is a great habit. It’s the cheapest code review there is: you’ll often spot a debugging line you forgot to remove, or a change you didn’t mean to make.
 
-### CHECKPOINT - PAUSE AND THINK
+### Quick check
 
-{{picture 30-073-0 | Question: Why is EfStepRepository registered with AddScoped, not AddSingleton? A) Singletons are slower. B) It uses the DbContext and the current user, which belong to one request. C) AddSingleton doesn't work with interfaces. D) Scoped is the default. Note: A singleton would keep one DbContext and one 'current user' for every request: Chapter 21's captive dependency.}}
-
-A checkpoint. Why add scoped, and not add singleton?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-B. The repository uses the DbContext and the current user, and both belong to one request. A singleton would keep the first ones forever, for every visitor. In Development, ASP.NET Core would refuse to start, as you saw in Chapter 21.
-
-</details>
+{{ask ch30-q33}}

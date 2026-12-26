@@ -4,8 +4,12 @@ chapter: 29
 
 # Practice for chapter 29
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+A web page can’t run a server, a proxy or Linux commands. So here you write the rules behind them: which address to believe, which backups to delete, which settings are missing. The health page has a tiny copy of ASP.NET Core. Publishing, the proxy and the real backup still need your own computer.
 
 All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114.
 Commands use Linux/macOS syntax (`NAME=value command`). In PowerShell: `$env:NAME="value"` then the command.
@@ -16,12 +20,16 @@ Commands use Linux/macOS syntax (`NAME=value command`). In PowerShell: `$env:NAM
 3. `dotnet TaskFlow.dll` — JSON log lines, including "Hosting environment: Production".
 4. Open http://127.0.0.1:5000, register: the task list is empty (no sample data in Production).
 
+{{exercise startup-check}}
+
 ## Guided exercise 2 — the proxy experiments
 1. Start as in 1, plus `ASPNETCORE_HTTPS_PORT=443`.
 2. Another terminal: `python3 code/Deploy/proxy.py` (listens on 8080).
 3. `curl -s -D - -o /dev/null http://127.0.0.1:8080/` and `/health` → 200.
 4. Comment out `app.UseForwardedHeaders();`, publish, restart, repeat → 307 to https://…  Put the line back.
    On Linux, try two clients with `curl --interface 127.0.0.3 …` and `--interface 127.0.0.4 …` against `POST /account/signin`.
+
+{{exercise client-address}}
 
 ## Guided exercise 3 — the keys experiment (Linux/macOS)
 1. Run with `HOME` set to an empty folder; register; open /tasks (signed in).
@@ -35,6 +43,10 @@ Commands use Linux/macOS syntax (`NAME=value command`). In PowerShell: `$env:NAM
 
 Solutions: `code/Solutions/TaskFlowPractice` (Program.cs) and `code/Solutions/backup.sh`. See also the answers at the end of this page.
 
+{{exercise health-json}}
+
+{{exercise old-backups}}
+
 ## Not run in the lessons (read and try on your own machine)
 `code/Deploy/Dockerfile` (+ `code/.dockerignore`), `code/Deploy/taskflow.service`, `code/Deploy/nginx-taskflow.conf`.
 The recording environment could not download Microsoft's container images:
@@ -43,8 +55,6 @@ Error response from daemon: failed to resolve reference "mcr.microsoft.com/dotne
 ```
 
 ## Answers
-
-
 
 <details class="answer" markdown="1"><summary>A. JSON health report (Solutions/TaskFlowPractice/Program.cs)</summary>
 
@@ -76,8 +86,6 @@ Transfer-Encoding: chunked
 
 {"status":"Healthy","totalMs":103,"checks":[{"name":"TaskFlowDbContext","status":"Healthy"}]}
 ```
-
-
 
 </details>
 
@@ -118,8 +126,6 @@ taskflow-20261108-140843.db
 taskflow-20261108-140844.db
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Reference: the case study's real results</summary>
@@ -128,8 +134,6 @@ taskflow-20261108-140844.db
 - Sign-in burst (client .3 ×5, then .4): ['127.0.0.3: 400', '127.0.0.3: 400', '127.0.0.3: 400', '127.0.0.3: 400', '127.0.0.3: 429', '127.0.0.4: 429']
 - Chapter 29's TaskFlow: ['127.0.0.3: 400', '127.0.0.3: 400', '127.0.0.3: 400', '127.0.0.3: 400', '127.0.0.3: 400', '127.0.0.4: 400']
 - Data protection: before restart 200, after a fresh HOME 302; with KeysPath 200 → 200
-
-
 
 </details>
 
