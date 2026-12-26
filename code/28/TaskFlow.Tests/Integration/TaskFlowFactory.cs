@@ -1,0 +1,24 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+
+namespace TaskFlow.Tests.Integration;
+
+// Starts the real TaskFlow in memory, for integration tests: real middleware, real controllers, real database.
+// Each factory gets its own SQLite file, so tests never touch taskflow.db.
+public class TaskFlowFactory : WebApplicationFactory<Program>
+{
+    private readonly string _dbFile = Path.Combine(Path.GetTempPath(), $"taskflow-test-{Guid.NewGuid():N}.db");
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseSetting("ConnectionStrings:TaskFlow", $"Data Source={_dbFile}");
+        builder.UseEnvironment("Development");
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        if (File.Exists(_dbFile)) File.Delete(_dbFile);
+    }
+}

@@ -1,0 +1,40 @@
+:root {
+  --bg: #fff8ee;
+  --text: #2b2b2b;
+  --brand: #b5462b;
+  --on-brand: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1d1b26;
+  --text: #ece8e1;
+  --brand: #e0a43a;
+  --on-brand: #1d1b26;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+h1 {
+  color: var(--brand);
+}
+
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--brand);
+  color: var(--on-brand);
+}
+
+:focus-visible {
+  outline: 3px solid #f0a35e;
+  outline-offset: 2px;
+}

@@ -1,0 +1,27 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 16px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 160px 1fr 160px;
+  grid-template-areas:
+    "header header header"
+    "nav    main   aside"
+    "footer footer footer";
+  gap: 8px;
+}
+
+.layout > * {
+  padding: 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  background-color: #eef1f7;
+}
+
+header { grid-area: header; background-color: #f6c9b9; }
+nav    { grid-area: nav; }
+main   { grid-area: main; min-height: 160px; background-color: #d4f0dc; }
+aside  { grid-area: aside; }
+footer { grid-area: footer; }

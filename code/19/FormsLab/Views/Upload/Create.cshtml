@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Upload a photo";
+}
+
+<h1>Upload a photo of your cake</h1>
+
+@if (ViewData["Received"] is string received)
+{
+    <div class="alert alert-success" role="status">@received</div>
+}
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="order-form">
+    <div class="mb-3">
+        <label for="photo" class="form-label">Photo (.jpg or .png, up to 1 MB)</label>
+        <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png" class="form-control">
+        @Html.ValidationMessage("photo", new { @class = "text-danger" })
+    </div>
+    <button type="submit" class="btn btn-primary">Upload</button>
+</form>

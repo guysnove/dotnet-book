@@ -1,0 +1,10 @@
+@{
+    Layout = "_Layout";   // a layout inside a layout
+}
+<div class="alert alert-warning py-2 small">Admin area: changes here affect every visitor.</div>
+<div class="row">
+    <nav class="col-sm-3" aria-label="Admin">
+        <ul class="list-unstyled"><li>Menu items</li><li>Opening hours</li></ul>
+    </nav>
+    <div class="col-sm-9">@RenderBody()</div>
+</div>

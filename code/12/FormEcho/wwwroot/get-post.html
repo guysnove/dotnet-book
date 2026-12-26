@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GET or POST</title>
+</head>
+<body>
+  <h1>GET or POST?</h1>
+  <form action="/echo" method="get">
+    <label for="q">Search the menu</label>
+    <input type="search" id="q" name="q">
+    <button type="submit">Search (GET)</button>
+  </form>
+
+  <form action="/echo" method="post">
+    <label for="msg">Leave a message</label>
+    <input type="text" id="msg" name="msg">
+    <button type="submit">Send (POST)</button>
+  </form>
+</body>
+</html>

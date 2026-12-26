@@ -1,0 +1,30 @@
+/* element selector: every p */
+p {
+  color: #444444;
+}
+
+/* class selector: anything with class="special" */
+.special {
+  color: #b5462b;
+  font-weight: bold;
+}
+
+/* id selector: the one element with id="notice" */
+#notice {
+  background-color: #ffe9a8;
+}
+
+/* descendant selector: li elements inside .drinks */
+.drinks li {
+  font-style: italic;
+}
+
+/* grouping: h1 and a share a rule */
+h1, a {
+  color: #1f5fa8;
+}
+
+/* a pseudo-class: a link while the mouse is over it */
+a:hover {
+  color: #b5462b;
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>More choices</title>
+</head>
+<body>
+  <h1>Build a cake box</h1>
+  <form action="/echo" method="post">
+    <p>
+      <label for="cakes">Cakes (hold Ctrl, or ⌘ on a Mac, to choose several)</label><br>
+      <select id="cakes" name="cakes" multiple size="6">
+        <optgroup label="Sponges">
+          <option value="vanilla">Vanilla</option>
+          <option value="chocolate">Chocolate</option>
+        </optgroup>
+        <optgroup label="Tarts">
+          <option value="lemon">Lemon</option>
+          <option value="apple">Apple</option>
+        </optgroup>
+      </select>
+    </p>
+    <p>
+      <label for="msgcard">Message on the card</label>
+      <input type="text" id="msgcard" name="card" list="card-ideas">
+      <datalist id="card-ideas">
+        <option value="Happy birthday!"></option>
+        <option value="Thank you!"></option>
+        <option value="Congratulations!"></option>
+      </datalist>
+    </p>
+    <button type="submit">Add to basket</button>
+  </form>
+</body>
+</html>

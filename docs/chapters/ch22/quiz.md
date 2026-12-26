@@ -1,0 +1,30 @@
+---
+chapter: 22
+---
+
+# Quiz and summary for chapter 22
+
+## Quiz
+
+{{quiz}}
+
+## What to remember
+
+### What you learned in this chapter
+
+{{picture 22-192-0 | What you learned in this chapter. A database keeps data on disk, with rules, for many users at once Tables, rows, columns; a primary key per row; NULL means no value CREATE TABLE with types, NOT NULL, DEFAULT, CHECK, UNIQUE SELECT ... WHERE ... ORDER BY ... LIMIT; COUNT, SUM, GROUP BY, HAVING, CASE INSERT, UPDATE, DELETE; WHERE first; BEGIN, COMMIT, ROLLBACK Foreign keys and JOIN (inner, left); indexes and query plan…}}
+
+Let’s sum up. A database keeps data on disk, enforces rules, and serves many users at once. It stores rows in tables, each row identified by a primary key, and NULL means no value. Create table defines columns, types, and rules. Select asks questions: filter, sort, limit, count, and group. Insert, update, and delete change data, safely with where and transactions. Foreign keys link tables, joins combine them, and indexes make searches fast. And C# talks to a database with a connection, a command, and a reader, always with parameters.
+
+### Words from this chapter
+
+{{picture 22-193-0 | Words from this chapter. table, row, column where data lives; one thing; one fact about every thing primary key a column that identifies each row (Id) foreign key a column holding another table's key (Projectid) NULL no value; tested with IS NULL constraint arule: NOT NULL, CHECK, UNIQUE, REFERENCES transaction changes that succeed or fail together (BEGIN, COMMIT, ROLLBACK) index a sorted lookup that makes searches f…}}
+
+Here are this chapter’s words in one place, to keep. Table, row, column. Primary key and foreign key. NULL, and constraints, the rules a database enforces. Transactions, indexes, and parameters. If you can explain each of these to someone else in one sentence, you’ve understood this chapter.
+
+### Your SQL cheat sheet
+
+{{picture 22-194-0 | Your SQL cheat sheet. cheat-sheet.sql -- pead SELECT Id, Title FROM Tasks WHERE Done = © AND Due IS NOT NULL ORDER BY Due LIMIT 10; SELECT Priority, COUNT(*) FROM Tasks GROUP BY Priority HAVING COUNT(*) > 1; SELECT t.Title, p.Name FROM Tasks AS t LEFT JOIN Projects AS p ON p.Id = t.ProjectId; -- change (WHERE first!) BEGIN; INSERT INTO Tasks (Title, Priority) VALUES ('Book dentist', 'Low'); UPDATE Tasks SET Done = 1 …}}
+
+And a one-page cheat sheet, with the shapes of everything you’ve used, also in your materials. Reading: select with where, order by and limit; grouping; and a left join. Changing, inside a transaction: insert, update, delete, each with where, and commit, or rollback. And design: create table, create index, and SQLite’s foreign key pragma. Keep it next to you while you practise. After a few days, you won’t need it.
+

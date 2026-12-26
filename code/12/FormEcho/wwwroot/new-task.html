@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow — New task</title>
+</head>
+<body>
+  <header>
+    <h1>TaskFlow</h1>
+    <nav><a href="#">My tasks</a> | <a href="#">Projects</a> | <a href="#">Sign out</a></nav>
+  </header>
+  <main>
+    <h2>New task</h2>
+    <form action="/echo" method="post">
+      <p>
+        <label for="title">Title</label>
+        <input type="text" id="title" name="Title" required maxlength="100">
+      </p>
+      <p>
+        <label for="due">Due date (optional)</label>
+        <input type="date" id="due" name="DueDate">
+      </p>
+      <p>
+        <label for="priority">Priority</label>
+        <select id="priority" name="Priority">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+        </select>
+      </p>
+      <p>
+        <label for="tnotes">Notes (up to 200 characters)</label><br>
+        <textarea id="tnotes" name="Notes" rows="3" cols="40" maxlength="200"></textarea>
+      </p>
+      <button type="submit">Add task</button>
+    </form>
+  </main>
+</body>
+</html>

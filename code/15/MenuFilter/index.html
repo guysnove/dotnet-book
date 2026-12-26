@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu filter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Menu</h1>
+    <p>
+      <input type="checkbox" id="veg-only">
+      <label for="veg-only">Vegetarian only</label>
+    </p>
+    <ul id="menu">
+      <li data-veg="yes">Lemon tart <button type="button" class="add">Add</button></li>
+      <li data-veg="no">Bacon roll <button type="button" class="add">Add</button></li>
+      <li data-veg="yes">Carrot cake <button type="button" class="add">Add</button></li>
+      <li data-veg="no">Ham sandwich <button type="button" class="add">Add</button></li>
+    </ul>
+    <p id="basket" aria-live="polite">Basket: empty</p>
+  </main>
+</body>
+</html>

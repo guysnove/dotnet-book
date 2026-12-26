@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send an order with fetch</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Order ahead</h1>
+    <form id="order" action="/echo" method="post">
+      <p>
+        <label for="name">Name</label><br>
+        <input type="text" id="name" name="name" required>
+      </p>
+      <p>
+        <label for="drink">Drink</label><br>
+        <select id="drink" name="drink">
+          <option value="coffee">Coffee</option>
+          <option value="tea">Tea</option>
+        </select>
+      </p>
+      <button type="submit">Send order</button>
+    </form>
+    <p id="result" role="status"></p>
+  </main>
+</body>
+</html>

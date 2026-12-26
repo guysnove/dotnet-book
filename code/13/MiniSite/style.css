@@ -1,0 +1,39 @@
+:root {
+  --leaf: #2e7d4f;
+  --leaf-light: #e5f3ea;
+  --soil: #5a4632;
+}
+
+body {
+  margin: 0;
+  font-family: Verdana, Geneva, sans-serif;
+  color: var(--soil);
+  background-color: var(--leaf-light);
+}
+
+header {
+  background-color: var(--leaf);
+  color: white;
+  padding: 12px 24px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+}
+
+nav a {
+  color: white;
+  font-weight: bold;
+}
+
+main {
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 8px 24px 16px;
+  background-color: white;
+  border-radius: 12px;
+}
+
+footer {
+  text-align: center;
+}

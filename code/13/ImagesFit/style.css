@@ -1,0 +1,26 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 0 16px;
+}
+
+.frame {
+  width: 420px;
+  border: 2px dashed #999999;
+}
+
+.flexible {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.thumbs img {
+  width: 140px;
+  height: 140px;
+  border: 2px solid #2f3a56;
+  margin: 8px 8px 0 0;
+}
+
+.fill    { object-fit: fill; }
+.cover   { object-fit: cover; }
+.contain { object-fit: contain; background-color: #eef1f7; }

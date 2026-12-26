@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a meeting room</title>
+</head>
+<body>
+  <h1>Book a meeting room</h1>
+  <form action="/echo" method="post">
+    <p>
+      <label for="room">Room</label>
+      <select id="room" name="room" required>
+        <option value="">Choose a room…</option>
+        <option value="small">Small room (4 people)</option>
+        <option value="large">Large room (12 people)</option>
+      </select>
+    </p>
+    <p>
+      <label for="day">Date</label>
+      <input type="date" id="day" name="date" min="2026-11-09" required>
+    </p>
+    <p>
+      <label for="from">From</label>
+      <input type="time" id="from" name="from" min="08:00" max="18:00" step="1800" required>
+      <label for="hours">for how many hours?</label>
+      <input type="number" id="hours" name="hours" min="1" max="4" value="1" required>
+    </p>
+    <p>
+      <input type="checkbox" id="coffee" name="coffee" value="yes">
+      <label for="coffee">Coffee and water for everyone</label>
+    </p>
+    <button type="submit">Book the room</button>
+  </form>
+</body>
+</html>

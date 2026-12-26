@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunny Café — Order ahead</title>
+  <link rel="stylesheet" href="../../SunnyCafe/css/style.css">
+  <script src="order.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <h1>Sunny Café</h1>
+    <nav aria-label="Main">
+      <a href="../../SunnyCafe/index.html">Home</a> |
+      <a href="../../SunnyCafe/menu.html">Menu</a> |
+      <a href="../../SunnyCafe/contact.html">Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h2>Order ahead</h2>
+    <form id="order-form" action="/echo" method="post">
+      <fieldset>
+        <legend>Your drink</legend>
+        <p>
+          <label for="drink">Drink</label>
+          <select id="drink" name="drink" required>
+            <option value="">Choose a drink…</option>
+            <option value="coffee" data-price="2.20">Coffee (€2.20)</option>
+            <option value="tea" data-price="1.80">Tea (€1.80)</option>
+          </select>
+        </p>
+        <p>
+          <input type="radio" id="sz-s" name="size" value="small" data-price="0.00" required>
+          <label for="sz-s">Small</label>
+          <input type="radio" id="sz-l" name="size" value="large" data-price="0.50">
+          <label for="sz-l">Large (+€0.50)</label>
+        </p>
+        <p>
+          <input type="checkbox" id="x-oat" name="extras" value="oat-milk" data-price="0.30">
+          <label for="x-oat">Oat milk (+€0.30)</label>
+          <input type="checkbox" id="x-shot" name="extras" value="extra-shot" data-price="0.60">
+          <label for="x-shot">Extra shot (+€0.60)</label>
+        </p>
+        <p>
+          <label for="qty">How many?</label>
+          <input type="number" id="qty" name="quantity" min="1" max="20" value="1" required>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Collection</legend>
+        <p>
+          <label for="oname">Name for the order</label>
+          <input type="text" id="oname" name="name" required autocomplete="given-name">
+        </p>
+        <p>
+          <label for="pickup">Pick-up time (8:00 to 17:30)</label>
+          <input type="time" id="pickup" name="pickup" min="08:00" max="17:30" required>
+        </p>
+        <p>
+          <label for="onotes">Anything else?</label><br>
+          <textarea id="onotes" name="notes" rows="2" cols="40" maxlength="200"></textarea>
+        </p>
+      </fieldset>
+      <p class="total" id="total" aria-live="polite">Total: choose a drink</p>
+      <input type="hidden" name="shop" value="market-street">
+      <button type="submit">Place order</button>
+      <button type="reset">Start again</button>
+    </form>
+  </main>
+</body>
+</html>

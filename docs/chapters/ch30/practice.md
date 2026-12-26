@@ -1,0 +1,198 @@
+---
+chapter: 30
+---
+
+# Practice for chapter 30
+
+Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+{ .lead }
+
+All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114 and EF Core 10.0.14.
+Start from the finished code in `code/TaskFlow` (or your own build of the checklist feature).
+Run the tests with `dotnet test` in `code/` before you start: everything should pass.
+
+## Guided exercise 1 — "1 of 1 step done" (test first)
+1. In `TaskFlow.Tests/Unit/StepProgressTests.cs`, add `StepProgress_OneStepDone_IsSingular`: one ticked step → `"1 of 1 step done"`.
+2. Run `dotnet test` → red.
+3. Update the two expectations that say `"0 of 1 steps done"` (one unit test, one integration test).
+4. In `TaskItem.StepProgress()`, choose `"step"` or `"steps"` with `Steps.Count == 1 ? … : …`.
+5. `dotnet test` → green. Commit.
+
+## Guided exercise 2 — "Clear ticked steps"
+1. `IStepRepository`: `Task<int?> ClearDoneAsync(int taskId);` (null = no such task of yours).
+2. `EfStepRepository`: check `TaskIsMineAsync`, then one `ExecuteDeleteAsync` over `MySteps()` for this task's done steps.
+3. `StepsController`: `[HttpPost("clear-done")]`, `[ValidateAntiForgeryToken]`, null → 404, otherwise back to the checklist.
+4. `_Steps.cshtml`: a form with a "Clear ticked steps" button, only when `Model.Steps.Any(s => s.Done)`.
+5. Integration test: three steps, tick the first and last, post, check that only the middle one is left.
+
+## Guided exercise 3 — progress in the API
+1. Add `int StepsDone, int StepsTotal` at the end of `TaskDto`, and fill them in `From()` from `task.Steps`.
+2. Integration test: two steps, tick one, `GET /api/tasks/{id}` → `stepsDone: 1`, `stepsTotal: 2`.
+3. Why is adding fields to an API answer safe, and renaming one not?
+
+## Independent exercises
+- **A. Move a step up.** An ↑ button on every step but the first; `POST /tasks/{taskId}/steps/{stepId}/up` swaps its `Position` with the step just above it (the highest position lower than its own). Moving the first step up does nothing and is not an error. Test both.
+- **B. "All steps are done".** When every step is ticked and the task isn't done, show "All steps are done. Mark the whole task as done?" with a button that posts to the existing `Tasks/Done` action. Test that the message appears only then.
+
+Solutions: `code/Solutions/Practice` (a full copy of TaskFlow with all five exercises; 47 tests pass). See `solutions.md`.
+
+## Challenges (no solutions)
+1. Write the missing integration test for removing a step (criterion 3).
+2. Edit a step's text: a form, an action, validation, and `PUT /api/tasks/{taskId}/steps/{stepId}`.
+3. Drag-and-drop reordering with JavaScript and the API — keep the ↑ buttons for keyboards and screen readers.
+4. Share a task's checklist read-only with another user. Design the ownership rule first.
+5. Deploy TaskFlow for real (a small cloud server or a platform's free tier), using Chapter 29's checklist and this chapter's upgrade checklist.
+
+## Your own project
+Pick a small real problem. Write a user story, testable acceptance criteria and an "out of scope" list.
+Build the smallest version through every layer, test it, deploy it, and add one feature at a time on branches.
+
+## Answers
+
+All solutions live in `code/Solutions/Practice`, a full copy of TaskFlow. `dotnet test` there: 47 passed, 0 failed (run on 8 November 2026).
+
+<details class="answer" markdown="1"><summary>Guided 1 — singular "step"</summary>
+
+```csharp
+    public string? StepProgress()
+    {
+        if (Steps.Count == 0)
+        {
+            return null;
+        }
+        int done = Steps.Count(s => s.Done);
+        string word = Steps.Count == 1 ? "step" : "steps";      // Practice G1: "0 of 1 step done"
+        return $"{done} of {Steps.Count} {word} done";
+    }
+```
+Tests: `StepProgress_OneStepDone_IsSingular` added; `"0 of 1 steps done"` became `"0 of 1 step done"` in two tests.
+
+
+
+</details>
+
+<details class="answer" markdown="1"><summary>Guided 2 — clear ticked steps</summary>
+
+```csharp
+    // Practice G2: remove every ticked step of one task, in one DELETE.
+    public async Task<int?> ClearDoneAsync(int taskId)
+    {
+        if (!await TaskIsMineAsync(taskId))
+        {
+            return null;
+        }
+        return await MySteps().Where(s => s.TaskItemId == taskId && s.Done).ExecuteDeleteAsync();
+    }
+
+    // Practice G2: POST /tasks/3/steps/clear-done
+    [HttpPost("clear-done")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ClearDone([FromRoute] int taskId)
+    {
+        return await _steps.ClearDoneAsync(taskId) is null ? NotFound() : BackToChecklist(taskId);
+    }
+```
+View: a form posting to `asp-action="ClearDone"`, shown when `Model.Steps.Any(s => s.Done)`. Test: `G2_ClearDone_RemovesOnlyTickedSteps`.
+
+
+
+</details>
+
+<details class="answer" markdown="1"><summary>Guided 3 — progress in TaskDto</summary>
+
+```csharp
+using TaskFlow.Models;
+
+namespace TaskFlow.Api;
+
+// What the API sends for a task (Chapter 26). Chosen on purpose: no UserId, no navigation properties.
+public record TaskDto(
+    int Id,
+    string Title,
+    string Priority,
+    DateOnly? Due,
+    bool Done,
+    string? Notes,
+    int? ProjectId,
+    string? ProjectName,
+    DateOnly? CreatedOn,
+    int Version,
+    int StepsDone,      // Practice G3
+    int StepsTotal)
+{
+    public static TaskDto From(TaskItem task) => new(
+        task.Id, task.Title, task.Priority, task.Due, task.Done, task.Notes,
+        task.ProjectId, task.Project?.Name, task.CreatedOn, task.Version,
+        task.Steps.Count(s => s.Done), task.Steps.Count);
+}
+```
+Adding fields is safe: existing clients ignore unknown fields. Renaming or removing one breaks them. Test: `G3_TaskDto_IncludesStepCounts`.
+
+
+
+</details>
+
+<details class="answer" markdown="1"><summary>Independent A — move a step up</summary>
+
+```csharp
+    // Practice IA: swap this step's position with the step just above it.
+    public async Task<bool> MoveUpAsync(int taskId, int stepId)
+    {
+        var step = await MySteps().FirstOrDefaultAsync(s => s.Id == stepId && s.TaskItemId == taskId);
+        if (step is null)
+        {
+            return false;
+        }
+        var above = await MySteps().Where(s => s.TaskItemId == taskId && s.Position < step.Position)
+                                   .OrderByDescending(s => s.Position)
+                                   .FirstOrDefaultAsync();
+        if (above is not null)                      // already first: nothing to do, but not an error
+        {
+            (step.Position, above.Position) = (above.Position, step.Position);
+            await _db.SaveChangesAsync();           // both UPDATEs, in one transaction
+        }
+        return true;
+    }
+```
+Tests: `IA_MoveUp_SwapsWithTheStepAbove`, `IA_MoveUp_FirstStep_StaysFirst`.
+
+
+
+</details>
+
+<details class="answer" markdown="1"><summary>Independent B — "All steps are done"</summary>
+
+```razor
+        @if (!Model.Done && Model.Steps.All(s => s.Done))   @* Practice IB *@
+        {
+            <div class="alert alert-info d-flex align-items-center gap-2" role="status">
+                All steps are done. Mark the whole task as done?
+                <form asp-controller="Tasks" asp-action="Done" asp-route-id="@Model.Id" method="post">
+                    <button type="submit" class="btn btn-success btn-sm">Mark task done</button>
+                </form>
+            </div>
+        }
+```
+Test: `IB_AllStepsDone_SuggestsMarkingTheTaskDone`.
+
+
+
+</details>
+
+<details class="answer" markdown="1"><summary>Case study fix also in the solution</summary>
+
+The rate-limit fix (partition the API limit by `ClaimTypes.NameIdentifier`, not `Identity.Name`) is in both `code/TaskFlow` and the solution. Without it, these practice tests got 429, because every test user is named "Pat".
+
+
+
+</details>
+
+<details class="answer" markdown="1"><summary>Quiz answers</summary>
+
+See the end of `quiz.md`.
+
+
+
+</details>
+
+All the code of this chapter is in the [code folder on GitHub](https://github.com/guysnove/dotnet-book/tree/main/code/30).

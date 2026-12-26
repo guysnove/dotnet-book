@@ -1,0 +1,14 @@
+@model List<TaskFlow.Services.PriorityStats>
+@{
+    ViewData["Title"] = "Statistics";
+}
+<h1>Tasks by priority</h1>
+<table class="table w-auto">
+    <thead><tr><th scope="col">Priority</th><th scope="col">Tasks</th><th scope="col">Done</th></tr></thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr><td>@row.Priority</td><td>@row.Tasks</td><td>@row.Done</td></tr>
+        }
+    </tbody>
+</table>

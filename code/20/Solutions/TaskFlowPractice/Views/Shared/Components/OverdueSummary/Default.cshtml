@@ -1,0 +1,10 @@
+@model int
+@if (Model == 0)
+{
+    <span class="navbar-text small text-success">No overdue tasks</span>
+}
+else
+{
+    <a class="navbar-text small text-danger fw-semibold" asp-controller="Tasks" asp-action="Index"
+       asp-route-show="open" asp-route-sort="due">@Model overdue @(Model == 1 ? "task" : "tasks")</a>
+}

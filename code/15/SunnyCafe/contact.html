@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunny Café — Contact</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <h1>Sunny Café</h1>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a> |
+      <a href="menu.html">Menu</a> |
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h2>Contact and opening hours</h2>
+    <address>
+      Sunny Café<br>
+      12 Market Street<br>
+      <a href="tel:+10000000000">Phone</a> ·
+      <a href="mailto:hello@example.com">hello@example.com</a>
+    </address>
+
+    <h3>Opening hours</h3>
+    <dl>
+      <dt>Monday to Friday</dt>
+      <dd>8:00 to 18:00</dd>
+      <dt>Saturday</dt>
+      <dd>9:00 to 17:00</dd>
+      <dt>Sunday</dt>
+      <dd>Closed</dd>
+    </dl>
+    <h3>Send us a message</h3>
+    <form id="contact-form" action="/echo" method="post" novalidate>
+      <p>
+        <label for="cname">Your name</label><br>
+        <input type="text" id="cname" name="name" autocomplete="name" aria-describedby="cname-error">
+        <span class="error" id="cname-error"></span>
+      </p>
+      <p>
+        <label for="cemail">Email</label><br>
+        <input type="email" id="cemail" name="email" autocomplete="email" aria-describedby="cemail-error">
+        <span class="error" id="cemail-error"></span>
+      </p>
+      <p>
+        <label for="cmessage">Message</label><br>
+        <textarea id="cmessage" name="message" rows="4" cols="40" maxlength="500" aria-describedby="cmessage-error cmessage-count"></textarea>
+        <span class="hint" id="cmessage-count">500 characters left</span>
+        <span class="error" id="cmessage-error"></span>
+      </p>
+      <button type="submit">Send message</button>
+      <p id="sent" role="status"></p>
+    </form>
+  </main>
+
+  <footer>
+    <p><small>&copy; 2026 Sunny Café · 12 Market Street</small></p>
+  </footer>
+</body>
+</html>

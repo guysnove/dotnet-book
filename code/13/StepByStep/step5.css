@@ -1,0 +1,26 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4efe6;
+  padding: 24px;
+}
+
+.card {
+  width: 300px;
+  background-color: white;
+  padding: 4px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
+
+.card h2 {
+  color: #b5462b;
+}
+
+.price {
+  display: inline-block;
+  background-color: #2e8b57;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: bold;
+}

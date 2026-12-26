@@ -1,0 +1,24 @@
+:root {
+  --bg: #fff8ee;
+  --text: #2b2b2b;
+  --link: #b5462b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1b26;
+    --text: #ece8e1;
+    --link: #e0a43a;
+  }
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  padding: 16px 24px;
+}
+
+a {
+  color: var(--link);
+}

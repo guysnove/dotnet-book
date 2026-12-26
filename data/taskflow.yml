@@ -1,0 +1,20 @@
+# What TaskFlow, the app you build, can do after each chapter.
+10: {now: "TaskFlow begins as one C# class. There are no pages yet.", new: ["TaskItem: a class that describes one task", "TaskPriority: high, medium or low", "A task knows whether it is overdue"]}
+13: {now: "A still picture of the task list, made with HTML and CSS. Nothing on it works yet.", new: ["The task list as a real HTML page", "Colours, spacing and a clear table"]}
+14: {now: "The task list also works on a phone, and for people who use a keyboard or a screen reader.", new: ["A layout that changes with the screen width", "Better contrast, labels and keyboard use"]}
+15: {now: "The list works in the browser. You can add tasks, but they stay in that one browser.", new: ["Adding a task without reloading the page", "Tasks kept in the browser’s own storage"]}
+16: {now: "TaskFlow gets its first server. The tasks move from the browser to the server’s memory.", new: ["GET /api/tasks returns the tasks as JSON", "POST /api/tasks adds one, and the server checks the title"]}
+17: {now: "A real ASP.NET Core MVC app. You can see, add and finish tasks. They are lost when the app stops.", new: ["Controllers, models, views and a shared layout", "Adding tasks and marking them done", "A repository that keeps the tasks in memory"]}
+18: {now: "Addresses are clear, old addresses still work, and mistakes lead to friendly pages.", new: ["Attribute routes such as /tasks/2", "Filters and sorting in the query string", "A log line for every request", "Friendly error pages"]}
+19: {now: "Forms check what people type, in the browser and on the server, and tasks can be edited.", new: ["Input models with validation rules", "Editing a task", "Protection against overposting"]}
+20: {now: "It looks the same, but the pages share their parts instead of repeating them.", new: ["A status badge and form fields used by several pages", "A tag helper of your own", "A small summary in the menu"]}
+21: {now: "The app has settings of its own and a clear order of steps for each request.", new: ["Site name and “due soon” days come from settings", "Middleware in its own class", "A health check"]}
+22: {now: "You design TaskFlow’s tables and ask them questions in SQL.", new: ["A Tasks table with rules", "A Projects table, linked to the tasks"]}
+23: {now: "Tasks are stored in a database, so they are still there after a restart.", new: ["EF Core and SQLite", "Migrations", "A repository that uses the database"]}
+24: {now: "Tasks can belong to projects, and two people cannot silently undo each other’s work.", new: ["Pages to add, change and delete projects", "Safe deleting, with a question first", "A version number that catches two edits at once"]}
+25: {now: "People have accounts. Everyone sees only their own tasks.", new: ["Registering, signing in and signing out", "Passwords stored as salted hashes", "An owner for each task and project", "An admin page"]}
+26: {now: "Other programs can use TaskFlow too, through a web API.", new: ["An API for tasks, with its own data shapes", "The Quick list, a page that uses the API", "A description of the API in OpenAPI"]}
+27: {now: "TaskFlow is protected against common attacks.", new: ["Security headers and a content security policy", "HTTPS rules", "Limits on how many requests are allowed"]}
+28: {now: "Tests check the app after every change.", new: ["30 automated tests", "Tests that run by themselves on GitHub"]}
+29: {now: "TaskFlow is ready to run on a real server.", new: ["Production settings", "Forwarded headers and lasting keys", "Backups, containers and a publishing plan"]}
+30: {now: "The finished app. Big tasks can be split into steps, and you see your progress.", new: ["Checklist steps in a task", "Progress on the task list", "The same feature in the API", "41 automated tests"]}

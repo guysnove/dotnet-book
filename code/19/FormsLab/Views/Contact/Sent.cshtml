@@ -1,0 +1,9 @@
+@{
+    ViewData["Title"] = "Message sent";
+}
+
+<h1>Message sent</h1>
+@if (TempData["Sent"] is string sent)
+{
+    <p>@sent</p>
+}

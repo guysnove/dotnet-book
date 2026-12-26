@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunny Café — Work with us</title>
+</head>
+<body>
+  <h1>Work with us</h1>
+  <form action="/echo" method="post" enctype="multipart/form-data">
+    <fieldset>
+      <legend>About you</legend>
+      <p>
+        <label for="aname">Full name</label>
+        <input type="text" id="aname" name="name" required autocomplete="name">
+      </p>
+      <p>
+        <label for="aemail">Email</label>
+        <input type="email" id="aemail" name="email" required autocomplete="email">
+      </p>
+    </fieldset>
+    <fieldset>
+      <legend>The job</legend>
+      <p>
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+          <option value="">Choose a role…</option>
+          <option value="barista">Barista</option>
+          <option value="baker">Baker</option>
+        </select>
+      </p>
+      <p>
+        <label for="start">Earliest start date</label>
+        <input type="date" id="start" name="start">
+      </p>
+      <p>
+        <label for="cv">Your CV (PDF, at most 2 MB)</label>
+        <input type="file" id="cv" name="cv" accept=".pdf,application/pdf" required>
+      </p>
+    </fieldset>
+    <button type="submit">Send application</button>
+  </form>
+</body>
+</html>

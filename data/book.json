@@ -1,0 +1,1097 @@
+{
+ "01": {
+  "title": "Introduction to Computers and Software",
+  "lessons": [
+   [
+    "1-why-computers-matter.md",
+    "Why computers matter",
+    9
+   ],
+   [
+    "2-how-computers-follow-instructions.md",
+    "How computers follow instructions",
+    11
+   ],
+   [
+    "3-files-folders-and-programming.md",
+    "Files, folders and programming",
+    10
+   ],
+   [
+    "4-how-a-web-app-fits-together.md",
+    "How a web app fits together",
+    8
+   ]
+  ]
+ },
+ "02": {
+  "title": "Understanding the Internet and the Web",
+  "lessons": [
+   [
+    "1-the-internet-and-the-web.md",
+    "The internet and the web",
+    12
+   ],
+   [
+    "2-addresses-ip-domain-names-and-urls.md",
+    "Addresses: IP, domain names and URLs",
+    11
+   ],
+   [
+    "3-how-browsers-and-servers-talk.md",
+    "How browsers and servers talk",
+    12
+   ],
+   [
+    "4-the-full-journey-of-a-page.md",
+    "The full journey of a page",
+    7
+   ],
+   [
+    "5-fixing-problems-and-practice.md",
+    "Fixing problems and practice",
+    8
+   ]
+  ]
+ },
+ "07": {
+  "title": "Decision Making in Programming",
+  "lessons": [
+   [
+    "1-if-else-and-else-if.md",
+    "if, else and else if",
+    12
+   ],
+   [
+    "2-combining-conditions.md",
+    "Combining conditions",
+    10
+   ],
+   [
+    "3-checking-what-people-type.md",
+    "Checking what people type",
+    11
+   ],
+   [
+    "4-short-choices-and-taskflows-status.md",
+    "Short choices and TaskFlow’s status",
+    18
+   ],
+   [
+    "5-case-study-sunny-cafes-till.md",
+    "Case study: Sunny Café’s till",
+    9
+   ]
+  ]
+ },
+ "10": {
+  "title": "Object-Oriented Programming and Debugging",
+  "lessons": [
+   [
+    "1-classes-and-properties.md",
+    "Classes and properties",
+    13
+   ],
+   [
+    "2-methods-and-encapsulation.md",
+    "Methods and encapsulation",
+    13
+   ],
+   [
+    "3-shared-objects-null-records-and-enums.md",
+    "Shared objects, null, records and enums",
+    12
+   ],
+   [
+    "4-taskflows-first-type.md",
+    "TaskFlow’s first type",
+    9
+   ],
+   [
+    "5-inheritance-and-interfaces.md",
+    "Inheritance and interfaces",
+    8
+   ],
+   [
+    "6-exceptions.md",
+    "Exceptions",
+    8
+   ],
+   [
+    "7-debugging.md",
+    "Debugging",
+    12
+   ],
+   [
+    "8-case-study-the-cafe-in-classes.md",
+    "Case study: the café in classes",
+    19
+   ]
+  ]
+ },
+ "05": {
+  "title": "Your First C# Program",
+  "lessons": [
+   [
+    "1-your-first-program-line-by-line.md",
+    "Your first program, line by line",
+    12
+   ],
+   [
+    "2-printing-text-and-comments.md",
+    "Printing text and comments",
+    10
+   ],
+   [
+    "3-rules-and-error-messages.md",
+    "Rules and error messages",
+    11
+   ],
+   [
+    "4-asking-questions-and-joining-text.md",
+    "Asking questions and joining text",
+    14
+   ],
+   [
+    "5-two-styles-of-program.md",
+    "Two styles of program",
+    5
+   ],
+   [
+    "6-case-study-a-receipt-for-sunny-cafe.md",
+    "Case study: a receipt for Sunny Café",
+    10
+   ]
+  ]
+ },
+ "06": {
+  "title": "Variables, Data Types, and Operators",
+  "lessons": [
+   [
+    "1-variables.md",
+    "Variables",
+    7
+   ],
+   [
+    "2-data-types-var-and-const.md",
+    "Data types, var and const",
+    12
+   ],
+   [
+    "3-arithmetic-and-rounding.md",
+    "Arithmetic and rounding",
+    15
+   ],
+   [
+    "4-limits-and-conversions.md",
+    "Limits and conversions",
+    16
+   ],
+   [
+    "5-comparing-and-formatting.md",
+    "Comparing and formatting",
+    12
+   ],
+   [
+    "6-case-study-sunny-cafes-bill.md",
+    "Case study: Sunny Café's bill",
+    8
+   ]
+  ]
+ },
+ "08": {
+  "title": "Loops and Repetition",
+  "lessons": [
+   [
+    "1-while-and-do-while-loops.md",
+    "while and do-while loops",
+    12
+   ],
+   [
+    "2-for-loops.md",
+    "for loops",
+    11
+   ],
+   [
+    "3-totals-and-counts.md",
+    "Totals and counts",
+    6
+   ],
+   [
+    "4-nested-loops-and-foreach.md",
+    "Nested loops and foreach",
+    12
+   ],
+   [
+    "5-choosing-a-loop-and-common-mistakes.md",
+    "Choosing a loop, and common mistakes",
+    8
+   ],
+   [
+    "6-case-study-a-till-for-the-whole-day.md",
+    "Case study: a till for the whole day",
+    7
+   ]
+  ]
+ },
+ "09": {
+  "title": "Methods and Collections",
+  "lessons": [
+   [
+    "1-methods-and-return-values.md",
+    "Methods and return values",
+    11
+   ],
+   [
+    "2-reusing-code.md",
+    "Reusing code",
+    15
+   ],
+   [
+    "3-arrays-and-lists.md",
+    "Arrays and lists",
+    14
+   ],
+   [
+    "4-dictionaries.md",
+    "Dictionaries",
+    8
+   ],
+   [
+    "5-linq-and-tuples.md",
+    "LINQ and tuples",
+    9
+   ],
+   [
+    "6-case-study-a-till-with-a-menu.md",
+    "Case study: a till with a menu",
+    12
+   ]
+  ]
+ },
+ "03": {
+  "title": "How Web Applications Are Built",
+  "lessons": [
+   [
+    "1-the-three-parts-and-the-frontend.md",
+    "The three parts and the frontend",
+    10
+   ],
+   [
+    "2-the-backend.md",
+    "The backend",
+    12
+   ],
+   [
+    "3-the-database-and-the-three-tiers.md",
+    "The database and the three tiers",
+    13
+   ],
+   [
+    "4-following-one-order-through-the-app.md",
+    "Following one order through the app",
+    10
+   ]
+  ]
+ },
+ "04": {
+  "title": "Preparing Your Development Environment",
+  "lessons": [
+   [
+    "1-installing-the-net-sdk.md",
+    "Installing the .NET SDK",
+    9
+   ],
+   [
+    "2-using-the-terminal.md",
+    "Using the terminal",
+    13
+   ],
+   [
+    "3-vs-code-and-your-first-app.md",
+    "VS Code and your first app",
+    15
+   ],
+   [
+    "4-git-and-github.md",
+    "Git and GitHub",
+    12
+   ],
+   [
+    "5-practice-and-troubleshooting.md",
+    "Practice and troubleshooting",
+    14
+   ]
+  ]
+ },
+ "11": {
+  "title": "Introduction to HTML",
+  "lessons": [
+   [
+    "1-your-first-page.md",
+    "Your first page",
+    9
+   ],
+   [
+    "2-text-lists-and-links.md",
+    "Text, lists and links",
+    10
+   ],
+   [
+    "3-images-and-tables.md",
+    "Images and tables",
+    7
+   ],
+   [
+    "4-page-structure-and-special-characters.md",
+    "Page structure and special characters",
+    8
+   ],
+   [
+    "5-when-html-goes-wrong.md",
+    "When HTML goes wrong",
+    9
+   ],
+   [
+    "6-case-study-sunny-cafes-website.md",
+    "Case study: Sunny Café’s website",
+    12
+   ]
+  ]
+ },
+ "12": {
+  "title": "HTML Forms and User Input",
+  "lessons": [
+   [
+    "1-your-first-form.md",
+    "Your first form",
+    8
+   ],
+   [
+    "2-input-types-and-choices.md",
+    "Input types and choices",
+    10
+   ],
+   [
+    "3-get-and-post.md",
+    "GET and POST",
+    4
+   ],
+   [
+    "4-checking-the-answers.md",
+    "Checking the answers",
+    8
+   ],
+   [
+    "5-guided-exercises.md",
+    "Guided exercises",
+    6
+   ],
+   [
+    "6-case-study-the-order-form.md",
+    "Case study: the order form",
+    13
+   ]
+  ]
+ },
+ "13": {
+  "title": "Styling Websites with CSS",
+  "lessons": [
+   [
+    "1-your-first-stylesheet.md",
+    "Your first stylesheet",
+    7
+   ],
+   [
+    "2-selectors-colours-and-text.md",
+    "Selectors, colours and text",
+    10
+   ],
+   [
+    "3-boxes-and-the-cascade.md",
+    "Boxes and the cascade",
+    9
+   ],
+   [
+    "4-display-decoration-and-position.md",
+    "Display, decoration and position",
+    9
+   ],
+   [
+    "5-flexbox-and-grid.md",
+    "Flexbox and Grid",
+    9
+   ],
+   [
+    "6-variables-forms-and-tables.md",
+    "Variables, forms and tables",
+    10
+   ],
+   [
+    "7-case-study-styling-sunny-cafe.md",
+    "Case study: styling Sunny Café",
+    17
+   ]
+  ]
+ },
+ "14": {
+  "title": "Responsive Design and Accessibility",
+  "lessons": [
+   [
+    "1-phones-the-viewport-and-media-queries.md",
+    "Phones, the viewport and media queries",
+    13
+   ],
+   [
+    "2-flexible-content-and-dark-mode.md",
+    "Flexible content and dark mode",
+    9
+   ],
+   [
+    "3-accessibility.md",
+    "Accessibility",
+    11
+   ],
+   [
+    "4-landmarks-and-keyboard-focus.md",
+    "Landmarks and keyboard focus",
+    5
+   ],
+   [
+    "5-guided-exercises.md",
+    "Guided exercises",
+    8
+   ],
+   [
+    "6-case-study-taskflow-on-a-phone.md",
+    "Case study: TaskFlow on a phone",
+    7
+   ]
+  ]
+ },
+ "15": {
+  "title": "JavaScript Fundamentals",
+  "lessons": [
+   [
+    "1-first-steps-in-javascript.md",
+    "First steps in JavaScript",
+    14
+   ],
+   [
+    "2-text-traps-and-decisions.md",
+    "Text, traps and decisions",
+    9
+   ],
+   [
+    "3-functions-arrays-and-objects.md",
+    "Functions, arrays and objects",
+    12
+   ],
+   [
+    "4-changing-the-page.md",
+    "Changing the page",
+    10
+   ],
+   [
+    "5-events-and-timers.md",
+    "Events and timers",
+    10
+   ],
+   [
+    "6-safe-text-and-loading-data.md",
+    "Safe text, and loading data",
+    10
+   ],
+   [
+    "7-debugging-and-good-habits.md",
+    "Debugging and good habits",
+    5
+   ],
+   [
+    "8-guided-exercises.md",
+    "Guided exercises",
+    16
+   ],
+   [
+    "9-case-study-the-total-that-went-wrong.md",
+    "Case study: the total that went wrong",
+    12
+   ]
+  ]
+ },
+ "16": {
+  "title": "Introduction to .NET and ASP.NET Core",
+  "lessons": [
+   [
+    "1-servers-http-and-net.md",
+    "Servers, HTTP and .NET",
+    11
+   ],
+   [
+    "2-your-first-web-app.md",
+    "Your first web app",
+    8
+   ],
+   [
+    "3-endpoints-and-the-pipeline.md",
+    "Endpoints and the pipeline",
+    10
+   ],
+   [
+    "4-settings-environments-and-logging.md",
+    "Settings, environments and logging",
+    8
+   ],
+   [
+    "5-templates-and-packages.md",
+    "Templates and packages",
+    7
+   ],
+   [
+    "6-guided-exercises.md",
+    "Guided exercises",
+    6
+   ],
+   [
+    "7-case-study-taskflows-first-server.md",
+    "Case study: TaskFlow’s first server",
+    7
+   ]
+  ]
+ },
+ "17": {
+  "title": "Building Your First ASP.NET Core Web Application",
+  "lessons": [
+   [
+    "1-the-mvc-pattern.md",
+    "The MVC pattern",
+    14
+   ],
+   [
+    "2-routes-controllers-and-results.md",
+    "Routes, controllers and results",
+    10
+   ],
+   [
+    "3-views-and-razor.md",
+    "Views and Razor",
+    11
+   ],
+   [
+    "4-layouts-and-bootstrap.md",
+    "Layouts and Bootstrap",
+    10
+   ],
+   [
+    "5-building-taskflow.md",
+    "Building TaskFlow",
+    14
+   ],
+   [
+    "6-adding-and-finishing-tasks.md",
+    "Adding and finishing tasks",
+    13
+   ],
+   [
+    "7-debugging-a-web-app.md",
+    "Debugging a web app",
+    6
+   ],
+   [
+    "8-case-study-the-vanishing-task.md",
+    "Case study: the vanishing task",
+    9
+   ]
+  ]
+ },
+ "18": {
+  "title": "Routing and Processing Web Requests",
+  "lessons": [
+   [
+    "1-what-routing-does.md",
+    "What routing does",
+    11
+   ],
+   [
+    "2-constraints-and-attribute-routes.md",
+    "Constraints and attribute routes",
+    12
+   ],
+   [
+    "3-old-addresses-and-query-strings.md",
+    "Old addresses and query strings",
+    8
+   ],
+   [
+    "4-where-values-come-from.md",
+    "Where values come from",
+    9
+   ],
+   [
+    "5-friendly-error-pages.md",
+    "Friendly error pages",
+    10
+   ],
+   [
+    "6-case-study-the-link-that-broke.md",
+    "Case study: the link that broke",
+    13
+   ]
+  ]
+ },
+ "19": {
+  "title": "Forms, Model Binding, and Validation",
+  "lessons": [
+   [
+    "1-models-and-forms.md",
+    "Models and forms",
+    13
+   ],
+   [
+    "2-model-binding.md",
+    "Model binding",
+    10
+   ],
+   [
+    "3-validation-and-file-uploads.md",
+    "Validation and file uploads",
+    11
+   ],
+   [
+    "4-taskflows-input-model.md",
+    "TaskFlow’s input model",
+    12
+   ],
+   [
+    "5-editing-a-task.md",
+    "Editing a task",
+    6
+   ],
+   [
+    "6-case-study-overposting.md",
+    "Case study: overposting",
+    17
+   ]
+  ]
+ },
+ "20": {
+  "title": "Building Reusable Web Interfaces",
+  "lessons": [
+   [
+    "1-partial-views.md",
+    "Partial views",
+    12
+   ],
+   [
+    "2-templates-layouts-and-sections.md",
+    "Templates, layouts and sections",
+    9
+   ],
+   [
+    "3-your-own-tag-helpers.md",
+    "Your own tag helpers",
+    13
+   ],
+   [
+    "4-view-components.md",
+    "View components",
+    11
+   ],
+   [
+    "5-phones-and-a-badge-that-broke-the-list.md",
+    "Phones, and a badge that broke the list",
+    11
+   ]
+  ]
+ },
+ "21": {
+  "title": "Understanding ASP.NET Core Architecture",
+  "lessons": [
+   [
+    "1-the-host-and-environments.md",
+    "The host and environments",
+    10
+   ],
+   [
+    "2-the-pipeline-in-depth.md",
+    "The pipeline in depth",
+    13
+   ],
+   [
+    "3-dependency-injection.md",
+    "Dependency injection",
+    9
+   ],
+   [
+    "4-service-lifetimes.md",
+    "Service lifetimes",
+    10
+   ],
+   [
+    "5-configuration-and-secrets.md",
+    "Configuration and secrets",
+    14
+   ],
+   [
+    "6-taskflows-settings.md",
+    "TaskFlow’s settings",
+    6
+   ],
+   [
+    "7-logging-and-background-work.md",
+    "Logging and background work",
+    12
+   ],
+   [
+    "8-putting-it-together.md",
+    "Putting it together",
+    6
+   ],
+   [
+    "9-case-study-hello-ben.md",
+    "Case study: “Hello Ben?”",
+    10
+   ]
+  ]
+ },
+ "22": {
+  "title": "Introduction to Databases and SQL",
+  "lessons": [
+   [
+    "1-databases-and-tables.md",
+    "Databases and tables",
+    15
+   ],
+   [
+    "2-asking-questions-with-select.md",
+    "Asking questions with SELECT",
+    17
+   ],
+   [
+    "3-changing-data-safely.md",
+    "Changing data safely",
+    11
+   ],
+   [
+    "4-linking-tables.md",
+    "Linking tables",
+    10
+   ],
+   [
+    "5-indexes.md",
+    "Indexes",
+    5
+   ],
+   [
+    "6-sql-from-csharp.md",
+    "SQL from C#",
+    15
+   ],
+   [
+    "7-practice-and-common-mistakes.md",
+    "Practice and common mistakes",
+    8
+   ]
+  ]
+ },
+ "23": {
+  "title": "Entity Framework Core",
+  "lessons": [
+   [
+    "1-what-ef-core-is.md",
+    "What EF Core is",
+    10
+   ],
+   [
+    "2-migrations.md",
+    "Migrations",
+    15
+   ],
+   [
+    "3-the-repository.md",
+    "The repository",
+    14
+   ],
+   [
+    "4-querying-with-linq.md",
+    "Querying with LINQ",
+    12
+   ],
+   [
+    "5-saving-changes.md",
+    "Saving changes",
+    9
+   ],
+   [
+    "6-case-study-the-page-that-ran-31-queries.md",
+    "Case study: the page that ran 31 queries",
+    17
+   ]
+  ]
+ },
+ "24": {
+  "title": "Building CRUD Applications",
+  "lessons": [
+   [
+    "1-crud-and-the-project-entity.md",
+    "CRUD and the Project entity",
+    12
+   ],
+   [
+    "2-unique-names-and-a-failed-migration.md",
+    "Unique names, and a failed migration",
+    10
+   ],
+   [
+    "3-projects-code-and-pages.md",
+    "Projects: code and pages",
+    19
+   ],
+   [
+    "4-deleting-safely.md",
+    "Deleting safely",
+    12
+   ],
+   [
+    "5-case-study-two-people-one-task.md",
+    "Case study: two people, one task",
+    14
+   ],
+   [
+    "6-scaffolding-and-reviewing-its-code.md",
+    "Scaffolding, and reviewing its code",
+    20
+   ]
+  ]
+ },
+ "25": {
+  "title": "User Authentication and Authorization",
+  "lessons": [
+   [
+    "1-passwords-and-hashing.md",
+    "Passwords and hashing",
+    16
+   ],
+   [
+    "2-users-and-registering.md",
+    "Users and registering",
+    11
+   ],
+   [
+    "3-signing-in.md",
+    "Signing in",
+    14
+   ],
+   [
+    "4-cookies.md",
+    "Cookies",
+    9
+   ],
+   [
+    "5-whose-data-roles-and-permissions.md",
+    "Whose data? Roles and permissions",
+    12
+   ],
+   [
+    "6-case-study-one-line-missing.md",
+    "Case study: one line missing",
+    10
+   ],
+   [
+    "7-asp-net-core-identity-and-practice.md",
+    "ASP.NET Core Identity, and practice",
+    13
+   ]
+  ]
+ },
+ "26": {
+  "title": "Building Web APIs with ASP.NET Core",
+  "lessons": [
+   [
+    "1-what-an-api-is.md",
+    "What an API is",
+    14
+   ],
+   [
+    "2-taskflows-api.md",
+    "TaskFlow’s API",
+    12
+   ],
+   [
+    "3-calling-creating-and-deleting.md",
+    "Calling, creating and deleting",
+    15
+   ],
+   [
+    "4-calling-the-api-from-javascript.md",
+    "Calling the API from JavaScript",
+    7
+   ],
+   [
+    "5-openapi-and-minimal-apis.md",
+    "OpenAPI and minimal APIs",
+    12
+   ],
+   [
+    "6-case-study-entities-in-entities-out.md",
+    "Case study: entities in, entities out",
+    17
+   ]
+  ]
+ },
+ "27": {
+  "title": "Security Best Practices for Web Applications",
+  "lessons": [
+   [
+    "1-injection.md",
+    "Injection",
+    14
+   ],
+   [
+    "2-cross-site-scripting.md",
+    "Cross-site scripting",
+    17
+   ],
+   [
+    "3-https-and-hsts.md",
+    "HTTPS and HSTS",
+    7
+   ],
+   [
+    "4-rate-limiting.md",
+    "Rate limiting",
+    10
+   ],
+   [
+    "5-secrets-and-packages.md",
+    "Secrets and packages",
+    7
+   ],
+   [
+    "6-case-study-one-line-in-a-view.md",
+    "Case study: one line in a view",
+    14
+   ]
+  ]
+ },
+ "28": {
+  "title": "Testing, Debugging and Version Control",
+  "lessons": [
+   [
+    "1-why-test-and-how-to-start.md",
+    "Why test, and how to start",
+    10
+   ],
+   [
+    "2-unit-tests-with-data.md",
+    "Unit tests with data",
+    8
+   ],
+   [
+    "3-writing-the-test-first.md",
+    "Writing the test first",
+    7
+   ],
+   [
+    "4-integration-tests.md",
+    "Integration tests",
+    8
+   ],
+   [
+    "5-debugging.md",
+    "Debugging",
+    9
+   ],
+   [
+    "6-branches-with-git.md",
+    "Branches with Git",
+    10
+   ],
+   [
+    "7-case-study-which-commit-broke-it.md",
+    "Case study: which commit broke it?",
+    14
+   ]
+  ]
+ },
+ "29": {
+  "title": "Deploying ASP.NET Core Applications",
+  "lessons": [
+   [
+    "1-development-and-production.md",
+    "Development and Production",
+    13
+   ],
+   [
+    "2-running-in-production.md",
+    "Running in Production",
+    10
+   ],
+   [
+    "3-case-study-the-first-deploy.md",
+    "Case study: the first deploy",
+    10
+   ],
+   [
+    "4-keys-migrations-and-backups.md",
+    "Keys, migrations and backups",
+    12
+   ],
+   [
+    "5-containers-and-servers.md",
+    "Containers and servers",
+    8
+   ],
+   [
+    "6-continuous-deployment-and-practice.md",
+    "Continuous deployment and practice",
+    10
+   ]
+  ]
+ },
+ "30": {
+  "title": "Capstone — Build a Complete Web Application",
+  "lessons": [
+   [
+    "1-planning-the-feature.md",
+    "Planning the feature",
+    19
+   ],
+   [
+    "2-steps-1-and-2-data-and-logic.md",
+    "Steps 1 and 2: data and logic",
+    10
+   ],
+   [
+    "3-step-3-the-repository.md",
+    "Step 3: the repository",
+    8
+   ],
+   [
+    "4-step-4-the-pages.md",
+    "Step 4: the pages",
+    9
+   ],
+   [
+    "5-step-5-the-api.md",
+    "Step 5: the API",
+    6
+   ],
+   [
+    "6-case-study-what-the-tests-found.md",
+    "Case study: what the tests found",
+    16
+   ],
+   [
+    "7-review-merge-and-deploy.md",
+    "Review, merge and deploy",
+    22
+   ],
+   [
+    "8-what-comes-next.md",
+    "What comes next",
+    8
+   ]
+  ]
+ }
+}

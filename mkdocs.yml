@@ -1,0 +1,368 @@
+site_name: "C# and ASP.NET Core: From Zero to a Real Web App"
+site_description: "A free interactive book. Learn C# from the first line, run it on the page, and build TaskFlow, a complete web application."
+site_author: Guysnove
+# Change these lines if you use another GitHub name or repository name.
+site_url: https://guysnove.github.io/dotnet-book/
+repo_url: https://github.com/guysnove/dotnet-book
+repo_name: guysnove/dotnet-book
+edit_uri: ""
+
+theme:
+  name: material
+  font: false
+  icon: { logo: material/coffee }
+  favicon: assets/icon.svg
+  features: [navigation.tabs, navigation.tabs.sticky, navigation.prune, navigation.top, navigation.footer, navigation.indexes, search.suggest, search.highlight, toc.follow]
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Switch to dark }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: Switch to light }
+
+hooks: [hooks.py]
+extra_css: [assets/css/book.css]
+extra_javascript: [assets/js/data.js, assets/js/lab.js, assets/js/sims.js, assets/js/book.js]
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.superfences
+  - pymdownx.highlight: { use_pygments: true, anchor_linenums: false }
+  - toc: { permalink: false, toc_depth: 3 }
+
+plugins:
+  - search
+
+# The menu below is long because every lesson has its own page.
+
+nav:
+  - Home: index.md
+  - The book:
+      - "Foundations":
+          - "1. Introduction to Computers and Software":
+              - chapters/ch01/index.md
+              - "Why computers matter": chapters/ch01/1-why-computers-matter.md
+              - "How computers follow instructions": chapters/ch01/2-how-computers-follow-instructions.md
+              - "Files, folders and programming": chapters/ch01/3-files-folders-and-programming.md
+              - "How a web app fits together": chapters/ch01/4-how-a-web-app-fits-together.md
+              - "Practice": chapters/ch01/practice.md
+              - "Quiz and summary": chapters/ch01/quiz.md
+          - "2. Understanding the Internet and the Web":
+              - chapters/ch02/index.md
+              - "The internet and the web": chapters/ch02/1-the-internet-and-the-web.md
+              - "Addresses: IP, domain names and URLs": chapters/ch02/2-addresses-ip-domain-names-and-urls.md
+              - "How browsers and servers talk": chapters/ch02/3-how-browsers-and-servers-talk.md
+              - "The full journey of a page": chapters/ch02/4-the-full-journey-of-a-page.md
+              - "Fixing problems and practice": chapters/ch02/5-fixing-problems-and-practice.md
+              - "Practice": chapters/ch02/practice.md
+              - "Quiz and summary": chapters/ch02/quiz.md
+          - "3. How Web Applications Are Built":
+              - chapters/ch03/index.md
+              - "The three parts and the frontend": chapters/ch03/1-the-three-parts-and-the-frontend.md
+              - "The backend": chapters/ch03/2-the-backend.md
+              - "The database and the three tiers": chapters/ch03/3-the-database-and-the-three-tiers.md
+              - "Following one order through the app": chapters/ch03/4-following-one-order-through-the-app.md
+              - "Practice": chapters/ch03/practice.md
+              - "Quiz and summary": chapters/ch03/quiz.md
+          - "4. Preparing Your Development Environment":
+              - chapters/ch04/index.md
+              - "Installing the .NET SDK": chapters/ch04/1-installing-the-net-sdk.md
+              - "Using the terminal": chapters/ch04/2-using-the-terminal.md
+              - "VS Code and your first app": chapters/ch04/3-vs-code-and-your-first-app.md
+              - "Git and GitHub": chapters/ch04/4-git-and-github.md
+              - "Practice and troubleshooting": chapters/ch04/5-practice-and-troubleshooting.md
+              - "Practice": chapters/ch04/practice.md
+              - "Quiz and summary": chapters/ch04/quiz.md
+      - "C# from zero":
+          - "5. Your First C# Program":
+              - chapters/ch05/index.md
+              - "Your first program, line by line": chapters/ch05/1-your-first-program-line-by-line.md
+              - "Printing text and comments": chapters/ch05/2-printing-text-and-comments.md
+              - "Rules and error messages": chapters/ch05/3-rules-and-error-messages.md
+              - "Asking questions and joining text": chapters/ch05/4-asking-questions-and-joining-text.md
+              - "Two styles of program": chapters/ch05/5-two-styles-of-program.md
+              - "Case study: a receipt for Sunny Café": chapters/ch05/6-case-study-a-receipt-for-sunny-cafe.md
+              - "Practice": chapters/ch05/practice.md
+              - "Quiz and summary": chapters/ch05/quiz.md
+          - "6. Variables, Data Types, and Operators":
+              - chapters/ch06/index.md
+              - "Variables": chapters/ch06/1-variables.md
+              - "Data types, var and const": chapters/ch06/2-data-types-var-and-const.md
+              - "Arithmetic and rounding": chapters/ch06/3-arithmetic-and-rounding.md
+              - "Limits and conversions": chapters/ch06/4-limits-and-conversions.md
+              - "Comparing and formatting": chapters/ch06/5-comparing-and-formatting.md
+              - "Case study: Sunny Café's bill": chapters/ch06/6-case-study-sunny-cafes-bill.md
+              - "Practice": chapters/ch06/practice.md
+              - "Quiz and summary": chapters/ch06/quiz.md
+          - "7. Decision Making in Programming":
+              - chapters/ch07/index.md
+              - "if, else and else if": chapters/ch07/1-if-else-and-else-if.md
+              - "Combining conditions": chapters/ch07/2-combining-conditions.md
+              - "Checking what people type": chapters/ch07/3-checking-what-people-type.md
+              - "Short choices and TaskFlow’s status": chapters/ch07/4-short-choices-and-taskflows-status.md
+              - "Case study: Sunny Café’s till": chapters/ch07/5-case-study-sunny-cafes-till.md
+              - "Practice": chapters/ch07/practice.md
+              - "Quiz and summary": chapters/ch07/quiz.md
+          - "8. Loops and Repetition":
+              - chapters/ch08/index.md
+              - "while and do-while loops": chapters/ch08/1-while-and-do-while-loops.md
+              - "for loops": chapters/ch08/2-for-loops.md
+              - "Totals and counts": chapters/ch08/3-totals-and-counts.md
+              - "Nested loops and foreach": chapters/ch08/4-nested-loops-and-foreach.md
+              - "Choosing a loop, and common mistakes": chapters/ch08/5-choosing-a-loop-and-common-mistakes.md
+              - "Case study: a till for the whole day": chapters/ch08/6-case-study-a-till-for-the-whole-day.md
+              - "Practice": chapters/ch08/practice.md
+              - "Quiz and summary": chapters/ch08/quiz.md
+          - "9. Methods and Collections":
+              - chapters/ch09/index.md
+              - "Methods and return values": chapters/ch09/1-methods-and-return-values.md
+              - "Reusing code": chapters/ch09/2-reusing-code.md
+              - "Arrays and lists": chapters/ch09/3-arrays-and-lists.md
+              - "Dictionaries": chapters/ch09/4-dictionaries.md
+              - "LINQ and tuples": chapters/ch09/5-linq-and-tuples.md
+              - "Case study: a till with a menu": chapters/ch09/6-case-study-a-till-with-a-menu.md
+              - "Practice": chapters/ch09/practice.md
+              - "Quiz and summary": chapters/ch09/quiz.md
+          - "10. Object-Oriented Programming and Debugging":
+              - chapters/ch10/index.md
+              - "Classes and properties": chapters/ch10/1-classes-and-properties.md
+              - "Methods and encapsulation": chapters/ch10/2-methods-and-encapsulation.md
+              - "Shared objects, null, records and enums": chapters/ch10/3-shared-objects-null-records-and-enums.md
+              - "TaskFlow’s first type": chapters/ch10/4-taskflows-first-type.md
+              - "Inheritance and interfaces": chapters/ch10/5-inheritance-and-interfaces.md
+              - "Exceptions": chapters/ch10/6-exceptions.md
+              - "Debugging": chapters/ch10/7-debugging.md
+              - "Case study: the café in classes": chapters/ch10/8-case-study-the-cafe-in-classes.md
+              - "Practice": chapters/ch10/practice.md
+              - "Quiz and summary": chapters/ch10/quiz.md
+      - "Web pages":
+          - "11. Introduction to HTML":
+              - chapters/ch11/index.md
+              - "Your first page": chapters/ch11/1-your-first-page.md
+              - "Text, lists and links": chapters/ch11/2-text-lists-and-links.md
+              - "Images and tables": chapters/ch11/3-images-and-tables.md
+              - "Page structure and special characters": chapters/ch11/4-page-structure-and-special-characters.md
+              - "When HTML goes wrong": chapters/ch11/5-when-html-goes-wrong.md
+              - "Case study: Sunny Café’s website": chapters/ch11/6-case-study-sunny-cafes-website.md
+              - "Practice": chapters/ch11/practice.md
+              - "Quiz and summary": chapters/ch11/quiz.md
+          - "12. HTML Forms and User Input":
+              - chapters/ch12/index.md
+              - "Your first form": chapters/ch12/1-your-first-form.md
+              - "Input types and choices": chapters/ch12/2-input-types-and-choices.md
+              - "GET and POST": chapters/ch12/3-get-and-post.md
+              - "Checking the answers": chapters/ch12/4-checking-the-answers.md
+              - "Guided exercises": chapters/ch12/5-guided-exercises.md
+              - "Case study: the order form": chapters/ch12/6-case-study-the-order-form.md
+              - "Practice": chapters/ch12/practice.md
+              - "Quiz and summary": chapters/ch12/quiz.md
+          - "13. Styling Websites with CSS":
+              - chapters/ch13/index.md
+              - "Your first stylesheet": chapters/ch13/1-your-first-stylesheet.md
+              - "Selectors, colours and text": chapters/ch13/2-selectors-colours-and-text.md
+              - "Boxes and the cascade": chapters/ch13/3-boxes-and-the-cascade.md
+              - "Display, decoration and position": chapters/ch13/4-display-decoration-and-position.md
+              - "Flexbox and Grid": chapters/ch13/5-flexbox-and-grid.md
+              - "Variables, forms and tables": chapters/ch13/6-variables-forms-and-tables.md
+              - "Case study: styling Sunny Café": chapters/ch13/7-case-study-styling-sunny-cafe.md
+              - "Practice": chapters/ch13/practice.md
+              - "Quiz and summary": chapters/ch13/quiz.md
+          - "14. Responsive Design and Accessibility":
+              - chapters/ch14/index.md
+              - "Phones, the viewport and media queries": chapters/ch14/1-phones-the-viewport-and-media-queries.md
+              - "Flexible content and dark mode": chapters/ch14/2-flexible-content-and-dark-mode.md
+              - "Accessibility": chapters/ch14/3-accessibility.md
+              - "Landmarks and keyboard focus": chapters/ch14/4-landmarks-and-keyboard-focus.md
+              - "Guided exercises": chapters/ch14/5-guided-exercises.md
+              - "Case study: TaskFlow on a phone": chapters/ch14/6-case-study-taskflow-on-a-phone.md
+              - "Practice": chapters/ch14/practice.md
+              - "Quiz and summary": chapters/ch14/quiz.md
+          - "15. JavaScript Fundamentals":
+              - chapters/ch15/index.md
+              - "First steps in JavaScript": chapters/ch15/1-first-steps-in-javascript.md
+              - "Text, traps and decisions": chapters/ch15/2-text-traps-and-decisions.md
+              - "Functions, arrays and objects": chapters/ch15/3-functions-arrays-and-objects.md
+              - "Changing the page": chapters/ch15/4-changing-the-page.md
+              - "Events and timers": chapters/ch15/5-events-and-timers.md
+              - "Safe text, and loading data": chapters/ch15/6-safe-text-and-loading-data.md
+              - "Debugging and good habits": chapters/ch15/7-debugging-and-good-habits.md
+              - "Guided exercises": chapters/ch15/8-guided-exercises.md
+              - "Case study: the total that went wrong": chapters/ch15/9-case-study-the-total-that-went-wrong.md
+              - "Practice": chapters/ch15/practice.md
+              - "Quiz and summary": chapters/ch15/quiz.md
+      - "ASP.NET Core":
+          - "16. Introduction to .NET and ASP.NET Core":
+              - chapters/ch16/index.md
+              - "Servers, HTTP and .NET": chapters/ch16/1-servers-http-and-net.md
+              - "Your first web app": chapters/ch16/2-your-first-web-app.md
+              - "Endpoints and the pipeline": chapters/ch16/3-endpoints-and-the-pipeline.md
+              - "Settings, environments and logging": chapters/ch16/4-settings-environments-and-logging.md
+              - "Templates and packages": chapters/ch16/5-templates-and-packages.md
+              - "Guided exercises": chapters/ch16/6-guided-exercises.md
+              - "Case study: TaskFlow’s first server": chapters/ch16/7-case-study-taskflows-first-server.md
+              - "Practice": chapters/ch16/practice.md
+              - "Quiz and summary": chapters/ch16/quiz.md
+          - "17. Building Your First ASP.NET Core Web Application":
+              - chapters/ch17/index.md
+              - "The MVC pattern": chapters/ch17/1-the-mvc-pattern.md
+              - "Routes, controllers and results": chapters/ch17/2-routes-controllers-and-results.md
+              - "Views and Razor": chapters/ch17/3-views-and-razor.md
+              - "Layouts and Bootstrap": chapters/ch17/4-layouts-and-bootstrap.md
+              - "Building TaskFlow": chapters/ch17/5-building-taskflow.md
+              - "Adding and finishing tasks": chapters/ch17/6-adding-and-finishing-tasks.md
+              - "Debugging a web app": chapters/ch17/7-debugging-a-web-app.md
+              - "Case study: the vanishing task": chapters/ch17/8-case-study-the-vanishing-task.md
+              - "Practice": chapters/ch17/practice.md
+              - "Quiz and summary": chapters/ch17/quiz.md
+          - "18. Routing and Processing Web Requests":
+              - chapters/ch18/index.md
+              - "What routing does": chapters/ch18/1-what-routing-does.md
+              - "Constraints and attribute routes": chapters/ch18/2-constraints-and-attribute-routes.md
+              - "Old addresses and query strings": chapters/ch18/3-old-addresses-and-query-strings.md
+              - "Where values come from": chapters/ch18/4-where-values-come-from.md
+              - "Friendly error pages": chapters/ch18/5-friendly-error-pages.md
+              - "Case study: the link that broke": chapters/ch18/6-case-study-the-link-that-broke.md
+              - "Practice": chapters/ch18/practice.md
+              - "Quiz and summary": chapters/ch18/quiz.md
+          - "19. Forms, Model Binding, and Validation":
+              - chapters/ch19/index.md
+              - "Models and forms": chapters/ch19/1-models-and-forms.md
+              - "Model binding": chapters/ch19/2-model-binding.md
+              - "Validation and file uploads": chapters/ch19/3-validation-and-file-uploads.md
+              - "TaskFlow’s input model": chapters/ch19/4-taskflows-input-model.md
+              - "Editing a task": chapters/ch19/5-editing-a-task.md
+              - "Case study: overposting": chapters/ch19/6-case-study-overposting.md
+              - "Practice": chapters/ch19/practice.md
+              - "Quiz and summary": chapters/ch19/quiz.md
+          - "20. Building Reusable Web Interfaces":
+              - chapters/ch20/index.md
+              - "Partial views": chapters/ch20/1-partial-views.md
+              - "Templates, layouts and sections": chapters/ch20/2-templates-layouts-and-sections.md
+              - "Your own tag helpers": chapters/ch20/3-your-own-tag-helpers.md
+              - "View components": chapters/ch20/4-view-components.md
+              - "Phones, and a badge that broke the list": chapters/ch20/5-phones-and-a-badge-that-broke-the-list.md
+              - "Practice": chapters/ch20/practice.md
+              - "Quiz and summary": chapters/ch20/quiz.md
+          - "21. Understanding ASP.NET Core Architecture":
+              - chapters/ch21/index.md
+              - "The host and environments": chapters/ch21/1-the-host-and-environments.md
+              - "The pipeline in depth": chapters/ch21/2-the-pipeline-in-depth.md
+              - "Dependency injection": chapters/ch21/3-dependency-injection.md
+              - "Service lifetimes": chapters/ch21/4-service-lifetimes.md
+              - "Configuration and secrets": chapters/ch21/5-configuration-and-secrets.md
+              - "TaskFlow’s settings": chapters/ch21/6-taskflows-settings.md
+              - "Logging and background work": chapters/ch21/7-logging-and-background-work.md
+              - "Putting it together": chapters/ch21/8-putting-it-together.md
+              - "Case study: “Hello Ben?”": chapters/ch21/9-case-study-hello-ben.md
+              - "Practice": chapters/ch21/practice.md
+              - "Quiz and summary": chapters/ch21/quiz.md
+      - "Data":
+          - "22. Introduction to Databases and SQL":
+              - chapters/ch22/index.md
+              - "Databases and tables": chapters/ch22/1-databases-and-tables.md
+              - "Asking questions with SELECT": chapters/ch22/2-asking-questions-with-select.md
+              - "Changing data safely": chapters/ch22/3-changing-data-safely.md
+              - "Linking tables": chapters/ch22/4-linking-tables.md
+              - "Indexes": chapters/ch22/5-indexes.md
+              - "SQL from C#": chapters/ch22/6-sql-from-csharp.md
+              - "Practice and common mistakes": chapters/ch22/7-practice-and-common-mistakes.md
+              - "Practice": chapters/ch22/practice.md
+              - "Quiz and summary": chapters/ch22/quiz.md
+          - "23. Entity Framework Core":
+              - chapters/ch23/index.md
+              - "What EF Core is": chapters/ch23/1-what-ef-core-is.md
+              - "Migrations": chapters/ch23/2-migrations.md
+              - "The repository": chapters/ch23/3-the-repository.md
+              - "Querying with LINQ": chapters/ch23/4-querying-with-linq.md
+              - "Saving changes": chapters/ch23/5-saving-changes.md
+              - "Case study: the page that ran 31 queries": chapters/ch23/6-case-study-the-page-that-ran-31-queries.md
+              - "Practice": chapters/ch23/practice.md
+              - "Quiz and summary": chapters/ch23/quiz.md
+          - "24. Building CRUD Applications":
+              - chapters/ch24/index.md
+              - "CRUD and the Project entity": chapters/ch24/1-crud-and-the-project-entity.md
+              - "Unique names, and a failed migration": chapters/ch24/2-unique-names-and-a-failed-migration.md
+              - "Projects: code and pages": chapters/ch24/3-projects-code-and-pages.md
+              - "Deleting safely": chapters/ch24/4-deleting-safely.md
+              - "Case study: two people, one task": chapters/ch24/5-case-study-two-people-one-task.md
+              - "Scaffolding, and reviewing its code": chapters/ch24/6-scaffolding-and-reviewing-its-code.md
+              - "Practice": chapters/ch24/practice.md
+              - "Quiz and summary": chapters/ch24/quiz.md
+      - "Users, APIs and security":
+          - "25. User Authentication and Authorization":
+              - chapters/ch25/index.md
+              - "Passwords and hashing": chapters/ch25/1-passwords-and-hashing.md
+              - "Users and registering": chapters/ch25/2-users-and-registering.md
+              - "Signing in": chapters/ch25/3-signing-in.md
+              - "Cookies": chapters/ch25/4-cookies.md
+              - "Whose data? Roles and permissions": chapters/ch25/5-whose-data-roles-and-permissions.md
+              - "Case study: one line missing": chapters/ch25/6-case-study-one-line-missing.md
+              - "ASP.NET Core Identity, and practice": chapters/ch25/7-asp-net-core-identity-and-practice.md
+              - "Practice": chapters/ch25/practice.md
+              - "Quiz and summary": chapters/ch25/quiz.md
+          - "26. Building Web APIs with ASP.NET Core":
+              - chapters/ch26/index.md
+              - "What an API is": chapters/ch26/1-what-an-api-is.md
+              - "TaskFlow’s API": chapters/ch26/2-taskflows-api.md
+              - "Calling, creating and deleting": chapters/ch26/3-calling-creating-and-deleting.md
+              - "Calling the API from JavaScript": chapters/ch26/4-calling-the-api-from-javascript.md
+              - "OpenAPI and minimal APIs": chapters/ch26/5-openapi-and-minimal-apis.md
+              - "Case study: entities in, entities out": chapters/ch26/6-case-study-entities-in-entities-out.md
+              - "Practice": chapters/ch26/practice.md
+              - "Quiz and summary": chapters/ch26/quiz.md
+          - "27. Security Best Practices for Web Applications":
+              - chapters/ch27/index.md
+              - "Injection": chapters/ch27/1-injection.md
+              - "Cross-site scripting": chapters/ch27/2-cross-site-scripting.md
+              - "HTTPS and HSTS": chapters/ch27/3-https-and-hsts.md
+              - "Rate limiting": chapters/ch27/4-rate-limiting.md
+              - "Secrets and packages": chapters/ch27/5-secrets-and-packages.md
+              - "Case study: one line in a view": chapters/ch27/6-case-study-one-line-in-a-view.md
+              - "Practice": chapters/ch27/practice.md
+              - "Quiz and summary": chapters/ch27/quiz.md
+      - "Testing, publishing and the capstone":
+          - "28. Testing, Debugging and Version Control":
+              - chapters/ch28/index.md
+              - "Why test, and how to start": chapters/ch28/1-why-test-and-how-to-start.md
+              - "Unit tests with data": chapters/ch28/2-unit-tests-with-data.md
+              - "Writing the test first": chapters/ch28/3-writing-the-test-first.md
+              - "Integration tests": chapters/ch28/4-integration-tests.md
+              - "Debugging": chapters/ch28/5-debugging.md
+              - "Branches with Git": chapters/ch28/6-branches-with-git.md
+              - "Case study: which commit broke it?": chapters/ch28/7-case-study-which-commit-broke-it.md
+              - "Practice": chapters/ch28/practice.md
+              - "Quiz and summary": chapters/ch28/quiz.md
+          - "29. Deploying ASP.NET Core Applications":
+              - chapters/ch29/index.md
+              - "Development and Production": chapters/ch29/1-development-and-production.md
+              - "Running in Production": chapters/ch29/2-running-in-production.md
+              - "Case study: the first deploy": chapters/ch29/3-case-study-the-first-deploy.md
+              - "Keys, migrations and backups": chapters/ch29/4-keys-migrations-and-backups.md
+              - "Containers and servers": chapters/ch29/5-containers-and-servers.md
+              - "Continuous deployment and practice": chapters/ch29/6-continuous-deployment-and-practice.md
+              - "Practice": chapters/ch29/practice.md
+              - "Quiz and summary": chapters/ch29/quiz.md
+          - "30. Capstone — Build a Complete Web Application":
+              - chapters/ch30/index.md
+              - "Planning the feature": chapters/ch30/1-planning-the-feature.md
+              - "Steps 1 and 2: data and logic": chapters/ch30/2-steps-1-and-2-data-and-logic.md
+              - "Step 3: the repository": chapters/ch30/3-step-3-the-repository.md
+              - "Step 4: the pages": chapters/ch30/4-step-4-the-pages.md
+              - "Step 5: the API": chapters/ch30/5-step-5-the-api.md
+              - "Case study: what the tests found": chapters/ch30/6-case-study-what-the-tests-found.md
+              - "Review, merge and deploy": chapters/ch30/7-review-merge-and-deploy.md
+              - "What comes next": chapters/ch30/8-what-comes-next.md
+              - "Practice": chapters/ch30/practice.md
+              - "Quiz and summary": chapters/ch30/quiz.md
+  - TaskFlow: taskflow.md
+  - Experiments: experiments.md
+  - Words: glossary.md
+  - Review: review.md
+  - About: about.md

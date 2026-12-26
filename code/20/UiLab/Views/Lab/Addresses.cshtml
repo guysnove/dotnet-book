@@ -1,0 +1,14 @@
+@model Delivery
+@{ ViewData["Title"] = "Addresses"; }
+<h1>Delivery addresses</h1>
+<form asp-action="Addresses" method="post" style="max-width: 30rem">
+    <fieldset class="mb-3">
+        <legend class="fs-6">Home</legend>
+        <partial name="_AddressFields" for="Home" />
+    </fieldset>
+    <fieldset class="mb-3">
+        <legend class="fs-6">Work</legend>
+        <partial name="_AddressFields" for="Work" />
+    </fieldset>
+    <button type="submit" class="btn btn-primary">Send</button>
+</form>

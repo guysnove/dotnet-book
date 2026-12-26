@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A styled form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form class="form" action="#" method="post">
+    <h1>Book a table</h1>
+    <p>
+      <label for="who">Name</label>
+      <input type="text" id="who" name="who" required>
+    </p>
+    <p>
+      <label for="mail">Email</label>
+      <input type="email" id="mail" name="mail" required>
+    </p>
+    <p>
+      <label for="guests">Guests</label>
+      <input type="number" id="guests" name="guests" min="1" max="8" value="2">
+    </p>
+    <button type="submit">Book</button>
+  </form>
+</body>
+</html>

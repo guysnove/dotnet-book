@@ -1,0 +1,7 @@
+@{ ViewData["Title"] = "Badges"; }
+<h1>One partial, different settings</h1>
+<p>
+    <partial name="_Badge" model="@("New")" />
+    <partial name="_Badge" model="@("Vegan")" view-data='new ViewDataDictionary(ViewData) { ["Colour"] = "success" }' />
+    <partial name="_Badge" model="@("Sold out")" view-data='new ViewDataDictionary(ViewData) { ["Colour"] = "danger" }' />
+</p>

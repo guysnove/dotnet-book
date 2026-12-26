@@ -1,0 +1,35 @@
+@{
+    // A C# code block: these lines run on the server and produce no HTML.
+    var drinks = new List<string> { "Coffee", "Tea", "Hot chocolate" };
+    var hour = 9;
+    var comment = "<script>alert('hi')</script> Great cake!";
+}
+
+@* A Razor comment: it is never sent to the browser. *@
+<!-- An HTML comment: it IS sent to the browser. -->
+
+<h1>A tour of Razor</h1>
+
+<p>2 + 3 = @(2 + 3)</p>
+<p>There are @drinks.Count drinks.</p>
+
+@if (hour < 12)
+{
+    <p>Good morning!</p>
+}
+else
+{
+    <p>Good afternoon!</p>
+}
+
+<ul>
+    @foreach (var drink in drinks)
+    {
+        <li>@drink</li>
+    }
+</ul>
+
+<p>A visitor wrote: @comment</p>
+
+<p>Email us: hello@sunnycafe.example</p>
+<p><a asp-controller="Hello" asp-action="Greet" asp-route-name="Ana">Greet Ana</a></p>

@@ -1,0 +1,26 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4efe6;
+  padding: 0 24px;
+}
+
+.cards {
+  display: flex;
+  gap: 16px;
+}
+
+.card {
+  flex: 1;
+  background-color: white;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.price {
+  font-weight: bold;
+  color: #2e8b57;
+}

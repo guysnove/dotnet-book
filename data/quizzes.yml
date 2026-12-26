@@ -1,0 +1,3041 @@
+1:
+- question: Which part of a computer actually follows the instructions?
+  options:
+  - Storage (disk)
+  - The keyboard
+  - The monitor
+  - The processor (CPU)
+  right: 3
+  why: the processor fetches, decodes and executes instructions.
+  read:
+  - 2-how-computers-follow-instructions.md
+  - How computers follow instructions
+- question: You were typing, didn't save, and the power went out. Why is the work lost?
+  options:
+  - It was only in memory (RAM)
+  - Storage is cleared at night
+  - The file extension was wrong
+  - The keyboard deleted it
+  right: 0
+  why: memory is temporary; saving copies work into storage.
+  read:
+  - 1-why-computers-matter.md
+  - Why computers matter
+- question: Which of these is an operating system?
+  options:
+  - Linux
+  - Google Chrome
+  - A .txt file
+  - Memory (RAM)
+  right: 0
+  why: Linux is an operating system; Chrome is an application.
+  read:
+  - 2-how-computers-follow-instructions.md
+  - How computers follow instructions
+- question: In a shopping website, which part checks prices and saves your order?
+  options:
+  - The backend
+  - The file extension
+  - The monitor
+  - The frontend
+  right: 0
+  why: the backend does the hidden work and uses the database.
+  read:
+  - 4-how-a-web-app-fits-together.md
+  - How a web app fits together
+- question: What does the file extension in `Program.cs` tell you?
+  options:
+  - Where it is stored
+  - Its size
+  - 'When it was created
+
+
+    ## Extra questions'
+  - It is C# source code
+  right: 3
+  why: '`.cs` means C# source code.'
+  read:
+  - 3-files-folders-and-programming.md
+  - Files, folders and programming
+- question: How many bits are in one byte?
+  options:
+  - '100'
+  - '8'
+  - '2'
+  - 1,000
+  right: 1
+  why: 8 bits = 1 byte.
+  read:
+  - 2-how-computers-follow-instructions.md
+  - How computers follow instructions
+- question: What are the three steps the processor repeats for every instruction?
+  options:
+  - Input, output, storage
+  - Click, type, tap
+  - Save, open, close
+  - Fetch, decode, execute
+  right: 3
+  why: fetch, decode, execute.
+  read:
+  - 2-how-computers-follow-instructions.md
+  - How computers follow instructions
+- question: You rename `photo.jpg` to `photo.txt`. What happens?
+  options:
+  - The file becomes smaller
+  - The photo is converted into text
+  - Only the label changes; the contents are still a picture
+  - The photo is deleted
+  right: 2
+  why: renaming changes only the label, not the contents.
+  read:
+  - 3-files-folders-and-programming.md
+  - Files, folders and programming
+- question: Which of these is *system* software?
+  options:
+  - A music app
+  - A game
+  - A word processor
+  - The operating system
+  right: 3
+  why: the operating system is system software.
+  read:
+  - 2-how-computers-follow-instructions.md
+  - How computers follow instructions
+- question: What does a full-stack developer work on?
+  options:
+  - Only what users see
+  - Only the database
+  - Both the frontend and the backend
+  - Only computer hardware
+  right: 2
+  why: both frontend and backend.
+  read:
+  - 4-how-a-web-app-fits-together.md
+  - How a web app fits together
+2:
+- question: Which statement is true?
+  options:
+  - The internet runs on the web
+  - The web is a service that runs on the internet
+  - Email is part of the web
+  - The web and the internet are the same
+  right: 1
+  why: ''
+  read:
+  - 1-the-internet-and-the-web.md
+  - The internet and the web
+- question: What does DNS do?
+  options:
+  - Encrypts web pages
+  - Turns domain names into IP addresses
+  - Draws the page on screen
+  - Stores your passwords
+  right: 1
+  why: ''
+  read:
+  - 2-addresses-ip-domain-names-and-urls.md
+  - 'Addresses: IP, domain names and URLs'
+- question: In `https://site.example.com/search?q=books`, what is `/search`?
+  options:
+  - The path
+  - The host
+  - The query string
+  - The scheme
+  right: 0
+  why: ''
+  read:
+  - 5-fixing-problems-and-practice.md
+  - Fixing problems and practice
+- question: A status code starting with 5 means…
+  options:
+  - Redirect to another URL
+  - A problem with the request
+  - Success
+  - A problem on the server
+  right: 3
+  why: ''
+  read:
+  - 5-fixing-problems-and-practice.md
+  - Fixing problems and practice
+- question: What does HTTPS add to HTTP?
+  options:
+  - Bigger pages
+  - Faster downloads
+  - Encryption and proof of the server's identity
+  - 'A guarantee the site is honest
+
+
+    ## Extra questions'
+  right: 2
+  why: ''
+  read:
+  - 3-how-browsers-and-servers-talk.md
+  - How browsers and servers talk
+- question: What does `127.0.0.1` (localhost) always mean?
+  options:
+  - This same computer
+  - Your internet provider
+  - The nearest router
+  - Google's server
+  right: 0
+  why: ''
+  read:
+  - 2-addresses-ip-domain-names-and-urls.md
+  - 'Addresses: IP, domain names and URLs'
+- question: Which port does HTTPS use by default?
+  options:
+  - '8080'
+  - '80'
+  - '5050'
+  - '443'
+  right: 3
+  why: ''
+  read:
+  - 2-addresses-ip-domain-names-and-urls.md
+  - 'Addresses: IP, domain names and URLs'
+- question: Which HTTP method should never change data?
+  options:
+  - POST
+  - GET
+  - DELETE
+  - PUT
+  right: 1
+  why: ''
+  read:
+  - 3-how-browsers-and-servers-talk.md
+  - How browsers and servers talk
+- question: HTTP is "stateless". What gives a website a memory of who you are between requests?
+  options:
+  - The fragment
+  - A cookie
+  - The status code
+  - The IP address
+  right: 1
+  why: ''
+  read:
+  - 3-how-browsers-and-servers-talk.md
+  - How browsers and servers talk
+- question: You're logged in, but the server answers that you're not allowed to see a page. Which code?
+  options:
+  - '403'
+  - '401'
+  - '200'
+  - '404'
+  right: 0
+  why: ''
+  read:
+  - 5-fixing-problems-and-practice.md
+  - Fixing problems and practice
+7:
+- question: '`score` is 85. In `if (score >= 90) … else if (score >= 80) … else …`, which block runs?'
+  options:
+  - The first
+  - The second
+  - The third
+  - All of them
+  right: 1
+  why: ''
+  read:
+  - 1-if-else-and-else-if.md
+  - if, else and else if
+- question: What does `int.TryParse("abc", out int n)` return?
+  options:
+  - 'false'
+  - An exception
+  - '"abc"'
+  - '0'
+  right: 0
+  why: ''
+  read:
+  - 4-short-choices-and-taskflows-status.md
+  - Short choices and TaskFlow’s status
+- question: '`age` is 10. What does this print? `if (age >= 18); { Console.WriteLine("Adult"); }`'
+  options:
+  - A compiler error
+  - '10'
+  - Adult
+  - Nothing
+  right: 2
+  why: ''
+  read:
+  - 4-short-choices-and-taskflows-status.md
+  - Short choices and TaskFlow’s status
+- question: In a switch expression, what does the `_` pattern mean?
+  options:
+  - An error
+  - Anything not matched by the rules above
+  - An empty string
+  - The number zero
+  right: 1
+  why: ''
+  read:
+  - 3-checking-what-people-type.md
+  - Checking what people type
+- question: '`count` is 1. What is `count == 1 ? "item" : "items"`?'
+  options:
+  - '1
+
+
+    ## Extra questions'
+  - '"item"'
+  - '"items"'
+  - 'true'
+  right: 1
+  why: ''
+  read:
+  - 4-short-choices-and-taskflows-status.md
+  - Short choices and TaskFlow’s status
+- question: Which is the correct way to check that `a` is between 1 and 9?
+  options:
+  - '`1 < a < 9`'
+  - '`a > 1 && a < 9`'
+  - '`a == 1..9`'
+  - '`a > 1 || a < 9`'
+  right: 1
+  why: ''
+  read:
+  - 4-short-choices-and-taskflows-status.md
+  - Short choices and TaskFlow’s status
+- question: In `false && (x / y > 2)`, when is `x / y` calculated?
+  options:
+  - Before `false`
+  - Never — `&&` stops at false
+  - Only if y is 0
+  - Always
+  right: 1
+  why: ''
+  read:
+  - 2-combining-conditions.md
+  - Combining conditions
+- question: What happens if a `case` in a switch statement has no `break`?
+  options:
+  - Nothing
+  - Compiler error CS0163
+  - The program crashes
+  - It falls into the next case
+  right: 1
+  why: ''
+  read:
+  - 4-short-choices-and-taskflows-status.md
+  - Short choices and TaskFlow’s status
+- question: Which is the best way to compare usernames, ignoring capital letters?
+  options:
+  - '`string.Equals(user, saved, StringComparison.OrdinalIgnoreCase)`'
+  - '`user.StartsWith(saved)`'
+  - '`user == saved`'
+  - '`user.Length == saved.Length`'
+  right: 0
+  why: ''
+  read:
+  - 2-combining-conditions.md
+  - Combining conditions
+- question: Rewrite `!(hasTicket && hasId)` without brackets.
+  options:
+  - '`!hasTicket && !hasId`'
+  - '`!hasTicket || !hasId`'
+  - '`hasTicket || hasId`'
+  - '`!hasTicket || hasId`'
+  right: 1
+  why: ''
+  read:
+  - 2-combining-conditions.md
+  - Combining conditions
+10:
+- question: What is the difference between a class and an object?
+  options:
+  - A class is a blueprint; an object is created from it with `new`
+  - An object is a blueprint
+  - A class holds data, an object holds methods
+  - Two words for the same thing
+  right: 0
+  why: One class can create many objects, each with its own values.
+  read:
+  - 1-classes-and-properties.md
+  - Classes and properties
+- question: '`public decimal Balance { get; private set; }` — what can code outside the class do?'
+  options:
+  - Read it, but not change it
+  - Change it, but not read it
+  - Read and change it
+  - Nothing
+  right: 0
+  why: ''
+  read:
+  - 2-methods-and-encapsulation.md
+  - Methods and encapsulation
+- question: '`Counter b = a; b.Count = 5;` where `Counter` is a class. What is `a.Count`?'
+  options:
+  - '0'
+  - '5'
+  - It depends on the constructor
+  - An error
+  right: 1
+  why: '`a` and `b` refer to the same object.'
+  read:
+  - 3-shared-objects-null-records-and-enums.md
+  - Shared objects, null, records and enums
+- question: What does `special?.Name ?? "none"` give when `special` is null?
+  options:
+  - 'null'
+  - '"none"'
+  - A NullReferenceException
+  - '""'
+  right: 1
+  why: ''
+  read:
+  - 3-shared-objects-null-records-and-enums.md
+  - Shared objects, null, records and enums
+- question: Paused on a line that calls one of your methods, which command goes inside it?
+  options:
+  - Continue
+  - Step into
+  - Step over
+  - Step out
+  right: 1
+  why: It's F11 in VS Code.
+  read:
+  - 7-debugging.md
+  - Debugging
+- question: Two **records** `new MenuItem("Tea", 1.80m)` are compared with `==`. The result is…
+  answer: '**True.** Records compare values. Two *class* objects with the same values give **False**.'
+  read:
+  - 3-shared-objects-null-records-and-enums.md
+  - Shared objects, null, records and enums
+- question: Which keyword lets a derived class replace a method, and what must the base method be marked with?
+  answer: '**`override`; the base method must be `virtual` (or `abstract`).** Otherwise you get error CS0506.'
+  read:
+  - 5-inheritance-and-interfaces.md
+  - Inheritance and interfaces
+- question: 'A class says `class D : IDiscount` but has no `Apply` method. What happens?'
+  answer: '**The build fails with CS0535**: ''D'' does not implement interface member ''IDiscount.Apply(decimal)''.'
+  read:
+  - 5-inheritance-and-interfaces.md
+  - Inheritance and interfaces
+- question: In which order should you write `catch (Exception)` and `catch (FormatException)`?
+  answer: '**FormatException first.** Putting `Exception` first is error CS0160, because the later catch could never run.'
+  read:
+  - 8-case-study-the-cafe-in-classes.md
+  - 'Case study: the café in classes'
+- question: What does `static` mean on a property such as `Ticket.Issued`?
+  answer: '**There is one value shared by the whole class**, used through the class name, rather than one value per object.'
+  read:
+  - 2-methods-and-encapsulation.md
+  - Methods and encapsulation
+- question: You need "Low, Medium or High" and nothing else. Which kind of type fits best?
+  answer: '**An enum.**'
+  read:
+  - 3-shared-objects-null-records-and-enums.md
+  - Shared objects, null, records and enums
+- question: 'Read this stack trace line: `at Program.<<Main>$>g__PriceOf|0_1(String item) in .../Program.cs:line 16`. Which method, and which line?'
+  answer: '**The local function `PriceOf`, at line 16.** Read the stack trace from the top, and find the first line that is in your own files.'
+  read:
+  - 6-exceptions.md
+  - Exceptions
+- question: Why does `IsOverdue(DateTime today)` take the date as a parameter, instead of reading `DateTime.Now`?
+  answer: '**So that it can be tested with any date**, and gives the same result every time.'
+  read:
+  - 4-taskflows-first-type.md
+  - TaskFlow’s first type
+- question: What's the difference between `null` and `""` for a `string?`?
+  answer: '**`null` is no string at all; `""` is a real string with no characters.** `"" is null` is false. That difference is exactly the LibraryBug.'
+  read:
+  - 8-case-study-the-cafe-in-classes.md
+  - 'Case study: the café in classes'
+5:
+- question: What is the difference between `Console.Write` and `Console.WriteLine`?
+  options:
+  - Write is faster
+  - WriteLine also moves to a new line afterwards
+  - There is no difference
+  - Write prints in colour
+  right: 1
+  why: ''
+  read:
+  - 2-printing-text-and-comments.md
+  - Printing text and comments
+- question: What does `Program.cs(4,19)` mean in an error message?
+  options:
+  - Version 4.19 of C#
+  - Line 4, column 19
+  - Error number 4.19
+  - 4 errors on 19 lines
+  right: 1
+  why: ''
+  read:
+  - 3-rules-and-error-messages.md
+  - Rules and error messages
+- question: '`name` holds "Ana". What does `Console.WriteLine("Hi {name}");` print?'
+  options:
+  - An error
+  - Hi name
+  - Hi Ana
+  - Hi {name}
+  right: 3
+  why: ''
+  read:
+  - 4-asking-questions-and-joining-text.md
+  - Asking questions and joining text
+- question: Your code builds, starts, then stops with "Unhandled exception". What kind of problem is this?
+  options:
+  - A compiler error
+  - A warning
+  - A runtime error (exception)
+  - A Git problem
+  right: 2
+  why: ''
+  read:
+  - 3-rules-and-error-messages.md
+  - Rules and error messages
+- question: Why do we write `string? answer = Console.ReadLine();` with a question mark?
+  options:
+  - It makes the program ask a question
+  - It's required for all strings
+  - 'It makes the text uppercase
+
+
+    ## Extra questions'
+  - ReadLine might return null, and `?` allows that
+  right: 3
+  why: ''
+  read:
+  - 4-asking-questions-and-joining-text.md
+  - Asking questions and joining text
+- question: 'What does `Console.WriteLine("Total: " + 3 + 4);` print?'
+  options:
+  - 'Total: 7'
+  - An error
+  - 'Total: 34'
+  - 'Total: 3 + 4'
+  right: 2
+  why: ''
+  read:
+  - 2-printing-text-and-comments.md
+  - Printing text and comments
+- question: Which escape sequence prints a tab?
+  options:
+  - '`\t`'
+  - '`\n`'
+  - '`\\`'
+  - '`\"`'
+  right: 0
+  why: ''
+  read:
+  - 2-printing-text-and-comments.md
+  - Printing text and comments
+- question: Which of these is a valid variable name?
+  options:
+  - '`class`'
+  - '`1name`'
+  - '`my-city`'
+  - '`favouriteFood`'
+  right: 3
+  why: ''
+  read:
+  - 4-asking-questions-and-joining-text.md
+  - Asking questions and joining text
+- question: You fix all the errors the compiler reported, rebuild, and *new* errors appear. What does this usually mean?
+  options:
+  - The compiler is broken
+  - The compiler can now read further into your code
+  - You made things worse
+  - You must reinstall .NET
+  right: 1
+  why: ''
+  read:
+  - 3-rules-and-error-messages.md
+  - Rules and error messages
+- question: What does `dotnet run -- Ana Lisbon` give the program?
+  options:
+  - 'One argument: "Ana Lisbon"'
+  - An error
+  - 'Two arguments: "Ana" and "Lisbon"'
+  - No arguments
+  right: 2
+  why: ''
+  read:
+  - 5-two-styles-of-program.md
+  - Two styles of program
+6:
+- question: What does `Console.WriteLine(7 / 2);` print?
+  options:
+  - An error
+  - '3.5'
+  - '4'
+  - '3'
+  right: 3
+  why: ''
+  read:
+  - 3-arithmetic-and-rounding.md
+  - Arithmetic and rounding
+- question: Which type should you use for a product's price?
+  options:
+  - decimal
+  - double
+  - int
+  - string
+  right: 0
+  why: ''
+  read:
+  - 2-data-types-var-and-const.md
+  - Data types, var and const
+- question: What is the value of `17 % 5`?
+  options:
+  - '3.4'
+  - '85'
+  - '2'
+  - '3'
+  right: 2
+  why: ''
+  read:
+  - 1-variables.md
+  - Variables
+- question: The user types 42. Which line gives you the number 42 as an int?
+  options:
+  - '`int n = int.Parse(Console.ReadLine() ?? "0");`'
+  - '`int n = (int)Console.ReadLine();`'
+  - '`int n = "42";`'
+  - '`int n = Console.ReadLine();`'
+  right: 0
+  why: ''
+  read:
+  - 4-limits-and-conversions.md
+  - Limits and conversions
+- question: '`age` is 17. What is `age >= 18 || age == 17`?'
+  options:
+  - 'true'
+  - 'An error
+
+
+    ## Extra questions'
+  - '17'
+  - 'false'
+  right: 0
+  why: ''
+  read:
+  - 5-comparing-and-formatting.md
+  - Comparing and formatting
+- question: What does `(int)3.99` give?
+  options:
+  - An error
+  - '3.99'
+  - '3'
+  - '4'
+  right: 2
+  why: ''
+  read:
+  - 1-variables.md
+  - Variables
+- question: What does `Math.Round(2.5)` give by default in C#?
+  options:
+  - '2'
+  - '2.5'
+  - An error
+  - '3'
+  right: 0
+  why: ''
+  read:
+  - 4-limits-and-conversions.md
+  - Limits and conversions
+- question: Which line causes error CS0664?
+  options:
+  - '`int p = 3;`'
+  - '`decimal p = 3.50m;`'
+  - '`double p = 3.50;`'
+  - '`decimal p = 3.50;`'
+  right: 3
+  why: ''
+  read:
+  - 3-arithmetic-and-rounding.md
+  - Arithmetic and rounding
+- question: '`string s = "tea"; s.ToUpper(); Console.WriteLine(s);` prints:'
+  options:
+  - tea
+  - An error
+  - TEA
+  - Tea
+  right: 0
+  why: ''
+  read:
+  - 5-comparing-and-formatting.md
+  - Comparing and formatting
+- question: Which is the best type for a phone number?
+  options:
+  - int
+  - double
+  - long
+  - string
+  right: 3
+  why: ''
+  read:
+  - 2-data-types-var-and-const.md
+  - Data types, var and const
+8:
+- question: How many times does `for (int i = 0; i < 5; i++)` run its body?
+  options:
+  - '6'
+  - '5'
+  - Forever
+  - '4'
+  right: 1
+  why: ''
+  read:
+  - 2-for-loops.md
+  - for loops
+- question: What is the main difference between while and do-while?
+  options:
+  - do-while is faster
+  - There is no difference
+  - while can't use break
+  - do-while always runs its body at least once
+  right: 3
+  why: ''
+  read:
+  - 1-while-and-do-while-loops.md
+  - while and do-while loops
+- question: What does `continue` do inside a loop?
+  options:
+  - Restarts the program
+  - Skips the rest of this iteration and goes to the next
+  - Repeats the same iteration
+  - Stops the loop completely
+  right: 1
+  why: ''
+  read:
+  - 2-for-loops.md
+  - for loops
+- question: A total that should grow keeps showing only the last amount. Most likely bug?
+  options:
+  - The loop runs too often
+  - '`total = 0` is inside the loop'
+  - decimal can't hold totals
+  - foreach was used
+  right: 1
+  why: ''
+  read:
+  - 3-totals-and-counts.md
+  - Totals and counts
+- question: Which loop is best for visiting every character of a string?
+  options:
+  - while (true)
+  - foreach
+  - do-while
+  - 'None: strings can''t be looped
+
+
+    ## Extra questions'
+  right: 1
+  why: ''
+  read:
+  - 4-nested-loops-and-foreach.md
+  - Nested loops and foreach
+- question: '`int[] a = {2, 4, 6};` Which loop crashes with IndexOutOfRangeException?'
+  options:
+  - '`foreach (int x in a)`'
+  - '`for (int i = 0; i <= a.Length; i++)`'
+  - '`for (int i = 0; i < a.Length; i++)`'
+  - '`for (int i = a.Length - 1; i >= 0; i--)`'
+  right: 1
+  why: ''
+  read:
+  - 5-choosing-a-loop-and-common-mistakes.md
+  - Choosing a loop, and common mistakes
+- question: In nested loops, what does `break` inside the inner loop do?
+  options:
+  - Leaves only the inner loop
+  - Leaves both loops
+  - Restarts the outer loop
+  - Ends the program
+  right: 0
+  why: ''
+  read:
+  - 4-nested-loops-and-foreach.md
+  - Nested loops and foreach
+- question: What does `for (int i = 1; i <= 3; i++);` followed by `{ Console.WriteLine("Hi"); }` print?
+  options:
+  - Hi three times
+  - A compiler error
+  - Hi once
+  - Nothing
+  right: 2
+  why: ''
+  read:
+  - 1-while-and-do-while-loops.md
+  - while and do-while loops
+- question: Why is `while (x != 1.0)` with `x += 0.1` dangerous?
+  options:
+  - doubles can't be compared
+  - It's not dangerous
+  - x may never be exactly 1.0, so the loop may never end
+  - It's too slow
+  right: 2
+  why: ''
+  read:
+  - 1-while-and-do-while-loops.md
+  - while and do-while loops
+- question: Which line correctly sets up an accumulator for a total?
+  options:
+  - '`decimal total = 0m;` inside the loop'
+  - '`total++;` before the loop'
+  - '`decimal total = 0m;` before the loop'
+  - '`decimal total;` after the loop'
+  right: 2
+  why: ''
+  read:
+  - 3-totals-and-counts.md
+  - Totals and counts
+9:
+- question: What does the return type `void` mean?
+  options:
+  - The method returns an empty string
+  - The method returns nothing
+  - The method can't have parameters
+  - The method is private
+  right: 1
+  why: ''
+  read:
+  - 1-methods-and-return-values.md
+  - Methods and return values
+- question: '`cups` is 3. After calling `AddOne(cups);` where AddOne does `n++`, what is cups?'
+  options:
+  - '4'
+  - '3'
+  - An error
+  - '0'
+  right: 1
+  why: ''
+  read:
+  - 2-reusing-code.md
+  - Reusing code
+- question: Which collection should you use for a menu, where you look up a price by the item's name?
+  options:
+  - A `List<decimal>`
+  - A string
+  - A `Dictionary<string, decimal>`
+  - An array
+  right: 2
+  why: ''
+  read:
+  - 4-dictionaries.md
+  - Dictionaries
+- question: A list has 4 items. Which is the last valid index?
+  options:
+  - '4'
+  - '3'
+  - '0'
+  - '5'
+  right: 1
+  why: ''
+  read:
+  - 3-arrays-and-lists.md
+  - Arrays and lists
+- question: What does `orders.Where(o => o > 10)` give you?
+  options:
+  - The number of orders over 10
+  - 'The orders sorted
+
+
+    ## Extra questions'
+  - Only the orders greater than 10
+  - true or false
+  right: 2
+  why: ''
+  read:
+  - 5-linq-and-tuples.md
+  - LINQ and tuples
+- question: Which error do you get if a method declared `static int Add(int a, int b)` never returns?
+  options:
+  - No error
+  - CS1002
+  - CS0161 not all code paths return a value
+  - CS0103
+  right: 2
+  why: ''
+  read:
+  - 6-case-study-a-till-with-a-menu.md
+  - 'Case study: a till with a menu'
+- question: What happens if you remove items from a list inside a `foreach` over that same list?
+  options:
+  - 'InvalidOperationException: Collection was modified'
+  - The items are skipped
+  - Nothing
+  - A compiler error
+  right: 0
+  why: ''
+  read:
+  - 3-arrays-and-lists.md
+  - Arrays and lists
+- question: '`menu["muffin"]` when muffin isn''t a key gives…'
+  options:
+  - KeyNotFoundException
+  - '"muffin"'
+  - '0'
+  - 'null'
+  right: 0
+  why: ''
+  read:
+  - 4-dictionaries.md
+  - Dictionaries
+- question: What does `names.FirstOrDefault(n => n.StartsWith("Z"))` return if nothing matches?
+  options:
+  - An exception
+  - An empty list
+  - '"Z"'
+  - 'null'
+  right: 3
+  why: ''
+  read:
+  - 5-linq-and-tuples.md
+  - LINQ and tuples
+- question: Why can't you call `Add` on an array?
+  options:
+  - Arrays are read-only
+  - Arrays have a fixed size
+  - Add only works on strings
+  - You can
+  right: 1
+  why: ''
+  read:
+  - 3-arrays-and-lists.md
+  - Arrays and lists
+3:
+- question: Which part of a web app should calculate an order's total price?
+  options:
+  - The frontend (JavaScript)
+  - The backend
+  - The CSS file
+  - The user
+  right: 1
+  why: ''
+  read:
+  - 2-the-backend.md
+  - The backend
+- question: What is CSS used for?
+  options:
+  - Server logic
+  - Storing data
+  - How a page looks
+  - Sending emails
+  right: 2
+  why: ''
+  read:
+  - 1-the-three-parts-and-the-frontend.md
+  - The three parts and the frontend
+- question: In three-tier architecture, who talks to the database?
+  options:
+  - The backend only
+  - Anyone with the URL
+  - The CSS
+  - The browser
+  right: 0
+  why: ''
+  read:
+  - 3-the-database-and-the-three-tiers.md
+  - The database and the three tiers
+- question: ASP.NET Core is…
+  options:
+  - A framework for building web apps in C#
+  - A web browser
+  - A programming language
+  - A database
+  right: 0
+  why: ''
+  read:
+  - 3-the-database-and-the-three-tiers.md
+  - The database and the three tiers
+- question: What does `SELECT name FROM products WHERE price < 20` do?
+  options:
+  - Deletes cheap products
+  - 'Changes prices
+
+
+    ## Extra questions'
+  - Adds a product
+  - Lists names of products under $20
+  right: 3
+  why: ''
+  read:
+  - 4-following-one-order-through-the-app.md
+  - Following one order through the app
+- question: What is JSON?
+  options:
+  - A text format for data that any language can read
+  - A database
+  - A web browser
+  - A type of CSS
+  right: 0
+  why: ''
+  read:
+  - 4-following-one-order-through-the-app.md
+  - Following one order through the app
+- question: Which is static content?
+  options:
+  - Your shopping cart
+  - A site's logo image
+  - Search results
+  - Your list of tasks
+  right: 1
+  why: ''
+  read:
+  - 2-the-backend.md
+  - The backend
+- question: What is an API?
+  options:
+  - A browser add-on
+  - A CSS rule
+  - An agreed list of requests a program will answer
+  - A database table
+  right: 2
+  why: ''
+  read:
+  - 2-the-backend.md
+  - The backend
+- question: Why should a secret payment key never be in the frontend?
+  options:
+  - Browsers can't read keys
+  - It breaks the CSS
+  - Anyone can read files sent to their browser
+  - It makes pages slow
+  right: 2
+  why: ''
+  read:
+  - 1-the-three-parts-and-the-frontend.md
+  - The three parts and the frontend
+- question: In a relational database, what is a primary key?
+  options:
+  - A value that uniquely identifies each row
+  - A password
+  - The table's name
+  - The first column alphabetically
+  right: 0
+  why: ''
+  read:
+  - 3-the-database-and-the-three-tiers.md
+  - The database and the three tiers
+4:
+- question: Which do you need to BUILD C# programs?
+  options:
+  - A web browser
+  - .NET SDK
+  - .NET runtime
+  - GitHub
+  right: 1
+  why: ''
+  read:
+  - 1-installing-the-net-sdk.md
+  - Installing the .NET SDK
+- question: What does `cd ..` do?
+  options:
+  - Lists files
+  - Goes up to the parent folder
+  - Deletes the folder
+  - Creates a folder
+  right: 1
+  why: ''
+  read:
+  - 2-using-the-terminal.md
+  - Using the terminal
+- question: Which command creates a new console app called Demo?
+  options:
+  - '`dotnet run Demo`'
+  - '`mkdir Demo.cs`'
+  - '`git init Demo`'
+  - '`dotnet new console -o Demo`'
+  right: 3
+  why: ''
+  read:
+  - 5-practice-and-troubleshooting.md
+  - Practice and troubleshooting
+- question: What is a Git commit?
+  options:
+  - A C# file
+  - A way to delete files
+  - A website
+  - A snapshot of your project with a message
+  right: 3
+  why: ''
+  read:
+  - 4-git-and-github.md
+  - Git and GitHub
+- question: 'You just installed .NET, but the terminal says "dotnet: command not found". First thing to try?'
+  options:
+  - Delete the project
+  - Open a new terminal window
+  - 'Buy a new computer
+
+
+    ## Extra questions'
+  - Reinstall Windows
+  right: 1
+  why: ''
+  read:
+  - 3-vs-code-and-your-first-app.md
+  - VS Code and your first app
+- question: What does `git diff` show?
+  options:
+  - Your commit history
+  - Your GitHub password
+  - The exact lines that changed since the last commit
+  - The files in the folder
+  right: 2
+  why: ''
+  read:
+  - 4-git-and-github.md
+  - Git and GitHub
+- question: Which folder should NOT be committed to Git?
+  options:
+  - Your README
+  - The project folder
+  - '`bin/`'
+  - The folder with Program.cs
+  right: 2
+  why: ''
+  read:
+  - 5-practice-and-troubleshooting.md
+  - Practice and troubleshooting
+- question: 'In `Program.cs(1,27): error CS1002: ; expected`, what does `(1,27)` mean?'
+  options:
+  - Version 1.27
+  - 1 error, 27 warnings
+  - Line 1, column 27
+  - Attempt 1 of 27
+  right: 2
+  why: ''
+  read:
+  - 3-vs-code-and-your-first-app.md
+  - VS Code and your first app
+- question: On Windows, which shell should you use for this course?
+  options:
+  - Command Prompt
+  - PowerShell
+  - Either; there's no difference
+  - Neither
+  right: 1
+  why: ''
+  read:
+  - 2-using-the-terminal.md
+  - Using the terminal
+- question: Why does Linux treat `Notes.txt` and `notes.txt` as different files?
+  options:
+  - Linux file names are case-sensitive
+  - Only `.txt` files are affected
+  - It's a bug
+  - Linux hides capital letters
+  right: 0
+  why: ''
+  read:
+  - 2-using-the-terminal.md
+  - Using the terminal
+11:
+- question: In `<a href="menu.html">Our menu</a>`, what is `href`?
+  answer: '**An attribute** (it says where the link goes; "Our menu" is the content).'
+  read:
+  - 1-your-first-page.md
+  - Your first page
+- question: Which part of a page appears on the browser tab, but not in the page itself?
+  answer: '**The `<title>`, in the head.**'
+  read:
+  - 4-page-structure-and-special-characters.md
+  - Page structure and special characters
+- question: From `pages/team.html`, which link reaches `index.html` in the folder above?
+  answer: '**`../index.html`**'
+  read:
+  - 2-text-lists-and-links.md
+  - Text, lists and links
+- question: What is `alt` for?
+  answer: '**A text description of the image, for screen readers and for when the image can''t load.**'
+  read:
+  - 3-images-and-tables.md
+  - Images and tables
+- question: You forget to close an `<h1>`. What does the browser do?
+  answer: '**It silently guesses. In the video, it put the rest of the page inside the heading.**'
+  read:
+  - 5-when-html-goes-wrong.md
+  - When HTML goes wrong
+- question: Why does `<p>Too many spaces</p>` show single spaces?
+  answer: '**Browsers collapse any run of whitespace, including new lines, into one space.**'
+  read:
+  - 2-text-lists-and-links.md
+  - Text, lists and links
+- question: '`strong` or `b`?'
+  answer: '**`strong`**, because it means "important". `b` only describes looks.'
+  read:
+  - 2-text-lists-and-links.md
+  - Text, lists and links
+- question: When should you use a table?
+  answer: '**Only for data with rows and columns, never for page layout.**'
+  read:
+  - 3-images-and-tables.md
+  - Images and tables
+- question: What's the difference between an `id` and a `class`?
+  answer: '**An id must be unique on a page; a class can be shared by many elements, and one element can have several classes.**'
+  read:
+  - 4-page-structure-and-special-characters.md
+  - Page structure and special characters
+- question: 'Name the semantic element for each: the site''s top bar, the main links, the page''s own content, the bottom of the page.'
+  answer: '**`header`, `nav`, `main`, `footer`.**'
+  read:
+  - 4-page-structure-and-special-characters.md
+  - Page structure and special characters
+- question: How do you write a literal `<` in a page?
+  answer: '**`&lt;`** (and `&amp;` for `&`).'
+  read:
+  - 4-page-structure-and-special-characters.md
+  - Page structure and special characters
+- question: Why use only lowercase file names?
+  answer: '**Most web servers run Linux, where `Contact.html` and `contact.html` are different files.**'
+  read:
+  - 6-case-study-sunny-cafes-website.md
+  - 'Case study: Sunny Café’s website'
+- question: 'Which is a void element: `p`, `img`, `li`, `ul`?'
+  answer: '**`img`** (no content, no closing tag).'
+  read:
+  - 1-your-first-page.md
+  - Your first page
+- question: The validator reports one error, a missing quote. You fix it, and two new errors appear. Why?
+  answer: '**The first error stopped the validator reading the rest of the page. Always fix the first error first, then check again.**'
+  read:
+  - 6-case-study-sunny-cafes-website.md
+  - 'Case study: Sunny Café’s website'
+12:
+- question: Which attribute decides the name that is sent?
+  answer: '**`name`** (the `id` is for the label).'
+  read:
+  - 1-your-first-form.md
+  - Your first form
+- question: With `method="get"`, where does the data go?
+  answer: '**In the address, after `?`** (the query string).'
+  read:
+  - 3-get-and-post.md
+  - GET and POST
+- question: What must three radio buttons share to be one group?
+  answer: '**The same `name`.**'
+  read:
+  - 6-case-study-the-order-form.md
+  - 'Case study: the order form'
+- question: A field has `required max="8"`. Can the server assume the value is at most 8?
+  answer: '**No.** Anyone can send anything (e.g. with curl), so check on the server.'
+  read:
+  - 4-checking-the-answers.md
+  - Checking the answers
+- question: Which method should a login form use?
+  answer: '**POST** (and HTTPS on a real site).'
+  read:
+  - 6-case-study-the-order-form.md
+  - 'Case study: the order form'
+- question: Which controls are NOT sent?
+  answer: '**Ones with no name, disabled ones, unticked checkboxes and radio buttons, and controls outside the `<form>`.**'
+  read:
+  - 6-case-study-the-order-form.md
+  - 'Case study: the order form'
+- question: What's the difference between `readonly` and `disabled`?
+  answer: '**Readonly: shown and sent, but not editable. Disabled: not editable and not sent.**'
+  read:
+  - 4-checking-the-answers.md
+  - Checking the answers
+- question: A date shown as 11/14/2026. What does the server receive?
+  answer: '**`2026-11-14`.**'
+  read:
+  - 4-checking-the-answers.md
+  - Checking the answers
+- question: Why should a delete action never be a plain GET link?
+  answer: '**Programs that follow links automatically could delete data. Changes use POST.**'
+  read:
+  - 3-get-and-post.md
+  - GET and POST
+- question: What does `enctype="multipart/form-data"` do?
+  answer: '**It lets a form send files. Without it, only the file name is sent.**'
+  read:
+  - 6-case-study-the-order-form.md
+  - 'Case study: the order form'
+- question: Is a hidden input secret or safe?
+  answer: '**No.** Anyone can read and change it in the page source or with developer tools.'
+  read:
+  - 4-checking-the-answers.md
+  - Checking the answers
+- question: Why does typing `<b>Hi</b>` into FormEcho show the tags as text?
+  answer: '**FormEcho HTML-encodes what it outputs, which prevents cross-site scripting (Chapter 27).**'
+  read:
+  - 4-checking-the-answers.md
+  - Checking the answers
+- question: What does `café & cake` become in a GET address?
+  answer: '**`caf%C3%A9+%26+cake`** (URL encoding).'
+  read:
+  - 2-input-types-and-choices.md
+  - Input types and choices
+- question: Name two benefits of `<label for>`.
+  answer: '**Screen readers announce it, clicking it focuses the control, and it makes a bigger tap target.**'
+  read:
+  - 1-your-first-form.md
+  - Your first form
+13:
+- question: Best way to add CSS to a site with many pages?
+  answer: '**One external .css file, linked from every page.**'
+  read:
+  - 1-your-first-stylesheet.md
+  - Your first stylesheet
+- question: '`p { color: green; }` vs `.note { color: purple; }` on `<p class="note">`?'
+  answer: '**Purple.** A class is more specific than an element.'
+  read:
+  - 3-boxes-and-the-cascade.md
+  - Boxes and the cascade
+- question: '`width: 300px; padding: 20px; border: 5px` with the default box-sizing: how wide is the box?'
+  answer: '**350px** (300px with `border-box`).'
+  read:
+  - 3-boxes-and-the-cascade.md
+  - Boxes and the cascade
+- question: Logo left, links right?
+  answer: '**`display: flex; justify-content: space-between;`**'
+  read:
+  - 5-flexbox-and-grid.md
+  - Flexbox and Grid
+- question: '`colour: red;`?'
+  answer: '**Silently ignored.**'
+  read:
+  - 7-case-study-styling-sunny-cafe.md
+  - 'Case study: styling Sunny Café'
+- question: What does `.drinks li` select?
+  answer: '**li elements anywhere inside `.drinks`.**'
+  read:
+  - 2-selectors-colours-and-text.md
+  - Selectors, colours and text
+- question: What is the difference between `.drinks li` and `.drinks > li`?
+  answer: '**`>` matches direct children only.**'
+  read:
+  - 5-flexbox-and-grid.md
+  - Flexbox and Grid
+- question: What is the difference between `p.special` and `p .special`?
+  answer: '**The first is a p that has the class; the second is a `.special` element inside a p.**'
+  read:
+  - 3-boxes-and-the-cascade.md
+  - Boxes and the cascade
+- question: 'Which inherit: color, border, font-family, padding?'
+  answer: '**color and font-family** (text properties).'
+  read:
+  - 3-boxes-and-the-cascade.md
+  - Boxes and the cascade
+- question: Why prefer rem for font sizes?
+  answer: '**Text grows when people choose a larger default size.**'
+  read:
+  - 2-selectors-colours-and-text.md
+  - Selectors, colours and text
+- question: 'What makes a `position: absolute` badge sit on its card''s corner?'
+  answer: '**`position: relative` on the card.**'
+  read:
+  - 4-display-decoration-and-position.md
+  - Display, decoration and position
+- question: What does `repeat(auto-fill, minmax(180px, 1fr))` do?
+  answer: '**As many columns as fit, each at least 180px, sharing the extra space.**'
+  read:
+  - 5-flexbox-and-grid.md
+  - Flexbox and Grid
+- question: Which contrast ratio do normal text and large text need?
+  answer: '**At least 4.5:1 for normal text, and 3:1 for large text.**'
+  read:
+  - 2-selectors-colours-and-text.md
+  - Selectors, colours and text
+- question: In the GridAreas demo, why did the header stay grey?
+  answer: '**`.layout > *` (0-1-0) beats `header` (0-0-1).**'
+  read:
+  - 5-flexbox-and-grid.md
+  - Flexbox and Grid
+14:
+- question: A page looks tiny on a phone, as if a desktop page had been shrunk. What is most likely missing?
+  answer: '**The viewport line:** `<meta name="viewport" content="width=device-width, initial-scale=1">`.'
+  read:
+  - 1-phones-the-viewport-and-media-queries.md
+  - Phones, the viewport and media queries
+- question: 'When do the rules inside `@media (min-width: 600px) { … }` apply?'
+  answer: '**When the viewport is at least 600px wide.**'
+  read:
+  - 1-phones-the-viewport-and-media-queries.md
+  - Phones, the viewport and media queries
+- question: Which media query follows the device's dark mode setting?
+  answer: '**`@media (prefers-color-scheme: dark)`.**'
+  read:
+  - 2-flexible-content-and-dark-mode.md
+  - Flexible content and dark mode
+- question: A "Send" control is `<div class="button">Send</div>`. What is the best fix?
+  answer: '**`<button type="submit">Send</button>`.** `role="button"` would not make it focusable or work with Enter.'
+  read:
+  - 3-accessibility.md
+  - Accessibility
+- question: axe reports 0 violations. What does that tell you?
+  answer: '**axe found nothing it can detect.** You still need keyboard tests, and ideally a screen reader test.'
+  read:
+  - 3-accessibility.md
+  - Accessibility
+- question: A phone is 390 CSS pixels wide with a device pixel ratio of 2. How many real dots are there across?
+  answer: '**780.**'
+  read:
+  - 1-phones-the-viewport-and-media-queries.md
+  - Phones, the viewport and media queries
+- question: What is the difference between mobile first and desktop first?
+  answer: '**Mobile first:** the normal rules describe the small layout, and `min-width` queries add to it. **Desktop first:** the normal rules describe the wide layout, and `max-width` queries change it.'
+  read:
+  - 1-phones-the-viewport-and-media-queries.md
+  - Phones, the viewport and media queries
+- question: Why must a `max-width` media query come after the normal rules?
+  answer: '**At equal specificity, the later rule wins.**'
+  read:
+  - 5-guided-exercises.md
+  - Guided exercises
+- question: In `srcset`, what does `800w` mean?
+  answer: '**That file is 800 pixels wide.**'
+  read:
+  - 2-flexible-content-and-dark-mode.md
+  - Flexible content and dark mode
+- question: 'What does `sizes="(min-width: 832px) 800px, 100vw"` tell the browser?'
+  answer: '**How wide the image will be shown:** 800px on wide viewports, otherwise the full viewport width.'
+  read:
+  - 2-flexible-content-and-dark-mode.md
+  - Flexible content and dark mode
+- question: Which contrast ratio does WCAG level AA require for normal text?
+  answer: '**At least 4.5:1** (3:1 for large text).'
+  read:
+  - 3-accessibility.md
+  - Accessibility
+- question: Why did the order form make the whole page 437px wide?
+  answer: '**The textarea (`cols="40"`) was wider than the screen, and a fieldset won''t shrink below its content** unless you set `min-width: 0`.'
+  read:
+  - 5-guided-exercises.md
+  - Guided exercises
+- question: What does a skip link do?
+  answer: '**It lets keyboard users jump past the navigation to the main content.**'
+  read:
+  - 4-landmarks-and-keyboard-focus.md
+  - Landmarks and keyboard focus
+- question: What becomes the `banner`, `navigation`, `main` and `contentinfo` landmarks?
+  answer: '**`header`, `nav`, `main` and `footer`** (header and footer at the top level of the page).'
+  read:
+  - 4-landmarks-and-keyboard-focus.md
+  - Landmarks and keyboard focus
+- question: What alt text should a purely decorative image have?
+  answer: '**`alt=""`**, an empty value, so screen readers skip it.'
+  read:
+  - 3-accessibility.md
+  - Accessibility
+- question: How many Tab stops does a group of three radio buttons get?
+  answer: '**One.** The arrow keys move between them.'
+  read:
+  - 3-accessibility.md
+  - Accessibility
+- question: Why give a scrolling table wrapper `tabindex="0"`?
+  answer: '**So that keyboard users can reach it and scroll it with the arrow keys.**'
+  read:
+  - 6-case-study-taskflow-on-a-phone.md
+  - 'Case study: TaskFlow on a phone'
+- question: What is the W3C's first rule of ARIA?
+  answer: '**If a native HTML element does the job, use it instead of ARIA.**'
+  read:
+  - 4-landmarks-and-keyboard-focus.md
+  - Landmarks and keyboard focus
+15:
+- question: Which keyword should you use for a value that never needs to change?
+  answer: '**`const`.** Use `let` when the value must change. Avoid `var`.'
+  read:
+  - 1-first-steps-in-javascript.md
+  - First steps in JavaScript
+- question: What does `"5" === 5` give?
+  answer: '**`false`.** (`"5" == 5` is `true`.)'
+  read:
+  - 2-text-traps-and-decisions.md
+  - Text, traps and decisions
+- question: A script in `<head>` without `defer` gets `null` from `querySelector("#total")`. Why?
+  answer: '**The body hasn''t been read yet when the script runs.** Add `defer`.'
+  read:
+  - 4-changing-the-page.md
+  - Changing the page
+- question: Which is safe for showing a visitor's review?
+  answer: '**`textContent`.** `innerHTML` can run code hidden in the text (XSS).'
+  read:
+  - 6-safe-text-and-loading-data.md
+  - Safe text, and loading data
+- question: What does `event.preventDefault()` do in a submit listener?
+  answer: '**It cancels sending the form and loading a new page.**'
+  read:
+  - 6-safe-text-and-loading-data.md
+  - Safe text, and loading data
+- question: '`"3" + 4 + 5`'
+  answer: '**`"345"`**'
+  read:
+  - 1-first-steps-in-javascript.md
+  - First steps in JavaScript
+- question: '`3 + 4 + "5"`'
+  answer: '**`"75"`**'
+  read:
+  - 1-first-steps-in-javascript.md
+  - First steps in JavaScript
+- question: '`"10" / 2`'
+  answer: '**`5`**'
+  read:
+  - 1-first-steps-in-javascript.md
+  - First steps in JavaScript
+- question: '`[1, 2, 3] == "1,2,3"`'
+  answer: '**`true`** (the array is turned into text first; use `===`)'
+  read:
+  - 3-functions-arrays-and-objects.md
+  - Functions, arrays and objects
+- question: '`typeof NaN`'
+  answer: '**`"number"`**'
+  read:
+  - 1-first-steps-in-javascript.md
+  - First steps in JavaScript
+- question: '`Boolean("false")`'
+  answer: '**`true`** (any non-empty text is truthy)'
+  read:
+  - 2-text-traps-and-decisions.md
+  - Text, traps and decisions
+- question: '`[3, 1, 10, 2].sort()`'
+  answer: '**`[1, 10, 2, 3]`** (sorted as text; use `sort((a, b) => a - b)`)'
+  read:
+  - 4-changing-the-page.md
+  - Changing the page
+- question: '`Number("")`'
+  answer: '**`0`**'
+  read:
+  - 2-text-traps-and-decisions.md
+  - Text, traps and decisions
+- question: '`Number("1,5")`'
+  answer: '**`NaN`** (JavaScript always uses a dot for decimals)'
+  read:
+  - 9-case-study-the-total-that-went-wrong.md
+  - 'Case study: the total that went wrong'
+- question: '`(1.005).toFixed(2)`'
+  answer: '**`"1.00"`**'
+  read:
+  - 9-case-study-the-total-that-went-wrong.md
+  - 'Case study: the total that went wrong'
+- question: '`0.1 + 0.2`'
+  answer: '**`0.30000000000000004`**'
+  read:
+  - 1-first-steps-in-javascript.md
+  - First steps in JavaScript
+- question: What is the difference between `input` and `change` on a text box?
+  answer: '**`input` happens for every change while typing. `change` happens once, when the box loses focus.**'
+  read:
+  - 5-events-and-timers.md
+  - Events and timers
+- question: Why does `fetch("menu.json")` fail on a page opened with `file://`?
+  answer: '**Browsers only allow fetch (and modules) on pages served over http or https.**'
+  read:
+  - 6-safe-text-and-loading-data.md
+  - Safe text, and loading data
+- question: A `fetch` to a missing file doesn't throw. Why check `response.ok`?
+  answer: '**The server did answer, but with 404. Only `ok` tells success from failure.**'
+  read:
+  - 6-safe-text-and-loading-data.md
+  - Safe text, and loading data
+- question: 'Which logs first: code after `setTimeout(f, 0)`, or `f`?'
+  answer: '**The code after it.** The current script always finishes first.'
+  read:
+  - 5-events-and-timers.md
+  - Events and timers
+- question: What's the difference between `x || 1` and `x ?? 1` when `x` is `0`?
+  answer: '**`||` gives 1, because 0 is falsy. `??` gives 0, because 0 isn''t null or undefined.**'
+  read:
+  - 2-text-traps-and-decisions.md
+  - Text, traps and decisions
+- question: How do you return an object from a short arrow function?
+  answer: '**Wrap it in parentheses: `() => ({ name: "Tea" })`.**'
+  read:
+  - 3-functions-arrays-and-objects.md
+  - Functions, arrays and objects
+- question: Why give each Delete button an `aria-label` such as "Delete Call supplier"?
+  answer: '**Otherwise every button is announced only as "Delete".**'
+  read:
+  - 8-guided-exercises.md
+  - Guided exercises
+- question: What is event delegation?
+  answer: '**One listener on a parent element, using `event.target` (and `closest`) to find which child was clicked.**'
+  read:
+  - 5-events-and-timers.md
+  - Events and timers
+16:
+- question: A response starts with `HTTP/1.1 404 Not Found`. What does it mean?
+  answer: '**Nothing matches that address.**'
+  read:
+  - 1-servers-http-and-net.md
+  - Servers, HTTP and .NET
+- question: Which line makes GET /menu return the menu as JSON?
+  answer: '**`app.MapGet("/menu", () => menu);`**'
+  read:
+  - 3-endpoints-and-the-pipeline.md
+  - Endpoints and the pipeline
+- question: Where must style.css be, so that `UseStaticFiles()` can send it?
+  answer: '**Inside `wwwroot`.**'
+  read:
+  - 3-endpoints-and-the-pipeline.md
+  - Endpoints and the pipeline
+- question: An endpoint throws an exception. What does a visitor see in Production?
+  answer: '**A plain 500 (or your own error page), never the developer page.**'
+  read:
+  - 4-settings-environments-and-logging.md
+  - Settings, environments and logging
+- question: What does `AddScoped<VisitCounter>()` mean?
+  answer: '**A new VisitCounter for every request.**'
+  read:
+  - 4-settings-environments-and-logging.md
+  - Settings, environments and logging
+- question: Name the parts of `http://localhost:5270/menu.html?size=large#cakes`.
+  answer: '**Scheme, host, port, path, query string, fragment. The fragment is never sent to the server.**'
+  read:
+  - 1-servers-http-and-net.md
+  - Servers, HTTP and .NET
+- question: What's the difference between the runtime and the SDK?
+  answer: '**The runtime runs finished programs. The SDK adds the tools to build them (the dotnet command, the compiler, templates).**'
+  read:
+  - 1-servers-http-and-net.md
+  - Servers, HTTP and .NET
+- question: What does a 405 mean, and when did you see one?
+  answer: '**The path exists, but not for that method: POST / to an app that only maps GET.**'
+  read:
+  - 1-servers-http-and-net.md
+  - Servers, HTTP and .NET
+- question: What does `{id:int}` do in a route?
+  answer: '**It captures that part of the path as `id`, and only matches whole numbers.**'
+  read:
+  - 3-endpoints-and-the-pipeline.md
+  - Endpoints and the pipeline
+- question: Where does a parameter `string? q` come from, when it isn't in the route?
+  answer: '**From the query string, `?q=…`.**'
+  read:
+  - 3-endpoints-and-the-pipeline.md
+  - Endpoints and the pipeline
+- question: Why might `ASPNETCORE_ENVIRONMENT=Production dotnet run` still report Development?
+  answer: '**The launch profile in launchSettings.json sets it to Development. Use `--no-launch-profile`.**'
+  read:
+  - 4-settings-environments-and-logging.md
+  - Settings, environments and logging
+- question: 'Which wins: appsettings.json or an environment variable?'
+  answer: '**The environment variable, because later sources override earlier ones.**'
+  read:
+  - 4-settings-environments-and-logging.md
+  - Settings, environments and logging
+- question: What does middleware do with `await next(context)`?
+  answer: '**It passes the request on to the rest of the pipeline; code after it runs on the way back.**'
+  read:
+  - 3-endpoints-and-the-pipeline.md
+  - Endpoints and the pipeline
+- question: Why did the request for hello.txt never reach the endpoint?
+  answer: '**The static files middleware answered it, and didn''t call next.**'
+  read:
+  - 3-endpoints-and-the-pipeline.md
+  - Endpoints and the pipeline
+- question: Why are logs better than Console.WriteLine in a web app?
+  answer: '**They have levels that settings can filter, and they can be sent to files or monitoring services.**'
+  read:
+  - 4-settings-environments-and-logging.md
+  - Settings, environments and logging
+- question: What is lost when TaskFlow's server restarts, and why?
+  answer: '**Tasks added while it ran, because the list only lives in memory.**'
+  read:
+  - 7-case-study-taskflows-first-server.md
+  - 'Case study: TaskFlow’s first server'
+- question: What does `dotnet publish -c Release` produce?
+  answer: '**A folder with the compiled app (DLLs, settings and a launcher), ready for a server, with no source code.**'
+  read:
+  - 5-templates-and-packages.md
+  - Templates and packages
+- question: Which template will TaskFlow use from Chapter 17?
+  answer: '**MVC (`dotnet new mvc`).**'
+  read:
+  - 5-templates-and-packages.md
+  - Templates and packages
+17:
+- question: With the default route, which action answers `/Tasks/Details/3`?
+  answer: '**`Details` in `TasksController`, with `id = 3`.**'
+  read:
+  - 2-routes-controllers-and-results.md
+  - Routes, controllers and results
+- question: In `HelloController`, `Greet` returns `View()`. Where is the view looked for first?
+  answer: '**`Views/Hello/Greet.cshtml` (then `Views/Shared/Greet.cshtml`).**'
+  read:
+  - 3-views-and-razor.md
+  - Views and Razor
+- question: A visitor's comment contains `<script>`. A view shows it with `@comment`. What happens?
+  answer: '**Razor HTML-encodes it, so it''s shown as text and never runs.**'
+  read:
+  - 3-views-and-razor.md
+  - Views and Razor
+- question: Why does the Create POST action end with `RedirectToAction(nameof(Index))`?
+  answer: '**Post-Redirect-Get: refreshing then repeats a harmless GET, so the task isn''t added twice.**'
+  read:
+  - 6-adding-and-finishing-tasks.md
+  - Adding and finishing tasks
+- question: Who creates `TasksController` and passes in the `TaskRepository`?
+  answer: '**ASP.NET Core, for every request, using the services registered in Program.cs (dependency injection).**'
+  read:
+  - 5-building-taskflow.md
+  - Building TaskFlow
+- question: What are the three parts of MVC, and the job of each?
+  answer: '**Model: the data. View: displays it. Controller: receives the request and decides what to do.**'
+  read:
+  - 1-the-mvc-pattern.md
+  - The MVC pattern
+- question: What does `{controller=Home}/{action=Index}/{id?}` mean for the address `/`?
+  answer: '**No controller or action given, so the defaults are used: `HomeController.Index`.**'
+  read:
+  - 2-routes-controllers-and-results.md
+  - Routes, controllers and results
+- question: 'Which addresses reach the same action: `/Hello`, `/hello/index`, `/HELLO/Index/`?'
+  answer: '**All three: routes ignore capital letters, and the trailing slash.**'
+  read:
+  - 2-routes-controllers-and-results.md
+  - Routes, controllers and results
+- question: What does `return NotFound();` send, and what does a browser show?
+  answer: '**404 with an empty body; Chromium showed a blank page.**'
+  read:
+  - 2-routes-controllers-and-results.md
+  - Routes, controllers and results
+- question: '`GET /Hello/Item/abc` gave 404. Did routing reject it?'
+  answer: '**No. `abc` couldn''t become an int, so `id` was 0, and the action''s own check returned NotFound.**'
+  read:
+  - 2-routes-controllers-and-results.md
+  - Routes, controllers and results
+- question: What's the difference between `@* *@` and `<!-- -->` in a view?
+  answer: '**The Razor comment is removed on the server; the HTML comment is sent to every visitor.**'
+  read:
+  - 3-views-and-razor.md
+  - Views and Razor
+- question: 'When do you need brackets: `@Model.Name` or `@(2 + 3)`?'
+  answer: '**For anything more than a simple name or property chain, like an expression: `@(2 + 3)`.**'
+  read:
+  - 3-views-and-razor.md
+  - Views and Razor
+- question: What does `<a asp-action="Details" asp-route-id="2">` become, inside TasksController's views?
+  answer: '**`<a href="/Tasks/Details/2">`.**'
+  read:
+  - 3-views-and-razor.md
+  - Views and Razor
+- question: And `asp-route-name="Ana"`, when `name` isn't in the route?
+  answer: '**A query string: `?name=Ana`.**'
+  read:
+  - 3-views-and-razor.md
+  - Views and Razor
+- question: A link uses `asp-controller="Nope"` (no such controller). What happens?
+  answer: '**No error: it becomes `href="/Nope"`, which gives 404 when clicked.**'
+  read:
+  - 4-layouts-and-bootstrap.md
+  - Layouts and Bootstrap
+- question: Where does a page's `<title>` text come from in the template?
+  answer: '**The view sets `ViewData["Title"]`; the layout writes `@ViewData["Title"] - TaskFlow`.**'
+  read:
+  - 4-layouts-and-bootstrap.md
+  - Layouts and Bootstrap
+- question: What does `@RenderBody()` do?
+  answer: '**Marks where the view''s HTML goes inside the layout.**'
+  read:
+  - 4-layouts-and-bootstrap.md
+  - Layouts and Bootstrap
+- question: What do `_ViewStart.cshtml` and `_ViewImports.cshtml` do?
+  answer: '**ViewStart runs before every view and sets the layout. ViewImports adds `@using` lines and enables tag helpers for all views.**'
+  read:
+  - 4-layouts-and-bootstrap.md
+  - Layouts and Bootstrap
+- question: ViewData or TempData for a message shown after a redirect?
+  answer: '**TempData: it survives one redirect, then is removed once read.**'
+  read:
+  - 6-adding-and-finishing-tasks.md
+  - Adding and finishing tasks
+- question: Why is "mark as done" a POST form and not a link?
+  answer: '**A GET must never change data: browsers, search engines and link previews follow links freely.**'
+  read:
+  - 6-adding-and-finishing-tasks.md
+  - Adding and finishing tasks
+- question: What did a POST to `/Tasks/Create` without the hidden token return?
+  answer: '**400 Bad Request.**'
+  read:
+  - 6-adding-and-finishing-tasks.md
+  - Adding and finishing tasks
+- question: Form field `name="taskTitle"`, action parameter `title`. What happens?
+  answer: '**No error: `title` is null, so the "Please give the task a title" check fires.**'
+  read:
+  - 7-debugging-a-web-app.md
+  - Debugging a web app
+- question: In the case study, why did added tasks vanish?
+  answer: '**`AddScoped` made a new TaskRepository (with only the sample tasks) for every request.**'
+  read:
+  - 8-case-study-the-vanishing-task.md
+  - 'Case study: the vanishing task'
+- question: How was the cause found?
+  answer: '**By logging each TaskRepository''s creation: seven objects for seven requests.**'
+  read:
+  - 8-case-study-the-vanishing-task.md
+  - 'Case study: the vanishing task'
+- question: The first build error points to line 24, but the mistake is on line 39. How is that possible?
+  answer: '**An unclosed block confuses everything after it; Razor reports where it noticed the problem. Fix the first error, then rebuild.**'
+  read:
+  - 7-debugging-a-web-app.md
+  - Debugging a web app
+- question: What did axe-core find on TaskFlow's list page, and what was the fix?
+  answer: '**An empty table header (`empty-table-header`); the fix was a `visually-hidden` "Actions" label.**'
+  read:
+  - 6-adding-and-finishing-tasks.md
+  - Adding and finishing tasks
+18:
+- question: TasksController has `[Route("tasks")]`. Which attribute makes Details answer GET /tasks/7?
+  answer: '**`[HttpGet("{id:int:min(1)}")]`.**'
+  read:
+  - 2-constraints-and-attribute-routes.md
+  - Constraints and attribute routes
+- question: With `{id:int:min(1)}`, what happens for GET /tasks/abc?
+  answer: '**The route doesn''t match: 404, and Details never runs.**'
+  read:
+  - 1-what-routing-does.md
+  - What routing does
+- question: A page has moved for good. What should the old address return?
+  answer: '**301 Moved Permanently.**'
+  read:
+  - 3-old-addresses-and-query-strings.md
+  - Old addresses and query strings
+- question: '`Index(string? show, string? sort)` has no attributes. Where do the values come from for `/tasks?show=open`?'
+  answer: '**The query string (sort is null).**'
+  read:
+  - 3-old-addresses-and-query-strings.md
+  - Old addresses and query strings
+- question: What does `UseStatusCodePagesWithReExecute("/status/{0}")` do for a 404 with no body?
+  answer: '**Runs /status/404 internally and sends that page, keeping the 404 status and the address.**'
+  read:
+  - 5-friendly-error-pages.md
+  - Friendly error pages
+- question: What does `UseRouting()` do, and what does it not do?
+  answer: '**It chooses the endpoint; the endpoint runs later, at the end of the pipeline.**'
+  read:
+  - 1-what-routing-does.md
+  - What routing does
+- question: Name two kinds of endpoint.
+  answer: '**Controller actions, MapGet handlers, static files (any two).**'
+  read:
+  - 1-what-routing-does.md
+  - What routing does
+- question: After adding an attribute route to an action, does the conventional route still reach it?
+  answer: '**No. `/Tasks/Index` returned 404.**'
+  read:
+  - 1-what-routing-does.md
+  - What routing does
+- question: '`/items/special` matches both `items/{name}` and `items/special`. Which wins?'
+  answer: '**`items/special`: fixed words beat parameters.**'
+  read:
+  - 2-constraints-and-attribute-routes.md
+  - Constraints and attribute routes
+- question: 'Two actions with the same route and method: when do you find out?'
+  answer: '**Only when the address is requested: AmbiguousMatchException.**'
+  read:
+  - 2-constraints-and-attribute-routes.md
+  - Constraints and attribute routes
+- question: What do `?`, `=hello` and `*` mean in a route parameter?
+  answer: '**Optional; a default value; catch-all (the rest of the path).**'
+  read:
+  - 2-constraints-and-attribute-routes.md
+  - Constraints and attribute routes
+- question: Why not use `{title:maxlength(80)}` to check a form?
+  answer: '**A failed constraint gives a 404 with no explanation; validation should give a helpful message (Chapter 19).**'
+  read:
+  - 2-constraints-and-attribute-routes.md
+  - Constraints and attribute routes
+- question: '`Url.Action("Int", "Constraints", new { id = "abc" })` in RoutingLab returned what?'
+  answer: '**`/Constraints/Int/abc`: a generated address that doesn''t work. Generated addresses still need testing.**'
+  read:
+  - 1-what-routing-does.md
+  - What routing does
+- question: What does `asp-route-sort="priority"` become, when `sort` isn't in the route?
+  answer: '**A query string: `?sort=priority`.**'
+  read:
+  - 3-old-addresses-and-query-strings.md
+  - Old addresses and query strings
+- question: Why is `&` written as `&amp;` in the HTML of a link?
+  answer: '**That''s how an ampersand is written inside HTML; the browser turns it back into `&`.**'
+  read:
+  - 3-old-addresses-and-query-strings.md
+  - Old addresses and query strings
+- question: What is `HttpContext`?
+  answer: '**The object for one request and its response: Request, Response, User, RequestServices, TraceIdentifier, Items.**'
+  read:
+  - 4-where-values-come-from.md
+  - Where values come from
+- question: Why was the first logged request much slower than the rest?
+  answer: '**Startup work (compiling, preparing routes and views) happens on the first request.**'
+  read:
+  - 4-where-values-come-from.md
+  - Where values come from
+- question: What does 304 Not Modified mean in the log?
+  answer: '**The browser already had the file; the server said "use your copy".**'
+  read:
+  - 3-old-addresses-and-query-strings.md
+  - Old addresses and query strings
+- question: How did you see routing's own reasoning?
+  answer: '**`Logging__LogLevel__Microsoft.AspNetCore.Routing=Debug`.**'
+  read:
+  - 4-where-values-come-from.md
+  - Where values come from
+- question: Why was the Production error page unstyled with `dotnet run`?
+  answer: '**The compressed stylesheet came back empty (0 bytes) when not published; the published app worked.**'
+  read:
+  - 5-friendly-error-pages.md
+  - Friendly error pages
+- question: Where should exception details go in Production?
+  answer: '**Into the logs, never onto the page. Visitors get a friendly page and a request ID.**'
+  read:
+  - 5-friendly-error-pages.md
+  - Friendly error pages
+- question: GET to a POST-only MVC action returned what in TaskFlow?
+  answer: '**404 (not 405).**'
+  read:
+  - 1-what-routing-does.md
+  - What routing does
+- question: What can't the LinkCrawler check?
+  answer: '**Forms/POSTs, unlinked addresses (bookmarks), JavaScript-built links, other sites.**'
+  read:
+  - 6-case-study-the-link-that-broke.md
+  - 'Case study: the link that broke'
+- question: Route or query string for "which task"? For "sort order"?
+  answer: '**Route for the task id; query string for the sort order.**'
+  read:
+  - 4-where-values-come-from.md
+  - Where values come from
+- question: Moving `UseStatusCodePagesWithReExecute` below `MapControllerRoute` broke the friendly page?
+  answer: '**No. Map calls add endpoints that run at the end; the order of the Use lines is what matters.**'
+  read:
+  - 5-friendly-error-pages.md
+  - Friendly error pages
+19:
+- question: A form sends `Quantity=abc` for an int property. What happens?
+  answer: '**Quantity keeps its default; ModelState records "The value ''abc'' is not valid for Quantity."**'
+  read:
+  - 2-model-binding.md
+  - Model binding
+- question: '`ModelState.IsValid` is false. What should a POST action usually do?'
+  answer: '**`return View(input);` so the form refills and shows messages.**'
+  read:
+  - 4-taskflows-input-model.md
+  - TaskFlow’s input model
+- question: The browser already checks every rule. Should the server check again?
+  answer: '**Yes, always: browser checks can be skipped.**'
+  read:
+  - 3-validation-and-file-uploads.md
+  - Validation and file uploads
+- question: '`Edit(TaskItem task)` binds the stored class. What can a visitor do?'
+  answer: '**Set any property (Done, Id…) by sending extra fields: overposting.**'
+  read:
+  - 6-case-study-overposting.md
+  - 'Case study: overposting'
+- question: '`Edit(int id, TaskInput input)` for POST /tasks/1/edit, and the form also sends `Id=2`. What is id?'
+  answer: '**2: the form is searched before the route. Use `[FromRoute]`.**'
+  read:
+  - 6-case-study-overposting.md
+  - 'Case study: overposting'
+- question: What three things happen before your POST action runs?
+  answer: '**Model binding, validation, and ModelState being filled.**'
+  read:
+  - 2-model-binding.md
+  - Model binding
+- question: What does `[Display(Name = "Your name")]` change?
+  answer: '**The label text (and default messages); it is not a rule.**'
+  read:
+  - 1-models-and-forms.md
+  - Models and forms
+- question: Why does `asp-for` add `<input name="Takeaway" type="hidden" value="false">`?
+  answer: '**An unticked checkbox sends nothing; the hidden field sends false. A ticked box sends true and false; binding takes the first.**'
+  read:
+  - 1-models-and-forms.md
+  - Models and forms
+- question: What is the `__Invariant` hidden field for?
+  answer: '**It tells binding to read that number or date in the invariant format the browser sends.**'
+  read:
+  - 1-models-and-forms.md
+  - Models and forms
+- question: Which rules did the browser check?
+  answer: '**Required, StringLength, Range, EmailAddress. Not AllowedValues, Validate(), AddModelError or custom attributes.**'
+  read:
+  - 1-models-and-forms.md
+  - Models and forms
+- question: What did `tip=2,50` bind to on this server?
+  answer: '**250, with no error. Use type="number" and range rules.**'
+  read:
+  - 2-model-binding.md
+  - Model binding
+- question: Which input type did asp-for choose for `decimal`? For `DateOnly` without `[DataType]`?
+  answer: '**text, and text (month first). With `[DataType(DataType.Date)]`: date.**'
+  read:
+  - 2-model-binding.md
+  - Model binding
+- question: How do you bind `Lines[1].Quantity`?
+  answer: '**A `List<OrderLine> Lines` property; square brackets pick the item, dots go inside objects.**'
+  read:
+  - 2-model-binding.md
+  - Model binding
+- question: A name of three spaces arrives. What is `Name`?
+  answer: '**null: binding converts empty/whitespace text to null, so [Required] fails.**'
+  read:
+  - 2-model-binding.md
+  - Model binding
+- question: What is the attempted value?
+  answer: '**What the visitor actually typed, kept in ModelState and shown again by asp-for.**'
+  read:
+  - 2-model-binding.md
+  - Model binding
+- question: When does `IValidatableObject.Validate` run?
+  answer: '**After all attribute rules have passed.**'
+  read:
+  - 3-validation-and-file-uploads.md
+  - Validation and file uploads
+- question: Where should "a new task can't be due in the past" live?
+  answer: '**In the Create action, with AddModelError (it doesn''t apply to edits).**'
+  read:
+  - 4-taskflows-input-model.md
+  - TaskFlow’s input model
+- question: '`asp-validation-summary="ModelOnly"` vs `"All"`?'
+  answer: '**ModelOnly: only errors not tied to a property. All: every error.**'
+  read:
+  - 3-validation-and-file-uploads.md
+  - Validation and file uploads
+- question: Why did the contact form come back empty when the parameter was called `message`?
+  answer: '**The model has a property Message; binding used that field as the whole object. Rename the parameter.**'
+  read:
+  - 6-case-study-overposting.md
+  - 'Case study: overposting'
+- question: Why was `[Range(typeof(bool), "true", "true")]` replaced?
+  answer: '**Its browser rule blocked the form even when ticked; the server check (AddModelError) is enough.**'
+  read:
+  - 6-case-study-overposting.md
+  - 'Case study: overposting'
+- question: What does `[Bind("Name")]` do?
+  answer: '**Only Name may be bound; other properties are ignored. Input models are still preferred.**'
+  read:
+  - 6-case-study-overposting.md
+  - 'Case study: overposting'
+- question: Which form attribute is needed for file uploads?
+  answer: '**`enctype="multipart/form-data"`.**'
+  read:
+  - 3-validation-and-file-uploads.md
+  - Validation and file uploads
+- question: Is `accept=".jpg,.png"` a security check?
+  answer: '**No: only a hint for the file picker. Check on the server.**'
+  read:
+  - 3-validation-and-file-uploads.md
+  - Validation and file uploads
+- question: Where should uploaded files not be saved directly?
+  answer: '**In wwwroot, under the visitor''s file name.**'
+  read:
+  - 3-validation-and-file-uploads.md
+  - Validation and file uploads
+- question: Why did the GET filter's address contain `VegetarianOnly=true&VegetarianOnly=false`?
+  answer: '**The asp-for checkbox''s hidden false field is sent too.**'
+  read:
+  - 3-validation-and-file-uploads.md
+  - Validation and file uploads
+20:
+- question: From a `TasksController` view, where is `<partial name="_TaskFields" />` looked for first?
+  options:
+  - wwwroot/_TaskFields.html
+  - Partials/_TaskFields.cshtml
+  - Views/Tasks/_TaskFields.cshtml
+  - Views/Shared/_TaskFields.cshtml
+  right: 2
+  why: — the current controller's folder, then Views/Shared.
+  read:
+  - 1-partial-views.md
+  - Partial views
+- question: A partial has `@model TaskItem`. Inside `@foreach (var task in Model)` over a `List<TaskItem>`, what should the tag say?
+  options:
+  - '`<partial model="TaskItem" />`'
+  - '`<partial name="_StatusBadge" model="task" />`'
+  - '`<partial name="_StatusBadge" model="Model" />`'
+  - '`<partial name="_StatusBadge" />`'
+  right: 1
+  why: — without `model=`, the partial receives the page's `List<TaskItem>` and fails (the case study's error).
+  read:
+  - 5-phones-and-a-badge-that-broke-the-list.md
+  - Phones, and a badge that broke the list
+- question: Your `<priority>` tags appear unchanged in the page source. Most likely cause?
+  options:
+  - '`@addTagHelper *, TaskFlow` is missing from _ViewImports'
+  - Browsers don't support custom tags
+  - The app is in Production
+  - The CSS file is missing
+  right: 0
+  why: — unregistered tag helpers are passed through silently as unknown elements.
+  read:
+  - 3-your-own-tag-helpers.md
+  - Your own tag helpers
+- question: The menu, on every page, must show a number from the repository. Which tool fits best?
+  options:
+  - A view component
+  - A section
+  - A tag helper with a value attribute
+  - A partial view
+  right: 0
+  why: — a view component gets its own data through dependency injection.
+  read:
+  - 4-view-components.md
+  - View components
+- question: Where is the default view of `OverdueSummaryViewComponent`?
+  options:
+  - Views/Shared/Components/OverdueSummary/Default.cshtml
+  - ViewComponents/Default.cshtml
+  - Views/OverdueSummary/Index.cshtml
+  - Views/Shared/_OverdueSummary.cshtml
+  right: 0
+  why: — Components/<name without "ViewComponent">/Default.cshtml, in the controller's folder or Shared.
+  read:
+  - 4-view-components.md
+  - View components
+- question: '`<partial name="_AddressFields" for="Work" />`, and the partial contains `<input asp-for="Town">`. What is the input''s `name`?'
+  options:
+  - Work.Town
+  - Work_Town
+  - Town
+  - Address.Town
+  right: 0
+  why: — `for` adds the prefix. (The id is `Work_Town`.
+  read:
+  - 1-partial-views.md
+  - Partial views
+- question: Which class name makes a tag helper that handles `<due-date>`?
+  options:
+  - Due_DateTagHelper
+  - DueDate
+  - DueDateTagHelper
+  - DueDateHelper
+  right: 2
+  why: — the class name minus "TagHelper", with capital letters becoming dashes.
+  read:
+  - 5-phones-and-a-badge-that-broke-the-list.md
+  - Phones, and a badge that broke the list
+- question: 'A layout contains `@await RenderSectionAsync("Sidebar", required: true)`. A page using it has no `@section Sidebar`. What happens?'
+  options:
+  - The sidebar is empty
+  - The layout is ignored
+  - An InvalidOperationException when the page is requested
+  - A build error
+  right: 2
+  why: '— the real message: "The layout page … cannot find the section ''Sidebar'' in the content page …".'
+  read:
+  - 2-templates-layouts-and-sections.md
+  - Templates, layouts and sections
+- question: In a tag helper, which call inserts HTML **without** encoding it?
+  options:
+  - '`output.Content.SetHtmlContent(…)`'
+  - '`output.Content.SetContent(…)`'
+  - '`output.SuppressOutput()`'
+  - '`output.Attributes.SetAttribute(…)`'
+  right: 0
+  why: — so encode any text that isn't your own fixed HTML first.
+  read:
+  - 3-your-own-tag-helpers.md
+  - Your own tag helpers
+- question: A controller action returns `ViewComponent("Weather", new { town = "Brighton" })`. What does the browser receive?
+  options:
+  - A full page with the layout
+  - JSON
+  - A redirect
+  - Only the component's HTML
+  right: 3
+  why: — just the fragment (UiLab's `/lab/weather` returned a single `<p>`).
+  read:
+  - 4-view-components.md
+  - View components
+21:
+- question: Middleware A calls next, then B calls next, then the endpoint runs. In what order do their "after" parts run?
+  options:
+  - B, then A
+  - A, then B
+  - never
+  - at the same time
+  right: 0
+  why: ''
+  read:
+  - 2-the-pipeline-in-depth.md
+  - The pipeline in depth
+- question: Which lifetime gives one object per request, shared by everything handling that request?
+  options:
+  - Scoped
+  - Transient
+  - Static
+  - Singleton
+  right: 0
+  why: ''
+  read:
+  - 4-service-lifetimes.md
+  - Service lifetimes
+- question: appsettings.json says Cafe:Name = A, the environment variable Cafe__Name = B, and the command line --Cafe:Name=C. What does the app use?
+  options:
+  - it stops with an error
+  - B
+  - C
+  - A
+  right: 2
+  why: the command line comes last
+  read:
+  - 5-configuration-and-secrets.md
+  - Configuration and secrets
+- question: What does `.ValidateOnStart()` add?
+  options:
+  - nothing in Production
+  - reloads settings
+  - encrypts settings
+  - invalid settings stop the app from starting
+  right: 3
+  why: ''
+  read:
+  - 8-putting-it-together.md
+  - Putting it together
+- question: Which call keeps OrderId as a searchable field?
+  options:
+  - '`LogInformation($"Order {orderId} placed")`'
+  - '`LogInformation("Order " + orderId)`'
+  - '`Console.WriteLine("Order " + orderId)`'
+  - '`LogInformation("Order {OrderId} placed", orderId)`'
+  right: 3
+  why: ''
+  read:
+  - 7-logging-and-background-work.md
+  - Logging and background work
+- question: If ASPNETCORE_ENVIRONMENT isn't set at all, the environment is…
+  options:
+  - Staging
+  - Development
+  - Production
+  - empty
+  right: 2
+  why: checked for real
+  read:
+  - 5-configuration-and-secrets.md
+  - Configuration and secrets
+- question: A singleton's constructor asks for a scoped service. In Development, what happens?
+  options:
+  - 'startup fails: "Cannot consume scoped service … from singleton …"'
+  - the scoped service becomes a singleton silently
+  - a 404
+  - works normally
+  right: 0
+  why: real message in ArchLab
+  read:
+  - 4-service-lifetimes.md
+  - Service lifetimes
+- question: Two classes are registered for the same interface. A constructor asks for one. Which does it get?
+  options:
+  - a random one
+  - the last registered
+  - the first registered
+  - an error
+  right: 1
+  why: '"Bonjour, Ana !" in MoreLab'
+  read:
+  - 3-dependency-injection.md
+  - Dependency injection
+- question: A middleware class needs a scoped service. Where should it receive it?
+  options:
+  - its constructor
+  - a parameter of InvokeAsync
+  - a static field
+  - it can't
+  right: 1
+  why: 'the constructor version failed: "Cannot resolve scoped service … from root provider"'
+  read:
+  - 4-service-lifetimes.md
+  - Service lifetimes
+- question: '`config.GetValue<int>("OpeningHours:Close")` when the real key is "Closes" returns…'
+  options:
+  - '0'
+  - 'null'
+  - '17'
+  - an exception
+  right: 0
+  why: 'real: "GetValue with a typo: 0"'
+  read:
+  - 5-configuration-and-secrets.md
+  - Configuration and secrets
+22:
+- question: Which query finds tasks with no due date?
+  options:
+  - '`WHERE Due = ''''`'
+  - '`WHERE Due = NULL`'
+  - '`WHERE NOT Due`'
+  - '`WHERE Due IS NULL`'
+  right: 3
+  why: ''
+  read:
+  - 2-asking-questions-with-select.md
+  - Asking questions with SELECT
+- question: Tasks with no project must still appear. Which join?
+  options:
+  - LEFT JOIN from Tasks
+  - no join
+  - LEFT JOIN from Projects
+  - INNER JOIN
+  right: 0
+  why: ''
+  read:
+  - 4-linking-tables.md
+  - Linking tables
+- question: After `BEGIN; UPDATE Tasks SET Done = 1;` changes() says 5. What undoes it?
+  options:
+  - COMMIT
+  - ROLLBACK
+  - DELETE
+  - UNDO
+  right: 1
+  why: ''
+  read:
+  - 3-changing-data-safely.md
+  - Changing data safely
+- question: What protects a search from SQL injection?
+  options:
+  - upper case
+  - a parameter
+  - LIKE
+  - removing quotes
+  right: 1
+  why: ''
+  read:
+  - 6-sql-from-csharp.md
+  - SQL from C#
+- question: '`Tasks.ProjectId` holds a row''s Id from Projects. It is…'
+  options:
+  - a transaction
+  - a foreign key
+  - an index
+  - a primary key
+  right: 1
+  why: ''
+  read:
+  - 4-linking-tables.md
+  - Linking tables
+- question: '`SELECT * FROM Tasks WHERE Priority = High;` gives…'
+  options:
+  - the high tasks
+  - '"no such column: High"'
+  - no rows
+  - all rows
+  right: 1
+  why: real message
+  read:
+  - 2-asking-questions-with-select.md
+  - Asking questions with SELECT
+- question: Why are the café's prices stored in cents?
+  options:
+  - faster sorting
+  - less space
+  - whole numbers are exact; 0.1 + 0.2 = 0.3 is false for REAL
+  - SQLite has no decimals
+  right: 2
+  why: 'real: IsEqual 0, difference 5.55e-17'
+  read:
+  - 7-practice-and-common-mistakes.md
+  - Practice and common mistakes
+- question: Office move has 2 tasks but a count joined to TaskTags says 3. Fix?
+  options:
+  - COUNT(DISTINCT t.Id)
+  - INNER JOIN
+  - ORDER BY
+  - COUNT(*) * 2
+  right: 0
+  why: 'real: 3 → 2'
+  read:
+  - 4-linking-tables.md
+  - Linking tables
+- question: Which clause filters groups after counting?
+  options:
+  - LIMIT
+  - HAVING
+  - ORDER BY
+  - WHERE
+  right: 1
+  why: ''
+  read:
+  - 2-asking-questions-with-select.md
+  - Asking questions with SELECT
+- question: In SQLite, foreign keys are checked…
+  options:
+  - only in STRICT tables
+  - never
+  - only after PRAGMA foreign_keys = ON on that connection
+  - always
+  right: 2
+  why: 'real: orphan accepted without the pragma'
+  read:
+  - 5-indexes.md
+  - Indexes
+23:
+- question: You add an object with `db.Tasks.Add(task)`. When is the INSERT sent?
+  options:
+  - never
+  - at SaveChangesAsync()
+  - immediately
+  - when the app stops
+  right: 1
+  why: 'real: Id was 0 before, 4 after'
+  read:
+  - 5-saving-changes.md
+  - Saving changes
+- question: You added a property to an entity class. What gives the database the new column?
+  options:
+  - '`dotnet ef migrations add …`, then applying it'
+  - restarting
+  - deleting bin
+  - nothing, automatic
+  right: 0
+  why: ''
+  read:
+  - 2-migrations.md
+  - Migrations
+- question: A page loads 50 orders, then counts each order's lines in a foreach with CountAsync. How many queries?
+  options:
+  - '51'
+  - '2'
+  - '50'
+  - '1'
+  right: 0
+  why: 'real: 30 orders gave 31 commands'
+  read:
+  - 6-case-study-the-page-that-ran-31-queries.md
+  - 'Case study: the page that ran 31 queries'
+- question: AddDbContext gives the context which lifetime, so a repository using it should be…
+  options:
+  - singleton/singleton
+  - scoped/singleton
+  - scoped/scoped
+  - transient/singleton
+  right: 2
+  why: ''
+  read:
+  - 1-what-ef-core-is.md
+  - What EF Core is
+- question: '`db.Tasks.Where(t => t.Title == name)` where `name` came from the query string. How does it reach the database?'
+  options:
+  - pasted into the SQL
+  - not sent
+  - encrypted
+  - as a parameter
+  right: 3
+  why: 'real: `@category`, `@maxPrice`'
+  read:
+  - 4-querying-with-linq.md
+  - Querying with LINQ
+- question: You just ran `dotnet ef migrations add InitialCreate`. Does taskflow.db exist now?
+  options:
+  - yes, empty
+  - 'no: only C# files were written'
+  - 'yes'
+  - only while the app runs
+  right: 1
+  why: ''
+  read:
+  - 2-migrations.md
+  - Migrations
+- question: You load a task with `AsNoTracking()`, change its title and call SaveChangesAsync(). Result?
+  options:
+  - the title is updated
+  - nothing is saved; it returns 0
+  - the task is deleted
+  - an exception
+  right: 1
+  why: 'real: "Rows written: 0"'
+  read:
+  - 5-saving-changes.md
+  - Saving changes
+- question: '`db.MenuItems.Where(m => m.Name.Contains("t"))` on SQLite misses "Tea". Why?'
+  options:
+  - Contains becomes instr(), which is case-sensitive
+  - the index
+  - a bug
+  - AsNoTracking
+  right: 0
+  why: 'real: only Lemon tart found'
+  read:
+  - 4-querying-with-linq.md
+  - Querying with LINQ
+- question: '`db.MenuItems.Update(new MenuItem { Id = 1, … })` on an object you built yourself sends…'
+  options:
+  - only the changed columns
+  - an INSERT
+  - every column
+  - nothing
+  right: 2
+  why: 'real: SET Category, Name, PriceCents'
+  read:
+  - 5-saving-changes.md
+  - Saving changes
+- question: '`Where(m => Rules.IsCheap(m))`, where IsCheap is your own C# method, gives…'
+  options:
+  - the cheap items
+  - '"could not be translated" when the query runs'
+  - every item
+  - a compile error
+  right: 1
+  why: real message
+  read:
+  - 4-querying-with-linq.md
+  - Querying with LINQ
+- question: Which avoids the N+1 problem when you need only each order's total?
+  options:
+  - a foreach with SumAsync
+  - AsNoTracking
+  - FindAsync
+  - Select (a projection)
+  right: 3
+  why: 'real: one query, SUM in a subquery'
+  read:
+  - 6-case-study-the-page-that-ran-31-queries.md
+  - 'Case study: the page that ran 31 queries'
+- question: Two SaveChangesAsync calls inside `BeginTransactionAsync()`, then `RollbackAsync()`. What is kept?
+  options:
+  - the first
+  - the second
+  - both
+  - neither
+  right: 3
+  why: 'real: "Scone saved: False. Eve''s order saved: False."'
+  read:
+  - 6-case-study-the-page-that-ran-31-queries.md
+  - 'Case study: the page that ran 31 queries'
+24:
+- question: Why must GET /tasks/4/delete never delete the task?
+  options:
+  - links are followed automatically (crawlers, prefetch, other sites)
+  - browsers block it
+  - GET can't carry an id
+  - GET is slower
+  right: 0
+  why: 'real: GET 200, POST without token 400'
+  read:
+  - 4-deleting-safely.md
+  - Deleting safely
+- question: A unique index on Projects.Name uses SQLite's default collation. 'Office move' exists. Which insert is accepted?
+  options:
+  - '''Office move'''
+  - '''office move'''
+  - neither
+  - both
+  right: 1
+  why: real
+  read:
+  - 2-unique-names-and-a-failed-migration.md
+  - Unique names, and a failed migration
+- question: With a version token, B saves a form shown with Version 1; the task is now at Version 2. What happens?
+  options:
+  - Version becomes 3
+  - the UPDATE changes 0 rows → DbUpdateConcurrencyException
+  - the task is deleted
+  - B overwrites A
+  right: 1
+  why: 'real: second UPDATE matched 0 rows; "Edit conflict on task 2"'
+  read:
+  - 5-case-study-two-people-one-task.md
+  - 'Case study: two people, one task'
+- question: 'OnDelete(Restrict): someone deletes a project that has tasks. Result?'
+  options:
+  - tasks lose their project
+  - tasks deleted
+  - the delete is refused
+  - the project is renamed
+  right: 2
+  why: ''
+  read:
+  - 4-deleting-safely.md
+  - Deleting safely
+- question: A SQLite migration fails at its last step; `migrations list` says Pending. What do you know?
+  options:
+  - nothing changed
+  - the database is deleted
+  - it will finish by itself
+  - 'some steps may already be applied: check the schema'
+  right: 3
+  why: 'real: table rebuilt, index missing, still Pending'
+  read:
+  - 2-unique-names-and-a-failed-migration.md
+  - Unique names, and a failed migration
+- question: You copied a project and `dotnet ef migrations add` says "Assets file … not found". Fix?
+  options:
+  - reinstall .NET
+  - dotnet build (restore) first
+  - delete Migrations
+  - use sudo
+  right: 1
+  why: real
+  read:
+  - 1-crud-and-the-project-entity.md
+  - CRUD and the Project entity
+- question: The Name column is NOCASE. What does `DELETE FROM Projects WHERE Name = 'office move'` delete when 'Office move' and 'office move' both exist?
+  options:
+  - only the lower-case one
+  - the table
+  - both
+  - none
+  right: 2
+  why: 'real: the SELECT returned both'
+  read:
+  - 2-unique-names-and-a-failed-migration.md
+  - Unique names, and a failed migration
+- question: Generated Edit calls `_context.Update(menuItem)` with the form's object. Only the price changed. The UPDATE sets…
+  options:
+  - nothing
+  - every column
+  - PriceCents
+  - Id
+  right: 1
+  why: 'real: SET Available, Category, Name, PriceCents'
+  read:
+  - 6-scaffolding-and-reviewing-its-code.md
+  - Scaffolding, and reviewing its code
+- question: The generated DeleteConfirmed is posted for an item another tab already deleted. It answers…
+  options:
+  - '404'
+  - '500'
+  - 302 to the list, as if it had deleted it
+  - '400'
+  right: 2
+  why: 'real: POST → 302'
+  read:
+  - 4-deleting-safely.md
+  - Deleting safely
+- question: A server-side validation error re-shows the task form, but LoadProjectChoicesAsync() was forgotten. The visitor sees…
+  options:
+  - the form, with only "(no project)" in the drop-down
+  - a redirect
+  - an error page
+  - all projects
+  right: 0
+  why: tested on a copy of TaskFlow
+  read:
+  - 3-projects-code-and-pages.md
+  - 'Projects: code and pages'
+- question: Why does the controller call ModelState.Remove("Version") after a conflict?
+  options:
+  - otherwise the hidden field shows the old posted value
+  - EF Core requires it
+  - to skip validation
+  - to delete the version
+  right: 0
+  why: ''
+  read:
+  - 5-case-study-two-people-one-task.md
+  - 'Case study: two people, one task'
+- question: Why does MarkDoneAsync also do SetProperty(t => t.Version, t => t.Version + 1)?
+  options:
+  - to count tasks
+  - speed
+  - so an open edit form can't later undo "done" silently
+  - EF Core requires it
+  right: 2
+  why: ''
+  read:
+  - 5-case-study-two-people-one-task.md
+  - 'Case study: two people, one task'
+25:
+- question: Ben is signed in and opens /admin/users, which needs the Admin role. Which failed?
+  options:
+  - authorization
+  - authentication
+  - both
+  - neither
+  right: 0
+  why: 'real: /account/denied'
+  read:
+  - 5-whose-data-roles-and-permissions.md
+  - Whose data? Roles and permissions
+- question: Why does PasswordHasher give a different result each time for the same password?
+  options:
+  - a new encryption key
+  - it's broken
+  - the time of day
+  - a random salt, stored with the hash
+  right: 3
+  why: 'real: two different strings'
+  read:
+  - 1-passwords-and-hashing.md
+  - Passwords and hashing
+- question: What does a fallback policy with RequireAuthenticatedUser() change?
+  options:
+  - only [Authorize] pages need sign-in
+  - every endpoint needs sign-in unless [AllowAnonymous]
+  - only admins can sign in
+  - nothing
+  right: 1
+  why: ''
+  read:
+  - 3-signing-in.md
+  - Signing in
+- question: Ben opens /tasks/1, which is Ana's. TaskFlow should answer…
+  options:
+  - '403'
+  - '404'
+  - '500'
+  - '200'
+  right: 1
+  why: real
+  read:
+  - 6-case-study-one-line-missing.md
+  - 'Case study: one line missing'
+- question: Ana signs out; someone had copied her cookie earlier. Using it…
+  options:
+  - deletes her account
+  - is rejected
+  - still works until it expires
+  - works once
+  right: 2
+  why: 'real: 200 OK after sign-out'
+  read:
+  - 6-case-study-one-line-missing.md
+  - 'Case study: one line missing'
+- question: Why is a table of unsalted SHA-256 password hashes almost as bad as plain passwords?
+  options:
+  - hashes contain the email
+  - SHA-256 can be decrypted
+  - common passwords can be looked up in precomputed tables
+  - it isn't bad
+  right: 2
+  why: 'real: 2 of 3 found by a 5-word table'
+  read:
+  - 1-passwords-and-hashing.md
+  - Passwords and hashing
+- question: Why does CheckAsync hash the password even when the email has no account?
+  options:
+  - to log it
+  - to create the account
+  - so both answers take about the same time
+  - by mistake
+  right: 2
+  why: ''
+  read:
+  - 2-users-and-registering.md
+  - Users and registering
+- question: Which return address does Url.IsLocalUrl accept?
+  options:
+  - //evil.example.com/
+  - /projects
+  - https://evil.example.com/
+  - all
+  right: 1
+  why: ''
+  read:
+  - 3-signing-in.md
+  - Signing in
+- question: HttpOnly on a cookie prevents…
+  options:
+  - JavaScript reading it
+  - the server reading it
+  - sending it over HTTP
+  - links to the site
+  right: 0
+  why: ''
+  read:
+  - 4-cookies.md
+  - Cookies
+- question: After adding the fallback policy, the sign-in page had no styles. Why?
+  options:
+  - the CSS was deleted
+  - static files are endpoints and needed sign-in too
+  - the browser blocked CSS
+  - Bootstrap needs a cookie
+  right: 1
+  why: 'real: /css/site.css → 302'
+  read:
+  - 3-signing-in.md
+  - Signing in
+- question: A user's name is changed in the database while they're signed in. The menu shows…
+  options:
+  - the old name, until the cookie is replaced
+  - the new name at once
+  - nothing
+  - an error
+  right: 0
+  why: real
+  read:
+  - 6-case-study-one-line-missing.md
+  - 'Case study: one line missing'
+- question: In CaseIdor, why could Ben read Ana's task but not save it?
+  options:
+  - SQLite refused
+  - the token failed
+  - only FindAsync forgot the owner filter; UpdateAsync had it
+  - saving needs admin
+  right: 2
+  why: 'real: POST → 404'
+  read:
+  - 6-case-study-one-line-missing.md
+  - 'Case study: one line missing'
+26:
+- question: A client creates a task with POST /api/tasks. Which answer is the most correct?
+  options:
+  - 302 to the task's page
+  - 201 Created, a Location header, and the task
+  - 204 No Content
+  - 200 OK with the task
+  right: 1
+  why: 201 says a new resource exists; Location says where (CreatedAtAction).
+  read:
+  - 1-what-an-api-is.md
+  - What an API is
+- question: Why does TaskFlow's API send TaskDto instead of TaskItem?
+  options:
+  - EF Core requires it
+  - JSON can't contain entities
+  - 'To send only chosen fields: no UserId, no navigation loops, a stable shape'
+  - DTOs are faster to serialize
+  right: 2
+  why: The case study's entity API crashed with an object cycle (500) and exposed userId/user.
+  read:
+  - 6-case-study-entities-in-entities-out.md
+  - 'Case study: entities in, entities out'
+- question: A signed-in user's JavaScript POSTs JSON to /api/tasks and gets 400 "Bad Request" with no field errors. Most likely?
+  options:
+  - The title is too short
+  - The JSON is broken
+  - The X-CSRF-TOKEN header is missing
+  - The user isn't signed in
+  right: 2
+  why: Validation errors list fields; broken JSON lists "$"; not signed in is 401. All observed for real.
+  read:
+  - 3-calling-creating-and-deleting.md
+  - Calling, creating and deleting
+- question: Ana POSTs {"title":"Hi","userId":2} to an API whose action takes a TaskItem entity. What can happen?
+  options:
+  - A 400 error
+  - The JSON is rejected as too short
+  - The task can be saved as Ben's (user 2)
+  - 'Nothing: unknown fields are always ignored'
+  right: 2
+  why: 'Over-posting: in CaseEntityApi a task was planted in Ben''s list. TaskInput has no UserId, so TaskFlow ignores it.'
+  read:
+  - 6-case-study-entities-in-entities-out.md
+  - 'Case study: entities in, entities out'
+- question: Your minimal API has [Range] on a record, but invalid prices are accepted with 201. What do you check first?
+  options:
+  - Add [ApiController]
+  - Switch to controllers
+  - That AddValidation is called and its generator can see the types (e.g. public)
+  - Restart the computer
+  right: 2
+  why: In this chapter an internal record silently disabled validation; making it public fixed it.
+  read:
+  - 5-openapi-and-minimal-apis.md
+  - OpenAPI and minimal APIs
+27:
+- question: Which line is safe from SQL injection?
+  options:
+  - '"… WHERE Title = ''" + title.Replace("''", "") + "''"'
+  - FromSqlRaw("… WHERE Title = '" + title + "'")
+  - FromSql($"… WHERE Title = {title}")
+  - All of them
+  right: 2
+  why: FromSql turns {title} into a parameter; hand-escaping is fragile.
+  read:
+  - 1-injection.md
+  - Injection
+- question: A view shows @task.Notes containing <script>alert(1)</script>. What happens?
+  options:
+  - The script runs
+  - The page crashes
+  - Razor removes the tags
+  - The text is shown, encoded; nothing runs
+  right: 3
+  why: '@ encodes; only Html.Raw outputs real tags.'
+  read:
+  - 2-cross-site-scripting.md
+  - Cross-site scripting
+- question: With script-src 'self', which can still run?
+  options:
+  - <script>…</script> inside the page
+  - <script src="/js/quick.js">
+  - onclick="…" attributes
+  - onerror="…" on an image
+  right: 1
+  why: Only script files from the site's own origin; the case study's onerror was blocked.
+  read:
+  - 2-cross-site-scripting.md
+  - Cross-site scripting
+- question: In Production on your computer, no Strict-Transport-Security at https://localhost. Why?
+  options:
+  - The certificate is untrusted
+  - HSTS only works over HTTP
+  - UseHsts skips localhost by default
+  - HSTS is broken
+  right: 2
+  why: Localhost is excluded; also check a launch profile isn't forcing Development.
+  read:
+  - 3-https-and-hsts.md
+  - HTTPS and HSTS
+- question: Where should a production database password live?
+  options:
+  - An environment variable or secret store on the server
+  - appsettings.json
+  - A comment in Program.cs
+  - appsettings.Production.json in Git
+  right: 0
+  why: Never in code or Git; user secrets are for development.
+  read:
+  - 5-secrets-and-packages.md
+  - Secrets and packages
+28:
+- question: Which is a unit test?
+  options:
+  - Clicking through the site with Playwright
+  - Calling task.IsOverdue(today) and checking the result
+  - Starting TaskFlow and sending GET /api/tasks
+  - Running dotnet build
+  right: 1
+  why: One small piece, on its own.
+  read:
+  - 1-why-test-and-how-to-start.md
+  - Why test, and how to start
+- question: Why does AccountServiceTests use FakeTimeProvider?
+  options:
+  - Time zones
+  - It's faster
+  - To test the 5-minute lockout without waiting
+  - SQLite requires it
+  right: 2
+  why: _clock.Advance moves time instantly.
+  read:
+  - 2-unit-tests-with-data.md
+  - Unit tests with data
+- question: A new test passes before the feature exists. Suspect?
+  options:
+  - The test may not test what you think
+  - Magic
+  - Nothing
+  - xUnit is broken
+  right: 0
+  why: Red comes first; see every test fail once.
+  read:
+  - 7-case-study-which-commit-broke-it.md
+  - 'Case study: which commit broke it?'
+- question: After dotnet new gitignore, was TaskFlow/taskflow.db ignored?
+  options:
+  - 'No: the template has no rule for it'
+  - It was deleted
+  - Yes, by *.db
+  - Git can't track .db
+  right: 0
+  why: We added *.db, *.db-shm, *.db-wal.
+  read:
+  - 6-branches-with-git.md
+  - Branches with Git
+- question: How does git bisect run decide good/bad?
+  options:
+  - Commit messages
+  - File sizes
+  - It asks
+  - 'The command''s exit code: 0 = good'
+  right: 3
+  why: dotnet test exits 0 when all tests pass.
+  read:
+  - 7-case-study-which-commit-broke-it.md
+  - 'Case study: which commit broke it?'
+29:
+- question: Which publish output needs the ASP.NET Core runtime on the server?
+  options:
+  - Single file
+  - Self-contained
+  - Framework-dependent
+  - All
+  right: 2
+  why: The others carry their own runtime (53 MB vs 127/118 MB here).
+  read:
+  - 1-development-and-production.md
+  - Development and Production
+- question: Behind a TLS-terminating proxy, without forwarded headers, every request got 307. Why?
+  options:
+  - Certificate expired
+  - Proxy broken
+  - HSTS too long
+  - The app saw HTTP from the proxy and redirected
+  right: 3
+  why: UseForwardedHeaders tells it the client used HTTPS.
+  read:
+  - 2-running-in-production.md
+  - Running in Production
+- question: Why set KnownProxies correctly?
+  options:
+  - Only your proxy's X-Forwarded-For is trusted
+  - Not important
+  - HTTPS needs it
+  - Speed
+  right: 0
+  why: Otherwise anyone can fake an address.
+  read:
+  - 3-case-study-the-first-deploy.md
+  - 'Case study: the first deploy'
+- question: After each container deployment, everyone is signed out. Cause?
+  options:
+  - HTTPS failed
+  - Cookies expired
+  - Data protection keys lost with the container
+  - Database deleted
+  right: 2
+  why: DataProtection__KeysPath on a volume.
+  read:
+  - 4-keys-migrations-and-backups.md
+  - Keys, migrations and backups
+- question: How to back up SQLite while the app runs?
+  options:
+  - Email it
+  - cp taskflow.db backup.db
+  - Delete it
+  - sqlite3 taskflow.db ".backup 'backup.db'" and check it
+  right: 3
+  why: .backup is consistent; integrity_check verifies.
+  read:
+  - 4-keys-migrations-and-backups.md
+  - Keys, migrations and backups
+30:
+- question: Which part of a user story decides what matters most?
+  options:
+  - Who
+  - What
+  - When
+  - Why
+  right: 3
+  why: '"so that I can see my progress" made progress on the list the point of the feature. (Section: Planning the feature — The user story'
+  read:
+  - 1-planning-the-feature.md
+  - Planning the feature
+- question: You remove `.Include(t => t.Steps)` from `GetAllAsync`. What happens?
+  options:
+  - A compile error
+  - EF loads the steps later, automatically
+  - 'No error: every task''s Steps list is empty'
+  - An exception on the list page
+  right: 2
+  why: 'EF Core doesn''t load related data unless asked; only a test noticed. (Section: Would the tests catch it? — Mistake 2'
+  read:
+  - 6-case-study-what-the-tests-found.md
+  - 'Case study: what the tests found'
+- question: '`StepsController` shows `Tasks/Details.cshtml`. Inside it, `<partial name="_Steps" />` is searched for in…'
+  options:
+  - Views/Steps, then Views/Shared
+  - Views/Tasks, then Views/Shared
+  - Everywhere in Views
+  - Only wwwroot
+  right: 0
+  why: short partial names are searched in the current controller's folder, then Shared; use `~/Views/…`.
+  read:
+  - 6-case-study-what-the-tests-found.md
+  - 'Case study: what the tests found'
+- question: Why did the old version (v29) still work on the upgraded database?
+  options:
+  - SQLite hides new tables
+  - EF Core converted the database back
+  - The migration only added a table, which the old code ignores
+  - It didn't work
+  right: 2
+  why: additive migrations keep old code compatible; renames and drops don't. (Deploying the upgrade — Rollback rehearsal 1
+  read:
+  - 7-review-merge-and-deploy.md
+  - Review, merge and deploy
+- question: The API rate limit used `User.Identity.Name` as its key. What was wrong?
+  options:
+  - 'Names are case-sensitive
+
+
+    ---'
+  - Name is always null
+  - 'Name is the display name: users with the same name shared one limit'
+  - Nothing
+  right: 2
+  why: partition by the user's id (`ClaimTypes.NameIdentifier`).
+  read:
+  - 6-case-study-what-the-tests-found.md
+  - 'Case study: what the tests found'

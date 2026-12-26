@@ -1,0 +1,18 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 0 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.item {
+  background-color: #fff3d6;
+  border: 1px solid #e6c46e;
+  border-radius: 8px;
+  padding: 24px 12px;
+  text-align: center;
+}

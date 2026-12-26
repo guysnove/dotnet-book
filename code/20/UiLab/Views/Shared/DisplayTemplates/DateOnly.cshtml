@@ -1,0 +1,3 @@
+@model DateOnly
+@* Every DateOnly shown with Html.DisplayFor uses this template. *@
+<time datetime="@Model.ToString("yyyy-MM-dd")">@Model.ToString("dddd d MMMM")</time>

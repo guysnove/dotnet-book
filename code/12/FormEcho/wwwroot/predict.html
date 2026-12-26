@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predict what is sent</title>
+</head>
+<body>
+  <h1>Predict what is sent</h1>
+  <form action="/echo" method="post">
+    <p><label for="p1">City</label> <input type="text" id="p1" name="city" value="Lisbon"></p>
+    <p><label for="p2">Nickname</label> <input type="text" id="p2" value="Sunny"></p>
+    <p><input type="checkbox" id="p3" name="news" value="yes" checked> <label for="p3">Send me news</label></p>
+    <p><input type="checkbox" id="p4" name="offers" value="yes"> <label for="p4">Send me offers</label></p>
+    <p><label for="p5">Country</label> <input type="text" id="p5" name="country" value="Portugal" disabled></p>
+    <p>
+      <label for="p6">Table</label>
+      <select id="p6" name="table">
+        <option value="t1">Inside</option>
+        <option value="t2" selected>Terrace</option>
+      </select>
+    </p>
+    <input type="hidden" name="source" value="newsletter">
+    <button type="submit">Send</button>
+  </form>
+</body>
+</html>

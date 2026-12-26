@@ -1,0 +1,608 @@
+- id: algorithm
+  name: algorithm
+  chapter: 1
+  meaning: A clear list of steps that solves a problem.
+- id: bit
+  name: bit
+  chapter: 1
+  meaning: 'The smallest piece of information in a computer: 0 or 1.'
+- id: byte
+  name: byte
+  chapter: 1
+  meaning: Eight bits. One byte can hold a number from 0 to 255.
+- id: operating-system
+  name: operating system
+  chapter: 1
+  meaning: The main software of a computer, such as Windows, macOS or Linux. It runs the other programs and shares the hardware between them.
+- id: frontend
+  name: frontend
+  chapter: 1
+  meaning: The part of an app that people see and use in the browser.
+- id: backend
+  name: backend
+  chapter: 1
+  meaning: The part of an app that runs on the server.
+- id: server
+  name: server
+  chapter: 2
+  meaning: A computer or program that waits for requests and answers them.
+- id: client
+  name: client
+  chapter: 2
+  meaning: A program that asks a server for something. A browser is a client.
+- id: ip-address
+  name: IP address
+  chapter: 2
+  meaning: A number that identifies a device on a network, so that data can reach it.
+- id: domain-name
+  name: domain name
+  chapter: 2
+  meaning: A name people can remember, such as example.com, that stands for an address on the internet.
+- id: dns
+  name: DNS
+  chapter: 2
+  meaning: The system that turns a domain name into an IP address.
+- id: url
+  name: URL
+  chapter: 2
+  meaning: The full address of something on the web.
+- id: http
+  name: HTTP
+  chapter: 2
+  meaning: The rules that browsers and servers use to talk to each other.
+- id: https
+  name: HTTPS
+  chapter: 2
+  meaning: HTTP in encrypted form, so that nobody on the way can read or change it.
+- id: status-code
+  name: status code
+  chapter: 2
+  meaning: A three-digit number in every HTTP response that says what happened. 200 means OK, 404 means not found.
+- id: query-string
+  name: query string
+  chapter: 2
+  meaning: The part of a URL after the question mark. It carries small pieces of information.
+- id: database
+  name: database
+  chapter: 3
+  meaning: A program that stores data safely and finds it again quickly.
+- id: api
+  name: API
+  chapter: 3
+  meaning: A list of requests that a program will answer, made for other programs to use.
+- id: framework
+  name: framework
+  chapter: 3
+  meaning: Ready-made code that gives your app its basic structure.
+- id: sdk
+  name: SDK
+  chapter: 4
+  meaning: Software development kit. The .NET SDK holds the tools you need to build and run C# programs.
+- id: terminal
+  name: terminal
+  chapter: 4
+  meaning: A window where you type commands instead of clicking.
+- id: git
+  name: Git
+  chapter: 4
+  meaning: A tool that keeps the history of your files, so you can go back to an earlier version.
+- id: repository
+  name: repository
+  chapter: 4
+  meaning: 'In Git: a project folder with its full history. In TaskFlow: a class whose job is to load and save data.'
+- id: commit
+  name: commit
+  chapter: 4
+  meaning: One saved step in the history of a Git project, with a message that says what changed.
+- id: compiler
+  name: compiler
+  chapter: 5
+  meaning: The program that checks your code and turns it into something the computer can run.
+- id: statement
+  name: statement
+  chapter: 5
+  meaning: One complete instruction in a program. In C#, most statements end with a semicolon.
+- id: string
+  name: string
+  chapter: 5
+  meaning: A piece of text in a program.
+- id: string-interpolation
+  name: string interpolation
+  chapter: 5
+  meaning: Putting values inside a text by writing them in curly braces after a dollar sign, as in `$"Hello, {name}!"`.
+- id: comment
+  name: comment
+  chapter: 5
+  meaning: A note for people who read the code. The computer ignores it.
+- id: variable
+  name: variable
+  chapter: 6
+  meaning: A named place in memory that holds one value.
+- id: data-type
+  name: data type
+  chapter: 6
+  meaning: The kind of value a variable can hold, such as a whole number or a text.
+- id: int
+  name: int
+  chapter: 6
+  meaning: The C# type for whole numbers.
+- id: decimal
+  name: decimal
+  chapter: 6
+  meaning: The C# type for exact decimal numbers. Use it for money.
+- id: double
+  name: double
+  chapter: 6
+  meaning: The C# type for numbers with a decimal point when a tiny error does not matter.
+- id: integer-division
+  name: integer division
+  chapter: 6
+  meaning: Dividing two whole numbers. C# drops the part after the decimal point, so `7 / 2` is 3.
+- id: constant
+  name: constant
+  chapter: 6
+  meaning: A named value that can never change while the program runs.
+- id: cast
+  name: cast
+  chapter: 6
+  meaning: Asking C# to turn a value into another type, as in `(int)4.7`.
+- id: condition
+  name: condition
+  chapter: 7
+  meaning: A question that is either true or false. Programs use conditions to choose what to do.
+- id: bool
+  name: bool
+  chapter: 7
+  meaning: The C# type that is either `true` or `false`.
+- id: boundary
+  name: boundary
+  chapter: 7
+  meaning: The value where a rule changes, such as 18 in “18 or older”. Always test at the boundary.
+- id: tryparse
+  name: TryParse
+  chapter: 7
+  meaning: A method that tries to turn text into a number and tells you whether it worked, instead of crashing.
+- id: switch-expression
+  name: switch expression
+  chapter: 7
+  meaning: A short way to choose one value out of many options.
+- id: loop
+  name: loop
+  chapter: 8
+  meaning: Code that repeats.
+- id: infinite-loop
+  name: infinite loop
+  chapter: 8
+  meaning: A loop that never ends, usually because its condition never becomes false.
+- id: accumulator
+  name: accumulator
+  chapter: 8
+  meaning: A variable that collects a result, such as a total, while a loop runs.
+- id: off-by-one-error
+  name: off-by-one error
+  chapter: 8
+  meaning: A loop that runs one time too many or too few.
+- id: method
+  name: method
+  chapter: 9
+  meaning: A named block of code that you can run whenever you need it.
+- id: parameter
+  name: parameter
+  chapter: 9
+  meaning: A value that a method needs in order to do its work.
+- id: return-value
+  name: return value
+  chapter: 9
+  meaning: The result that a method gives back.
+- id: array
+  name: array
+  chapter: 9
+  meaning: A fixed number of values of the same type, stored in order.
+- id: list
+  name: list
+  chapter: 9
+  meaning: A collection that can grow and shrink.
+- id: dictionary
+  name: dictionary
+  chapter: 9
+  meaning: A collection that finds a value by its key, like a phone book finds a number by a name.
+- id: linq
+  name: LINQ
+  chapter: 9
+  meaning: A set of C# methods for asking questions about collections, such as filtering, sorting and adding up.
+- id: lambda
+  name: lambda
+  chapter: 9
+  meaning: A small method without a name, written with an arrow, as in `x => x * 2`.
+- id: class
+  name: class
+  chapter: 10
+  meaning: A plan for objects. It says what data they hold and what they can do.
+- id: object
+  name: object
+  chapter: 10
+  meaning: One thing made from a class, with its own values.
+- id: property
+  name: property
+  chapter: 10
+  meaning: A named value that belongs to an object.
+- id: constructor
+  name: constructor
+  chapter: 10
+  meaning: The code that runs when a new object is made.
+- id: encapsulation
+  name: encapsulation
+  chapter: 10
+  meaning: Letting an object protect its own data, so other code cannot put it in a bad state.
+- id: 'null'
+  name: 'null'
+  chapter: 10
+  meaning: A special value that means “nothing here”.
+- id: enum
+  name: enum
+  chapter: 10
+  meaning: A type with a fixed set of named values, such as Low, Medium and High.
+- id: record
+  name: record
+  chapter: 10
+  meaning: A short way to write a class that mainly holds data.
+- id: interface
+  name: interface
+  chapter: 10
+  meaning: A list of things a class promises to be able to do.
+- id: inheritance
+  name: inheritance
+  chapter: 10
+  meaning: Making a new class from an existing one, so that it keeps what the first one can do.
+- id: exception
+  name: exception
+  chapter: 10
+  meaning: C#’s way of saying that something went wrong. If nobody handles it, the program stops.
+- id: debugger
+  name: debugger
+  chapter: 10
+  meaning: A tool that lets you stop a program and look inside it, one line at a time.
+- id: breakpoint
+  name: breakpoint
+  chapter: 10
+  meaning: A mark on a line of code where the debugger stops the program.
+- id: html
+  name: HTML
+  chapter: 11
+  meaning: The language that describes the content and structure of a web page.
+- id: element
+  name: element
+  chapter: 11
+  meaning: One part of a web page, such as a heading or a link, usually written with an opening and a closing tag.
+- id: attribute
+  name: attribute
+  chapter: 11
+  meaning: Extra information. In HTML it sits inside a tag, such as `href` on a link. In C# it is written in square brackets above a class or method.
+- id: semantic-html
+  name: semantic HTML
+  chapter: 11
+  meaning: Choosing elements for what they mean, so that browsers and screen readers understand the page.
+- id: form
+  name: form
+  chapter: 12
+  meaning: A part of a page where people type or choose something and send it.
+- id: get
+  name: GET
+  chapter: 12
+  meaning: The HTTP method that asks for something. It should never change data.
+- id: post
+  name: POST
+  chapter: 12
+  meaning: The HTTP method that sends something, often to change data on the server.
+- id: css
+  name: CSS
+  chapter: 13
+  meaning: The language that describes how a web page looks.
+- id: selector
+  name: selector
+  chapter: 13
+  meaning: The part of a CSS rule that says which elements it is for.
+- id: box-model
+  name: box model
+  chapter: 13
+  meaning: 'The way a browser sizes every element: content, padding, border and margin.'
+- id: cascade
+  name: cascade
+  chapter: 13
+  meaning: The rules that decide which CSS wins when several rules set the same thing.
+- id: flexbox
+  name: flexbox
+  chapter: 13
+  meaning: A CSS way to lay out items in a row or a column.
+- id: grid
+  name: grid
+  chapter: 13
+  meaning: A CSS way to lay out items in rows and columns at the same time.
+- id: responsive-design
+  name: responsive design
+  chapter: 14
+  meaning: Making a page that fits every screen, from a phone to a large monitor.
+- id: viewport
+  name: viewport
+  chapter: 14
+  meaning: The part of the page that the browser window can show.
+- id: media-query
+  name: media query
+  chapter: 14
+  meaning: CSS that is used only in some situations, for example on wide screens.
+- id: accessibility
+  name: accessibility
+  chapter: 14
+  meaning: Making sure that people with different abilities can use what you build.
+- id: aria
+  name: ARIA
+  chapter: 14
+  meaning: Extra attributes that tell screen readers what a part of the page is or does.
+- id: javascript
+  name: JavaScript
+  chapter: 15
+  meaning: The programming language that runs inside web pages.
+- id: dom
+  name: DOM
+  chapter: 15
+  meaning: The browser’s live model of the page. JavaScript changes the page by changing the DOM.
+- id: event
+  name: event
+  chapter: 15
+  meaning: Something that happens on a page, such as a click, that your code can react to.
+- id: json
+  name: JSON
+  chapter: 15
+  meaning: A simple text format for data, used by almost every web API.
+- id: dotnet
+  name: .NET
+  chapter: 16
+  meaning: The free platform that runs C# programs, together with its libraries and tools.
+- id: aspdotnet-core
+  name: ASP.NET Core
+  chapter: 16
+  meaning: The part of .NET for building websites and web APIs.
+- id: kestrel
+  name: Kestrel
+  chapter: 16
+  meaning: The web server inside every ASP.NET Core app.
+- id: endpoint
+  name: endpoint
+  chapter: 16
+  meaning: An address in your app, together with the code that answers it.
+- id: middleware
+  name: middleware
+  chapter: 16
+  meaning: A step that every request passes through on its way in, and every response on its way out.
+- id: dependency-injection
+  name: dependency injection
+  chapter: 16
+  meaning: Giving a class the things it needs, instead of letting it make them itself.
+- id: nuget
+  name: NuGet
+  chapter: 16
+  meaning: The place where .NET developers share packages of ready-made code.
+- id: mvc
+  name: MVC
+  chapter: 17
+  meaning: 'Model, view, controller: a way to split an app into data, pages and the code that connects them.'
+- id: controller
+  name: controller
+  chapter: 17
+  meaning: A class whose methods answer requests.
+- id: action
+  name: action
+  chapter: 17
+  meaning: A public method of a controller that answers one kind of request.
+- id: view
+  name: view
+  chapter: 17
+  meaning: A file that turns data into an HTML page.
+- id: razor
+  name: Razor
+  chapter: 17
+  meaning: 'The language of views: HTML with small pieces of C# in it.'
+- id: layout
+  name: layout
+  chapter: 17
+  meaning: The frame that all pages share, such as the menu and the footer.
+- id: routing
+  name: routing
+  chapter: 18
+  meaning: Choosing which code answers a request, by looking at its address and method.
+- id: route-constraint
+  name: route constraint
+  chapter: 18
+  meaning: A rule inside a route, such as “this part must be a whole number”.
+- id: model-binding
+  name: model binding
+  chapter: 19
+  meaning: ASP.NET Core’s way of filling your method’s parameters from the request.
+- id: validation
+  name: validation
+  chapter: 19
+  meaning: Checking that data follows the rules before you use it.
+- id: anti-forgery-token
+  name: anti-forgery token
+  chapter: 19
+  meaning: A secret value in a form that proves the form came from your own site.
+- id: overposting
+  name: overposting
+  chapter: 19
+  meaning: Sending extra fields that the form never showed, to change something that should not be changed.
+- id: partial-view
+  name: partial view
+  chapter: 20
+  meaning: A piece of a page that several views can use.
+- id: tag-helper
+  name: tag helper
+  chapter: 20
+  meaning: A C# class that changes or creates HTML tags in a view.
+- id: view-component
+  name: view component
+  chapter: 20
+  meaning: A reusable piece of a page that has its own C# code to load its data.
+- id: service-lifetime
+  name: service lifetime
+  chapter: 21
+  meaning: 'How long one instance of a service is kept: for the whole app, for one request, or for one use.'
+- id: environment-variable
+  name: environment variable
+  chapter: 21
+  meaning: A setting that lives outside your code, in the system that runs it.
+- id: configuration
+  name: configuration
+  chapter: 21
+  meaning: Settings your app reads when it starts, from files, environment variables and other places.
+- id: sql
+  name: SQL
+  chapter: 22
+  meaning: The language for asking a relational database questions and changing its data.
+- id: table
+  name: table
+  chapter: 22
+  meaning: Data stored as rows and columns.
+- id: primary-key
+  name: primary key
+  chapter: 22
+  meaning: A value that identifies exactly one row in a table.
+- id: foreign-key
+  name: foreign key
+  chapter: 22
+  meaning: A column that points to a row in another table.
+- id: join
+  name: join
+  chapter: 22
+  meaning: Combining rows from two tables that belong together.
+- id: index
+  name: index
+  chapter: 22
+  meaning: Extra data that lets a database find rows without reading the whole table.
+- id: transaction
+  name: transaction
+  chapter: 22
+  meaning: A group of changes that either all happen or do not happen at all.
+- id: sql-injection
+  name: SQL injection
+  chapter: 22
+  meaning: An attack where typed text becomes part of a SQL command. Parameters prevent it.
+- id: ef-core
+  name: EF Core
+  chapter: 23
+  meaning: A library that lets you work with a database through C# classes.
+- id: orm
+  name: ORM
+  chapter: 23
+  meaning: A tool that connects classes in your code to tables in a database.
+- id: migration
+  name: migration
+  chapter: 23
+  meaning: A file that describes one change to the design of the database.
+- id: change-tracking
+  name: change tracking
+  chapter: 23
+  meaning: EF Core’s way of remembering what you changed, so that it can save only that.
+- id: n-1-problem
+  name: N+1 problem
+  chapter: 23
+  meaning: Asking the database one question for a list, and then one more for every item in it.
+- id: crud
+  name: CRUD
+  chapter: 24
+  meaning: 'Create, read, update and delete: the four basic things apps do with data.'
+- id: optimistic-concurrency
+  name: optimistic concurrency
+  chapter: 24
+  meaning: Letting people edit at the same time, and noticing when two edits collide.
+- id: scaffolding
+  name: scaffolding
+  chapter: 24
+  meaning: Letting a tool write a first version of your code.
+- id: authentication
+  name: authentication
+  chapter: 25
+  meaning: Finding out who someone is.
+- id: authorization
+  name: authorization
+  chapter: 25
+  meaning: Deciding what someone may do.
+- id: hash
+  name: hash
+  chapter: 25
+  meaning: A fixed-length value made from a text. You cannot turn it back into the text.
+- id: salt
+  name: salt
+  chapter: 25
+  meaning: A random value added to a password before hashing, so that equal passwords get different hashes.
+- id: cookie
+  name: cookie
+  chapter: 25
+  meaning: A small piece of data that a site asks the browser to keep and send back.
+- id: claim
+  name: claim
+  chapter: 25
+  meaning: One statement about a signed-in person, such as their name or their role.
+- id: rest
+  name: REST
+  chapter: 26
+  meaning: A common style for web APIs that uses addresses for things and HTTP methods for actions.
+- id: dto
+  name: DTO
+  chapter: 26
+  meaning: 'Data transfer object: a small class that holds only the data you want to send.'
+- id: openapi
+  name: OpenAPI
+  chapter: 26
+  meaning: A standard way to describe a web API, so that people and tools can read it.
+- id: xss
+  name: XSS
+  chapter: 27
+  meaning: 'Cross-site scripting: an attack where someone else’s script runs in your page.'
+- id: content-security-policy
+  name: content security policy
+  chapter: 27
+  meaning: A header that tells the browser which scripts and other files a page may use.
+- id: hsts
+  name: HSTS
+  chapter: 27
+  meaning: A header that tells browsers to use only HTTPS for your site.
+- id: rate-limiting
+  name: rate limiting
+  chapter: 27
+  meaning: Allowing only so many requests in a period of time.
+- id: unit-test
+  name: unit test
+  chapter: 28
+  meaning: A test that checks one small piece of code on its own.
+- id: integration-test
+  name: integration test
+  chapter: 28
+  meaning: A test that checks several parts working together.
+- id: continuous-integration
+  name: continuous integration
+  chapter: 28
+  meaning: A server that builds and tests your code after every change.
+- id: branch
+  name: branch
+  chapter: 28
+  meaning: A separate line of work in Git, so that you can try something without changing the main version.
+- id: deployment
+  name: deployment
+  chapter: 29
+  meaning: Putting an app on a server where people can use it.
+- id: reverse-proxy
+  name: reverse proxy
+  chapter: 29
+  meaning: A server that stands in front of your app and passes requests on to it.
+- id: container
+  name: container
+  chapter: 29
+  meaning: A package that holds an app and everything it needs to run.
+- id: user-story
+  name: user story
+  chapter: 30
+  meaning: One sentence that says who wants something, what they want, and why.
+- id: acceptance-criteria
+  name: acceptance criteria
+  chapter: 30
+  meaning: A list of checks that tell you when a feature is finished.

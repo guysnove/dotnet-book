@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "Thank you";
+}
+
+<h1>Thank you!</h1>
+@if (TempData["Summary"] is string summary)
+{
+    <p>We received your order: @summary</p>
+}
+<p><a asp-action="Create">Order something else</a></p>

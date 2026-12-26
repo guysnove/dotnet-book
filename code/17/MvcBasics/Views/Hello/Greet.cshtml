@@ -1,0 +1,11 @@
+@model Greeting
+@{
+    ViewData["Title"] = "Greeting";
+}
+
+<h1>Hello, @Model.Name!</h1>
+
+@for (int i = 1; i <= Model.Times; i++)
+{
+    <p>Greeting number @i</p>
+}

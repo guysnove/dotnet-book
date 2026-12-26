@@ -1,0 +1,27 @@
+@model MenuFilter
+@{
+    ViewData["Title"] = "Menu";
+    var items = (List<string>)ViewData["Items"]!;
+}
+
+<h1>Menu</h1>
+
+<form method="get" asp-action="Index" class="order-form mb-3">
+    <div class="mb-2">
+        <label asp-for="MaxPrice" class="form-label">Up to (€)</label>
+        <input asp-for="MaxPrice" class="form-control" step="0.10">
+        <span asp-validation-for="MaxPrice" class="text-danger"></span>
+    </div>
+    <div class="mb-2 form-check">
+        <input asp-for="VegetarianOnly" class="form-check-input">
+        <label asp-for="VegetarianOnly" class="form-check-label">Vegetarian only</label>
+    </div>
+    <button type="submit" class="btn btn-outline-primary btn-sm">Filter</button>
+</form>
+
+<ul>
+    @foreach (var item in items)
+    {
+        <li>@item</li>
+    }
+</ul>

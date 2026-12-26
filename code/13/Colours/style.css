@@ -1,0 +1,10 @@
+p {
+  font-size: 22px;
+  padding: 6px;
+}
+.name  { color: tomato; }
+.hex   { color: #1f5fa8; }
+.rgb   { color: rgb(46, 139, 87); }
+.hsl   { color: hsl(280, 60%, 45%); }
+.alpha { color: rgb(0 0 0 / 50%); }
+.low   { color: #cccccc; background-color: #eeeeee; }

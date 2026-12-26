@@ -1,0 +1,15 @@
+p {
+  color: blue;
+}
+
+p {
+  color: green;
+}
+
+.note {
+  color: purple;
+}
+
+#warning {
+  color: red;
+}

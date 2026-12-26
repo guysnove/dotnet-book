@@ -1,0 +1,9 @@
+@model MenuItem
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+<p>@Model.Size, €@Model.Price.ToString("0.00")</p>
+<p>@(Model.Vegetarian ? "Vegetarian." : "Not vegetarian.")</p>
+<a asp-action="Index">Back to the menu</a>

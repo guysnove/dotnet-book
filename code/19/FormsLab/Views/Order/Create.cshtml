@@ -1,0 +1,72 @@
+@model Order
+@{
+    ViewData["Title"] = "Order";
+    string[] drinks = ["coffee", "tea", "chocolate"];
+    string[] sizes = ["small", "medium", "large"];
+    string[] extras = ["oat milk", "extra shot", "cinnamon"];
+}
+
+<h1>Order a drink</h1>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-action="Create" method="post" class="order-form">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control">
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control">
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Drink" class="form-label"></label>
+        <select asp-for="Drink" asp-items="@(new SelectList(drinks))" class="form-select">
+            <option value="">Choose…</option>
+        </select>
+        <span asp-validation-for="Drink" class="text-danger"></span>
+    </div>
+    <fieldset class="mb-3">
+        <legend class="form-label fs-6">Size</legend>
+        @foreach (var size in sizes)
+        {
+            <div class="form-check form-check-inline">
+                <input type="radio" asp-for="Size" value="@size" id="size-@size" class="form-check-input">
+                <label for="size-@size" class="form-check-label">@size</label>
+            </div>
+        }
+        <span asp-validation-for="Size" class="text-danger d-block"></span>
+    </fieldset>
+    <div class="mb-3">
+        <label asp-for="Quantity" class="form-label"></label>
+        <input asp-for="Quantity" class="form-control" style="max-width: 8rem">
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+    <fieldset class="mb-3">
+        <legend class="form-label fs-6">Extras</legend>
+        @foreach (var extra in extras)
+        {
+            <div class="form-check form-check-inline">
+                <input type="checkbox" name="Extras" value="@extra" id="extra-@extra.Replace(' ', '-')"
+                       class="form-check-input" checked="@Model.Extras.Contains(extra)">
+                <label for="extra-@extra.Replace(' ', '-')" class="form-check-label">@extra</label>
+            </div>
+        }
+    </fieldset>
+    <div class="mb-3 form-check">
+        <input asp-for="Takeaway" class="form-check-input">
+        <label asp-for="Takeaway" class="form-check-label"></label>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Place order</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

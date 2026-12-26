@@ -1,0 +1,21 @@
+@model InputTypes
+@{
+    ViewData["Title"] = "Input types";
+}
+
+<h1>Which input type does asp-for choose?</h1>
+<form class="order-form">
+    <input asp-for="PlainText">
+    <input asp-for="WholeNumber">
+    <input asp-for="Price">
+    <input asp-for="Weight">
+    <input asp-for="Agree">
+    <input asp-for="Appointment">
+    <input asp-for="Birthday">
+    <input asp-for="BirthdayWithDataType">
+    <input asp-for="PickupTime">
+    <input asp-for="Email">
+    <input asp-for="Phone">
+    <input asp-for="Website">
+    <input asp-for="Password">
+</form>

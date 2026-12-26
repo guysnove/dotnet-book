@@ -1,0 +1,32 @@
+:root {
+  --brand: #b5462b;
+  --brand-light: #fbe3da;
+  --text: #2b2b2b;
+  --radius: 8px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  padding: 0 24px;
+}
+
+.banner {
+  background-color: var(--brand-light);
+  border-left: 8px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 4px 16px;
+}
+
+.banner h1 {
+  color: var(--brand);
+}
+
+.button {
+  display: inline-block;
+  background-color: var(--brand);
+  color: white;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  text-decoration: none;
+}

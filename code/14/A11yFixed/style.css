@@ -1,0 +1,29 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 0 24px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.faint {
+  color: #666666;
+}
+
+button {
+  font: inherit;
+  border: none;
+  display: inline-block;
+  background-color: #b5462b;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+}

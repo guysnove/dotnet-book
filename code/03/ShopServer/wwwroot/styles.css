@@ -1,0 +1,35 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #fff8e7;
+  color: #222;
+}
+header {
+  background: #f4a300;
+  color: white;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+main { padding: 16px 32px; }
+#product-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 16px;
+}
+#product-list li {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  width: 160px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+button {
+  background: #2f5bea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+}

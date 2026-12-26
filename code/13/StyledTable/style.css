@@ -1,0 +1,36 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 0 24px;
+}
+
+table {
+  border-collapse: collapse;
+  min-width: 420px;
+}
+
+caption {
+  text-align: left;
+  font-weight: bold;
+  font-size: 1.2rem;
+  padding: 8px 0;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #dddddd;
+  text-align: left;
+}
+
+thead th {
+  background-color: #b5462b;
+  color: white;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #fbf3ec;
+}
+
+.num {
+  text-align: right;
+}

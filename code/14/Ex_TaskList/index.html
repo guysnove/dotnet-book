@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow — My tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>TaskFlow</h1>
+    <nav aria-label="Main">
+      <a href="index.html">My tasks</a> |
+      <a href="#">Projects</a> |
+      <a href="#">Sign out</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>My tasks</h2>
+    <section class="table-wrap" tabindex="0" aria-label="My tasks table">
+      <table>
+        <caption>4 open tasks, 2 overdue</caption>
+        <thead>
+          <tr>
+            <th scope="col">Done</th>
+            <th scope="col">Title</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Due</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>[ ]</td>
+            <td>Write report</td>
+            <td>High</td>
+            <td><mark>02 Nov (overdue)</mark></td>
+          </tr>
+          <tr>
+            <td>[ ]</td>
+            <td>Call supplier</td>
+            <td>High</td>
+            <td>05 Nov</td>
+          </tr>
+          <tr>
+            <td>[ ]</td>
+            <td>Renew licence</td>
+            <td>Medium</td>
+            <td><mark>03 Nov (overdue)</mark></td>
+          </tr>
+          <tr>
+            <td>[ ]</td>
+            <td>Plan team lunch</td>
+            <td>Low</td>
+            <td>no due date</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p><small>TaskFlow · a static preview, built in Chapter 11</small></p>
+  </footer>
+</body>
+</html>

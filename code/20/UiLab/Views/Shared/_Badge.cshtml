@@ -1,0 +1,6 @@
+@model string
+@* A badge whose colour comes from ViewData["Colour"], with a default. *@
+@{
+    string colour = ViewData["Colour"] as string ?? "secondary";
+}
+<span class="badge text-bg-@colour">@Model</span>

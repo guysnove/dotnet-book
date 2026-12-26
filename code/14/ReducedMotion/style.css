@@ -1,0 +1,18 @@
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  background-color: #b5462b;
+  color: white;
+  border-radius: 6px;
+  transition: transform 0.3s;
+}
+
+.button:hover {
+  transform: scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

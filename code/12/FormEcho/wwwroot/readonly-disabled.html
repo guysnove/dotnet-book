@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read-only, disabled and hidden</title>
+</head>
+<body>
+  <h1>Change your order</h1>
+  <form action="/echo" method="post">
+    <p>
+      <label for="ordno">Order number</label>
+      <input type="text" id="ordno" name="order" value="1042" readonly>
+    </p>
+    <p>
+      <label for="ver">Voucher code (not available today)</label>
+      <input type="text" id="ver" name="voucher" value="SUMMER" disabled>
+    </p>
+    <p>
+      <label for="newqty">New quantity</label>
+      <input type="number" id="newqty" name="quantity" value="3" min="1" max="20">
+    </p>
+    <input type="hidden" name="customer" value="17">
+    <button type="submit">Save</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,46 @@
+@model ContactMessage
+@{
+    ViewData["Title"] = "Contact us";
+}
+
+<h1>Contact us</h1>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Create" method="post" class="order-form">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control">
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control">
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Topic" class="form-label"></label>
+        <select asp-for="Topic" class="form-select">
+            <option value="">Choose…</option>
+            <option value="bookings">Bookings</option>
+            <option value="allergies">Allergies</option>
+            <option value="other">Something else</option>
+        </select>
+        <span asp-validation-for="Topic" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Message" class="form-label"></label>
+        <textarea asp-for="Message" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Message" class="text-danger"></span>
+    </div>
+    <div class="mb-3 form-check">
+        <input asp-for="Consent" class="form-check-input">
+        <label asp-for="Consent" class="form-check-label"></label>
+        <span asp-validation-for="Consent" class="text-danger d-block"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Send</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

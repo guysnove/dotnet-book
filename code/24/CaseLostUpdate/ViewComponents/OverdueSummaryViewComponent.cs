@@ -1,0 +1,35 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+using TaskFlow.Services;
+using TaskFlow.Settings;
+
+namespace TaskFlow.ViewComponents;
+
+public record OverdueSummary(int Overdue, int DueSoon, int Days);
+
+// A small piece of every page: how many tasks are overdue, and how many are due soon?
+public class OverdueSummaryViewComponent : ViewComponent
+{
+    private readonly ITaskRepository _repository;
+    private readonly TimeProvider _time;
+    private readonly TaskFlowOptions _options;
+
+    public OverdueSummaryViewComponent(ITaskRepository repository, TimeProvider time,
+                                       IOptions<TaskFlowOptions> options)
+    {
+        _repository = repository;
+        _time = time;
+        _options = options.Value;
+    }
+
+    // Async since Chapter 23: the repository now reads from the database.
+    public async Task<IViewComponentResult> InvokeAsync()
+    {
+        var today = _time.Today();
+        var lastDay = today.AddDays(_options.DueSoonDays);
+        var open = (await _repository.GetAllAsync()).Where(t => !t.Done).ToList();
+        int overdue = open.Count(t => t.IsOverdue(today));
+        int dueSoon = open.Count(t => t.Due >= today && t.Due <= lastDay);
+        return View(new OverdueSummary(overdue, dueSoon, _options.DueSoonDays));
+    }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer survey</title>
+</head>
+<body>
+  <h1>How was your visit?</h1>
+  <form action="/echo" method="post">
+    <fieldset>
+      <legend>Overall</legend>
+      <input type="radio" id="r1" name="rating" value="1" required><label for="r1">1</label>
+      <input type="radio" id="r2" name="rating" value="2"><label for="r2">2</label>
+      <input type="radio" id="r3" name="rating" value="3"><label for="r3">3</label>
+      <input type="radio" id="r4" name="rating" value="4"><label for="r4">4</label>
+      <input type="radio" id="r5" name="rating" value="5"><label for="r5">5</label>
+    </fieldset>
+    <fieldset>
+      <legend>What did you have?</legend>
+      <input type="checkbox" id="h-coffee" name="had" value="coffee"><label for="h-coffee">Coffee</label>
+      <input type="checkbox" id="h-tea" name="had" value="tea"><label for="h-tea">Tea</label>
+      <input type="checkbox" id="h-cake" name="had" value="cake"><label for="h-cake">Cake</label>
+    </fieldset>
+    <p>
+      <label for="visit">Date of visit</label>
+      <input type="date" id="visit" name="visit">
+    </p>
+    <p>
+      <label for="ideas">Any ideas for us?</label><br>
+      <textarea id="ideas" name="ideas" rows="3" cols="40"></textarea>
+    </p>
+    <button type="submit">Send</button>
+  </form>
+</body>
+</html>

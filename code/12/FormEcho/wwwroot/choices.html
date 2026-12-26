@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choices</title>
+</head>
+<body>
+  <h1>Order a coffee</h1>
+  <form action="/echo" method="post">
+    <fieldset>
+      <legend>Size</legend>
+      <input type="radio" id="small" name="size" value="small">
+      <label for="small">Small</label>
+      <input type="radio" id="medium" name="size" value="medium" checked>
+      <label for="medium">Medium</label>
+      <input type="radio" id="large" name="size" value="large">
+      <label for="large">Large</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Extras</legend>
+      <input type="checkbox" id="oat" name="extras" value="oat-milk">
+      <label for="oat">Oat milk</label>
+      <input type="checkbox" id="shot" name="extras" value="extra-shot">
+      <label for="shot">Extra shot</label>
+    </fieldset>
+
+    <p>
+      <label for="cake">Add a cake</label>
+      <select id="cake" name="cake">
+        <option value="">No cake</option>
+        <option value="sponge">Sponge</option>
+        <option value="lemon">Lemon tart</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="notes">Notes for the barista</label><br>
+      <textarea id="notes" name="notes" rows="3" cols="40"></textarea>
+    </p>
+
+    <button type="submit">Order</button>
+  </form>
+</body>
+</html>

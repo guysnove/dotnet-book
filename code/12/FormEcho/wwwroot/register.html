@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account</title>
+</head>
+<body>
+  <h1>Create an account</h1>
+  <form action="/echo" method="post">
+    <p>
+      <label for="uname">User name</label>
+      <input type="text" id="uname" name="username" required minlength="3" maxlength="20" autocomplete="username">
+    </p>
+    <p>
+      <label for="uemail">Email</label>
+      <input type="email" id="uemail" name="email" required autocomplete="email">
+    </p>
+    <p>
+      <label for="upass">Password (at least 8 characters)</label>
+      <input type="password" id="upass" name="password" required minlength="8" autocomplete="new-password">
+    </p>
+    <p>
+      <label for="birth">Date of birth</label>
+      <input type="date" id="birth" name="birthdate">
+    </p>
+    <p>
+      <input type="checkbox" id="terms" name="terms" value="yes" required>
+      <label for="terms">I agree to the terms</label>
+    </p>
+    <button type="submit">Create account</button>
+  </form>
+</body>
+</html>

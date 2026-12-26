@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow — My tasks</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="tasks.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>TaskFlow</h1>
+    <nav aria-label="Main">
+      <a href="index.html">My tasks</a> |
+      <a href="#">Projects</a> |
+      <a href="#">Sign out</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>My tasks</h2>
+
+    <form id="add-form" class="add-form">
+      <label for="title">New task</label>
+      <input type="text" id="title" required maxlength="80">
+      <label for="priority">Priority</label>
+      <select id="priority">
+        <option>High</option>
+        <option selected>Medium</option>
+        <option>Low</option>
+      </select>
+      <label for="due">Due</label>
+      <input type="date" id="due">
+      <button type="submit">Add task</button>
+    </form>
+
+
+    <p id="summary" aria-live="polite"></p>
+    <ul id="tasks" class="tasks"></ul>
+  </main>
+
+  <footer>
+    <p><small>TaskFlow · served by ASP.NET Core, Chapter 16</small></p>
+  </footer>
+</body>
+</html>

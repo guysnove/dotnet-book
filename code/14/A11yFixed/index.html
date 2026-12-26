@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order ahead — Sunny Café</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <p class="logo">Sunny Café</p>
+    <a href="cart.html"><img src="cart.png" alt="Your basket"></a>
+  </header>
+  <main>
+    <h1>Order ahead</h1>
+    <p class="faint">Orders are ready in 10 minutes.</p>
+    <form action="/echo" method="post">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" autocomplete="given-name">
+      <button type="submit">Send</button>
+    </form>
+  </main>
+</body>
+</html>
