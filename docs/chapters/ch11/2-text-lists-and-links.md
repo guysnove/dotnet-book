@@ -15,7 +15,7 @@ Now, the elements you’ll use most. First, headings. HTML has six levels, h1 to
 
 ### Headings, in the browser
 
-{{picture 11-013-0 | Headings, in the browser. e e file:///.../Headings/index.html Sunny Café Fresh coffee and cake in the heart of town. Our story We opened in 2019 with one coffee machine and three tables Today We now serve over two hundred customers a day. Heading level 4 Heading level 5 Heading level 6}}
+{{picture 11-013-0 | Headings, in the browser. Screenshot. Sunny Café; Fresh coffee and cake in the heart of town. Our story; We opened in 2019 with one coffee machine and three tables. Today; We now serve over two hundred customers a day. Heading level 4; Heading level 5; Heading level 6; Chromium}}
 
 The real screenshot. Each level is smaller than the one before. H5 and h6 are actually smaller than the normal text. Here’s the most important rule about headings: choose them for their meaning, never for their size. Don’t use h3 because you like how big it looks. Search engines use headings to understand your page. Screen reader users jump from heading to heading to find their way around, like a table of contents. So go in order, h1, then h2, then h3, without skipping levels. You’ll change sizes with CSS later.
 
@@ -33,7 +33,7 @@ Line 12 uses br, a line break: a void element, with no closing tag. And line 13 
 
 {{code 11/Whitespace/index.html 1-16}}
 
-{{picture 11-015-1 | Whitespace, in the browser. e e file:///.../Whitespace/index.html This sentence has lots of spaces. This sentence is split over three lines. A line break goes exactly here. The line above is a thematic break, made with hr.}}
+{{picture 11-015-1 | Whitespace, in the browser. Screenshot. This sentence has lots of spaces. This sentence is split over three lines. A line break goes; exactly here. The line above is a thematic break, made with hr. Chromium}}
 
 The real screenshot. The extra spaces are gone: the browser squashes any run of spaces into one. And the paragraph that was split over three lines is one line. A new line in your file is treated like a space. Only the br forced a line break, after goes. And the hr drew a line. This is why indentation doesn’t change your page: whitespace is for you, the human reading the file. To make separate paragraphs, use separate p elements. Use br only where a line break is part of the content, like in an address or a poem, not for spacing. Spacing is CSS’s job.
 
@@ -47,7 +47,7 @@ Elements come in two basic kinds, and knowing which is which explains a lot abou
 
 ### Block and inline, in the browser
 
-{{picture 11-017-0 | Block and inline, in the browser. e e file:///.../BlockInline/index.html Block elements stack A paragraph is a block. So is a div. + Anda list. Inline elements flow Inline elements like strong, em, a link, a span and code sit inside the line, one after another.}}
+{{picture 11-017-0 | Block and inline, in the browser. Screenshot. Chromium; Block elements stack; A paragraph is a block. So is a div. list. Inline elements flow; Inline elements like strong, em, a link, a span and code sit inside the line, one after another.}}
 
 The real screenshot. The paragraph, the div, and the list each start on their own line. The inline elements all sit inside the same sentence: bold, italic, a link, a span that looks like nothing, and code. A rule follows from this: block elements can contain inline elements, but inline elements shouldn’t contain blocks. A paragraph can hold a link. A link shouldn’t hold a paragraph, apart from a few special cases you don’t need yet.
 
@@ -65,7 +65,7 @@ And blockquote is for a quotation. Notice that every one of these tags describes
 
 ### Text tags, in the browser
 
-{{picture 11-019-0 | Text tags, in the browser. e e file:///.../TextTags/index.html Today's notes Please switch off the oven before you leave. The new cake is really popular. Remember: staff meeting at 9:00 on Monday. Run dotnet run to start the till program. Water is HO, and 10? is 100. Prices include VAT. The best coffee in town. — a happy customer}}
+{{picture 11-019-0 | Text tags, in the browser. Screenshot. Today's notes; Please switch off the oven before you leave. The new cake is really popular. Remember: staff meeting at 9:00 on Monday. Run dotnet run to start the till program. Water is and 10? is 100. Prices include VAT. The best coffee in town. — a happy customer; Chromium}}
 
 The real screenshot. Strong is bold. Em is italic. Mark has a yellow highlight. Code uses a fixed-width font, like your terminal. The two and the other two are lowered and raised. Small is smaller. And the quote is indented. You’ll also see old tags called b and i, for bold and italic. They still work, but they only describe looks. Prefer strong and em, because they carry meaning: a screen reader can say strong words with emphasis, and search engines notice them. A good habit from today: always ask, what is this content? Not, how should it look?
 
@@ -83,7 +83,7 @@ Ol is an ordered list, for steps that must happen in order. The browser numbers 
 
 ### Lists, in the browser
 
-{{picture 11-022-0 | Lists, in the browser. e e file:///.../Lists/index.html Shopping list + Coffee beans + Milk + Flour Opening up 1. Unlock the door 2. Switch on the coffee machine 3. Put out the cakes © Carrot cake o Lemon tart Words Espresso Asmall, strong coffee. Latte Espresso with lots of steamed milk.}}
+{{picture 11-022-0 | Lists, in the browser. Screenshot. Shopping list; Coffee beans Milk Flour; Opening up; 1. Unlock the door 2. Switch on the coffee machine 3. Put out the cakes; Carrot cake; Lemon tart Words Espresso strong coffee. Latte; Espresso with lots of steamed milk. Chromium}}
 
 And dl is a description list, for terms and their descriptions, like a glossary. Dt is the term. Dd is its description.
 
@@ -107,7 +107,7 @@ The outer list is ordered, so Coffee, Cake, and Tea are numbered one, two, and t
 
 ### Practice: the real result
 
-{{picture 11-025-0 | Practice: the real result. e e file:///.../Predict/index.html Order of the day 1. Coffee 2. Cake 1. Lemon 2. Carrot 3. Tea Total: three items.}}
+{{picture 11-025-0 | Practice: the real result. Screenshot. Order of the day; 1. Coffee 2. Cake 1. Lemon 2. Carrot 3. Tea; Total: three items. Chromium}}
 
 The real screenshot. One, two, three on the outside, and one, two for Lemon and Carrot, indented under Cake. And Total: three items, on one line, with single spaces. If you predicted that, you understand nesting and whitespace.
 
@@ -123,7 +123,7 @@ Line 12 adds `target="_blank"`, which opens the link in a new tab. Use it sparin
 
 ### Links, in the browser
 
-{{picture 11-027-0 | Links, in the browser. e e file:///.../Links/index.html Links Meet the team (a relative link, to a file in a folder) MDN's HTML guide (an absolute link) MDN in a new tab Email us Jump to opening hours Opening hours Monday to Saturday, 8:00 to 18:00.}}
+{{picture 11-027-0 | Links, in the browser. Screenshot. Links; Meet the team (a relative link, to a file in a folder) MDN's HTML guide (an absolute link); MDN in a new tab; Email us; Jump to opening hours; Opening hours; Monday to Saturday, 8:00 to 18:00. Chromium}}
 
 The real screenshot. Links are blue and underlined by default. Once you’ve visited a link, it turns purple. That’s the browser’s way of helping people find their way around. The link text matters. Meet the team tells you where it goes. Avoid link text like click here: people using screen readers often list all the links on a page, and a list of ten click heres is useless. The link text should make sense on its own.
 
@@ -131,17 +131,17 @@ The real screenshot. Links are blue and underlined by default. Once you’ve vis
 
 {{code 11/Links/about-pages/team.html 1-12}}
 
-Here’s the team page, inside the about pages folder. Its link back has href `../index.html`. Dot dot means: go up one folder. So from about pages, go up to the Links folder, and find `index.html` there. That’s the same idea as cd .. in the terminal.
+Here’s the team page, inside the about pages folder. Its link back has href `../index.html`. Two dots mean: go up one folder. So from about pages, go up to the Links folder, and find `index.html` there. That’s the same idea as cd .. in the terminal.
 
 ### Following the relative link
 
-{{picture 11-029-0 | Following the relative link. e e file:///.../Links/about-pages/team.html Our team Ana runs the kitchen, and Ben makes the coffee. Back to the links page}}
+{{picture 11-029-0 | Following the relative link. Our team; Ana runs the kitchen, and Ben makes the coffee. Back to the links page}}
 
 And here’s the team page, really open in the browser, after following the link. Look at the address bar text: the file is in the about pages folder. Clicking back to the links page takes you up a folder again.
 
 ### Reading relative paths
 
-{{picture 11-030-0 | Reading relative paths. href From Links/index.html, it means... team.html team.html in the same folder about-pages/team.html into the about-pages folder, then team.html ../index.html up one folder, then index.html /index.html from the root of the website (on a server) #hours the element with id='hours' on this page}}
+{{picture 11-030-0 | Reading relative paths. team.html; about-pages/team.html; ../index.html; /index.html; #hours; From Links/index.html, it means... team.html in the same folder; into the about-pages folder, then team.html; up one folder, then index.html; from the root of the website (on a server); the element with id="hours" on this page}}
 
 Relative paths confuse everyone at first. Here’s how to read them. A file name on its own means: in the same folder as this page. A folder name, a slash, and a file: go into that folder first. Dot dot `/`: go up one folder first. You can repeat it: dot dot `/dot` dot `/` goes up two. A path starting with a single /means: from the root, the top folder of the website. That’s very useful on a real web server, as you’ll see with ASP.NET Core.
 
@@ -149,7 +149,7 @@ But on your own disk it means the top of the whole drive, which is why our pages
 
 ### Good link text, and not-so-good
 
-{{picture 11-031-0 | Good link text, and not-so-good. click here for our menu See our menu Read more Read more about our lemon tart https://developer.mozilla.org/en-US/docs/Web/HTML MDN's HTML guide Download (PDF) Download the menu (PDF, 120 KB)}}
+{{picture 11-031-0 | Good link text, and not-so-good. Not so good Better click here for our menu See our menu Read more Read more about our lemon tart; https://developer.mozilla.org/en-US/docs/Web/HTML MDN's HTML guide; Download (PDF) Download the menu (PDF, 120 KB)}}
 
 Here are a few examples of link text, and how to improve them. Click here, for our menu. The link is the words click here, which say nothing. Better: put the link on the words see our menu. Read more. More about what? Five read more links on one page all sound the same. Say what you’ll read about. A long raw web address as the link text is hard to read, and a screen reader will spell out all of it. Use a name instead.
 

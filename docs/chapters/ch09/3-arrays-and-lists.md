@@ -9,7 +9,7 @@ lesson: 3
 
 ### Three kinds of collection
 
-{{picture 09-047-0 | Three kinds of collection. Array List Dictionary Values by position, and it Values looked up by a key, A fixed number of values, like a word. can grow and shrink. by position. string[] drinks List<string> orders Dictionary<string, decimal> menu All three can be looped over with foreach, and all three hold values o e type.}}
+{{picture 09-047-0 | Three kinds of collection. Array List Dictionary; Values looked up by a key, like a word. Dictionary<string, decimal> menu; Values by position, and it can grow and shrink. List<string> orders; A fixed number of values, by position. string[] drinks; All three can be looped over with foreach, and all three hold values of one type.}}
 
 Now the second half of the chapter: collections. A collection is a single variable that holds many values. You’ve had a preview with arrays in Chapter 8. Here are the three kinds you’ll use all the time. An array holds a fixed number of values, numbered by position, starting at zero. Once it’s created, its size can’t change. A list also holds values by position, but it can grow and shrink. You can add and remove items whenever you like. Lists are the most used collection in C#, by far.
 
@@ -79,7 +79,7 @@ And notice that the range check on line 8 passed. The check was right, the conve
 
 {{output 09/IndexRanges}}
 
-Two modern shortcuts for arrays, which also work with strings. Here’s a queue of customers. A hat symbol, then a number, counts from the end. Hat one is the last item, hat two the second to last. No more Length minus one. Two dots make a range, a slice of the array. One dot dot four means: from position one, up to but not including position four. Leave out the start to begin at the beginning, or the end to go to the end.
+Two modern shortcuts for arrays, which also work with strings. Here’s a queue of customers. A hat symbol, then a number, counts from the end. Hat one is the last item, hat two the second to last. No more Length minus one. Two dots make a range, a slice of the array. `1..4` means: from position one, up to but not including position four. Leave out the start to begin at the beginning, or the end to go to the end.
 
 The real output: first Ana, last Eva, second to last Dave. Positions one to three: Ben, Carla, Dave. The first two: Ana and Ben. From position three: Dave and Eva. Notice that the end of a range is not included, just like a for loop with less than.
 
@@ -113,7 +113,7 @@ The real output, line by line. Four orders: coffee, cake, tea, coffee. After rem
 
 ### The list methods you’ll use most
 
-{{picture 09-061-0 | The list methods you’ll use most. You write It does Example result list. Add(x) Adds x at the end Count goes up by 1 list.Remove(x) Removes the first x; returns true if found true / false list.RemoveAt(i) Removes the item at position i list.Insert(i, x) Puts x at position i others move along list. Contains(x) Is x in the list? true / false list. IndexOf(x) Position of the first x, or -1 1, or -1 list.Count How many i…}}
+{{picture 09-061-0 | The list methods you’ll use most. You write It does; list. Add(x) Adds x at the end; list.Remove(x) Removes the first x; returns true if found Removes the item at position i list.Insert(i, x) Puts x at position i; Is in the list? Position of the first x, or -1; list.Count How many items (a property, no brackets); list[i] The item at position i (read or change it); Example result; Count goes up by 1; true false; others move along; true false; 1, Or -1; = "Tea"}}
 
 Here are the list members you’ll use most, in one table. It’s in your practice materials too. Add, at the end. Remove, the first matching item. It returns true if it found something to remove, and false if not, which is handy for messages. RemoveAt and Insert work with positions. Contains answers yes or no. IndexOf gives a position, or minus one if the item isn’t there. Minus one is a common way for methods to say: not found. Count is a property, so no brackets.
 
@@ -145,7 +145,7 @@ There’s one rule about lists that catches everybody once. This program removes
 
 ### Changing a list inside foreach
 
-{{picture 09-064-0 | Changing a list inside foreach. Terminal - real output (path shortened, long line wrapped) $ dotnet run Without zeros: 2, 3, 1 Unhandled exception. System. InvalidOperationException: Collection was modified; enumeration operation may not execute. at System.Collections.Generic.List*1.Enumerator.MoveNext() at Program.<Main>$(String[] args) in ../ListPitfalls/Program.cs:line 10}}
+{{picture 09-064-0 | Changing a list inside foreach. Text in a terminal window. The text of the lesson describes it.}}
 
 The real output. The backwards for loop worked: two, three, one. But the foreach crashed with an InvalidOperationException: collection was modified, enumeration operation may not execute. Enumeration means going through the items one by one. Foreach refuses to carry on once the list has changed underneath it, because it could no longer be sure which item comes next. So the rule is: never add or remove items in a foreach over the same list. Use a backwards for loop, or build a new list with only the items you want to keep. You’ll see a neat way to build that new list with LINQ in a few minutes.
 
@@ -173,7 +173,7 @@ The real output confirms they all work. Which should you use? Any of them. Teams
 
 ### Exercise 2: a list of names
 
-{{picture 09-067-0 | Exercise 2: a list of names. Collect Ask for names until an empty line; add each to a List<string> No duplicates If the name is already in the list (Contains), say so and skip it Remove Ask for one name to remove; say if it wasn't there (Remove returns false) Sort and number Sort, then print 1. Ana 2. Carla ... with a for loop Test Carla, Ana, Ben, Ana (duplicate), then remove Ben}}
+{{picture 09-067-0 | Exercise 2: a list of names. Collect Ask for names until an empty line; add each to a List<string>; No duplicates If the name is already in the list (Contains), say so and skip it; Ask for one name to remove; say if it wasn't there (Remove; Remove returns false); Sortandnumber Sort, then print 1. Ana 2. Carla with a for loop; Test Carla, Ana, Ben, Ana (duplicate), then remove Ben}}
 
 Guided exercise two practises lists. Ask for names until the user enters an empty line, and add each one to a list of strings. Refuse duplicates. If a name is already in the list, say so, and skip it. Then ask for one name to remove. Remove returns false if the name wasn’t there, so use that to print a message. Finally, sort the list, and print it as a numbered list, starting from one, not zero. Humans count from one. Test it with Carla, Ana, Ben, Ana again, and then remove Ben.
 
@@ -187,7 +187,7 @@ Here’s one answer. The collecting loop, with a break on an empty line, and Con
 
 The removal. Look at line 19: if something was typed, and Remove returned false, print a message. Remove does its work and answers a question at the same time. And sort, then a for loop that prints i plus one, so the numbering starts at one.
 
-{{picture 09-070-0 | Exercise 2, running. Terminal - real output $ dotnet run Name to add (Enter to finish): Carla Name to add (Enter to finish): Ana Name to add (Enter to finish): Ben Name to add (Enter to finish): Ana Ana is already on the List. Name to add (Enter to finish): Name to remove (Enter to skip): Ben 2 name(s): 1. Ana 2. Carla}}
+{{picture 09-070-0 | Exercise 2, running. Terminal real output; $ dotnet run; Name to add (Enter to finish): Carla; Name to add (Enter to finish): Ana; Name to add (Enter to finish): Ben; Name to add (Enter to finish): Ana; Ana is already on the list. Name to add (Enter to finish): Name to remove (Enter to skip): Ben; 2 name(s): 1. Ana; 2. Carla}}
 
 The real run. Carla, Ana, Ben. Ana again is refused. An empty line finishes. Ben is removed. And the result, sorted and numbered: one, Ana. Two, Carla. Notice that Contains is case-sensitive, so ana in small letters would have been added as a different name. How would you fix that? You learned the answer in Chapter 7: compare ignoring case. That’s a good extra challenge.
 
@@ -195,7 +195,7 @@ The real run. Carla, Ana, Ben. Ana again is refused. An empty line finishes. Ben
 
 ### Halfway check: collections
 
-{{picture 09-071-0 | Halfway check: collections. Qa int[] a = new int[3]; What is a[2]? A list has 5 items. What is list.Count after @ 22 list.RemoveAt(0)? © 2: Why can't you call Add on an array? QO au What does list.IndexOf('tea') return if tea isn't there?}}
+{{picture 09-071-0 | Halfway check: collections. int[] a = new int[3]; What is a[2]? A list has 5 items. What is list.Count after list. RemoveAt(0)? Why can't you call Add on an array? What does list.IndexOf("tea") return if tea isn't there?}}
 
 A quick check on collections. Four questions. One. A new int array of three. What’s at position two? Two. A list has five items. What is Count after RemoveAt zero? Three. Why can’t you call Add on an array? Four. What does IndexOf return when the item isn’t in the list?
 
@@ -209,7 +209,7 @@ The answers. One: zero, the default value for an int. Two: four. Three: because 
 
 ### Exercise 4: a menu lookup method
 
-{{picture 09-072-0 | Exercise 4: a menu lookup method. Menu A Dictionary<string, decimal> that ignores case static string Describe(Dictionary<string, decimal> menu, string Method item, int quantity) Guard If the item isn't on the menu, return a message Answer Otherwise return '2 x coffee = EUR 4.40' Test Coffee (capital C) x 2, tea x 3, muffin x 1}}
+{{picture 09-072-0 | Exercise 4: a menu lookup method. Menu; Method; Guard; Answer; Test; A Dictionary<string, decimal> that ignores case; static string Describe(Dictionary<string, decimal> menu, string item, int quantity); If the item isn't on the menu, return a message; Otherwise return "2 x coffee = EUR 4.40"; Coffee (capital C) x 2, tea x 3, muffin x 1}}
 
 Before we look at dictionaries in detail, here’s an exercise to try after you’ve seen the next few minutes.
 

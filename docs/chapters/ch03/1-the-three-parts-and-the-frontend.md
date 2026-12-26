@@ -9,7 +9,7 @@ lesson: 1
 
 ### What happens when you click “Place order”?
 
-{{picture 03-002-0 | What happens when you click “Place order”?. One click. Three parts of an application. Dozens of small jobs. Checking stock, calculating the total, taking payment, saving the order, updating the page...}}
+{{picture 03-002-0 | What happens when you click “Place order”? One click. Three parts of an application. Dozens of small jobs. Checking stock, calculating the total, taking payment, saving the order, updating the page...}}
 
 Let’s start with a familiar moment. You’re on an online shop. You’ve put a pair of sunglasses in your cart, and you click Place order. A moment later, you see a page that says: thank you, your order number is 10:01. That one click sets off work in three different parts of the application, each with its own job. Someone has to check that the sunglasses are in stock. Someone has to calculate the total, including tax and delivery.
 
@@ -19,7 +19,7 @@ Someone has to take the payment, save the order so the warehouse can find it, an
 
 ### Every web application has three main parts
 
-{{picture 03-003-0 | Every web application has three main parts. FRONTEND HTTP BACKEND SQL DATABASE what you see and touch, in the hidden logic, ona the browser server where information is kept Restaurant: dining room (fro nd) - kitchen (backend) -: pantry (database).}}
+{{picture 03-003-0 | Every web application has three main parts. FRONTEND HTTP BACKEND SQL DATABASE; what you see and touch, in the browser; the hidden logic, ona; where information is kept server; Restaurant: dining room (frontend) kitchen (backend) - pantry (database).}}
 
 You met these three parts briefly in Chapter 1. Now let’s get to know them properly. The frontend is everything you see and touch: the pages, the buttons, the forms, the pictures. It runs inside your browser, on your own device. The backend is the hidden logic. It runs on a server, far away. It makes decisions, enforces the rules, and keeps everything secure. The frontend talks to it using HTTP, exactly as you learned in Chapter 2.
 
@@ -27,7 +27,7 @@ And the database is where information is kept, permanently and in an organised w
 
 ### Who does what, when you place an order
 
-{{picture 03-004-0 | Who does what, when you place an order. Job Done by Why there? Show the cart and the Place order Frontend It's what the user sees button Frontend + Quick feedback in the browser; real check on Check the form is filled in backend the server Check stock and calculate the total Backend The rules must be trusted, not changeable by users Secrets like payment keys must never reach Take the payment Backend the browser Save …}}
+{{picture 03-004-0 | Who does what, when you place an order. Job Done by Why there? Show the cart and the Place order; Frontend It's what the user sees; button; filled Frontend + Quick feedback in the browser; real check on backend the server; The rules must be trusted, not changeable by users; Check stock and calculate the total Backend; Secrets like payment keys must never reach; Take the payment Backend; Save the order Database It must still exist tomorrow; Show "Thank you, order 1001" Frontend Displays the backend's answer}}
 
 Let’s divide up the jobs from our order. Showing the cart and the Place order button is the frontend’s job. It’s what the user sees. Checking that the form is filled in properly is done in both places. The frontend checks quickly, so the user gets instant feedback. But the backend checks again, because anything coming from a browser could have been tampered with. You’ll implement both kinds of checking in Chapter 19. Checking stock and calculating the total is the backend’s job. These rules must be trusted.
 
@@ -41,7 +41,7 @@ Let’s look at the frontend first. The frontend is the part of the application 
 
 ### Three languages, three jobs: building a house
 
-{{picture 03-006-0 | Three languages, three jobs: building a house. HTML CSS JavaScript The structure: walls, The decoration: paint, The electricity: lights, rooms, doors. What is on furniture, layout. How it doorbell. How it behaves the page. looks. when you interact.}}
+{{picture 03-006-0 | Three languages, three jobs: building a house. HTML CSS JavaScript; The structure: walls, The decoration: paint, The electricity: lights, rooms, doors. What is on furniture, layout. How it doorbell. How it behaves the page. looks. when you interact.}}
 
 Imagine building a house. HTML is the structure: the walls, the rooms, the doors. It says what is on the page: a heading here, a paragraph there, a list of products, a button. HTML stands for hypertext markup language. CSS is the decoration: the paint, the furniture, the way the rooms are arranged. It says how things look: colours, fonts, sizes, spacing, and layout. CSS stands for cascading style sheets. And JavaScript is the electricity: the lights that switch on, the doorbell that rings.
 
@@ -49,7 +49,7 @@ It says how the page behaves when you interact with it: what happens when you cl
 
 ### Why keep HTML, CSS and JavaScript in separate files?
 
-{{picture 03-007-0 | Why keep HTML, CSS and JavaScript in separate files?. Mixed together Separated Everything in one file One job per file e Hard to read and change e Each file is easier to understand @ One change can break everything @ Change the look without touching content e@ The same style is repeated on every page e@ One CSS file styles the whole site This idea, separation of concerns, appears again and again in software. You'll m…}}
+{{picture 03-007-0 | Why keep HTML, CSS and JavaScript in separate files? Mixed together Separated; Everything in one file One job per file; Hard to read and change Each file is easier to understand One change can break everything Change the look without touching content; The same style is repeated on every page One CSS file styles the whole site; This idea, separation of concerns, appears again and again in software. You'll meet it in the backend too.}}
 
 You might wonder why these three languages usually live in separate files. Technically, you can mix them all into one HTML file. So why don’t we? When everything is mixed together, the file becomes long and hard to read. A small change to the colours might accidentally break the page’s behaviour. And if your site has 50 pages, you’d repeat the same styling 50 times. When they’re separated, each file has one job, so it’s easier to understand.
 
@@ -65,7 +65,7 @@ The body contains what you actually see: a header with the shop’s name and a c
 
 ### Step 1: HTML only
 
-{{picture 03-009-0 | Step 1: HTML only. e e localhost:5080 Sunny Shop Cart: 0 items Products « Loading products...}}
+{{picture 03-009-0 | Step 1: HTML only. Screenshot. localhost:5080; Sunny Shop; Cart: 0 items; Products; Loading products... Chrome}}
 
 Here’s what Chrome drew when I loaded the page with only the HTML, blocking the CSS and JavaScript files. This is a real screenshot. All the content is there: the heading, the cart counter, and the products list. But it looks very plain, with the browser’s default black text on white. And the products never load, because loading them is JavaScript’s job. This is the house with walls, but no paint and no electricity.
 
@@ -85,7 +85,7 @@ The rest of the file styles the products. The product list loses its bullet poin
 
 ### Step 2: HTML + CSS
 
-{{picture 03-012-0 | Step 2: HTML + CSS. eo0e localhost:5080 Sunny Shop Cart: 0 items Products Loading products...}}
+{{picture 03-012-0 | Step 2: HTML + CSS. Screenshot. localhost:5080 Chrome; Sunny Shop Cart: 0 items; Products; Loading products...}}
 
 And here’s the same page with the CSS added. Again, a real screenshot. Not one word of the HTML changed. But now there’s an orange header, a cream background, and the loading message sits on a neat white card. The house has been painted and furnished. But the products still haven’t loaded, because we’re still blocking the JavaScript.
 
@@ -107,12 +107,12 @@ Then the new pieces are added to the page. And the very last line runs the whole
 
 ### Step 3: HTML + CSS + JavaScript
 
-{{picture 03-015-0 | Step 3: HTML + CSS + JavaScript. eo0e localhost:5080 Cart: 0 items Sunny Shop Products Umbrella Sunglasses Water bottle $18.50 $24.00 $9.99}}
+{{picture 03-015-0 | Step 3: HTML + CSS + JavaScript. Screenshot. localhost:5080 Chrome; Sunny Shop Cart: 0 items; Products Umbrella Sunglasses Water bottle $18.50 $24.00 $9.99}}
 
 And here is the complete page, with all three languages working together. This is a real screenshot, taken while the Sunny Shop server was running. Now the products appear: an umbrella, sunglasses, and a water bottle, each with its price and an Add to cart button. Those products were not written in the HTML file. JavaScript asked the backend for them, and then built the cards on the page. The house now has electricity.
 
 ### After clicking “Add to cart” three times
 
-{{picture 03-016-0 | After clicking “Add to cart” three times. eo0e localhost:5080 Cart: 3 items Sunny Shop Products Umbrella Sunglasses Water bottle $18.50 $24.00 $9.99}}
+{{picture 03-016-0 | After clicking “Add to cart” three times. Screenshot. localhost:5080 Chrome; Sunny Shop Cart: 3 items; Products Umbrella Sunglasses Water bottle $18.50 $24.00 $9.99}}
 
 And here’s the page after an automated test clicked the Add to cart buttons three times. Look at the top right corner. The cart now says three items. The page didn’t reload, and the server wasn’t contacted. JavaScript simply changed one piece of text on the page. That instant response is what makes modern web pages feel like apps.

@@ -9,7 +9,7 @@ lesson: 4
 
 ### Now TaskFlow
 
-{{picture 19-063-0 | Now TaskFlow. A Taskinput model, rules for every field, and a form that refills itself Plus a Notes field, an edit page, and protection against a common attack.}}
+{{picture 19-063-0 | Now TaskFlow. A Taskinput model, rules for every field, and a form that refills itself; Plus a Notes field, an edit page, and protection against a common attack.}}
 
 Now let’s bring all of this to TaskFlow. Its add a task form gets a model, with rules for every field, messages in the browser and on the server, and a form that refills itself. TaskFlow also gets two new features: an optional notes field for each task, and an edit page, so tasks can finally be changed. And editing brings a security question, which is this chapter’s case study.
 
@@ -33,7 +33,7 @@ The repository changes to match. Add now takes a task input, instead of three se
 
 ### A surprise: the due date wasn’t a date picker
 
-{{picture 19-067-0 | A surprise: the due date wasn’t a date picker. Real output - .NET SDK 10.0.114 - the Due input, before and after [DataType(DataType.Date)] $ # before: DateOnly? Due, with no [DataType] (from curl) <input class='form-control' type='text' id='Due' name='Due' value=''> <input class='form-control' type='text' id='Due' name='Due' value='11/05/2026'> $ # after: [DataType(DataType.Date)] added <input class='form-control' ty…}}
+{{picture 19-067-0 | A surprise: the due date wasn’t a date picker. Real output - .NET SDK 10.0.114 - the Due input, before and after [DataType(DataType.Date)]; $ # before: DateOnly? Due, with no [DataType] (from curl); <input class="form-control" type="text" id="Due" name="Due" value="">; <input class="form-control" type="text" id="Due" name="Due" value="11/05/2026">; # after: [DataType(DataType.Date)] added; <input class="form-control" type="date" id="Due" name="Due" value="">; <input name="__Invariant" type="hidden" value="Due" /> … The picture shows more.}}
 
 Here’s that surprise. My first version of task input had no data type line. I expected `asp-for` to write a date input, with a date picker, for a `DateOnly` property. Here’s what it really wrote, from curl. `type="text"`. A plain text box, not a date picker. And on the edit page, the value was 11 `/0` five `/2026`: month first, in the American style. A visitor in most other countries would read that as the eleventh of May. Chromium showed it in the box exactly like that: 11/05/2026.
 
@@ -53,7 +53,7 @@ And lines 83 to 85: otherwise, add the task, set the message, and redirect, as b
 
 ### Create(...): Chapter 17 and Chapter 19
 
-{{picture 19-070-0 | Create(...): Chapter 17 and Chapter 19. Chapter 17 Chapter 19 Create(string? title, string priority, DateOnly? due) e@ Create(TaskInput input) e if (string.IsNullOrWhiteSpace(title)) .. @ rules on TaskInput; one extra AddModelError e ViewData['Error'] = ...; return View(); @ if (!ModelState.IsValid) return View(input); e the form came back empty @ the form comes back refilled}}
+{{picture 19-070-0 | Create(...): Chapter 17 and Chapter 19. Chapter 17; Create(string? title, string priority, DateOnly? due); if (string.IsNullOrWhiteSpace(title)); ViewData["Error"] = return View(); the form came back empty; Chapter 19; input) rules on one extra AddModelError if return View(input); the form comes back refilled}}
 
 Let’s compare the old and new versions of the POST action, side by side. Chapter 17: three separate parameters, one hand-written check, an error message in `ViewData`, and return View, without a model. So the form came back empty. Chapter 19: one input model. The rules live on the model, plus one rule in the action that really belongs there. One check of model state. And return View, with the input, so everything comes back.
 
@@ -69,7 +69,7 @@ Then each field, with its three tag helpers: label, input, and validation span, 
 
 ### Two kinds of mistake
 
-{{picture 19-072-0 | Two kinds of mistake. TaskFlow Home My tasks About TaskFlow Home My tasks About Add a task Add a task Title + Anew task can't be due in the past. | Please give the task a title. Title Priority Order new cups Medium Priority Due date (optional) Low mm/dd/yyyy Due date (optional) Notes (optional) 01/10/2026 Anew task can't be due in the past. Notes (optional) Ask about the blue ones. © 2026 - TaskFlow - Privacy - Chapt…}}
+{{picture 19-072-0 | Two kinds of mistake. Screenshot. TaskFlow Home My tasks About; Add a task; Title; Please give the task a title. Priority Medium; Due date (optional); mm/dd/yyyy; Notes (optional); Add task Cancel; 2026 - TaskFlow - Privacy - Chapter 19; Empty title: caught in the browser; Real screenshots - Chromium - TaskFlow /tasks/new; TaskFlow Home My tasks About; Add a task; Anew task can't be due in the past. Title; Order new cups; Priority; Low; Due date (optional); 01/10/2026; A new task can't be due in the past. Notes (optional); Ask about the blue ones. … The picture shows more.}}
 
 Here’s the new form in action. On the left: I clicked add task with an empty title. Please give the task a title, instantly, from the browser. No POST was sent. Then I typed a b, and pressed Tab: a title needs 3 to 80 characters. Still no POST. On the right, a different kind of mistake. I typed order new cups, chose Low, a due date of the tenth of January 2026 which is in the past, and a note.
 
@@ -77,7 +77,7 @@ The browser didn’t know the past date rule, because it’s written in the cont
 
 ### Where should a rule live?
 
-{{picture 19-073-0 | Where should a rule live?. Kind of rule Where Example [StringLength(80, about one field an attribute MinimumLength = 3)] about several fields IValidatableObject. Validate no extra shot with chocolate depends on the situation the action: AddModelError new tasks only: not in the past needs data, like 'title already a service, called by the Chapter 24, with a database used' action reusable, about one field your own attr…}}
+{{picture 19-073-0 | Where should a rule live? Kind of rule; about one field; about several fields; depends on the situation; needs data, like 'title already used'; reusable, about one field; Where; an attribute; the action: AddModelError; a service, called by the action; your own attribute; Example; [StringLength(80, MinimumLength = 3)]; no extra shot with chocolate new tasks only: not in the past Chapter 24, with a database; [NoShouting]: practice B}}
 
 You’ve now seen several places to put a rule. Here’s how to choose. A rule about one field goes in an attribute. That’s the most common case, and the only one the browser can also check. A rule about several fields goes in Validate, on the model. A rule that depends on the situation, like new tasks only, goes in the action, with `AddModelError`. A rule that needs data, like checking that a title isn’t already used, belongs in a service that the action calls.
 
@@ -85,13 +85,13 @@ You’ll write rules like that when TaskFlow has a database. And a rule you’ll
 
 ### Good forms are kind to people
 
-{{picture 19-074-0 | Good forms are kind to people. Labels, always Say what's optional Specific messages visible labels connected with 'A title needs 3 to 80 for and id; placeholders are ‘(optional)' in the label characters’, not 'Invalid beats a mystery asterisk. not labels. input’. Keep their typing Show all problems The right input type a summary at the top, and date, email, number: better return View(input): never make people retype.…}}
+{{picture 19-074-0 | Good forms are kind to people. Labels, always; visible labels connected with for and id; placeholders are not labels. Keep their typing; return View(input): never make people retype. Say what's optional; '(optional)' in the label beats a mystery asterisk. Show all problems; a summary at the top, and each message next to its field. Specific messages; title needs 3 to 80 not 'Invalid input'. The right input type; date, email, number: better keyboards and fewer mistakes.}}
 
 Validation is also about kindness. Here are six habits of good forms, which TaskFlow now follows. Always use visible labels, connected to their fields. A placeholder, the grey text inside an empty box, disappears as soon as you type, so it can’t replace a label. Say which fields are optional, in words. TaskFlow’s labels say due date, optional. Write specific messages that say how to fix the problem, not just that there is one. Keep everything the visitor typed, when something is wrong. Show every problem: a summary for the overview, and each message next to its field. And use the right input types, so phones show the right keyboard, and browsers offer date pickers.
 
 ### With JavaScript off: the server does it all
 
-{{picture 19-075-0 | With JavaScript off: the server does it all. e BY et screenshot Chromium, JavaScript off-a tle of two spaces TaskFlow Home Mytasks About Add a task + Please give the task a title. Title Please give the task a title. Priority Medium Due date (optional) mm/dd/yyyy Notes (optional)}}
+{{picture 19-075-0 | With JavaScript off: the server does it all. Screenshot. Chromium, JavaScript off - a title of two spaces; TaskFlow Home About; Add a task; Please give the task a title. Title; Please give the task a title. Priority; Medium Due date (optional); mm/dd/yyyy; Notes (optional)}}
 
 And with JavaScript switched off, I sent a title of just two spaces. The server caught it: required treats spaces as nothing. The summary at the top, the message under the field, and a red border around the title box. Where did the red border come from? When a field has an error, `asp-for` adds a class to it: input validation error. And the message span gets the class field validation error. I added three small rules to `site.css` for those classes: the red border, the message on its own line, and hiding the summary when it’s empty.
 
@@ -99,7 +99,7 @@ The rules are in the code folder. I also checked these pages with axe core, as i
 
 ### The title box, after the browser found a problem
 
-{{picture 19-076-0 | The title box, after the browser found a problem. Attribute Value (real) Who added it class form-control input-validation-error the validation scripts aria-invalid true the validation scripts aria-describedby Title-error the validation scripts asp-for, from maxlength 80 [StringLength] data-val-length-min / 3/80 asp-for, from -max [StringLength]}}
+{{picture 19-076-0 | The title box, after the browser found a problem. Attribute; class; aria-invalid; aria-describedby; maxlength; data-val-length-min -max; Value (real); form-control input-validation-error; true; Title-error; 80; 3/80; Who added it; the validation scripts the validation scripts; the validation scripts asp-for, from [StringLength]; asp-for, from [StringLength]}}
 
 Here’s what the title box looked like inside the browser, after the validation scripts found the two-letter title. These are its real attributes. The class input validation error was added, which my CSS turns into a red border. `aria-invalid`, true: screen readers announce the field as invalid. And `aria-describedby`, `Title-error`, added to connect the field with its error message for screen readers. You learned about both of these attributes in Chapter 14. Here, the scripts add them for you. I checked the server-rendered error page with axe core, which found no problems, but I didn’t test this page with a real screen reader, so do that yourself if accessibility matters for your project, and it should. And from `asp-for`, as before: maxlength, and the length rule for the browser, three and 80.
 
@@ -107,13 +107,13 @@ Here’s what the title box looked like inside the browser, after the validation
 
 ### Guided exercise 1: FormsLab’s order form
 
-{{picture 19-077-0 | Guided exercise 1: FormsLab’s order form. Build the Order model, OrderController and the form, then break it on purpose Test with JavaScript on and off, read the HTML asp-for writes, and post bad data with curl to /bind.}}
+{{picture 19-077-0 | Guided exercise 1: FormsLab’s order form. Build the Order model, OrderController and the form, then break it on purpose; Test with JavaScript on and off, read the HTML asp-for writes, and post bad data with curl to /bind.}}
 
 Guided exercise one: build FormsLab’s order form yourself. Create the project, the Order model with its attributes, the controller, and the view with `asp-for`. Then test it the way you’ve just seen. With JavaScript on: an empty form, and some wrong fields. With JavaScript off: in Chrome’s developer tools, open the command menu with Control, Shift, and P, type JavaScript, and choose disable JavaScript. View the page source, and find the data val attributes, the hidden false for take away, and the `__Invariant` input. Finally, add the bind controller, and send it the three tests with curl.
 
 ### Guided exercise 1: steps and checks
 
-{{picture 19-078-0 | Guided exercise 1: steps and checks. 1. dotnet new mvc -n FormsLab; add dotnet build: O errors Models/Order.cs 2. OrderController: GET and POST /order, and /order/thanks GET /order: 200 3. Views/Order/Create.cshtml with asp-for, and Thanks.cshtml view source: data-val-*, hidden Takeaway=false 4. click Place order on an empty form messages, and no POST in the Network tab 5. Same with JavaScript off one POST; the same …}}
+{{picture 19-078-0 | Guided exercise 1: steps and checks. Step Check; 1. dotnet new mvc -n FormsLab; add Models/Order.cs; 2. OrderController: GET and POST /order, and /order/thanks; 3. Views/Order/Create.cshtml with asp-for, and Thanks.cshtml; 4. click Place order on an empty form; 5. Same with JavaScript off; 6. BindController, then the curl tests; dotnet build: errors; GET /order: 200; view source: data-val-*, hidden Takeaway=false; messages, and no POST in the Network tab; one POST; the same messages; the results you saw in tests 1 to 4}}
 
 Here’s guided exercise one as a list of steps, each with a way to check it, so you always know whether you’re on track. Create the project and the model, and build. The controller, with the GET, the POST, and the thank you page. The two views, then view the source of `/order`. Test with JavaScript on, watching the Network tab: no POST should appear. Then with JavaScript off: one POST, and the same messages. And finally the bind controller, and the curl tests. Compare your results with mine.
 
@@ -121,13 +121,13 @@ Here’s guided exercise one as a list of steps, each with a way to check it, so
 
 ### Guided exercise 2: TaskFlow’s add-task form
 
-{{picture 19-079-0 | Guided exercise 2: TaskFlow’s add-task form. TaskInput, the new Create actions and view, and the past-date rule Test: empty, too short, too long, a past date, JavaScript off, and check the date input's HTML.}}
+{{picture 19-079-0 | Guided exercise 2: TaskFlow’s add-task form. Taskinput, the new Create actions and view, and the past-date rule; Test: empty, too short, too long, a past date, JavaScript off, and check the date input's HTML.}}
 
 Guided exercise two: TaskFlow’s form. Create task input, with its attributes, including data type date. Add Notes to task item. Change the repository’s Add to take a task input. Rewrite both Create actions, and the view. Add the three CSS rules. Then test: an empty title, a title of two letters, and try to paste a title of 81 letters: the browser stops at 80, because `asp-for` wrote maxlength. Then a due date in the past, and everything again with JavaScript off. And look at the due date input’s HTML, before and after adding data type date, so you see the difference yourself.
 
 ### Where every value in TaskFlow comes from
 
-{{picture 19-080-0 | Where every value in TaskFlow comes from. Value Source How we made sure Title, Priority, Due, Notes the posted form TaskInput has only these the task id when editing the route: /tasks/1/edit [FromRoute] show and sort on the list the query string unknown values ignored (Chapter 18) Done only the Done button's not in TaskInput own POST a hidden field + a the anti-forgery token cookie [ValidateAntiForgeryToken]}}
+{{picture 19-080-0 | Where every value in TaskFlow comes from. Value Source; Title, Priority, Due, Notes the posted form; the task id when editing the route: /tasks/1/edit; show and sort on the list the query string; only the Done button's own POST; a hidden field + a cookie; Done; the anti-forgery token; How we made sure; Taskinput has only these; [FromRoute]; unknown values ignored (Chapter 18); not in Taskinput; [ValidateAntiForgeryToken]}}
 
 As you build, keep this table in mind. It lists every value TaskFlow receives from visitors, where it comes from, and what makes sure it can’t come from anywhere else. The four editable fields come only from the posted form, because task input has only those properties. The id when editing comes only from the address, because of from route, which you’ll add in exercise three. The list’s options come from the query string, and unknown values are ignored. Done can only change through the Done button’s own POST.
 

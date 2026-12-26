@@ -9,7 +9,7 @@ lesson: 2
 
 ### Flexible sizes: let things shrink
 
-{{picture 14-019-0 | Flexible sizes: let things shrink. an image or box can shrink, but never grows past its max-width: 100% container %,frandflex sizes that are shares of the space, not fixed numbers rem for text sizes that follow the user's chosen font size width: 9OOpx on a 390px screen means sideways Avoid fixed widths scrolling}}
+{{picture 14-019-0 | Flexible sizes: let things shrink. an image or box can shrink, but never grows past its; max-width: 100% container; %,frandflex sizes that are shares of the space, not fixed numbers; rem sizes that follow the user's chosen font size; width: 900px on a 390px screen means sideways; Avoid fixed widths scrolling}}
 
 Media queries change the layout at breakpoints. But between breakpoints, the content itself must be flexible. Here are the tools, most of which you met in Chapter 13. Max width a hundred percent. An image with this rule can shrink to fit its container, but never grows bigger than its natural size. Sunny Café’s stylesheet already has this rule for images. Percentages, grid’s f r unit, and flex: sizes that are a share of the available space, not a fixed number of pixels. Rem for font sizes.
 
@@ -27,13 +27,13 @@ The CSS resizes it, but these numbers tell the browser the shape, so it can save
 
 ### Which file did the browser choose?
 
-{{picture 14-021-0 | Which file did the browser choose?. Real screenshot - Chromium - each image shows its own file name Our coffee Our coffee coffee-400.jpg coffee-800.jpg Phone, ratio 1: coffee-400.jpg Phone, ratio 2: coffee-800.jpg}}
+{{picture 14-021-0 | Which file did the browser choose? Screenshot. Chromium each image shows its own file name; Our coffee Our coffee; coffee-400.jpg coffee-800.jpg; Phone, ratio 1: coffee-400.jpg Phone, ratio 2: coffee-800.jpg}}
 
 To make the choice visible, I printed each file’s name on the image itself. Then I opened the page on two phone setups, both 390 pixels wide, and asked the browser which file it had loaded, using the image’s current src property. With a device pixel ratio of one, the image is shown about 390 pixels wide, so the browser needs about 390 real dots: it chose coffee-400.jpg. The smallest one that’s big enough. With a ratio of two, the same space has twice as many dots: about 780. So the browser chose coffee-800.jpg. The page and the CSS are identical. The browser did the maths.
 
 ### ...and on the desktop
 
-{{picture 14-022-0 | ...and on the desktop. e e file:///.../ResponsiveImages/index.html Our coffee coffee-1600.jpg}}
+{{picture 14-022-0 | ...and on the desktop. Screenshot. Chromium desktop, 1000px; Our coffee; coffee-1600.jpg}}
 
 And on the desktop viewport, a thousand pixels wide, with a device pixel ratio of 1.64. The image is shown 800 pixels wide, which, times 1.64, needs about 1,300 dots. So the browser chose coffee-1600.jpg. You don’t control the exact choice: the browser may also consider things like a slow connection, or an image it already has in its cache. Your job is to describe the files and the sizes honestly, and the browser picks well. For small icons and logos, you don’t need any of this. It’s for big photos.
 
@@ -41,7 +41,7 @@ And on the desktop viewport, a thousand pixels wide, with a device pixel ratio o
 
 ### Media queries can ask about the person, not just the screen
 
-{{picture 14-023-0 | Media queries can ask about the person, not just the screen. prefers-color-scheme prefers-reduced-motion And more reduce: the person asked light or dark: the person hover (is there a mouse?), chose dark mode in their for less animation, often orientation, print, because movement makes device's settings them feel unwell prefers-contrast}}
+{{picture 14-023-0 | Media queries can ask about the person, not just the screen. prefers-color-scheme prefers-reduced-motion; reduce: the person asked for less animation, often because movement makes them feel unwell; light or dark: the person chose dark mode in their device's settings; And more; hover (is there a mouse?), orientation, print, prefers-contrast}}
 
 So far, every media query asked about the width of the screen. But media queries can also ask about settings that the person chose on their own device. These are called user preference media features. Prefers color scheme. Phones, tablets, and computers all have a dark mode setting. Many people switch it on, because it’s easier on the eyes at night, or because bright screens are painful for them. This feature tells your page which one they chose: light, or dark. Prefers reduced motion.
 
@@ -59,13 +59,13 @@ And the rest of the stylesheet just uses the variables, with var. The body and l
 
 ### Light mode
 
-{{picture 14-026-0 | Light mode. e e file:///.../DarkMode/index.html Sunny Café This page follows the device's light or dark setting See the menu}}
+{{picture 14-026-0 | Light mode. Screenshot. Chromium light setting; Sunny Café; This page follows the device's light or dark setting. See the menu}}
 
 Here’s the page with the device in light mode. I asked the browser for the body’s final colours: a background of RGB 255 248 238, which is the cream, and dark grey text.
 
 ### Dark mode: the same page, the same HTML
 
-{{picture 14-027-0 | Dark mode: the same page, the same HTML. file:///.../DarkMode/index.html Zz Sunny Café This page follows the device's light or dark setting. See the menu}}
+{{picture 14-027-0 | Dark mode: the same page, the same HTML. Screenshot. Chromium dark setting; Sunny Café; <p>This page follows the device's light or dark setting.</p>; See the menu}}
 
 And the identical page, with the browser told that the device is in dark mode. The browser confirmed that prefers color scheme dark was true, and the body’s background became RGB 29 27 38, with light text, and a golden link. Nobody had to click anything: the page simply followed the device. To test this yourself, you don’t need to change your whole computer’s setting. In Chrome’s developer tools, open the menu with three dots, choose More tools, then Rendering. Scroll down to emulate CSS media feature prefers color scheme, and choose dark. The same panel can emulate prefers reduced motion. Close the developer tools, and the page goes back to your real setting.
 
@@ -79,7 +79,7 @@ The button still changes size on hover, so it still responds, but instantly, wit
 
 ### User preferences at a glance
 
-{{picture 14-029-0 | User preferences at a glance. Media query True when... Typical change the device is in dark mode (prefers-color-scheme: dark) dark background, light text remove transitions and (prefers-reduced-motion: the person asked for less reduce) motion animations the main pointer can't hover (hover: none) don't hide things until hover (a finger) the screen is wider than it is (orientation: landscape) tall rarely needed: prefer…}}
+{{picture 14-029-0 | User preferences at a glance. Media query True when... (prefers-color-scheme: dark) the device is in dark mode; (prefers-reduced-motion: reduce); the person asked for less motion; the main pointer can't hover; (hover: none) (a finger); the screen is wider than it is; (orientation: landscape) tall; print the page is being printed; Typical change; dark background, light text; remove transitions and animations; don't hide things until hover; rarely needed: prefer widths; hide the navigation, black text}}
 
 Here’s a summary of the user preference media queries. You’ll use the first two in almost every site. Hover none is useful when something only appears when you hover with a mouse. On a phone, there’s no hover, so that content would be impossible to reach. The safest design never hides important things behind hover in the first place. Orientation exists, but width-based media queries usually handle it for you, because turning a phone sideways makes the viewport wider.
 

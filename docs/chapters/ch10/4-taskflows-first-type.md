@@ -7,7 +7,7 @@ lesson: 4
 
 ### One class per file, grouped in folders
 
-{{picture 10-069-0 | One class per file, grouped in folders. uses gontaing Program.cs Models folder Taskitem.cs namespace TaskFlowModel.Models using TaskFlowModel.Models; public class TaskItem ntains TaskPriority.cs public enum TaskPriority}}
+{{picture 10-069-0 | One class per file, grouped in folders. Models folder; namespace TaskFlowModel.Models; Taskitem.cs public class; Program.cs; using TaskFlowModel.Models; ntains; TaskPriority.cs; public enum TaskPriority}}
 
 So far, every class has lived at the bottom of `Program.cs`. In real projects, each class or enum gets its own file, named after it, and related files are grouped into folders. Let’s see how the pieces fit together, before you see TaskFlow’s first real type. The project has a folder called Models. Model is the usual word for a class that describes the data your application is about. TaskFlow’s model is tasks. Inside are two files: `Taskitem.cs`, holding the TaskItem class, and `TaskPriority.cs`, holding the priority enum.
 
@@ -15,7 +15,7 @@ One type per file makes them easy to find. Each file starts with a namespace lin
 
 ### Try it: a project with a Models folder
 
-{{picture 10-070-0 | Try it: a project with a Models folder. Terminal - real output (# marks a step done in VS Code) $ dotnet new console -n MyCafe The template 'Console App' was created successfully. $ cd MyCafe $ mkdir Models $ # in VS Code: add Models/Product.cs, and edit Program.cs $ find . -path ./obj -prune -o -type f -print I sort ./Models/Product.cs ./MyCafe.csproj ./Program.cs $ dotnet run Scone (2.50)}}
+{{picture 10-070-0 | Try it: a project with a Models folder. Terminal. $ dotnet run; Scone (2.50)}}
 
 Here’s how to set up a project like this yourself. I did these steps for real. Create a console project called MyCafe, go into its folder, and make a folder called Models. Then, in VS Code, right-click the Models folder, choose New File, and call it `Product.cs`. Write a namespace line, `MyCafe.Models`, and a simple Product class with a name, a price, a constructor, and ToString. In `Program.cs`, add using `MyCafe.Models`, and create a product.
 
@@ -63,7 +63,7 @@ The real output. The report was due on the second of November and isn’t done: 
 
 ### Exercise 3: extend Taskitem
 
-{{picture 10-078-0 | Exercise 3: extend Taskitem. @ Reopen Add a Reopen() method that sets IsDone back to false Add int? DaysUntilDue(DateTime today): null if there's @ Days left no due date Add a Notes property that can be empty, but never © Notes longer than 200 characters Use them in Program.cs, and check every rule with a try 4) Test and catch}}
+{{picture 10-078-0 | Exercise 3: extend Taskitem. Add a Reopen() method that sets IsDone back to false; Add int? today): null if there's no due date; Add a Notes property that can be empty, but never longer than 200 characters; Use them in Program.cs, and check every rule with a try and catch}}
 
 Guided exercise three: make TaskFlow’s task a little richer. Start from the TaskFlowModel project in this chapter’s code. Add a Reopen method, which sets IsDone back to false. Someone ticked a task by mistake. Add a method called DaysUntilDue, which takes today’s date and returns how many days are left. Its return type is int with a question mark, so it can return null when there’s no due date. A hint: subtracting two dates gives a TimeSpan, and its Days property is the number of whole days. Add a Notes property.
 
@@ -72,7 +72,7 @@ It can be empty, but refuse anything longer than 200 characters. You’ll need a
 
 ### Exercise 3: extend TaskItem
 
-{{picture 10-079-0 | Exercise 3: extend TaskItem. @ Reopen Add a Reopen() method that sets IsDone back to false Add int? DaysUntilDue(DateTime today): null if there's @ Days left no due date Add a Notes property that can be empty, but never © Notes longer than 200 characters Use them in Program.cs, and check every rule with a try 4) Test and catch}}
+{{picture 10-079-0 | Exercise 3: extend TaskItem. Add a Reopen() method that sets IsDone back to false; Add int? today): null if there's no due date; Add a Notes property that can be empty, but never longer than 200 characters; Use them in Program.cs, and check every rule with a try and catch}}
 
 {{code 10/TaskItemExtended/Models/TaskItem.cs 11-23}}
 
@@ -82,19 +82,19 @@ Here’s one answer, in a project called TaskItemExtended. These are lines 11 to
 
 {{code 10/TaskItemExtended/Models/TaskItem.cs 44-52}}
 
-And lines 44 to 52. Reopen is one line: IsDone becomes false. Because IsDone has a private set, these two methods are still the only way to change it. DaysUntilDue returns an int with a question mark. With no due date, it returns null. Otherwise, it subtracts today’s date from the due date, which gives a TimeSpan, and returns its Days. Using dot Date on both sides ignores the time of day, so a task due tomorrow is always one day away.
+And lines 44 to 52. Reopen is one line: IsDone becomes false. Because IsDone has a private set, these two methods are still the only way to change it. DaysUntilDue returns an int with a question mark. With no due date, it returns null. Otherwise, it subtracts today’s date from the due date, which gives a TimeSpan, and returns its Days. Using `.Date` on both sides ignores the time of day, so a task due tomorrow is always one day away.
 
 ### Exercise 3, running
 
 {{output 10/TaskItemExtended}}
 
-The real output of its `Program.cs`. The report was due two days ago, so minus two. The meeting room is two days away. And the lunch has no due date, which the program shows as none, using `?.` and double question mark. The meeting room is marked done, then reopened. A short note is accepted. A note of 201 characters is refused, and the old note is kept. If your version behaves the same, TaskFlow’s task has just grown three new features, each protected by its class.
+The real output of its `Program.cs`. The report was due two days ago, so minus two. The meeting room is two days away. And the lunch has no due date, which the program shows as none, using `?.` and `??`. The meeting room is marked done, then reopened. A short note is accepted. A note of 201 characters is refused, and the old note is kept. If your version behaves the same, TaskFlow’s task has just grown three new features, each protected by its class.
 
 ## TaskFlow’s first type {: data-t="3812" }
 
 ### Why TaskItem is designed this way
 
-{{picture 10-082-0 | Why TaskItem is designed this way. Id ( get; ) A task's identity must never change Title ( get; private set; ) + Rename A title can change, but never become blank DueDate is DateTime? 'No due date' is a real, valid answer Priority is an enum Only Low, Medium or High can exist IsDone only via MarkDone / Reopen One place to add rules later (e.g. a completed date) IsOverdue(today) takes the date Easy to test with any da…}}
+{{picture 10-082-0 | Why TaskItem is designed this way. Decision Why; Id get; A task's identity must never change; Title get; private set; + Rename A title can change, but never become blank DueDate is DateTime? "No due date" is a real, valid answer; Priority is an enum Only Low, Medium or High can exist; IsDone only via MarkDone Reopen One place to add rules later (e.g. a completed date); takes the date Easy to test with any date, not just the clock}}
 
 Let’s step back and look at why TaskItem is designed the way it is. These are the kind of decisions you’ll make for every class you write. Id only has get: a task’s identity must never change. Later, a database will rely on that. Title has a private set and a Rename method: the title can change, but the class guarantees it never becomes blank. DueDate is nullable, because no due date is a perfectly valid answer, not an error. Priority is an enum, so a misspelled priority can’t exist. IsDone only changes through MarkDone and Reopen.
 
@@ -102,7 +102,7 @@ That gives you one place to add rules later. For example, you might record when 
 
 ### Where TaskItem goes next
 
-{{picture 10-083-0 | Where TaskItem goes next. TaskItem: from a console program to a web application Chapter 17 starts the TaskFlow repository; later chapters store tasks in a database and show them on web pages.}}
+{{picture 10-083-0 | Where TaskItem goes next. from a console program to a web application; Chapter 17 starts the TaskFlow repository; later chapters store tasks in a database and show them on web pages.}}
 
 Here’s where TaskItem is going. In Chapter 17 TaskFlow becomes a real ASP.NET Core project in its own repository, and a class very much like this one moves into its Models folder. Later chapters store tasks in a database, show them on web pages, and let users add, edit, and complete them. The details will grow: a database needs a few extra things, and web pages need validation. But the core ideas you’ve used today stay the same: an id that never changes, a title that can’t be blank, a nullable due date, a priority enum, and methods that protect the rules. Keep your TaskItemExtended project. It’s a good reference.
 

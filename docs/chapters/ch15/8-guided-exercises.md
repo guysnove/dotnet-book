@@ -9,7 +9,7 @@ lesson: 8
 
 ### Guided exercise 1: a live total for Sunny Café
 
-{{picture 15-131-0 | Guided exercise 1: a live total for Sunny Café. Show the order's total, updated with every change Store prices in data- attributes, in cents. Listen for input on the whole form. Format the result as euros.}}
+{{picture 15-131-0 | Guided exercise 1: a live total for Sunny Café. Show the order's total, updated with every change; Store prices in data- attributes, in cents. Listen for input on the whole form. Format the result as euros.}}
 
 Time for the guided exercises. Follow along with me: the finished files are in this chapter’s code folder, in SunnyCafe. Start from your own copy of Sunny Café from Chapter 14. Exercise one: a live total on the order form. Three small changes to the HTML, and one new script file.
 
@@ -17,7 +17,7 @@ Time for the guided exercises. Follow along with me: the finished files are in t
 
 {{code 15/SunnyCafe/order.html 28-43}}
 
-First, the HTML. Each option now carries its price, in a `data-price` attribute. Any attribute whose name starts with data dash is yours to invent: browsers ignore it, and JavaScript can read it. Coffee is 220: the price in cents, so the maths will be exact. The sizes and extras have their prices too: nothing extra for small, 50 cents for large, 30 for oat milk, and 60 for an extra shot. And the labels now show the extras’ prices, so customers aren’t surprised. Two more changes, not shown here: the form gets an id, order form, and just above the buttons, a new, empty paragraph with the id total, the hidden attribute, and `aria-live` equals polite, so screen readers announce each new total. And in the head, a script element, with defer, for `js/order.js`.
+First, the HTML. Each option now carries its price, in a `data-price` attribute. Any attribute whose name starts with data dash is yours to invent: browsers ignore it, and JavaScript can read it. Coffee is 220: the price in cents, so the maths will be exact. The sizes and extras have their prices too: nothing extra for small, 50 cents for large, 30 for oat milk, and 60 for an extra shot. And the labels now show the extras’ prices, so customers aren’t surprised. Two more changes, not shown here: the form gets an id, order form, and just above the buttons, a new, empty paragraph with the id total, the hidden attribute, and `aria-live="polite"`, so screen readers announce each new total. And in the head, a script element, with defer, for `js/order.js`.
 
 ### order.js: calculating the total
 
@@ -39,7 +39,7 @@ Line 43 shows the starting message. And line 44 un-hides the total paragraph, wh
 
 ### Testing the total, for real
 
-{{picture 15-136-0 | Testing the total, for real. Nothing yet (page just opened) choose a drink Coffee €2.20 Coffee, small, extra shot €2.80 Coffee, large, oat milk €3.00 Coffee, large, oat milk, quantity 3 €9.00 Tea, small, quantity 3 €5.40 Coffee, quantity box emptied check the quantity Any order, then Start again choose a drink}}
+{{picture 15-136-0 | Testing the total, for real. What was chosen The page showed; Nothing yet (page just opened) Coffee; Coffee, small, extra shot; Coffee, large, oat milk; Coffee, large, oat milk, quantity 3 Tea, small, quantity 3; Coffee, quantity box emptied; Any order, then Start again; choose a drink €2.20; €2.80; €3.00; €9.00; €5.40; check the quantity; choose a drink}}
 
 Then test it, with real choices. I had the browser open the page, and choose each of these orders, and recorded what the page showed. Just opened: choose a drink. A coffee: two euros 20. Small, with an extra shot: two euros 80. Large with oat milk: three euros. Three of those: nine euros. Three small teas: five euros 40. The quantity box emptied: check the quantity. And after Start again: back to choose a drink. Check every number yourself, with the prices on the form. Testing like this, including the odd cases like an empty box, is exactly how you find bugs. As you’ll see in the case study, the first two versions of this script failed these tests.
 
@@ -47,7 +47,7 @@ Then test it, with real choices. I had the browser open the page, and choose eac
 
 ### Guided exercise 2: TaskFlow’s task list comes alive
 
-{{picture 15-137-0 | Guided exercise 2: TaskFlow’s task list comes alive. Add tasks, tick them off, and keep them after a refresh An array of task objects, a render function that rebuilds the list, events for the form and the checkboxes, and localStorage.}}
+{{picture 15-137-0 | Guided exercise 2: TaskFlow’s task list comes alive. Add tasks, tick them off, and keep them after a refresh; An array of task objects, a render function that rebuilds the list, events for the form and the checkboxes, and localStorage.}}
 
 Exercise two: TaskFlow’s task list. Until now it was a static table. Now it becomes a working list: add a task, tick tasks off, show only open tasks, and keep everything after a refresh. The idea at the centre is simple, and it’s how most modern web applications work. The tasks live in a JavaScript array. A render function rebuilds the visible list from the array. And every change updates the array first, then calls render. The page is always a picture of the data.
 
@@ -93,19 +93,19 @@ Then save, render, reset the form, and put the focus back in the title box, read
 
 ### The task list, as it starts
 
-{{picture 15-146-0 | The task list, as it starts. e e localhost:5090/TaskList/ My tasks New task | | Priority [Medium v] Due [mm/dd/yyyy 6] ©) Show only open tasks 4 open tasks, 2 overdue OC) Write report (High) due 2026-11-02, overdue O Call supplier (High) due 2026-11-05 O Renew licence (Medium) due 2026-11-03, overdue O Plan team lunch (Low) TaskFlow - a browser-only preview, built in Chapter 15}}
+{{picture 15-146-0 | The task list, as it starts. Screenshot. localhost:5090/TaskList/ Chromium; TaskFlow; My tasks Projects Sign out; My tasks; New task; Priority {Medium Due mm/dd/yyyy; Show only open tasks; 4 open tasks, 2 overdue; Write report (High) due 2026-11-02, overdue; Call supplier (High) due 2026-11-05; Renew licence (Medium) due 2026-11-03, overdue; Plan team lunch (Low); TaskFlow - a browser-only preview, built in Chapter 15}}
 
 Here’s the real page, with an empty local storage, so the starting tasks are shown. The summary: 4 open tasks, 2 overdue, because today, when I recorded this, was 2026-11-05, and two of the due dates are earlier.
 
 ### After adding a task, and ticking one off
 
-{{picture 15-147-0 | After adding a task, and ticking one off. e e localhost:5090/TaskList/ My tasks New task | | Priority [Medium v] Due [mm/dd/yyyy 6] ©) Show only open tasks 4 open tasks, 1 overdue Weite-repert High) due 2026-11-02 O Call supplier (High) due 2026-11-05 O Renew licence (Medium) due 2026-11-03, overdue O Plan team lunch (Low) © Order new cups (Low) due 2026-11-20 TaskFlow - a browser-only preview, built in Chapter 15}}
+{{picture 15-147-0 | After adding a task, and ticking one off. Screenshot. localhost:5090/TaskList/ Chromium; TaskFlow; My tasks Projects Sign out; My tasks; New task Priority [Medium Due mm/dd/yyyy; Show only open tasks; 4 open tasks, 1 overdue; due 2026-11-02 Call supplier (High) due 2026-11-05; Renew licence (Medium) due 2026-11-03, overdue; Plan team lunch (Low); Order new cups (Low) due 2026-11-20; TaskFlow - a browser-only preview, built in Chapter 15}}
 
 Then the browser typed a new task, order new cups, chose low, and a due date of the twentieth, and pressed Add task. The summary became 5 open tasks, 2 overdue, the title box was empty again, and the focus was back in it. Then it ticked write report. It’s crossed out, and no longer marked overdue, and the summary says 4 open tasks, 1 overdue.
 
 ### Show only open tasks
 
-{{picture 15-148-0 | Show only open tasks. e e localhost:5090/TaskList/ My tasks New task | | Priority [Medium v] Due [mm/dd/yyyy 6] Show only open tasks 4 open tasks, 1 overdue © Call supplier (High) due 2026-11-05 O Renew licence (Medium) due 2026-11-03, overdue O Plan team lunch (Low) © Order new cups (Low) due 2026-11-20 TaskFlow - a browser-only preview, built in Chapter 15}}
+{{picture 15-148-0 | Show only open tasks. Screenshot. localhost:5090/TaskList/ Chromium; TaskFlow; My tasks Projects Sign out; My tasks; New task; Priority {Medium Due mm/dd/yyyy; Show only open tasks 4 open tasks, 1 overdue Call supplier (High) due 2026-11-05; Renew licence (Medium) due 2026-11-03, overdue; Plan team lunch (Low); Order new cups (Low) due 2026-11-20; TaskFlow - a browser-only preview, built in Chapter 15}}
 
 With show only open tasks ticked, the finished task disappears from the list. 4 tasks remain. Then I reloaded the page. The list still had 5 tasks, and the summary was still 4 open tasks, 1 overdue: everything came back from `localStorage`, where the browser had saved the array as JSON text. I also tested the keyboard: with the focus on the second task’s checkbox, pressing Space ticked it, and the summary became 3 open tasks, 1 overdue.
 
@@ -113,7 +113,7 @@ And a title of only spaces added nothing: the list stayed at 5 tasks. One honest
 
 ### What localStorage really holds
 
-{{picture 15-149-0 | What localStorage really holds. Real output: localStorage.getItem('taskflow-tasks'), after the steps above $ LocalStorage.getItem('taskflow-tasks') // the one line of text, shown here one task per line [ ('id':1,'title': 'Write report' ,'priority':'High', 'due': '2026-11-02', 'done':true), ('id':2,'title': 'Call supplier', 'priority':'High', 'due':'2026-11-05','done':false), ('id':3,'title': 'Renew Licence', 'priorit…}}
+{{picture 15-149-0 | What localStorage really holds. Text in a terminal window. The text of the lesson describes it.}}
 
 And here’s what local storage really held after those steps: one long line of JSON text, the whole array. You can see that write report is done, true, and that the new task, order new cups, has id five. You can see this yourself in the developer tools: in Chrome, the Application panel has a Local storage section, listing each site’s keys and values. You can edit or delete them there too, which is a handy way to reset TaskFlow to its starting tasks while you’re testing.
 
@@ -127,11 +127,11 @@ Its click listener replaces the array with a filtered copy: every task, except t
 
 ### Deleting Call supplier, for real
 
-{{picture 15-151-0 | Deleting Call supplier, for real. Real output: the list's accessibility tree, after deleting a task $ # after clicking Delete on Call supplier - list: - Listitem: - checkbox 'Write report (High)' - text: Write report (High) - button 'Delete Write report': Delete - mark: due 2026-11-02, overdue - Listitem: - checkbox 'Renew licence (Medium)' - text: Renew licence (Medium) - button 'Delete Renew licence': Delete - mark…}}
+{{picture 15-151-0 | Deleting Call supplier, for real. Real output: the list's accessibility tree, after deleting a task; $ # after clicking Delete on Call supplier; - List: - checkbox "Write report (High)"; - text: Write report (High); - button "Delete Write report": Delete; - mark: due 2026-11-02, overdue; - checkbox "Renew Licence (Medium)"; - text: Renew Licence (Medium); - button "Delete Renew Licence": Delete; - mark: due 2026-11-03, overdue}}
 
 The browser clicked the button named delete call supplier. Here’s the list’s real accessibility tree afterwards, shortened: call supplier has gone, and each remaining button has its own name, delete write report, delete renew licence, and so on.
 
-{{picture 15-152-0 | Deleting Call supplier, for real. Real output: the list's accessibility tree, after deleting a task $ # summary, focus, and after a reload 3 open tasks, 2 overdue - focus: #title - after reload: 3 tasks - axe: 0 violations}}
+{{picture 15-152-0 | Deleting Call supplier, for real. Real output: the list's accessibility tree, after deleting a task; $ # summary, focus, and after a reload; 3 open tasks, 2 overdue focus: #title - after reload: 3 tasks axe: 0 violations}}
 
 The summary became 3 open tasks, 2 overdue, the focus moved to the title box, the deletion survived a reload, and axe found no violations.
 
@@ -139,9 +139,9 @@ The summary became 3 open tasks, 2 overdue, the focus moved to the title box, th
 
 ### Guided exercise 3: a friendly contact form
 
-{{picture 15-153-0 | Guided exercise 3: a friendly contact form. Check the form before it's sent, and explain every problem A message next to each field, connected with aria-describedby, aria-invalid on bad fields, and the focus moved to the first problem.}}
+{{picture 15-153-0 | Guided exercise 3: a friendly contact form. Check the form before it's sent, and explain every problem; A message next to each field, connected with aria-describedby, aria-invalid on bad fields, and the focus moved to the first problem.}}
 
-Exercise three: a contact form for Sunny Café, with friendly checks. In Chapter 12, you used the browser’s own validation, with required and type equals email. That works, but you can’t fully control how its messages look, or what they say. Many sites write their own checks in JavaScript instead, and that’s what you’ll do now. The goals: a clear message next to each field, readable by screen readers, and the focus moved to the first problem.
+Exercise three: a contact form for Sunny Café, with friendly checks. In Chapter 12, you used the browser’s own validation, with required and `type="email"`. That works, but you can’t fully control how its messages look, or what they say. Many sites write their own checks in JavaScript instead, and that’s what you’ll do now. The goals: a clear message next to each field, readable by screen readers, and the focus moved to the first problem.
 
 And remember Chapter 12’s rule: this is a convenience for the visitor. The server must still check everything again, because anyone can send anything.
 
@@ -169,15 +169,15 @@ Lines 31 to 44: on submit, prevent the default, check every field, show every me
 
 ### Send, with nothing filled in
 
-{{picture 15-158-0 | Send, with nothing filled in. e e Your name ) ( Please enter your name. Email Please enter an email address, like ana@example.com. Message y 500 characters left Please write at least 10 characters.}}
+{{picture 15-158-0 | Send, with nothing filled in. Screenshot. Chromium after pressing Send message; Your name; Please enter; Email; Please enter an email address, like ana@example.com. Message; 500 characters left Please write at least 10 characters.}}
 
-If everything is fine, lines 45 to 47 show a thank you message, in a paragraph with role equals status, which screen readers announce, and reset the form. In this exercise, the message isn’t really sent anywhere. In Chapter 19, an ASP.NET Core server will receive and check it.
+If everything is fine, lines 45 to 47 show a thank you message, in a paragraph with `role="status"`, which screen readers announce, and reset the form. In this exercise, the message isn’t really sent anywhere. In Chapter 19, an ASP.NET Core server will receive and check it.
 
-The real result, after pressing send message with nothing filled in. Three clear messages, each next to its field, with a red outline. I checked what’s underneath. The focused element was cname: the name box, the first problem, so you can see its orange focus outline. All three fields had `aria-invalid` equals true. And axe, from Chapter 14, found 0 violations, with the messages showing, in light mode, and 0 in dark mode. I gave the messages a colour variable with a lighter red for dark mode, so they stay readable.
+The real result, after pressing send message with nothing filled in. Three clear messages, each next to its field, with a red outline. I checked what’s underneath. The focused element was cname: the name box, the first problem, so you can see its orange focus outline. All three fields had `aria-invalid="true"`. And axe, from Chapter 14, found 0 violations, with the messages showing, in light mode, and 0 in dark mode. I gave the messages a colour variable with a lighter red for dark mode, so they stay readable.
 
 ### Fixing the problems, one by one
 
-{{picture 15-160-0 | Fixing the problems, one by one. e e Your name Ana E | I ana@example J \ Please enter an email address, like ana@example.com. Message Do you have gluten-free cake? U 4 471 characters left 2026 Sunn, OntA 12 Markat Ctroat}}
+{{picture 15-160-0 | Fixing the problems, one by one. A screenshot of the page in the browser. The text of the lesson describes it.}}
 
 Then the browser typed a name, an email without a dot after the at sign, and a question about gluten-free cake. As each field became valid, its message disappeared immediately, thanks to the input listener. The counter said 471 characters left. After pressing send again, only the email message remained, and the focus moved to the email box: cemail. Then the email was corrected, and the form was sent. The status said: Thank you, Ana! We’ll reply soon. The form was cleared, and the counter went back to 500 characters left.
 
@@ -185,7 +185,7 @@ Then the browser typed a name, an email without a dot after the at sign, and a q
 
 ### Guided exercise 4: a dark mode switch
 
-{{picture 15-161-0 | Guided exercise 4: a dark mode switch. Let visitors choose light or dark, and remember it Follow the device's setting at first. A button with aria-pressed. A data-theme attribute on <html>. localStorage for the choice.}}
+{{picture 15-161-0 | Guided exercise 4: a dark mode switch. Let visitors choose light or dark, and remember it; Follow the device's setting at first. A button with aria-pressed. A data-theme attribute on <html>. localStorage for the choice.}}
 
 One more guided exercise, which brings Chapters 13, 14, and 15 together. In Chapter 14, the café followed the device’s dark mode setting automatically. Some visitors want to choose for themselves, just for your site. So: a switch. The plan: at first, follow the device’s setting. A button, with `aria-pressed`, toggles the theme. The theme is stored as a `data-theme` attribute on the html element, which CSS can select. And local storage remembers the choice.
 
@@ -193,7 +193,7 @@ One more guided exercise, which brings Chapters 13, 14, and 15 together. In Chap
 
 {{code 15/ThemeToggle/style.css 1-13}}
 
-The CSS uses custom properties, as in Chapter 13. Lines 1 to 6: the light colours. And lines 8 to 13: the selector colon root, square brackets, data theme equals dark. It only matches when the html element has data theme equals dark, and then it replaces all four colours. The rest of the stylesheet just uses the variables.
+The CSS uses custom properties, as in Chapter 13. Lines 1 to 6: the light colours. And lines 8 to 13: the selector `:root[data-theme="dark"]`. It only matches when the html element has `data-theme="dark"`, and then it replaces all four colours. The rest of the stylesheet just uses the variables.
 
 ### ThemeToggle: script.js
 
@@ -203,6 +203,6 @@ And the script. Line 4 reads any saved choice from `localStorage`. Line 5 asks t
 
 ### Light, then dark, then remembered
 
-{{picture 15-164-0 | Light, then dark, then remembered. Sunny Café Fresh coffee and homemade cake, every day.}}
+{{picture 15-164-0 | Light, then dark, then remembered. Screenshot. localhost:5090/ThemeToggle/ Chromium - after one click; Sunny Café; <p>Fresh coffee and homemade cake, every day.</p>}}
 
 The real results. With the device in light mode, and nothing saved, the page started light, with `aria-pressed` false: cream, with a red heading and button. Then one click, and here’s the page: data theme became dark, `aria-pressed` became true, and local storage held dark. After a reload, the page was still dark, and axe found 0 violations. And with the device itself in dark mode, and nothing saved, the page started dark. Exactly the behaviour we planned: the device’s choice by default, and the visitor’s choice when they make one. To add this to Sunny Café, you’d move the dark colours from the prefers color scheme media query into a data theme rule, and add the button to every page. That’s a challenge in your practice materials.

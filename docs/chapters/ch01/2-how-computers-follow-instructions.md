@@ -13,7 +13,7 @@ Now for one of the most fascinating ideas in computing. How does a machine made 
 
 ### Bits, bytes and bigger
 
-{{picture 01-017-0 | Bits, bytes and bigger. Unit Size Roughly enough for... Bit A single 1 or 0 One yes-or-no answer Byte 8 bits One letter, like 'A' Kilobyte (KB) About 1 thousand bytes A short paragraph of text Megabyte (MB) About 1 million bytes A photo from a phone Gigabyte (GB) About 1 billion bytes An hour of high-quality video Terabyte (TB) About 1 trillion bytes Hundreds of thousands of photos}}
+{{picture 01-017-0 | Bits, bytes and bigger. Unit; Bit; Byte; Kilobyte (KB) Megabyte (MB) Gigabyte (GB); Terabyte (TB); Size; A single 1 or; 8 bits; About 1 thousand bytes; About 1 million bytes; About 1 billion bytes; About trillion bytes; Roughly enough for... One yes-or-no answer; One letter, like "A"; A short paragraph of text; A photo from a phone; An hour of high-quality video; Hundreds of thousands of photos}}
 
 Bits are tiny, so we group them. You will see these units constantly, for example when you buy a phone or download a file. A bit is a single one or zero. Enough for one yes or no answer. A byte is a group of eight bits. One byte is enough to store a single letter, like a capital A. A kilobyte is about a thousand bytes. That’s roughly a short paragraph of text. A megabyte is about a million bytes, roughly the size of a photo taken on a phone.
 
@@ -21,7 +21,7 @@ A gigabyte is about a billion bytes. An hour of high quality video might be arou
 
 ### Even letters are stored as numbers
 
-{{picture 01-018-0 | Even letters are stored as numbers. Letter Number Bits stored in memory 65 01000001 72 01001000 105 01101001}}
+{{picture 01-018-0 | Even letters are stored as numbers. Letter Number Bits stored in memory; A 65 01000001 H 72 01001000 i 105 01101001; Everyone agrees on the same list of codes, so a letter typed on one computer shows correctly on another.}}
 
 But wait. If a computer can only store ones and zeros, how does it store a letter? The answer is that every letter is given a number, and the number is stored in binary. A capital A is number 65 which in bits is 01000001. A capital H is 72. And a lower case i is 105. So the word Hi is really just the numbers 72 and 105 stored as bits. The whole world agrees on the same list of codes. That is why a message typed on a phone in one country appears correctly on a laptop in another.
 
@@ -37,7 +37,7 @@ Line 2 stores the word Hi. Line 3 says: for each letter in that word, do the ste
 
 ### The fetch-decode-execute cycle
 
-{{picture 01-020-0 | The fetch-decode-execute cycle. MEMORY 1. FETCH 2. DECODE holds the instructions get the next instruction work out what it means = | 4. NEXT 3. EXECUTE move to the next ———— do it instruction}}
+{{picture 01-020-0 | The fetch-decode-execute cycle. MEMORY 1. FETCH 2. DECODE; holds the instructions get the next instruction work out what it means; [repeat; 4. NEXT 3. EXECUTE; move to the next instruction; do it; A modern processor repeats this cycle billions of times every second.}}
 
 So how does the processor actually follow a program? It repeats a simple cycle, over and over. It is called the fetch, decode, execute cycle. First, the program’s instructions are sitting in memory, each one stored as a number, one after another, like the lines of a recipe. Step one: fetch. The processor fetches the next instruction from memory. Step two: decode. The processor works out what that instruction means. For example, add two numbers, or compare two values, or store this result. Step three: execute.
 
@@ -45,7 +45,7 @@ The processor carries the instruction out. Step four: it moves on to the next in
 
 ### From human words to machine code
 
-{{picture 01-021-0 | From human words to machine code. Source code Translator Machine code written by a person, e.g. in compiler / runtime numbers the processor C# runs Programmers write in languages humans can read. Tools translate them for the processor.}}
+{{picture 01-021-0 | From human words to machine code. Source code Translator Machine code; written by a person, e.g. in numbers the processor CH compiler runtime; Programmers write in languages humans can read. Tools translate them for the processor.}}
 
 Now, nobody wants to write programs as long lists of ones and zeros. Early programmers did, and it was slow and very easy to make mistakes. So we invented programming languages. A programming language lets a person write instructions using words and symbols that humans can read, like `Console.WriteLine`. Instructions written this way are called source code. C#, which you will learn in this course, is one of these languages. Then a special program called a translator turns the source code into instructions the processor understands.
 
@@ -57,13 +57,13 @@ For C#, this job is done by a compiler together with the .NET runtime. Don’t w
 
 ### The operating system
 
-{{picture 01-022-0 | The operating system. The operating system is the manager of the whole computer. It controls the hardware and lets every other program run.}}
+{{picture 01-022-0 | The operating system. The operating system is the manager of the whole computer. controls the hardware and lets every other program run.}}
 
 We’ve mentioned the operating system a few times. Let’s now look at it properly, because every program you write will depend on it. The operating system is the manager of the whole computer. It is the first big program that starts when you switch the computer on, and it keeps running until you switch it off. Its job is to control the hardware, and to let every other program run safely and fairly.
 
 ### Layers: who talks to whom
 
-{{picture 01-023-0 | Layers: who talks to whom}}
+{{picture 01-023-0 | Layers: who talks to whom. You click, type, tap; Applications browser, music app, your future programs; Operating system Windows, Linux, Android, iOS; Hardware processor, memory, storage, Screen}}
 
 A good way to picture the operating system is as a set of layers, stacked on top of each other. At the top, there is you. You click, type, and tap. You interact with applications, like a browser or a music app. Later, the programs you write will live on this layer too. Applications don’t talk to the hardware directly. Instead, they ask the operating system. For example, a word processor says to the operating system: please save this file. Or a game says: please draw this picture on the screen.
 
@@ -71,7 +71,7 @@ And the operating system talks to the hardware, the processor, memory, storage, 
 
 ### What the operating system does for us
 
-{{picture 01-024-0 | What the operating system does for us. Runs programs Manages memory Manages files Starts and stops apps, and Gives each program its shares the processor own space so they don't Keeps files and folders organised in storage between them overwrite each other Talks to devices Keeps things secure Gives you an interface Keyboard, screen, printer, User accounts, passwords Desktop, windows, icons, Wi-Fi, speakers and permiss…}}
+{{picture 01-024-0 | What the operating system does for us. Runs programs; Starts and stops apps, and shares the processor between them; Talks to devices; Keyboard, screen, printer, Wi-Fi, speakers; Manages memory; Gives each program its own space so they don't overwrite each other; Keeps things secure; User accounts, passwords and permissions; Manages files; Keeps files and folders organised in storage; Gives you an interface; Desktop, windows, icons, and the terminal}}
 
 Here are the main jobs an operating system does for us. It runs programs. It starts and stops applications, and it shares the processor between them. When you have music playing while you browse the web, the operating system is switching the processor between those programs so quickly that they seem to run at the same time. It manages memory, giving each program its own space so programs don’t accidentally overwrite each other’s information. It manages files, keeping everything in storage organised into files and folders. We will look at those next.
 
@@ -79,7 +79,7 @@ It talks to devices, like the keyboard, the screen, the printer, the speakers, a
 
 ### Operating systems you may already know
 
-{{picture 01-025-0 | Operating systems you may already know. Operating system Made by Where you find it Windows Microsoft Most desktop and laptop PCs macOS Apple Mac computers Free and open-source Most web servers, and many developers’ Linux community laptops Android Google (based on Most smartphones in the world Linux) ios Apple iPhones Good news: .NET, the platform we'll use, runs on Windows, macOS and Linux.}}
+{{picture 01-025-0 | Operating systems you may already know. Operating system Made by Where you find it; Windows Microsoft Most desktop and laptop PCs; macOS Apple Mac computers; Free and open-source Most web servers, and many developers' community laptops; Android (based on Most smartphones in the world Linux); iOS Apple iPhones; Good news: .NET, the platform we'll use, runs on Windows, macOS and Linux.}}
 
 You have almost certainly used at least one of these operating systems. Windows, made by Microsoft, runs on most desktop and laptop PCs. mac OS, made by Apple, runs on Mac computers. Linux is free and open source, built by a worldwide community. You might not have seen it on a laptop, but it runs most of the web servers on the internet. So when you visit a website, there’s a good chance a Linux computer is answering you.
 
@@ -89,7 +89,7 @@ Android, from Google, runs on most of the world’s smartphones. Fun fact: it is
 
 ### What happens when you open an app?
 
-{{picture 01-026-0 | What happens when you open an app?. 1. You 2. Operating system 3. Storage double-click the app's icon finds the program in the app's files are read storage 6. Screen 5. Processor 4. Memory the app's window appears fetch, decode, execute instructions are copied in}}
+{{picture 01-026-0 | What happens when you open an app? 1. You 2. Operating system 3. Storage; finds the program in; double-click the app's icon storage; the app's files are read; 6. Screen 5. Processor; the app's window appears fetch, decode, execute instructions are copied in; Software tells the hardware what to do; the operating system is the go-between.}}
 
 Let’s put all of this together and watch software and hardware working as a team. What actually happens when you open an app, say, a music player? One. You double-click the app’s icon. The mouse is an input device, and the operating system notices the click. Two. The operating system looks up where that program is kept in storage. Three. It reads the program’s files from storage. Remember, storage is the slower filing cabinet, which is why big apps sometimes take a few seconds to open. Four.
 
@@ -97,7 +97,7 @@ It copies the program’s instructions into memory, onto the fast desk, so the p
 
 ### What happens when you press a key?
 
-{{picture 01-027-0 | What happens when you press a key?. Operating Screen Keyboard system Application sends a signal: key passes it to the adds 'H' to the shows the letter H ‘4H active app document in memory}}
+{{picture 01-027-0 | What happens when you press a key? Operating system; sends a signal: key passes it to the adds 'H' to the active app document in memory; Keyboard; Application Screen; shows the letter H}}
 
 Here’s an even smaller example. You’re typing a document and you press the letter H. What happens? The keyboard sends an electrical signal that means: the H key was pressed. The operating system receives that signal, and passes it to whichever application is active, the one whose window you are typing in. The application adds the letter H to the document. And remember what H really is: the number 72, stored as bits in memory.
 
@@ -105,7 +105,7 @@ Then the screen is updated to show the letter. All of this happens in a tiny fra
 
 ### Try it: see what your computer is running
 
-{{picture 01-028-0 | Try it: see what your computer is running. On Open What you'll see Apps, and how much CPU and memory Windows Ctrl + Shift + Esc > Task Manager each uses macOS Spotlight (Cmd + Space) > Activity The same: CPU and memory for every Monitor process System Monitor (or the 'top' Linux Running processes and resource use command) A running program is called a process. Open a few apps and watch memory use go up.}}
+{{picture 01-028-0 | Try it: see what your computer is running. On Open What you'll see; Apps, and how much CPU and memory; Windows Ctrl + Shift + Esc > Task Manager each uses Spotlight (Cmd + Space) > Activity The same: CPU and memory for every macOS Monitor process Linux the "top Running processes and resource use; command); program is called a process. Open a few apps and watch memory use go up.}}
 
 You can see all of this happening on your own computer. Every operating system has a tool that shows the programs currently running, and how much processor time and memory each one is using. On Windows, press Control, Shift, and Escape together to open Task Manager. On a Mac, press Command and Space to open Spotlight, type Activity Monitor, and press return. On Linux, open the System Monitor app, or type the command top in the terminal.
 

@@ -9,7 +9,7 @@ lesson: 1
 
 ### Where we’re heading: a till that remembers every order
 
-{{picture 09-002-0 | Where we’re heading: a till that remembers every order. Terminal - real output (answers typed after each prompt) $ dotnet run Customer 1 (type 'done' to finish the order, 'close' to end the day) item: coffee how many coffee? 2 item: cake how many cake? 1 item: done 2 x coffee 4.40 1 x cake 3675) Total: 3). als) === End of day === Order 1: 8.15 Order 2: 5.40 2 orders, takings 13.55, average 6.78, biggest 8.15}}
+{{picture 09-002-0 | Where we’re heading: a till that remembers every order. Terminal real output (answers typed after each prompt); $ dotnet run; Customer 1 (type 'done' to finish the order, 'close' to end the day); item: coffee; how many coffee? 2; item: cake; how many cake? 1; item: done; 2 x coffee 4.40; 1 x cake; Total: === End of day ===; Order 1: 8.15; Order 2: 5.40; 2 orders, takings 13.55, average 6.78, biggest 8.15}}
 
 Here’s where we’re heading: this chapter’s case study, the next version of Sunny Café’s till. Look at what’s new. The barista types the names of items, like coffee and cake, and the till looks up their prices on a menu. One customer can order any number of different items. And each order prints its own small receipt. And at the end of the day, the till lists every single order, not just the totals. That’s the promise from Chapter 8: the till now remembers. Inside, it uses a dictionary for the menu, lists for the orders, and several small methods, each with one job. By the end of the chapter, you’ll understand every line of it.
 
@@ -17,7 +17,7 @@ Here’s where we’re heading: this chapter’s case study, the next version of
 
 ### Why methods? The copying problem
 
-{{picture 09-003-0 | Why methods? The copying problem. Copy and paste A method the same lines in many places write it once, give ita name The ask-until-valid loop, copied for every question e int coffees = Readint('Coffees? ', 0, 20); e Fix a bug? Fix it in every copy e Fix a bug once: every use is fixed e Miss one copy? The bug stays e The name says what it does e Long programs, hard to read e@ Short programs that read like a story}}
+{{picture 09-003-0 | Why methods? The copying problem. Copy and paste the same lines in many places; The ask-until-valid loop, copied for every question; Fix a bug? Fix it in every copy; Miss one copy? The bug stays; Long programs, hard to read; A method; write it once, give ita name; int coffees = Readint("Coffees? 0, 20); Fix a bug once: every use is fixed The name says what it does; Short programs that read like a story}}
 
 Why do we need methods? In Chapter 8, the day till asked for coffees and cakes with two almost identical validation loops. If the café added tea and juice, that would be four copies. That’s the copying problem. With copy and paste, every fix must be made in every copy. Miss one, and the bug stays there. And the program gets long and repetitive, which makes it hard to read and easy to break. A method solves this.
 
@@ -25,7 +25,7 @@ You write the code once, give it a name, like ReadInt, and then use it wherever 
 
 ### Methods you’ve already been using
 
-{{picture 09-004-0 | Methods you’ve already been using. You wrote class Method What it does Console.WriteLine('Hi') Console WriteLine Prints a line int.Parse('42') int Parse Turns text into a number Math.Round(2.345m, 2) Math Round Rounds a number name.ToUpper() string ToUpper Returns a capitalised copy DateTime.IsLeapYear(2024) DateTime IsLeapYear Answers true or false}}
+{{picture 09-004-0 | Methods you’ve already been using. You wrote; Console.WriteLine("Hi"); int.Parse("42"); Math.Round(2.345m, 2); name.ToUpper(); class; Console; int; Math; string; DateTime; Method; WriteLine; Parse; Round; ToUpper; IsLeapYear; What it does; Prints a line; Turns text into a number; Rounds a number; Returns a capitalised copy; Answers true or false}}
 
 You’ve actually been using methods since Chapter 5. Every one of these is a method that somebody at Microsoft wrote, so that you could use it with one line. `Console.WriteLine`: the class Console, the method WriteLine. It takes a string, and prints it. `int.Parse` takes text, and returns a number. `Math.Round` takes a number and a count of decimal places, and returns the rounded number. ToUpper is a little different: it’s called on a particular string, `name.ToUpper`.
 
@@ -41,13 +41,13 @@ And the same method is called three times, on lines 2, 4, and 6, between other s
 
 ### FirstMethod, running
 
-{{picture 09-006-0 | FirstMethod, running. Terminal - real output $ dotnet run Order 1: 2 coffees Onder 2: 1 cake}}
+{{picture 09-006-0 | FirstMethod, running. Text in a terminal window. The text of the lesson describes it.}}
 
 The real output: the banner, order one, the banner again, order two, and the banner a third time. Now imagine the café changes its name. With the banner copied three times, you’d change three places. With a method, you change one line inside it. That’s the benefit, even in a program this small. And you’ve already been calling methods since Chapter 5: `Console.WriteLine` is a method someone else wrote, and `int.Parse` is another. Now you can write your own.
 
 ### Reading a method header
 
-{{picture 09-007-0 | Reading a method header. Part Meaning Example static static It can only use its own parameters and variables return type What kind of value it gives back; void means void, int, decimal nothing What it does, in PascalCase, usually starting with hame PrintBanner, ReadInt a verb ( parameters ) The inputs it needs, each with a type and a name (string name, int min) The statements that run when it's called ( ) ( body )}}
+{{picture 09-007-0 | Reading a method header. Part; static; return type; name; parameters; body; Meaning; It can only use its own parameters and variables; What kind of value it gives back; void means nothing; What it does, in PascalCase, usually starting with a verb; The inputs it needs, each with a type and a name; The statements that run when it's called; Example; static; void, int, decimal; PrintBanner, ReadInt; (string name, int min)}}
 
 Every method header has the same parts. Let’s name them. Static. For a method like these, written at the bottom of a program, static means: this method can only use its own parameters and its own variables, not the variables of the code around it. That keeps each method independent, which is good practice, and you’ll see the real error message for breaking this rule later. In Chapter 10, static also appears inside classes, with a related meaning.
 
@@ -63,7 +63,7 @@ A method becomes much more useful when you can give it information. Here’s a p
 
 So name is the parameter, and Ana is the argument. Each call fills the box with a different value. A method can have several parameters, separated by commas. PrintLine takes a char and an int, and prints that character that many times. When you call it, the arguments go in the same order: the star, then 20.
 
-{{picture 09-009-0 | Parameters: giving a method what it needs. Terminal - real output $ dotnet run Welcome to Sunny Cafe, Ana! Welcome to Sunny Cafe, Ben! KKKKKKKKKKKKKKEKKKEKE}}
+{{picture 09-009-0 | Parameters: giving a method what it needs. Terminal real output; $ dotnet run; Welcome to Sunny Café, Ana! Welcome to Sunny Café, Ben!}}
 
 The real output: two different welcomes from one method, a line of 20 stars, and a line of ten dashes. One method, many uses, because the parameters change what it does.
 
@@ -141,7 +141,7 @@ Practice tracing returns. For each of these four years, which return line runs, 
 
 ### What happens during a method call
 
-{{picture 09-018-0 | What happens during a method call. 1. The call argumen 2. The method run$sue do 3. Back with the answer decimal coffee = LineTotal(3, quantity = 3, price = 2.20 > return 6.60 coffee = 6.60, carry on 2.20m);}}
+{{picture 09-018-0 | What happens during a method call. A picture. The text of the lesson describes it.}}
 
 Let’s slow down a single method call, to see exactly what happens. One: the program reaches the call, LineTotal, three, 2.20. It pauses the current line. Two: it jumps into the method. The arguments are copied into the parameters, in order: quantity becomes three, and price becomes 2.20. The body runs, and reaches return, with 6.60. Three: the program jumps back to exactly where it left off. The call is replaced by the returned value, 6.60 which goes into coffee.
 

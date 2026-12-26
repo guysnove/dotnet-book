@@ -9,13 +9,13 @@ lesson: 1
 
 ### Where we’re heading: a till built from objects
 
-{{picture 10-002-0 | Where we’re heading: a till built from objects. Terminal - real output $ dotnet run Not on the menu: muffin Order 1 3 x Coffee 6.60 1 x Cake SoS Total: 10.35 Refused: Quantity must be from 1 to 20. (Parameter '‘quantity')}}
+{{picture 10-002-0 | Where we’re heading: a till built from objects. Terminal. $ dotnet run; Not on the menu: muffin; Order 1; 3 x Coffee 6.60; 1 x Cake 3.75; Total: 10.35; Refused: Quantity must be from 1 to 20. (Parameter 'quantity')}}
 
 Here’s where we’re heading: this chapter’s case study, Sunny Café’s till rebuilt from objects. On the outside, it looks similar to Chapter 9. Inside, it’s organised completely differently. There’s a Menu object that knows the items, and refuses a muffin. An Order object that collects lines, merges the two separate coffee requests into one line of three coffees, adds up its own total, and prints its own receipt. And when someone tries to add zero teas, the order itself refuses. No other part of the program can put an order into a broken state. That’s the big idea of this chapter. Instead of data in one place, and the code that works on it scattered everywhere else, each object keeps its data and its rules together. That’s exactly how TaskFlow will be built, from Chapter 17 onwards.
 
 ### Why create your own types?
 
-{{picture 10-003-0 | Why create your own types?. Loose values and tuples A class what we've done so far data and rules together e (string Item, int Quantity) — no rules e@ An Order with lines, Number and Total e Anyone can set a quantity of -5 e Add refuses a quantity below 1 e Totals calculated in many places e Total is calculated in exactly one place e Easy to mix up which value is which e Names say what everything means}}
+{{picture 10-003-0 | Why create your own types? Loose values and tuples; what we've done so far; (string Item, int Quantity) — no rules Anyone can set a quantity of -5 Totals calculated in many places; Easy to mix up which value is which; A class; data and rules together; An Order with lines, Number and Total; Add refuses a quantity below 1; Total is calculated in exactly one place; Names say what everything means}}
 
 Why create your own types at all? Tuples worked in Chapter 9, didn’t they? Tuples are fine for small groups of values. But they have no rules. Nothing stops a quantity of minus five. The total gets calculated wherever someone needs it, perhaps slightly differently each time. And in a big program, it becomes hard to remember which value means what. A class bundles data and rules together. An Order has lines, a number, and a total.
 
@@ -23,7 +23,7 @@ Its Add method refuses bad quantities. Its Total is calculated in exactly one pl
 
 ### A class is a blueprint, an object is a thing built from it
 
-{{picture 10-004-0 | A class is a blueprint, an object is a thing built from it. class MenuItem the blueprint: Name and Price new, hew new coffee cake tea Name = 'Coffee', Price = 2.20 Name = 'Cake', Price = 3.75 Name = 'Tea', Price = 1.80}}
+{{picture 10-004-0 | A class is a blueprint, an object is a thing built from it. class MenuItem the blueprint: Name and Price; coffee cake tea Name = "Coffee", Price = 2.20 Name = "Cake", Price = 3.75 Name = "Tea", Price = 1.80}}
 
 Two words are at the heart of this chapter: class and object. Let’s get them clear. A class is a blueprint. It describes what every menu item will have: a name and a price. Like a cookie cutter, or an architect’s plan for a house. A class on its own holds no real data. An object is a real thing built from that blueprint, with its own values. You create one with the word new. Coffee is one object: name Coffee, price 2.20. Cake is another object from the same class, with different values.
 
@@ -47,13 +47,13 @@ The real output: coffee costs 2.20 cake costs 3.75. Two objects, each keeping it
 
 ### The words of object-oriented programming
 
-{{picture 10-007-0 | The words of object-oriented programming. Word Meaning Example class A blueprint for a type of object class MenuItem (... ) Object / instance A thing created from a class, with its own values new MenuItem() Field A variable that belongs to an object public decimal Price; Property A field with built-in get and set (coming next) Price ( get; set; ) Method Something an object can do cake.PriceWithVat() Member Any field,…}}
+{{picture 10-007-0 | The words of object-oriented programming. Word Meaning; class A blueprint for a type of object; Object/instance A thing created from a class, with its own values; Field A variable that belongs to an object Property A field with built-in get and set (coming next) Method Something an object can do; Member Any field, property or method of aclass; Example; class MenuItem; new MenuItem(); public decimal Price; Price get; set; cake.PriceWithVat()}}
 
 Here are the words of object-oriented programming, which you’ll hear constantly from now on. A class: a blueprint. An object, also called an instance: a thing created from a class with new, with its own values. A field: a variable that belongs to an object. A property: the C# way to expose an object’s data, which you’ll meet next. A method: something an object can do, like calculate its price with tax. And a member: any of these. Fields, properties, and methods are all members of a class.
 
 ### Finding classes: nouns and verbs
 
-{{picture 10-008-0 | Finding classes: nouns and verbs. Describe it 'A customer orders coffee and cake. The order has lines. The till prints a receipt.' Nouns > classes customer, order, line, menu item, receipt Describing words > properties a name, a price, a quantity, a total Verbs > methods add an item, calculate the total, print the receipt Rules > checks 'a quantity must be from 1 to 20' goes inside the class}}
+{{picture 10-008-0 | Finding classes: nouns and verbs. "A customer orders coffee and cake. The order has lines. The till prints; Describe it a receipt. Nouns customer, order, line, menu item, receipt; Describing words >; properties a price, a quantity, a total; Verbs methods add an item, calculate the total, print the receipt; Rules > "a quantity must be from 1 to 20" goes inside the class}}
 
 Before writing more code, a question every beginner asks: how do I know which classes to create? Here’s a simple, reliable trick that professionals use too. Describe what happens in plain sentences, as if you were explaining it to a friend. A customer orders coffee and cake. The order has lines. The till prints a receipt. The nouns, the things, are candidates for classes: customer, order, line, `MenuItem`, receipt. Not every noun becomes a class.
 
@@ -63,7 +63,7 @@ You’ll see this exact design in the case study, and it’s how you’ll design
 
 ### You’ve been using classes all along
 
-{{picture 10-009-0 | You’ve been using classes all along. List<string>, Dictionary<string, decimal> classes from .NET (generic: you choose the item type) string A class whose objects can never be changed int, decimal, bool, DateTime Structs: value types Console, Math Static classes: only static members FormatException, ArgumentException classes that inherit from Exception}}
+{{picture 10-009-0 | You’ve been using classes all along. Type you've used What it really is; classes from .NET (generic: you choose the item type); decimal>; string A class whose objects can never be changed int, decimal, bool, DateTime Structs: value types; Console, Math Static classes: only static members; FormatException, ArgumentException classes that inherit from Exception}}
 
 Before we go on, here’s something that might surprise you. You’ve been using classes since Chapter 5. They were written by the .NET team, with exactly the tools you’re about to learn. List and Dictionary are classes. The type in angle brackets makes them generic: the same class works for any item type you choose. That’s why new List of string creates an object. String is a class too, but a special one: once a string object is created, it can never be changed. ToUpper gives you a new string. Int, decimal, bool, and DateTime are structs, which are value types.
 
@@ -91,7 +91,7 @@ The real output. Tea at 1.80. A new price of 1.95 is accepted. Minus one is refu
 
 ### Kinds of property you’ll see
 
-{{picture 10-013-0 | Kinds of property you’ll see. You write Means Typical use ( get; set; ) Anyone can read and change it Simple data ( get; private set; ) Anyone can read; only the class Balance, IsDone can change it Set only in the constructor, then ( get; ) Id, Name never changes Set only when the object is ( get; init; ) created Settings, records => expression Total, LineCount Calculated every time it's read}}
+{{picture 10-013-0 | Kinds of property you’ll see. You write Means; get; set; Anyone can read and change it; Anyone can read; only the class; t; privat can change it; Set only in the constructor, then; never changes; Set only when the object is; created; > expression Calculated every time it's read; Typical use; Simple data; Balance, IsDone; Id, Name; Settings, records; Total, LineCount}}
 
 Here are the kinds of property you’ll see in real code. Get and set: anyone can read and change it. Good for simple data with no rules. Get and private set: anyone can read it, but only the class itself can change it. A bank balance should look like this: you can see it, but you can only change it through deposits and withdrawals. Get alone: it can only be set in the constructor, and never changes afterwards. Perfect for an id, which must never change. Get and init: it can be set only while the object is being created, for example in an object initializer.
 
@@ -109,7 +109,7 @@ Forgetting it is a build error, not a crash later. Line 2 sets the shop name and
 
 ### What init and required refuse
 
-{{picture 10-015-0 | What init and required refuse. Real compiler output - # shows the code built (long lines wrapped) $ # s.Tables = 20; after the object was created Program.cs(2,1): error CS8852: Init-only property or indexer 'Settings.Tables' can only be assigned in an object initializer, or on 'this' or 'base' in an instance constructor or an ‘init' accessor. $ # new Settings ( Tables = 20 ) without ShopName Program.cs(1,18): error C…}}
+{{picture 10-015-0 | What init and required refuse. Real compiler output - # shows the code built (long lines wrapped); $ s.Tables = 20; after the object was created; Program.cs(2,1): error CS8852: Init-only property or indexer 'Settings.Tables' can only be; assigned in an object initializer, or on 'this' or 'base' in an instance constructor or an; 'init' accessor. # new Settings { Tables = 20 without ShopName; Program.cs(1,18): error CS9035: Required member 'Settings.ShopName' must be set in the object; initializer or attribute constructor.}}
 
 And here’s what the compiler says when you break those rules. I built both for real. First, changing Tables after the object was created. Error CS8852: an init-only property can only be assigned in an object initializer, or in a constructor. Second, creating Settings without the required shop name. CS9035: required member ShopName must be set in the object initializer. In both cases, the mistake is caught before the program ever runs. That’s the goal of good class design: make wrong code impossible to build.
 
@@ -117,7 +117,7 @@ And here’s what the compiler says when you break those rules. I built both for
 
 ### Constructor or object initializer?
 
-{{picture 10-016-0 | Constructor or object initializer?. Constructor Object initializer new MenuItem('Coffee', 2.20m) new MenuItem ( Name = 'Coffee' ) @ The values it needs are impossible to forget e Set only what you need, by name e It can check values together e Easy to read with many properties e The order of arguments matters e Use required to insist on a value e Best for what an object must have e Best for optional settings}}
+{{picture 10-016-0 | Constructor or object initializer? Constructor; new MenuItem("Coffee", 2.20m); The values it needs are impossible to forget; It can check values together; The order of arguments matters; Best for what an object must have; Object initializer; new MenuItem Name = "Coffee"; Set only what you need, by name Easy to read with many properties Use required to insist on a value; Best for optional settings}}
 
 You’ve now seen two ways to give an object its values: a constructor, and an object initializer. When should you use which? A constructor makes the needed values impossible to forget, because the code won’t build without them. It can check values together, for example that an end date is after a start date. The downside is that you must remember the order of the arguments. Use a constructor for the things an object must have to make sense. An object initializer sets properties by name, so it’s very readable when there are many of them, and you only set the ones you need. With required, it can insist on values too. Use it for optional settings.
 

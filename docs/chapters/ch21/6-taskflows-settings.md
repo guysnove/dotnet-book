@@ -19,7 +19,7 @@ Now TaskFlow gets settings of its own, in a new folder called Settings. Line 9: 
 
 ### Using the settings: the layout and the view component
 
-{{picture 21-110-0 | Using the settings: the layout and the view component. TaskFlow/Views/Shared/_Layout.cshtml @inject Microsoft.Extensions.Options.I0ptions<TaskFlowOptions> Options <title>@ViewData['Title'] - @O0ptions.Value.SiteName</title> <a class='navbar-brand' asp-area='' asp-controller='Home' asp-action='Index'>@0ptions.Va..}}
+{{picture 21-110-0 | Using the settings: the layout and the view component. Text in a terminal window. The text of the lesson describes it.}}
 
 The layout uses the site name. Line 1: `@inject`, I Options of TaskFlow Options, called Options. Then the browser tab’s title, and the brand in the menu, both use `Options.Value.SiteName`. The text TaskFlow is no longer hard-coded in the layout. And the overdue summary view component now asks for the options too, in its constructor, and also counts the unfinished tasks due between today and today plus due soon days. Its view adds one more short line to the menu.
 
@@ -41,19 +41,19 @@ And its view. Line 1: the model is now the record, so the overdue count is `Mode
 
 ### TaskFlow, Development
 
-{{picture 21-114-0 | TaskFlow, Development. ° e overdue task - 1 due in the next 2 days TaskFlow (dev) Home My tasks About My tasks 4 of 4 tasks still to do. Show: all - still todo | Sort by: due date « priority - title Task Priority Due Write report Thu 5 Nov @XExrap Call supplier Sun 8 Nov Renew licence Thu 12 Nov Plan team lunch © 2026 - TaskFlow - Privacy - Chapter 21}}
+{{picture 21-114-0 | TaskFlow, Development. Screenshot. Chromium - TaskFlow /tasks (Development); TaskFlow (dev) Home My tasks About task 1 due in the next 2 days; My tasks; 4 of 4 tasks still to do. Show: all Sort by: due date - priority - title; Task Priority Due Write report High Thu 5 Nov; Call supplier High Sun 8 Nov; Renew licence Thu 12 Nov Done; Plan team lunch; 2026 - TaskFlow - Privacy - Chapter 21}}
 
 Here’s TaskFlow in Development. Top left: TaskFlow, dev, from the Development file. The browser tab’s title was My tasks, dash, TaskFlow (dev). And at the top right: one overdue task, then, 1 due in the next 2 days: call supplier, due tomorrow. When the same app ran in Production, the title of the same page was My tasks, dash, TaskFlow, without dev. Same code, different settings, chosen by the environment.
 
 ### After adding a task and marking one done
 
-{{picture 21-115-0 | After adding a task and marking one done. ° e Rea screenhot- chromium Tasklow asks, ater wo actions No overdue tasks - 1 due in the next 2 days TaskFlow (dev) Home My tasks About My tasks 4 of 5 tasks still to do. Show: all - still todo | Sort by: due date « priority - title Task Priority Due Call supplier Sun 8 Nov Renew licence Thu 12 Nov Plan team lunch Book dentist scscepet © 2026 - TaskFlow - Privacy - Chapter 2…}}
+{{picture 21-115-0 | After adding a task and marking one done. Screenshot. Chromium TaskFlow /tasks, after two actions; TaskFlow (dev) Home My tasks About No overdue tasks 1due in the next 2 days; My tasks 4 of 5 tasks still to do. Show: all Sort by: due date - priority - title; Task Priority Due Call supplier High Sun 8 Nov Done; Renew licence Thu 12 Nov Done; Plan team lunch Low Done; Book dentist Done; High; 2026 - TaskFlow - Privacy - Chapter 21}}
 
 And after Chromium added book dentist, and marked write report done: the menu now says no overdue tasks, in green, and still, one due in the next two days. Write report sits at the bottom, crossed out, with its Done badge. Every piece of this page now gets its data, its clock, and its settings through dependency injection, and the visitor can’t tell. That’s how architecture changes should feel from the outside: invisible.
 
 ### TaskFlow with bad settings
 
-{{picture 21-116-0 | TaskFlow with bad settings. Real output - .NET SDK 10.0.114 - TaskFlow, two runs with a wrong environment variable $ TaskFlow__DueSoonDays=99 dotnet run OptionsValidationException: DataAnnotation validation failed for 'TaskFlowOptions' members: 'DueSoonDays' with the error: 'The field DueSoonDays must be between 0 and 30.'. $ TaskFlow__SiteName='' dotnet run OptionsValidationException: DataAnnotation validation faile…}}
+{{picture 21-116-0 | TaskFlow with bad settings. Real output - .NET SDK 10.0.114 - TaskFlow, two runs with a wrong environment variable; $ TaskFlow__DueSoonDays=99 dotnet run; OptionsValidationException: DataAnnotation validation failed for members: 'DueSoonDays' with the; error: 'The field DueSoonDays must be between and 30.'. $ TaskFlow__SiteName="""dotnet run; OptionsValidationException: validation failed for 'TaskFlowOptions' members: with the; error: 'The SiteName field is required.'.}}
 
 And the validation works for TaskFlow too. With `DueSoonDays` set to 99: hosting failed to start, the field `DueSoonDays` must be between zero and 30. With an empty site name: the `SiteName` field is required. In both cases, the app never started listening. Imagine a hosting service where someone typed the setting wrong: the deployment fails immediately, with a message that says exactly what to fix.
 
@@ -61,7 +61,7 @@ And the validation works for TaskFlow too. With `DueSoonDays` set to 99: hosting
 
 ### Guided exercise 3: TaskFlow’s settings
 
-{{picture 21-117-0 | Guided exercise 3: TaskFlow’s settings. TaskFlowOptions, the TaskFlow section, ValidateOnStart, and the site name in the layout Test: Development vs Production names, TaskFlow__DueSoonDays=5 (more 'due soon’), and =99 (refuses to start).}}
+{{picture 21-117-0 | Guided exercise 3: TaskFlow’s settings. TaskFlowOptions, the TaskFlow section, ValidateOnStart, and the site name in the layout; Test: Development vs Production names, TaskFlow__DueSoonDays=5 (more 'due and =99 (refuses to Start).}}
 
 Guided exercise three. Add the TaskFlow Options class, the TaskFlow sections in both settings files, and the registration with `ValidateOnStart`. Use the site name in the layout with `@inject`, and give the overdue summary the due soon count. Then test, using environment variables. With `DueSoon` days set to five, the menu should count two tasks as due soon: call supplier and renew licence. With 99 the app should refuse to start, with the message you just saw.
 
@@ -69,12 +69,12 @@ And run it once in Production, with dotnet run, `--no` launch profile, and the v
 
 ### Recap: configuration and options
 
-{{picture 21-118-0 | Recap: configuration and options. Sources: appsettings.json > (Environment).json > user secrets > environment variables > command line Keys: Section:Key in code and on the command line; Section_Key in environment variables Secrets: never in appsettings.json Options: a class per section, Bind, ValidateDataAnnotations, Validate(...), ValidateOnStart IOptions (fixed) - IOptionsSnapshot (per request) - IOptionsMonitor (l…}}
+{{picture 21-118-0 | Recap: configuration and options. Sources: appsettings.json > {Environment}.json > user secrets > environment variables > command line; Keys: Section:Key in code and on the command line; in environment variables; Secrets: never in appsettings.json; Options: a class per section, Bind, ValidateDataAnnotations, Validate(...), ValidateOnStart; (fixed) - (per request) (live)}}
 
 And a recap of configuration. Five default sources, each overriding the ones before. Keys use colons, except in environment variables, which use two underscores. Lists use numbers. Secrets never go in `appsettings.json`. Important settings get an options class, bound to a section, and validated at startup, including rules about several values. And there are three ways to receive options, depending on whether the value may change while the app runs.
 
 ### Guided exercise 5: MoreLab experiments
 
-{{picture 21-119-1 | Guided exercise 5: MoreLab experiments. Lists, typos, two implementations, disposal and --urls Predict each result before you run it: Menu__2=Muffin, a typo in GetValue, swapping the two AddSingleton lines.}}
+{{picture 21-119-1 | Guided exercise 5: MoreLab experiments. Lists, typos, two implementations, disposal and --urls; Predict each result before you run it: Menu__2=Muffin, a typo in GetValue, swapping the two AddSingleton lines.}}
 
 An extra guided exercise, for practice with prediction. In `MoreLab`, before running each experiment, write down what you expect. Start it with Menu, two underscores, two, equals Muffin: which item changes? Change the typo in `/closing` to the right key: what does it return now? Swap the two add singleton lines for I Greeting: what does `/greet` say? Request `/order` twice: how many created and disposed lines do you expect? And start it with `--urls`, and a port of your choice. Then compare your predictions with what really happened.

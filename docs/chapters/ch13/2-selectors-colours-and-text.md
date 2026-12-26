@@ -19,13 +19,13 @@ A descendant selector: two selectors with a space. `.drinks` space li means: li 
 
 ### Selectors, in the browser
 
-{{picture 13-016-0 | Selectors, in the browser. e e file:///.../Selectors/index.html Today's menu Everything is baked here. Special: lemon tart closed on Sunday * Coffee « Hot chocolate Ask about gluten-free cake.}}
+{{picture 13-016-0 | Selectors, in the browser. Screenshot. Today's menu; Everything is baked here. Special: lemon tart closed on Sunday; Coffee Hot chocolate; Ask about gluten-free cake. Chromium}}
 
 The real screenshot. The heading and the link are blue, from the grouped rule. Ordinary paragraphs are dark grey. Both specials are red and bold, even though one is a paragraph and one is a list item: the class selector doesn’t care about the tag. The notice has a yellow background, from its id. And both drinks are italic, because they’re inside `.drinks`. Interestingly, the computed colour of coffee is pure black, not dark grey: the p rule doesn’t apply to list items. It inherited black from the page. Inheritance has its own section later.
 
 ### a:hover, with the mouse over the link
 
-{{picture 13-017-0 | a:hover, with the mouse over the link. e e file:///.../Selectors/index.html Today's menu Everything is baked here. Special: lemon tart closed on Sunday * Coffee « Hot chocolate Ask about gluten-free cake.}}
+{{picture 13-017-0 | a:hover, with the mouse over the link. Screenshot. Today's menu; Everything is baked here. Special: lemon tart closed on Sunday; Coffee Hot chocolate; Ask about gluten-free cake. Chromium (mouse over the link)}}
 
 And here’s the same page with the mouse really over the link. It changed from blue to red: the `a:hover` rule only applies while the pointer is there. The browser confirmed the colour: RGB 181, 70, 43. Hover effects like this tell people that something can be clicked.
 
@@ -41,13 +41,13 @@ Line 18 uses a pseudo-element, with two colons: before. It inserts generated con
 
 ### More selectors, in the browser
 
-{{picture 13-020-0 | More selectors, in the browser. e e file:///.../Pseudo/index.html . Grind the beans . Heat the water . . Pour slowly Wait four minutes Tip: Use fresh beans. Oat milk}}
+{{picture 13-020-0 | More selectors, in the browser. Screenshot. Grind the beans Heat the water Pour slowly; Wait four minutes; Tip: Use fresh beans. Oat milk; Chromium}}
 
 The real screenshot. The first step is bold. Steps one and three have a light background. The last step is red. Tip, in green, appears before use fresh beans, though the HTML only says use fresh beans. And oat milk is bold and green, because its box is ticked. None of this needed a single class on the list items.
 
 ### Practice: which elements match?
 
-{{picture 13-021-0 | Practice: which elements match?. p all four paragraphs .special the special paragraph and Hot chocolate li Coffee and Hot chocolate .drinks .special only Hot chocolate p.special only the special paragraph #notice, a the notice and the link}}
+{{picture 13-021-0 | Practice: which elements match? Selector (on the Selectors page) Matches all four paragraphs the special paragraph and Hot chocolate; li Coffee and Hot chocolate; .drinks .special only Hot chocolate; p.special only the special paragraph; #notice, a the notice and the link}}
 
 A quick practice, using the Selectors page from earlier: a heading, four paragraphs, one with class special and one with id notice, a list with class drinks containing coffee and hot chocolate, which also has class special, and a link. For each selector, say which elements it matches.
 
@@ -59,7 +59,7 @@ P: all four paragraphs. `.special`: the special paragraph, and hot chocolate. Li
 
 ### Selectors at a glance
 
-{{picture 13-022-0 | Selectors at a glance. p every p .special elements with class='special' #notice the element with id='notice' .drinks li li anywhere inside .drinks (descendant) -page > div div directly inside .page (child) input:checked + label the label right after a ticked input input[type='text'] inputs whose type attribute is text a:hover, a:focus links being pointed at, or focused * every element}}
+{{picture 13-022-0 | Selectors at a glance. Selector; .special; #notice; .drinks li; .page > div input:checked + label input[type="text"]; a:hover, a:focus; Matches; every; elements with class="special"; the element with id="notice"; li anywhere inside .drinks (descendant) div directly inside .page (child); the label right after a ticked input inputs whose type attribute is text; links being pointed at, or focused; every element}}
 
 Here are the selectors from this chapter, in one place. They’re also in your materials. Type, class, and id selectors. Combinators: a space for anywhere inside, greater-than for directly inside, and plus for the very next sibling. Attribute selectors, in square brackets, and state pseudo-classes like hover and focus. And the universal selector, star, which matches everything. With these, you can select almost anything without adding classes. But when in doubt, a well-named class is the clearest choice.
 
@@ -75,7 +75,7 @@ And HSL: hue, saturation, and lightness. Hue is a position on the colour wheel, 
 
 ### Colours, in the browser
 
-{{picture 13-024-0 | Colours, in the browser. e e file:///.../Colours/index.html A colour name: tomato Hex: #1f5fa8 RGB: rgb(46, 139, 87) HSL: hsl(280, 60%, 45%) With transparency: rgb(0 0 0 / 50%)}}
+{{picture 13-024-0 | Colours, in the browser. Screenshot. Chromium; A colour name: tomato Hex: RGB: rgb(46, 139, 87) HSL: 60%, 45%); With transparency: rgb(0 0 0 50%)}}
 
 The real screenshot. Tomato red, blue, green, purple, and a half-transparent black that looks grey. And the last line, which is hard to read. Readability depends on contrast: how different the text colour is from the background. It’s measured as a ratio, from one, no difference, to 21, black on white. I calculated the real ratios with the standard formula. Light grey on lighter grey: 1.38 to one. The dark grey on cream from the first page: 11.98.
 
@@ -83,7 +83,7 @@ The accessibility guidelines ask for at least 4.5 to one for normal text. So che
 
 ### Choosing colours for a site
 
-{{picture 13-025-0 | Choosing colours for a site. One brand colour, plus neutrals Greys and creams let the brand colour stand out A darker and a lighter version For hover states and soft backgrounds Text: very dark grey, not pure black Softer on the eyes, still high contrast Meaning colours used consistently Green for success, red for errors and warnings Never colour alone Add text or an icon: some people can't tell red from green}}
+{{picture 13-025-0 | Choosing colours for a site. Tip Why; One brand colour, plus neutrals Greys and creams let the brand colour stand out A darker and a lighter version For hover states and soft backgrounds; Text: very dark grey, not pure black Softer on the eyes, still high contrast; Meaning colours used consistently Green for success, red for errors and warnings; Add text or an icon: some people can't tell red from green; Never colour alone}}
 
 Some tips for choosing colours. Use one brand colour, plus neutral colours like greys and creams. The brand colour stands out because everything else is calm. Make a darker and a lighter version of it, for hover states and soft backgrounds. The case study has brand and brand dark. Use very dark grey for text rather than pure black. It’s softer, and still has excellent contrast. Use meaning colours consistently: green for success, red for errors and warnings, everywhere in the application.
 
@@ -93,7 +93,7 @@ And never use colour alone to carry meaning. About one in 12 men has some form o
 
 ### Units: px, rem, em, % and vw
 
-{{picture 13-026-0 | Units: px, rem, em, % and vw. Unit Means Good for px pixels: a fixed size (1/96 of an inch on screen) borders, small fixed details rem times the root font size (usually 16px) font sizes, spacing em times the current element's font size spacing that grows with its text % a percentage of the parent's size widths vw /vh full-screen sections 1% of the browser window's width / height}}
+{{picture 13-026-0 | Units: px, rem, em, % and vw. Unit; rem; em; vw; Means; pixels: a fixed size (1/96 of an on screen); times the root font size (usually 16px); times the current element's font size; a percentage of the parent's size; 1% of the browser window's width height; Good for; borders, small fixed details; font sizes, spacing; spacing that grows with its text; widths; full-screen sections}}
 
 Sizes in CSS always need a unit. Here are the ones you’ll use. Pixels: a fixed size. Good for borders and small details. Rem: a multiple of the root font size, which is 16 pixels by default. So 2.5 rem is 40 pixels. Rem is the best choice for font sizes, because if someone has set a bigger default text size in their browser, to read more easily, rem sizes grow with it. Pixel sizes don’t. Em: a multiple of the current element’s own font size. Useful for padding that should grow with a button’s text. Percent: a fraction of the parent’s size. Good for widths.
 
@@ -111,12 +111,12 @@ The lead paragraph is larger and bold. And the small print is smaller, grey, and
 
 ### Text and fonts, in the browser
 
-{{picture 13-029-0 | Text and fonts, in the browser. e e file:///.../TextFonts/index.html OUR STORY Sunny Café opened in 2019 with one coffee machine and three tables. Today we serve over two hundred customers a day. Every cake is baked here, every morning, from simple ingredients. Prices include VAT.}}
+{{picture 13-029-0 | Text and fonts, in the browser. Screenshot. Chromium; OUR STORY; Sunny Café opened in 2019 with one coffee machine and three tables. Today we serve over two hundred customers a day. Every cake is baked here, every morning, from simple ingredients. Prices include VAT.}}
 
 The real screenshot. OUR STORY in capitals, though the HTML says Our story. A bold lead paragraph, a normal paragraph, and the small print on the right. The browser’s computed sizes confirm the rem arithmetic: the heading is 40 pixels, which is 2.5 times 16. The lead is 22.4 pixels, and the small print, 12.8. One more note: the fonts you can rely on are the ones installed on people’s devices, like Arial and Georgia. Websites can also download fonts, which you can explore later with the web font resources in the materials.
 
 ### Fonts you can rely on
 
-{{picture 13-030-0 | Fonts you can rely on. Arial, Helvetica, sans-serif clean, plain sans-serif Verdana, Geneva, sans-serif wide and very readable Georgia, 'Times New Roman', serif classic serif for long text 'Courier New', Courier, monospace typewriter-style, for code system-ui, sans-serif the device's own interface font}}
+{{picture 13-030-0 | Fonts you can rely on. Font stack Looks like; Arial, Helvetica, sans-serif; Verdana, Geneva, sans-serif; Georgia, "Times New Roman", serif; "Courier New", Courier, monospace; system-ui, sans-serif; clean, plain sans-serif; wide and very readable; classic serif for long text; typewriter-style, for code; the device's own interface font}}
 
 Which fonts can you safely use? Here are some reliable font stacks. Each one lists fonts that are installed on most computers, with a generic family at the end. Arial and Helvetica: clean and plain. Verdana: wide, and very readable on screens. The garden club solution uses it. Georgia: a classic serif, good for long text. Courier New: a monospace font, where every letter has the same width, for code. And system ui: the font the device itself uses, like Segoe UI on Windows, or San Francisco on Apple devices. Many modern web applications use it, because it looks at home on every device. Two fonts per site is usually plenty: one for headings, one for text.

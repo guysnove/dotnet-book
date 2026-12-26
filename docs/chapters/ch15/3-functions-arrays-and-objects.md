@@ -17,7 +17,7 @@ Line 15 is an arrow function: a shorter way to write a small function. N, then a
 
 Lines 19 to 22 show that functions are values. Apply twice receives a function, called fn, and calls it twice. Line 22 passes double, without brackets: the function itself, not its result. You’ll use this idea constantly, because events and array methods both work by passing functions. And line 25 calls `priceWithTip`, with only one argument. C# would refuse to compile that. JavaScript runs it, and the missing tip percent is undefined.
 
-{{picture 15-044-0 | Functions. Terminal - real output - Node.js 22.23.4 $ node functions.js 22 Hello, Ben! Hello, friend! 42 20 NaN}}
+{{picture 15-044-0 | Functions. Text in a terminal window. The text of the lesson describes it.}}
 
 The real output. 22. Hello Ben. Hello friend, the default. 42. 20: five doubled, then doubled again. And the last line: NaN, not a number, because 20 times undefined isn’t a number. No error, no warning. Just a wrong answer, which is the kind of bug that’s hardest to find.
 
@@ -33,7 +33,7 @@ The expression’s value is returned automatically. And line 9: with exactly one
 
 Line 14 is the classic mistake: curly braces, but no return. Line 18: to return an object from a short arrow function, wrap it in round brackets, otherwise its curly braces would look like a function body. Inside, name, comma, cents is a shortcut for name colon name, cents colon cents. And line 22: no parameters, empty brackets.
 
-{{picture 15-047-0 | Arrow functions, in detail. Terminal - real output - Node.js 22.23.4 $ node arrows.js 271 271 271 271 undefined ( name: 'Tea', cents: 180 ) 08:00}}
+{{picture 15-047-0 | Arrow functions, in detail. Terminal real output - Node.js 22.23.4; $ node arrows.js; 271 271 271 271; undefined; { name: 'Tea', cents: 180 }; 08:00}}
 
 The real output: 271 four times: all four are the same. Then undefined, from the broken one. Then the object, with name tea and cents 180. And eight o’clock. When an arrow function returns undefined unexpectedly, check for braces without a return.
 
@@ -49,7 +49,7 @@ Arrays are JavaScript’s lists. Unlike C# arrays, they can grow and shrink, lik
 
 Find, on line 17, gives back the first item that matches: the one named tea. Reduce, on line 20, combines all the items into one value. It starts with zero, and for each item, adds its price to the running sum. And lines 23 to 26: push adds to the end, and includes checks whether an item is there.
 
-{{picture 15-050-0 | Arrays, and their most useful methods. Terminal - real output - Node.js 22.23.4 $ node arrays.js 4 Coffee [ 'Coffee', 'Tea', ‘Bacon roll', 'Cake' ] [ 'Coffee', 'Tea', 'Cake' ] ( name: 'Tea', price: 1.8, vegetarian: true ) 12.25 [ 'Coffee', 'Cake' ] true}}
+{{picture 15-050-0 | Arrays, and their most useful methods. Text in a terminal window. The text of the lesson describes it.}}
 
 The real output. Four. Coffee. The four names. The three vegetarian ones: coffee, tea, and cake. The whole tea object. The total, 12.25. And the order array, with true, because it includes cake. If you used LINQ in C#: map is like Select, filter is like Where, find is like FirstOrDefault, and reduce is like Aggregate.
 
@@ -61,7 +61,7 @@ A few more array tools you’ll meet often. Line 4: sorting numbers properly, wi
 
 Line 14: `indexOf` finds an item’s position, and slice copies part of an array: from index one, up to but not including index three. And line 17: map turns each price into text, and join glues the texts together, with a separator.
 
-{{picture 15-052-0 | More array tools. Terminal - real output - Node.js 22.23.4 $ node arrays2.js [ 1.8, 2.2, 3.75, 4.5 ] original: [ 3.75, 2.2, 1.8, 4.5 ] 9 5.75 1 2.2 21.8 $4.5 true true 2 [ 2.2, 1.8 ] €3.75 | €2.20 | €1.80 | €4.50}}
+{{picture 15-052-0 | More array tools. Text in a terminal window. The text of the lesson describes it.}}
 
 The real output: the sorted copy, from 1.8 to 4.5, and the original, unchanged. Then each index and price. True, true: one price is over four, and all are over one. Two, and the slice: 2.2 and 1.8. And one line of formatted prices, separated by bars.
 
@@ -75,7 +75,7 @@ And two pieces of modern syntax that you’ll see in almost every JavaScript fil
 
 And line 20 uses spread, the three dots, to build a new array from an old one, plus one more item.
 
-{{picture 15-055-0 | Destructuring and spread. Terminal - real output - Node.js 22.23.4 $ node destructuring.js Call supplier - High Coffee Tea Call supplier (due 2026-11-05) Plan lunch (due no date) [ 'Coffee', 'Tea', 'Cake' ]}}
+{{picture 15-055-0 | Destructuring and spread. Terminal real output - Node.js 22.23.4; $ node destructuring.js; Call supplier - High; Coffee Tea; Call supplier (due 2026-11-05); Plan Lunch (due no date); [ 'Coffee', 'Tea', 'Cake' ]}}
 
 The real output: call supplier, high. Coffee, tea. Call supplier, due the fifth of November. Plan lunch, due no date, the default. And the three items.
 
@@ -89,7 +89,7 @@ Let’s put arrays, objects, and functions together in one small, realistic prog
 
 Line 14: the total takings, with reduce. Lines 18 and 19: filter the card payments, then count them, and add them up. Lines 22 to 26 count how many of each item were sold, into an object. For each order, look up the current count for that item, using two question marks to start from zero if there isn’t one yet, and add one. This counting pattern is extremely common.
 
-{{picture 15-058-0 | Putting it together: today’s sales report. Terminal - real output - Node.js 22.23.4 $ node report.js Total: €19.70 Paid by card: 5 orders, €15.60 ( Coffee: 3, Croissant: 1, 'Lemon tart': 1, 'Soup of the day': 1, Tea: 1 ) Most expensive: Soup of the day €5.90 Before noon: Coffee, Croissant, Coffee, Lemon tart}}
+{{picture 15-058-0 | Putting it together: today’s sales report. Terminal - real output Node.js 22.23.4; $ node report.js; Total: €9.00; Paid by card: 5 orders, €15.60; Coffee: 3, Croissant: 1, "Lemon tart': 1, "Soup of the day': 1, Tea: 1; Most expensive: Soup of the day €5.90; Before noon: Coffee, Croissant, Coffee, Lemon tart}}
 
 And lines 29 to 31: sort a copy, from the highest price, with b minus a, and take the first. Then the orders before noon: filter by time, comparing the times as text, which works because they’re written with two digits, then map to the names, and join them.
 
@@ -107,7 +107,7 @@ But wait: task is a const. How can it change? Const means the name task can neve
 
 Lines 16 to 18 show something you know from Chapter 10: objects are shared, not copied. Same task is just a second name for the same object. Changing its title changes task’s title. To make a real copy, line 21 uses the spread syntax: three dots, then task, inside new curly braces. It copies every property into a new object, and then title is replaced.
 
-{{picture 15-062-0 | Objects. Terminal - real output - Node.js 22.23.4 $ node objects.js Write report High ( title: 'Write report', priority: 'High', done: true, due: '2026-11-02', notes: ‘For Maria' Ip Write the final report Write the final report | Another task true false}}
+{{picture 15-062-0 | Objects. Terminal real output - Node.js 22.23.4; $ node objects.js; Write report; High; title: "Write report", priority: "High", done: true, due: "2026-11-02", notes: 'For Maria'; Write the final report; Write the final report Another task; true false}}
 
 And lines 25 to 33: an object with a method. Inside a method, this means the object itself, so `this.open` is eight.
 
@@ -123,7 +123,7 @@ JavaScript also has classes, and they’ll look very familiar after Chapter 10. 
 
 Lines 16 to 25: inheritance, with the word extends instead of a colon. Super calls the parent’s constructor, like base in C#, and super `.ToString` calls the parent’s version of the method.
 
-{{picture 15-066-0 | classes, the JavaScript way. Terminal - real output - Node.js 22.23.4 $ node classes.js €3.50 Lemon tart (€3.50) Coffee (€2.20), served hot true}}
+{{picture 15-066-0 | classes, the JavaScript way. Terminal real output Node.js 22.23.4; $ node classes.js; €3.50; Lemon tart (€3.50); Coffee (€2.20), served hot; true}}
 
 The real output: three euros 50, from the getter. Lemon tart, three euros 50, from to string. Coffee, two euros 20, served hot: the child class’s version. And true: a drink is a menu item. You won’t need classes often in small page scripts, where plain objects and functions are usually simpler. But it’s good to recognise them.
 
@@ -133,7 +133,7 @@ The real output: three euros 50, from the getter. Lemon tart, three euros 50, fr
 
 One more thing about objects, because it’s how JavaScript and C# will talk to each other later in the course: JSON. JSON stands for JavaScript Object Notation. It’s a way of writing objects and arrays as plain text, so they can be saved in a file, or sent across the internet. Line 3: `JSON.stringify` turns the order object into a string. Line 7 does the opposite: `JSON.parse` turns the text back into an object, so line 8 can read the first extra. And line 10 adds two more arguments, null and two, which mean: indent with two spaces, so it’s easy to read.
 
-{{picture 15-068-0 | JSON: objects as text. Terminal - real output - Node.js 22.23.4 $ node json.js ('drink':'Coffee','size':'Large','extras':['oat milk'], 'quantity' :2) string oat milk ( 'drink': 'Coffee', 'size': 'Large', 'extras': [ 'oat milk' ], 'quantity': 2 )}}
+{{picture 15-068-0 | JSON: objects as text. Terminal real output Node.js 22.23.4; $ node json.js; const order = { drink: "Coffee", size: "large", extras: ["oat milk"], quantity: 2 }; string; oat milk; "drink": "Coffee", "size": "Large", "extras": [; "oat milk"; "quantity": 2}}
 
 The real output. Notice how JSON looks almost the same as a JavaScript object, but stricter: property names must be in double quotes. Then string: it really is just text. Oat milk. And the indented version. When you build web APIs in Chapter 26, ASP.NET Core will turn C# objects into exactly this kind of JSON, and JavaScript in the browser will read it.
 
@@ -143,6 +143,6 @@ The real output. Notice how JSON looks almost the same as a JavaScript object, b
 
 One more built-in object you’ll need: Date. TaskFlow’s due dates and the café’s pick-up times both use it. Line 2 creates a fixed date and time: year, month, day, hour, minute. And here’s JavaScript’s most famous date oddity: months count from zero. Ten means November. Days of the month count from one, as normal. Lines 3 and 4 read the parts back. `getDay` is the day of the week, from zero for Sunday. Lines 7 and 8 format the date and time for people, in British English: the weekday, the day, and the month in words, and a two-digit time. And lines 11 and 12 subtract two dates. The answer is in milliseconds, so divide by 60,000 for minutes.
 
-{{picture 15-070-0 | Dates and times. Terminal - real output - Node.js 22.23.4 $ node dates.js 2026 10 5 9 4 Thursday 5 November 09:30 90 minutes}}
+{{picture 15-070-0 | Dates and times. Terminal real output - Node.js 22.23.4; $ node dates.js; 2026 10 5 9; Thursday 5 November; 09:30; 90 minutes}}
 
 The real output: 2026 ten, five, nine. Four, which is Thursday. Thursday fifth November. 930. And 90 minutes. Dates and time zones are genuinely difficult in every language, so for anything serious, like bookings across countries, you’ll let the server and its tested libraries do the work.

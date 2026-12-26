@@ -19,13 +19,13 @@ And wherever the value is needed, you write var, and the name in brackets. The b
 
 ### Custom properties, in the browser
 
-{{picture 13-096-0 | Custom properties, in the browser. e e file:///.../Variables/index.html Sunny Café Our colours are defined once, at the top of the stylesheet}}
+{{picture 13-096-0 | Custom properties, in the browser. Screenshot. Chromium; Sunny Café; Our colours are defined once, at the top of the stylesheet. Order ahead}}
 
 The real screenshot. A pale banner with a red border, a red heading, and a red button. The browser computed the button’s background as RGB 181, 70, 43, which is the value of `--brand`, and its corner radius as eight pixels, from `--radius`. Now changing the brand colour means changing one line. And as you saw at the start of the chapter, changing the eight colour lines in the case study’s root rule created a whole night-time theme. Variables also give names to your design decisions: brand is much easier to understand than hash b 5462 b.
 
 ### The case study’s colour variables
 
-{{picture 13-097-0 | The case study’s colour variables. Variable Day Night Used for --brand #b5462b #e0a43a header, headings, links, buttons --on-brand HffTTT #1d1b26 text on the brand colour --cream #fff8ee #1d1b26 page background --paper HFT #2a2836 the main content card --text #2b2b2b #ece8e1 normal text --muted #6d6458 #b3acOf captions, small print}}
+{{picture 13-097-0 | The case study’s colour variables. Variable; --brand; --on-brand; --cream; --paper; --text; --muted; Day; #fff8ee; #2b2b2b; #6d6458; Night; #e0a43a; #1d1b26; #1d1b26; #2a2836; #ece8e1; Used for; header, headings, links, buttons; text on the brand colour; page background; the main content card; normal text; captions, small print}}
 
 Here’s a preview of the variables you’ll see in the case study, with their day and night values. Brand, the main colour: red by day, gold by night. On brand: the colour of text placed on the brand colour. White on red, but dark on gold. Cream and paper: the page background, and the content card. And text and muted: normal text, and quieter text for captions. Notice the names describe each colour’s job, not the colour itself. That’s what makes a theme possible: by night, cream isn’t cream at all, but the name still says where it’s used. Some teams prefer names like page background for exactly that reason.
 
@@ -47,7 +47,7 @@ Labels become blocks, so each one sits on its own line above its input, the layo
 
 ### StyledForm, with the focus in Email
 
-{{picture 13-101-0 | StyledForm, with the focus in Email. e e file:///.../StyledForm/index.html Book a table Name [ Email Guests [2}}
+{{picture 13-101-0 | StyledForm, with the focus in Email. Screenshot. Chromium (keyboard focus in the Email box); Book a table; Name}}
 
 And the button: brand colour, no border, rounded, with a darker colour on hover. Cursor pointer shows the hand pointer over it.
 
@@ -67,15 +67,15 @@ Cells get padding, and a light line underneath. Header cells get the brand colou
 
 ### StyledTable, in the browser
 
-{{picture 13-105-0 | StyledTable, in the browser. eo e file:///.../StyledTable/index.html Sunny Café menu Item Size Price Coffee 250 ml €2.20 Tea 300 ml €1.80 Hot chocolate 300 ml €2.60 Cake one slice €3.75}}
+{{picture 13-105-0 | StyledTable, in the browser. Sunny Café menu; Item Size Price; Coffee 250 ml €2.20 Tea 300 ml €1.80 Hot chocolate 300 ml €2.60; Cake one slice €3.75}}
 
-And dot num aligns prices to the right, so the decimal points line up.
+And `.num` aligns prices to the right, so the decimal points line up.
 
 The real screenshot: a clear caption, a red header row, comfortable padding, zebra stripes, and prices lined up on the right. Compare it with the plain tables of Chapter 11. TaskFlow’s task list will be styled in exactly this way.
 
 ### Organising a stylesheet
 
-{{picture 13-107-0 | Organising a stylesheet. Variables first, then general rules, then parts General rules are easy to override later Comment each section /* 5. Tables */ makes things easy to find Mostly classes, few ids Keeps specificity low and predictable Name classes by meaning .price, not .green-bold One property per line Easier to read, and to compare changes Run stylelint Catches typos and invalid values}}
+{{picture 13-107-0 | Organising a stylesheet. Habit Why; Variables first, then general rules, then parts General rules are easy to override later; Comment each section 5. Tables makes things easy to find Mostly classes, few ids Keeps specificity low and predictable Name classes by meaning .price, not .green-bold; One property per line Easier to read, and to compare changes; Run stylelint Catches typos and invalid values}}
 
 Before the exercises, some habits for organising a stylesheet. You’ll see all of them in the case study. Put variables first, then general rules, like body and links, then the rules for specific parts of the page. Comment each section, so you can find things. Use mostly classes, and few ids, to keep specificity low and predictable. Name classes by what they mean, not how they look. `.price` still makes sense when the price turns blue. Dot green bold doesn’t. Write one property per line. And run stylelint before you call anything finished.
 
@@ -83,7 +83,7 @@ Before the exercises, some habits for organising a stylesheet. You’ll see all 
 
 ### Exercise 1: style your About me page
 
-{{picture 13-108-0 | Exercise 1: style your About me page. Link it copy Chapter 11's About me page, and link a new style.css body: max-width 640px, centred with margin auto, A readable column line-height 1.6 Fonts a serif font for text, a sans-serif font for headings Colour one accent colour for headings and links; a different one for strong Focus a:hover and a:focus with a light background}}
+{{picture 13-108-0 | Exercise 1: style your About me page. Link it copy Chapter 11's About me page, and link a new style.css; A readable column body: max-width 640px, centred with margin auto, line-height 1.6 Fonts a serif font for text, a sans-serif font for headings; one accent colour for headings and links; a different one for; Colour strong; Focus a:hover and a:focus with a light background}}
 
 Guided exercise one: style your About me page from Chapter 11. Copy it into a new folder, and add a link to a new `style.css` file. Make the text a readable column: a max width of 640 pixels on the body, centred with margin auto, and a line height of 1.6. Very long lines are tiring to read. Use a serif font for the text, and a sans-serif font for the headings. Pick one accent colour for the headings and links, and a different one for strong text. And give links a light background on hover and on focus, so keyboard users see it too.
 
@@ -103,13 +103,13 @@ And strong is red, links are blue, with a light background on hover and focus. A
 
 ### Exercise 1: before
 
-{{picture 13-112-0 | Exercise 1: before. e e file:///.../Ex_AboutMe/index.html Hi, I'm Sam I'm learning to build web applications with C# and ASP.NET Core. Things I like + Hiking « Board games * Good coffee My goals this year 1. Finish this course 2. Build TaskFlow 3. Publish my first website Find out more about the web at MDN Web Docs}}
+{{picture 13-112-0 | Exercise 1: before. Screenshot. Chromium (stylesheet blocked); Hi, I'm Sam; I'm learning to build web applications with C# and ASP.NET Core. Things I like; Hiking Board games Good coffee; My goals this year; 1. Finish this course 2. Build TaskFlow 3. Publish my first website; Find out more about the web at MDN Web Docs.}}
 
 Here’s the page before: the same HTML, with the stylesheet blocked, really in the browser.
 
 ### Exercise 1: after
 
-{{picture 13-113-0 | Exercise 1: after. e e file:///.../Ex_AboutMe/index.html Hi, I'm Sam I'm learning to build web applications with C# and ASP.NET Core. Things I like + Hiking « Board games * Good coffee My goals this year}}
+{{picture 13-113-0 | Exercise 1: after. Hi, Sam; I'm learning to build web applications with C# and ASP.NET Core. Things like Hiking; Board games; Good coffee; My goals this year}}
 
 And after. A calm centred column, blue sans-serif headings with a line under the main one, and the two strong words in red. The same content, much more inviting. A max width and a line height alone make a huge difference to any page of text.
 
@@ -117,7 +117,7 @@ And after. A calm centred column, blue sans-serif headings with a line under the
 
 ### Exercise 2: style the recipe as a card
 
-{{picture 13-114-0 | Exercise 2: style the recipe as a card. a centred column, 720px at most, on a warm @ Page background float it to the right, with rounded corners, a white border @ Picture and a shadow a coloured bar on the left of each h2 (border-left) ® Headings 4) Lists white rounded panels, with more line spacing}}
+{{picture 13-114-0 | Exercise 2: style the recipe as a card. a centred column, 720px at most, on a warm background; float it to the right, with rounded corners, a white border and a shadow; a coloured bar on the left of each h2 (border-left); white rounded panels, with more line spacing}}
 
 Guided exercise two: style the recipe page from Chapter 11. A centred column, at most 720 pixels, on a warm background. Float the picture to the right, so the text flows around it, with rounded corners, a white border, and a soft shadow. Float is an older layout tool, but it’s still the right one for letting text wrap around a picture. Give each h2 a coloured bar on its left, with border left. And make both lists white, rounded panels.
 
@@ -131,7 +131,7 @@ And the lists: white, rounded, with 36 pixels of left padding to leave room for 
 
 {{code 13/Ex_Recipe/style.css 18-33}}
 
-{{picture 13-117-1 | Exercise 2, in the browser. e e file:///.../Ex_Recipe/index.html Simple sponge cake Serves 8 - Takes about 45 minutes. | Ingredients . 200 g flour . 200 g sugar al . 200 g butter 4 eggs | Method}}
+{{picture 13-117-1 | Exercise 2, in the browser. Simple sponge cake Serves 8 Takes about 45 minutes. Ingredients; 200 flour 200 butter; Method}}
 
 The real screenshot. The cake picture floats on the right, in a white frame with a shadow, and the ingredients flow beside it. Each heading has its red bar. And the ingredients sit in a white panel.
 
@@ -149,7 +149,7 @@ And three square thumbnails, 140 by 140 with three values of object fit. Fill st
 
 ### Images that fit, in the browser
 
-{{picture 13-120-0 | Images that fit, in the browser. e e file:///.../ImagesFit/index.html SS Ss — Sea eee ee ee ee ee eee #6 @] «|}}
+{{picture 13-120-0 | Images that fit, in the browser. A screenshot of the page in the browser. The text of the lesson describes it.}}
 
 The real screenshot. The big picture shrank to fit the dashed frame: the browser measured it at 420 by 236 pixels, the same 16 by nine shape as the original, which is 1600 by 900. And below, the three thumbnails. Fill has squashed the round cup into an oval. Cover shows a perfect circle, with the sides cropped off. Contain shows the whole picture, small, with grey bars above and below. For photos in cards and galleries, cover is almost always what you want.
 
@@ -157,7 +157,7 @@ The real screenshot. The big picture shrank to fit the dashed frame: the browser
 
 ### Exercise 3: style TaskFlow’s task list
 
-{{picture 13-121-0 | Exercise 3: style TaskFlow’s task list. flexbox: TaskFlow on the left, the nav on the right, on a @ Header bar dark blue collapsed borders, padding, a line under each row, a @ Table light header row (@) Overdue style mark as a red badge instead of yellow highlighter 4) Footer small and grey}}
+{{picture 13-121-0 | Exercise 3: style TaskFlow’s task list. flexbox: TaskFlow on the left, the nav on the right, on a dark blue; collapsed borders, padding, a line under each row, a light header row; style mark as a red badge instead of yellow highlighter; small and grey}}
 
 Guided exercise three: style TaskFlow’s task list page from Chapter 11. A dark blue header bar, with flexbox: TaskFlow on the left, the nav on the right. A clean table: collapsed borders, padding, a line under each row, and a light header row. The overdue dates use the mark element. Restyle it as a red badge, instead of the yellow highlighter. And a small, grey footer.
 
@@ -177,12 +177,12 @@ And mark becomes a pale red badge with dark red bold text and rounded corners. T
 
 ### Exercise 3: before
 
-{{picture 13-125-0 | Exercise 3: before. e e file:///.../Ex_TaskListPage/index.html TaskFlow M My tasks | Projects | Sign out y tasks | Frojects | 91gn out My tasks 4 open tasks, 2 overdue Title Due [Done [Priority ] ‘Write report 02 Nov (overdue) High C] ‘Call supplier |High 05 Nov C] [Renew licence |Medium|03 Nov (overdue) U] (Plan team lunch |Low no due date TaskFlow - a static preview, built in Chapter 11}}
+{{picture 13-125-0 | Exercise 3: before. Screenshot. TaskFlow; My_tasks Projects Sign out; My tasks; 4 open tasks, 2 overdue; TaskFlow a static preview, built in Chapter 11; Chromium (stylesheet blocked)}}
 
 Before, with the stylesheet blocked: Chapter 11’s plain page.
 
 ### Exercise 3: after
 
-{{picture 13-126-0 | Exercise 3: after. e e file:///.../Ex_TaskListPage/index.html TaskFlow My tasks | Projects | Sign My tasks 4 open tasks, 2 overdue | Done | Title Priority | Due Write report High | | | 02 Nov (overdue) | | Call supplier High | 05 Nov Renew licence Medium | | | 03 Nov (overdue) | | Plan team lunch Low I no due date TaskFlow - a static preview, built in Chapter 11}}
+{{picture 13-126-0 | Exercise 3: after. TaskFlow My tasks Projects Sign out My tasks 4 open tasks, 2 overdue; Done Title Priority Due; Write report High 02 Nov (overdue); Call supplier High 05 Nov; Renew licence Medium 03 Nov (overdue); Plan team lunch Low no due date; TaskFlow a static preview, built in Chapter 11}}
 
 And after. A proper application header, a clean table, and red overdue badges. It’s starting to look like a real web application, and it’s still the same HTML. When TaskFlow’s pages are generated by C# from Chapter 17, they’ll link a stylesheet just like this one.

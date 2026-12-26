@@ -39,7 +39,7 @@ The real output: taking one cake works, leaving one. Asking for five is refused:
 
 ### Catch the specific ones first
 
-{{picture 10-114-0 | Catch the specific ones first. Real compiler output - # shows the code built (long line wrapped) $ # catch (Exception) (.. ) followed by catch (FormatException) ( .. ) Program.cs(3,8): error CS0160: A previous catch clause already catches all exceptions of this or of a super type ('Exception')}}
+{{picture 10-114-0 | Catch the specific ones first. Real compiler output - # shows the code built (long line wrapped); $ # catch (Exception) } followed by catch (FormatException) }; Program.cs(3,8): error CS0160: A previous catch clause already catches all exceptions of; this or of a super type ('Exception'}}
 
 One rule about the order of catch blocks. Every exception class inherits from Exception. So a catch for Exception catches everything. If you put it first, the more specific catches after it could never run. The compiler refuses that, with error CS0160: a previous catch clause already catches all exceptions of this type. I built this for real. Always put the most specific catches first. And as you learned, catching plain Exception is rarely a good idea, except at the very top of a program, to log a problem before it ends.
 
@@ -51,11 +51,11 @@ When an exception isn’t caught, .NET prints a stack trace. Learning to read on
 
 ### Reading the stack trace
 
-{{picture 10-116-0 | Reading the stack trace. Terminal - real output (paths shortened, long lines wrapped) $ dotnet run Printing the receipt... coffee: 2.20 Unhandled exception. System.Collections.Generic.KeyNotFoundException: The given key 'cake' was not present in the dictionary. at System.ColLections.Generic.Dictionary 2.get_Item(TKey key) at Program. <<Main>$>g__Price0f|0_1(String item) in .../StackTraces/Program.cs:line 16 at Progra…}}
+{{picture 10-116-0 | Reading the stack trace. Terminal real output (paths shortened, long lines wrapped); $ dotnet run; Printing the receipt... coffee: 2.20; Unhandled exception. System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary. at System.Collections.Generic.Dictionary 2.get_Item(TKey key); at Program.<<Main>$>g__Price0f0_1(String item); in .../StackTraces/Program.cs:line 16; at items); in .../StackTraces/Program.cs:line 9; at Program.<Main>$(String[] args); in .../StackTraces/Program.cs:line 3}}
 
 The real output. Coffee printed fine. Then: unhandled exception, KeyNotFoundException. The given key, cake, was not present in the dictionary. The first lines tell you what went wrong. Then come the at lines: the stack trace. Read it from the top down. Each line is one method that was running, with the most recent first. The first line is inside .NET’s own Dictionary code. You can usually skip lines that aren’t in your files. The next line is yours: PriceOf, in `Program.cs`, line 16. That’s where the failing lookup happened.
 
-The odd name, with angle brackets and g underscore underscore, is just how .NET names a local function inside top-level statements. Look for the part you recognise, PriceOf. Below it: PriceOf was called by PrintReceipt, at line 9. And PrintReceipt was called by Main, the top-level statements, at line 3. So the stack trace is the whole chain of calls, a breadcrumb trail from the crash all the way back to the start. The fix depends on what you want. Perhaps cake should be in the menu. Or perhaps PriceOf should use TryGetValue, and report an unknown item politely.
+The odd name, with angle brackets and `g__`, is just how .NET names a local function inside top-level statements. Look for the part you recognise, PriceOf. Below it: PriceOf was called by PrintReceipt, at line 9. And PrintReceipt was called by Main, the top-level statements, at line 3. So the stack trace is the whole chain of calls, a breadcrumb trail from the crash all the way back to the start. The fix depends on what you want. Perhaps cake should be in the menu. Or perhaps PriceOf should use TryGetValue, and report an unknown item politely.
 
 The stack trace doesn’t fix the bug, but it tells you exactly where to look. Always read the first line of yours, and the exception’s message, before changing anything.
 
@@ -79,7 +79,7 @@ The real output. CheckQuantity throws. The exception leaves CheckQuantity immedi
 
 ### Exceptions you’ll meet most often
 
-{{picture 10-121-0 | Exceptions you’ll meet most often. ArgumentException A method was given a bad value ArgumentNullException ..given null where it needs an object ArgumentOutOfRangeException ..given a number outside the allowed range InvalidOperationException Not allowed right now, in this object's state NullReferenceException Used an object through a null reference KeyNotFoundException A dictionary key isn't there FormatException Text…}}
+{{picture 10-121-0 | Exceptions you’ll meet most often. ArgumentException A method was given a bad value ArgumentNullException ...given null where it needs an object ArgumentOutOfRangeException ...given a number outside the allowed range InvalidOperationException Not allowed right now, in this object's state NullReferenceException Used an object through a null reference KeyNotFoundException A dictionary Key isn't there; FormatException Text couldn't be parsed, e.g. int.Parse("Zero"); IndexOutOfRangeException An array index outside 0 to Length - 1}}
 
 Here are the exceptions you’ll meet most often. When you throw one yourself, pick the type that best matches the problem. ArgumentException: a method was given a bad value. ArgumentNullException: a method was given null, where it needs a real object. ArgumentOutOfRangeException: a number outside the allowed range, like a quantity of zero. InvalidOperationException: the action isn’t allowed in the object’s current state, like withdrawing more than the balance. NullReferenceException: you used an object through a null reference.
 
@@ -87,7 +87,7 @@ You never throw this one yourself. It always means a bug to fix. KeyNotFoundExce
 
 ### Prevent it, or catch it?
 
-{{picture 10-122-0 | Prevent it, or catch it?. Prevent Catch check first try and catch e int.TryParse(text, out int n) e A file was deleted while you read it e dictionary.TryGetValue(key, out v) e@ The network or database is down e if (list.Count > 0) ... e A library throws, and you can recover e Normal, expected situations e Rare situations you can't check for}}
+{{picture 10-122-0 | Prevent it, or catch it? Prevent; check first; int.TryParse(text, out int n); dictionary.TryGetValue(key, out v); if (list.Count >; Normal, expected situations; Catch; try and catch; file was deleted while you read it The network or database is down throws, and you can recover; Rare situations you can't check for}}
 
 One last guideline about exceptions: should you prevent a problem, or catch it? If you can check in advance, check. TryParse, TryGetValue, and checking a count are clearer and faster than catching exceptions. A user typing a word instead of a number is completely normal, so handle it as normal. Catch exceptions for situations you can’t check in advance: a file deleted while you’re reading it, or a database that’s down. These are exceptional, which is where the name comes from.
 
@@ -95,7 +95,7 @@ In this chapter’s Exceptions program, I caught a FormatException to show how c
 
 ### Pausing when an exception is thrown
 
-{{picture 10-123-0 | Pausing when an exception is thrown. Terminal - real netcoredbg session (paths and long lines shortened with ...) $ catch throw x* Catchpoint 1 (throw) $ run Printing the receipt... coffee: 2.20 stopped, reason: exception received, name: System.Collections.Generic.KeyNotFoundException, exception: The given key 'cake' was not present in the dictionary.}}
+{{picture 10-123-0 | Pausing when an exception is thrown. Terminal real netcoredbg session (paths and long lines shortened with ...); $ catch throw x; 1 (throw); $ run; Printing the receipt... coffee: 2.20; stopped, reason: exception received, name: System.Collections.Generic.KeyNotFoundException, exception: The given key 'cake' was not present in the dictionary.}}
 
 A stack trace tells you where a crash happened, but by then the program has stopped, and all its variables are gone. A debugger can pause at the very moment an exception is thrown, while everything is still there to inspect. Here’s a real session on the StackTraces program. Catch throw, star, means:
 
@@ -103,7 +103,7 @@ A stack trace tells you where a crash happened, but by then the program has stop
 
 Run, and it pauses with the KeyNotFoundException, before anything has crashed.
 
-{{picture 10-124-0 | Pausing when an exception is thrown. Terminal - real netcoredbg session (paths and long lines shortened with ...) $ backtrace #0: System. ThrowHelper. ThrowKeyNotFoundException<string>() #1: System.Collections.Generic.Dictionary<string, decimal>.get_Item() #2: Program.<<Main>$>g__PriceOf|@_1() at .../StackTraces/Program.cs:16 #3: Program.<<Main>$>g__PrintReceipt|0_9() at .../StackTraces/Program.cs:9 #4: Program.<Main…}}
+{{picture 10-124-0 | Pausing when an exception is thrown. Text in a terminal window. The text of the lesson describes it.}}
 
 Backtrace shows the same chain as the stack trace: two lines inside .NET, then PriceOf, PrintReceipt, and the main code. We’re paused inside .NET’s code, where our variables aren’t visible. Frame two moves to PriceOf, our own method. Now item is cake. And the menu dictionary has a count of one: it only contains coffee. The cause is clear in seconds. In VS Code, the Breakpoints panel, in Run and Debug, has options for this, such as breaking on all exceptions. And clicking a line in the Call Stack panel is the same as the frame command: it shows that method’s variables.
 

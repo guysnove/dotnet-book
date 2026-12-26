@@ -13,25 +13,25 @@ Now a case study: how the café’s total really reached its final version. Here
 
 ### Version 1, tested for real
 
-{{picture 15-166-0 | Version 1, tested for real. What was chosen Version 1 showed Correct Coffee €2.2 €2.20 Coffee, small €NaN €2.20 Coffee, large, oat milk €NaN €3.00 Coffee, quantity box emptied €0 an error message}}
+{{picture 15-166-0 | Version 1, tested for real. What was chosen Version showed Correct; Coffee €2.2 €2.20 Coffee, small €NaN €2.20 Coffee, large, oat milk €NaN €3.00; Coffee, quantity box emptied €0 an error message}}
 
 Here’s what the page really showed. Just a coffee: 2.2, with a missing zero, but roughly right. Coffee, small: NaN, not a number. And with large and oat milk: also NaN. And with the quantity box empty: zero euros. Which would let someone place an order for nothing. What happened? Every data attribute is text. The drink’s price was the text 2.20, and the plus sign joined the size’s text onto it: 2.20, 0.00. That isn’t a number, so multiplying it gave NaN. Trap number two from earlier: plus with text. And the empty box: the empty text, multiplied, counts as zero.
 
 ### Finding the cause with console.log
 
-{{picture 15-167-0 | Finding the cause with console.log. Real output: the browser's console, after choosing Coffee, then Small $ # version 1, with two console.log lines added drink: string 2.20 drink: string 2.20 after size: string 2.200.00}}
+{{picture 15-167-0 | Finding the cause with console.log. Real output: the browser's console, after choosing Coffee, then Small; $ # version 1, with two console.log lines added; drink: string 2.20; drink: string 2.20; after size: string 2.200.00}}
 
 How would you find that cause, if you didn’t already know? With `console.log`. This copy of version one, in the step one debug folder, logs the type and the value of total, after reading the drink, and after adding the size. I chose coffee, then small. Here’s the real console. After choosing coffee: drink, string, 2.20. The word string already tells the whole story: the price is text. After choosing small, the input event ran the function again: drink, string, 2.20, and then after size: string, 2.200 point 0. Two pieces of text, joined together. Two lines of `console.log`, and the mystery is solved. Always log the type, with typeof, as well as the value.
 
 ### Version 2: converting with Number()
 
-{{picture 15-168-0 | Version 2: converting with Number(). e e localhost:5090/CaseTotal/Step2Decimals/order.html Your drink Drink | Coffee (€2.20) a | ® Small O Large (+€0.50) Oat milk (+€0.30) [@ Extra shot (+€0.60) How many? Total: €2.8000000000000003}}
+{{picture 15-168-0 | Version 2: converting with Number(). Screenshot. localhost:5090/CaseTotal/Step2Decimals/order.html Chromium - version 2; Your drink; Drink Coffee (€2.20); Small Large (+€0.50); Oat milk (+€0.30) Extra shot (+€0.60) How many? Total: €2.8000000000000003}}
 
 Version two converts every price with Number before adding. That fixed the NaN. But here’s what the real page showed for a small coffee with an extra shot: 2.8, followed by 14 zeros and a three. And three small coffees: €6.6000000000000005. This is the 0.1 plus 0.2 problem from earlier: 2.2 plus 0.6 can’t be stored exactly in binary. Other orders, like three teas, showed €5.4, missing its final zero. And the empty quantity still gave €0.
 
 ### Version 3: what changed, and why
 
-{{picture 15-169-0 | Version 3: what changed, and why. Problem Fix in the final order.js e Attribute values are text: + joined them @ Number() on every value read from the page e Decimals can't be stored exactly @ Prices in whole cents: 220 + 60 = 280, exactly @ 2.2 shown instead of €2.20 e Intl. NumberFormat formats €2.80 Acheck: the total must be a positive whole e Anempty quantity counted as 0 number}}
+{{picture 15-169-0 | Version 3: what changed, and why. Problem; Attribute values are text: + joined them Decimals can't be stored exactly; 2.2 shown instead of €2.20; Anempty quantity counted as 0; Fix in the final order.js; Number() on every value read from the page Prices in whole cents: 220 + 60 = 280, exactly; Intl.NumberFormat formats €2.80; A check: the total must be a positive whole number}}
 
 So the final version, the one in guided exercise one, has four changes, each fixing one real problem. Values read from the page are always text, so convert every one with Number. Decimal prices can’t be added exactly, so store whole cents: 220 plus 60 is exactly 2.80. Format it as euros only at the end, with `Intl.NumberFormat`, which always shows two decimals and the euro sign. And check the result: an empty or invalid quantity shows check the quantity, instead of a misleading number.
 
@@ -47,21 +47,21 @@ Next, a debugging challenge. Here’s another version of the loyalty card, in th
 
 ### Bug 1: nothing happens, and the console explains
 
-{{picture 15-171-0 | Bug 1: nothing happens, and the console explains. Real output: the browser's console, after clicking Add a stamp $ # FixMe: page opened, then the button clicked Uncaught TypeError: Cannot read properties of null (reading 'dataset')}}
+{{picture 15-171-0 | Bug 1: nothing happens, and the console explains. Text in a terminal window. The text of the lesson describes it.}}
 
 When I clicked the button, nothing changed on the page. But the console showed this real error: cannot read properties of null, reading dataset. Null again, so check the query selector. Line 2 says query selector, stamps: without the hash sign. That’s a selector for an element called stamps, like p or li, and there isn’t one. It should be hash stamps, for the id. Fix one: add the hash.
 
 ### Bugs 2 and 3: wrong answers, and no errors
 
-{{picture 15-172-0 | Bugs 2 and 3: wrong answers, and no errors. Real output: the status text after each of three clicks $ # with fix 1 only 10 of 10 stamps: your next coffee is free! 10 of 10 stamps: your next coffee is free! 10 of 10 stamps: your next coffee is free! $ # with fixes 1 and 3 01 of 10 stamps 011 of 10 stamps 0111 of 10 stamps}}
+{{picture 15-172-0 | Bugs 2 and 3: wrong answers, and no errors. Real output: the status text after each of three clicks; $ # with fix 1 only; 10 of 10 stamps: your next coffee is free! 10 of 10 stamps: your next coffee is free! 10 of 10 stamps: your next coffee is free! $ # with fixes 1 and 3; 01 of 10 stamps; 011 of 10 stamps; 0111 of 10 stamps}}
 
-With only that fix, I clicked three times. The very first click already said ten of ten stamps: your next coffee is free! No error at all. Line 9 says if, stamps, equals ten, with a single equals sign. That doesn’t compare: it puts ten into stamps, and ten is truthy, so the if is always true. C# would refuse to compile this. JavaScript allows it. Fix three: triple equals. With that fixed too, the three clicks showed: 1, then 011 then 0111 of ten stamps.
+With only that fix, I clicked three times. The very first click already said ten of ten stamps: your next coffee is free! No error at all. Line 9 says `if (stamps = 10)`, with a single equals sign. That doesn’t compare: it puts ten into stamps, and ten is truthy, so the if is always true. C# would refuse to compile this. JavaScript allows it. Fix three: `===`. With that fixed too, the three clicks showed: 1, then 011 then 0111 of ten stamps.
 
 You can probably guess this one now. Line 5 reads data count, which is the text zero, and line 6 adds one with plus: the text 1. Fix two: Number, around the value. With all three fixes, the final version, in fix me fixed, counted correctly from one to ten, and showed the free coffee message on the tenth click, as I really tested.
 
 ### What would ESLint have found?
 
-{{picture 15-173-0 | What would ESLint have found?. Real output: ESLint 10.14.0 $ npx eslint FixMe/script.js FixMeFixed/script.js FixMe/script.js 9:7 error Expected a conditional expression and instead saw an assignment no-cond-assign 9:7 error Unexpected constant condition no-constant-condition x 2 problems (2 errors, 0 warnings)}}
+{{picture 15-173-0 | What would ESLint have found? Real output: ESLint 10.14.0; $ npx FixMe/script.js FixMeFixed/script.js; FixMe/script.js; 9:7 error Expected a conditional expression and instead saw an assignment no-cond-assign; 9:7 error Unexpected constant condition no-constant-condition; x 2 problems (2 errors, 0 warnings)}}
 
 And here’s the real ESLint report, for both versions. On the buggy one: line 9, expected a conditional expression, and instead saw an assignment. And: unexpected constant condition. It found bug three, before running anything. The fixed version had no problems. But it didn’t find bugs one and two. Stamps without a hash is a valid selector, and adding one to text is allowed. Only running the page, and reading the console, found those. So use all three: ESLint, the console, and careful testing.
 
@@ -69,13 +69,13 @@ And here’s the real ESLint report, for both versions. On the buggy one: line 9
 
 ### Independent practice (in your practice materials)
 
-{{picture 15-174-0 | Independent practice (in your practice materials). A — Split the bill B— A quiz page A bill, a tip percentage and a number of Build the questions from an array of people: show the total and each person's objects, with radio buttons in fieldsets, and share, live, in cents. show the score on submit.}}
+{{picture 15-174-0 | Independent practice (in your practice materials). A — Split the bill B— A quiz page; A bill, a tip percentage and a number of Build the questions from an array of people: show the total and each person's objects, with radio buttons in fieldsets, and share, live, in cents. show the score on submit.}}
 
 And two independent exercises, described fully in your practice materials, with solutions in the code folder. Practice A: a bill splitter. A bill amount, a tip, and the number of people, with the total and each person’s share updated live. Use whole cents, and round each share up, so the bill is always covered. Practice B: a quiz page. The questions are an array of objects. The script builds a fieldset with radio buttons for each one, and the submit event shows the score.
 
 ### Hints, if you get stuck
 
-{{picture 15-175-0 | Hints, if you get stuck. A: read the boxes Number(box.value); multiply by 100 and Math.round, to get cents Math.ceil(total / people) rounds up; check people is a whole A: split fairly number 2 1 B: build with a loop forEach((question, q) > ...) gives each question and its number each question's radios share name='qO', 'q1'...; each B: unique names needs its own id and label}}
+{{picture 15-175-0 | Hints, if you get stuck. A: read the boxes NUMber(box.value); multiply by 100 and Math.round, to get cents A: split fairly Math.ceil(total people) rounds up; check people is a whole number 2 1 build loop forEach((question, q) > gives each question and its number each question's radios share "q1"...; each; B: unique names needs its own Id and label}}
 
 A few hints, in case you get stuck. Try without them first. For practice A: read each box with Number, and turn euros into cents by multiplying by a hundred and rounding, with `Math.round`. To split the bill, `Math.ceil` rounds up, so the shares always cover the total. And check that the number of people is a whole number, of at least one. For practice B: `forEach`, with two parameters, gives you each question and its position, which is useful for building ids.
 
@@ -83,7 +83,7 @@ And each question’s radio buttons must share one name, like q zero, and each b
 
 ### Two of the solutions, really tested
 
-{{picture 15-176-0 | Two of the solutions, really tested. e e localhost:5090/TipCalculator/ Split the bill Bill (€) 48.60 Tip 10% v People 3 Total €53.46: €17.82 each}}
+{{picture 15-176-0 | Two of the solutions, really tested. Screenshot. localhost:5090/TipCalculator/ Chromium; Split the bill; Bill 48.60 Tip; 10% People; Total €53.46: €17.82 each}}
 
 The bill splitter, with a bill of 48 euros 60, a 10% tip, and three people: Total €53.46: €17.82 each. The total, 53 euros 46, divided by three is 17.82 exactly. With four people and 15%, the page showed: Total €55.89: €13.98 each, rounded up from 13 point 9725. And with zero people, it asked for at least one person, instead of dividing by zero.
 
@@ -101,7 +101,7 @@ Lines 9 to 17: get the day, choose its hours, return false if it’s closed, the
 
 And lines 20 to 31 test it with fixed dates, so the results don’t depend on when you run it, including the exact edges: one minute before opening, opening time, and closing time.
 
-{{picture 15-180-0 | Practice C: is the café open now?. Terminal - real output - Node.js 22.23.4 $ node opening.js Thu 07:59 closed Thu 08:00 open Thu 17:59 open Thu 18:00 closed Sat 10:00 open Sat 17:30 closed Sun 12:00 closed}}
+{{picture 15-180-0 | Practice C: is the café open now? Terminal real output - Node.js 22.23.4; $ node opening.js; Thu 07:59 closed; Thu 08:00 open; Thu 17:59 open; Thu 18:00 closed; Sat 10:00 open; Sat 17:30 closed; Sun 12:00 closed}}
 
 The real output: 7:59 on Thursday, closed. Eight o’clock, open. 5:59 open. Six o’clock, closed. Saturday at ten, open, at 5:30 closed, and Sunday, closed. Testing the edges like this is the best way to catch an off-by-one mistake, like using less than or equal instead of less than. In your practice materials, the next step is to show open now, or closed now, on the café’s contact page.
 
@@ -109,7 +109,7 @@ The real output: 7:59 on Thursday, closed. Eight o’clock, open. 5:59 open. Six
 
 ### The same pages, with JavaScript switched off
 
-{{picture 15-181-0 | The same pages, with JavaScript switched off. Real results: Chromium with JavaScript disabled $ # case-study order page (total written in the HTML) total paragraph: 'Total: choose a drink', hidden: false $ # final order page (total starts hidden) total paragraph: '', hidden: true $ # final order page: fill in, then Place order new address: localhost:5090/echo ServeHere received: drink=tea&size=smalL&quantity=1&name=B…}}
+{{picture 15-181-0 | The same pages, with JavaScript switched off. Screenshot. Real results: Chromium with JavaScript disabled; $ # case-study order page (total written in the HTML); total paragraph: "Total: choose a drink", hidden: false; $ # final order page (total starts hidden); total paragraph: "", hidden: true; $ # final order page: fill in, then Place order; new address: Localhost:5090/echo; ServeHere received: drink=tea&size=smaLL&quantity=1&name=Ben&pickup=10%3A30&note; s=&shop=market-street; $ # TaskList / MenuSearch; task items: 0 menu dishes: 8, count text: ""}}
 
 A last, important test: what happens when JavaScript doesn’t run at all? It happens more than you’d think: a script fails to download on a weak connection, a browser extension blocks it, or a single error stops it. So I opened some pages with JavaScript switched off in the browser. The case study’s order page, whose HTML contains the text total, choose a drink. With no JavaScript, that text stays forever, whatever you choose. A small lie on the page. That’s why the final version starts with an empty, hidden total paragraph, and the script un-hides it.
 
@@ -121,7 +121,7 @@ And the menu search showed all eight dishes, but no count. For a browser-only pr
 
 ### Practice B: the quiz page
 
-{{picture 15-182-0 | Practice B: the quiz page. e e localhost:5090/Q Real screenshot - Chromium - after Check my answers \ 4 O An error 2. Which keyword makes a name that can't be reassigned? O let O var ® const 3. Which is safe for showing text a visitor typed? ®@ innerHTML O textContent You scored 2 out of 3.}}
+{{picture 15-182-0 | Practice B: the quiz page. Screenshot. Chromium after Check my answers; An error; Which keyword makes a name that can't be reassigned? let var; const; Which is safe for showing text a visitor typed? innerHTML; textContent; Check my answers; You scored 2 out of 3.}}
 
 And the quiz page, with two right answers and one wrong one, chosen on purpose, the last one, `innerHTML`. The real result: You scored 2 out of 3.
 
@@ -129,13 +129,13 @@ And the quiz page, with two right answers and one wrong one, chosen on purpose, 
 
 ### Common mistakes, and how to spot them
 
-{{picture 15-183-0 | Common mistakes, and how to spot them. Mistake What happens Fix Script in the head without defer null errors: the elements don't exist yet add defer Selector without # or. querySelector returns null '#id', '.class' == instead of === '5' == 5 is true always === = inside an if always true; the variable changes i =e (ESLint finds it) + with values from the page '9' 49 is '99' Number(value) 2.8000000000000003 whole cents…}}
+{{picture 15-183-0 | Common mistakes, and how to spot them. Mistake What happens Fix; Script in the head without defer null errors: the elements don't exist yet add defer; Selector without or querySelector returns null ".class"; instead of "5" is true always; = inside an if always true; the variable changes (ESLint finds it); + with values from the page Number(value); Money as decimals 2.8000000000000003 whole cents, Intl. NumberFormat innerHTML with typed text visitors' code can run (XSS) textContent; fetch from a file:// page Failed to fetch use a server (ServeHere)}}
 
-Here are the common mistakes, all of which you’ve now seen for real. A script in the head without defer: the elements don’t exist yet, so `querySelector` returns null. A selector without its hash or dot: also null. Double equals: surprising conversions. Use triple equals. A single equals inside an if: it assigns, and is usually always true. ESLint finds this one. Plus with values from the page, which are always text: joining instead of adding. Use Number. Money as decimal numbers: tiny errors. Use whole cents, and format at the end. `innerHTML` with text a person typed: their code can run. Use `textContent`. And fetch from a page opened as a file: it fails. Use a server.
+Here are the common mistakes, all of which you’ve now seen for real. A script in the head without defer: the elements don’t exist yet, so `querySelector` returns null. A selector without its hash or dot: also null. `==`: surprising conversions. Use `===`. A single equals inside an if: it assigns, and is usually always true. ESLint finds this one. Plus with values from the page, which are always text: joining instead of adding. Use Number. Money as decimal numbers: tiny errors. Use whole cents, and format at the end. `innerHTML` with text a person typed: their code can run. Use `textContent`. And fetch from a page opened as a file: it fails. Use a server.
 
 ### JavaScript words to know
 
-{{picture 15-184-0 | JavaScript words to know. DOM the page as a tree of objects that JavaScript can read and change event / listener something that happens (click, input, submit) / the function that runs then callback a function passed to another function, to be called later truthy / falsy values that count as true / false in an if (falsy: 0, '', null, undefined, NaN, false) undefined / null no value yet / deliberately empty JSON object…}}
+{{picture 15-184-0 | JavaScript words to know. Word Meaning; DOM the page as a tree of objects that JavaScript can read and change event listener something that happens (click, input, submit) the function that runs then callback a function passed to another function, to be called later; truthy falsy values that count as true false in an if (falsy: 0, null, undefined, NaN, false) undefined null no value yet deliberately empty; JSON objects and arrays written as text; promise async await a value that arrives later a function that can wait wait here … The picture shows more.}}
 
 And here are the JavaScript words from this chapter, in one place, so you can recognise them in documentation and tutorials. The DOM: the page as a tree of objects. An event is something that happens, and a listener is the function that runs when it does. A callback is any function passed to another function, to be called later, like the functions you gave to add event listener, set timeout, and map. Truthy and falsy. Undefined, meaning no value yet, and null, meaning deliberately empty. JSON: objects as text.
 
@@ -143,7 +143,7 @@ A promise: a value that arrives later. Async marks a function that can wait, and
 
 ### Where JavaScript appears in the rest of the course
 
-{{picture 15-185-0 | Where JavaScript appears in the rest of the course. small scripts in TaskFlow's pages: live checks, show and Chapters 17-22 hide, confirmations Chapter 19 ASP.NET Core's form validation, which adds JavaScript checks for you Chapter 26 web APIs: C# sends JSON, and fetch in the browser reads it Chapter 27 security: XSS, and why the server never trusts the browser}}
+{{picture 15-185-0 | Where JavaScript appears in the rest of the course. small scripts in TaskFlow's pages: live checks, show and; Chapters 17-22 P hide, confirmations; ASP.NET Core's form validation, which adds JavaScript; Chapter 19 P checks for you; web APIs: C# sends JSON, and fetch in the browser reads it; Chapter XSS, and why the server never trusts the browser}}
 
 Here’s where you’ll use this chapter’s JavaScript later in the course. In TaskFlow’s pages, from Chapter 17: small scripts for live checks, showing and hiding things, and asking for confirmation before deleting. In Chapter 19 on forms and validation, ASP.NET Core can add browser-side checks for you, based on your C# rules, using JavaScript like what you wrote today. In Chapter 26 web APIs: your C# code sends JSON, and fetch reads it, exactly as with the menu.
 

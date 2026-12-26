@@ -19,7 +19,7 @@ And lines 19 to 27 show the safe way to look something up when you’re not sure
 
 ### Dictionaries, running
 
-{{picture 09-075-0 | Dictionaries, running. Terminal - real output (path shortened, long line wrapped) $ dotnet run Tea costs 1.80 The menu has 4 items. coffee 2.30 cake 3.75 tea 1.80 juice 2.90 Sorry, we don't sell muffin. Unhandled exception. System.Collections.Generic.KeyNotFoundException: The given key 'muffin' was not present in the dictionary. at System.ColLections.Generic.Dictionary 2.get_Item(TKey key) at Program.<Main>$(String[]…}}
+{{picture 09-075-0 | Dictionaries, running. Terminal real output (path shortened, long line wrapped); $ dotnet run; Tea costs 1.80; The menu has 4 items. coffee 2.30; cake 3.75; tea 1.80; juice 2.90; Sorry, we don't sell muffin. Unhandled exception. System.Collections.Generic.KeyNotFoundException: The given key 'muffin' was not present in the dictionary. at System.Collections.Generic.Dictionary 2.get_Item(TKey Key); at Program.<Main>$(String[] args) in ../Dictionaries/Program.cs:line 29}}
 
 The real output. Tea costs 1.80. The menu has four items: coffee, now at 2.30 cake, tea, and the new juice. TryGetValue politely says: sorry, we don’t sell muffin. But the square-bracket lookup on line 29 crashed with a KeyNotFoundException: the given key muffin was not present in the dictionary. So the rule is: use square brackets only when you’re certain the key exists. When the key comes from a user, or from anywhere you don’t control, use TryGetValue, or check first with ContainsKey. It’s the same lesson as Parse and TryParse in Chapter 6: the Try version never crashes.
 
@@ -49,7 +49,7 @@ The real output: coffee 2.42 cake 4.12 tea 1.98. Look at the cake. 3.75 times 1.
 
 ### Array, List or Dictionary?
 
-{{picture 09-081-0 | Array, List or Dictionary?. You need... Use Example A fixed number of values, by position Array The 7 days of the week A growing or shrinking sequence List Today's orders, a task list To find a value by a name or id Dictionary Menu: item > price Many values for each key Dictionary of Customer > their orders lists}}
+{{picture 09-081-0 | Array, List or Dictionary? You need... Use; A fixed number of values, by position Array A growing or shrinking sequence List To find a value by a name or id Dictionary; Dictionary of; Many values for each key lists; Example; The 7 days of the week; Today's orders, a task list; Menu: item > price; Customer their orders}}
 
 How do you choose? Here’s a guide. A fixed number of values, by position: an array. The days of the week will always be seven. A sequence that grows or shrinks: a list. That’s most situations. When you need to find a value quickly by a name or an id, a dictionary. Looking up a key is very fast, even with millions of entries, because the dictionary doesn’t search through every item. It goes straight to the right place.
 
@@ -65,7 +65,7 @@ Here’s one of the most useful patterns with dictionaries: counting things. Thi
 
 And the printing loop sorts the pairs by their value, biggest first, with LINQ, and draws a little bar of stars for each.
 
-{{picture 09-084-0 | The counting pattern: a Dictionary of counts. Terminal - real output $ dotnet run the xkk 3 cat xk 2 sat x 1 on x 1 mat x 1 and x 1 slept * 1}}
+{{picture 09-084-0 | The counting pattern: a Dictionary of counts. Terminal. $ dotnet run; the *** 3; cat ** 2; sat * 1; on * 1; mat * 1; and * 1; slept * 1}}
 
 The real output: the appears three times, cat twice, and the other words once each. This is the solution to Practice B, so if you want to try it yourself first, look away now. Notice that the words with the same count keep the order in which they first appeared.
 
@@ -73,7 +73,7 @@ The real output: the appears three times, cat twice, and the other words once ea
 
 ### Exercise 3: a phone book
 
-{{picture 09-085-0 | Exercise 3: a phone book. Start A Dictionary<string, string> with three names and numbers new Dictionary<string, Ignore case string>(StringComparer.OrdinalIgnoreCase) Look up Ask for a name until an empty line; use TryGetValue Add If it's missing, ask for the number and save it Test ana (small letters), then dave (new), then Dave again}}
+{{picture 09-085-0 | Exercise 3: a phone book. Start; Ignore case; Look up; Add; Test; A Dictionary<string, string> with three names and numbers; new Dictionary<string, Ask for a name until an empty line; use TryGetValue; If it's missing, ask for the number and save it; ana (small letters), then dave (new), then Dave again}}
 
 Guided exercise three: a phone book, using a dictionary. Start with a dictionary from names to phone numbers, both strings, with three entries. Phone numbers are text, as you learned in Chapter 6. Here’s a useful trick: when you create the dictionary, pass `StringComparer.OrdinalIgnoreCase` in the brackets. Then the keys ignore capital letters, so ana finds Ana. Ask for a name to look up, until an empty line. Use TryGetValue. If the name isn’t there, ask for their number, and save it in the dictionary. Test it with ana in small letters, then a new name, dave, and then Dave with a capital, to check that the new entry is found.
 
@@ -89,7 +89,7 @@ The loop, with TryGetValue. Notice `string?` for the out variable. If the name i
 
 And when the name is missing, ask for the number, and save it with square brackets, which adds a new entry.
 
-{{picture 09-089-0 | Exercise 3, running. Terminal - real output (the phone numbers are made up) $ dotnet run Look up a name (Enter to quit): ana ana: +351 912 000 001 Look up a name (Enter to quit): dave dave isn't in the book. Their number (Enter to skip): +351 912 000 004 Saved. The book now has 4 entries. Look up a name (Enter to quit): Dave Dave: +351 912 000 004 Look up a name (Enter to quit):}}
+{{picture 09-089-0 | Exercise 3, running. Terminal real output (the phone numbers are made up); $ dotnet run; Look up a name (Enter to quit): ana: +351 912 000 001; Look up a name (Enter to quit): dave isn't in the book. Their number (Enter to skip): +351 912 000 004; Saved. The book now has 4 entries. Look up a name (Enter to quit): Dave: +351 912 000 004; Look up a name (Enter to quit):}}
 
 The real run. Ana, typed in small letters, is found, thanks to the comparer. Dave isn’t in the book, so the program asks for the number and saves it: four entries. And Dave with a capital is found straight away. Of course, when the program closes, the new number is forgotten. Remember: memory is temporary. Saving the phone book permanently needs a file or a database, which you’ll learn later.
 
@@ -113,7 +113,7 @@ But wait. Earlier, I said a method gets a copy, so it can’t change your variab
 
 ### Practice: which collection would you use?
 
-{{picture 09-093-0 | Practice: which collection would you use?}}
+{{picture 09-093-0 | Practice: which collection would you use? You need to store... A good choice}}
 
 The real output: Ana has three orders, totalling 22 85, and Ben has one. A shop’s order history, a teacher’s grades per student, and TaskFlow’s tasks per user all have exactly this shape.
 
@@ -121,7 +121,7 @@ Practice. Which collection would you use for each of these?
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-{{picture 09-094-1 | Practice: which collection would you use?. The 12 month names string[] Every message in a chat, as it arrives List<string> Each country code's country name (PT > Portugal) Dictionary<string, string> How many times each product was sold Dictionary<string, int> Each student's list of scores Dictionary<string, List<int>>}}
+{{picture 09-094-1 | Practice: which collection would you use? The 12 month names string[]; Every message in a chat, as it arrives List<string>; Each country code's country name (PT Portugal) Dictionary<string, string> How many times each product was sold Dictionary<string, int>; Each student's list of scores Dictionary<string, List<int>>}}
 
 The 12-month names: an array of strings. Fixed, and known in advance. Chat messages as they arrive: a list. It keeps growing. Country codes to country names: a dictionary from string to string. Sales per product: a dictionary from string to int, using the counting pattern. And each student’s scores: a dictionary from string to a list of ints. If you got all five, you can choose the right collection for almost any situation.
 

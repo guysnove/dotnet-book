@@ -19,7 +19,7 @@ And if it’s simply to do, nothing at all, because a To do badge on every row o
 
 {{code 20/TaskFlow/Views/Tasks/Index.cshtml 49-57}}
 
-In the list, line 56: partial, `name="_StatusBadge"`, `model="task"`. Inside the for each loop, model is the current task, so each row’s badge is about its own task. That’s an important difference from the form fields. There, model equals Model, with a capital M: the page’s own model. Here, `model="task"`: one item from the page’s list. The partial expects one task item, so that’s what it must receive. Remember this: it’s the subject of this chapter’s case study.
+In the list, line 56: partial, `name="_StatusBadge"`, `model="task"`. Inside the for each loop, model is the current task, so each row’s badge is about its own task. That’s an important difference from the form fields. There, `model="Model"`, with a capital M: the page’s own model. Here, `model="task"`: one item from the page’s list. The partial expects one task item, so that’s what it must receive. Remember this: it’s the subject of this chapter’s case study.
 
 ### Details.cshtml uses the same badge
 
@@ -29,19 +29,19 @@ And the details page. Line 23: the same partial, but here `model="Model"`, becau
 
 ### The details page
 
-{{picture 20-049-0 | The details page. ° e TaskFlow Home My tasks About overdue task Write report Priority Due Thursday 5 November 2026 Status = Notes Back to my tasks © 2026 - TaskFlow - Privacy - Chapter 20}}
+{{picture 20-049-0 | The details page. Screenshot. Chromium - TaskFlow /tasks/1; TaskFlow Home My tasks About task; Write report Priority; Due Thursday 5 November 2026 Status Notes; Back to my tasks; 2026 - TaskFlow - Privacy - Chapter 20}}
 
 Here’s write report’s details page: priority, a red High label, due Thursday five November, and status, the red Overdue badge, from the same partial as the list. If you ever want to change how Overdue looks, there’s one file to change.
 
 ### One row, as the browser received it
 
-{{picture 20-050-0 | One row, as the browser received it. Real output - .NET SDK 10.0.114 - the first row of /tasks (Chromium), without the Done form $ # the row for task 1, Write report <tr class=''> <td data-label='Task'><a href='/tasks/1'>Write report</a></td> <td data-label='Priority'><span class='priority priority-high'>High</span></td> <td data-Label='Due'> Thu 5 Nov <span class='badge text-bg-danger'>0verdue</span> </td> <td> </td…}}
+{{picture 20-050-0 | One row, as the browser received it. Screenshot. Real output - .NET SDK 10.0.114 the first row of /tasks (Chromium), without the Done form; # the row for task 1, Write report; <tr class="">; <td data-Label="Task"><a href="/tasks/1">Write report</a></td>; <td data-Label="Priority"><span class="priority priority-high">High</span></td>; <td data-label="Due">; Thu 5 Nov; <span class="badge text-bg-danger">Overdue</span>; </td>; <td>; </td>; </tr>}}
 
 Here’s the first row, as the browser received it. Look at the third cell: the date, Thu five Nov, and then the badge from the partial, span class badge text bg danger, Overdue. The partial’s output was placed exactly where the partial tag was. The browser can’t tell that it came from another file. And the second cell, with data label Priority, contains span class priority `priority-high`, with the text High. That came from a tag helper I wrote, which is next. The data label attributes are for the phone layout, at the end of the chapter.
 
 ## Your own tag helper {: data-t="2050" }
 
-{{picture 20-051-0 | Your own tag helper. <priority value='High' /> > <span class='priority priority-high'>High</span> A C# class, named ...TagHelper, that rewrites a custom element into the HTML you want.}}
+{{picture 20-051-0 | Your own tag helper. <priority value="High" > <span class="priority priority-high">High</span>; A C# class, named ...TagHelper, that rewrites a custom element into the HTML you want.}}
 
 You’ve used tag helpers since Chapter 17: `asp-action`, `asp-for`, partial. Now you’ll write one. The goal: anywhere TaskFlow shows a priority, write priority, `value="High"`, and get a consistent, coloured label. A tag helper is a C# class. Its name, minus the words `TagHelper`, decides which element it handles. Its properties become the element’s attributes. And one method, Process, decides what HTML comes out.
 
@@ -63,9 +63,9 @@ One more step, which is easy to forget. Tag helpers are only active where they�
 
 ### Text or C#? How attribute values reach a tag helper
 
-{{picture 20-055-0 | Text or C#? How attribute values reach a tag helper. string property other types (int, DateOnly?, bool...) value='High' is text. the value is read as C#: value='@task.Due' value='@task.Priority' runs C# and passes the result. or count='3' pass a real date or number.}}
+{{picture 20-055-0 | Text or C#? How attribute values reach a tag helper. string property other types (int, DateOnly?, bool...); value="High" is text. value="@task.Priority" runs C# and passes the result. the value is read as C#: value="@task.Due" or count="3" pass a real date or number.}}
 
-A detail that explains a lot of Razor: how does a value get from an attribute into a tag helper’s property? If the property is a string, like Value in the priority tag helper, the attribute is plain text, unless it starts with an at sign. `value="High"` passes the word High. `value="@task.Priority"` runs that C#, and passes the result. If the property has another type, like a number, a true or false, or a date, Razor reads the attribute as C# code. That’s why `asp-for` equals Title works without an at sign: `asp-for`’s property isn’t a string, so Title is read as code, meaning the model’s Title property. You’ll use this in Practice B, where the due date tag helper’s Value is a date.
+A detail that explains a lot of Razor: how does a value get from an attribute into a tag helper’s property? If the property is a string, like Value in the priority tag helper, the attribute is plain text, unless it starts with an at sign. `value="High"` passes the word High. `value="@task.Priority"` runs that C#, and passes the result. If the property has another type, like a number, a true or false, or a date, Razor reads the attribute as C# code. That’s why `asp-for="Title"` works without an at sign: `asp-for`’s property isn’t a string, so Title is read as code, meaning the model’s Title property. You’ll use this in Practice B, where the due date tag helper’s Value is a date.
 
 ### Colours for each priority, in site.css
 
@@ -77,19 +77,19 @@ And the words themselves, High, Medium, Low, carry the meaning, so nobody has to
 
 ### The list, with priority labels and status badges
 
-{{picture 20-057-0 | The list, with priority labels and status badges. ° e TaskFlow overdue task Home My tasks About My tasks 4 of 4 tasks still to do. Show: all - still todo | Sort by: due date « priority - title Task Priority Due Write report Thu 5 Nov @XExrap Call supplier Sun 8 Nov Renew licence Thu 12 Nov Plan team lunch © 2026 - TaskFlow - Privacy - Chapter 20}}
+{{picture 20-057-0 | The list, with priority labels and status badges. Screenshot. Chromium TaskFlow /tasks; TaskFlow Home About; My tasks 4 of 4 tasks still to do. Show: all Sort by: due date - priority - title; Task Priority Due Write report Thu 5 Nov; Call supplier Sun 8 Nov Renew licence Thu 12 Nov Plan team lunch; 2026 - TaskFlow - Privacy - Chapter 20; Done; 1overdue task}}
 
 And here’s the result in Chromium. Every priority is now a small, coloured label: two highs in red, a medium in brown, and a low in blue. Write report still has its overdue badge, now from the partial. And at the top right of the menu, in red, a link: one overdue task. That’s the view component, which we’ll build after one more lesson about tag helpers: what happens when the registration line is missing.
 
 ### A mistake on purpose: no @addTagHelper
 
-{{picture 20-058-0 | A mistake on purpose: no @addTagHelper. TaskFlow Home My tasks About My tasks 4 of 4 tasks still to do. Show: all - still todo | Sort by: due date - priority - title Task Priority Due Write report Thu 5 Nov @XErrrp Call supplier Sun 8 Nov Renew licence Thu 12 Nov Plan team lunch © 2026 - TaskFlow - Privacy - Chapter 20}}
+{{picture 20-058-0 | A mistake on purpose: no @addTagHelper. Screenshot. Chromium - (line 4 of removed); TaskFlow Home About; My tasks 4 of 4 tasks still to do. Show: all Sort by: due date - priority - title; Task Priority Due; Write report Thu 5 Nov Call supplier Sun 8 Nov Done Renew licence Thu 12 Nov Done; Plan team lunch; 2026 - TaskFlow - Privacy - Chapter 20}}
 
 I made a copy of TaskFlow, called Case No Import, and removed just the `addTagHelper` line for TaskFlow. It built without any errors or warnings. Here’s the list. The priority column is empty. And the overdue link in the menu has disappeared too. No error page, no message in the console. The page just quietly lost two features.
 
 ### Where did this HTML come from? Three clues
 
-{{picture 20-059-0 | Where did this HTML come from? Three clues. Your own tag, unchanged A b-xxxxxx attribute A Razor comment @* ... *@ a tag helper didn't run: the element came from a never reaches the browser Use an HTML comment check @addTagHelper and .cshtml file that has a the class name. .cshtml.css file next to it. <!-- > while debugging, then remove it.}}
+{{picture 20-059-0 | Where did this HTML come from? Three clues. Your own tag, unchanged A attribute A Razor comment; never reaches the browser. Use an HTML comment — while debugging, then remove it. a tag helper didn't run: the element came from a check @addTagHelper and .cshtml file that has a the class name. .cshtml.css file next to it.}}
 
 With pages now built from many files, a practical question comes up: when you look at the HTML in the browser, how do you know which file produced a piece of it? Three clues. First: if you see your own custom tag, unchanged, a tag helper didn’t run, as in this example. Second: the b dash attributes from CSS isolation. Every file with its own `.cshtml.css` file gets a different code. The layout’s elements all share one, and the weather component you’ll see later has another. Elements without one came from a file without its own CSS file, or from a tag helper’s output.
 
@@ -97,7 +97,7 @@ Third: Razor comments never reach the browser, so they won’t help here. While 
 
 ### What the browser received instead
 
-{{picture 20-060-0 | What the browser received instead. Real output - .NET SDK 10.0.114 - from curl /tasks on CaseNoImport $ # the custom tags, untouched <vc:overdue-summary b-0q78i96033></vc:overdue-summary> <td data-label='Priority'><priority value='High' /></td> <td data-Label='Priority'><priority value='Medium' /></td> <td data-Label='Priority'><priority value='Low' /></td>}}
+{{picture 20-060-0 | What the browser received instead. Real output - .NET SDK 10.0.114 from curl /tasks on CaseNoImport; $ # the custom tags, untouched; <vc:overdue-summary b-0q78i96033></vc:overdue-summary>; <td data-label="Priority"><priority value="High" /></td>; <td data-label="Priority"><priority value="@task.Priority" /></td>; <td data-Label="Priority"><priority value="Low" /></td>}}
 
 Curl shows why. The custom tags were sent to the browser exactly as written: `vc:overdue` summary, and priority `value="High"`. Razor didn’t recognise them as tag helpers, so it treated them as ordinary, unknown HTML elements, and passed them through. Browsers ignore elements they don’t know, so nothing appeared. Notice one funny detail: the vc tag even got the b dash attribute for CSS isolation, because Razor thought it was a normal element of the layout.
 
@@ -107,7 +107,7 @@ So if a custom element disappears, view the source. If you see your own tag ther
 
 ### Tag helpers can also change ordinary HTML
 
-{{picture 20-061-0 | Tag helpers can also change ordinary HTML. <a href='...' external>map</a> > a safe link that opens a new tab [HtmlTargetElement('a', Attributes = 'external')]: target any <a> with that attribute.}}
+{{picture 20-061-0 | Tag helpers can also change ordinary HTML. <a href="..." external>map</a> > safe link that opens a new tab; [HtmlTargetElement("a", Attributes = "external")]: target any <a> with that attribute.}}
 
 Your priority tag helper created a brand new element. But tag helpers can also change ordinary HTML elements. That’s exactly what the built-in ones do: `asp-action` changes an a element, `asp-for` changes an input. Here’s a useful one. Links to other websites that open in a new tab need two extra things to be safe and clear. I’ll write a tag helper so that any link with an attribute called external gets them automatically.
 
@@ -115,9 +115,9 @@ Your priority tag helper created a brand new element. But tag helpers can also c
 
 {{code 20/UiLab/TagHelpers/ExternalLinkTagHelper.cs 1-16}}
 
-Line 6 is new: an attribute, `HtmlTargetElement`, a, `Attributes = "external"`. It tells Razor: this tag helper handles a elements, but only those that have an attribute called external. Without it, the class name, External Link, would make Razor look for an element called external link. Line 11: remove the external attribute itself. It was only a signal for us; the browser doesn’t need it. Line 12: target equals `_blank`, which opens the link in a new tab.
+Line 6 is new: an attribute, `HtmlTargetElement`, a, `Attributes = "external"`. It tells Razor: this tag helper handles a elements, but only those that have an attribute called external. Without it, the class name, External Link, would make Razor look for an element called external link. Line 11: remove the external attribute itself. It was only a signal for us; the browser doesn’t need it. Line 12: `target="_blank"`, which opens the link in a new tab.
 
-Line 13: rel equals no opener, no referrer. No opener stops the new page from controlling your page through JavaScript. No referrer stops the browser from telling the other site which page the visitor came from. Modern browsers already apply no opener to new-tab links by default, but writing it costs nothing and protects older ones. Line 14: `PostContent`. A tag helper’s output has four places to add HTML: pre element, before the tag; pre content, just inside it; post content, just before the closing tag; and post element, after it.
+Line 13: `rel="noopener noreferrer"`. `noopener` stops the new page from controlling your page through JavaScript. No referrer stops the browser from telling the other site which page the visitor came from. Modern browsers already apply no opener to new-tab links by default, but writing it costs nothing and protects older ones. Line 14: `PostContent`. A tag helper’s output has four places to add HTML: pre element, before the tag; pre content, just inside it; post content, just before the closing tag; and post element, after it.
 
 Here, post content adds a visually hidden span, saying opens in a new tab. Sighted visitors usually notice a new tab, but screen reader users need to be told.
 
@@ -137,19 +137,19 @@ Lines 15 and 16: its content becomes a card body, an h2 with the title, and then
 
 ### What both tag helpers produced
 
-{{picture 20-065-0 | What both tag helpers produced. Real output - the card's HTML, read from the page in Chromium (UiLab /lab/helpers) $ # document. querySelector('section.card').outerHTML <section class='card mb-3'><div class='card-body'><h2 class='card-title h5'>Opening hours</h2> <p>Monday to Saturday, 8:00 to 17:00.</p> <p>Find us on the <a href='https://www.openstreetmap.org' target='_blank' rel='noopener noreferrer'>map<span class…}}
+{{picture 20-065-0 | What both tag helpers produced. Screenshot. Real output the card's HTML, read from the page in Chromium (UiLab /lab/helpers); $ # document. <section class="card mb-3"><div class="card-body"><h2 class="card-title h5">Opening hours</h2>; <p>Monday to Saturday, 8:00 to 17:00.</p>; <p>Find us on the <a href="https://www.openstreetmap.org" target="_blank" rel="noopener; noreferrer">map<span (opens in a new tab)</span></a>.</p>; </div></section>}}
 
 Here’s the real HTML, read from the page in Chromium. The card became a section with class card, a card body, and an h2, Opening hours. Inside, the two paragraphs, untouched. And the link: href, target `_blank`, rel no opener no referrer, the word map, and the hidden span. The external attribute is gone. Axe core found no violations on this page.
 
 ### The card on the page
 
-{{picture 20-066-0 | The card on the page. e e eeeyeeNEM els Real screenshot - Chromium - Uilab /lab/helpers ) UiLab Home Privacy Tag helpers that change or wrap HTML Opening hours Monday to Saturday, 8:00 to 17:00. Find us on the map. © 2026 - UiLab - Privacy}}
+{{picture 20-066-0 | The card on the page. Screenshot. Chromium UiLab /lab/helpers; UiLab Home Privacy; Tag helpers that change or wrap HTML; Opening hours Monday to Saturday, 8:00 to 17:00. Find us on the map. 2026 - UiLab - Privacy}}
 
 And on the page: a bordered card, with its title, and the map link. The hidden text isn’t visible, as intended. One detail I caught while checking this screenshot: my first version put a space before the hidden span, outside it, and Chromium drew it as an underlined gap after the word map. Moving the space inside the hidden span fixed it. It’s the kind of thing you only find by looking at the result.
 
 ### What a tag helper can change
 
-{{picture 20-067-0 | What a tag helper can change. rename the element (null removes the tag, keeps the output.TagName = 'span' content) output. Attributes.SetAttribute(...) / add, change or remove attributes RemoveAll(...) output.Content.SetContent(...) / SetHtmlContent(...) replace what's inside (text is encoded; HTML isn't) output.PreContent / PostContent add just inside the start / end tag await output.GetChildContentAsync() read what…}}
+{{picture 20-067-0 | What a tag helper can change. In Process ProcessAsync; output.TagName = "span"; output.Attributes.SetAttribute(...); output.Content.SetContent(...); output.PreContent PostContent; await output.GetChildContentAsync(); output.SuppressOutput(); What it does; rename the element (null removes the tag, keeps the content); add, change or remove attributes; replace what's inside (text is encoded; HTML isn't) add just inside the start end tag; read what the page wrote inside the element; write nothing at all}}
 
 Here’s a summary of what a tag helper can do with its output. You’ve now seen most of these. Change the tag name. Setting it to null removes the tag itself, but keeps what’s inside. Add, change, or remove attributes. Replace the content. `SetContent` encodes text safely. `SetHtmlContent` doesn’t, so encode anything that isn’t your own fixed HTML. Add HTML just inside the start or end tag. Read the child content, the HTML the page wrote inside.
 
@@ -159,6 +159,6 @@ And suppress output: write nothing. That’s useful for a tag helper that only s
 
 ### Guided exercise 3: two tag helpers in UI Lab
 
-{{picture 20-068-0 | Guided exercise 3: two tag helpers in UI Lab. Write <a external> and <card title='...'> then read the HTML they produce Check: target, rel, the hidden text, no 'external' attribute left; the card's title is encoded.}}
+{{picture 20-068-0 | Guided exercise 3: two tag helpers in UI Lab. Write <a external> and <card title="...">, then read the HTML they produce; Check: target, rel, the hidden text, no attribute left; the card's title is encoded.}}
 
 Guided exercise three, in the UI Lab project, or in a new MVC project of your own. Write the external link tag helper, with Html Target Element, and the `CardTagHelper`, with `GetChildContentAsync`. Make sure view imports has add `TagHelper` for your project. Then check the HTML in the browser’s developer tools: the link has target and rel, the hidden text is inside the link, and the external attribute is gone. Finally, try a card whose title is a less than sign, b, greater than sign, bold. With `HtmlEncode`, you should see those characters as text, not bold text. Then remove `HtmlEncode`, and see the difference for yourself. Put it back afterwards.

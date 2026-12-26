@@ -19,13 +19,13 @@ Here’s the tempting version. The edit action takes a task item, the same class
 
 ### Step 1: what the form really contains
 
-{{picture 19-095-0 | Step 1: what the form really contains. Real output - .NET SDK 10.0.114 - CaseOverpost's edit form for task 1 (Chromium) $ # the form tag, and the hidden Id <form method='post' class='task-form' action='/tasks/1/edit'> <input type='hidden' data-val='true' data-val-required='The Id field is required.' id='Id' name='Id' value='1'>}}
+{{picture 19-095-0 | Step 1: what the form really contains. Screenshot. Real output - .NET SDK 10.0.114 - CaseOverpost's edit form for task 1 (Chromium); $ the form tag, and the hidden Id; <form method="post" class="task-form" action="/tasks/1/edit">; <input type="hidden" data-val="true" data-val-required="The Id field is required." id="Id" name="Id" value="1">}}
 
 Step one: think like an attacker. Here’s the form for task one. The hidden input says: name Id, value one. Hidden doesn’t mean secret. It’s in the HTML, for anyone to read, and anyone to change. And task item has properties the form doesn’t show: Done, for example. Model binding fills any property whose name arrives. So I tried three attacks. For each one, I added or changed a field with one line of JavaScript, the kind anyone can type into the developer tools console, then clicked save.
 
 ### Step 2: three attacks, three successes
 
-{{picture 19-096-0 | Step 2: three attacks, three successes. Attack What! sent What really happened Mark done without task 3's status became: Done clicking Done edit task 3, plus Done=true redirected to /tasks/2: task 2 was Change another task edit task 1, with Id changed to 2 overwritten with 'Hacked' edit task 4, with an empty Skip the rules saved: the message said Saved '' title}}
+{{picture 19-096-0 | Step 2: three attacks, three successes. Attack What! sent What really happened; Mark done without; edit task 3, plus Done=true task 3's status became: Done clicking Done; edit task 1, with Id redirected to /tasks/2: task 2 was; task 2 overwritten with 'Hacked'; edit task 4, with an empty; Skip the rules title; saved: the message said Saved}}
 
 Step two: the results. All three attacks worked. First: I opened the edit page for task three, renew licence, and added a field, `Done=true`. After saving, its status was Done. I’d marked a task as done without ever pressing a Done button, which in a real app might mean approving a payment, or closing a support ticket. Second, and worse: I opened the edit page for task one, changed the hidden Id from one to two, typed the title Hacked, and saved.
 
@@ -33,7 +33,7 @@ The browser went to `/tasks/2`. Task two, call supplier, was gone, replaced by H
 
 ### This happens in real life
 
-{{picture 19-097-0 | This happens in real life. Mass assignment is on every security checklist Web frameworks in many languages have had well-known incidents, and the OWASP API security guidance lists it by name.}}
+{{picture 19-097-0 | This happens in real life. Mass assignment is on every security checklist; Web frameworks in many languages have had well-known incidents, and the OWASP API security guidance lists it by name.}}
 
 If this seems like an unlikely, made-up problem, it isn’t. The same mistake, under the name mass assignment, has caused well-known incidents in web frameworks in several languages. One of the most famous was in 2012, when a developer used it to add himself to a project on GitHub that he had no right to change, to prove the point to the framework’s authors. Today, OWASP, an organisation that publishes security guidance for web developers, describes mass assignment in its API security guidance, as one of the ways objects get changed by people who shouldn’t change them.
 
@@ -41,13 +41,13 @@ You’ll study OWASP’s lists in Chapter 27. For now, the rule is simple: never
 
 ### The list, after the attacks
 
-{{picture 19-098-0 | The list, after the attacks. e e TaskFlow Home Mytasks About My tasks 3 of 4 tasks still to do. Show: all - stillto do | Sort by: due date - priority - title Task Priority Due Write report, part 1 High Thu 5 Nov GENS Hacked High Thu 5 Nov @IErIEp Low Meditinr © 2026 - TaskFlow - Privacy - Chapter 19}}
+{{picture 19-098-0 | The list, after the attacks. A screenshot of the page in the browser. The text of the lesson describes it.}}
 
 Here’s CaseOverpost’s list after the attacks. Hacked, where call supplier used to be. A task with no title at all, just a priority. And renew licence, crossed out as done. The app never crashed, and never showed an error. Everything looked normal, except the data.
 
 ### Step 3: the cause, and the first fix
 
-{{picture 19-099-0 | Step 3: the cause, and the first fix. The cause First fix: an input model binding to TaskItem lets a visitor set any of Taskinput has only Title, Priority, Due and its properties: Id, Done, anything. Notes. Done and Id have nowhere to go.}}
+{{picture 19-099-0 | Step 3: the cause, and the first fix. The cause First fix: an input model; binding to lets a visitor set any of has only Title, Priority, Due and its properties: Id, Done, anything. Notes. Done and Id have nowhere to go.}}
 
 Step three: the cause. Model binding is generous: it fills every property whose name arrives. Bind to a class that has properties the visitor shouldn’t control, and the visitor controls them. The standard fix is exactly what TaskFlow does: a separate input model, `TaskInput`, with only the fields a visitor may change. Done and Id have nowhere to go, so they’re ignored. Then the action copies the allowed values onto the stored task, in the repository’s Update method.
 
@@ -55,13 +55,13 @@ Some people call these classes view models, or DTOs, data transfer objects. The 
 
 ### How the attack worked
 
-{{picture 19-100-0 | How the attack worked. The form shows The attacker adds Model binding Title, Priority, Due, Notes Done=true, or Id=2 fills every TaskItem property it finds The data is changed Replace(task) no error, no warning the stored task becomes that object}}
+{{picture 19-100-0 | How the attack worked. The form shows The attacker adds Model binding; Title, Priority, Due, Notes Done=true, or Id=2 fills every property it finds; The data is changed Replace(task); no error, no warning the stored task becomes that object}}
 
 Here’s the attack as a picture, so you can see where each piece failed. The form shows four fields. The attacker adds more, or changes the hidden one. The server can’t tell which fields the page really had. Model binding fills every `TaskItem` property whose name arrives: Done, and Id, included. The repository replaces the stored task with that object, trusting it completely. And the data is changed, silently. The fix has to break this chain: binding must not have access to Done and Id, and the stored task must be changed field by field, not replaced.
 
 ### Step 4: attacking the first fix
 
-{{picture 19-101-0 | Step 4: attacking the first fix. Real output - .NET SDK 10.0.114 - CaseHalfFixed: Edit(int id, TaskInput input) $ # edit task 1, add Done=true and Id=2, title 'Hacked again', save ended on: /tasks/2 Hacked again Saved 'Hacked again'. Priority High Due Thursday 5 November 2026 Status Overdue $ # and task 1? Write report Priority}}
+{{picture 19-101-0 | Step 4: attacking the first fix. Real output - .NET SDK 10.0.114 - CaseHalfFixed: Edit(int id, Taskinput input); $ # edit task 1, add Done=true and Id=2, title 'Hacked again', save; ended on: /tasks/2; Hacked again; Saved "Hacked again". Priority; High; Due; Thursday 5 November 2026; Status; Overdue; $ and task 1? Write report; Priority}}
 
 Step four: I edited task one again, added `Done=true`, and an Id of two, typed hacked again, and saved. Here’s what happened. The browser ended on `/tasks/2`. Task two was changed again: its title is hacked again. Done didn’t work, because task input has no Done. But the Id did. Task one was untouched. How? Task input has no Id property. But the action has a parameter called id, for the route value. And remember the binding sources from Chapter 18: without an attribute, model binding looks in the posted form first, then the route, then the query string.
 
@@ -69,7 +69,7 @@ The form had a field called Id, so the parameter got two from the form, not one 
 
 ### Step 5: the second fix, [FromRoute]
 
-{{picture 19-102-0 | Step 5: the second fix, [FromRoute]. TaskFlow/Controllers/TasksController.cs [HttpPost('(id:int:min(1))/edit')]}}
+{{picture 19-102-0 | Step 5: the second fix, [FromRoute]. Controllers/TasksController.cs`: // POST /tasks/3/edit [FromRoute]: the id comes from the address, never from the form; [HttpPost("{id:int:min(1)}/edit")]; [ValidateAntiForgeryToken]}}
 
 Step five: the second fix is one attribute. From route, on the id parameter. Now the id can only come from the address. A field called Id in the form is simply ignored. I added it to the Done action too, for the same reason.
 
@@ -81,17 +81,17 @@ The same fix applies to every POST action that takes an id from the address. The
 
 ### Step 6: the same attack, against the finished TaskFlow
 
-{{picture 19-104-0 | Step 6: the same attack, against the finished TaskFlow. Cx x) Real output - .NET SDK 10.0.114 - TaskFlow: Edit([FromRoute] int id, Taskinput input) $ # edit task 1, add Done=true and Id=2, title '.. (v2)', save ended on: /tasks/1 Write the monthly report (v2) Saved 'Write the monthly report (v2)'. Priority High Due Thursday 5 November 2026 Status Overdue}}
+{{picture 19-104-0 | Step 6: the same attack, against the finished TaskFlow. Real output .NET SDK 10.0.114 - TaskFlow: Edit([FromRoute] int id, TaskInput input); # edit task 1, add Done=true and Id=2, title (v2)', save; ended on: /tasks/1; Write the monthly report (v2); Saved "Write the monthly report (v2)". Priority; High; Due; Thursday 5 November 2026; Status; Overdue}}
 
 Step six: the same attack against the finished TaskFlow. Edit task one, add `Done=true`, change nothing else but add `Id=2`. The browser ended on `/tasks/1`: the task I was really editing, with its new title, and still overdue, not done.
 
-{{picture 19-105-0 | Step 6: the same attack, against the finished TaskFlow. Real output - .NET SDK 10.0.114 - TaskFlow: Edit([FromRoute] int id, TaskInput input) $ # and task 2? Call supplier Priority High Due Sunday 8 November 2026 Status To do Notes}}
+{{picture 19-105-0 | Step 6: the same attack, against the finished TaskFlow. Real output .NET SDK 10.0.114 - TaskFlow: Edit([FromRoute] int id, TaskInput input); $ # and task 2? Call supplier; Priority; High; Due; Sunday 8 November 2026; Status; To do; Notes}}
 
 And task two is still call supplier, due on the eighth, to do. Both injected fields were ignored. The fix is confirmed, with the same test that found the problem. Three lessons. Bind forms to input models with only the fields a visitor may change. Take ids from the route, with `FromRoute`, never from hidden fields you trust. And test your fixes by attacking them again: my first fix looked complete, and wasn’t. Chapter 27, on security, comes back to this, and to checking that a visitor is allowed to edit a task at all.
 
 ### Another tool: [Bind]
 
-{{picture 19-106-0 | Another tool: [Bind]. Real output - .NET SDK 10.0.114 - answered by FormsLab /bind/account and /bind/account-safe $ curl -X POST ../bind/account --data 'Name=Ana&IsAdmin=true&Id=7' Without [Bind]: Id=7, Name=Ana, IsAdmin=True $ curl -X POST ../bind/account-safe --data 'Name=Ana&IsAdmin=true&Id=7' With [Bind('Name')]: Id=0, Name=Ana, IsAdmin=False}}
+{{picture 19-106-0 | Another tool: [Bind]. Real output - .NET SDK 10.0.114 - answered by FormsLab /bind/account and /bind/account-safe; $ curl -X POST ../bind/account --data; Without [Bind]: Id=7, Name=Ana, IsAdmin=True; $ curl -X POST ../bind/account-safe --data; With [Bind("Name")]: Id=0, Name=Ana, IsAdmin=False}}
 
 You’ll meet one more tool for overposting, in older code and tutorials: the Bind attribute, which lists the only properties model binding may fill. FormsLab has an Account class, with an Id, a Name, and an `IsAdmin` flag, which no visitor should ever be able to set. I sent the same fields to two actions. Without Bind: Id seven, and `IsAdmin` true. A visitor just made themselves an administrator. With Bind, listing only Name: Id zero, and `IsAdmin` false.
 
@@ -99,7 +99,7 @@ The extra fields were ignored. It works. But it has two weaknesses. The list is 
 
 ### What the case study teaches
 
-{{picture 19-107-0 | What the case study teaches. Bind to input models Ids from the route Attack your fixes only the properties a visitor the first fix looked [FromRoute]: hidden fields may change exist on the complete; a second test class. are visible, and editable. showed it wasn't.}}
+{{picture 19-107-0 | What the case study teaches. Bind to input models Ids from the route Attack your fixes; the first fix looked complete; a second test showed it wasn't. only the properties a visitor may change exist on the class. [FromRoute]: hidden fields are visible, and editable.}}
 
 Let’s collect the case study’s lessons in one place. One: bind forms to input models, with only the properties a visitor may change. What isn’t on the class can’t be set. Two: take ids from the route, with `FromRoute`. Hidden fields are part of the page, so they’re visible, and anyone can change them. And three, perhaps the most important: after fixing a security problem, attack the fix, with the same tests and a few new ones. My first fix stopped one attack and missed another. Only testing showed it.
 
@@ -107,7 +107,7 @@ Let’s collect the case study’s lessons in one place. One: bind forms to inpu
 
 ### Independent practice (in your practice materials)
 
-{{picture 19-108-0 | Independent practice (in your practice materials). A — Sunny Café's contact form B— No shouting Name, Email (required), Topic (from a list), A custom validation attribute, [NoShouting], Message (10-1000 characters), and a 'you that refuses a TaskFlow title written entirely may reply' box that must be ticked. in capital letters.}}
+{{picture 19-108-0 | Independent practice (in your practice materials). Sunny Café's contact form No shouting; Name, Email (required), Topic (from a list), A custom validation attribute, [NoShouting], Message (10-1000 characters), and a 'you that refuses a TaskFlow title written entirely may box that must be ticked. in capital letters.}}
 
 Two independent exercises. The solutions are in FormsLab, at `/contact`, and in the Task Flow Practice project, under Solutions. I ran both, and practice A taught me two lessons I hadn’t planned, which I’ll share after you’ve tried it. Practice A: Sunny Café’s contact form. A name. An email, which is required this time. A topic, chosen from a list. A message of ten to a thousand characters. And a checkbox, you may reply to me by email, which must be ticked before the form can be sent. Practice B: a custom validation attribute.
 
@@ -115,7 +115,7 @@ You can write your own, by inheriting from validation attribute, and overriding 
 
 ### Hints, if you get stuck
 
-{{picture 19-109-0 | Hints, if you get stuck. copy the Order form's structure: a model, a controller with GET and POST, a view a Topic <select> with an empty first option, and [AllowedValues] test with JavaScript on AND off, and read every message class NoShoutingAttribute : ValidationAttribute, override IsValid(object? value) return true for empty values: [Required] handles those char.IsLetter and char.IsLower, with LINQ's Any}}
+{{picture 19-109-0 | Hints, if you get stuck. copy the Order form's structure: a model, a controller with GET and POST, a view; a Topic <select> with an empty first option, and [AllowedValues]; test with JavaScript on AND off, and read every message; class NoShoutingAttribute ValidationAttribute, override IsValid(object? value); return true for empty values: [Required] handles those; and with LINQ's Any}}
 
 Some hints before you look at the solutions. For A, copy the structure of the order form: a model with attributes, a controller with a GET and a POST, and a view with `asp-for`. The topic is a select with an empty first option, like choose, plus allowed values, so a topic must really be chosen. And test it with JavaScript on, and off, reading every message. That’s how I found two bugs in my own first version.
 
@@ -133,7 +133,7 @@ The fix: rename the parameter, to contact. Never give an action’s parameter th
 
 ### Lesson 2: a rule the browser got wrong
 
-{{picture 19-111-0 | Lesson 2: a rule the browser got wrong. | [Range(typeof(bool), 'true', 'true')] on Consent: a common way to say The rule ‘must be ticked' The HTML data-val-range-min='True' data-val-range-max='True' on the checkbox JavaScript on every field filled, box ticked: no POST, and still 'Please agree...’ JavaScript off the server accepted the ticked box, and sent the form The fix no Range: the action checks Consent, and uses…}}
+{{picture 19-111-0 | Lesson 2: a rule the browser got wrong. The rule; The HTML; JavaScript on; JavaScript off; The fix; [Range(typeof(bool), "true", "true")] on Consent: a common way to say 'must be; data-val-range-min="True" data-val-range-max="True" on the checkbox; every field filled, box ticked: no POST, and still the server accepted the ticked box, and sent the form; no Range: the action checks Consent, and uses AddModelError}}
 
 And the second lesson. To say the checkbox must be ticked, I first used a range attribute, from true to true. You’ll find that suggestion in many places online. `asp-for` turned it into a range rule for the browser, with minimum true and maximum true. With JavaScript on, I filled in every field, ticked the box, and clicked send. Nothing was sent. The page still said: please agree. The browser’s range rule is designed for numbers, and it never accepted the ticked box.
 
@@ -143,7 +143,7 @@ The lesson: test every form with JavaScript on, and off, and don’t trust a rul
 
 ### The solutions, running
 
-{{picture 19-112-0 | The solutions, running. TaskFlow FormsLab Home Privacy Home My tasks About Contact us Add a task Name + Please don't write the whole Title in capital letters. Please tell us your name. Title Email CALL SUPPLIER NOW Please don't write the whole Title in capital letters. We need an email address to reply to. Priority Topic Medium Choose... Please choose a topic. Due date (optional) mm/dd/yyyy Message Notes (optional) P…}}
+{{picture 19-112-0 | The solutions, running. Screenshot. Real screenshots - Chromium; FormsLab Home Privacy TaskFlow Home About; Contact us Add a task; Name Please don't write the whole Title in capital letters. Please tell us your name. Title; Email CALL SUPPLIER NOW; Please don't write the whole Title in capital letters. We need an email address to reply to. Priority; Topic Medium; Choose... Please choose a topic. Due date (optional); Message mm/dd/yyyy; Notes (optional); Please write a message. A: /contact, empty B: title in capitals}}
 
 And the finished solutions. On the left, the contact form after clicking send with nothing filled in: four messages, from the browser. With everything filled in, but the box not ticked, the server answered: please agree, so that we can reply. And with the box ticked, it redirected to `/contact/sent`: thanks, Ana, we’ll reply to `ana@example.com`. On the right, practice B: the title call supplier now, in capitals. The custom attribute has no browser version, so the form was posted, and the server answered: please don’t write the whole title in capital letters.
 
@@ -169,7 +169,7 @@ Then: does the text have letters, and does it have any small letters? It’s val
 
 ### Stretch goals (not built or tested here)
 
-{{picture 19-116-0 | Stretch goals (not built or tested here). | Show how many characters are left in a few lines of JavaScript, from Chapter 15, reading Notes maxlength Refuse due dates more than a year away one more AddModelError in Create and Edit Let the contact form choose several ' List<string> Topics, checkboxes with name='Topics topics Make [NoShouting] work in the browser a client-side adapter in JavaScript (research it) too}}
+{{picture 19-116-0 | Stretch goals (not built or tested here). Show how many characters are left in a few lines of JavaScript, from Chapter 15, reading Notes maxlength; Refuse due dates more than a year away one more AddModelError in Create and Edit; Let the contact form choose several; List<string> Topics, checkboxes with name="Topics" topics; Make [NoShouting] work in the browser; a client-side adapter in JavaScript (research it)}}
 
 And if you’d like more practice, here are four stretch goals. I haven’t built or tested these, so there are no solutions, and no promises: they’re for exploring. Show how many characters are left in the notes box, with a little JavaScript from Chapter 15. Refuse due dates more than a year away. Let the contact form choose several topics, with checkboxes bound to a list. And, the hardest one: make no shouting work in the browser too. That needs a small JavaScript adapter for the validation library. Search the documentation for client-side validation of custom attributes.
 
@@ -177,13 +177,13 @@ And if you’d like more practice, here are four stretch goals. I haven’t buil
 
 ### Common mistakes, and how to spot them
 
-{{picture 19-117-0 | Common mistakes, and how to spot them. Mistake What happens Fix Not checking ModelState.IsValid bad data is saved if (IModelState.IsValid) return View(input); Redirecting when invalid the form comes back empty return View(input), not a redirect Binding to the stored class overposting: Done, Id, anything an input model Trusting a hidden Id another record is changed [FromRoute] int id Parameter named like a property th…}}
+{{picture 19-117-0 | Common mistakes, and how to spot them. Mistake What happens Fix; Not checking bad data is saved; View(input); Redirecting when invalid the form comes back empty return View(input), not a redirect Binding to the stored class overposting: Done, Id, anything an input model Trusting a hidden Id another record is changed [FromRoute] int id; Parameter named like the whole model comes back empty rename the parameter; Only testing with JavaScript on server or browser rules disagree test both ways; [DataType(DataType.Date)]; view … The picture shows more.}}
 
 Here are this chapter’s common mistakes. Not checking `ModelState.IsValid`: bad data is saved, whatever the attributes say. Redirecting when the input is invalid, instead of returning the view: the visitor’s typing is lost. Binding a form to the class you store: overposting. Trusting an id from the form: use `FromRoute`. A parameter with the same name as one of the model’s properties: the model comes back empty. Only testing with JavaScript on, so you never see what the server does, or that a browser rule can’t be satisfied. And not looking at the HTML `asp-for` writes, like the date that became a text box.
 
 ### A form won’t save? Check in this order
 
-{{picture 19-118-0 | A form won’t save? Check in this order. Is there a message on the page, or in the summary? Read it No message? Use asp-validation-summary='All' while you debug Field names: does name='...' match the property, letter for letter? Is a parameter named like one of the model's properties? Is the value convertible: a date, a number with a comma? Does the browser block it? Try with JavaScript off}}
+{{picture 19-118-0 | A form won’t save? Check in this order. Is there a message on the page, or in the summary? Read it; No message? Use asp-validation-summary="All" while you debug; Field names: does name="..." match the property, letter for letter? is a parameter named like one of the model's properties? Is the value convertible: a date, with a comma? Does the browser block it? Try with JavaScript off}}
 
 And a checklist for the most common forms problem: a form that just won’t save. Work through it in order. One: is there a message on the page? Read it slowly. Two: no message anywhere? Switch the summary to All while you debug. Some errors, like the parameter name problem, only show there. Three: check that each field’s name matches its property. View the page source: `asp-for` writes them for you, but hand-written fields can be wrong. Four: is the action’s parameter named like one of the model’s properties? Message, for example. Five: can the value be converted? Dates in text boxes, and numbers with commas, are the usual suspects.
 

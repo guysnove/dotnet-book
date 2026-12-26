@@ -9,7 +9,7 @@ lesson: 3
 
 ### Arithmetic operators
 
-{{picture 06-025-0 | Arithmetic operators. Operator Meaning Example Result Add 7+2 Subtract 7-2 Multiply 7*2 14 Divide 7/2 3 (!) % Remainder ('modulo') 7% 2}}
+{{picture 06-025-0 | Arithmetic operators. Operator Meaning Example Result; + Add 7+*2 9 Subtract 7-2 5 Multiply 7*2 14 Divide 7/2 3; Remainder ("modulo") 1}}
 
 Now let’s calculate. C# has five arithmetic operators. An operator is a symbol that does something with values. Plus adds. Minus subtracts. Multiplication uses a star, an asterisk, not the letter x, because x could be a variable’s name. Division uses a forward slash. And look at the result. Seven divided by two is three? Not three and a half? That’s not a typo. It’s one of the biggest surprises in programming, and we’ll look at it closely in a moment.
 
@@ -21,7 +21,7 @@ And the percent sign is the remainder operator, also called modulo. `7 % 2` mean
 
 Here’s a program called Arithmetic, which tries every operator. Lines 2 to 6 print the results of the five operators, using seven and two. Line 7 divides 7.0 by two. Notice the point zero. And lines 9 to 12 use division and remainder together, to turn a number of minutes into hours and minutes.
 
-{{picture 06-027-0 | Arithmetic: the operators in action. Terminal - real output $ dotnet run 9 5 14 3 1 Boe 135 minutes = 2 h 15 min}}
+{{picture 06-027-0 | Arithmetic: the operators in action. Text in a terminal window. The text of the lesson describes it.}}
 
 Here’s the real output. Nine, five, 14. Then three, for seven divided by two. One, for the remainder. Then 3.5, for 7.0 divided by two. And 135 minutes is two hours, 15 minutes. Let’s understand each of these.
 
@@ -29,7 +29,7 @@ Here’s the real output. Nine, five, 14. Then three, for seven divided by two. 
 
 ### Integer division: whole numbers in, whole number out
 
-{{picture 06-028-0 | Integer division: whole numbers in, whole number out. int / int double / int the answer is cut to a whole number if either side has decimals, so does the answer e7/233 ©7.0/22793.5 e1/3°20 1.0 / 3 > 0.333.. e-7/25 -3 e (double)7 / 2 9 3.5 The decimals are thrown away, not rounded Rule: if both numbers are whole numbers, the result is a whole number.}}
+{{picture 06-028-0 | Integer division: whole numbers in, whole number out. int int double int; the answer is cut to a whole number if either side has decimals, so does the answer; 0.333.. (double)7 2 3.5; The decimals are thrown away, not rounded; Rule: if both numbers are whole numbers, the result is a whole number.}}
 
 Here’s the rule that explains seven divided by two giving three. It’s called integer division. When both numbers are ints, whole numbers, C# does whole-number division, and the result is also an int. Since an int can’t hold three and a half, the decimal part is simply thrown away. Not rounded: thrown away. So seven divided by two is three. One divided by three is zero. And minus seven divided by two is minus three, because the decimals are cut off towards zero. I ran that last one, and it really prints minus three.
 
@@ -37,11 +37,11 @@ If either number has decimal places, the division is done with decimals, and the
 
 ### Where the remainder operator % is useful
 
-{{picture 06-029-0 | Where the remainder operator % is useful. Even or odd? Splitting units 135 minutes: 135 / 60 = 2 hours, 135 % 60 n % 2is O for even numbers and 1 for odd = 15 minutes numbers (8 % 2 = 0) Every Nth item Going round ina circle n % 3 == Ois true for 3, 6, 9... (colour every Hours on a clock: (22 + 5) % 24 =3,s05 third table row) hours after 22:00 is 03:00}}
+{{picture 06-029-0 | Where the remainder operator % is useful. Splitting units Even or odd? 135 minutes: 135 60 = 2 hours, 135 60 2 is for even numbers and 1 for odd = 15 minutes numbers (8 2 = 0); Every Nth item Going round in a circle; 3 true for 3, 6, 9... (colour every Hours on a clock: (22 + 5) 24=3,s05 third table row) hours after 22:00 is 03:00}}
 
 Integer division and the remainder work beautifully together. Here are four common uses of the remainder operator. Splitting units. 135 divided by 60 is two, the whole hours. And `135 % 60` is 15 the minutes left over. That’s exactly what our program did. The same idea turns seconds into minutes, or cents into euros and cents. Even or odd. A `number % 2` is zero if the number is even, and one if it’s odd. `8 % 2` is zero, so eight is even. Every Nth item.
 
-A `number % 3` equals zero for three, six, nine, and so on. Web pages use this idea to colour every other row of a table, or to start a new row of products every four items. And going round in a circle, like a clock. 22 plus five is 27, and `27 % 24` is three. So five hours after ten in the evening is three in the morning. The remainder wraps the number back round.
+`number % 3 == 0` is true for three, six, nine, and so on. Web pages use this idea to colour every other row of a table, or to start a new row of products every four items. And going round in a circle, like a clock. 22 plus five is 27, and `27 % 24` is three. So five hours after ten in the evening is three in the morning. The remainder wraps the number back round.
 
 ## Order of operations {: data-t="1898" }
 
@@ -81,9 +81,9 @@ Here’s the real output, confirming all six. Two, two, 2.5, 18 a 104 and False.
 
 {{output 06/Arithmetic}}
 
-Changing a variable based on its own value is so common that C# has shortcuts for it. Score starts at ten. Score plus equals five means score becomes score plus five. Now it’s 15. This is called compound assignment. Minus equals two: now 13. Times equals two: now 26. There’s also divide equals, and percent equals. And score plus plus adds exactly one. Now 27. There’s also minus minus, which subtracts one. Adding one to something is called incrementing, and subtracting one is decrementing.
+Changing a variable based on its own value is so common that C# has shortcuts for it. Score starts at ten. `score += 5` means that score becomes score plus five. Now it’s 15. This is called compound assignment. `score -= 2`: now 13. `score *= 2`: now 26. There’s also `/=` and `%=`. And `score++` adds exactly one. Now 27. There’s also `--`, which subtracts one. Adding one to something is called incrementing, and subtracting one is decrementing.
 
-You’ll use plus plus all the time in Chapter 8, for counting in loops. The real output: `score = 27`. Exactly as we worked out.
+You’ll use `++` all the time in Chapter 8, for counting in loops. The real output: `score = 27`. Exactly as we worked out.
 
 ### X++ Or ++X?
 
@@ -91,7 +91,7 @@ You’ll use plus plus all the time in Chapter 8, for counting in loops. The rea
 
 {{output 06/PlusPlus}}
 
-You’ll see plus plus written in two ways: after the variable, and before it. On a line of its own, they do exactly the same thing. They only differ when used inside a bigger expression. Here’s a real test. A plus plus, with the plus signs after, is called post-increment. It gives you the old value first, and then adds one. So b gets five, and then a becomes six. Plus plus c, with the plus signs before, is pre-increment.
+You’ll see `++` written in two ways: after the variable, and before it. On a line of its own, they do exactly the same thing. They only differ when used inside a bigger expression. Here’s a real test. `a++`, with the plus signs after, is called post-increment. It gives you the old value first, and then adds one. So b gets five, and then a becomes six. `++` c, with the plus signs before, is pre-increment.
 
 It adds one first, and then gives you the new value. So c becomes six, and d gets six. The real output confirms it. A six, b five. C six, d six. My advice: avoid using `PlusPlus` inside bigger expressions. Put it on its own line, where the two forms are identical, and nobody has to think about it. Clear code beats clever code.
 
@@ -99,7 +99,7 @@ It adds one first, and then gives you the new value. So c becomes six, and d get
 
 ### Exercise 1: temperature converter
 
-{{picture 06-035-0 | Exercise 1: temperature converter. Create A console app called TempConverter Ask 'Temperature in Celsius: ' and read the answer Convert double celsius = double.Parse(Console.ReadLine() ?? '0'); Calculate Fahrenheit = Celsius x 9/5 + 32 Print '21.5 C = 70.7 F' with one decimal place: (fahrenheit:F1)}}
+{{picture 06-035-0 | Exercise 1: temperature converter. Create; Ask; Convert; Calculate; Print; A console app called TempConverter; "Temperature in Celsius: and read the answer; double celsius = double.Parse(Console.ReadLine(); Fahrenheit = Celsius x 9/5 + 32; "21.5 C = 70.7 F" with one decimal place: {fahrenheit:F1} }}
 
 Time for your first guided exercise. You’ll write a temperature converter, from Celsius to Fahrenheit. Create a console app called TempConverter. Ask the user for a temperature in Celsius. The answer is text, so you need to turn it into a number. I’ll explain this line properly later in the chapter. For now, type it exactly as shown: double `celsius = double.Parse`, and inside the brackets, `Console.ReadLine`, two question marks, and zero in quotes. Calculate Fahrenheit, using the formula: Celsius times nine, divided by five, plus 32. Store it in a double variable called fahrenheit.
 
@@ -113,7 +113,7 @@ Test it with zero, which should give 32 and 100, which should give 212.
 
 Here’s one possible answer. The question, and the conversion of the answer into a double. The formula. Celsius times nine, divided by five, plus 32. Because celsius is a double, the whole calculation is done with decimals. And the output, with F one for one decimal place.
 
-{{picture 06-037-2 | Exercise 1, running, and a trap. Terminal - real output $ dotnet run Temperature in Celsius: 21.5 21.5 C = 70.7 F $ # the same formula, written as 9 / 5 * celsius + 32 53.5}}
+{{picture 06-037-2 | Exercise 1, running, and a trap. Terminal real output; $ dotnet run; Temperature in Celsius: 0 C = 32.0 F; 21.5 = 70.7 F; # the same formula, written as 9 / 5 celsius + 32}}
 
 Here’s a real run. 21.5 Celsius is 70.7 Fahrenheit. Correct. Now, a trap. Many people write the formula the other way round: nine divided by five, times celsius, plus 32. In maths, that’s the same thing. But I tested it, and with 21.5, it gives 53.5. Wrong! Can you see why? Nine divided by five is done first, and both are ints. So it’s integer division: 1.8 becomes just one. Then one times 21.5, plus 32 is 53.5.
 
@@ -123,9 +123,9 @@ In the first version, celsius times nine came first, which made a double, so the
 
 ### Halfway check: four quick questions
 
-{{picture 06-038-0 | Halfway check: four quick questions. Qa Which line is wrong? int n = 5; n = 6; int n = 7; What type is the literal 4.0 ? And 4.0m ? @ «2 © 2: What is 20/6 ? And 20 % 6 ? QO a x is 3. After x *= 2; x++; what is x?}}
+{{picture 06-038-0 | Halfway check: four quick questions. Which line is wrong? int = 5; = 6; int = 7; What type is the literal 4.0 And 4.0m; What is 20 6 And 20 6; x is 3. After x 2; x++; what is x?}}
 
-We’re about halfway through the chapter. Let’s check what’s stuck so far, with four quick questions. Question one. Which of these three lines is wrong? Int `n = 5`. `n = 6`. Int `n = 7`. Question two. What type is the literal 4.0? And 4.0 m? Question three. What is 20 divided by six, with ints? And `20 % 6`? Question four. X is three. After x times equals two, and then x plus plus, what is x?
+We’re about halfway through the chapter. Let’s check what’s stuck so far, with four quick questions. Question one. Which of these three lines is wrong? Int `n = 5`. `n = 6`. Int `n = 7`. Question two. What type is the literal 4.0? And 4.0 m? Question three. What is 20 divided by six, with ints? And `20 % 6`? Question four. X is three. After `x *= 2`, and then `x++`, what is x?
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -137,7 +137,7 @@ The answers. One: the third line is wrong, because n is declared twice. The seco
 
 ### Exercise 2: seconds to hours, minutes and seconds
 
-{{picture 06-039-0 | Exercise 2: seconds to hours, minutes and seconds. Create A console app called TimeSplitter 'Number of seconds: ' and convert with Ask int.Parse(Console.ReadLine() ?? '0') Hours Use / with 3600 (seconds in an hour) Minutes and seconds Use % and / together Print '7384s=2h3min4s'}}
+{{picture 06-039-0 | Exercise 2: seconds to hours, minutes and seconds. Create A console app called TimeSplitter; "Number of seconds: and convert with; Ask int.Parse(Console.ReadLine() "0"); Hours Use with 3600 (seconds in an hour); Minutes and seconds Use and together; Print "7384s=2h3min4s"}}
 
 Guided exercise two practises integer division and the remainder together. You’ll turn a number of seconds into hours, minutes, and seconds. Create a console app called TimeSplitter. Ask for a number of seconds, and convert the answer with `int.Parse`, the whole-number version of what you used in exercise one. Work out the hours, using division by 3600 the number of seconds in an hour. Work out the minutes and seconds left over, using the remainder operator, and division. This is the tricky part. Think about it step by step. And print it in this format. 7384 seconds should be two hours, three minutes, and four seconds.
 
@@ -175,13 +175,13 @@ The fixed version divides by 3.0. Now it’s a double division, giving 7.66 repe
 
 {{output 06/Money}}
 
-Now, the promised explanation of why money uses decimal. Here’s a program called Money. It adds 0.1 and 0.2, once as doubles, and once as decimals. Line 2 adds them as doubles. Line 3 adds them as decimals, with the m suffix. Lines 4 and 5 print both results. And lines 6 and 7 ask: is the result exactly 0.3? The double equals sign means: are these equal? You’ll learn more about it shortly. Here’s the real output, and it surprises everyone. As a double, 0.1 plus 0.2 is zero point 3000, and so on, 4. Not exactly 0.3!
+Now, the promised explanation of why money uses decimal. Here’s a program called Money. It adds 0.1 and 0.2, once as doubles, and once as decimals. Line 2 adds them as doubles. Line 3 adds them as decimals, with the m suffix. Lines 4 and 5 print both results. And lines 6 and 7 ask: is the result exactly 0.3? The `==` sign means: are these equal? You’ll learn more about it shortly. Here’s the real output, and it surprises everyone. As a double, 0.1 plus 0.2 is zero point 3000, and so on, 4. Not exactly 0.3!
 
 And so the question, is it exactly 0.3, gets the answer False. As a decimal, it’s exactly 0.3, and the answer is True.
 
 ### Why the difference?
 
-{{picture 06-044-0 | Why the difference?. double decimal stores numbers in binary (base 2) stores numbers in base 10 e@ 0.1 can't be written exactly in binary @ 0.1is stored exactly e Like 1/3 = 0.3333... in decimal e Matches how people write money e Tiny errors, very fast e Exact, a little slower e Fine for measurements, science, graphics e Use for prices, balances, totals}}
+{{picture 06-044-0 | Why the difference? double decimal; stores numbers in binary (base 2) stores numbers in base 10; be written exactly in binary stored exactly; Like 1/3 = 0.3333... in decimal Matches how people write money; Tiny errors, very fast Exact, a little slower; Fine for measurements, science, graphics Use for prices, balances, totals; A rounding error of per sale adds up across millions of sales.}}
 
 Why does this happen? A double stores numbers in binary, base two, because that’s what processors are built for. And here’s the problem: 0.1 can’t be written exactly in binary. It’s like trying to write one third in our normal decimal numbers: zero point 333, forever. You have to stop somewhere, so there’s a tiny error. That makes doubles very fast, and fine for things like measurements, science, and graphics, where a tiny error doesn’t matter.
 

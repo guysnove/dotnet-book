@@ -7,7 +7,7 @@ lesson: 7
 
 ### Guessing versus looking
 
-{{picture 10-125-0 | Guessing versus looking. Debugging by guessing Debugging with a debugger change something, run, hope pause, look, understand e@ Read the code and imagine what happens e Pause the program at any line e Add Console.WriteLine everywhere e@ See every variable's real value e@ Run one line at a time e Change things until it seems to work e Never quite sure why it was wrong e Find the exact line where reality differs}}
+{{picture 10-125-0 | Guessing versus looking. Debugging by guessing; change something, run, hope; Read the code and imagine what happens Add Console.WriteLine everywhere Change things until it seems to work; Never quite sure why it was wrong; Debugging with a debugger; pause, look, understand; Pause the program at any line See every variable's real value Run one line at a time; Find the exact line where reality differs}}
 
 Now, the second big topic of this chapter: debugging. A bug is a mistake that makes a program do the wrong thing. Every programmer writes bugs, every day. What separates beginners from professionals is how quickly they find them. Most beginners debug by guessing. They read the code, imagine what it does, change something, and run it again. Or they scatter WriteLine calls everywhere, to print values. That sometimes works. But often you fix the symptom, without ever understanding the cause.
 
@@ -15,7 +15,7 @@ A debugger is a tool that lets you pause your program at any line, while it’s 
 
 ### The debugger’s vocabulary
 
-{{picture 10-126-0 | The debugger’s vocabulary. Word Means VS Code key Breakpoint A line where the program will pause FQ (or click the margin) Start debugging Run the program with the debugger attached FS Step over Run this line, then pause on the next one F10 Step into If this line calls a method, go inside it F11 Step out Finish this method, pause back in the caller Shift+F11 Continue Run until the next breakpoint, or the end FS Call s…}}
+{{picture 10-126-0 | The debugger’s vocabulary. Word; Breakpoint; Start debugging; Step over Step into Step out; Continue; Call stack; Means; A line where the program will pause; Run the program with the debugger attached; Run this line, then pause on the next one; If this line calls a method, go inside it Finish this method, pause back in the caller Run until the next breakpoint, or the end; The chain of method calls that led here; VS Code key; (or click the margin) FS; F10; F11; Shift+F11; a panel}}
 
 Here’s the debugger’s vocabulary. The names are almost the same in every debugger, in every language. A breakpoint is a line where the program will pause. In VS Code, you click in the margin to the left of a line number, and a red dot appears. Or you press F9. Start debugging runs your program with the debugger attached. In VS Code, F5. Step over runs the current line, then pauses on the next. If the line calls a method, the method runs completely, without stopping. F10. Step into is the same, except that if the line calls one of your methods, you go inside it, and pause on its first line. F11.
 
@@ -23,7 +23,7 @@ Step out finishes the current method, and pauses back where it was called from. 
 
 ### Debugging in VS Code: what you’ll see
 
-{{picture 10-127-0 | Debugging in VS Code: what you’ll see. Seta breakpoint click left of the line number: a red dot appears Run and Debug press F5; the first time, choose C# and your project if asked Paused the current line is highlighted in yellow, and a toolbar appears at the top Variables panel on the left: every local variable and its value right now Watch and Call Stack type an expression to watch it; see which methods led here Hov…}}
+{{picture 10-127-0 | Debugging in VS Code: what you’ll see. breakpoint click left of the line number: a red dot appears; Run and Debug F5; the first time, choose C# and your project if asked Paused the current line is highlighted in yellow, and a toolbar appears at the top Variables panel on the left: every local variable and its value right now; Watch and Call Stack type an expression to watch it; see which methods led here; Hover hover over any variable in the code to see its value}}
 
 Here’s what debugging looks like in VS Code, with the C# Dev Kit from Chapter 3. This screen is a description, not a recording: menus can move a little between versions. After this, I’ll show you a real debugging session, recorded with a command-line debugger, so you can see the real values. Click to the left of a line number. A red dot appears: that’s your breakpoint. Press F5, or open the Run and Debug view on the left, and click its button.
 
@@ -45,7 +45,7 @@ The real output: 7.50. Not 14.10. Somehow, 6.60 went missing. Time to look insid
 
 ### Pausing at a breakpoint
 
-{{picture 10-130-0 | Pausing at a breakpoint. Terminal - real netcoredbg session (paths shortened, start-up messages omitted) $ break Program.cs:11 Breakpoint 1 at Program.cs:11 $ run stopped, reason: breakpoint 1 hit frame = OrderTotal() at .../BuggyTotal/Program.cs:11 $ print i i=l $ print total total = 0 $ print amounts[i] amounts[i] = 7.50}}
+{{picture 10-130-0 | Pausing at a breakpoint. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ break Program.cs:11; Breakpoint 1 at Program.cs:11; $ run; stopped, reason: breakpoint 1 hit; frame = OrderTotal() at .../BuggyTotal/Program.cs:11; $ print i; i=1; $ print total; total = 0; $ print amounts[i]; amounts[i] = 7.50}}
 
 Here’s a real debugging session, using a free command-line debugger called netcoredbg. The commands are typed, but they do exactly what VS Code’s buttons do. First: set a breakpoint on line 11, the line that adds to the total. Run. The program starts, and pauses at the breakpoint, inside OrderTotal, at line 11. This is the very first time the loop body runs. Now ask questions. What’s i? One. Hmm. Interesting. What’s total? Zero, as expected.
 
@@ -53,13 +53,13 @@ And what’s amounts of i, the amount about to be added? 7.50. That’s the seco
 
 ### Call stack and stepping
 
-{{picture 10-131-0 | Call stack and stepping. Terminal - real netcoredbg session (paths shortened, start-up messages omitted) $ backtrace #0: OrderTotal() at .../BuggyTotal/Program.cs:11 #1: <Main>$() at .../BuggyTotal/Program.cs:3 $ next stopped, reason: end stepping range frame = OrderTotal() at .../BuggyTotal/Program.cs:12 $ next stopped, reason: end stepping range frame = OrderTotal() at .../BuggyTotal/Program.cs:9 $ print total tota…}}
+{{picture 10-131-0 | Call stack and stepping. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); backtrace; #0: OrderTotal() at .../BuggyTotal/Program.cs:11; #1: <Main>$() at .../BuggyTotal/Program.cs:3; $ next; stopped, reason: end stepping range; frame = OrderTotal() at .../BuggyTotal/Program.cs:12; $ next; stopped, reason: end stepping range; frame = OrderTotal() at .../BuggyTotal/Program.cs:9; $ print total; Total: 7.50}}
 
-Let’s see a few more tools while we’re paused. Backtrace shows the call stack: we’re in OrderTotal, at line 11, which was called from the main code at line 3. Next is step over. It runs line 11, and pauses on line 12, the closing brace of the loop. Next again goes back to line 9, the for line, where i plus plus runs and the condition is checked again. Total is now 7.50. And because i becomes two, which isn’t less than the length, the loop is about to end.
+Let’s see a few more tools while we’re paused. Backtrace shows the call stack: we’re in OrderTotal, at line 11, which was called from the main code at line 3. Next is step over. It runs line 11, and pauses on line 12, the closing brace of the loop. Next again goes back to line 9, the for line, where `i++` runs and the condition is checked again. Total is now 7.50. And because i becomes two, which isn’t less than the length, the loop is about to end.
 
-{{picture 10-132-0 | Call stack and stepping. Terminal - real netcoredbg session (paths shortened, start-up messages omitted) $ continue Total: 7.50 stopped, reason: exited, exit-code: 0}}
+{{picture 10-132-0 | Call stack and stepping. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ continue; Total: 7.50; stopped, reason: exited, exit-code: 0}}
 
-Continue lets the program finish, and it prints 7.50 as before. The fix is one character: int i equals zero. The fixed version, in this chapter’s solutions, prints 14.10. One more tip: in VS Code, you could also have added a watch on amounts of i, and watched it change at every step.
+Continue lets the program finish, and it prints 7.50 as before. The fix is one character: `int i = 0`. The fixed version, in this chapter’s solutions, prints 14.10. One more tip: in VS Code, you could also have added a watch on amounts of i, and watched it change at every step.
 
 ### ConditionalBreak: one bad order in a hundred
 
@@ -73,7 +73,7 @@ The day total is 738 which looks plausible. But someone checking the till says i
 
 ### A conditional breakpoint
 
-{{picture 10-135-0 | A conditional breakpoint. Terminal - real netcoredbg session (paths shortened, start-up messages omitted) $ break Program.cs:12 if orders[i] < 0 Breakpoint 1 at Program.cs:12 $ run stopped, reason: breakpoint 1 hit frame = <Main>$() at .../ConditionalBreak/Program.cs:12 $ print i i= 72 $ print orders[i] orders[i] = -50.00 $ print total total = 571.00}}
+{{picture 10-135-0 | A conditional breakpoint. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ break Program.cs:12 if orders[i] < 0; Breakpoint 1 at Program.cs:12; $ run; stopped, reason: breakpoint 1 hit; frame = <Main>$() at .../ConditionalBreak/Program.cs:12; $ print i; 1 = 72; $ print orders[i]; orders[72] = -50.00m; $ print total; total = 571.00}}
 
 The real session. The breakpoint on line 12 has a condition: if orders of i is less than zero. The program only pauses when that’s true. Run. It races through the first 72 orders without stopping, and pauses once. I is 72 and that order is minus 50. Found it, in one step. And the total so far is 571. In VS Code, you do the same by right-clicking the red dot, choosing Edit Breakpoint, and typing the condition.
 
@@ -81,17 +81,17 @@ There’s also a logpoint: a breakpoint that doesn’t pause, but prints a messa
 
 ### A breakpoint inside a property
 
-{{picture 10-136-0 | A breakpoint inside a property. Terminal - real netcoredbg session (paths shortened, start-up messages omitted) $ break Program.cs:29 Breakpoint 1 at Program.cs:29 $ run stopped, reason: breakpoint 1 hit, times= 1 frame = MenuItem.set_Price() at .../Properties/Program.cs:29 $ print value value = 1.80 $ backtrace #0: MenuItem.set_Price() at .../Properties/Program.cs:29 #1: Program.<Main>$() at .../Properties/Program.c…}}
+{{picture 10-136-0 | A breakpoint inside a property. Terminal real netcoredbg session (paths shortened, start-up messages omitted); $ break; Breakpoint 1 at Program.cs:29; $ run; stopped, reason: breakpoint 1 hit, times= 1; frame = MenuItem.set_Price() at .../Properties/Program.cs:29; $ print value; value = 1.80; $ backtrace; #0: MenuItem.set_Price() at .../Properties/Program.cs:29; #1: Program.<Main>$() at .../Properties/Program.cs:2}}
 
 Breakpoints work inside properties too, which is a great way to answer the question: who is changing this value? Here’s a real session on the Properties program from earlier, with a breakpoint on line 29, the check inside the Price setter. It stops in `set_Price`. That’s the real name .NET gives a property’s set part. Value is 1.80. And backtrace shows who called it: line 2, the object initializer. So the breakpoint caught the very first time the price was set.
 
-{{picture 10-137-0 | A breakpoint inside a property. Terminal - real netcoredbg session (paths shortened, start-up messages omitted) $ continue (twice) Tea: 1.80 New price: 1.95 stopped, reason: breakpoint 1 hit, times= 3 $ print value value = -1 $ print price price = 1.95 $ next stopped, reason: end stepping range frame = MenuItem.set_Price() at .../Properties/Program.cs:30}}
+{{picture 10-137-0 | A breakpoint inside a property. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ continue (twice); Tea: 1.80; New price: 1.95; stopped, reason: breakpoint 1 hit, times= 3; $ print value; value = -1; $ print price; price = 1.95; $ next; stopped, reason: end stepping range; frame = MenuItem.set_Price() at .../Properties/Program.cs:30}}
 
 I pressed continue twice, which I’ve combined into one line here to save space: the second stop was for 1.95. The third stop is the one we care about. Value is minus one, and the private field price is still 1.95. Next moves to line 30, inside the if, because minus one is less than zero. One more step would throw the exception. If a value in your program changes unexpectedly, a breakpoint in its setter, plus backtrace, tells you exactly which line changed it. That’s another reason to use properties rather than public fields: a field has no setter to put a breakpoint in.
 
 ### A debugging routine that works
 
-{{picture 10-138-0 | A debugging routine that works. 1. Reproduce Find the exact input that shows the bug, every time 2. Expect Write down what should happen, with real numbers 3. Narrow Put a breakpoint where the wrong value is produced 4. Look Step and compare each value with what you expected 5. Fix one thing Change only the line that causes it, then run again 6. Keep a test Keep the input that failed, and check it after every change}}
+{{picture 10-138-0 | A debugging routine that works. Step What to do; 1. Reproduce Find the exact input that shows the bug, every time; 2. Expect Write down what should happen, with real numbers; 3. Narrow Put a breakpoint where the wrong value is produced 4. Look Step and compare each value with what you expected 5. Fix one thing Change only the line that causes it, then run again; 6. Keep a test Keep the input that failed, and check it after every change}}
 
 Here’s a debugging routine that works for any bug, in any program. Reproduce: find exactly which input shows the bug, every time. A bug you can’t reproduce is very hard to fix. Expect: write down what should happen, with real numbers. 14.10, not 7.50. Without an expectation, you can’t spot the difference. Narrow: put a breakpoint close to where the wrong value is produced. If you don’t know where, start early, and step forward. Look: step through, and compare each value with what you expected.
 
@@ -115,11 +115,11 @@ But the real output says 7.00. Use the routine. You know the input, and what you
 
 {{output 10/DebugMe}}
 
-{{picture 10-141-2 | DebugMe: what the debugger shows. Terminal - real netcoredbg session (paths shortened, start-up messages omitted) $ break Program.cs:13 Breakpoint 1 at Program.cs:13 $ run stopped, reason: breakpoint 1 hit frame = Average() at .../DebugMe/Program.cs:13 $ print sum sum = 23 $ print values values = (int[3]): ([0] = 7, [1] = 8, [2] = 8, ) $ print sum / 3 sum / 3 = 7 $ print sum / 3.0 sum / 3.0 = 7.666666666666667}}
+{{picture 10-141-2 | DebugMe: what the debugger shows. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ break Program.cs:13; Breakpoint 1 at Program.cs:13; $ run; stopped, reason: breakpoint 1 hit; frame = Average() at .../DebugMe/Program.cs:13; $ print sum; sum = 23; $ print values; values = {int[3]}: {[0] = 7, [1] = 8, [2] = 8, }; $ print sum / 3; sum / 3 = 7; $ print sum / 3.0; sum / 3.0 = 7.666666666666667}}
 
 Here’s my real session. A breakpoint on line 13, the division, and run. Sum is 23. Correct. And values holds seven, eight, and eight. Also correct. So the problem must be on this line. The debugger can work out expressions for you. This small command-line debugger couldn’t evaluate `values.Length`, so I typed three instead. Sum divided by three is seven. Not 7.67! But sum divided by 3.0 is seven point 667.
 
-{{picture 10-142-0 | DebugMe: what the debugger shows. Terminal - real netcoredbg session (paths shortened, start-up messages omitted) $ next stopped, reason: end stepping range frame = Average() at .../DebugMe/Program.cs:14 $ print result result = 7}}
+{{picture 10-142-0 | DebugMe: what the debugger shows. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ next; stopped, reason: end stepping range; frame = Average() at .../DebugMe/Program.cs:14; $ print result; result = 7}}
 
 Step over the line, and result is seven. You’ve seen this in Chapter 6: dividing an int by an int gives an int, and throws away the fraction. Storing it in a double afterwards is too late. The fix: convert to double before dividing. Double in brackets, before sum, divided by `values.Length`. The fixed project, DebugMeFixed, prints 7.67, for real. Notice the bug wasn’t where the wrong number was printed. It was three lines earlier, inside a method. The debugger took us straight there.
 
@@ -129,15 +129,15 @@ Step over the line, and result is seven. You’ve seen this in Chapter 6: dividi
 
 ### More debugging habits
 
-{{picture 10-143-0 | More debugging habits. the first line of an error or exception, slowly, before Read the message anything else describe each line to someone, or a rubber duck; the bug Explain it out loud often appears remove code until the bug disappears; the last removal is the Make it smaller clue Print with purpose if you use WriteLine, print names and values: 'i=3 total=7.50' Take abreak fresh eyes find in minutes what tired eyes…}}
+{{picture 10-143-0 | More debugging habits. the first line of an error or exception, slowly, before; Read the message anything else; describe each line to someone, or a rubber duck; the bug; Explain it out loud often appears; Make it smaller remove code until the bug disappears; the last removal is the; clue if you use WriteLine, print names and values: "i=3; Print with purpose total=7.50"; Take abreak fresh eyes find in minutes what tired eyes miss for hours}}
 
 And a few more habits that experienced developers rely on, alongside the debugger. Read the message. The first line of an error or exception, read slowly, answers more questions than anything else. Beginners often skip straight past it. Explain it out loud. Describe what each line does, to a colleague, or even to a rubber duck on your desk. Programmers really do this. It’s called rubber duck debugging, and it works, because explaining forces you to stop assuming. Make it smaller. Remove code, piece by piece, until the bug disappears.
 
-The last thing you removed is your clue. Print with purpose. Printing values is still useful, especially when a debugger isn’t available. Print names and values together, like `i=3`, total equals 7.50 and remove the prints when you’re done. And take a break. Fresh eyes really do find in minutes what tired eyes miss for hours.
+The last thing you removed is your clue. Print with purpose. Printing values is still useful, especially when a debugger isn’t available. Print names and values together, like `i=3, total=7.50`, and remove the prints when you’re done. And take a break. Fresh eyes really do find in minutes what tired eyes miss for hours.
 
 ### Debugging questions beginners ask
 
-{{picture 10-144-0 | Debugging questions beginners ask. That line never runs, or you used dotnet run instead of My breakpoint is never hit. Why? FS The red dot is hollow or grey The code isn't built yet, or the file isn't part of the project Can I change a value while paused? Yes, in VS Code's Variables panel; useful to test an idea Does debugging slow the program? A little, while paused or stepping; it's for development only Yes: TaskFl…}}
+{{picture 10-144-0 | Debugging questions beginners ask. Question; My breakpoint is never hit. Why? The red dot is hollow or grey; Can change a value while paused? Does debugging slow the program? Will this work for web apps? Answer; That line never runs, or you used dotnet run instead of F5; The code isn't built yet, or the file isn't part of the project; Yes, in VS Code's Variables panel; useful to test an idea A little, while paused or stepping; it's for development only; Yes: TaskFlow's pages can be paused and inspected the same way}}
 
 And finally, some questions beginners often ask when they first use a debugger. My breakpoint is never hit. Why? Either that line never runs, which is itself a clue worth investigating, or the program was started with dotnet run in the terminal, which doesn’t attach the debugger. Start it with F5. The red dot is hollow, or grey. That usually means the debugger can’t match the line to the built program: the code hasn’t been built since you changed it, or the file isn’t part of the project you’re running. Can I change a value while paused? Yes.
 

@@ -12,7 +12,7 @@ chapter: 17
 
 ### What you learned in this chapter
 
-{{picture 17-132-0 | What you learned in this chapter. MVC: the controller decides, the model is the data, the view displays it dotnet new mvc: Controllers, Models, Views, wwwroot, Program.cs The default route (controller=Home)/(action=Index)/(id?) Action results: View, Content, Json, NotFound, RedirectToAction Razor: @value (encoded), @(), @if, @foreach, @model, tag helpers - Layout with @RenderBody, _ViewStart, VViewlmports, ViewData, …}}
+{{picture 17-132-0 | What you learned in this chapter. the controller decides, the model is the data, the view displays it dotnet new mvc: Controllers, Models, Views, wwwroot, Program.cs; The default route {controller=Home}/{action=Index}/{id?}; Action results: View, Content, Json, NotFound, RedirectToAction; Razor: @value (encoded), @if, @foreach, @model, tag helpers _Layout with @RenderBody, _ViewStart, ViewData, TempData; Forms: [HttpGet]/[HttpPost], anti-forgery tokens, Post-Redirect-Get; Services: AddSingleton vs AddScoped, and how to debug by logging}}
 
 Let’s sum up. MVC splits the work: the controller receives the request and decides, the model is the data, and the view displays it. Dotnet new MVC creates the project, with folders for controllers, models, views, and public files. The default route turns an address into a controller, an action, and an optional id. Actions return results: a view, text, JSON, `NotFound`, or a redirect. Razor mixes HTML and C#, encodes every value, and uses tag helpers to write addresses for you.
 
@@ -20,7 +20,7 @@ The layout gives every page the same frame, chosen by view start, with shared us
 
 ### TaskFlow’s journey so far
 
-{{picture 17-133-0 | TaskFlow’s journey so far. 11-12 an HTML page, and an add-task form that went nowhere 13-14 styled, responsive and accessible 15 interactive in the browser, with JavaScript and localStorage 16 served by ASP.NET Core, with a JSON API in memory 17 an MVC application: pages built by the server, add and done Next better addresses, validation, reusable views, then a database}}
+{{picture 17-133-0 | TaskFlow’s journey so far. 11-12 an HTML page, and an add-task form that went nowhere 13-14 styled, responsive and accessible; 15 interactive in the browser, with JavaScript and localStorage 16 served by ASP.NET Core, with a JSON API in memory; 17 an MVC application: pages built by the server, add and done; Next better addresses, validation, reusable views, then a database}}
 
 Let’s look back at how far TaskFlow has come, because it’s worth noticing your progress. In Chapters 11 and 12 it was a single HTML page, with a form that didn’t send anything anywhere. In 13 and 14 you styled it, made it work on phones, and checked its accessibility. In 15 JavaScript made it interactive, saving tasks in the browser. In 16 it got its first server, with a small JSON API. And now, in 17 it’s a real MVC application, with pages built by the server, a form that adds tasks, and buttons that change them. Coming up: better addresses, proper validation, reusable pieces of views, and then, from Chapter 22, a real database, so that tasks finally survive a restart.
 

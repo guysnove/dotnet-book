@@ -9,7 +9,7 @@ lesson: 2
 
 ### Two ways to build a frontend
 
-{{picture 03-017-0 | Two ways to build a frontend. Server-rendered pages client-rendered app The server builds each page JavaScript builds the page in the browser e Server sends finished HTML e Server sends data (JSON) e Simple and fast to load e Feels smooth, like an app e Each click often loads a new page e@ More JavaScript to write e Example: ASP.NET Core Razor Pages e Examples: React, Angular, Blazor}}
+{{picture 03-017-0 | Two ways to build a frontend. Server-rendered pages; The server builds each page; Server sends finished HTML; Simple and fast to load; Each click often loads a new page; Example: ASP.NET Core Razor Pages; client-rendered app; JavaScript builds the page in the browser; Server sends data (JSON) Feels smooth, like an app More JavaScript to write; Examples: React, Angular, Blazor; This course starts server-rendered (Razor Pages), then adds JavaScript and an API.}}
 
 That brings us to frontend architecture. Architecture just means the overall design: how the pieces are arranged and how they work together. There are two main ways to build a frontend. The first is server-rendered pages. The server builds each complete HTML page and sends it to the browser, ready to display. This is simple, and pages load quickly. The downside is that many clicks load a whole new page. In this course, you’ll use ASP.NET Core Razor Pages, which works this way, starting in Chapter 17.
 
@@ -17,7 +17,7 @@ The second is a client-rendered application. The server mostly sends data, and J
 
 ### Static and dynamic content
 
-{{picture 03-018-0 | Static and dynamic content. Static Dynamic The same file for everyone Created fresh for each request e Logo, CSS and JavaScript files e Your cart, your orders, your tasks e Sent exactly as stored e Built by backend code e Easy to cache and very fast e Depends on who asks, and when e Sunny Shop's wwwroot folder e Sunny Shop's /api/products Most web apps serve both: static files for the frame, dynamic data the content}}
+{{picture 03-018-0 | Static and dynamic content. Static; The same file for everyone; Logo, CSS and JavaScript files Sent exactly as stored Easy to cache and very fast; Sunny Shop's wwwroot folder; Dynamic; Created fresh for each request; Your cart, your orders, your tasks Built by backend code Depends on who asks, and when; Sunny Shop's /api/products; Most web apps serve both: static files for the frame, dynamic data for the content.}}
 
 While we’re talking about the frontend, there’s a useful distinction you’ll hear often: static and dynamic content. Static content is the same for everyone. It’s stored as a file, and sent exactly as it is. Sunny Shop’s HTML, CSS, and JavaScript files are static. They live in a folder called wwwroot, and the server simply sends them. Static files are easy to cache, so they’re very fast. Dynamic content is created fresh for each request, by backend code.
 
@@ -25,7 +25,7 @@ Your shopping cart, your orders, and your list of tasks are dynamic, because the
 
 ### One frontend, every screen size
 
-{{picture 03-019-0 | One frontend, every screen size. Phone Tablet Laptop Narrow: products stacked Wide: products side by Medium: two columns, in one column, big buttons side, more on screen at for fingers more room for pictures once Same HT or all three. CSS rearranges it to fit. This is called responsive design (Chapter 14)}}
+{{picture 03-019-0 | One frontend, every screen size. Phone Tablet Laptop; Narrow: products stacked Wide: products side by Medium: two columns, in one column, big buttons side, more on screen at more room for pictures for fingers once; Same HTML for all three. CSS rearranges it to fit. This is called responsive design (Chapter 14).}}
 
 There’s one more big responsibility of the frontend that’s easy to forget. The same page must work on every kind of screen, because more than half of all web visits now come from phones. On a phone, the screen is narrow, so Sunny Shop’s products should stack in a single column, with buttons big enough for fingers. On a tablet, there’s room for two columns. And on a laptop, the products can sit side by side, with more on screen at once.
 
@@ -39,7 +39,7 @@ Now, the backend. This is where you’ll spend most of your time in this course,
 
 ### What the backend does
 
-{{picture 03-021-0 | What the backend does. Receives requests Checks the user Validates input Is the data sensible? Reads the method, path, Who are you? Are you headers and body allowed to do this? Quantity can't be -5 Applies business rules Talks to the database Sends a response Prices, discounts, stock, Reads and saves An HTML page, or JSON deadlines information data, plus a status code}}
+{{picture 03-021-0 | What the backend does. Receives requests; Reads the method, path, headers and body; Applies business rules; Prices, discounts, stock, deadlines; Checks the user; Who are you? Are you allowed to do this? Talks to the database; Reads and saves information; Validates input; Is the data sensible? Quantity can't be -5; Sends a response; An HTML page, or JSON data, plus a status code}}
 
 Here are the backend’s main jobs, roughly in the order they happen for each request. It receives the request, and reads its method, path, headers, and body. It checks the user. Who are you? Are you logged in? Are you allowed to do this? That’s authentication and authorization, Chapter 25. It validates the input. Is the data sensible? A quantity of minus five, or an email address without an at sign, should be rejected. It applies the business rules. These are the rules of the business itself: how prices are calculated, when a discount applies, whether there’s enough stock, or whether a task’s due date is in the past.
 
@@ -63,13 +63,13 @@ Notice that the price comes from the backend’s own list, not from the browser.
 
 ### JSON: how data travels between frontend and backend
 
-{{picture 03-024-0 | JSON: how data travels between frontend and backend. ( 'name': 'Sunglasses', 'price': 24.00 ) JSON (JavaScript Object Notation): names and values, in plain text that any language can read.}}
+{{picture 03-024-0 | JSON: how data travels between frontend and backend. {"name": "Sunglasses", "price": 24.00; JSON (JavaScript Object Notation): names and values, in plain text that any language can read.}}
 
 When the frontend and backend exchange data, rather than whole pages, they almost always use a format called JSON. It stands for JavaScript Object Notation, and it’s often pronounced jason. JSON is plain text. Curly brackets hold an object, a thing with named properties. Each property is a name in double quotes, a colon, and a value. So this says: here is something whose name is Sunglasses, and whose price is 24. Square brackets hold a list of values. Because JSON is just text with simple rules, every programming language can read and write it. C# on the server, and JavaScript in the browser, understand each other perfectly through JSON.
 
 ### Real requests to Sunny Shop’s backend
 
-{{picture 03-025-0 | Real requests to Sunny Shop’s backend. Terminal - real output (some headers omitted) $ curl -i http://localhost:5080/api/products HTTP/1.1 200 OK Content-Type: application/json; charset=utf-8 [('id':1,'name':'Umbrella', 'price':18.50),('id':2,'name':'Sunglasses', 'price':24.00),('id':3,'name':'Water bottle', 'price':9.99)] $ curl -i -X POST http://localhost:5080/api/orders -d '('productId':2, 'quantity' :3) HTTP/1.1 …}}
+{{picture 03-025-0 | Real requests to Sunny Shop’s backend. Text in a terminal window. The text of the lesson describes it.}}
 
 Let’s talk to this backend directly, without a browser, using curl. These are real requests and real responses. To keep the screen readable, I’ve hidden a few headers, and the content type header that was sent with each order request. First, get `/api/products`. The answer is 200 OK, with content type `application/json`, and a body that’s a JSON list of the three products. Square brackets for the list, curly brackets for each product. This is exactly what the frontend’s JavaScript received.
 
@@ -77,15 +77,15 @@ Second, a post to `/api/orders`, with a JSON body saying: product two, quantity 
 
 ### An API: the backend’s menu of requests
 
-{{picture 03-026-0 | An API: the backend’s menu of requests. Method + path What it does Response GET /api/products List all products 200 + JSON list POST /api/orders Place an order 201 + JSON, or 400 GET /api/orders/1001 One order's details 200, or 404 (not built yet) API = Application Programming Interface: an agreed list of requests a program will answer.}}
+{{picture 03-026-0 | An API: the backend’s menu of requests. Method + path What it does Response; GET /api/products List all products 200 + JSON list POST /api/orders Place an order 201 + JSON, or 400 GET /api/orders/1001 One order's details 200, or 404 (not built yet); API = Application Programming Interface: an agreed list of requests a program will answer.}}
 
 What we’ve just been using has a name: an API. That stands for application programming interface. Don’t let the long name worry you. An API is simply an agreed list of requests that a program will answer, and what it will answer with. It’s like a restaurant’s menu. The menu tells customers exactly what they can order. Sunny Shop’s API menu has, so far, get `/api/products`, which lists all the products, and answers 200 with a JSON list.
 
-And post `/api/orders`, which places an order, and answers 201 with the order’s details, or 400 if the order doesn’t make sense. A real shop would also offer something like get `/api/orders` `/10` oh one, to see one order’s details. Our tiny shop hasn’t built that yet, so it would answer 404. The API is the contract between frontend and backend. As long as both sides keep to it, each can be changed independently. You’ll design and build TaskFlow’s API in Chapter 26, and even generate documentation for it automatically.
+And post `/api/orders`, which places an order, and answers 201 with the order’s details, or 400 if the order doesn’t make sense. A real shop would also offer something like get `/api/orders/10` oh one, to see one order’s details. Our tiny shop hasn’t built that yet, so it would answer 404. The API is the contract between frontend and backend. As long as both sides keep to it, each can be changed independently. You’ll design and build TaskFlow’s API in Chapter 26, and even generate documentation for it automatically.
 
 ### One backend, many frontends
 
-{{picture 03-027-0 | One backend, many frontends. Website in a browser Backend API Database the same rules for one source of truth everyone Phone app iPhone or Android}}
+{{picture 03-027-0 | One backend, many frontends. Website in a browser; Backend API Database; the same rules for everyone; one source of truth; Phone app; iPhone or Android}}
 
 Here’s a big advantage of putting the rules in the backend and offering an API. Many different frontends can share one backend. A shop’s website, running in a browser,  and its phone apps, on iPhone and Android,  can all send requests to the same backend API. Every customer, on every device, gets the same prices and the same rules, because the rules live in one place. And all of them read and write the same database, so an order placed on your phone appears on the website instantly. Developers call this having one source of truth.
 
@@ -93,7 +93,7 @@ Here’s a big advantage of putting the rules in the backend and offering an API
 
 ### Backend architecture: layers with one job each
 
-{{picture 03-028-0 | Backend architecture: layers with one job each. Presentation layer Endpoints and pages: receive requests, send responses Business logic layer The rules: prices, stock, permissions, deadlines Data access layer Reads and writes the database}}
+{{picture 03-028-0 | Backend architecture: layers with one job each. Presentation layer; Endpoints and pages: receive requests, send responses; Business logic layer; The rules: prices, stock, permissions, deadlines; Data access layer; Reads and writes the database}}
 
 Sunny Shop’s backend is tiny, so everything sits in one file. Real backends are much bigger, so developers organise them into layers, each with one job. This is called separation of concerns. Here’s the most common arrangement. The presentation layer is the front door of the backend: the endpoints and pages that receive requests and send responses. It deals with HTTP, and nothing else. The business logic layer holds the rules of the business: how prices are calculated, who is allowed to do what, and what makes a task overdue.
 
@@ -101,7 +101,7 @@ It doesn’t know anything about HTTP or databases. It just applies the rules. A
 
 ### Backend languages: C# and its neighbours
 
-{{picture 03-029-0 | Backend languages: C# and its neighbours. Language Common frameworks Used by many... C# ASP.NET Core Banks, healthcare, governments, games, startups Java Spring Large companies and banks Python Django, FastAPI Startups, data and Al companies JavaScript / Node.js, Express Web companies, startups TypeScript Go Standard library, Gin cloud and infrastructure companies The ideas ar he same in every language. What you lear…}}
+{{picture 03-029-0 | Backend languages: C# and its neighbours. Language Common frameworks; C# ASP.NET Core Java Spring Python Django, JavaScript; TypeScript Node.js, Express; Go Standard library, Gin; Used by many... Banks, healthcare, governments, games, startups; Large companies and banks; Startups, data and Al companies; Web companies, startups; cloud and infrastructure companies; The ideas are the same in every language. What you learn here transfers.}}
 
 Backends can be written in many languages. In this course, you’ll use C# with ASP.NET Core, which is fast, secure, and widely used in banking, healthcare, government, and many other industries. Here’s C#, with its framework, ASP.NET Core. Java, with a framework called Spring, is popular with large companies. Python, with Django or Fast API, is popular with startups and data companies. JavaScript, and its stricter cousin TypeScript, can also run on servers, using `Node.js`.
 
@@ -111,7 +111,7 @@ And Go is popular for cloud infrastructure. Here’s the reassuring part. The id
 
 ### The tools you’ll use for each tier
 
-{{picture 03-030-0 | The tools you’ll use for each tier. Tier You'll write it in... You'll test and inspect it with... Frontend Visual Studio Code The browser and its developer tools Visual Studio Code + the .NET Backend dotnet run, curl, the debugger, logs SDK SQL, then Entity Framework Database Core SQLite tools, queries, migrations All of it Git and GitHub Automated tests and GitHub Actions}}
+{{picture 03-030-0 | The tools you’ll use for each tier. You'll write it in... You'll test and inspect it with... Frontend Visual Studio Code The browser and its developer tools Backend dotnet run, curl, the debugger, logs Database then Entity: SQLite tools, queries, migrations; All of it Git and GitHub Automated tests and GitHub Actions; You'll install the core tools in Chapter 4.}}
 
 Here’s a preview of the tools you’ll use to build each tier. You don’t need to remember them now. Each will be introduced carefully when you need it. For the frontend, you’ll write code in an editor called Visual Studio Code, and test it in the browser, using the developer tools you met in Chapter 2. For the backend, you’ll also use Visual Studio Code, together with the .NET software development kit, or SDK, which builds and runs C# programs.
 

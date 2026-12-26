@@ -17,15 +17,15 @@ You’ll learn much more about arrays in Chapter 9. The word if, and the curly b
 
 ### Passing arguments with dotnet run --
 
-{{picture 05-051-0 | Passing arguments with dotnet run --. Terminal - real output $ dotnet run You gave me © argument(s). $ dotnet run -- Ana Lisbon You gave me 2 argument(s). The first one is: Ana $ dotnet run -- 'Ana Lisbon' You gave me 1 argument(s). The first one is: Ana Lisbon}}
+{{picture 05-051-0 | Passing arguments with dotnet run --. Terminal real output; $ dotnet run; You gave me 0 argument(s). $ dotnet run -- Ana Lisbon; You gave me 0 argument(s). The first one is: Ana; dotnet run -- "Ana Lisbon"; You gave me 0 argument(s). The first one is: Ana Lisbon}}
 
-Here’s ArgsDemo running for real. With no arguments, it says: you gave me zero arguments. And it doesn’t crash, thanks to that if. To pass arguments to your own program through dotnet run, you type two dashes, and then the arguments. The two dashes mean: everything after this is for my program, not for dotnet. So dotnet run, dash dash, Ana Lisbon, gives two arguments. Spaces separate them. And the first one is Ana. If you want a space inside a single argument, use quotes. Dotnet run, dash dash, Ana Lisbon in quotes, gives just one argument, and it’s Ana Lisbon, the whole thing. That’s the same rule you learned for folder names with spaces in Chapter 4.
+Here’s ArgsDemo running for real. With no arguments, it says: you gave me zero arguments. And it doesn’t crash, thanks to that if. To pass arguments to your own program through dotnet run, you type two dashes, and then the arguments. The two dashes mean: everything after this is for my program, not for dotnet. So `dotnet run -- Ana Lisbon` gives two arguments. Spaces separate them. And the first one is Ana. If you want a space inside a single argument, use quotes. `dotnet run -- "Ana Lisbon"` gives just one argument, and it’s Ana Lisbon, the whole thing. That’s the same rule you learned for folder names with spaces in Chapter 4.
 
 ### Console input today, web input soon
 
-{{picture 05-052-0 | Console input today, web input soon. Console app (now) Web app (from Chapter 17) the user types in a terminal the user uses a browser @ Questions: Console.ReadLine() e A form the user fills in e Words after the command: args e Values in the URL, like ?7name=Ana e Answer: Console.WriteLine(...) e Answer: an HTML page or JSON Same idea: input > processing > output. Only the doors in and out nge}}
+{{picture 05-052-0 | Console input today, web input soon. Console app (now) Web app (from Chapter 17); the user types in a terminal the user uses a browser; Questions: Console.ReadLine() A form the user fills in; Words after the command: args Values in the URL, like 7name=Ana; Answer: Console.WriteLine(...) Answer: an HTML page or JSON; Same idea: input > processing > output. Only the doors in and out change.}}
 
-You might be wondering what any of this has to do with web applications. The answer is: almost everything. In a console app, input arrives in two ways: answers to questions, through ReadLine, and words after the command, through args. And the output is text, written with WriteLine. In a web app, which you’ll start building in Chapter 17 input arrives from a form the user fills in, or from values in the URL, like question mark `Name=Ana`, which you saw in Chapter 2.
+You might be wondering what any of this has to do with web applications. The answer is: almost everything. In a console app, input arrives in two ways: answers to questions, through ReadLine, and words after the command, through args. And the output is text, written with WriteLine. In a web app, which you’ll start building in Chapter 17 input arrives from a form the user fills in, or from values in the URL, like `?name=Ana`, which you saw in Chapter 2.
 
 And the output is a web page, or data in JSON format. But the middle part, the processing, is written in exactly the same C#, with the same strings, variables, and interpolation. Only the doors in and out change. That’s why we’re learning with console apps first. They let you focus on the language itself, without the extra complexity of browsers and servers.
 
@@ -45,7 +45,7 @@ Here’s the interesting part. The two styles produce the same thing. With top-l
 
 ### Why Console works without “using System;”
 
-{{picture 05-054-0 | Why Console works without “using System;”. What you'll see at the top of older files using System; Console.WriteLine('Hello!');}}
+{{picture 05-054-0 | Why Console works without “using System;”. What you'll see at the top of older files; System; Console.WriteLine("!"); // In the project file; <ImplicitUsings>enable</ImplicitUsings>; // adds using System; and a few others for you.}}
 
 One more thing you’ll see in older code, and you might as well understand it now. Many C# files start with lines like using System, semicolon. Dot NET contains thousands of classes, so they’re organised into groups called namespaces, a bit like folders. Console lives in a namespace called System. A using line says: I want to use things from this namespace, without typing its name every time. Without it, you’d have to write System dot `Console.WriteLine`.
 

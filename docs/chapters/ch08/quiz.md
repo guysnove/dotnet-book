@@ -12,7 +12,7 @@ chapter: 8
 
 ### What you learned in this chapter
 
-{{picture 08-106-0 | What you learned in this chapter. while repeats while a condition is true; do-while runs at least once for counts: start; condition; step foreach visits every item in a collection break leaves a loop; continue skips to the next iteration Accumulators: create before, update inside, use after Avoid infinite loops and off-by-one errors; test with 0, land many}}
+{{picture 08-106-0 | What you learned in this chapter. while repeats while a condition is true; do-while runs at least once; for counts: start; condition; step; foreach visits every item in a collection; break leaves a loop; continue skips to the next iteration; Accumulators: create before, update inside, use after; Avoid infinite loops and off-by-one errors; test with 0, many}}
 
 Let’s sum up. A while loop repeats while its condition is true, and a do while loop runs its body at least once. A for loop is built for counting, with a start, a condition, and a step on one line. A foreach loop visits every item in a collection, safely. Break leaves a loop, and continue skips to the next iteration. Accumulators collect results: create them before the loop, update them inside, and use them after.
 
@@ -30,7 +30,7 @@ The real output: the same 45.10 both ways, plus a count of three and a maximum o
 
 ### Words to know from this chapter
 
-{{picture 08-108-0 | Words to know from this chapter. Loop Code that repeats while a condition is true iteration One trip through the loop's body Counter A variable that counts iterations, like i Accumulator A variable that collects a result: total, count, biggest Infinite loop A loop whose condition never becomes false Off-by-one error A loop that runs one time too many or too few break / continue Leave the loop / skip to the next itera…}}
+{{picture 08-108-0 | Words to know from this chapter. Word Meaning; Loop Code that repeats while a condition is true; Iteration One trip through the loop's body; Counter A variable that counts iterations, like i; Accumulator A variable that collects a result: total, count, biggest Infinite loop A loop whose condition never becomes false Off-by-one error A loop that runs one time too many or too few break continue Leave the loop skip to the next iteration; Nested loop A loop inside another loop}}
 
 And the key words from this chapter. A loop: code that repeats while a condition is true. An iteration: one trip through the body. A counter: a variable that counts iterations. An accumulator: a variable that collects a result. An infinite loop: one whose condition never becomes false. An off-by-one error: one iteration too many or too few. Break and continue: leave the loop, or skip to the next iteration. And a nested loop: a loop inside a loop.
 

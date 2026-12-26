@@ -9,7 +9,7 @@ lesson: 5
 
 ### Which loop should I use?
 
-{{picture 08-072-0 | Which loop should I use?. Situation Best loop Example for Repeat a known number of times for (int i = 1; i <= 10; i++) Visit every item in a collection foreach foreach (char c in word) Repeat until something happens while while (guess != secret) Run at least once, then maybe repeat do-while a menu Ask until the input is valid while (true) + AskUntilValid break}}
+{{picture 08-072-0 | Which loop should I use? Situation; Repeat a known number of times; Visit every item in a collection; Repeat until something happens; Run at least once, then maybe repeat; Ask until the input is valid; Best loop; for; foreach; while; do-while; while (true) + break; Example; for (int i = 1; 10; i++); foreach (char in word); while (guess secret); AskUntilValid}}
 
 You now know four loops. Here’s how to choose. When you know how many times to repeat, use for. When you want every item in a collection, use foreach. It’s the simplest and safest. When you repeat until something happens, and you don’t know when, use while. When the body must run at least once, like a menu, use do while. And for asking until the input is valid, while true with a break is a clear, common pattern.
 
@@ -69,23 +69,23 @@ The real output: an average of 18 degrees, and the warmest day was Thursday, at 
 
 ### Mistake 1: the infinite loop
 
-{{picture 08-082-0 | Mistake 1: the infinite loop. Terminal - real output (stopped with Ctrl+C) $ cat Program.cs int count = 1; while (count <= 3) ( Console.WriteLine($'Count is (count)'); ) $ dotnet run Count is 1 Count is 1 Count is 1 Count is 1 Count is 1 7 (more than 300,000 Lines in about two seconds) AC}}
+{{picture 08-082-0 | Mistake 1: the infinite loop. Terminal - real output (stopped with Ctrl+C); $ cat Program.cs; int count = 0; while (count <= 3); Console.WriteLine($"Count is {count}"); $ dotnet run; Count is 1; Count is 1; Count is 1; Count is 1; Count is 1; (more than 300,000 Lines in about two seconds); AG}}
 
 Now the common loop mistakes, made on purpose. Mistake one is the most famous: the infinite loop. This loop prints count while count is three or less. But nothing inside the loop ever changes count. It’s always one, so the condition is always true, and the loop never ends. When I ran it, it printed count is one more than 300,000 times in about two seconds, until I stopped it with Control C. That’s how fast a computer is, and why an infinite loop can make a program freeze, or fill a disk with output.
 
-If your program ever seems stuck, press Control C, and then check every loop: does something inside it change the condition, so it can eventually become false? The fix here is count plus plus inside the loop.
+If your program ever seems stuck, press Control C, and then check every loop: does something inside it change the condition, so it can eventually become false? The fix here is `count++` inside the loop.
 
 ### Mistake 2: off by one
 
-{{picture 08-083-0 | Mistake 2: off by one. Terminal - real output (path shortened) $ cat Program.cs int[] prices = ( 2, 4, 6); int total = 0; for (int i = 0; i <= prices.Length; i++) ( total += prices[il]; Ip Console.WriteLine(total); $ dotnet run Unhandled exception. System. IndexOutOfRangeException: Index was outside the bounds of the array. at Program.<Main>$(String[] args) in ../Mistakes/Program.cs:line 5}}
+{{picture 08-083-0 | Mistake 2: off by one. Terminal real output (path shortened); $ cat Program.cs; int[] prices = { 2, 4, int total = 0; for (int i = 0; i < temps.Length; i++); total +=; Console.WriteLine(total); $ dotnet run; Unhandled exception. System. IndexOutOfRangeException: Index was outside the bounds of the array. at Program.<Main>$(String[] args) in ../Mistakes/Program.cs:line 5}}
 
-Mistake two is the off-by-one error: a loop that runs one time too many, or one too few. This array has three prices, at positions zero, one, and two, because counting starts at zero. The loop runs while i is less than or equal to the length, which is three. So it tries positions zero, one, two, and three. There is no position three. Crash: index out of range, on line 5. It’s the same exception you saw in Chapter 5 with args.
+Mistake two is the off-by-one error: a loop that runs one time too many, or one too few. This array has three prices, at positions zero, one, and two, because counting starts at zero. The loop runs while `i <= prices.Length`, which is three. So it tries positions zero, one, two, and three. There is no position three. Crash: index out of range, on line 5. It’s the same exception you saw in Chapter 5 with args.
 
 The fix: i less than `prices.Length`, not less than or equal. That’s why for loops so often start at zero and use less than. They match how positions are numbered. Even better: use foreach, which can’t go out of range.
 
 ### Mistakes 3 to 5: semicolons, scope and changing the counter
 
-{{picture 08-084-0 | Mistakes 3 to 5: semicolons, scope and changing the counter. Real output - # shows the code built (paths shortened) $ # for (int i = 1; i <= 3; i++); ( Console.WriteLine('Hello'); ) Program.cs(1,29): warning CS0642: Possible mistaken empty statement Hello $ # for (..) (.. ) Console.WriteLine($'Last: (i)'); Program.cs(5,28): error CSQ0103: The name 'i' does not exist in the current context $ # for (int i = 0; i < 10; …}}
+{{picture 08-084-0 | Mistakes 3 to 5: semicolons, scope and changing the counter. Real output - # shows the code built (paths shortened); for (int i = 1; i <= 3; it+); Console.WriteLine("Hello"); }; Program.cs(1,29): warning CS0642: Possible mistaken empty statement; $ for (..) } Console.WriteLine($"Last: {i}"); Program.cs(5,28): error CS0103: The name 'i' does not exist in the current context; for (int i = 0; i < 5; i++) { Console.Write($"{i} "); }; 024 68}}
 
 Three more mistakes, built and run for real. A semicolon after the for line. The loop repeats an empty statement three times, and then the block runs once. Hello is printed just once. Same warning as in Chapter 7: possible mistaken empty statement. Using the counter after the loop. The variable i was declared in the for line, so it only exists inside the loop. Error CS0103. If you need the value afterwards, declare the variable before the loop.
 
@@ -97,6 +97,6 @@ And changing the counter inside the body. This loop adds one to i in its body, a
 
 Here’s a sneaky loop bug that connects to Chapter 6. This loop adds 0.1 to x until x equals exactly one. Ten steps, surely. I added a safety counter, so it can’t run forever. The condition: x is not one, and the safety counter is below 15.
 
-{{picture 08-086-0 | Mistake 6: stopping a loop with == on doubles. Terminal - real output $ dotnet run x = 0.1 xX = 0.2 X = 0.30000000000000004 X = 0.9999999999999999 xX = 1.0999999999999999 x = 1.5000000000000002 Stopped by the safety Limit: x never equalled 1.0}}
+{{picture 08-086-0 | Mistake 6: stopping a loop with == on doubles. Terminal real output; $ dotnet run; x = 0.1; x = 0.2; x = 0.30000000000000004; x = 0.9999999999999999; x = 1.0999999999999999; x = 1.5000000000000002; Stopped by the safety limit: x never equalled 1.0}}
 
-And the real output, with some lines cut to fit. Remember that doubles can’t store 0.1 exactly. After ten additions, x is zero point 999, not one. The loop sails straight past one, and only the safety limit stops it. Without that limit, this would be an infinite loop. The fix: never use equals or not equals to stop a loop on a double. Use less than, like while x is less than one. Or count with an int, and calculate the double from it.
+And the real output, with some lines cut to fit. Remember that doubles can’t store 0.1 exactly. After ten additions, x is zero point 999, not one. The loop sails straight past one, and only the safety limit stops it. Without that limit, this would be an infinite loop. The fix: never use `==` or `!=` to stop a loop on a double. Use less than, like while x is less than one. Or count with an int, and calculate the double from it.

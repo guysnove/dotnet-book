@@ -9,13 +9,13 @@ lesson: 1
 
 ### Where we’re heading: a live total
 
-{{picture 15-002-0 | Where we’re heading: a live total. e e localhost:5090/SunnyCafe/order.html Your drink Drink | Coffee (€2.20) Vv ® Small O Large (+€0.50) Oat milk (+€0.30) [@ Extra shot (+€0.60) How many? Total: €2.80}}
+{{picture 15-002-0 | Where we’re heading: a live total. Screenshot. localhost:5090/SunnyCafe/order.html Your drink; Drink Coffee (€2.20); Small Large (+€0.50); Chromium the form's first part, and its total; Oat milk (+€0.30) Extra shot (+€0.60) How many? Total: €2.80}}
 
 Here’s where we’re heading. This is Sunny Café’s order form, from the last three chapters, with about 50 lines of JavaScript added. Every time the customer changes something, the total updates immediately. Here, a small coffee with an extra shot: two euros 80. I tested it with several orders, by really choosing the options in the browser. A large coffee with oat milk, three times: €9.00. Three small teas: €5.40. And if the quantity box is emptied: check the quantity, instead of a nonsense number. Getting those numbers exactly right is harder than you might think, and later in the chapter, you’ll see the two real bugs that appeared on the way.
 
 ### ...and TaskFlow, working in the browser
 
-{{picture 15-003-0 | ...and TaskFlow, working in the browser. e e localhost:5090/TaskList/ My tasks New task | | Priority [Medium v] Due [mm/dd/yyyy 6] ©) Show only open tasks 4 open tasks, 1 overdue Weite-repert High) due 2026-11-02 O Call supplier (High) due 2026-11-05 O Renew licence (Medium) due 2026-11-03, overdue O Plan team lunch (Low) © Order new cups (Low) due 2026-11-20 TaskFlow - a browser-only preview, built in Chapter 15}}
+{{picture 15-003-0 | ...and TaskFlow, working in the browser. Screenshot. localhost:5090/TaskList/ Chromium; TaskFlow; My tasks Projects Sign out; My tasks; New task Priority [Medium Due mm/dd/yyyy; Show only open tasks; 4 open tasks, 1 overdue; due 2026-11-02 Call supplier (High) due 2026-11-05; Renew licence (Medium) due 2026-11-03, overdue; Plan team lunch (Low); Order new cups (Low) due 2026-11-20; TaskFlow - a browser-only preview, built in Chapter 15}}
 
 And here’s TaskFlow’s task list, which until now was a static page. Now you can type a new task and add it, tick tasks off, and show only open tasks. The summary line, four open tasks, one overdue, is calculated by JavaScript, from today’s date. It even remembers your tasks when you refresh the page, by saving them in the browser. From Chapter 17, TaskFlow gets a real server, written in C#, and later a database.
 
@@ -23,13 +23,13 @@ But the JavaScript skills from this chapter stay useful, because even with a ser
 
 ### Three languages, three jobs
 
-{{picture 15-004-0 | Three languages, three jobs. HTML CSS JavaScript What things are: headings, How things look: colours, What things do: react to paragraphs, forms, clicks and typing, buttons. The content and fonts, spacing, layout, dark mode. calculate, change the its meaning. page, talk to servers.}}
+{{picture 15-004-0 | Three languages, three jobs. HTML; What things are: headings, paragraphs, forms, buttons. The content and its meaning. CSS JavaScript; What things do: react to clicks and typing, calculate, change the page, talk to servers. How things look: colours, fonts, spacing, layout, dark mode.}}
 
 Every page in the browser is built from three languages, each with its own job. HTML says what things are: this is a heading, this is a form, this is a button. CSS says how things look. And JavaScript says what things do: what happens when someone clicks the button, or types in the box. Keeping them in separate files keeps each one simple. And there’s an important rule for accessibility: build the page so that its content and links work with HTML first, and use JavaScript to improve it. Then the page doesn’t fall apart completely if a script fails to load, on a slow train connection, for example.
 
 ### A short history, and an unfortunate name
 
-{{picture 15-005-0 | A short history, and an unfortunate name. created at Netscape, for their web browser, in a very short 1995 time Not Java the name was chosen for marketing: the two languages are unrelated ECMAScript the official standard; a new edition is published every year every browser runs it, and Node.js runs it outside the Everywhere browser}}
+{{picture 15-005-0 | A short history, and an unfortunate name. 1995; Not Java; ECMAScript; Everywhere; created at Netscape, for their web browser, in a very short time; the name was chosen for marketing: the two languages are unrelated; the official standard; a new edition is published every year; every browser runs it, and Node.js runs it outside the browser}}
 
 A little history helps explain some of JavaScript’s odd corners. JavaScript was created in 1995 at a company called Netscape, which made one of the first popular web browsers. It was designed very quickly, and some early decisions, which you’ll meet today, couldn’t be changed later, because millions of web pages depended on them. Despite the name, JavaScript has nothing to do with the Java programming language. The name was chosen for marketing, because Java was fashionable at the time. Developers often joke that Java is to JavaScript what car is to carpet.
 
@@ -37,11 +37,11 @@ The language is officially standardised as ECMAScript, and a new edition comes o
 
 ### JavaScript compared with C#
 
-{{picture 15-006-0 | JavaScript compared with C#. Runs read and run directly by the browser or Node compiled with dotnet build, then run not declared: the value decides Types declared: int, string, decimal... Variables int cups = 3; var cups = 3; let cups = 3; const name = 'Ana'; Numbers int, double, decimal one number type (decimals are like double) == ——— Equality == —— (and a risky ==) Mistakes found mostly when you build mostly when …}}
+{{picture 15-006-0 | JavaScript compared with C#. C# JavaScript; Runs compiled with dotnet build, then run read and run directly by the browser or Node Types declared: int, string, decimal... not declared: the value decides Variables int cups = 3; var cups = 3; let cups = 3; const name = "Ana"; Numbers int, double, decimal one number type (decimals are like double) Equality (and; Mistakes found mostly when you build mostly when the line runs; Same idea if, for, while, switch, try/catch, and; if, for, while, switch, try/catch, and}}
 
 Here’s a first comparison with C#. Don’t try to remember it all now: each line comes back later in the chapter. C# is compiled: dotnet build checks the whole program and turns it into something the computer can run. JavaScript files are read and run directly, by the browser or by Node. In C#, every variable has a declared type. In JavaScript, you never write a type: the value decides it, and the same variable can hold a number now and text later. JavaScript has just one number type, which works like C#’s double.
 
-That matters for money, as you’ll see. JavaScript has two equality operators. You’ll use the triple equals sign, and learn why. And this is the biggest practical difference. The C# compiler finds many mistakes before the program even starts. JavaScript usually finds them only when the faulty line actually runs, which might be when a customer clicks a button. That’s why testing, the browser’s console, and a checking tool are so important. But much is the same: if, for, while, switch, try and catch, curly braces, and semicolons. You’ll feel at home quickly.
+That matters for money, as you’ll see. JavaScript has two equality operators. You’ll use the `===` sign, and learn why. And this is the biggest practical difference. The C# compiler finds many mistakes before the program even starts. JavaScript usually finds them only when the faulty line actually runs, which might be when a customer clicks a button. That’s why testing, the browser’s console, and a checking tool are so important. But much is the same: if, for, while, switch, try and catch, curly braces, and semicolons. You’ll feel at home quickly.
 
 ### The same job in C#...
 
@@ -63,7 +63,7 @@ And the same job in JavaScript. Line 2: an object instead of a dictionary, with 
 
 ### What you need
 
-{{picture 15-010-0 | What you need. Chrome, Edge or Firefox: each has a JavaScript console @ A browser in its developer tools you already have it; it understands JavaScript with no @ VS Code extensions from nodejs.org: choose the LTS version. Runs .js ® Node.js (optional) files in a terminal a tiny C# program in this chapter's code folder that 4) ServeHere serves pages at localhost:5090}}
+{{picture 15-010-0 | What you need. Chrome, Edge or Firefox: each has a JavaScript console A browser in its developer tools; VS Code you already have it; it understands JavaScript with no extensions; 3) from nodejs.org: choose the LTS version. Runs .js Node.js (optional) files in a terminal ServeHere a tiny C# program in this chapter's code folder that serves pages at localhost:5090}}
 
 Here’s what you need for this chapter. A browser. Every desktop browser has a JavaScript console in its developer tools, where you can type JavaScript and see messages from your pages. VS Code, which you already have. It colours JavaScript, suggests names as you type, and underlines some mistakes, with no extensions needed. `Node.js`, which is optional. It’s a free program that runs JavaScript files in a terminal, just like dotnet run runs C#. I’ll use it for the first half of the chapter, because it lets us focus on the language, with clear output. Download it from `nodejs.org`, and choose the version marked LTS, which means long term support. I used version 22.
 
@@ -71,7 +71,7 @@ If you’d rather not install it, you can paste the same examples into the brows
 
 ### The plan for this chapter
 
-{{picture 15-011-0 | The plan for this chapter. The language Functions and data The DOM variables, types, decisions, loops arrays, objects, JSON, errors finding and changing elements Events Servers Real projects clicks, typing, forms, keys fetch, async, await, modules café total, TaskFlow, contact form}}
+{{picture 15-011-0 | The plan for this chapter. The language Functions and data The DOM; variables, types, decisions, loops arrays, objects, JSON, errors finding and changing elements; Events Servers Real projects clicks, typing, forms, keys fetch, async, await, modules café total, TaskFlow, contact form}}
 
 Here’s the plan. It’s a long chapter, so take breaks, and do the small try-it-yourself tasks as you go. First, the language itself, run with Node: variables, types, decisions, and loops, with the traps clearly marked. Then functions, arrays, objects, JSON, and errors. Then the browser: the DOM, to find and change elements. Events, to react to people. Servers: fetching and sending data, and splitting code into modules. And finally, real projects: the café’s live total, TaskFlow’s task list, a contact form, and a dark mode switch, plus a case study, and a debugging challenge.
 
@@ -87,7 +87,7 @@ There’s no build step. Node reads the file and runs it, from top to bottom. An
 
 ### The browser’s console: JavaScript without any files
 
-{{picture 15-013-0 | The browser’s console: JavaScript without any files. F12, then the Console tab (or Ctrl+Shift+J; @ Open it Cmd+Option+J on a Mac) 2 + 3 shows 5 at once: a quick place to @ Type and press Enter experiment ® Your page's messages console.log from a page's script appears here 4) Errors appear here too in red, with the file name and line number}}
+{{picture 15-013-0 | The browser’s console: JavaScript without any files. F12, then the Console tab (or Ctrl+Shift+J; Cmd+Option+J on a Mac); 2 + 3 shows 5 at once: a quick place to; Type and press Enter experiment; Your page's messages console.log from a page's script appears here; Errors appear in red, with the file name and line number}}
 
 There’s a second place to run JavaScript, which you already have: the browser’s console. Open the developer tools with F 12, and click the Console tab. In Chrome and Edge, Control, Shift, and J opens it directly. On a Mac, Command, Option, and J. You can type JavaScript at the prompt, and press Enter. Type two plus three, and it shows five, immediately. It’s a perfect place to try a small idea, like the examples in this chapter.
 
@@ -103,13 +103,13 @@ Now variables. Here’s a file with the two ways to create a variable in modern 
 
 Line 10 is commented out, because it would try to change it. And lines 13 to 16 show something C# would never allow. Price starts as a number, 2.2. Typeof, a JavaScript operator, says number. Then the same variable is given text, and typeof says string. The variable has no fixed type: only the value inside it does.
 
-{{picture 15-015-0 | Variables: let and const. Terminal - real output - Node.js 22.23.4 $ node variables.js Cups sold: 4 Welcome to Sunny Café number string}}
+{{picture 15-015-0 | Variables: let and const. Terminal real output - Node.js 22.23.4; $ node variables.js; Cups sold: 4; Welcome to Sunny Café; 5 number; string}}
 
 Here’s the real output: cups sold, four. Welcome to Sunny Café. Number. String.
 
 ### What happens if you change a const
 
-{{picture 15-016-0 | What happens if you change a const. Real output - Node.js 22.23.4 $ node const-error.js Variables/const-error.js:2 cafeName = 'Rainy Café'; AN TypeError: Assignment to constant variable. at Object.<anonymous> (Variables/const-error.js:2:10) » (7 more Lines inside Node.js itself)}}
+{{picture 15-016-0 | What happens if you change a const. Real output - Node.js 22.23.4; $ node const-error.js; Variables/const-error.js:2; cafeName = "Rainy Café"; TypeError: Assignment to constant variable. at Object.<anonymous> (Variables/const-error.js:2:10); (7 more Lines inside Node.js itself)}}
 
 And here’s what happens if you really try to change a const. This tiny file makes cafe name a const, then gives it a new value on line 2. The real output: an error. Type error: assignment to constant variable. Node shows the file and line number, line 2, and even points at the problem with a little arrow. Notice when the error happened: while the program was running, when Node reached line 2. In C#, the compiler would have refused to build the program.
 
@@ -121,7 +121,7 @@ In JavaScript, a mistake like this can sit unnoticed in a file until that line r
 
 One more thing about let and const: where they exist. This is called scope. Lines 3 to 6: a const called message, created inside the curly braces of an if. It only exists inside that block, exactly like a variable inside a block in C#. Line 7 is commented out, because using message there would be a reference error. Lines 10 and 11 show one reason to avoid var. A var created in a for loop’s brackets still exists after the loop. Lines 13 and 14 do the same with let.
 
-{{picture 15-018-0 | Where a variable exists: blocks. Terminal - real output - Node.js 22.23.4 $ node scope.js We have coffee var i after the Loop: 3 typeof j after the Loop: undefined}}
+{{picture 15-018-0 | Where a variable exists: blocks. Terminal real output Node.js 22.23.4; $ node scope.js; We have coffee; var i after the Loop: 3; typeof j after the Loop: undefined}}
 
 The real output: we have coffee. Var i after the loop: three: it leaked out of the loop. And typeof j after the loop: undefined, because j, made with let, only existed inside the loop. Let and const behave like C# variables. Var doesn’t, and that’s why modern JavaScript avoids it.
 
@@ -135,13 +135,13 @@ Here are JavaScript’s main types, printed with typeof. Lines 1 and 2: 42 and 2
 
 And lines 7 and 8: arrays and objects are both of type object. Lines 10 and 11: a variable created with let, but never given a value. It’s undefined. C# would refuse to compile code that reads it. And lines 13 to 16 are some number surprises. Let’s look at the output.
 
-{{picture 15-020-0 | JavaScript’s types. Terminal - real output - Node.js 22.23.4 $ node types.js number number string boolean undefined object object object undefined 0.30000000000000004 Bos) Infinity NaN}}
+{{picture 15-020-0 | JavaScript’s types. Terminal real output Node.js 22.23.4; $ node types.js; 5 number; 5 number; string; boolean; undefined; object; object; object; undefined; Infinity; NaN}}
 
 Number, number, string, boolean, undefined, object, object, object, undefined. Then 0.1 plus 0.2 gives 0.3, followed by many zeros, and a four. Seven divided by two is 3.5: there’s no whole number division like C#’s integers. Ten divided by zero is Infinity, not an exception. And coffee times two is NaN, which means not a number. JavaScript rarely stops with an error for maths. It carries on with a strange value instead.
 
 ### Why 0.1 + 0.2 isn’t exactly 0.3
 
-{{picture 15-021-0 | Why 0.1 + 0.2 isn’t exactly 0.3. Binary fractions computers store numbers in binary; 0.1 can't be stored exactly, just as Ys can't be written exactly in decimals C#'s double does exactly the same; C# also has decimal, for Same in C# money For money in JavaScript count whole cents (220, not 2.20), and divide by 100 only to show the result toFixed(2) or Intl.NumberFormat round the number for For display people to read}}
+{{picture 15-021-0 | Why 0.1 + 0.2 isn’t exactly 0.3. computers store numbers in binary; 0.1 can't be stored Binary fractions; exactly, just as can't be written exactly in decimals C#'s double does exactly the same; C# also has decimal, for money; Same in C#; count whole cents (220, not 2.20), and divide by 100 only to show the result toFixed(2) or round the number for; For displ people to read}}
 
 That 0.3, with a four at the end, deserves an explanation, because it will matter for the café’s total. Computers store numbers in binary, using only zeros and ones. Most decimal fractions, like 0.1, can’t be stored exactly in binary, in the same way that one third can’t be written exactly in decimals: zero point 333, forever. So the computer stores the nearest possible value, and tiny differences can appear when you add them. This isn’t a JavaScript bug. C#’s double type does exactly the same thing.
 

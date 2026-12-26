@@ -9,7 +9,7 @@ lesson: 2
 
 ### Write and WriteLine
 
-{{picture 05-013-0 | Write and WriteLine. Console.WriteLine(...) Console.Write(...) writes the text, then starts a new line writes the text and stays on the same line e Console.WriteLine('Hi'); e Console.Write('Hi '); e Console.WriteLine('there') ; e Console.Write('there'); e> Hi e > Hi there e > there Console.WriteLine(); with nothing inside prints an empty line.}}
+{{picture 05-013-0 | Write and WriteLine. Console.WriteLine(...) Console.Write(...); writes the text, then starts a new line writes the text and stays on the same line; Console.WriteLine("Hi"); Console.Write("Hi Console.WriteLine("there") Console.Write("there"); e> Hi > Hi there; > there; Console.WriteLine(); with nothing inside prints an empty line.}}
 
 Now let’s get good at printing text. Console has two methods for it, and the difference between them is small but important. WriteLine writes your text, and then moves to the start of a new line, like pressing enter at the end of a sentence. So two WriteLine statements print two separate lines: Hi, and then there, underneath. Write, without the word Line, writes your text and stays on the same line. So the next thing printed continues right after it. Two Write statements print Hi there, on one line.
 
@@ -25,7 +25,7 @@ The computer doesn’t know it’s drawing a box. It just prints exactly the cha
 
 ### BusinessCard, running
 
-{{picture 05-015-0 | BusinessCard, running. Terminal - real output $ dotnet run $------ 5-5-5 2 2 + | Ana Learner | | Junior Web Developer | I ana@example.com | $---- 2-2-2 2 et Made with C#!}}
+{{picture 05-015-0 | BusinessCard, running. Terminal. $ dotnet run; +------------------------------+; | Ana Learner |; | Junior Web Developer |; | ana@example.com |; +------------------------------+; Made with C#!; Name: Ana; City: Lisbon; She said "hello" to me.; Files live in C:\Users\Ana}}
 
 Here’s the real output. The card, perfectly lined up, and underneath it: Made with C#, exclamation mark, on one line. Three statements, one line of output.
 
@@ -33,7 +33,7 @@ Here’s the real output. The card, perfectly lined up, and underneath it: Made 
 
 ### Escape sequences: typing the untypeable
 
-{{picture 05-016-0 | Escape sequences: typing the untypeable. You write You get Example \n A new line 'Line one\nine two' \t A tab (jumps to the next column) 'Name:\tAna' \e A double quote inside a string 'She said \'hi\'' \\ One backslash 'C:\\Users\\Ana' The backslash \ means 't next racter is special'. It's called an escape character.}}
+{{picture 05-016-0 | Escape sequences: typing the untypeable. You write You get Example; \n A new line "Line one\nine two" \t A tab (jumps to the next column) "Name:\tAna"; A double quote inside a string "She said \"hi\""; One backslash "C:\\Users\\Ana"; The backslash means "the next character is special". It's called an escape character.}}
 
 Here’s a puzzle. A string starts and ends with double quotes. So how do you print a double quote? And how do you put a new line in the middle of a string? The answer is escape sequences. Backslash n means a new line. Wherever you put it in a string, the text after it starts on the next line. So one WriteLine can print several lines. Backslash t means a tab. A tab jumps forward to the next column, which is handy for lining things up. Backslash, double quote, gives you a double quote inside a string, without ending the string.
 
@@ -67,7 +67,7 @@ Here’s the real output. AB. C. D. E, tab, F. And `G\nH`. If you got all six ri
 
 ### Two easier ways to write tricky strings
 
-{{picture 05-019-0 | Two easier ways to write tricky strings. Verbatim string: @'...' Raw string literal: '''...''' backslashes are just backslashes three quotes; write text exactly as it looks eunu e@ @'C:\Users\Ana\Documents' e No need to double them e She said 'hi' at C:\Users e uuu e A quote inside is written '' e Great for several Lines You'll use a raw string literal in the case study to print a whole receipt at once}}
+{{picture 05-019-0 | Two easier ways to write tricky strings. Verbatim string: Raw string literal: backslashes are just backslashes three quotes; write text exactly as it looks; \Users\Ana\Documents" No need to double them She said "hi" at C:\Users A quote inside is written; Great for several Lines; You'll use a raw string literal in the case study to print a whole receipt at once.}}
 
 Escape sequences work, but they can get ugly. A long Windows path with doubled backslashes is hard to read. So C# offers two easier options. A verbatim string starts with an at sign, just before the opening quote. Inside it, a backslash is just a backslash. So you can write a Windows path exactly as it looks. The one oddity is that a double quote inside a verbatim string is written as two double quotes.
 
@@ -79,7 +79,7 @@ You’ll use a raw string literal in this chapter’s case study, to print a who
 
 ### Comments: notes for humans
 
-{{picture 05-020-0 | Comments: notes for humans. Three kinds of comment Console.WriteLine('Hi'); /* A multi-line comment starts with slash-star and ends with star-slash. */}}
+{{picture 05-020-0 | Comments: notes for humans. Three Kinds of comment; // A single-Line comment: everything after // is ignored. Console.WriteLine("Hi"); // A comment can follow code, too. A multi-line comment; starts with slash-star; and ends with star-slash. /// <summary>Three slashes: documentation comments (later chapters) .</summary>; Console.WriteLine("Not run"); "commented out'}}
 
 Let’s talk about comments, because good programmers use them well. A comment is a note for humans. The compiler completely ignores it. Two slashes start a single-line comment. Everything after them, to the end of the line, is ignored. A comment can also come after some code, on the same line. The code runs, and the comment is ignored. For a longer note, a multi-line comment starts with `/*`, and ends with `*/`. Everything between them is ignored, however many lines that is. Three slashes start a documentation comment. These describe what a piece of code does, and your editor can show them as tooltips.
 
@@ -87,7 +87,7 @@ You’ll see them in later chapters. And here’s a trick developers use every d
 
 ### What makes a good comment?
 
-{{picture 05-021-0 | What makes a good comment?. Not helpful Helpful repeats what the code already says explains why, or gives context e // print hello e // The kiosk prints this greeting e Console.WriteLine('Hello') ; e // when a customer walks in. e Console.WriteLine('Hello') ;}}
+{{picture 05-021-0 | What makes a good comment? Not helpful Helpful; repeats what the code already says explains why, or gives context; print hello The kiosk prints this greeting when a customer walks in. Console.WriteLine("Hello"); Explain the why. Good code already shows the what.}}
 
 What makes a comment good? This comment isn’t helpful. It says print hello, right above a line that obviously prints hello. It repeats what the code already says, so it just adds clutter. This one is helpful. It explains why the line exists: the kiosk prints this greeting when a customer walks in. That’s something the code alone can’t tell you. So, the rule of thumb: comments explain the why. Good, clear code already shows the what. While you’re learning, though, it’s perfectly fine to write comments that explain things to yourself. Many beginners keep comments like, this prints a blank line, as a personal reminder. Your future self, reading your code next month, will thank you.
 
@@ -95,7 +95,7 @@ What makes a comment good? This comment isn’t helpful. It says print hello, ri
 
 ### Exercise 1: your own business card
 
-{{picture 05-022-0 | Exercise 1: your own business card. Create dotnet new console -o MyCard then cd MyCard and code. Replace Program.cs with a comment saying what the program Start does Draw Print a card with your name, a job title you'd like, and a city Combine Use Write at least once, and \n or \t at least once Run dotnet run and check the edges line up}}
+{{picture 05-022-0 | Exercise 1: your own business card. Create; Start; Draw; Combine; Run; dotnet new console -o MyCard then cd MyCard and code. Replace Program.cs with a comment saying what the program does; Print a card with your name, a job title you'd like, and a city; Use Write at least once, and \n or \t at least once; dotnet run and check the edges line up}}
 
 Time for your first guided exercise. You’ll make your own business card. Here are the steps. Create a new console app called MyCard. Dotnet new console, `-o`, MyCard. Then cd MyCard, and code dot, to open it in VS Code. Delete the template code in `Program.cs`, and start with a comment saying what your program does. Print a business card with your name, a job title you’d like to have one day, and your city. Draw a border around it if you like. Use `Console.Write` at least once, and an escape sequence, backslash n or backslash t, at least once.
 
@@ -109,7 +109,7 @@ I’ll show you one possible answer afterwards. Welcome back. If your card print
 
 Here’s one possible answer, so you can compare it with yours. It starts with a comment, saying what the program is. Five WriteLine statements draw the card, this time with stars for the border. Every line inside the card is exactly 30 characters long, including the spaces, so the right-hand edge lines up. Write and WriteLine work together to print Skills, followed by a list, on one line. And the last line uses two tabs and a new line, to print the email and the website in a neat column. Let’s run it.
 
-{{picture 05-024-0 | Exercise 1, running. Terminal - real output (tabs shown as spaces) $ dotnet run KEKKKRKKKKKRKEKEREREKRKEKRKRKEKRERERER * Ana Learner * * Future Web Developer * * Lisbon, Portugal * KKKKKEKKKKKRKKERKEKREKRKEKKKKEKERERER Skills: C#, HTML, CSS Email: ana@example.com Web: www. exampLe.com}}
+{{picture 05-024-0 | Exercise 1, running. Terminal real output (tabs shown as spaces); $ dotnet run; * Ana Learner *; * Future Web Developer *; * Lisbon, Portugal *; Skills: C#, HTML, CSS; Email: ana@example.com; Web: www.example.com}}
 
 And here’s the real output. Yours will be different, and that’s the point. If yours ran, and printed what you intended, it’s correct. In programming, there are almost always many correct answers.
 

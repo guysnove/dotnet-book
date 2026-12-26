@@ -19,7 +19,7 @@ And display none removes an element completely: it isn’t shown, and takes up n
 
 ### display, in the browser
 
-{{picture 13-049-0 | display, in the browser. e e file:///.../Display/index.html These spans are I inline by default . These spans are display: block each on its own line inline-block with a width These spans are This one is hidden: .}}
+{{picture 13-049-0 | display, in the browser. Screenshot. These spans are inline by default; These spans are; Chromium; display: block; each on its own line; These spans are inline-block; with a width; This one is hidden:}}
 
 The real screenshot, with real measurements. The normal inline spans are as wide as their text. The block spans each take a full line: the browser measured 984 pixels, the whole width. The inline blocks sit side by side at exactly 178 pixels: the hundred 60 I set, plus padding and border. And the hidden span measured zero by zero: it’s gone. Display none is useful, for example to hide a menu until a button is pressed with JavaScript.
 
@@ -33,7 +33,7 @@ What happens when content is too big for its box? Here are three boxes, each 260
 
 ### Overflow, in the browser
 
-{{picture 13-051-0 | Overflow, in the browser. e e file:///.../0verflow/index.html Guest Wi-Fi password: SunnyCafeGuestNetworkWelcomeE veryone2026 A box with a fixed height and more text than fits. Coffee, tea, hot chocolate, sponge, lemon tart, carrot cake, scones, cookies, muffins, and}}
+{{picture 13-051-0 | Overflow, in the browser. Screenshot. Chromium; Guest Wi-Fi password: SunnyCafeGuestNetworkWelcomeEveryone2026; Guest Wi-Fi password: SunnyCafeGuestNetworkWelcomeE; A box with a fixed height and more text than fits. Coffee, tea, hot chocolate, sponge, lemon tart, carrot cake, scones, cookies, muffins, and}}
 
 The real screenshot. In the first box, the password sticks out past the border: the browser measured its content at 358 pixels wide, inside a box with room for 276. Overflowing content doesn’t push the box wider. It just spills out, over whatever is next to it. The second box broke the word and kept it inside. And the third box is cut off at 60 pixels, but you can scroll inside it. Headless screenshots don’t draw the scroll bar, but it’s there. Long words, like web addresses and email addresses, are a common cause of layouts breaking on phones, so overflow wrap is worth knowing.
 
@@ -51,7 +51,7 @@ And the price is an inline block with a green background, and a huge border radi
 
 ### Decoration, in the browser
 
-{{picture 13-054-0 | Decoration, in the browser. e e file:///.../Decorate/index.html Lemon tart Fresh lemons, every morning. GED}}
+{{picture 13-054-0 | Decoration, in the browser. Screenshot. Chromium; Lemon tart; Fresh lemons, every morning.}}
 
 The real screenshot. A white card with rounded corners and a soft shadow, a red heading, and a green price pill. Look closely at the shadow: it’s slightly stronger below the card, because of the four pixel offset, as if lit from above. Small touches like these, used consistently, are most of what makes a design look professional. But less is more: one shadow style, one corner radius, and two or three colours, used everywhere, look far better than many different ones.
 
@@ -59,7 +59,7 @@ The real screenshot. A white card with rounded corners and a soft shadow, a red 
 
 ### How professionals build a design: one small step at a time
 
-{{picture 13-055-0 | How professionals build a design: one small step at a time. Start with the HTML, and only the page's basic look Add one rule, or a few declarations Save, refresh, and look Keep what works; undo what doesn't Repeat until it's right}}
+{{picture 13-055-0 | How professionals build a design: one small step at a time. Start with the HTML, and only the page's basic look; Add one rule, or a few declarations; Save, refresh, and look; Keep what works; undo what doesn't; Repeat until it's right}}
 
 Before more properties, let’s see how styling is done in practice. Nobody writes a whole stylesheet and then looks. You build it up in small steps, checking the browser after each one. Let’s build a product card that way, in five steps. Each step is a real file, and each screenshot is real. Start with the HTML, and only the page’s basic look. Add one rule, or a few declarations. Save, refresh, and look. Keep what works, undo what doesn’t, and repeat.
 
@@ -71,7 +71,7 @@ Step one: just the body. A sans-serif font, a warm background, and some padding.
 
 ### Step 1, in the browser
 
-{{picture 13-057-0 | Step 1, in the browser. e e file:///.../StepByStep/step1.html Carrot cake Moist, spiced, with walnuts and a cream cheese topping. €3.95}}
+{{picture 13-057-0 | Step 1, in the browser. Carrot cake; Moist, spiced, with walnuts and a cream cheese topping. €3.95}}
 
 The result: plain text on the warm background. You can’t even see where the card is.
 
@@ -83,7 +83,7 @@ Step two: a rule for `.card`, with a width of 300 pixels and a white background.
 
 ### Step 2, in the browser
 
-{{picture 13-059-0 | Step 2, in the browser. e e file:///.../StepByStep/step2.html Carrot cake Moist, spiced, with walnuts and a cream cheese topping. €3.95}}
+{{picture 13-059-0 | Step 2, in the browser. Screenshot. Carrot cake; Moist, spiced, with walnuts and a cream cheese topping. €3.95; Chromium}}
 
 Now there’s a white box, and the text wraps inside it. But the text touches the edges, and the heading is squeezed against the top. It needs space inside.
 
@@ -95,7 +95,7 @@ Step three: padding. Four pixels top and bottom, because the heading and paragra
 
 ### Step 3, in the browser
 
-{{picture 13-061-0 | Step 3, in the browser. e e file:///.../StepByStep/step3.html Carrot cake Moist, spiced, with walnuts and a cream cheese topping. €3.95}}
+{{picture 13-061-0 | Step 3, in the browser. Carrot cake; Moist, spiced, with walnuts and a cream cheese topping. €3.95}}
 
 Better: the text has room to breathe. Padding is almost always the step that makes a box start to look designed.
 
@@ -107,7 +107,7 @@ Step four: rounded corners, and a soft shadow, which lifts the card off the page
 
 ### Step 4, in the browser
 
-{{picture 13-063-0 | Step 4, in the browser. e e file:///.../StepByStep/step4.html Carrot cake Moist, spiced, with walnuts and a cream cheese topping. €3.95}}
+{{picture 13-063-0 | Step 4, in the browser. Carrot cake; Moist, spiced, with walnuts and a cream cheese topping. €3.95}}
 
 Now it looks like a card. Notice how little each step added, and how much the combination changed.
 
@@ -119,7 +119,7 @@ Step five: a brand colour for the heading, and the price as a green pill, using 
 
 ### Step 5, in the browser
 
-{{picture 13-065-0 | Step 5, in the browser. e e file:///.../StepByStep/step5.html Carrot cake Moist, spiced, with walnuts and a cream cheese topping. (GED}}
+{{picture 13-065-0 | Step 5, in the browser. Screenshot. Chromium; Carrot cake; Moist, spiced, with walnuts and a cream cheese topping.}}
 
 And the finished card. Five small steps, each checked in the browser. When something looks wrong, you know it was the last thing you changed. Use the developer tools the same way: try a value live, then copy it into your file.
 
@@ -137,7 +137,7 @@ And position relative with offsets, on the paragraph, moves the element from whe
 
 ### position, in the browser
 
-{{picture 13-068-0 | position, in the browser. e e file:///.../Position/index.html Ce Lemon tart Acard with a badge in its corner. This paragraph is moved 20px right and 10px down, relative to where it would be.}}
+{{picture 13-068-0 | position, in the browser. Screenshot. Chromium; Lemon tart; with a badge in its corner. This paragraph is moved 20px right and 10px down, relative to where it would be.}}
 
 The real screenshot. The red New badge sits on the card’s top-right corner, half outside it. The browser measured the card’s right edge at 326 pixels, and the badge’s right edge at 335: ten pixels further out, as set. And the yellow paragraph starts at 52 pixels from the left instead of 32: moved 20 pixels to the right. Use position sparingly. For laying out a page, flexbox and grid are almost always better. Position is for small things on top of other things: badges, close buttons, and drop-down menus.
 
@@ -149,7 +149,7 @@ One more value, which is very useful for headers: sticky. This page has a red ba
 
 ### position: sticky, after scrolling
 
-{{picture 13-070-0 | position: sticky, after scrolling. e e file:///.../Sticky/index.html Paragraph 3 Paragraph 4 Paragraph 5 Paragraph 6 Paragraph 7 Paragraph 8 Paragraph 9 Paragraph 10. Paragraph 11. Paragraph 12.}}
+{{picture 13-070-0 | position: sticky, after scrolling. Screenshot. Chromium (scrolled down 300px); Sunny Café — this bar sticks to the top; Paragraph 3. Paragraph 4. Paragraph 5. Paragraph 6. Paragraph 7. Paragraph 8. Paragraph 9. Paragraph 10. Paragraph 11. Paragraph 12.}}
 
 The real screenshot, after scrolling down 300 pixels. Paragraphs one and two have scrolled away, but the bar is still at the top: the browser measured it at zero pixels from the top of the window. A sticky header keeps the navigation within reach on long pages. There’s also position fixed, which pins an element to the window permanently, but sticky is usually the friendlier choice.
 
@@ -167,6 +167,6 @@ And transition, on the button, says: when the background colour changes, change 
 
 ### Gradient, and the button on hover
 
-{{picture 13-073-0 | Gradient, and the button on hover. eee file:///.../Gradient/index.html Autumn at Sunny Café Pumpkin soup is back.}}
+{{picture 13-073-0 | Gradient, and the button on hover. Screenshot. Chromium (mouse over the button); Autumn at Sunny Café; Pumpkin soup is back. See the menu}}
 
 The real screenshot, with the mouse over the button. The banner fades from orange to red, and the button has turned dark blue. A screenshot can’t show the movement, but the browser confirmed the transition setting, background color 0.3 s, and the final colour, RGB 47, 58, 86. A word of caution about the banner: white on the light orange end has a contrast of only 2.08 to one, which I calculated. The heading is large and bold, which helps, but a darker gradient would be safer. Pretty and readable must go together. And keep transitions short and subtle: they should help people notice a change, not slow them down.

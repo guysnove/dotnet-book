@@ -17,7 +17,7 @@ Line 9 is the clever part. We need to round up to whole hours: 65 minutes must b
 
 ### ParkingMeter, tested four ways
 
-{{picture 06-068-0 | ParkingMeter, tested four ways. Terminal - real output (four separate runs) $ dotnet run # 8 Charged time: 0 min -> 0h To pay: EUR 0.00 $ dotnet run # 70 Charged time: 60 min -> 1h To pay: EUR 1.50 $ dotnet run # 75 Charged time: 65 min -> 2 h To pay: EUR 3.00 $ dotnet run # 130 Charged time: 120 min -> 2 h To pay: EUR 3.00}}
+{{picture 06-068-0 | ParkingMeter, tested four ways. Terminal - real output (four separate runs); $ dotnet run # 8; Charged time: 0 min ->; To pay: EUR 0.00; $ dotnet run # 70; Charged time: 60 min -> 1h; To pay: EUR 0.00; $ dotnet run # 75; Charged time: 65 min ->; To pay: EUR 0.00; $ dotnet run # 130; Charged time: 120 min -> 2; To pay: EUR 0.00}}
 
 I tested it with four carefully chosen values. The number after each hash sign is what I typed, and I’ve left out the question line to save space. Eight minutes: inside the free period. Zero charged, nothing to pay. `Math.Max` did its job. 70 minutes: exactly 60 charged minutes, one hour, 1.50. This is an edge case, exactly on the boundary, and it’s correct: one hour, not two. 75 minutes: 65 charged, so two started hours, three euros.
 
@@ -27,9 +27,9 @@ And 130 minutes: exactly 120 charged, two hours, three euros. Notice how the tes
 
 ### Comparison operators: questions with true/false answers
 
-{{picture 06-069-0 | Comparison operators: questions with true/false answers. Operator Asks Example Result == i 17 == 17 true Equal to? l= Not equal to? 17 != 17 false <> Less than? Greater than? 12.5 < 20 true <= >= Less / greater than or equal to? 17 >= 18 false = puts a value in a box. == asks w wo values are equal. Mixing them up is a classic mistake}}
+{{picture 06-069-0 | Comparison operators: questions with true/false answers. Operator Asks; Equal to? iT; Not equal to? Less than? Greater than? Less greater than or equal to? Example Result 17 17 true 17 17 false 12.5 < 20 true 17 18 false; = puts a value in a box. asks whether two values are equal. Mixing them up is a classic mistake.}}
 
-Now, bool values. Where do true and false come from? Mostly from comparisons. A comparison operator asks a question about two values, and the answer is a bool. Two equals signs ask: are these equal? 17 equals equals 17 is true. Exclamation mark, equals, asks: are these different? 17 is not different from 17 so that’s false. Less than, and greater than, work as in maths. 12.5 is less than 20: true. And less than or equal, greater than or equal. 17 is not greater than or equal to 18: false. Be very careful with the equals sign.
+Now, bool values. Where do true and false come from? Mostly from comparisons. A comparison operator asks a question about two values, and the answer is a bool. Two equals signs ask: are these equal? `17 == 17` is true. `!=` asks: are these different? 17 is not different from 17 so that’s false. Less than, and greater than, work as in maths. 12.5 is less than 20: true. And less than or equal, greater than or equal. 17 is not greater than or equal to 18: false. Be very careful with the equals sign.
 
 One equals sign means assignment: put this value in the box. Two equals signs ask a question: are these the same? Confusing them is one of the most common mistakes in programming, in every language. Luckily, C# usually catches it with a compiler error.
 
@@ -51,7 +51,7 @@ That matters a lot when checking things users type, like email addresses. Right 
 
 ### Strings never change
 
-{{picture 06-072-0 | Strings never change. Terminal - real output $ cat Program.cs string s = 'tea'; s.ToUpper(); Console.WriteLine(s); s = s.ToUpper(); Console.WriteLine(s); $ dotnet run tea TEA}}
+{{picture 06-072-0 | Strings never change. Terminal real output; $ cat Program.cs; string s = "tea"; s.ToUpper(); Console.WriteLine(); = s.ToUpper(); Console.WriteLine(); $ dotnet run; tea; TEA}}
 
 In Chapter 5, I promised to explain something about strings: they never change. Here’s a real experiment that shows what that means. Line 2 calls ToUpper on s, but doesn’t store the result anywhere. Line 3 prints s. Line 4 calls ToUpper again, and this time assigns the result back to s. Line 5 prints it. The output: tea, in small letters, then TEA, in capitals. The first ToUpper did make a capital-letter copy, but nobody kept it, so it was thrown away, and s was untouched. Strings in C# are immutable, which means they can’t be changed once created. Methods like ToUpper, Trim, and Replace always give you a new string.
 
@@ -85,7 +85,7 @@ It multiplies by 100 for you. Line 12 shows alignment. A comma and a number afte
 
 ### Formatting, running
 
-{{picture 06-076-0 | Formatting, running. Terminal - real output (this computer: dot for decimals, comma for thousands) $ dotnet run B05) So BG) 0. 6666666666666666 0.667 1,234,567 23.7 % [Tea ll 3.50] Max: 9, Sqrt: 4, Pow: 1024}}
+{{picture 06-076-0 | Formatting, running. Terminal. $ dotnet run; 3.5; 3.50; 0.6666666666666666; 0.667; 1,234,567; 23.7 %; [Tea ][ 3.50]; Max: 9, Sqrt: 4, Pow: 1024}}
 
 Here’s the real output. The price on its own: 3.5. With F two: 3.50, which is how prices should look. The ratio on its own: 0.6, six, six, and so on, 16 digits. With F three: zero point 667. Notice that formatting rounds, it doesn’t cut. And the visitors: 1 million, 234,000, 567, with commas, much easier to read. The percentage: 23.7%. In the alignment line, the square brackets show the edges of each space. Tea is on the left of its eight characters, and 3.50 is on the right of its eight. That’s how the case study lines up its columns.
 
@@ -105,7 +105,7 @@ The real output shows the dates, that the fourteenth of November 2026 is a Satur
 
 ### Looking ahead: the types inside a TaskFlow task
 
-{{picture 06-079-0 | Looking ahead: the types inside a TaskFlow task. A task has... Type Example An id number int 42 A title string 'Write chapter summary' Is it done? bool false A priority, 1to 3 int A due date (optional) DateTime? 2026-11-14, or null A cost estimate (if any) decimal? 120.00m, or null}}
+{{picture 06-079-0 | Looking ahead: the types inside a TaskFlow task. A task has... An id number; A title; Is it done? A priority, 1 to 3; A due date (optional); A cost estimate (if any); Type; int; string; bool; int; DateTime? decimal? Example; "Write chapter summary"; false; 2026-11-14, or null; 120.00m, or null}}
 
 Let’s connect this chapter to the main course project. From Chapter 17, you’ll build TaskFlow, a web application for managing tasks. Here are the values one task will hold, and the types you’d choose for them. Everything in this table uses what you’ve just learned. An id number, to identify each task: an int. A title: a string. Whether it’s done: a bool. A priority from one to three: an int. An optional due date: a nullable DateTime, because not every task has a deadline.
 

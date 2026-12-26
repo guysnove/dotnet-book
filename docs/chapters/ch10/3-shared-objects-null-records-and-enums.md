@@ -15,7 +15,7 @@ Now, something that surprises almost every beginner, and causes real bugs. Watch
 
 {{code 10/ReferenceTypes/Program.cs 8-23}}
 
-And line 12 passes first to a method called AddTen, which adds ten to the count of whatever counter it’s given. And line 16 compares the counters with double equals. Third is a brand new counter, also holding 99.
+And line 12 passes first to a method called AddTen, which adds ten to the count of whatever counter it’s given. And line 16 compares the counters with `==`. Third is a brand new counter, also holding 99.
 
 {{output 10/ReferenceTypes}}
 
@@ -23,11 +23,11 @@ The real output. The ints behaved as expected: five and 99. But `first.Count` is
 
 ### Variables hold a reference: an arrow to the object
 
-{{picture 10-049-0 | Variables hold a reference: an arrow to the object. points to first Counter object another Counter a reference Count = 109 Count = 99 points points to second third a reference a reference}}
+{{picture 10-049-0 | Variables hold a reference: an arrow to the object. another Counter; Count = 99; first points to Counter object a reference Count = 109; points; points to; second a reference; third a reference}}
 
-A class is a reference type. A variable of a class type doesn’t hold the object itself. It holds a reference: think of it as an arrow, or an address, pointing to the object somewhere in memory. New Counter created one object, and first holds an arrow to it. Second equals first copied the arrow, not the object. Now two arrows point at the same counter. So changing the count through second changes the one and only object, and first sees it too. Passing first to AddTen copies the arrow again, so the method changed that same object. That’s how it got to 109.
+A class is a reference type. A variable of a class type doesn’t hold the object itself. It holds a reference: think of it as an arrow, or an address, pointing to the object somewhere in memory. New Counter created one object, and first holds an arrow to it. `second = first` copied the arrow, not the object. Now two arrows point at the same counter. So changing the count through second changes the one and only object, and first sees it too. Passing first to AddTen copies the arrow again, so the method changed that same object. That’s how it got to 109.
 
-Third points to a different object, which just happens to hold the same number. For classes, double equals asks: do these two arrows point to the same object? Not: do they hold the same values. So first equals third is false. Ints, decimals, bools, and dates are value types: the variable holds the value itself, so copying copies the value. Strings are reference types, but they can never be changed, and their double equals compares the text, so they behave like values. Remember this diagram whenever two parts of your program seem to be changing each other’s data.
+Third points to a different object, which just happens to hold the same number. For classes, `==` asks: do these two arrows point to the same object? Not: do they hold the same values. So `first == third` is false. Ints, decimals, bools, and dates are value types: the variable holds the value itself, so copying copies the value. Strings are reference types, but they can never be changed, and their `==` compares the text, so they behave like values. Remember this diagram whenever two parts of your program seem to be changing each other’s data.
 
 ### Practice: predict the output
 
@@ -73,17 +73,17 @@ The real output. With the struct, a is still one: equals copied the whole value.
 
 If a variable holds an arrow, what if the arrow points nowhere? That’s called null: a reference to no object at all. Here’s a program called NullRef. FindSpecial returns a menu item only on Friday. On any other day, it returns null. The question mark after MenuItem, on lines 2 and 7, says: this might be null. It’s a warning label for the reader, and for the compiler. Line 3 checks: is special not null? That’s the safe, simple test.
 
-Line 4 uses two handy operators. Question mark dot means: if special is null, don’t try to get the name, just give null. And `??` means: if the left side is null, use the right side instead. So this prints the name, or no special today. Line 5 uses an exclamation mark after special. It tells the compiler: trust me, this isn’t null. That silences the warning. But it’s a lie today, and lies have consequences.
+Line 4 uses two handy operators. `?.` means: if special is null, don’t try to get the name, just give null. And `??` means: if the left side is null, use the right side instead. So this prints the name, or no special today. Line 5 uses an exclamation mark after special. It tells the compiler: trust me, this isn’t null. That silences the warning. But it’s a lie today, and lies have consequences.
 
 ### NullRef, running
 
-{{picture 10-056-0 | NullRef, running. Terminal - real output (file path shortened) $ dotnet run Found a special? False Safe: no special today Unhandled exception. System.NuLLReferenceException: Object reference not set to an instance of an object. at Program.<Main>$(String[] args) in .../NulLRef/Program.cs:line 5}}
+{{picture 10-056-0 | NullRef, running. Terminal real output (file path shortened); $ dotnet run; Found a special? False; Safe: no special today; Unhandled exception. System.NuLLReferenceException: Object reference; not set to an instance of an object. at Program.<Main>$(String[] args) in .../NuLLRef/Program.cs:line 5}}
 
-The real output. No special found. The safe line prints no special today. And the unsafe line crashes, with a NullReferenceException: Object reference not set to an instance of an object. In plain words: you tried to use an object through an arrow that points to nothing. And the last line tells you exactly where: `Program.cs`, line 5. This is probably the most common crash in all of C#. The defence is what you’ve just seen. Mark things that might be null with a question mark. Read the compiler’s warnings, rather than silencing them with an exclamation mark. And check with is not null, `?.`, or double question mark before you use the object.
+The real output. No special found. The safe line prints no special today. And the unsafe line crashes, with a NullReferenceException: Object reference not set to an instance of an object. In plain words: you tried to use an object through an arrow that points to nothing. And the last line tells you exactly where: `Program.cs`, line 5. This is probably the most common crash in all of C#. The defence is what you’ve just seen. Mark things that might be null with a question mark. Read the compiler’s warnings, rather than silencing them with an exclamation mark. And check with is not null, `?.`, or `??` before you use the object.
 
 ### The compiler warned us first
 
-{{picture 10-057-0 | The compiler warned us first. Real build output (path shortened) $ # Console.WriteLine(special.Name) ; without the ! Program.cs(3,19): warning CS8602: Dereference of a possibly null reference. $ dotnet run Unhandled exception. System.NuLLReferenceException: Object reference not set to an instance of an object. at Program.<Main>$(String[] args) in .../NullWarnings/Program.cs:line 3}}
+{{picture 10-057-0 | The compiler warned us first. Real build output (path shortened); $ # Console.WriteLine(special.Name); without the! Program.cs(3,19): warning CS8602: Dereference of a possibly null reference. $ dotnet run; Unhandled exception. System.NuLLReferenceException: Object reference; not set to an instance of an object. at Program.<Main>$(String[] args) in .../NuLLWarnings/Program.cs:line 3}}
 
 Here’s something important. Without the exclamation mark, the compiler would have warned you. This is a project called NullWarnings, with the same code, but no exclamation mark. Building it shows warning CS8602: dereference of a possibly null reference. Dereference means: follow the arrow to the object. It’s only a warning, so the program still builds and runs. And it crashes, exactly where the warning said. The compiler knew, because FindSpecial is declared to return a MenuItem with a question mark. That’s why the question marks matter: they let the compiler find null bugs before your users do. Treat null warnings as errors. In fact, many teams make the build fail on them.
 
@@ -101,11 +101,11 @@ The real output. ToString was written for you: MenuItem, with its Name and Price
 
 ### class or record: what’s different?
 
-{{picture 10-059-0 | class or record: what’s different?. the values: same Name and == compares the reference: the same object? Price? ToString() the type name, unless you every property, written for you override it Changing it usually through methods make a copy with with Good for things with behaviour: Order, data: MenuItem, Address, Account Money}}
+{{picture 10-059-0 | class or record: what’s different? class record; the values: same Name and; compares the reference: the same object? Price? the type name, unless you ToString() override it every property, written for you Changing it usually through methods make a copy with with things with behaviour: Order, data: Address, Account Money}}
 
 {{code 10/PredictEquality/Program.cs 2-17}}
 
-Here’s the difference between a class and a record, side by side. Double equals. For a class, it asks: is this the same object? For a record: do these hold the same values? ToString. A class prints its type name, unless you override it. A record prints every property for you. Changing it. A class usually changes through its own methods. A positional record like this one can’t be changed at all, so you make a modified copy with with.
+Here’s the difference between a class and a record, side by side. `==`. For a class, it asks: is this the same object? For a record: do these hold the same values? ToString. A class prints its type name, unless you override it. A record prints every property for you. Changing it. A class usually changes through its own methods. A positional record like this one can’t be changed at all, so you make a modified copy with with.
 
 And what they’re good for. Classes for things with behaviour and changing state. Records for data. In the case study, the menu item is a record, and the order is a class. That’s a very common combination.
 
@@ -157,9 +157,9 @@ The real output. High and LOW are recognised, whatever their case. Urgent isn’
 
 ### Halfway checkpoint
 
-{{picture 10-067-0 | Halfway checkpoint. A class is a blueprint; new creates an object Properties expose data; private set and checks protect it A constructor makes every object start valid static belongs to the class, not to each object class variables hold references: = copies the arrow Records compare values; enums give fixed named choices}}
+{{picture 10-067-0 | Halfway checkpoint. A class is a blueprint; new creates an object; Properties expose data; private set and checks protect it; A constructor makes every object start valid; static belongs to the class, not to each object; class variables hold references: = copies the arrow; Records compare values; enums give fixed named choices}}
 
-We’re about halfway through the chapter, so let’s check in. If any of these feel shaky, it’s worth rewatching that part before going on, because the rest of the chapter builds on them. A class is a blueprint, and new creates an object from it. Properties expose an object’s data. A private set, and checks in a setter, protect it. A constructor makes sure every object starts in a valid state. Static means something belongs to the class as a whole, not to each object. Variables of a class type hold references, so equals copies the arrow, not the object.
+We’re about halfway through the chapter, so let’s check in. If any of these feel shaky, it’s worth rewatching that part before going on, because the rest of the chapter builds on them. A class is a blueprint, and new creates an object from it. Properties expose an object’s data. A private set, and checks in a setter, protect it. A constructor makes sure every object starts in a valid state. Static means something belongs to the class as a whole, not to each object. Variables of a class type hold references, so `=` copies the arrow, not the object.
 
 And records compare by value, while enums give you a fixed set of named choices. Next, you’ll put several of these together into TaskFlow’s very first class.
 
@@ -167,8 +167,8 @@ And records compare by value, while enums give you a fixed set of named choices.
 
 ### When a switch forgets a value
 
-{{picture 10-068-0 | When a switch forgets a value. Real build and run output (paths shortened, long lines wrapped) $ # a switch on Priority with cases for Low and Medium, but not High Program.cs(3,19): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern 'Priority.High' is not covered. $ dotnet run Unhandled exception. System.Runtime.CompilerServices…}}
+{{picture 10-068-0 | When a switch forgets a value. Real build and run output (paths shortened, long lines wrapped); $ # a switch on Priority with cases for Low and Medium, but not High; Program.cs(3,19): warning CS8509: The switch expression does not handle all possible values; of its input type (it is not exhaustive). For example, the pattern 'Priority.High' is not; covered. $ dotnet run; Unhandled exception. System.Runtime.CompilerServices.SwitchExpressionException: Non-exhaustive switch expression failed to match its input. Unmatched value was High. … The picture shows more.}}
 
 Enums and switch expressions have a nice safety net. This project, SwitchWarning, has a switch on Priority with cases for low and medium, but it forgets high. Building it gives warning CS8509: the switch expression does not handle all possible values. It even names the missing one: `Priority.High`. And if you ignore the warning, running it with a high priority crashes, with a SwitchExpressionException: unmatched value was High. I’ve left out one line of .NET’s own internal code from the trace.
 
-The fix is to add the missing case, or a discard arm, underscore, for everything else. When you later add a new value to an enum, these warnings show you every switch that needs updating. Another reason to read warnings.
+The fix is to add the missing case, or a discard arm, `_`, for everything else. When you later add a new value to an enum, these warnings show you every switch that needs updating. Another reason to read warnings.

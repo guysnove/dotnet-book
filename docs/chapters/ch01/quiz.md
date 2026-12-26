@@ -12,7 +12,7 @@ chapter: 1
 
 ### What you learned in this chapter
 
-{{picture 01-056-0 | What you learned in this chapter. A computer follows instructions: input > process > output, plus storage Hardware is physical; software is instructions The CPU repeats fetch > decode > execute, billions of times a second The operating system manages hardware and runs programs Files live in folders; paths are addresses; extensions tell the type Programming = precise steps. Frontend + backend + database = a web app}}
+{{picture 01-056-0 | What you learned in this chapter. A computer follows instructions: input > process output, plus storage; Hardware is physical; software is instructions; The CPU repeats fetch > decode execute, billions of times a second; The operating system manages hardware and runs programs; Files live in folders; paths are addresses; extensions tell the type; Programming = precise steps. Frontend + backend + database = a web app}}
 
 Let’s summarise what you learned in this chapter. A computer is a machine that follows instructions to work with information. It follows the pattern input, process, output, and it keeps information in storage. Hardware is the physical part you can touch. Software is the instructions. Inside, everything is stored as bits, and the processor repeats the fetch, decode, execute cycle billions of times a second. Programming languages let people write instructions that translators turn into machine code.
 

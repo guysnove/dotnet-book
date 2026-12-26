@@ -9,7 +9,7 @@ lesson: 1
 
 ### Where we’re heading: a real café receipt
 
-{{picture 05-002-0 | Where we’re heading: a real café receipt. Terminal - real output (your answers typed after each question) $ dotnet run Welcome to Sunny Cafe! Your name: Ben Your drink: Iced Latte SUNNY CAFE Date: 2026-11-04 Customer: Ben Drink: Iced latte Thank you, Ben! Enjoy.}}
+{{picture 05-002-0 | Where we’re heading: a real café receipt. Terminal real output (your answers typed after each question); $ dotnet run; Welcome to SUNNY CAFE! Your name: Ben; Your drink: Iced Latte; SUNNY CAFE; Date: 2026-11-04; Customer: Ana; Drink: Iced Latte; Thank you,! Enjoy.}}
 
 Before we start, let me show you where we’re heading. This is a program you’ll understand completely by the end of this chapter. It’s a tiny receipt printer for a café called Sunny Café. The program welcomes the customer, and asks two questions: your name, and your drink. Here, someone typed Ben, and iced latte. Then the program prints a neat receipt, with today’s date, the customer’s name, their drink, and a thank-you message that uses their name again. It’s small, but it does the three things that almost every program does.
 
@@ -17,7 +17,7 @@ It takes input, here from the keyboard. It processes that input, here by putting
 
 ### How to follow along: your coding loop
 
-{{picture 05-003-0 | How to follow along: your coding loop. Create Edit Save Run dotnet new console Program.cs in VS Ctrl+S / Cmd+S dotnet run, read the -o Name Code output Then back to Edit, again and again. Keep this chapter's projects in projects/practice/ch05.}}
+{{picture 05-003-0 | How to follow along: your coding loop. Create Edit Save Run; dotnet new console Program.cs in VS Ctrl+S Cmd+S dotnet run, read the -o Name Code output; Then back to Edit, again and again. Keep this chapter's projects in projects/practice/ch05.}}
 
 Before we write any code, let’s agree on how you’ll follow along. You’ll repeat the same small loop many times in this chapter, and for the rest of the course. Create. Each new program starts with dotnet new console, `-o`, and a name. That makes a folder and a project. Then cd into the folder. Edit. Open the folder in VS Code with code dot, and edit `Program.cs`. Save. This is the step beginners forget most.
 
@@ -37,7 +37,7 @@ And the computer runs the statements in order, from the top of the file to the b
 
 ### Statements run in order, top to bottom
 
-{{picture 05-005-0 | Statements run in order, top to bottom. Console.WriteLine('Good morning!'); statement 1 runs first Console.WriteLine('Coffee is ready.'); then statement 2 Console.WriteLine('Have a nice day.'); then statement 3, and the program ends}}
+{{picture 05-005-0 | Statements run in order, top to bottom. Console.WriteLine("Good morning!"); statement 1 runs first; Console.WriteLine("Coffee is ready."); then statement 2; Console.WriteLine("Have a nice day."): then statement 3, and the program ends}}
 
 Here’s a program with three statements. Each one prints a line of text. When you run it, the first statement runs first. It prints Good morning. Then the second statement. Coffee is ready. Then the third. Have a nice day. And when there are no statements left, the program ends. If you swapped the first and last lines, the program would print Have a nice day first, and Good morning last. The computer doesn’t know that’s silly.
 
@@ -57,7 +57,7 @@ You can delete it, and the program works exactly the same. The second line is th
 
 ### Taking one statement apart
 
-{{picture 05-007-0 | Taking one statement apart. Console .WriteLine ( ) The console: the text The dot means 'inside'. Brackets hold what you give window your program runs WriteLine is a method of Console: an action it can do the method to work with. in. It's a class, a bundle of This is called an argument. ready-made code from .NET. It writes a line of text. 'Hello, World!' Together Text in double quotes is a The semicolon ends the strin…}}
+{{picture 05-007-0 | Taking one statement apart. Console; The console: the text window your program runs in. It's a class, a bundle of; ready-made code from .NET. "Hello, World!"; Text in double quotes is a; string. The quotes mark; where the text starts and ends. .WriteLine; The dot means "inside". WriteLine is a method of; Console: an action it can do. It writes a line of text. The semicolon ends the statement, like a full stop ends a sentence. Brackets hold what you give the method to work with. This is called an argument. Together … The picture shows more.}}
 
 Let’s take that one statement apart. It has five pieces, and once you understand them, you’ll be able to read a huge amount of C#. Console. The console is the text window your program runs in. In the code, Console is a class. A class is a bundle of ready-made code. This one comes free with .NET, and it knows how to work with the console window. You’ll write your own classes in Chapter 10. `.WriteLine`.
 
@@ -79,7 +79,7 @@ So why bother writing it neatly? Because code is read by humans far more often t
 
 ### New words so far
 
-{{picture 05-009-0 | New words so far. Word Meaning In our program Console.WriteLine('Hello, Statement One complete instruction, ending with ; World!'); Comment A note for humans; the computer ignores it // See https://aka.ms/... class A bundle of ready-made code Console Method An action a class can do WriteLine Argument What you give a method, inside ( ) 'Hello, World!' String A piece of text, in double quotes 'Hello, World!'}}
+{{picture 05-009-0 | New words so far. Word; Statement; Comment; class; Method; Argument; String; Meaning; One complete instruction, ending with; A note for humans; the computer ignores it A bundle of ready-made code; An action a class can do; What you give a method, inside; A piece of text, in double quotes; In our program; Console.WriteLine("Hello, World!"); See https://aka.ms/... Console; WriteLine; "Hello, World!"; "Hello, World!"}}
 
 Here are the new words from that single line, in one place. It’s worth pausing on this table, because these words will come up in every chapter from now on. A statement: one complete instruction, ending with a semicolon. A comment: a note for humans, which the computer ignores. A class: a bundle of ready-made code. Console is one. A method: an action that a class can do. WriteLine is one. An argument: what you give a method to work with, inside the brackets.
 
@@ -89,7 +89,7 @@ And a string: a piece of text in double quotes. Don’t worry about memorising a
 
 ### From your code to a running program
 
-{{picture 05-010-0 | From your code to a running program. Program.cs Compiler HelloWorld.dll -NET runtime checks and Intermediate your C# code (text) runs it on your translates Language computer}}
+{{picture 05-010-0 | From your code to a running program. Program.cs Compiler HelloWorld.dll -NET runtime; checks and Intermediate runs it on your; your C# code (text) translates Language computer; dotnet run = build (compile) + run, in one command.}}
 
 What actually happens when you type dotnet run? Remember from Chapter 1 that a computer’s processor only understands machine code, ones and zeros. Your C# file is just text. So something has to translate it. Your code lives in a file called `Program.cs`. To the computer, it’s just text, like a letter. First, a program called the compiler reads your code. It checks that it follows all the rules of C#. If anything is wrong, it stops and reports errors.
 
@@ -99,17 +99,17 @@ It builds, which means compiles, and then it runs. When you’re learning, that�
 
 ### Building on its own: dotnet build
 
-{{picture 05-011-0 | Building on its own: dotnet build. Terminal - real output (Linux, paths shortened) $ dotnet build Determining projects to restore... ALL projects are up-to-date for restore. HelloWorld -> HelloWorld/bin/Debug/net10.0/HelloWorld. dil Build succeeded. 0 Warning(s) 0 Error(s) $ ls bin/Debug/net10.0/ HelloWorld HeLLoWorld.deps. json HelloWorld.dtl HelloWorld.pdb HeLLoWorld.runtimeconfig.json $ ./bin/Debug/net10.0/HeLLoWo…}}
+{{picture 05-011-0 | Building on its own: dotnet build. Text in a terminal window. The text of the lesson describes it.}}
 
 You can do the first stage on its own, with dotnet build. Here’s the real output. I’ve shortened the folder paths so they fit here. It first checks that the project has everything it needs. That’s called restoring. Then it compiles, and tells you where it put the result: in the bin folder, then Debug, then net10.0, a file called `HelloWorld.dll`. And finally: build succeeded, zero warnings, zero errors. That’s the line you’re always hoping to see.
 
-If we list that folder, we see the `.dll`, plus a few helper files. There’s also a file called just HelloWorld, with no extension. That’s a small launcher, which starts the .NET runtime and runs the dll. The dot pdb file helps the debugger, which you’ll meet in Chapter 10. And we can run that launcher directly, without dotnet run. It prints Hello, World. So now you’ve seen the two stages separately. In everyday work, you’ll just use dotnet run, which does both.
+If we list that folder, we see the `.dll`, plus a few helper files. There’s also a file called just HelloWorld, with no extension. That’s a small launcher, which starts the .NET runtime and runs the dll. The `.pdb` file helps the debugger, which you’ll meet in Chapter 10. And we can run that launcher directly, without dotnet run. It prints Hello, World. So now you’ve seen the two stages separately. In everyday work, you’ll just use dotnet run, which does both.
 
 Remember from Chapter 4 that the bin folder is created by the build, so you never edit anything in it, and you don’t commit it to Git.
 
 ### VS Code spots mistakes as you type
 
-{{picture 05-012-0 | VS Code spots mistakes as you type. Red squiggle A wavy red line under code means an error, before you even build Hover Rest the mouse on the squiggle to read the error message Problems panel View > Problems lists every error and warning; click one to jump to it Yellow / green squiggle A warning, or a suggestion to improve the code IntelliSense Type Console. and a list of what's available pops up}}
+{{picture 05-012-0 | VS Code spots mistakes as you type. A wavy red line under code means an error, before you even; Red squiggle build; Hover Rest the mouse on the squiggle to read the error message; View > Problems lists every error and warning; click one to; Problems panel jump to it; Yellow green squiggle A warning, or a suggestion to improve the code; IntelliSense Type Console. and a list of what's available pops up}}
 
 You don’t have to wait for dotnet build to find mistakes. With the C# Dev Kit you installed in Chapter 4, VS Code checks your code as you type, using the same compiler behind the scenes. A wavy red line under some code means there’s an error there. You’ll see it within a second or two of making the mistake. Rest your mouse on the squiggle, and a small box shows the error message, the same message dotnet build would print.
 

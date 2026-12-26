@@ -9,7 +9,7 @@ lesson: 5
 
 ### Two layout tools: flexbox and grid
 
-{{picture 13-074-0 | Two layout tools: flexbox and grid. Flexbox Grid display: flex display: grid @ Lays items out in one direction: a row or a column @ Lays items out in rows and columns at once @ Great for nav bars, toolbars, rows of cards @ Great for whole-page layouts and galleries e@ Spaces and aligns items for you e You design the grid; items fill it @ The content decides the sizes e The grid decides the sizes}}
+{{picture 13-074-0 | Two layout tools: flexbox and grid. Flexbox display: flex; Lays items out in one direction: a row or column; Great for nav bars, toolbars, rows of cards; Spaces and aligns items for you; The content decides the sizes; Grid display: grid; Lays items out in rows and columns at once Great for whole-page layouts and galleries You design the grid; items fill it; The grid decides the sizes}}
 
 Now layout: placing boxes next to each other. Before 2017, this was genuinely hard in CSS. Today there are two excellent tools, and every modern browser supports both. Flexbox lays items out in one direction: a row, or a column. It’s perfect for a navigation bar, a toolbar, or a row of cards. It spreads the items out and lines them up for you. Grid lays items out in rows and columns at the same time. It’s perfect for a whole page layout, with a header, a sidebar, and main content, or for a gallery. Professionals use both, often on the same page: grid for the big structure, flexbox inside the pieces.
 
@@ -27,7 +27,7 @@ The list is a flex container too, so its three links sit in a row. Gap puts 20 p
 
 ### FlexNav, in the browser
 
-{{picture 13-077-0 | FlexNav, in the browser. e e file:///.../FlexNav/index.html Sunny Café Ho Menu Contact}}
+{{picture 13-077-0 | FlexNav, in the browser. Screenshot. Chromium; Sunny Café Home Menu Contact}}
 
 The real screenshot: a red bar, with the café’s name on the left and three links on the right, all lined up. The browser’s measurements: the logo starts 24 pixels from the left, the padding. The last link ends at 976, exactly 24 pixels from the right edge of the thousand pixel window. Notice that this is still a list of links in the HTML. A screen reader still announces a navigation region with a list of three links. Flexbox changed only how it looks. Most navigation bars on the web are built exactly like this.
 
@@ -39,25 +39,25 @@ A second flexbox example: three cards in a row, from a div with class cards, con
 
 ### FlexCards, in the browser
 
-{{picture 13-079-0 | FlexCards, in the browser. e e file:///.../FlexCards/index.html Today's cakes Sponge Lemon tart Carrot cake Light and simple. Sharp and sweet, with a crisp base With walnuts. €3.75 €3.50 €3.95}}
+{{picture 13-079-0 | FlexCards, in the browser. Screenshot. Today's cakes; Sponge Light and simple. €3.75; Lemon tart; Sharp and sweet, with a crisp base. €3.50; Chromium; Carrot cake; With walnuts. €3.95}}
 
 The real screenshot. Three cards of equal width, measured at 301 pixels each, and equal height, 148 pixels, even though the lemon tart’s text is longer. By default, flex items in a row stretch to the height of the tallest one. Before flexbox, getting equal-height columns needed clever tricks.
 
 ### Flexbox properties you’ll use most
 
-{{picture 13-080-0 | Flexbox properties you’ll use most. On Does Property display: flex container Makes the children flex items, in a row flex-direction: column container Stacks them vertically instead container Spreads items along the row: start, center, justify-content space-between... align-items container Lines items up across: stretch, center, start... gap container Space between items flex-wrap: wrap container Lets items move onto …}}
+{{picture 13-080-0 | Flexbox properties you’ll use most. Property; display: flex; flex-direction: column; justify-content align-items; gap; flex-wrap: wrap; flex: 1; On; container; container; container; container; container; container; item; Does; Makes the children flex items, in a row; Stacks them vertically instead; Spreads items along the row: start, center, space-between... Lines items up across: stretch, center, start... Space between items Lets items move onto a new line; Grow to share the free space}}
 
 Here are the flexbox properties you’ll use most. Notice that most of them go on the container, not on the items. Display flex, to start. Flex direction column, to stack items vertically, for example on a phone. Justify content, along the row. Align items, across the row. Gap, for spacing. Flex wrap, which lets items wrap onto a new line when there isn’t room. The case study’s header uses it, so the navigation moves below the name on a narrow screen. And flex one, on an item, to make it grow.
 
 ### justify-content, side by side
 
-{{picture 13-081-0 | justify-content, side by side. e e file:///.../FlexJustify/index.html Feat] e [| Feones Pe] c| pend Pe I c}}
+{{picture 13-081-0 | justify-content, side by side. A screenshot of the page in the browser. The text of the lesson describes it.}}
 
 Justify content is easiest to understand by seeing it. This page, FlexJustify, has five flex rows, each with three items, and a different value of justify content. A real screenshot. Flex start packs the items at the start. Center packs them in the middle. Flex end packs them at the end. Space between puts the first and last items at the edges, with equal space between. And space around gives every item equal space on both sides. Try changing the values yourself in the developer tools’ Styles pane: you can edit CSS live, and see the result immediately.
 
 ### How do I centre something?
 
-{{picture 13-082-0 | How do I centre something?. Text inside its box text-align: center A box with a width, horizontally margin: 0 auto (or margin-inline: auto) Items in a row, horizontally display: flex; justify-content: center Items vertically, inside a taller box display: flex; align-items: center One thing in the exact middle display: grid; place-items: center}}
+{{picture 13-082-0 | How do I centre something? You want to centre... Use; Text inside its box text-align: center; A box with a width, horizontally margin: auto (or margin-inline: auto) Items in a row, horizontally display: flex; justify-content: center Items vertically, inside a taller box display: flex; align-items: center; One thing in the exact middle display: grid; place-items: center}}
 
 How do I centre something is probably the most searched CSS question ever. Here’s the answer, depending on what you’re centring. Text inside its box: text align center. A box that has a width, horizontally: margin auto on the left and right, as the case study’s main card does. Items in a flex row, horizontally: justify content center. Items vertically, inside a taller box: align items center, as the nav bar did. And one thing in the exact middle of a box: display grid, with place items center. Two lines that used to take a dozen.
 
@@ -81,7 +81,7 @@ And the selector on line 13, `.page`, greater than, star, means: every direct ch
 
 ### GridLayout, in the browser
 
-{{picture 13-086-0 | GridLayout, in the browser. e e file:///.../GridLayout/index.html Header Sidebar Main content Footer}}
+{{picture 13-086-0 | GridLayout, in the browser. A picture. The text of the lesson describes it.}}
 
 The real screenshot: a header across the top, a sidebar, the main content, and a footer across the bottom. The browser measured the sidebar at exactly 200 pixels, and the main content at 758: everything else, after the ten pixel gap. This is the classic shape of a web application, and TaskFlow will have a similar one. In the HTML, the elements are simply in order. Grid does all the placing.
 
@@ -93,13 +93,13 @@ And a grid that adapts to the screen by itself. Seven menu items, in a div with 
 
 ### GridCards, in a wide window
 
-{{picture 13-088-0 | GridCards, in a wide window. e e file:///.../GridCards/index.html Menu Coffee Tea Hot chocolate Sponge Lemon tart Carrot cake Scone}}
+{{picture 13-088-0 | GridCards, in a wide window. Screenshot. Chromium (window 1000px wide); Menu; Coffee Tea Hot chocolate Sponge; Lemon tart Carrot cake Scone}}
 
 In a window a thousand pixels wide, the real result: four columns, so the seven items need two rows.
 
 ### GridCards, in a narrow window
 
-{{picture 13-089-0 | GridCards, in a narrow window. e AY Fa! creensnot- Chromium window 520px wide, shown ager Menu Coffee Tea Hot chocolate Sponge Lemon tart Carrot cake Scone}}
+{{picture 13-089-0 | GridCards, in a narrow window. Screenshot. Chromium (window 520px wide, shown larger); Menu Coffee Tea Hot chocolate Sponge Lemon tart Carrot cake; Scone}}
 
 And the same page in a window 520 pixels wide, like a large phone. Now only two columns fit, so the browser made four rows. Same CSS, no changes. Designing pages that adapt to every screen size is called responsive design, and it’s the main topic of the next chapter.
 
@@ -115,7 +115,7 @@ And each element says which area it goes in, with grid area. Lines 23 and 25 als
 
 ### Grid areas, and a specificity surprise
 
-{{picture 13-092-0 | Grid areas, and a specificity surprise. e e file:///.../GridAreas/index.html Header Nav Main Aside Footer}}
+{{picture 13-092-0 | Grid areas, and a specificity surprise. Header; Nav Main Aside; Footer}}
 
 The real screenshot. The layout is exactly as drawn: the header across the top, nav, main, and aside in a row, and the footer. The browser measured the nav and aside at 160 pixels each, and the main at 632. But look at the colours: everything is pale grey. The header isn’t pink and the main isn’t green. I didn’t plan this, and it’s a perfect real example of specificity. `.layout`, greater than, star contains a class, so it beats header and main, which are just element names.
 
@@ -123,6 +123,6 @@ Its grey background wins, wherever the rules are in the file. The fix is to make
 
 ### Common layouts, and the tool for each
 
-{{picture 13-093-0 | Common layouts, and the tool for each. Layout Tool Key lines Logo left, links right flexbox justify-content: space-between A row of equal cards flexbox the items get flex: 1 Header, sidebar, main, footer grid grid-template-areas A gallery that wraps grid repeat(auto-fill, minmax(180px, 1fr)) A centred reading column max-width max-width: 720px; margin: 0 auto A badge on a corner position relative parent, absolute badg…}}
+{{picture 13-093-0 | Common layouts, and the tool for each. Layout Tool Key lines; Logo left, links right flexbox justify-content: space-between; A row of equal cards flexbox the items get flex: 1; Header, sidebar, main, footer grid grid-template-areas; A gallery that wraps grid repeat(auto-fill, minmax(180px, A centred reading column max-width max-width: 720px; margin: auto; A badge on a corner position relative parent, absolute badge}}
 
 Here’s a summary of the layouts you’ve built, and the tool for each. Most web pages are made of these few patterns. Logo on the left and links on the right: flexbox with space between. A row of equal cards: flexbox, with flex one on the items. A page with a header, sidebar, main, and footer: grid, ideally with template areas. A gallery that wraps by itself: grid with auto fill and minmax. A centred reading column: just a max width and margin auto. And a badge on a corner: position relative on the parent, absolute on the badge.

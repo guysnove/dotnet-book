@@ -19,15 +19,15 @@ And lines 19 to 22 listen to a different event: input, which happens every time 
 
 ### After three clicks, and typing a name
 
-{{picture 15-093-0 | After three clicks, and typing a name. e e localhost:5090/Events/ Loyalty card 3 of 10 stamps Name on the card [Ana Card for: Ana}}
+{{picture 15-093-0 | After three clicks, and typing a name. Screenshot. localhost:5090/Events/ Chromium - after 3 clicks and typing Ana; Loyalty card; Add a stamp; 3 of 10 stamps; Name on the card 'Ana; Card for: Ana}}
 
-Here’s the real page, after the browser clicked the button three times, and typed Ana. The status says 3 of 10 stamps, and the preview says Card for: Ana, updated letter by letter as the name was typed. After seven more clicks, the status became: 10 of 10 stamps: your next coffee is free! And the browser confirmed that the button was disabled. The status paragraph also has an attribute you met in the last chapter, `aria-live` equals polite.
+Here’s the real page, after the browser clicked the button three times, and typed Ana. The status says 3 of 10 stamps, and the preview says Card for: Ana, updated letter by letter as the name was typed. After seven more clicks, the status became: 10 of 10 stamps: your next coffee is free! And the browser confirmed that the button was disabled. The status paragraph also has an attribute you met in the last chapter, `aria-live="polite"`.
 
 That tells screen readers to announce the new text when it changes, so a blind customer hears the count too. And because it’s a real button, the keyboard works with no extra code. I opened the page fresh, pressed Tab once, which focused the button, then pressed Enter, and then Space. The status said: 2 of 10 stamps. Both keys clicked it. A div with a click listener would have done nothing, as you saw in Chapter 14.
 
 ### Events you’ll use most
 
-{{picture 15-094-0 | Events you’ll use most. Event Happens when... Typical use a button or link is pressed (mouse, Enter, click buttons Space, a tap) the value of a box, list or checkbox input changes live totals, previews, counters a change is finished (for text: when change checkboxes, drop-downs leaving the box) submit a form is sent (button, or Enter in a box) checking a form; staying on the page keydown a key is pressed keyboard sho…}}
+{{picture 15-094-0 | Events you’ll use most. Event Happens when... Typical use; a button or link is pressed (mouse, Enter, click Space, a tap) buttons; the value of a box, list or checkbox; input live totals, previews, counters changes; change a change is finished (for text: when checkboxes, drop-downs leaving the box); submit a form is sent (button, or Enter checking a form; staying on the page; keydown a key is pressed keyboard shortcuts; DOMContentLoaded the HTML has been read not needed with defer}}
 
 Here are the events you’ll use most. Click: a button or a link was pressed, by any means: a mouse, Enter, Space, or a finger. Input: the value of a box, a list, or a checkbox changed. Perfect for anything live. Change: similar, but for text boxes, it only happens when the person finishes and leaves the box. Submit: a form is being sent. It happens on the form, not the button, whether the person clicks the button or presses Enter in a box. It’s the right event for checking a form. Key down: a key was pressed.
 
@@ -45,7 +45,7 @@ Then the item’s name is read from the li’s first piece of text, added to the
 
 ### Vegetarian only, and two items added
 
-{{picture 15-097-0 | Vegetarian only, and two items added. e e localhost:5090/MenuFilter/ Menu Vegetarian only « Lemon tart Add « Carrot cake Add Basket: Lemon tart, Carrot cake}}
+{{picture 15-097-0 | Vegetarian only, and two items added. Screenshot. localhost:5090/MenuFilter/ Chromium; Menu; Vegetarian only; Lemon tart; Carrot cake; Basket: Lemon tart, Carrot cake}}
 
 The real page, after ticking vegetarian only, and clicking Add on two items. The bacon roll and the ham sandwich are hidden, and the basket line says: Basket: Lemon tart, Carrot cake.
 
@@ -57,11 +57,11 @@ And a pattern you’ve used on many websites: a search box that filters a list a
 
 {{code 15/MenuSearch/script.js 8-23}}
 
-Lines 15 to 19: if nothing matches, say so clearly, quoting what was typed. Otherwise, say how many of the eight are shown. The count paragraph has role equals status, so a screen reader user hears the result as they type. And line 23: run it once at the start, so the count appears before anything is typed.
+Lines 15 to 19: if nothing matches, say so clearly, quoting what was typed. Otherwise, say how many of the eight are shown. The count paragraph has `role="status"`, so a screen reader user hears the result as they type. And line 23: run it once at the start, so the count appears before anything is typed.
 
 ### Searching for choc
 
-{{picture 15-100-0 | Searching for choc. e e localhost:5090/MenuSearch/ Menu Search the menu (choc 2 of 8 dishes « Hot chocolate * Chocolate cake}}
+{{picture 15-100-0 | Searching for choc. Screenshot. localhost:5090/MenuSearch/ Chromium after typing choc; Menu; Search the menu; 2 of 8 dishes; Hot chocolate Chocolate cake}}
 
 The real page, after typing choc: 2 of 8 dishes: Hot chocolate and Chocolate cake. Notice that hot chocolate matched, even though choc is in the middle of its name. I tested more cases. Cake: 2 of 8 dishes. Cake, in capitals: 2 of 8 dishes, the same, thanks to lower case. Xyz: No dishes match "xyz". And emptying the box: 8 of 8 dishes, all of them again.
 
@@ -69,13 +69,13 @@ The real page, after typing choc: 2 of 8 dishes: Hot chocolate and Chocolate cak
 
 {{code 15/Disclosure/script.js 4-19}}
 
-And a very common pattern: a button that shows and hides a panel, here the café’s opening hours. In the HTML, the button has `aria-expanded` equals false, which tells screen readers the panel is closed, and `aria-controls`, with the panel’s id. The panel starts with the hidden attribute. Lines 4 to 7: `setOpen` shows or hides the panel, and keeps `aria-expanded` in step, as the text true or false. Lines 9 to 11: a click toggles it.
+And a very common pattern: a button that shows and hides a panel, here the café’s opening hours. In the HTML, the button has `aria-expanded="false"`, which tells screen readers the panel is closed, and `aria-controls`, with the panel’s id. The panel starts with the hidden attribute. Lines 4 to 7: `setOpen` shows or hides the panel, and keeps `aria-expanded` in step, as the text true or false. Lines 9 to 11: a click toggles it.
 
 If the panel is hidden, open it, otherwise close it. And lines 14 to 19 listen for key down on the whole document. `event.key` is the name of the key. If it’s Escape, and the panel is open, close it, and give the focus back to the button, so keyboard users aren’t lost.
 
 ### closed, then opened with the keyboard
 
-{{picture 15-102-0 | closed, then opened with the keyboard. e e localhost:5090/Disclosure/ Sunny Café Monday to Friday: 8:00 to 18:00 Saturday: 9:00 to 17:00 - Sunday: closed 12 Market Street}}
+{{picture 15-102-0 | closed, then opened with the keyboard. Screenshot. localhost:5090/Disclosure/ Chromium - after Tab and Enter; Sunny Café; Opening hours; Monday to Friday: 8:00 to 18:00 Saturday: 9:00 to 17:00 Sunday: closed; 12 Market Street}}
 
 When the page opened, it showed just the button: the panel was hidden. Then I pressed Tab and Enter, with no mouse at all. Here’s the real result: the panel opened, and `aria-expanded` became true. In the accessibility tree, the button now appears as: button, opening hours, expanded. That’s what a screen reader announces. Then I pressed Escape. The panel was hidden again, `aria-expanded` was false, and the focused element was the button, hours-button. You could also use HTML’s own details and summary elements for this, which need no JavaScript at all. When HTML can do the job, prefer it, just as with ARIA in Chapter 14.
 
@@ -89,25 +89,25 @@ One more tool: timers. You met set timeout, which runs a function once, later. S
 
 ### The countdown, as it really happened
 
-{{picture 15-104-0 | The countdown, as it really happened. Real output: the status text, read at these moments after loading $ # after 0.2 seconds Your coffee will be ready in 3 seconds. $ # after 1.2 seconds Your coffee will be ready in 2 seconds. $ # after 2.2 seconds Your coffee will be ready in 1 second. $ # after 3.3 seconds Your coffee is ready. Enjoy!}}
+{{picture 15-104-0 | The countdown, as it really happened. Real output: the status text, read at these moments after loading; # after 0.2 seconds; Your coffee will be ready in 3 seconds. $ # after 1.2 seconds; Your coffee will be ready in 2 seconds. # after 2.2 seconds; Your coffee will be ready in 1 second. # after 3.3 seconds; Your coffee is ready. Enjoy!}}
 
-I read the status text at four moments after the page loaded. After 0.2 seconds: Your coffee will be ready in 3 seconds. After 1.2: Your coffee will be ready in 2 seconds. After 2.2: Your coffee will be ready in 1 second., singular. And after 3.3: Your coffee is ready. Enjoy! The status paragraph has role equals status, so screen readers announce each change, without moving the focus.
+I read the status text at four moments after the page loaded. After 0.2 seconds: Your coffee will be ready in 3 seconds. After 1.2: Your coffee will be ready in 2 seconds. After 2.2: Your coffee will be ready in 1 second., singular. And after 3.3: Your coffee is ready. Enjoy! The status paragraph has `role="status"`, so screen readers announce each change, without moving the focus.
 
 ## Events {: data-t="4464" }
 
 ### QUICK CHECK
 
-{{picture 15-105-0 | QUICK CHECK. Ten Add buttons are inside one <ul>. What's the simplest way to handle all their clicks? One listener on the <ul>, using A) Ten separate functions oO event.target rc) An onclick attribute on each button D ) A setTimeout that checks every second}}
+{{picture 15-105-0 | Question: Ten Add buttons are inside one <ul>. What's the simplest way to handle all their clicks? A) Ten separate functions. B) One listener on the <ul>, using event.target. C) An onclick attribute on each button. D) A setTimeout that checks every second.}}
 
 A quick check. Ten Add buttons are inside one list. What’s the simplest way to handle all their clicks?
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-{{picture 15-105-1 | QUICK CHECK. Ten Add buttons are inside one <ul>. What's the simplest way to handle all their clicks? A) Ten separate functions cs One listener on the <ul>, using event.target rc) An onclick attribute on each button D ) A setTimeout that checks every second clicks bubble up to the list; event.target (with closest) says which button was clicked.}}
+{{picture 15-105-1 | Question: Ten Add buttons are inside one <ul>. What's the simplest way to handle all their clicks? A) Ten separate functions. B) One listener on the <ul>, using event.target. C) An onclick attribute on each button. D) A setTimeout that checks every second. Note: clicks bubble up to the list; event.target (with closest) says which button was clicked.}}
 
 B. One listener on the list, using `event.target` and closest to find which button was clicked. That’s event delegation.
 
-{{picture 15-106-1 | input or change? A real test. Real output: the console, while typing Ana and pressing Tab $ # a box with an input Listener and a change Listener input: 'A' input: 'An' input: 'Ana' change: 'Ana'}}
+{{picture 15-106-1 | input or change? A real test. Real output: the console, while typing Ana and pressing Tab; $ # a box with an input listener and a change listener; input: "A"; input: "An"; input: "Ana"; change: "Ana"}}
 
 Here’s the difference between input and change, for real. This page has a text box with two listeners, one for each event, each logging the box’s value. I clicked the box, typed A, n, a, and pressed Tab. Input happened three times, once for each letter: A, then A n, then Ana. Change happened only once, when the focus left the box, with the finished value. So for a live preview or a live total, use input. For something that should happen once, when a person has finished, use change.
 
@@ -117,10 +117,10 @@ Here’s the difference between input and change, for real. This page has a text
 
 {{code 15/EventObject/script.js 1-13}}
 
-Every listener function receives one argument, usually called event: an object describing what happened. You used it for prevent default. Here’s what else it holds. Lines 2 to 6: one listener for each button. Event dot type is the name of the event, and `event.target` is the element it happened on. Lines 8 to 13: a key down listener on a text box. `event.key` is the key’s name, and shift key says whether Shift was held. When the key is Enter, it logs the box’s value, from `event.target` `.value`.
+Every listener function receives one argument, usually called event: an object describing what happened. You used it for prevent default. Here’s what else it holds. Lines 2 to 6: one listener for each button. `event.type` is the name of the event, and `event.target` is the element it happened on. Lines 8 to 13: a key down listener on a text box. `event.key` is the key’s name, and shift key says whether Shift was held. When the key is Enter, it logs the box’s value, from `event.target` `.value`.
 
 ### The event object, really logged
 
-{{picture 15-108-0 | The event object, really logged. Real output: the console, after two clicks, then typing Sun and Enter $ # click Large, click Small, then type S (with Shift), u, n, Enter click on #Large click on #smaLL keydown: key='Shift' shift=true keydown: key='S' shift=true keydown: key='u' shift=false keydown: key='n' shift=false keydown: key='Enter' shift=false Enter pressed: checking code 'Sun'}}
+{{picture 15-108-0 | The event object, really logged. Real output: the console, after two clicks, then typing Sun and Enter; $ # click Large, click Small, then type S (with Shift), u, n, Enter; click on #Large; click on; keydown: key="Shift" shift=true; keydown: key="S" shift=true; keydown: key="u" shift=false; keydown: key="n" shift=false; keydown: key="Enter" shift=false; Enter pressed: checking code "Sun"}}
 
 The browser clicked large, then small, then typed a capital S, u, n, and pressed Enter. The real console: click on `#large`, click on `#small`. Then the key presses: Shift itself is a key down, then a capital S with shift true, u and n with shift false, and Enter, which logged the code, Sun. Notice that key gives the actual character, capital S, so you rarely need to check Shift yourself. Key names like Enter, Escape, Tab, and Arrow Down are listed on MDN, which is linked in your resources.

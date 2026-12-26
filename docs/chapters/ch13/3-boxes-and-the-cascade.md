@@ -9,7 +9,7 @@ lesson: 3
 
 ### Every element is a box
 
-{{picture 13-031-0 | Every element is a box. content then then border then padding margin the text or image itself space outside, between (width, height) space inside the border the line around it boxes}}
+{{picture 13-031-0 | Every element is a box. content then padding then border then margin; the text or image itself (width, height); space outside, between; the line around it boxes; space inside the border}}
 
 Here’s the most important idea for layout in CSS: every element is a rectangular box, made of four layers, from the inside out. The content: the text or image itself. Width and height set its size. The padding: space inside the border, around the content. It has the element’s background colour. The border: a line around the padding. And the margin: transparent space outside the border, which pushes other boxes away. Padding is inside, margin is outside. In the browser’s developer tools, the Elements panel shows this exact box diagram, with real numbers, for whichever element you select.
 
@@ -21,7 +21,7 @@ Here’s a box with all four layers. A width of 300 pixels, 20 pixels of padding
 
 ### BoxModel, in the browser
 
-{{picture 13-033-0 | BoxModel, in the browser. e e file:///.../BoxModel/index.html A box: content, padding, border and margin A second box}}
+{{picture 13-033-0 | BoxModel, in the browser. A box: content, padding, border and margin; A second box}}
 
 The real screenshot: two light blue boxes, each with a blue border, and space between them. Now a puzzle. I set the width to 300 pixels. But the browser measured each box as 350 pixels wide. Why? Because by default, width means the content only. Then the padding is added on both sides, 20 plus 20, and the border, five plus five. 350. This surprises everyone, and it makes layouts hard to calculate. And the gap: the first box starts 30 pixels from the top, and the second box starts 30 pixels after the first ends, not 60.
 
@@ -35,13 +35,13 @@ There’s a simple fix. This page has two boxes with the same width, padding, an
 
 ### box-sizing, measured
 
-{{picture 13-035-0 | box-sizing, measured. e e file:///.../BorderBox/index.html content-box: 300 + 2x20 + 2x5 = 350px wide border-box: exactly 300px wide}}
+{{picture 13-035-0 | box-sizing, measured. content-box: 300 + 2x20 + 2x5 = 350px wide; border-box: exactly 300px wide}}
 
 The real screenshot, and the browser’s real measurements: the content box is 350 pixels wide, and the border box exactly 300. The padding was squeezed inside. Border box is so much easier that most professional stylesheets start with a rule like star, open brace, box sizing border box. The star is the universal selector: it matches every element. The case study’s stylesheet starts exactly like that, and so will TaskFlow’s.
 
 ### Writing padding and margin
 
-{{picture 13-036-0 | Writing padding and margin. padding: 20px; 20px on all four sides padding: 10px 20px; 10px top and bottom, 20px left and right margin: 0 O 8px; 0 top, 0 left and right, 8px bottom margin: 4px 8px 12px 16px; top, right, bottom, left: clockwise from the top margin-top: 0; just one side margin: 24px auto; auto left and right: centres a box that has a width}}
+{{picture 13-036-0 | Writing padding and margin. You write; padding: 20px; padding: 10px 20px; margin: 8px; margin: 4px 8px 12px 16px; margin-top: margin: 24px auto; Means; 20px on all four sides; 10px top and bottom, 20px left and right; 0 top, left and right, 8px bottom; top, right, bottom, left: clockwise from the top just one side; auto left and right: centres a box that has a width}}
 
 Padding and margin can take one to four values. Here’s how to read them. One value: all four sides. Two values: top and bottom, then left and right. Three values: top, then left and right, then bottom. Four values: top, right, bottom, left. Clockwise, starting at the top, like a clock. Some people remember it as TRouBLe: top, right, bottom, left. You can also set one side, like margin top. And a very useful trick: margin auto on the left and right centres a box that has a width or a max width. The case study centres its main content exactly like this.
 
@@ -51,7 +51,7 @@ Padding and margin can take one to four values. Here’s how to read them. One v
 
 ### Halfway checkpoint
 
-{{picture 13-037-0 | Halfway checkpoint. Arule: selector ( property: value; ), in an external file classes are the everyday selector; hover and focus for states Colours as hex or rgb; check the contrast rem for font sizes; no space before the unit Box: content, padding, border, margin box-sizing: border-box makes width mean the whole box}}
+{{picture 13-037-0 | Halfway checkpoint. A rule: selector property: value; in an external file; classes are the everyday selector; hover and focus for states; Colours as hex or rgb; check the contrast; rem for font sizes; no space before the unit; Box: content, padding, border, margin; box-sizing: border-box makes width mean the whole box}}
 
 We’re about halfway through, so let’s check in. If any of these feel shaky, rewatch that part before going on. A rule is a selector and declarations, in an external file. Classes are the everyday selector, and hover and focus style states. Colours are written as hex or RGB, and need enough contrast. Rem is best for font sizes, and there’s never a space before a unit. Every element is a box: content, padding, border, and margin. And border box makes width mean the whole box. Next: what happens when rules disagree.
 
@@ -67,13 +67,13 @@ What happens when two rules set the same property on the same element, with diff
 
 {{code 13/Cascade/style.css 1-15}}
 
-{{picture 13-039-1 | Cascade, in the browser. e e file:///.../Cascade/index.html A plain paragraph. A paragraph with class='note'. A paragraph with class='note' and id='warning'}}
+{{picture 13-039-1 | Cascade, in the browser. Screenshot. Chromium; A plain paragraph. A paragraph with class="note". A paragraph with class="note" and id="warning".}}
 
 The real result, confirmed by the browser’s computed colours. The plain paragraph is green: when two rules have equally specific selectors, the later one wins. That’s the first rule of the cascade: last one wins. The paragraph with class note is purple, even though the green p rule says green. A class selector is more specific than an element selector, so it wins, wherever it is in the file. And the paragraph with an id is red: an id is more specific still. So the order only matters between rules that are equally specific. This idea is called specificity, and here’s how it’s counted.
 
 ### Specificity: which selector is stronger?
 
-{{picture 13-040-0 | Specificity: which selector is stronger?. Selector contains Strength Example style='...' on the element beats all stylesheet rules <h1 style='color: green'> an id very strong #warning classes, pseudo-classes medium -note a:hover .drinks element names weak pliht several parts add them up .drinks li = 1class + 1 element equal strength the later rule wins p (blue) then p (green)}}
+{{picture 13-040-0 | Specificity: which selector is stronger? Selector contains Strength Example; style="..." on the element beats all stylesheet rules style="color: green"> very strong #warning; classes, pseudo-classes medium -note a:hover .drinks; element names weak li h1; several parts add them up .drinks li = + 1 element; equal strength the later rule wins {blue} then {green} }}
 
 Here’s specificity, simplified. When rules disagree, the stronger selector wins. An inline style attribute beats rules in style sheets. A selector with an id is very strong. Classes and pseudo-classes, like hover, are medium. Element names are weak. A selector made of several parts adds them up: `.drinks` space li has one class and one element, so it beats a single class. But no number of classes ever beats one id. And if the strength is equal, the later rule wins.
 
@@ -89,7 +89,7 @@ Let’s practise. The HTML has a div with class menu, containing four paragraphs
 
 {{code 13/PredictCascade/style.css 6-19}}
 
-{{picture 13-042-1 | Practice: the real colours. e e file:///.../PredictCascade/index.html One Two Three Four}}
+{{picture 13-042-1 | Practice: the real colours. Screenshot. One Two Three; Four; Chromium}}
 
 The real result, confirmed by the browser’s computed colours. One is blue: only `.menu` space p matches it. Two is purple, not green. `.menu` space p is a class plus an element, which beats `.special`, a class alone. And `p.special` is also a class plus an element: equally strong, but later, so purple wins. `.special`, green, never wins for any paragraph here. Three is red: the id beats everything in the stylesheet. And four is orange: the inline style attribute beats every rule in the stylesheet. If you got all four, you understand specificity better than many working developers.
 
@@ -97,7 +97,7 @@ The real result, confirmed by the browser’s computed colours. One is blue: onl
 
 ### Counting specificity
 
-{{picture 13-043-0 | Counting specificity. Selector ids classes elements p fe) .special -menu p p.special #today nav a:hover}}
+{{picture 13-043-0 | Counting specificity. Selector ids classes elements; 0 0 1 -menu 1 1 p.special 1 1 #today 1 0; nav a:hover 0 1 2}}
 
 If you’d like a precise method, here’s how specificity is really counted. For each selector, count three things: ids, classes, and elements. Pseudo-classes count as classes. Then compare from left to right, like comparing version numbers. P is zero, zero, one. `.special` is zero, one, zero, which beats any number of elements. `.menu` space p and `p.special` are both zero, one, one: equal, so the later one won. That’s exactly what you saw. `#today` is one, zero, zero, which beats any number of classes.
 
@@ -113,7 +113,7 @@ There’s one more way an element gets its styles. This stylesheet has only one 
 
 ### Inheritance, in the browser
 
-{{picture 13-045-0 | Inheritance, in the browser. e e file:///.../Inheritance/index.html Coffee Strong and smooth. See the menu}}
+{{picture 13-045-0 | Inheritance, in the browser. Screenshot. Chromium; Coffee; Strong and smooth. See the menu}}
 
 The real screenshot. The heading and the paragraph are brown, in Arial, even though no rule selects them. They inherited the colour and font from their parent, the card. Text properties, like color, font family, font size, and line height, pass down to children. That’s why setting a font on the body changes the whole page. But the heading and the paragraph don’t have their own borders: the browser reports a border width of 0 pixels for both. Box properties, like border, padding, margin, and background, don’t inherit. Imagine if every element inside a card drew its own border!
 
@@ -121,7 +121,7 @@ And look at the link: it’s still blue. The browser’s measurement: RGB zero, 
 
 ### Which properties inherit?
 
-{{picture 13-046-0 | Which properties inherit?. color background-color font-family, font-size, font-weight border line-height padding and margin text-align width and height list-style display custom properties (--brand) box-shadow}}
+{{picture 13-046-0 | Which properties inherit? Usually inherited; color; font-family, font-size, font-weight; line-height; text-align; list-style; custom properties (--brand); Not inherited; background-color; border; padding and margin; width and height; display; box-shadow}}
 
 Here’s a guide to which properties inherit. A simple way to remember it: properties about text inherit. Properties about the box don’t. Colour inherits. Background colour doesn’t, although a child with no background is see-through, so the parent’s background shows through it. All the font properties inherit. Borders don’t. Line height inherits. Padding and margin don’t. Text alignment inherits. Sizes don’t. List style inherits. Display doesn’t. And custom properties inherit, which is exactly why defining them on the root makes them available everywhere.
 
