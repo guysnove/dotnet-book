@@ -33,4 +33,4 @@ The list of ideas, their connections, and the code of this page were made for th
 
 His work has the licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). So this page and the files of the graph have the same licence. You may share and change them, but not sell them. Name the authors, and keep the same licence.
 
-Download the graph: [JSON file](learning-graph/learning-graph.json) and [CSV file](learning-graph/learning-graph.csv).
+Download the graph: <a href="learning-graph.json" download>JSON file</a> and <a href="learning-graph.csv" download>CSV file</a>.
