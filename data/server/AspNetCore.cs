@@ -328,7 +328,7 @@ namespace Microsoft.AspNetCore.Builder
         static List<Endpoint> All()
         {
             var list = App.endpoints.ToList();
-            foreach (var t in typeof(Server).Assembly.GetTypes().Where(t => t.IsSubclassOf(typeof(ControllerBase)) && !t.IsAbstract))
+            foreach (var t in ((AppDomain.CurrentDomain.GetData("book.program") as Assembly) ?? typeof(Server).Assembly).GetTypes().Where(t => t.IsSubclassOf(typeof(ControllerBase)) && !t.IsAbstract))
             {
                 string name = t.Name.EndsWith("Controller") ? t.Name[..^10] : t.Name; string? start = t.GetCustomAttribute<RouteAttribute>()?.Template?.Replace("[controller]", name);
                 foreach (var m in t.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly).Where(m => !m.IsSpecialName))

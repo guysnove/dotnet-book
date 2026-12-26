@@ -53,7 +53,7 @@ public static partial class Runner
         using var m = new MemoryStream(); using (var w = new Utf8JsonWriter(m))
         {
             w.WriteStartObject(); w.WriteBoolean("ok", ok); w.WriteString("text", text); w.WriteBoolean("needsInput", needsInput); w.WriteStartArray("problems");
-            foreach (var p in problems) { w.WriteStartObject(); w.WriteNumber("line", (int)p[0]); w.WriteNumber("col", (int)p[1]); w.WriteString("id", (string)p[2]); w.WriteString("message", (string)p[3]); w.WriteBoolean("error", (bool)p[4]); w.WriteEndObject(); }
+            foreach (var p in problems) { w.WriteStartObject(); w.WriteNumber("line", (int)p[0]); w.WriteNumber("col", (int)p[1]); w.WriteString("id", (string)p[2]); w.WriteString("message", (string)p[3]); w.WriteBoolean("error", (bool)p[4]); w.WriteString("file", (string)p[5]); w.WriteEndObject(); }
             w.WriteEndArray();
             if (steps != null)
             {
@@ -66,16 +66,38 @@ public static partial class Runner
         return Encoding.UTF8.GetString(m.ToArray());
     }
 
+    // The stand-in for ASP.NET Core is compiled in advance, because compiling it takes seconds on a slow computer.
+    // If the reader changes that file, it is compiled like every other file.
+    static readonly (string Source, byte[] Dll, MetadataReference Ref) Server = LoadServer();
+    static (string, byte[], MetadataReference) LoadServer()
+    {
+        byte[] Get(string n) { using var s = typeof(Runner).Assembly.GetManifestResourceStream(n)!; var m = new MemoryStream(); s.CopyTo(m); return m.ToArray(); }
+        var dll = Get("server/AspNetCore.dll"); return (Clean(Encoding.UTF8.GetString(Get("server/AspNetCore.cs"))), dll, MetadataReference.CreateFromImage(dll));
+    }
+    static string Clean(string s) => s.Trim('\uFEFF').Replace("\r", "").Trim();
+    static string ServerUsings => string.Join(' ', Server.Source.Split('\n').Where(l => l.StartsWith("global using ")));
+
+    // Every run gets a fresh copy, so nothing is left over from the run before.
+    sealed class OneRun(byte[]? server) : System.Runtime.Loader.AssemblyLoadContext(true)
+    {
+        Assembly? _server;
+        protected override Assembly? Load(AssemblyName name) => server is not null && name.Name == "AspNetCoreForTheBook" ? _server ??= LoadFromStream(new MemoryStream(server)) : null;
+    }
+
+    [JSImport("globalThis.programStarts")] static partial void ProgramStarts();
+
     [JSExport]
     public static async Task<string> Run(string filesJson, string input, string culture, bool trace, int seed)
     {
         var opt = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Latest);
         var trees = new List<SyntaxTree> { CSharpSyntaxTree.ParseText(Usings, opt, "Usings.cs") };
-        using (var doc = JsonDocument.Parse(filesJson)) foreach (var f in doc.RootElement.EnumerateObject()) trees.Add(CSharpSyntaxTree.ParseText(SourceText.From(f.Value.GetString()!, Encoding.UTF8), opt, f.Name));
+        var ready = false;
+        using (var doc = JsonDocument.Parse(filesJson)) foreach (var f in doc.RootElement.EnumerateObject()) if (f.Name == "AspNetCore.cs" && Clean(f.Value.GetString()!) == Server.Source) ready = true; else trees.Add(CSharpSyntaxTree.ParseText(SourceText.From(f.Value.GetString()!, Encoding.UTF8), opt, f.Name));
         trees.Add(CSharpSyntaxTree.ParseText($"static class __Dice {{ public static readonly System.Random R = new({seed}); }}", opt, "Dice.cs"));
-        var c = CSharpCompilation.Create("Program" + Guid.NewGuid().ToString("N"), trees, Refs, new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable, concurrentBuild: false, optimizationLevel: OptimizationLevel.Release));
+        if (ready) trees.Add(CSharpSyntaxTree.ParseText(ServerUsings, opt, "ServerUsings.cs"));
+        var c = CSharpCompilation.Create("Program" + Guid.NewGuid().ToString("N"), trees, ready ? [.. Refs, Server.Ref] : Refs, new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable, concurrentBuild: false, optimizationLevel: OptimizationLevel.Release));
         // Random numbers must stay the same when the program starts again after an answer.
-        foreach (var tree in trees.Skip(1).SkipLast(1).Where(t => t.ToString().Contains("Random")).ToList())
+        foreach (var tree in trees.Skip(1).Where(t => t.FilePath is not ("Dice.cs" or "ServerUsings.cs")).Where(t => t.ToString().Contains("Random")).ToList())
         {
             var m = c.GetSemanticModel(tree); var root = tree.GetRoot();
             var hits = new List<SyntaxNode>();
@@ -95,7 +117,7 @@ public static partial class Runner
             foreach (var tree in trees.Skip(1).Take(1)) t = t.ReplaceSyntaxTree(tree, Tracer.Rewrite(c, tree));
             var pe2 = new MemoryStream(); if (t.Emit(pe2).Success) { pe.SetLength(0); pe2.WriteTo(pe); } else trace = false;
         }
-        var problems = r.Diagnostics.Where(d => d.Severity >= DiagnosticSeverity.Warning && d.Id != "CS1701" && d.Id != "CS1702").Select(d => { var p = d.Location.GetLineSpan().StartLinePosition; return new object[] { p.Line + 1, p.Character + 1, d.Id, d.GetMessage(CultureInfo.InvariantCulture), d.Severity == DiagnosticSeverity.Error }; }).DistinctBy(p => (p[0], p[1], p[2])).ToList();
+        var problems = r.Diagnostics.Where(d => d.Severity >= DiagnosticSeverity.Warning && d.Id != "CS1701" && d.Id != "CS1702").Select(d => { var p = d.Location.GetLineSpan().StartLinePosition; return new object[] { p.Line + 1, p.Character + 1, d.Id, d.GetMessage(CultureInfo.InvariantCulture), d.Severity == DiagnosticSeverity.Error, d.Location.SourceTree?.FilePath ?? "" }; }).DistinctBy(p => (p[0], p[1], p[2], p[5])).ToList();
         if (!r.Success) return Answer(false, "", problems.Where(p => (bool)p[4]).ToList());
 
         var screen = new StringBuilder(); var reader = new EchoReader(input, screen); var ok = true;
@@ -110,7 +132,8 @@ public static partial class Runner
         {
             CultureInfo.CurrentCulture = CultureInfo.DefaultThreadCurrentCulture = culture == "" ? CultureInfo.InvariantCulture : new CultureInfo(culture);
             var writer = new LimitedWriter(screen); Console.SetOut(writer); Console.SetError(writer); In.SetValue(null, reader);
-            var entry = Assembly.Load(pe.ToArray()).EntryPoint!;
+            var program = new OneRun(ready ? Server.Dll : null).LoadFromStream(new MemoryStream(pe.ToArray())); AppDomain.CurrentDomain.SetData("book.program", program); var entry = program.EntryPoint!;
+            ProgramStarts();
             // An async program has a hidden second entry point that returns a Task; waiting for it properly keeps the page alive.
             var main = entry.DeclaringType!.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).FirstOrDefault(m => m != entry && m.Name is "<Main>$" or "Main" && typeof(Task).IsAssignableFrom(m.ReturnType)) ?? entry;
             var result = main.Invoke(null, main.GetParameters().Length == 0 ? null : [Array.Empty<string>()]);

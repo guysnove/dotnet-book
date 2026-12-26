@@ -26,5 +26,8 @@
     <Lib Include="System.Runtime;System.Console;System.Linq;System.Collections;System.Collections.Concurrent;System.Text.Json;System.Text.RegularExpressions;System.Text.Encoding.Extensions;System.Threading;System.Threading.Tasks;System.Threading.Thread;System.Memory;System.Diagnostics.Debug;System.Runtime.Extensions;System.Net.Http;System.Net.Primitives;System.Runtime.InteropServices;System.ComponentModel;System.ComponentModel.Primitives;System.ComponentModel.Annotations;System.ObjectModel;System.Runtime.Numerics;System.Diagnostics.StackTrace;System.Diagnostics.Process" />
     <TrimmerRootAssembly Include="System.Private.CoreLib;System.Runtime;System.Console;System.Linq;System.Collections;System.Collections.Concurrent;System.Text.Json;System.Text.RegularExpressions;System.Threading;System.Memory;System.ComponentModel.Annotations;System.ObjectModel;System.Runtime.Numerics;System.Runtime.Extensions;System.Threading.Tasks;System.Diagnostics.Debug;Runner" />
     <EmbeddedResource Include="@(Lib->'$(HOME)/.nuget/packages/microsoft.netcore.app.ref/10.0.0/ref/net10.0/%(Identity).dll')" LogicalName="ref/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="server/bin/Release/net10.0/AspNetCoreForTheBook.dll" LogicalName="server/AspNetCore.dll" />
+    <EmbeddedResource Include="../../data/server/AspNetCore.cs" LogicalName="server/AspNetCore.cs" />
+    <Compile Remove="server/**" />
   </ItemGroup>
 </Project>

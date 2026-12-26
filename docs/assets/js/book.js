@@ -36,19 +36,16 @@
       const d = JSON.parse($("script", box).textContent), id = box.dataset.id, files = { ...d.start }, names = Object.keys(files), title = $("h4", box), badge = el("span", "solved", "solved"), byCall = d.tests.some(t => t.add || t.main); let shown = 0, busy = false;
       const keep = v => { const s = store.get("work", {}); if (v) s[id] = names.length > 1 ? { ...files } : files[names[0]]; else delete s[id]; store.set("work", s); res.replaceChildren(); };
       const opts = { runText: "Run it", resetText: "Start again", onText: () => keep(true), onReset: () => keep(false) }, page = names.find(f => /\.html$/.test(f)), L = d.sql ? sqlLab("", d.sql, { files, extra: d.extra, fresh: true, onText: () => keep(true), onReset: () => keep(false) }) : d.web ? LAB.webLab(files, names[0], d.root ? `${base}web/${d.root}/` : base, opts) : csLab(files, names[0], opts);
-      const saved = store.get("work", {})[id]; if (saved) { Object.assign(files, typeof saved === "string" ? { [names[0]]: saved } : saved); L.ed.show(names[0]); }
+      const saved = store.get("work", {})[id]; if (saved) { Object.assign(files, typeof saved === "string" ? { [names[0]]: saved } : saved, d.start["AspNetCore.cs"] ? { "AspNetCore.cs": d.start["AspNetCore.cs"] } : {}); L.ed.show(names[0]); }
       const mark = () => { if (store.get("solved", {})[id]) title.append(" ", badge); }; mark();
       const model = async () => { const all = d.model || (await (await fetch(`${base}run/${d.solution}.json`)).json()).files; return (d.model ? Object.keys(all).filter(f => !d.web || all[f] !== d.start[f]) : ["Program.cs"]).map(f => { const fig = el("figure", "code model"), pre = el("pre"), c = el("code"); c.innerHTML = LAB.paint(all[f].trimEnd(), f.split(".").pop()).split("\n").map((l, i) => `<span class="l" data-n="${i + 1}">${l}\n</span>`).join(""); pre.tabIndex = 0; pre.append(c); if (names.length > 1) { const h = el("figcaption"); h.append(el("span", "path", f)); fig.append(h); } fig.append(pre); return fig; }); };
       const res = el("div", "result"), hints = el("div", "hints"), check = btn("Check my answer", go, "main"), hint = btn("Give me a hint", () => { const p = el("p"); p.innerHTML = `<strong>Hint ${shown + 1}.</strong> ` + d.hints[shown++]; hints.append(p); if (shown >= d.hints.length) hint.disabled = true; }, "alt"), answer = btn("Show one answer", async () => { if ($(".model", box)) { $$(".model", box).forEach(x => x.remove()); answer.textContent = "Show one answer"; return; } answer.disabled = true; try { box.append(...await model()); answer.textContent = "Hide the answer"; } finally { answer.disabled = false; } }, "alt");
       L.bar.prepend(check); $$("button", L.bar).forEach(b => { if (b.textContent === "Run it") b.classList.add("alt"); }); const more = el("div", "bar"); more.append(hint, answer); L.bar.after(res); res.setAttribute("aria-live", "polite"); L.lab.append(more, hints); box.append(L.lab);
       const label = t => t.label || t.type.join(", ");
       function broken(errs) {
-        const f = errs[0].file; if (f && f !== L.ed.cur) L.ed.show(f); L.ed.mark({ err: errs.filter(p => !p.file || p.file === L.ed.cur).map(p => p.line) }); const b = el("div", "probs");
+        LAB.locate(files, errs); const f = errs[0].file; if (f && names.includes(f) && f !== L.ed.cur) L.ed.show(f); L.ed.mark({ err: errs.filter(p => !p.file || p.file === L.ed.cur).map(p => p.line) }); const b = el("div", "probs");
         errs.slice(0, 3).forEach(p => { const x = el("p"); x.append(el("strong", "", `${p.file ? p.file + ", line" : "Line"} ${p.line}, ${p.id}: `), p.message); if (LAB.HELP[p.id]) x.append(el("br"), LAB.HELP[p.id]); b.append(x); }); res.replaceChildren(el("p", "", "The program did not run yet, because the compiler found a mistake. Fix the first one, then check again."), b);
       }
-      // A mistake outside Program.cs is in the file that the reader changed.
-      const guess = () => { const o = names.filter(f => f !== "Program.cs"), c = o.filter(f => files[f] !== d.start[f]); return o.length === 1 ? o[0] : c.length === 1 ? c[0] : ""; };
-      const where = async errs => { await LAB.locate(files, errs); errs.forEach(p => { if (p.file !== "Program.cs") p.file = p.file || (names.length > 1 ? guess() : ""); }); return errs; };
       function judge(t, r) {
         const all = r.text, crash = all.includes("\u0003"), typed = t.type && t.type.length, cut = t.add || t.main ? all.lastIndexOf(MARK) : typed ? all.lastIndexOf("\u0002") : 0, out = plain(t.whole ? all.replace(/\u0001[^\u0002]*\u0002/g, "\n") : cut < 0 ? "" : all.slice(t.add || t.main ? cut + MARK.length : typed ? cut + 1 : 0)).trim(), ns = numbers(out), ls = rows_(out); let note = "", early = false;
         const code = names.filter(f => f !== "AspNetCore.cs").map(f => files[f]).join("\n").replace(/^\s*\/\/.*$/gm, ""), is = (rx, s) => new RegExp(rx, "iu").test(s);
@@ -75,10 +72,10 @@
         if (d.sql) return goSql(); if (d.web) return goWeb(); if (busy) return; busy = true; check.disabled = true; L.probs.replaceChildren(); L.stepBox.hidden = true; L.ed.mark({}); L.con.replaceChildren(el("span", "hint", "Choose “Run it” to try the program yourself.")); res.replaceChildren(el("p", "small", "Checking. The first time, this downloads the C# compiler (about 10 MB)."));
         const rows = [], mine = files["Program.cs"], free = () => { check.disabled = false; busy = false; }; let stop = null;
         try {
-          if (byCall) { const r = await runCSharp(d.tests[0].main ? { ...files, "Program.cs": "Console.WriteLine();\n" } : files, "", false, 1), errs = r.problems.filter(p => p.error); if (errs.length) { broken(d.tests[0].main ? (errs.forEach(p => { p.file = guess(); }), errs) : await where(errs)); free(); return; } }
+          if (byCall) { const r = await runCSharp(d.tests[0].main ? { ...files, "Program.cs": "Console.WriteLine();\n" } : files, "", false, 1), errs = r.problems.filter(p => p.error); if (errs.length) { broken(errs); free(); return; } }
           for (const t of d.tests) {
             const r = await runCSharp({ ...files, "Program.cs": t.main ? t.main.replace("§", SAY) : t.add ? mine + SAY + t.add + "\n" : mine }, (t.type || []).map(x => x + "\n").join(""), false, 1), errs = r.problems.filter(p => p.error);
-            if (errs.length && !byCall) { broken(await where(errs)); free(); return; }
+            if (errs.length && !byCall) { broken(errs); free(); return; }
             rows.push(errs.length ? { t, ok: false, out: "", note: `The test could not use your code. The compiler says: ${errs[0].message.replace(/\.?$/, ".")} Check the names and the parameters.` } : judge(t, r));
           }
         } catch (e) { if (/10 seconds/.test(e.message)) { if (rows.length < d.tests.length) rows.push({ t: d.tests[rows.length], ok: false, out: "", note: e.message }); } else stop = e.message; }

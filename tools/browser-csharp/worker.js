@@ -1,6 +1,8 @@
 // Runs C# in a separate worker, so a program that never ends cannot freeze the page.
 import { dotnet } from './_framework/dotnet.js';
-let run;
+let run, now;
+// Compiling does not count for the time limit, so the page hears when the program itself starts.
+globalThis.programStarts = () => { if (now) postMessage({ started: now }); };
 const ready = (async () => {
   const { getAssemblyExports, getConfig } = await dotnet.withDiagnosticTracing(false).create();
   run = (await getAssemblyExports(getConfig().mainAssemblyName)).Runner.Run;
@@ -9,7 +11,7 @@ const ready = (async () => {
 })().catch(e => postMessage({ failed: String(e) }));
 onmessage = async ({ data }) => {
   await ready;
-  postMessage({ started: data.id });
+  now = data.id;
   try { postMessage({ id: data.id, ...JSON.parse(await run(JSON.stringify(data.files), data.input, data.culture || '', !!data.trace, data.seed || 1)) }); }
   catch (e) { postMessage({ id: data.id, ok: false, text: String(e), problems: [] }); }
 };
