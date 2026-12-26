@@ -49,6 +49,7 @@ Console.WriteLine("Goodbye);
 
 ### Exercise 3 — Three questions
 Create a console app called `Questions` that:
+
 1. asks for the user's name, favourite food, and a place they'd like to visit (use `Console.Write` for each question);
 2. stores each answer in its own `string?` variable with a clear name;
 3. prints at least two sentences using string interpolation (`$"...{food}..."`);
@@ -71,6 +72,7 @@ Console.WriteLine($"{drink.Length}{city.Length}");
 
 ### Challenge — A better receipt
 Start from your copy of `CafeReceipt`:
+
 1. Ask for the size (small, medium, large) and print it on the receipt.
 2. Show the time as well as the date (format `"HH:mm"`).
 3. If a word is given after `dotnet run --`, use it as the cafe's name (look at `ArgsDemo` for how to do this safely).

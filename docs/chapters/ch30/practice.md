@@ -34,7 +34,7 @@ Run the tests with `dotnet test` in `code/` before you start: everything should 
 - **A. Move a step up.** An ↑ button on every step but the first; `POST /tasks/{taskId}/steps/{stepId}/up` swaps its `Position` with the step just above it (the highest position lower than its own). Moving the first step up does nothing and is not an error. Test both.
 - **B. "All steps are done".** When every step is ticked and the task isn't done, show "All steps are done. Mark the whole task as done?" with a button that posts to the existing `Tasks/Done` action. Test that the message appears only then.
 
-Solutions: `code/Solutions/Practice` (a full copy of TaskFlow with all five exercises; 47 tests pass). See `solutions.md`.
+Solutions: `code/Solutions/Practice` (a full copy of TaskFlow with all five exercises; 47 tests pass). See also the answers at the end of this page.
 
 ## Challenges (no solutions)
 1. Edit a step's text: a form, an action, validation, and `PUT /api/tasks/{taskId}/steps/{stepId}`.

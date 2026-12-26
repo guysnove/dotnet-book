@@ -17,6 +17,7 @@ Every check starts with fresh data, so you can’t break anything. Your work is 
 ## Guided exercise 1 — TaskFlow's table, and your first questions
 `sqlite3 taskflow.db` → `.read 01_schema.sql` → `.read 02_seed.sql` → `.tables`, `SELECT * FROM Tasks;`
 Write a query for each:
+
 1. High-priority tasks (expected: Write report, Call supplier)
 2. Tasks with no due date — use `IS NULL` (Plan team lunch)
 3. Titles containing "en" (Renew licence)
@@ -83,6 +84,7 @@ In a copy of cafe.db: try `.import --csv --skip 1 menu_extra.csv MenuItems` (it 
 
 ## Independent practice — Sunny Café (cafe.sql)
 `sqlite3 cafe.db` → `.read cafe.sql`. Answer in SQL:
+
 1. Drinks under 2.50, cheapest first, prices shown with two decimals
 2. How many items in each category
 3. Everything Ana has ordered (date, item, quantity)
@@ -90,7 +92,7 @@ In a copy of cafe.db: try `.import --csv --skip 1 menu_extra.csv MenuItems` (it 
 5. The best seller by quantity
 6. Items nobody has ordered
 7. Raise cake prices by 10%, rounded to whole cents, then check
-Solutions: `cafe_solutions.sql` and solutions.md.
+Solutions: `cafe_solutions.sql`, and the answers at the end of this page.
 
 {{exercise cheap-drinks}}
 

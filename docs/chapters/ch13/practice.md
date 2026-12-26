@@ -9,10 +9,11 @@ Write your page in the box and select “Check my answer”. You see your page w
 
 Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
 
-Open any `.html` file in `code/` by double-clicking it. After each change, save your `.css` file and refresh the browser (Ctrl+F5 or Cmd+Shift+R forces a fresh copy). Check every stylesheet with stylelint (see resources.md).
+Open any `.html` file in `code/` by double-clicking it. After each change, save your `.css` file and refresh the browser (Ctrl+F5 or Cmd+Shift+R forces a fresh copy). Check every stylesheet with stylelint.
 
 ## Guided exercise 1 — style your About me page (solution: `Ex_AboutMe`)
 Copy Chapter 11's About me page and add `<link rel="stylesheet" href="style.css">`. Then:
+
 - Make the body a readable column: `max-width: 640px; margin: 40px auto;`, plus a little side padding and `line-height: 1.6`.
 - Use a serif font for text and a sans-serif font for headings.
 - Pick one accent colour for headings and links, and a different one for `strong`.

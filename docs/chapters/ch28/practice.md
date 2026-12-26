@@ -43,7 +43,7 @@ All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114 and 
 - **A.** Unit tests for `TaskDto.From`: copies the project name; no project → null name; `TaskDto` has no `UserId` property.
 - **B.** Integration test: six quick POSTs to `/account/signin` → the sixth is 429. Give it its own `TaskFlowFactory` (why?).
 
-Solutions: `code/Solutions/TaskDtoTests.cs`, `code/Solutions/RateLimitTests.cs` and `solutions.md`.
+Solutions: `code/Solutions/TaskDtoTests.cs`, `code/Solutions/RateLimitTests.cs`, and the answers at the end of this page.
 
 ## Answers
 

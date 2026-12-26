@@ -4,8 +4,10 @@ chapter: 4
 
 # Practice for chapter 4
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Choose an answer, and the page tells you at once whether it is right, and why. For the exercises without choices, write your answer down first.
 { .lead }
+
+The course’s own answers are at the end of the page, and each one opens only when you select it.
 
 Do these on your own computer. Each one builds a habit you'll use for the rest of the course.
 
@@ -23,6 +25,8 @@ Each should print a version number.
 ### Exercise 2 — Where am I?
 Starting in `/home/ana/projects` each time, where do you end up after: `cd HelloDotnet` · `cd ..` · `cd ../..` · `cd ~` ?
 
+{{ask ch4-paths}}
+
 ### Challenge — Build a folder tree with commands only
 ```
 my-course
@@ -38,13 +42,16 @@ my-course
 Create a console app called `AboutMe` that prints three lines about you, then commit it with Git.
 
 ### Exercise 4 — Fix the broken commands
-1. `dotnet new consle -o Demo` 2. `dotnetrun` 3. `cd My Projects` 4. `git commit "first"` 5. `$ dotnet --version`
+
+{{ask ch4-broken}}
 
 ### Exercise 5 — Three commits
 In `AboutMe`: add a line and commit; add another and commit; add a silly line and undo it with `git restore Program.cs`; check `git log --oneline`.
 
 ### Exercise 6 — What's in a project folder?
 For each item, say what it is and whether to commit it: `Program.cs`, `AboutMe.csproj`, `.gitignore`, `bin/`, `obj/`, `.git/`.
+
+{{ask ch4-commit}}
 
 ## Independent practice
 
@@ -79,25 +86,18 @@ You are ready when you can say yes to all of these:
 - You have changed that app in VS Code, and seen the new result.
 - That app has at least one Git commit, and `git log --oneline` shows it.
 
-
 ## Answers
-
-
 
 <details class="answer" markdown="1"><summary>Exercise 1</summary>
 
 `dotnet --version` → `10.0.x` · `git --version` → `git version 2.x` · `code --version` → VS Code's version.
 If `code` isn't found: macOS — in VS Code press Cmd + Shift + P → "Shell Command: Install 'code' command in PATH"; Windows — re-run the VS Code installer with "Add to PATH" ticked, then open a new terminal.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Exercise 2</summary>
 
 `/home/ana/projects/HelloDotnet` · `/home/ana` · `/home` · `/home/ana`
-
-
 
 </details>
 
@@ -112,8 +112,6 @@ mkdir exercises/ch04
 touch exercises/ch04/paths.txt notes/ch04.txt
 ```
 PowerShell: use `mkdir code, exercises, notes` and `New-Item exercises/ch04/paths.txt, notes/ch04.txt`.
-
-
 
 </details>
 
@@ -140,15 +138,15 @@ git add .
 git commit -m "First version of AboutMe"
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Exercise 4</summary>
 
-1. `dotnet new console -o Demo` (template misspelled) 2. `dotnet run` (missing space) 3. `cd "My Projects"` (quotes for spaces) 4. `git commit -m "first"` (missing `-m`) 5. `dotnet --version` (don't type the prompt)
-
-
+1. `dotnet new console -o Demo` (template misspelled)
+2. `dotnet run` (missing space)
+3. `cd "My Projects"` (quotes for spaces)
+4. `git commit -m "first"` (missing `-m`)
+5. `dotnet --version` (don't type the prompt)
 
 </details>
 
@@ -162,30 +160,22 @@ b21c9e0 Add place I'd like to visit
 ```
 (Your ids will differ.) After `git restore Program.cs`, `git status` prints nothing.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Exercise 6</summary>
 
 Program.cs — your code: commit · AboutMe.csproj — project file: commit · .gitignore — ignore rules: commit · bin/ — built program: don't · obj/ — temporary build files: don't · .git/ — Git's own history: never committed; it *is* the history.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Practice B — example README.md</summary>
 
 ```markdown
-## AboutMe
+# AboutMe
 
 A tiny console app that introduces me.
 
-
-
-</details>
-
-<details class="answer" markdown="1"><summary>How to run it</summary>
+## How to run it
 
 1. Install the .NET 10 SDK
 2. In this folder, run: `dotnet run`
@@ -193,15 +183,11 @@ A tiny console app that introduces me.
 **Author:** Ana Learner
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Case study — model answer</summary>
 
 Install the .NET SDK, VS Code (+ C# Dev Kit) and Git → set `git config` name and email → get added to the team's GitHub organisation → `git clone <repository URL>` → `cd` into it → `dotnet build` → `dotnet run` → make a small change on a new branch → commit → push → open a pull request for review (Chapter 28).
-
-
 
 </details>
 

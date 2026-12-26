@@ -4,10 +4,10 @@ chapter: 2
 
 # Practice for chapter 2
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Choose an answer, and the page tells you at once whether it is right, and why. For the exercises without choices, write your answer down first.
 { .lead }
 
-Try each one before opening `solutions.md`.
+The course’s own answers are at the end of the page, and each one opens only when you select it.
 
 ## Guided exercises (talked through in the lessons)
 
@@ -15,15 +15,16 @@ Try each one before opening `solutions.md`.
 `https://tickets.example.org:8443/events/2026?city=Boston#seats`
 Name the scheme, host, port, path, query string and fragment. Which part is never sent to the server?
 
+{{ask ch2-url}}
+
 ### Exercise 2 — Which status code?
-1. You visit a page that doesn't exist.
-2. You create a new task and it's saved.
-3. The server's code crashes with a bug.
-4. You open your account page without logging in.
-5. An ordinary user tries to open the admin page.
+
+{{ask ch2-status}}
 
 ### Exercise 3 — Put the journey in order
 Put these shuffled steps back into the right order: *draw the page · send `GET /` · connect (TCP, then TLS) · DNS lookup · server sends `200 OK` with HTML*.
+
+{{ask ch2-order}}
 
 ### Exercise 4 — Read this request
 ```
@@ -36,18 +37,22 @@ Cookie: session=7f3a9c
 ```
 What does the client want to do? Which website is it talking to? How will the server know who is asking?
 
+{{ask ch2-request}}
+
 ## More practice (easy → harder)
 
 ### Exercise 5 — Internet or web?
 Say whether each uses **the web** or **the internet but not the web**:
-1. Reading a news article in Chrome 2. Sending an email from a phone's mail app 3. A lesson call in a dedicated app 4. Using online banking in a browser 5. A multiplayer game on a console
+
+{{ask ch2-web}}
 
 ### Exercise 6 — Restaurant to web
 Match each restaurant word to its web meaning: *customer, order, waiter, kitchen, meal* → *response, client, request, server/backend, HTTP communication*.
 
 ### Exercise 7 — Pick the method
 Which HTTP method (GET, POST, PUT, DELETE) fits each TaskFlow action?
-1. Show the list of projects 2. Create a project 3. Rename a project 4. Remove a task 5. Show one task's details
+
+{{ask ch2-method}}
 
 ### Exercise 8 — Read an HTTP response
 ```
@@ -56,11 +61,19 @@ Location: /dashboard
 Set-Cookie: session=7f3a9c
 Content-Length: 0
 ```
-1. Was the request successful, an error, or a redirect? 2. Where will the browser go next? 3. What will the browser send automatically on its next request to this site, and why?
+
+1. Was the request successful, an error, or a redirect?
+2. Where will the browser go next?
+3. What will the browser send automatically on its next request to this site, and why?
 
 ### Exercise 9 — Which step failed?
 For each message, name the step of the journey that failed and one thing to check:
-1. "Server IP address could not be found" 2. "Connection refused" while developing on `localhost:5050` 3. "Your connection is not private" (certificate error) 4. `404 Not Found` 5. `500 Internal Server Error`
+
+1. "Server IP address could not be found"
+2. "Connection refused" while developing on `localhost:5050`
+3. "Your connection is not private" (certificate error)
+4. `404 Not Found`
+5. `500 Internal Server Error`
 
 ## Independent practice
 
@@ -85,21 +98,19 @@ Describe, in 8–10 numbered steps, what happens when you log in to a website yo
 
 ## Answers
 
-
-
 <details class="answer" markdown="1"><summary>Exercise 1</summary>
 
 Scheme `https` · host `tickets.example.org` · port `8443` (shown because it isn't the HTTPS default, 443) · path `/events/2026` · query `city=Boston` · fragment `seats`. The **fragment** is never sent to the server; the browser uses it to scroll to that part of the page.
-
-
 
 </details>
 
 <details class="answer" markdown="1"><summary>Exercise 2</summary>
 
-1. 404 Not Found 2. 201 Created (200 OK is also understood, but 201 is more precise) 3. 500 Internal Server Error 4. 401 Unauthorized (log in first) 5. 403 Forbidden (logged in, not allowed)
-
-
+1. 404 Not Found
+2. 201 Created (200 OK is also understood, but 201 is more precise)
+3. 500 Internal Server Error
+4. 401 Unauthorized (log in first)
+5. 403 Forbidden (logged in, not allowed)
 
 </details>
 
@@ -108,23 +119,21 @@ Scheme `https` · host `tickets.example.org` · port `8443` (shown because it is
 DNS lookup → connect (TCP, then TLS) → send `GET /` → server sends `200 OK` with HTML → draw the page (and request images, CSS, scripts).
 **Why this order:** you can't connect without an IP address, can't send a request without a connection, and can't draw a page you haven't received.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Exercise 4</summary>
 
 Create a new task (`POST /api/tasks`); `taskflow.example.com` (Host header); the session cookie identifies the logged-in user. The body says the task is "Buy milk", due 20 November 2026.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Exercise 5</summary>
 
-1. Web 2. Internet, not the web (email) 3. Internet, not the web 4. Web 5. Internet, not the web
-
-
+1. Web
+2. Internet, not the web (email)
+3. Internet, not the web
+4. Web
+5. Internet, not the web
 
 </details>
 
@@ -132,23 +141,23 @@ Create a new task (`POST /api/tasks`); `taskflow.example.com` (Host header); the
 
 customer → client · order → request · waiter → HTTP communication · kitchen → server/backend · meal → response
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Exercise 7</summary>
 
-1. GET 2. POST 3. PUT 4. DELETE 5. GET
-
-
+1. GET
+2. POST
+3. PUT
+4. DELETE
+5. GET
 
 </details>
 
 <details class="answer" markdown="1"><summary>Exercise 8</summary>
 
-1. A redirect (3xx). 2. To `/dashboard` (the `Location` header). 3. The cookie `session=7f3a9c`, because HTTP is stateless; the cookie lets the server recognise that this is the same logged-in user.
-
-
+1. A redirect (3xx).
+2. To `/dashboard` (the `Location` header).
+3. The cookie `session=7f3a9c`, because HTTP is stateless; the cookie lets the server recognise that this is the same logged-in user.
 
 </details>
 
@@ -160,8 +169,6 @@ customer → client · order → request · waiter → HTTP communication · kit
 4. The request reached the server, but nothing exists at that path — check the path's spelling.
 5. The server's code failed — read the server's logs.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Practice A–C</summary>
@@ -169,15 +176,20 @@ customer → client · order → request · waiter → HTTP communication · kit
 Answers vary. Check that: your 3xx example is a redirect or "not modified"; the first request's content type is usually `text/html`; your URL labels follow the order scheme → host → (port) → path → query → fragment.
 **Practice B hint:** big websites often return several addresses so traffic can be spread across many servers, and if one fails, others still answer.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Case study — model answer (logging in)</summary>
 
-1. You type the site's address. 2. DNS returns its IP address. 3. A TCP connection is opened. 4. A TLS handshake checks the certificate and sets up encryption. 5. The login page is fetched with `GET /login`. 6. You submit the form: `POST /login` with username and password in the encrypted body. 7. The server compares the password with what it stored (a hash, not the real password). 8. It replies `302 Found` with `Location: /home` and `Set-Cookie: session=…`. 9. The browser follows the redirect with `GET /home`, sending the cookie. 10. The server recognises the session and replies `200 OK` with your page.
-
-
+1. You type the site's address.
+2. DNS returns its IP address.
+3. A TCP connection is opened.
+4. A TLS handshake checks the certificate and sets up encryption.
+5. The login page is fetched with `GET /login`.
+6. You submit the form: `POST /login` with username and password in the encrypted body.
+7. The server compares the password with what it stored (a hash, not the real password).
+8. It replies `302 Found` with `Location: /home` and `Set-Cookie: session=…`.
+9. The browser follows the redirect with `GET /home`, sending the cookie.
+10. The server recognises the session and replies `200 OK` with your page.
 
 </details>
 

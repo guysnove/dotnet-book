@@ -39,7 +39,7 @@ Add `GET /api/projects` (the signed-in user's projects with task counts) and `GE
 ## Independent exercise B — a Delete button on the Quick list
 Add a Delete button to every line of the Quick list. It sends `DELETE /api/tasks/{id}` with the `X-CSRF-TOKEN` header, then redraws the list.
 
-Test both as Ana and as Ben (two accounts). Solutions: `code/Solutions/TaskFlowPractice` and `solutions.md`.
+Test both as Ana and as Ben (two accounts). Solutions: `code/Solutions/TaskFlowPractice`, and the answers at the end of this page.
 
 ## Challenges (no solutions provided)
 - Make every unknown `/api/…` address answer with a JSON 404 (hint: look up `MapFallback`).

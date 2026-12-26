@@ -12,12 +12,14 @@ Your work is saved in this browser. The course’s own answers are at the end of
 Open any `.html` file in `code/` by double-clicking it. To test phone widths, open the developer tools (F12) and turn on the **device toolbar** (Ctrl+Shift+M, or Cmd+Shift+M on a Mac). To test dark mode or reduced motion without changing your whole computer, open the DevTools menu (⋮) → **More tools** → **Rendering**, and use *Emulate CSS media feature*.
 
 For every exercise, finish with the same three checks:
+
 1. **axe** (the free *axe DevTools* browser extension, or the Accessibility section of Chrome's *Lighthouse* report, which uses axe): aim for 0 violations, in light **and** dark mode.
 2. **The keyboard**: click the address bar, then press Tab again and again. Can you reach and use everything? Can you always see where the focus is?
 3. **Widths**: drag the device toolbar from 320px to 1200px. Nothing should stick out, and there should be no sideways scrolling, except inside a table wrapper.
 
 ## Guided exercise 1 — Sunny Café on a phone (solution: `SunnyCafe`)
 Start from your Sunny Café from Chapter 13.
+
 - Check that every page has `<meta name="viewport" content="width=device-width, initial-scale=1">` in its head.
 - At the **end** of `css/style.css`, add `@media (max-width: 600px) { … }` with: smaller header padding (`10px 16px`), a smaller café name (`1.4rem`), `main` with no margin, no rounded corners and `padding: 4px 16px 16px`, and smaller table cell padding.
 - Compare the home page at 390px before and after. In the solution, the header goes from 91px to 54px tall, and the text gets wider (326px → 358px).
@@ -37,10 +39,12 @@ The box below has a short version of the form.
 
 ## Guided exercise 3 — Sunny Café for everyone (solution: `SunnyCafe`)
 On every page:
+
 - Add `<a class="skip-link" href="#main">Skip to main content</a>` as the first thing in the body.
 - Add `aria-label="Main"` to the `nav`, and `id="main"` to `main`.
 
 In the stylesheet:
+
 - A `:focus-visible` rule with a thick, clear outline.
 - The `.skip-link` rules: hidden above the window (`top: -48px`), and visible on focus (`top: 8px`).
 - A `prefers-color-scheme: dark` media query that changes only the custom properties. When `--brand` becomes light, `--on-brand` must become dark.
@@ -61,6 +65,7 @@ The box below has a small version of the café.
 
 ## Independent practice A — About me, day and night (solution: `Ex_AboutMeDark`)
 Give your About me page from Chapter 13 a dark mode:
+
 - Move every colour into custom properties in `:root`.
 - Add `@media (prefers-color-scheme: dark)` that redefines only those properties.
 - Check the contrast of every text colour against its background in **both** modes (at least 4.5:1).
@@ -131,6 +136,7 @@ Every solution is in `code/`. The screenshots in the lessons are real Chromium s
 <details class="answer" markdown="1"><summary>Challenge — A11yBad</summary>
 
 The seven axe findings are listed above. The two problems axe does **not** report:
+
 1. `<div class="button">Send</div>`: it is not focusable, does nothing on Enter, and the tree shows only text "Send".
 2. The input is named only by its placeholder ("Your name"). axe accepts that as a name, but placeholders disappear while typing. Use a real `<label>`.
 

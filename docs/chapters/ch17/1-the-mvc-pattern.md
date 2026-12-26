@@ -47,7 +47,7 @@ In the same way, the same list of tasks could be shown as a table, as cards on a
 
 {{picture 17-006-0 | MVC is everywhere. ASP.NET Core MVC (C#); what you're learning now; Ruby on Rails (Ruby); made the pattern popular for web apps in the 2000s; Spring MVC (Java), Laravel (PHP); controllers and views, with the same idea; Django (Python); the same split, under different names}}
 
-One reason MVC is worth learning well is that you’ll meet it far beyond ASP.NET Core. The pattern is older than the web itself: it was first described in the late 19 seventies, for desktop programs. You’re learning ASP.NET Core MVC, in C#. Spring MVC, for Java, and Laravel, for PHP, use controllers and views in a very similar way. Ruby on Rails, for the Ruby language, made the pattern popular for web applications in the two thousands.
+One reason MVC is worth learning well is that you’ll meet it far beyond ASP.NET Core. The pattern is older than the web itself: it was first described in the late 1970s, for desktop programs. You’re learning ASP.NET Core MVC, in C#. Spring MVC, for Java, and Laravel, for PHP, use controllers and views in a very similar way. Ruby on Rails, for the Ruby language, made the pattern popular for web applications in the two thousands.
 
 And Django, for Python, uses the same split of responsibilities, although it gives the parts different names. So the ideas in this chapter will transfer, if you ever work in another language. The details change, but the thinking is the same: keep the data, the decisions, and the display apart.
 

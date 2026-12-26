@@ -37,7 +37,7 @@ When the rate limiter refuses a page request, show "Too many attempts" and what 
 ## Independent exercise B — Retry-After
 Add a `Retry-After` header (seconds) to every 429. Hint: `options.OnRejected`, `context.Lease.TryGetMetadata(MetadataName.RetryAfter, out TimeSpan …)`.
 
-Solutions: `code/Solutions/TaskFlowPractice` and `solutions.md`.
+Solutions: `code/Solutions/TaskFlowPractice`, and the answers at the end of this page.
 
 ## Bonus — review an app of your own (with permission)
 - Search for `FromSqlRaw`, `ExecuteSqlRaw`, `"SELECT" +`.

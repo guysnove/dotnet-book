@@ -23,6 +23,7 @@ User name: required, 3–20 characters, `autocomplete="username"`. Email: requir
 
 ## Guided exercise 3 — TaskFlow's New task form (solution: `new-task.html`)
 TaskFlow's header and nav, then a `main` with a form that matches Chapter 10's `TaskItem`:
+
 - `Title`: text, required, max 100.
 - `DueDate`: date, optional.
 - `Priority`: select with Low / Medium (selected) / High.
@@ -117,6 +118,7 @@ The names match `TaskItem`'s property names, and the option values match the `Ta
 <details class="answer" markdown="1"><summary>Predict — predict.html</summary>
 
 Only 4 of the 7 controls are sent: `city = "Lisbon"`, `news = "yes"`, `table = "t2"`, `source = "newsletter"`.
+
 - Nickname has no `name`.
 - Offers isn't ticked.
 - Country is `disabled`.

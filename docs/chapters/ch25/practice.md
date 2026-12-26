@@ -9,7 +9,7 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 
 ## Before you start
 - .NET 10 SDK, `dotnet-ef`, sqlite3. Code in `ch25/code`: TaskFlow (port 5135), PasswordLab, CaseIdor (port 5431), IdentityDemo (port 5168), Solutions/TaskFlowPractice (port 5441).
-- Every output in solutions.md is real: .NET SDK 10.0.114, EF Core 10.0.14, captured on Sunday 8 November 2026. Timings (PasswordLab `speed`) depend on your computer.
+- Every output in the answers is real: .NET SDK 10.0.114, EF Core 10.0.14, captured on Sunday 8 November 2026. Timings (PasswordLab `speed`) depend on your computer.
 - Two people on one computer: a normal window + a private window, two browsers, or two browser profiles.
 
 ## Guided exercise 1 — the password experiments

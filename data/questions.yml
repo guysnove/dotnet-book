@@ -193,3 +193,146 @@ ch22-inject:
   - {question: "Which is safe for text that a visitor typed?", options: ["`\"… WHERE Title = '\" + text + \"';\"`", "`$\"… WHERE Title = '{text}';\"`", "`\"… WHERE Title = $title;\"`, with the text as a parameter"], right: 2, why: "The database gets the SQL and the value separately. So the value can never become SQL. The first two both paste the text into the SQL."}
   - {question: "Someone searches for `x' OR '1'='1` in the unsafe search. What happens?", options: ["No task is found", "Every task is found", "The program stops"], right: 1, why: "The quote ends the text, and `'1'='1'` is true for every row."}
   - {question: "And with the same text in the safe search?", options: ["No task has that title, so nothing is found", "Every task is found", "The database gives an error"], right: 0, why: "The whole text is only a value. It is compared with the titles, and none is the same."}
+ch1-hardware:
+  - {question: "A keyboard", options: ["Hardware", "Software"], right: 0, why: "A physical device that you can touch."}
+  - {question: "A web browser", options: ["Hardware", "Software"], right: 1, why: "A set of instructions that you can install, update or delete."}
+  - {question: "Memory (RAM)", options: ["Hardware", "Software"], right: 0, why: "Physical chips inside the computer."}
+  - {question: "Windows", options: ["Hardware", "Software"], right: 1, why: "The operating system: instructions that manage the computer."}
+  - {question: "A game you downloaded", options: ["Hardware", "Software"], right: 1, why: "Nothing physical arrived. Only information did."}
+ch1-files:
+  - {question: "`holiday.jpg`", options: ["A picture", "A video", "A web page"], right: 0, why: "`.jpg` and `.png` files are pictures."}
+  - {question: "`Program.cs`", options: ["Web page styling", "C# source code", "Plain text"], right: 1, why: "`.cs` is short for C sharp."}
+  - {question: "`index.html`", options: ["A web page", "C# source code", "A picture"], right: 0, why: "“index” is the traditional name for the main page of a website."}
+  - {question: "`lecture.mp4`", options: ["A document", "A picture", "A video"], right: 2, why: "`.mp4` files open in a video player."}
+  - {question: "`styles.css`", options: ["C# source code", "Web page styling", "Structured data"], right: 1, why: "CSS controls how a web page looks: its colours, fonts and layout."}
+ch1-parts:
+  - {question: "You type 7 × 6 on a calculator, and it shows 42. What is the output?", options: ["The keys you press", "The multiplication", "The 42 on the screen"], right: 2, why: "The keys are the input, and the multiplication is the process."}
+  - {question: "In our kitchen, which part of the computer is the cook?", options: ["The storage", "The processor (CPU)", "The screen"], right: 1, why: "The cook follows the recipe, and the processor follows the instructions."}
+  - {question: "You write a letter, but you don’t save it. The power goes off. What happens?", options: ["The letter is lost, because it was only in memory", "The letter is safe in storage", "The letter opens again by itself"], right: 0, why: "Memory (RAM) is cleared when the power goes off. Some apps save for you, but don’t count on it."}
+ch1-memory:
+  - {question: "Keeps your photos when the computer is switched off", options: ["Memory (RAM)", "Storage (disk)"], right: 1, why: "Storage keeps files without power."}
+  - {question: "Holds the program you are using right now", options: ["Memory (RAM)", "Storage (disk)"], right: 0, why: "A running program is copied from storage into memory."}
+  - {question: "Is usually much larger", options: ["Memory (RAM)", "Storage (disk)"], right: 1, why: "It is the large filing cabinet, and memory is the desk."}
+  - {question: "Is cleared when the power goes off", options: ["Memory (RAM)", "Storage (disk)"], right: 0, why: "That is why you save your work."}
+  - {question: "Is where a file goes when you click Save", options: ["Memory (RAM)", "Storage (disk)"], right: 1, why: "Saving means: copy from memory to storage."}
+ch1-machine:
+  - {question: "How many bits are in one byte?", options: ["2", "8", "1000"], right: 1, why: "Eight bits make one byte, enough for one letter like “A”."}
+  - {question: "What are the steps of the processor, in the right order?", options: ["Decode, fetch, execute", "Execute, decode, fetch", "Fetch, decode, execute"], right: 2, why: "Get the instruction, work out what it means, and do it. Then the next one."}
+  - {question: "Which of these is an operating system?", options: ["Android", "A web browser", "A word processor"], right: 0, why: "Android manages the phone and runs the apps. The other two are apps."}
+ch1-path:
+  - {question: "Look at `C:\\Users\\Ana\\my-course\\notes\\chapter1.txt`. Which folder is the file directly in?", options: ["`Ana`", "`my-course`", "`notes`"], right: 2, why: "The folder just before the file name."}
+  - {question: "You rename `photo.jpg` to `photo.txt`. What do you have now?", options: ["A text file", "The same picture, with a misleading name", "Two files"], right: 1, why: "Only the label changed. The contents are the same."}
+  - {question: "What is a bug?", options: ["A mistake in a program’s instructions", "A broken part of the computer", "A kind of virus"], right: 0, why: "Finding and fixing bugs is called debugging."}
+ch2-sort:
+  - {question: "A museum’s opening hours page", options: ["Website", "Web application"], right: 0, why: "Everyone sees the same information."}
+  - {question: "Online banking", options: ["Website", "Web application"], right: 1, why: "It shows your own accounts, and you can move money."}
+  - {question: "A recipe blog", options: ["Website", "Web application"], right: 0, why: "It’s mainly for reading."}
+  - {question: "A hospital booking system", options: ["Website", "Web application"], right: 1, why: "You choose a time, and it’s saved for you."}
+  - {question: "A to-do list you log in to", options: ["Website", "Web application"], right: 1, why: "Your tasks are stored, and you change them. That is what TaskFlow will be."}
+ch2-web:
+  - {question: "Reading a news article in Chrome", options: ["The web", "The internet, but not the web"], right: 0, why: "Pages in a browser are the web."}
+  - {question: "Sending an email from a phone’s mail app", options: ["The web", "The internet, but not the web"], right: 1, why: "Email is its own service on the internet."}
+  - {question: "A lesson call in a dedicated app", options: ["The web", "The internet, but not the web"], right: 1, why: "Live sound and video travel over the internet, without a web page."}
+  - {question: "Online banking in a browser", options: ["The web", "The internet, but not the web"], right: 0, why: "It is a web application."}
+  - {question: "A multiplayer game on a console", options: ["The web", "The internet, but not the web"], right: 1, why: "The players’ moves travel over the internet, but there is no web page."}
+ch2-urls:
+  - {question: "`https://www.example.org/about`. What is the host?", options: ["`https`", "`www.example.org`", "`/about`"], right: 1, why: "The host comes after `://`, and ends at the next slash."}
+  - {question: "`https://search.example.com/?q=cats`. What is the query string?", options: ["`q=cats`", "`search`", "There is none"], right: 0, why: "Everything after the question mark. It means: search for cats."}
+  - {question: "`http://localhost:5050/time`. What does 5050 mean?", options: ["The year", "The port: which program on that computer", "The number of visitors"], right: 1, why: "The port comes after the host and a colon."}
+ch2-url:
+  - {question: "Which part is the host?", options: ["`https`", "`tickets.example.org`", "`/events/2026`"], right: 1, why: "It names the computer. DNS turns it into an IP address."}
+  - {question: "Which part is the port?", options: ["`8443`", "`2026`", "There is none"], right: 0, why: "It isn’t the default for HTTPS (443), so it is written out after a colon."}
+  - {question: "Which part is the query string?", options: ["`seats`", "`/events/2026`", "`city=Boston`"], right: 2, why: "It comes after the question mark, and it ends at the #."}
+  - {question: "Which part is never sent to the server?", options: ["The path", "The fragment, `seats`", "The query string"], right: 1, why: "The browser keeps it, and uses it to scroll to that part of the page."}
+ch2-status:
+  - {question: "You visit a page that doesn’t exist", options: ["200", "404", "500"], right: 1, why: "404 Not Found: nothing exists at that path."}
+  - {question: "You create a new task and it’s saved", options: ["201", "301", "404"], right: 0, why: "201 Created. 200 OK is also understood, but 201 says more."}
+  - {question: "The server’s code crashes with a bug", options: ["400", "403", "500"], right: 2, why: "A 5 at the front means: the server had a problem."}
+  - {question: "You open your account page without logging in", options: ["401", "403", "404"], right: 0, why: "401 asks: who are you? Log in first."}
+  - {question: "You are logged in as an ordinary user, and you try to open the admin page", options: ["401", "403", "500"], right: 1, why: "403 says: I know who you are, and the answer is no."}
+ch2-order:
+  - {question: "What happens first when you type an address?", options: ["The browser draws the page", "The browser sends `GET /`", "The browser looks up the name with DNS"], right: 2, why: "It can’t connect before it knows the IP address."}
+  - {question: "And straight after the DNS lookup?", options: ["The browser connects (TCP, then TLS)", "The server sends HTML", "The browser asks for images"], right: 0, why: "Then it sends the request, over that connection."}
+  - {question: "What is the last of these steps?", options: ["The server sends `200 OK` with HTML", "The browser draws the page", "The browser sends `GET /`"], right: 1, why: "It can only draw what it has received. While drawing, it asks for the images and the CSS."}
+ch2-request:
+  - {question: "What does the client want to do?", options: ["Read a list of tasks", "Create a new task", "Delete a task"], right: 1, why: "The first line is `POST /api/tasks`. POST creates something new."}
+  - {question: "Which website is it talking to?", options: ["`taskflow.example.com`", "`application/json`", "`/api/tasks`"], right: 0, why: "The Host header says so."}
+  - {question: "How does the server know who is asking?", options: ["From the title of the task", "From the Content-Type header", "From the session in the Cookie header"], right: 2, why: "The server gave this cookie at login, and the browser sends it back with each request."}
+ch2-method:
+  - {question: "Show the list of projects", options: ["GET", "POST", "PUT", "DELETE"], right: 0, why: "It only reads."}
+  - {question: "Create a project", options: ["GET", "POST", "PUT", "DELETE"], right: 1, why: "It adds something new."}
+  - {question: "Rename a project", options: ["GET", "POST", "PUT", "DELETE"], right: 2, why: "It updates something that already exists."}
+  - {question: "Remove a task", options: ["GET", "POST", "PUT", "DELETE"], right: 3, why: "It removes something."}
+  - {question: "Show one task’s details", options: ["GET", "POST", "PUT", "DELETE"], right: 0, why: "It reads again, so it changes nothing."}
+ch2-secure:
+  - {question: "A site’s address starts with `https://`. What do you know for sure?", options: ["The owner of the site is honest", "The connection is private: nobody on the way can read it", "The site has no bugs"], right: 1, why: "A dishonest site can have HTTPS too. So check the address as well."}
+  - {question: "HTTP forgets you after every request. How do you stay logged in?", options: ["The browser sends a cookie with each request", "The server remembers your face", "You type your password each time"], right: 0, why: "The cookie contains a session token that the server recognises."}
+ch3-tier:
+  - {question: "Make a button turn blue when the mouse is over it", options: ["Frontend", "Backend", "Database"], right: 0, why: "It’s about appearance, so this is CSS."}
+  - {question: "Check that a password is correct", options: ["Frontend", "Backend", "Database"], right: 1, why: "Secrets and rules belong on the server."}
+  - {question: "Keep every customer’s address for next year", options: ["Frontend", "Backend", "Database"], right: 2, why: "It must be permanent."}
+  - {question: "Show a “Saved!” message without reloading the page", options: ["Frontend", "Backend", "Database"], right: 0, why: "It’s page behaviour, so this is JavaScript."}
+  - {question: "Refuse a discount code that has expired", options: ["Frontend", "Backend", "Database"], right: 1, why: "It’s a business rule. In the browser, users could bypass it."}
+ch3-language:
+  - {question: "Add a heading and a paragraph to a page", options: ["HTML", "CSS", "JavaScript", "C#", "SQL"], right: 0, why: "HTML is the structure."}
+  - {question: "Make all headings dark green", options: ["HTML", "CSS", "JavaScript", "C#", "SQL"], right: 1, why: "CSS is the appearance."}
+  - {question: "Find every task due this week", options: ["HTML", "CSS", "JavaScript", "C#", "SQL"], right: 4, why: "SQL asks the database a question."}
+  - {question: "Calculate the price of an order on the server", options: ["HTML", "CSS", "JavaScript", "C#", "SQL"], right: 3, why: "In this course, the backend is written in C#."}
+  - {question: "Open a pop-up when a button is clicked", options: ["HTML", "CSS", "JavaScript", "C#", "SQL"], right: 2, why: "JavaScript is the page’s behaviour."}
+ch3-framework:
+  - {question: "C#", options: ["Language", "Framework"], right: 0, why: "It has words and grammar for writing instructions."}
+  - {question: "ASP.NET Core", options: ["Language", "Framework"], right: 1, why: "A ready-made structure for web applications, written in C#."}
+  - {question: "SQL", options: ["Language", "Framework"], right: 0, why: "The language of databases."}
+  - {question: "React", options: ["Language", "Framework or library"], right: 1, why: "Its makers call it a library, and many people call it a framework. It is written in JavaScript."}
+ch3-bug:
+  - {question: "Clicking “Add to cart” does nothing, and there is a red error in the browser’s Console", options: ["Frontend", "Backend", "Database"], right: 0, why: "JavaScript errors appear in the Console."}
+  - {question: "Saving shows an error page with status 500", options: ["Frontend", "Backend", "Database"], right: 1, why: "A 5 at the front is a problem on the server."}
+  - {question: "All prices show correctly, but every total is $0", options: ["Frontend", "Backend", "Database"], right: 1, why: "The total is a business rule, calculated on the server."}
+  - {question: "Yesterday’s orders have disappeared", options: ["Frontend", "Backend", "Database"], right: 2, why: "Saved data went missing. Also look at the backend code that saves to it."}
+ch3-json:
+  - {question: "Is this one item or a list?", options: ["One item", "A list"], right: 1, why: "It starts and ends with square brackets."}
+  - {question: "How many tasks are there?", options: ["1", "3", "9"], right: 1, why: "One inside each pair of curly brackets. The number 9 is only an id."}
+  - {question: "Which task is in progress?", options: ["Write report", "Book dentist", "Plan trip"], right: 2, why: "Its status is “In progress”, and its priority is Medium."}
+ch3-files:
+  - {question: "You want all buttons to be green. Which file do you change?", options: ["`index.html`", "`styles.css`", "`app.js`"], right: 1, why: "The look is the job of CSS."}
+  - {question: "Sunny Shop shows “Loading products…” forever. Which part of the page brings in the products?", options: ["The HTML", "The CSS", "The JavaScript"], right: 2, why: "The JavaScript asks the backend for the products, and puts them on the page."}
+ch3-predict:
+  - {question: "`GET /api/products`", options: ["200", "201", "400", "404"], right: 0, why: "It reads the list, and that works."}
+  - {question: "`POST /api/orders` with `{\"productId\":1,\"quantity\":2}`", options: ["200", "201", "400", "404"], right: 1, why: "A new order is created. The total is 2 × 18.50 = 37.00."}
+  - {question: "`POST /api/orders` with `{\"productId\":7,\"quantity\":1}`", options: ["200", "201", "400", "404"], right: 2, why: "There is no product 7, so the request is bad."}
+  - {question: "`GET /api/shoes`", options: ["200", "201", "400", "404"], right: 3, why: "Nothing answers at that path."}
+ch3-tiers:
+  - {question: "May the browser talk to the database directly?", options: ["Yes, that is faster", "No, only the backend may", "Only on a phone"], right: 1, why: "The backend checks every request first. Without it, anyone could read or change the data."}
+  - {question: "A shop calculates the total only in JavaScript, and the server saves whatever arrives. What is wrong?", options: ["A user can change the total and pay almost nothing", "The page becomes too slow", "Nothing, the browser can calculate"], right: 0, why: "Anything in the browser can be changed. The server must look up the price and calculate the total itself."}
+ch4-paths:
+  - {question: "`cd HelloDotnet`", options: ["`/home/ana/projects/HelloDotnet`", "`/home/ana/HelloDotnet`", "`/HelloDotnet`"], right: 0, why: "It goes down into a folder inside the current one."}
+  - {question: "`cd ..`", options: ["`/home`", "`/home/ana`", "`/home/ana/projects`"], right: 1, why: "Two dots mean: one level up."}
+  - {question: "`cd ../..`", options: ["`/home`", "`/home/ana`", "`/`"], right: 0, why: "Two levels up: from projects to ana, and from ana to home."}
+  - {question: "`cd ~`", options: ["`/home`", "`/home/ana`", "`/home/ana/projects`"], right: 1, why: "The tilde is always your own home folder, wherever you start."}
+ch4-commit:
+  - {question: "`Program.cs`", options: ["Commit it", "Don’t commit it"], right: 0, why: "It’s the code you wrote."}
+  - {question: "`HelloDotnet.csproj`", options: ["Commit it", "Don’t commit it"], right: 0, why: "Without the project file, nobody can build the project."}
+  - {question: "`.gitignore`", options: ["Commit it", "Don’t commit it"], right: 0, why: "Then everyone on the team ignores the same things."}
+  - {question: "`bin/` and `obj/`", options: ["Commit them", "Don’t commit them"], right: 1, why: "They are generated each time you build."}
+  - {question: "`.git/`", options: ["Commit it", "Don’t commit it"], right: 1, why: "This is where Git keeps the history. It is the history."}
+ch4-broken:
+  - {question: "`dotnet new consle -o Demo`", options: ["The template name is misspelled", "`-o` is not allowed", "Demo needs quotes"], right: 0, why: "The template is called `console`."}
+  - {question: "`dotnetrun`", options: ["It needs capital letters", "A space is missing", "It needs a file name"], right: 1, why: "Write `dotnet run`."}
+  - {question: "`cd My Projects`", options: ["`cd` can’t open two folders", "The folder must have a dot", "A name with a space needs quotes"], right: 2, why: "Write `cd \"My Projects\"`."}
+  - {question: "`git commit \"first\"`", options: ["`-m` is missing", "The message is too short", "`git` must come last"], right: 0, why: "`-m` says that the message follows: `git commit -m \"first\"`."}
+  - {question: "`$ dotnet --version`", options: ["`--version` is misspelled", "The `$` belongs to the prompt, so don’t type it", "It needs a semicolon"], right: 1, why: "Type only what comes after the prompt."}
+ch4-sdk:
+  - {question: "What must you install to write C# programs?", options: ["Only the .NET runtime", "The .NET SDK", "Visual Studio, the large program"], right: 1, why: "The SDK builds programs, and it includes the runtime."}
+  - {question: "You just installed the SDK. Your open terminal says “command not found”. What do you try first?", options: ["Open a new terminal", "Install the SDK again", "Restart the internet router"], right: 0, why: "A terminal reads the list of program folders (the PATH) only when it opens."}
+ch4-terminal:
+  - {question: "Which command answers the question “Where am I?”", options: ["`ls`", "`pwd`", "`cd`"], right: 1, why: "It is short for print working directory."}
+  - {question: "You delete a file with `rm`. Where does it go?", options: ["To the Recycle Bin or Trash", "To your home folder", "Nowhere: it is gone"], right: 2, why: "So check the name and the folder before you press Enter."}
+  - {question: "A program keeps running in your terminal. How do you stop it?", options: ["Ctrl + C", "Ctrl + S", "Type `stop`"], right: 0, why: "It works for every program that runs in the terminal, also for a web server."}
+ch4-error:
+  - {question: "`Program.cs(1,27): error CS1002: ; expected`. Where is the problem?", options: ["In line 27", "In line 1, at character 27", "In 27 different places"], right: 1, why: "The first number is the line, and the second is the position in that line."}
+  - {question: "And what is missing?", options: ["A semicolon", "A bracket", "A quote mark"], right: 0, why: "“; expected” means: a semicolon should be here."}
+  - {question: "`dotnet run` says “Couldn’t find a project to run”. What is the most likely reason?", options: ["The program has a bug", "You are in the wrong folder", "The SDK is not installed"], right: 1, why: "Go into the folder with the `.csproj` file. Check with `pwd` and `ls`."}
+ch4-git:
+  - {question: "You changed a file. What do you type to save a snapshot?", options: ["`git add .` and then `git commit -m \"…\"`", "`git status` and then `git log`", "`git init`"], right: 0, why: "First choose what goes in, and then seal it with a message."}
+  - {question: "You broke `Program.cs`, and you haven’t committed it. How do you go back?", options: ["`git log Program.cs`", "`git restore Program.cs`", "`rm Program.cs`"], right: 1, why: "The file goes back to how it was in the last commit. Your uncommitted changes to it are gone."}
+  - {question: "What is the difference between Git and GitHub?", options: ["They are two names for the same thing", "GitHub is the newer version of Git", "Git is a program on your computer, and GitHub is a website that hosts Git projects"], right: 2, why: "You can use Git without GitHub, also offline."}

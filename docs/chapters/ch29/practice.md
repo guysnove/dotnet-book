@@ -33,7 +33,7 @@ Commands use Linux/macOS syntax (`NAME=value command`). In PowerShell: `$env:NAM
 - **A.** Make `/health` answer JSON: overall status, total time, each check's name and status (`HealthCheckOptions.ResponseWriter`).
 - **B.** `backup.sh`: a timestamped SQLite backup with `.backup`, checked with `PRAGMA integrity_check`, keeping the newest 7.
 
-Solutions: `code/Solutions/TaskFlowPractice` (Program.cs) and `code/Solutions/backup.sh`; see `solutions.md`.
+Solutions: `code/Solutions/TaskFlowPractice` (Program.cs) and `code/Solutions/backup.sh`. See also the answers at the end of this page.
 
 ## Not run in the lessons (read and try on your own machine)
 `code/Deploy/Dockerfile` (+ `code/.dockerignore`), `code/Deploy/taskflow.service`, `code/Deploy/nginx-taskflow.conf`.

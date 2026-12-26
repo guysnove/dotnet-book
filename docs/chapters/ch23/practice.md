@@ -11,7 +11,7 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 - .NET 10 SDK. Install the migrations tool once: `dotnet tool install --global dotnet-ef` (check with `dotnet ef --version`; on Linux/macOS, `~/.dotnet/tools` must be on your PATH).
 - sqlite3 from Chapter 22, to look inside the database.
 - Code: `ch23/code/TaskFlow` (the app), `ch23/code/EfLab` (the café lab), `ch23/code/Solutions/TaskFlowPractice` (practice solutions).
-- Every output in solutions.md is real: .NET SDK 10.0.114, EF Core 10.0.14, run on Sunday 8 November 2026 (due dates depend on that day).
+- Every output in the answers is real: .NET SDK 10.0.114, EF Core 10.0.14, run on Sunday 8 November 2026 (due dates depend on that day).
 
 ## Guided exercise 1 — set up EF Core in your TaskFlow
 1. Open a terminal in the folder that contains `TaskFlow.csproj`.

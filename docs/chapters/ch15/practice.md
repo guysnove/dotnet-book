@@ -13,7 +13,7 @@ Your work is saved in this browser. The course’s own answers are at the end of
 - **Node.js (optional)**: install the LTS version from https://nodejs.org. Run a file with `node file.js`. If you skip Node, paste the same code into the browser console instead (F12 → Console).
 - **ServeHere**: some examples need a web server (fetch, modules, POST). In this chapter's `code` folder, run `dotnet run --project ServeHere`. Then open `http://localhost:5090/FolderName/`, for example `http://localhost:5090/FetchMenu/`. Press Ctrl+C to stop it.
 - Keep the browser's developer tools open (F12) while you work, so you see every error straight away.
-- Optional: run ESLint with `npx eslint .` in the `code` folder (see resources.md). Some files contain mistakes on purpose, to teach; they are listed in solutions.md.
+- Optional: run ESLint with `npx eslint .` in the `code` folder. Some files contain mistakes on purpose, to teach; the answers at the end of this page list them.
 
 ## Warm-up — predict, then run (`PredictOutput/predict.js`, `Parse/parse.js`)
 Write down what each line prints before you run it. Then explain every surprise in one sentence.
@@ -24,7 +24,7 @@ Write down what each line prints before you run it. Then explain every surprise 
 3. In `js/order.js`, write `calculateTotal()`. Use `Number()` on every `dataset.price`, and `:checked` selectors for the size and extras. Multiply by the quantity.
 4. Write `showTotal()` with three cases: no drink chosen, an invalid total, and a total formatted with `Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" })`.
 5. Listen for `input` on the form, and for `reset` (use `setTimeout(showTotal, 0)`). Call `showTotal()` once, and set `totalText.hidden = false`.
-6. Test these, and compare with solutions.md: Coffee · small + extra shot · large + oat milk × 3 · three small teas · an empty quantity · Start again.
+6. Test these, and compare with the answers at the end of this page: Coffee · small + extra shot · large + oat milk × 3 · three small teas · an empty quantity · Start again.
 
 The box below has a shorter form, with the prices already in it.
 
