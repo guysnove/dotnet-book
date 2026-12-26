@@ -4,8 +4,12 @@ chapter: 24
 
 # Practice for chapter 24
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+A web page can’t open a real SQLite file. And it can’t run a real server. So the boxes have tiny copies of ASP.NET Core and EF Core, with a database in memory. Your code is the same as in a real project. `Db.Show = true` prints each command that goes to the database, in short form. Migrations, `dotnet ef` and the real SQL still need your own computer.
 
 ## Before you start
 - .NET 10 SDK, `dotnet-ef` (Chapter 23), sqlite3 (Chapter 22). For scaffolding: `dotnet tool install --global dotnet-aspnet-codegenerator`.
@@ -32,11 +36,17 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 ## Guided exercise 3 — the projects section
 ProjectInput, IProjectRepository + EfProjectRepository (AddScoped), ProjectsController (Index, Details, Create, Edit), views (Index, Details, Create, Edit, _ProjectFields), the project drop-down in `_TaskFields` with `LoadProjectChoicesAsync()` on **every** path that shows the form. Check the console: one query per page (LEFT JOIN / two COUNT subqueries).
 
+{{exercise project-names}}
+
 ## Guided exercise 4 — deleting safely
 DeleteAsync in both task repositories; Delete (GET) + DeleteConfirmed (POST) + view; `curl -i -X POST localhost:5135/tasks/4/delete --data ''` → 400; project delete pages; the two-tab test (open an empty project's delete page, add a task to it in another tab, confirm → refused with a message).
 
+{{exercise delete-project}}
+
 ## Guided exercise 5 — the two-window test
 Open /tasks/2/edit in two windows. A: change priority, save. B: change title, save → conflict page with the saved values. B: decide, save again. Watch `… AND "Version" = @p…` in the console. Repeat on CaseLostUpdate: A's change is silently lost.
+
+{{exercise lost-update}}
 
 ## Guided exercise 6 — scaffold, run, review
 New MVC project + EF Core Sqlite + a model + a context. Install the tool, add `Microsoft.VisualStudio.Web.CodeGeneration.Design`, run
@@ -50,6 +60,8 @@ Empty and silly form values · /…/99, /…/abc, no id → 404 · refresh after
 - **A — Honest delete:** a missing item → 404; after a delete, "Deleted Lemon tart." on the list.
 - **B — Prices for people:** show 220 cents as 2.20 (list, details, delete).
 - **C — Edit only what changed:** load, copy the form's values, save; Id never from the form; check the UPDATE lists only changed columns.
+
+{{exercise cafe-admin}}
 
 ## Challenges (no solution provided)
 1. Give Project a Version (migration, hidden field, conflict message); prove it with the two-window test.
@@ -140,8 +152,6 @@ CREATE TABLE IF NOT EXISTS "Tasks" (
 CREATE INDEX "IX_Tasks_Due" ON "Tasks" ("Due");
 CREATE INDEX "IX_Tasks_ProjectId" ON "Tasks" ("ProjectId");
 ```
-
-
 
 </details>
 
@@ -297,8 +307,6 @@ Applying migration '20261108052901_AddTaskVersion'.
 +----+-----------------+-----------+---------+
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 3 — the projects section</summary>
@@ -377,8 +385,6 @@ The report for October to December
 	1	0
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 4 — deleting</summary>
@@ -422,8 +428,6 @@ This project still has 1 task(s). Move them to another project, or delete them, 
 
 Back to the project
 ```
-
-
 
 </details>
 
@@ -509,8 +513,6 @@ before this was recorded
 Edit Delete Back to my tasks
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 6 — scaffolding</summary>
@@ -566,8 +568,6 @@ POST /MenuItems/Delete/3 -> 302
 GET /MenuItems -> 200
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Independent practice — CafeAdminImproved</summary>
@@ -622,8 +622,6 @@ Tea	Drink	1.80		Edit | Details | Delete
 Coffee	Drink	2.40		Edit | Details | Delete
 Lemon tart	Cake	3.75		Edit | Details | Delete
 ```
-
-
 
 </details>
 

@@ -4,8 +4,12 @@ chapter: 23
 
 # Practice for chapter 23
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+A web page can’t open a real SQLite file. So each box has one more file: a tiny copy of EF Core, with a database in memory. Your code is the same as in a real project. `Db.Show = true` prints each command that goes to the database, in short form. Migrations, `dotnet ef` and the real SQL still need your own computer.
 
 ## Before you start
 - .NET 10 SDK. Install the migrations tool once: `dotnet tool install --global dotnet-ef` (check with `dotnet ef --version`; on Linux/macOS, `~/.dotnet/tools` must be on your PATH).
@@ -43,10 +47,18 @@ In `ch23/code/EfLab`: `dotnet build`. For each experiment, read its `case` in Pr
 Order: query, query-variable, contains, to-query-string, page, aggregates, untranslatable, single, sensitive, add, track, forgot-save, no-tracking, remove, find-twice, add-order, bulk, update-detached, bulk-delete, n-plus-one, no-include, include, project, foreign-key, all-or-nothing, transaction, raw-sql.
 Then change `250` to `200` in "query", predict, and run (only Tea is left). Each run recreates cafe.db, so nothing you do lasts.
 
+{{exercise cafe-queries}}
+
+{{exercise save-changes}}
+
+{{exercise one-query}}
+
 ## Independent practice (solution: Solutions/TaskFlowPractice)
 **A — Search.** `GET /tasks/search?q=…`: tasks whose title contains the text, ignoring capital letters, sorted by title. Add `SearchAsync(string text)` to ITaskRepository and both implementations. An empty search shows nothing, without asking the database. Check the SQL: the text must be a parameter. Test with `re` (Renew licence, Write report) and with `x' OR '1'='1` (no tasks).
 
 **B — Statistics.** `GET /tasks/stats`: per priority, the number of tasks and how many are done, computed by **one** GROUP BY query. Use a record `PriorityStats(string Priority, int Tasks, int Done)`.
+
+{{exercise search-stats}}
 
 ## Challenge (no solution provided)
 Give TaskFlow a page `/tasks/added` listing tasks by the date they were added (newest first), with tasks added "before this was recorded" at the end. Check the SQL: how does EF Core sort NULLs in SQLite, and do you need an extra `OrderBy`?
@@ -130,8 +142,6 @@ Applying migration '20261108045440_AddCreatedOn'.
 +----+-----------------+------------+------------+
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 3 — the tasks survive</summary>
@@ -166,8 +176,6 @@ After stopping and starting, sqlite3:
 | 20261108045440_AddCreatedOn  | 10.0.14        |
 +------------------------------+----------------+
 ```
-
-
 
 </details>
 
@@ -505,8 +513,6 @@ SQL> SELECT * FROM MenuItems WHERE Name = @p0
 Found 0 items
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Independent practice</summary>
@@ -580,8 +586,6 @@ High	2	0
 Low	1	0
 Medium	1	0
 ```
-
-
 
 </details>
 

@@ -66,22 +66,26 @@ public static partial class Runner
         return Encoding.UTF8.GetString(m.ToArray());
     }
 
-    // The stand-in for ASP.NET Core is compiled in advance, because compiling it takes seconds on a slow computer.
-    // If the reader changes that file, it is compiled like every other file.
-    static readonly (string Source, byte[] Dll, MetadataReference Ref) Server = LoadServer();
-    static (string, byte[], MetadataReference) LoadServer()
+    // The stand-ins for ASP.NET Core and EF Core are compiled in advance, because compiling them takes seconds on a slow computer.
+    // If the reader changes such a file, it is compiled like every other file.
+    sealed record StandIn(string File, string Source, string Assembly, byte[] Dll, MetadataReference Ref, string Usings);
+    static readonly StandIn[] Servers = [LoadServer("AspNetCore"), LoadServer("EntityFrameworkCore")];
+    static StandIn LoadServer(string n)
     {
-        byte[] Get(string n) { using var s = typeof(Runner).Assembly.GetManifestResourceStream(n)!; var m = new MemoryStream(); s.CopyTo(m); return m.ToArray(); }
-        var dll = Get("server/AspNetCore.dll"); return (Clean(Encoding.UTF8.GetString(Get("server/AspNetCore.cs"))), dll, MetadataReference.CreateFromImage(dll));
+        byte[] Get(string x) { using var s = typeof(Runner).Assembly.GetManifestResourceStream("server/" + n + x)!; var m = new MemoryStream(); s.CopyTo(m); return m.ToArray(); }
+        var dll = Get(".dll"); var source = Clean(Encoding.UTF8.GetString(Get(".cs"))); return new(n + ".cs", source, n + "ForTheBook", dll, MetadataReference.CreateFromImage(dll), string.Join(' ', source.Split('\n').Where(l => l.StartsWith("global using "))));
     }
     static string Clean(string s) => s.Trim('\uFEFF').Replace("\r", "").Trim();
-    static string ServerUsings => string.Join(' ', Server.Source.Split('\n').Where(l => l.StartsWith("global using ")));
 
     // Every run gets a fresh copy, so nothing is left over from the run before.
-    sealed class OneRun(byte[]? server) : System.Runtime.Loader.AssemblyLoadContext(true)
+    sealed class OneRun(List<StandIn> servers) : System.Runtime.Loader.AssemblyLoadContext(true)
     {
-        Assembly? _server;
-        protected override Assembly? Load(AssemblyName name) => server is not null && name.Name == "AspNetCoreForTheBook" ? _server ??= LoadFromStream(new MemoryStream(server)) : null;
+        readonly Dictionary<string, Assembly> _loaded = new();
+        protected override Assembly? Load(AssemblyName name)
+        {
+            if (servers.FirstOrDefault(s => s.Assembly == name.Name) is not { } s) return null;
+            return _loaded.TryGetValue(s.Assembly, out var a) ? a : _loaded[s.Assembly] = LoadFromStream(new MemoryStream(s.Dll));
+        }
     }
 
     [JSImport("globalThis.programStarts")] static partial void ProgramStarts();
@@ -91,11 +95,13 @@ public static partial class Runner
     {
         var opt = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Latest);
         var trees = new List<SyntaxTree> { CSharpSyntaxTree.ParseText(Usings, opt, "Usings.cs") };
-        var ready = false;
-        using (var doc = JsonDocument.Parse(filesJson)) foreach (var f in doc.RootElement.EnumerateObject()) if (f.Name == "AspNetCore.cs" && Clean(f.Value.GetString()!) == Server.Source) ready = true; else trees.Add(CSharpSyntaxTree.ParseText(SourceText.From(f.Value.GetString()!, Encoding.UTF8), opt, f.Name));
+        var ready = new List<StandIn>();
+        using (var doc = JsonDocument.Parse(filesJson)) foreach (var f in doc.RootElement.EnumerateObject()) if (Servers.FirstOrDefault(s => s.File == f.Name && s.Source == Clean(f.Value.GetString()!)) is { } known) ready.Add(known); else trees.Add(CSharpSyntaxTree.ParseText(SourceText.From(f.Value.GetString()!, Encoding.UTF8), opt, f.Name));
         trees.Add(CSharpSyntaxTree.ParseText($"static class __Dice {{ public static readonly System.Random R = new({seed}); }}", opt, "Dice.cs"));
-        if (ready) trees.Add(CSharpSyntaxTree.ParseText(ServerUsings, opt, "ServerUsings.cs"));
-        var c = CSharpCompilation.Create("Program" + Guid.NewGuid().ToString("N"), trees, ready ? [.. Refs, Server.Ref] : Refs, new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable, concurrentBuild: false, optimizationLevel: OptimizationLevel.Release));
+        // EF Core's stand-in needs the one for ASP.NET Core, even if the page does not show that file.
+        var usings = string.Join(' ', ready.Select(s => s.Usings)); if (ready.Any(s => s == Servers[1]) && !ready.Contains(Servers[0]) && trees.All(x => x.FilePath != "AspNetCore.cs")) ready.Add(Servers[0]);
+        if (usings != "") trees.Add(CSharpSyntaxTree.ParseText(usings, opt, "ServerUsings.cs"));
+        var c = CSharpCompilation.Create("Program" + Guid.NewGuid().ToString("N"), trees, ready.Count > 0 ? [.. Refs, .. ready.Select(s => s.Ref)] : Refs, new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable, concurrentBuild: false, optimizationLevel: OptimizationLevel.Release));
         // Random numbers must stay the same when the program starts again after an answer.
         foreach (var tree in trees.Skip(1).Where(t => t.FilePath is not ("Dice.cs" or "ServerUsings.cs")).Where(t => t.ToString().Contains("Random")).ToList())
         {
@@ -132,7 +138,7 @@ public static partial class Runner
         {
             CultureInfo.CurrentCulture = CultureInfo.DefaultThreadCurrentCulture = culture == "" ? CultureInfo.InvariantCulture : new CultureInfo(culture);
             var writer = new LimitedWriter(screen); Console.SetOut(writer); Console.SetError(writer); In.SetValue(null, reader);
-            var program = new OneRun(ready ? Server.Dll : null).LoadFromStream(new MemoryStream(pe.ToArray())); AppDomain.CurrentDomain.SetData("book.program", program); var entry = program.EntryPoint!;
+            var program = new OneRun(ready).LoadFromStream(new MemoryStream(pe.ToArray())); AppDomain.CurrentDomain.SetData("book.program", program); var entry = program.EntryPoint!;
             ProgramStarts();
             // An async program has a hidden second entry point that returns a Task; waiting for it properly keeps the page alive.
             var main = entry.DeclaringType!.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).FirstOrDefault(m => m != entry && m.Name is "<Main>$" or "Main" && typeof(Task).IsAssignableFrom(m.ReturnType)) ?? entry;

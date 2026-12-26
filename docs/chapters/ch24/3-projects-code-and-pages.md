@@ -9,19 +9,19 @@ lesson: 3
 
 ### Now the pages: projects, from the repository up
 
-{{picture 24-055-0 | Now the pages: projects, from the repository up. Model > repository > controller > views; The same layers as TaskFlow's tasks. Each layer only talks to the one below it.}}
+> **Model → repository → controller → views**
+>
+> The same layers as TaskFlow’s tasks. Each layer only talks to the one below it.
 
 The database is ready. Now the project pages, built in the same layers as the task pages, from the bottom up. First the model classes. Then a repository, which is the only code that talks to EF Core about projects. Then a controller, which uses the repository and never the context directly. Then the views, which only display what the controller gives them. Each layer only talks to the one below it, which is what made it possible to swap the in-memory storage for a database in the last chapter without touching the controller.
 
-### Models/Projectinput.cs: what the forms send
+### Models/ProjectInput.cs: what the forms send
 
 {{code 24/TaskFlow/Models/ProjectInput.cs 3-18}}
 
 Now the project pages. First, as with tasks in Chapter 19, a separate class for what the forms send: `ProjectInput`. Only the fields a visitor may type: Name and Description. No Id: the id always comes from the address, never from the form. The name is required, between two and 60 characters, with friendly messages. The description is optional, up to 300. Notice that unique isn’t here. A validation attribute only sees the value typed in. Whether another project already uses that name is a question only the database can answer.
 
-### Models/ProjectInput.cs: what the forms send
-
-{{code 24/TaskFlow/Models/ProjectInput.cs 9-23}}
+{{code 24/TaskFlow/Models/ProjectInput.cs 18-32}}
 
 At the bottom, a small record, Project Summary: one row of the projects list, with the number of tasks, and how many are still open. The database will calculate these numbers, as you’ll see.
 
@@ -39,13 +39,31 @@ The implementation. `GetSummariesAsync` uses a projection, a Select, as in the l
 
 ### Counting tasks: in the database, or in C#?
 
-{{picture 24-060-0 | Counting tasks: in the database, or in C#? Projection (TaskFlow); Select(p > new ProjectSummary(..., p.Tasks.Count())); one query only numbers come back; same cost with 10 or 10,000 tasks; Load everything; Include(p > p.Tasks), then .Count in the view; one query, but every task row comes back fine for a handful of tasks; grows with the data; The last chapter's rule: Include for objects you'll show, Select for values you'll show.}}
+| Projection (TaskFlow) | Load everything |
+| --- | --- |
+| `Select(p => new ProjectSummary(…, p.Tasks.Count()))` | `Include(p => p.Tasks)`, then `.Count` in the view |
+| one query | one query, but every task row comes back |
+| only numbers come back | fine for a handful of tasks |
+| same cost with 10 or 10,000 tasks | grows with the data |
+
+The last chapter’s rule: Include for objects you’ll show, Select for values you’ll show.
 
 Why a projection for the list, and Include for the details page? Let’s compare. The projection asks the database for just the numbers. One query, and only a few small values come back, whatever the number of tasks. Include would load every task of every project, just to count them. Also one query, but the amount of data grows with the number of tasks. The list shows numbers, so it uses Select. The details page shows each task, so it uses Include. The same rule as the last chapter’s case study.
 
 ### The SQL: two counting subqueries
 
-{{picture 24-061-0 | The SQL: two counting subqueries. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 - TaskFlow's console, GET /projects; $ # GetSummariesAsync; SQL> SELECT "p"."Id", "p"."Name", "p"."Description", (; SELECT COUNT(*); FROM "Tasks" AS "t"; WHERE "p"."Id" = "t"."ProjectId"), (; SELECT COUNT(*); FROM "Tasks" AS "t"; WHERE "p"."Id" = "t0"."ProjectId" AND NOT ("t0"."Done")); FROM "Projects" AS "p"; ORDER BY "p"."Name"}}
+```text
+# GetSummariesAsync
+SQL> SELECT "p"."Id", "p"."Name", "p"."Description", (
+         SELECT COUNT(*)
+         FROM "Tasks" AS "t"
+         WHERE "p"."Id" = "t"."ProjectId"), (
+         SELECT COUNT(*)
+         FROM "Tasks" AS "t0"
+         WHERE "p"."Id" = "t0"."ProjectId" AND NOT ("t0"."Done"))
+     FROM "Projects" AS "p"
+     ORDER BY "p"."Name"
+```
 
 And the SQL it became. Select the project’s columns, then two subqueries: select `COUNT(*)` from Tasks, where the task’s project id is this project’s id. And the same, and not done. One query, however many projects there are. Exactly the shape you’d write by hand after Chapter 22.
 
@@ -58,6 +76,8 @@ The unique name rule, in two layers. `NameTakenAsync`: trim the name, then `AnyA
 {{code 24/TaskFlow/Services/EfProjectRepository.cs 57-72}}
 
 But between that check and the insert, a few milliseconds pass. If two people add the same name at the same moment, both checks could say free. The unique index is the real guarantee: the second insert fails, with a `DbUpdateException`. The catch, with a when filter, catches only that kind of failure, a unique violation, and returns null as well. Any other database error still goes up, to be seen and fixed.
+
+[Write it here and check it](practice.md#project-names){ .btn }
 
 ### Recognising a unique violation
 
@@ -99,27 +119,23 @@ The POST: `FromRoute`, so the id comes only from the address. Validate. Then `Up
 
 ### The projects section: pages, actions, views
 
-{{picture 24-071-0 | The projects section: pages, actions, views. Page; List; Details; Create; Edit; Delete; Action(s); Index; Details; Create (GET), Create (POST); Edit (GET), Edit (POST); Delete (GET), DeleteConfirmed (POST); View; Projects/Index.cshtml; Projects/Details.cshtml; Create + _ProjectFields; Edit + _ProjectFields; Projects/Delete.cshtml}}
-
-{{picture 24-071-1 | Question: Why does UpdateAsync call NameTakenAsync(name, exceptid: id)? A) To make it faster. B) So a project keeping its own name isn't 'taken' by itself. C) To allow duplicate names. D) Because ids can change.}}
+| Page | Action(s) | View |
+| --- | --- | --- |
+| List | Index | Projects/Index.cshtml |
+| Details | Details | Projects/Details.cshtml |
+| Create | Create (GET), Create (POST) | Create + _ProjectFields |
+| Edit | Edit (GET), Edit (POST) | Edit + _ProjectFields |
+| Delete | Delete (GET), DeleteConfirmed (POST) | Projects/Delete.cshtml |
 
 Here’s the whole projects section as a map: five pages, eight actions, and the views. When you build your next CRUD section, you can start from this table, and fill it in. The list and the details: one action each, one view each. Create and edit: a GET and a POST each, sharing the fields partial, so the two forms can never drift apart. And delete: a GET, and a POST with a different name, sharing one confirmation view.
 
-### CHECKPOINT - PAUSE AND THINK
+### Quick check
 
-{{picture 24-072-0 | Question: Why does UpdateAsync call NameTakenAsync(name, exceptId: id)? A) To make it faster. B) So a project keeping its own name isn't 'taken' by itself. C) To allow duplicate names. D) Because ids can change. Note: Without it, saving 'Office move' unchanged would find 'Office move' — itself — and refuse.}}
-
-Checkpoint. Why does the project’s `UpdateAsync` pass except id when checking the name?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-B. So that a project which keeps its own name isn’t reported as taken, by itself. Try removing it in your copy, and edit a project without changing its name: you’ll see the bug.
-
-</details>
+{{ask ch24-except}}
 
 ### Program.cs: one more registration
 
-{{picture 24-073-0 | Program.cs: one more registration. // Storage: since Chapter 23, the database. Scoped, like the DbContext it uses. builder.Services.AddScoped<ITaskRepository, EfTaskRepository>()}}
+{{code 24/TaskFlow/Program.cs 17-19}}
 
 The controller asks for an `IProjectRepository`, so `Program.cs` registers it, next to the task repository: add scoped, `IProjectRepository`, EF Project Repository. Scoped, because it uses the scoped context, by the lifetime rule from Chapter 21. Forget this line, and the first request to `/projects` fails with: unable to resolve service.
 
@@ -127,11 +143,11 @@ The controller asks for an `IProjectRepository`, so `Program.cs` registers it, n
 
 ### The projects list, before
 
-{{picture 24-074-0 | The projects list, before. A screenshot of the page in the browser. The text of the lesson describes it.}}
+{{picture 24-074-0 | Screenshot of /projects: one project, Office move, with 0 tasks and 0 still to do, and the button “Add a project”.}}
 
 Let’s see it running. The new Projects link in the menu. The list shows Office move, the project left in the database by our migration story, with zero tasks. Then I added one through the form.
 
-### _Layout.cshtm: a link to Projects
+### _Layout.cshtml: a link to Projects
 
 {{code 24/TaskFlow/Views/Shared/_Layout.cshtml 24-35}}
 
@@ -139,45 +155,50 @@ And one small change to the layout: a Projects link in the menu, built with the 
 
 ### Add a project
 
-{{picture 24-076-0 | Add a project. Screenshot. Chromium - /projects/new; TaskFlow (dev) Home My tasks Projects About No overdue tasks due in the next 2 days; Add a project; Name; Description (optional); Add project Cancel; 2026 - TaskFlow - Privacy - Chapter 24}}
+{{picture 24-076-0 | Screenshot of /projects/new: the form “Add a project”, with the fields Name and Description (optional), and the buttons “Add project” and “Cancel”.}}
 
 The add form: a name, and an optional description, from the shared partial, as with the task form in Chapter 20.
 
 ### Created: redirected to its page
 
-{{picture 24-077-0 | Created: redirected to its page. Screenshot. Chromium - after POST /projects/new; TaskFlow (dev) Home My tasks Projects About No overdue tasks due in the next 2 days Quarterly report Added the project "Quarterly report". The report for October to December; Add a task to this project; 2026 - TaskFlow - Privacy - Chapter 24}}
+{{picture 24-077-0 | Screenshot after adding a project: the page “Quarterly report”, with the green message “Added the project "Quarterly report".”, its description, and the buttons Edit and Delete.}}
 
 Quarterly report, with its description. After the post, the browser was redirected to the new project’s page, at `/projects/2`, with the green message: added the project Quarterly report. Zero of zero tasks, and a button to add a task to this project.
 
 ### Where each rule lives
 
-{{picture 24-078-0 | Where each rule lives. Rule Checked by Why there; Name is required, 2-60 [Required], [StringLength] on; characters ProjectInput only needs the value typed; NameTakenAsync, in the; needs the database repository; No other project has this name; ...even if two save at once the unique index (NOCASE) only the database sees both; CheckProjectExistsAsync + the; needs the database foreign key; A task's project must exist; DeleteAsync +; OnDelete(Restrict) needs the database; No delete while it has tasks}}
+| Rule | Checked by | Why there |
+| --- | --- | --- |
+| Name is required, 2–60 characters | `[Required]`, `[StringLength]` on ProjectInput | only needs the value typed |
+| No other project has this name | NameTakenAsync, in the repository | needs the database |
+| …even if two save at once | the unique index (NOCASE) | only the database sees both |
+| A task’s project must exist | CheckProjectExistsAsync + the foreign key | needs the database |
+| No delete while it has tasks | DeleteAsync + `OnDelete(Restrict)` | needs the database |
 
 TaskFlow now has rules in three places. Here’s where each one lives, and why. Rules about a single value, like required, or a length, are attributes on the input class. They need nothing but the value, and they work in the browser too. Rules that need data, like a name nobody else uses, are checked in code that asks the database, before saving, so the visitor gets a friendly message. And the database itself is the final guarantee, for the moments when two requests overlap: the unique index.
 
 The same two layers for a task’s project: a friendly check, and the foreign key behind it. And for deleting projects: a friendly check, and restrict behind it. Friendly first, guaranteed underneath. That pattern is worth remembering.
 
-### CHECKPOINT - PAUSE AND THINK
+### Quick check
 
-{{picture 24-079-0 | Question: After creating 'Quarterly report' you press the browser's Refresh. What happens? A) A second project is added. B) An error: the name is taken. C) The project's page reloads: nothing is added. D) The form is shown again.}}
+{{ask ch24-refresh}}
 
-Checkpoint. After the project was created, and the browser shows its page, you press refresh. What happens?
+### The same name, in other capitals
 
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-{{picture 24-079-1 | Question: After creating 'Quarterly report' you press the browser's Refresh. What happens? A) A second project is added. B) An error: the name is taken. C) The project's page reloads: nothing is added. D) The form is shown again. Note: Post, redirect, get: the last request was the GET for /projects/2.}}
-
-C. The page just reloads. Thanks to post, redirect, get, the last request was a GET for the project’s page, so refreshing repeats only that. Nothing is added.
-
-{{picture 24-080-1 | The same name, in other capitals. Screenshot. Chromium POST /projects/new with Name = office MOVE; TaskFlow (dev) Home My tasks Projects About No overdue tasks in the next 2 days; Add a project; There is already a project called "office MOVE". Please choose another name. Name; office MOVE; There is already a project called "office MOVE". Please choose another name. Description (optional); Add project Cancel; 2026 - TaskFlow - Privacy - Chapter 24}}
+{{picture 24-080-1 | Screenshot of “Add a project” with the name office MOVE. The message “There is already a project called "office MOVE". Please choose another name.” is in the summary and below the field.}}
 
 Then I tried to add office MOVE, with mixed capitals. Refused, with a clear message, next to the field and in the summary: there is already a project called office MOVE, please choose another name. The form keeps what was typed.
 
-</details>
-
 ### The check, in SQL
 
-{{picture 24-081-0 | The check, in SQL. Real output .NET SDK 10.0.114 EF Core 10.0.14 - TaskFlow's console; $ # NameTakenAsync, while adding; SQL> SELECT EXISTS (; SELECT 1; FROM "Projects" AS "p"; WHERE "p"."Name" = @trimmed); parameters: @trimmed='?' (Size = 16)}}
+```text
+# NameTakenAsync, while adding
+SQL> SELECT EXISTS (
+         SELECT 1
+         FROM "Projects" AS "p"
+         WHERE "p"."Name" = @trimmed)
+     parameters: @trimmed='?' (Size = 16)
+```
 
 The check in the console: select exists, `SELECT 1 FROM Projects WHERE Name = @trimmed`. A parameter, as always. And notice: the condition about the id isn’t there at all. While adding, the id to ignore is null, and EF Core noticed that the condition would always be true, so it left it out. Because Name is NOCASE, this `=` ignores capitals, so office MOVE matched Office move.
 
@@ -217,13 +238,13 @@ For the list to show each task’s project name, the task repository’s queries
 
 ### Editing a task: choosing its project
 
-{{picture 24-088-0 | Editing a task: choosing its project. Screenshot. Chromium - /tasks/2/edit; TaskFlow (dev) Home My tasks Projects About No overdue tasks in the next 2 days; Edit task; Title; Call supplier Priority High; Due date (optional); 11/09/2026 0; Project (optional); (no project); Notes (optional)}}
+{{picture 24-088-0 | Screenshot of /tasks/2/edit: the form now has the drop-down “Project (optional)”, set to “(no project)”.}}
 
 Here’s the edit form for call supplier, with the new Project field, showing no project. Through this form, I put call supplier and renew licence into Office move, and write report into Quarterly report.
 
 ### A project id that isn’t in the list
 
-{{picture 24-089-0 | A project id that isn’t in the list. Screenshot. Chromium a form changed to send Projectid = 999; TaskFlow (dev) Home My tasks Projects About No overdue tasks in the next 2 days; Add a task; Please choose a project from the list. Title; Odd project; Priority; Medium; Due date (optional) mm/dd/yyyy; Project (optional); (no project); Please choose a project from the list.}}
+{{picture 24-089-0 | Screenshot after a changed form sent ProjectId = 999: “Please choose a project from the list.” is in the red box and below the drop-down.}}
 
 Then I changed the form in the browser, adding an option with the value 999, and submitted it, as a mischievous visitor could. The server refused it: please choose a project from the list. The task wasn’t added. Never trust that a value came from your own drop-down.
 
@@ -233,15 +254,13 @@ Then I changed the form in the browser, adding an option with the value 999, and
 
 Here’s how the task’s Create action uses the two helpers. After the due date rule from Chapter 19, one line: await `CheckProjectExistsAsync`. And if anything is invalid, before showing the form again, `LoadProjectChoicesAsync`. Forgetting that is a classic mistake: the form comes back, and the drop-down quietly offers no projects at all.
 
-### CHECKPOINT - PAUSE AND THINK
+### Quick check
 
-{{picture 24-091-2 | Question: A server-side error (a past due date) sends the form back, but the action forgot LoadProjectChoicesAsync(). What does the visitor see? A) The form, with all the projects. B) The form, but the drop-down only offers '(no project)'. C) An error page. D) A redirect. Note: Tested on a copy of TaskFlow: status 200, the message shown, and no projects in the list. No error anywhere.}}
-
-Checkpoint. A past due date sends the form back, but the action forgot to load the project choices. What does the visitor see? I tested this on a copy of TaskFlow, so pause and predict. B. The form comes back, with the message, but the drop-down offers only no project. No error, no warning in the log: the projects are simply missing, and a visitor who’d chosen one would silently lose that choice. That’s why every path that shows the form must load the choices.
+{{ask ch24-choices}}
 
 ### The task list, with projects
 
-{{picture 24-092-0 | The task list, with projects. Screenshot. localhost:5135/tasks Chromium - /tasks; TaskFlow (dev) Home My tasks Projects About No overdue tasks in the next 2 days; My tasks 4 of 5 tasks still to do. Show: all Sort by: due date - priority - title; Task Project Priority Due; Call supplier Office move Mon 9 Nov [Done Renew licence Office move Fri 13 Nov [Done Plan team lunch Low = Done Book dentist [Done; (High) Nov; 2026 - TaskFlow - Privacy - Chapter 24}}
+{{picture 24-092-0 | Screenshot of My tasks with the new column Project. Call supplier and Renew licence belong to Office move, Write report belongs to Quarterly report, and two tasks have no project.}}
 
 The task list now has a Project column. Each project name is a link that filters the list to that project’s tasks, with `project=` and its id in the address.
 
@@ -259,35 +278,49 @@ The list view’s new column. If the task has a project, a link: back to the sam
 
 ### One query, with a LEFT JOIN: no N+1
 
-{{picture 24-095-0 | One query, with a LEFT JOIN: no N+1. Text in a terminal window. The text of the lesson describes it.}}
-
-{{picture 24-095-1 | Question: If GetAllAsync forgot .Include(t > t.Project), what would the task list show in the Project column? A) The right names, more slowly. B) Nothing: task.Project would be null. C) An error page. D) Only the first project.}}
+```text
+# GetAllAsync, with Include(t => t.Project)
+SQL> SELECT "t"."Id", "t"."CreatedOn", "t"."Done", "t"."Due", "t"."Notes", "t"."Priority",
+  "t"."ProjectId", "t"."Title", "t"."Version", "p"."Id", "p"."Description", "p"."Name"
+     FROM "Tasks" AS "t"
+     LEFT JOIN "Projects" AS "p" ON "t"."ProjectId" = "p"."Id"
+     ORDER BY "t"."Done", "t"."Due" IS NULL, "t"."Due"
+```
 
 In the last chapter, I warned about the temptation to load each task’s project inside a loop. `GetAllAsync` uses Include, of the project, instead. The SQL: one select, from Tasks, left join Projects, on the project id. A left join, so tasks without a project are kept. One query for the whole list, with each task’s project name.
 
-### CHECKPOINT - PAUSE AND THINK
+### Quick check
 
-{{picture 24-096-0 | Question: If GetAllAsync forgot .Include(t > t.Project), what would the task list show in the Project column? A) The right names, more slowly. B) Nothing: task.Project would be null. C) An error page. D) Only the first project. Note: EF Core only loads related data you ask for (Chapter 23's no-include experiment).}}
-
-Checkpoint. If `GetAllAsync` forgot the Include, what would the Project column show?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-B. Nothing. `task.Project` would be null for every task, because EF Core only loads related data you ask for, and the view’s if would skip the link. No error, just missing information: the quiet kind of bug.
-
-</details>
+{{ask ch24-include}}
 
 ## Projects: the pages {: data-t="3239" }
 
 ### The list, with counts
 
-{{picture 24-097-0 | The list, with counts. Screenshot. localhost:5135/projects Chromium /projects; TaskFlow (dev) Home My tasks Projects About No overdue tasks due in the next 2 days Project Tasks Still to do Office move 2 2 Quarterly report 1 0; The report for October to December; 2026 - TaskFlow - Privacy - Chapter 24}}
+{{picture 24-097-0 | Screenshot of /projects with counts: Office move has 2 tasks, 2 still to do. Quarterly report has 1 task, 0 still to do.}}
 
 Back to projects. Office move: two tasks, two still to do. Quarterly report: one task, done, so zero still to do. Counted by the subqueries you saw.
 
 ### What the database holds after these steps
 
-{{picture 24-098-0 | What the database holds after these steps. Real output - sqlite3, after the first run; $ sqlite3 taskflow.db "SELECT Id, Name FROM Projects" "SELECT Id, Title, ProjectId, Version FROM Tasks"; Id Name; 1 Office move; 2 Quarterly report; +----+-----------------+-----------+---------+; Id Title ProjectId Version; +----+-----------------+-----------+---------+; 3 Write report 2 0; 4 Call supplier 1 0; 1 Renew licence 0; 2 Plan team lunch 0; 6 Pack boxes 1 0; +----+-----------------+-----------+---------+}}
+```text
+$ sqlite3 taskflow.db "SELECT Id, Name FROM Projects" "SELECT Id, Title, ProjectId, Version FROM Tasks"
++----+------------------+
+| Id |       Name       |
++----+------------------+
+| 1  | Office move      |
+| 2  | Quarterly report |
++----+------------------+
++----+-----------------+-----------+---------+
+| Id |      Title      | ProjectId | Version |
++----+-----------------+-----------+---------+
+| 1  | Write report    | 2         | 1       |
+| 2  | Call supplier   | 1         | 1       |
+| 3  | Renew licence   | 1         | 1       |
+| 4  | Plan team lunch |           | 0       |
+| 6  | Pack boxes      | 1         | 0       |
++----+-----------------+-----------+---------+
+```
 
 Let’s look underneath the pages, with sqlite3, after the whole first run, including the deletes you’ll see in a moment. Two projects: Office move, id one, and Quarterly report, id two. And the tasks, with their `ProjectId`: the foreign key, holding a project’s id, or nothing. Write report points to two. Call supplier, renew licence, and pack boxes point to one. Plan team lunch has no project. And the Version column: one for the three tasks I edited, zero for the others. Every save through the edit form moved the version on. Remember that for the case study.
 
@@ -313,19 +346,26 @@ The link works the other way too. A task’s details page shows its project, as 
 
 ### A project’s page
 
-{{picture 24-103-0 | A project’s page. Screenshot. Chromium /projects/1; TaskFlow (dev) Home My tasks Projects About No overdue tasks in the next 2 days; Office move; 2 of 2 tasks still to do. Call supplier; Renew licence (Medium; 2026 - TaskFlow - Privacy - Chapter 24}}
+{{picture 24-103-0 | Screenshot of /projects/1: Office move, 2 of 2 tasks still to do, with Call supplier (High) and Renew licence (Medium), and the button “Add a task to this project”.}}
 
 Office move’s page: two of two tasks still to do, call supplier and renew licence, with their priorities. Then I clicked add a task to this project.
 
 ### Add a task, with the project already chosen
 
-{{picture 24-104-0 | Add a task, with the project already chosen. Screenshot. Chromium /tasks/new?project=1; TaskFlow (dev) Home My tasks Projects About No overdue tasks in the next 2 days; Add a task; Title; Pack boxes; Priority; Medium; Due date (optional); mm/dd/yyyy; Project (optional); Office move; Notes (optional)}}
+{{picture 24-104-0 | Screenshot of /tasks/new?project=1: “Add a task” with the title Pack boxes. The drop-down Project already shows Office move.}}
 
 The address: `/tasks/new`, question mark, project equals one. The Create action received project as a parameter, and put it into the new Task Input, so the drop-down already shows Office move. A small kindness that saves the visitor a step. I typed pack boxes, and added it.
 
 ### Guided exercise 3: the projects section
 
-{{picture 24-105-0 | Guided exercise 3: the projects section. Step Do this You should see; Add ProjectInput, IProjectRepository, EfProjectRepository; register it (AddScoped); dotnet build: succeeded; 2 Add ProjectsController (Index, Details, Create) /projects shows your projects; 3 Add the views: Index, Details, Create, _ProjectFields Its page, message; 4 Try the same name in other capitals 'There is already a project called; Add the Project drop-down to _TaskFields, and; LoadProjectChoicesAsync tasks can be put into projects; one query each: LEFT JOIN two … The picture shows more.}}
+| Step | Do this | You should see |
+| --- | --- | --- |
+| 1 | Add ProjectInput, IProjectRepository, EfProjectRepository; register it (AddScoped) | `dotnet build`: succeeded |
+| 2 | Add ProjectsController (Index, Details, Create) | /projects shows your projects |
+| 3 | Add the views: Index, Details, Create, _ProjectFields | a project created → its page, with a message |
+| 4 | Try the same name in other capitals | “There is already a project called …” |
+| 5 | Add the Project drop-down to _TaskFields, and LoadProjectChoicesAsync | tasks can be put into projects |
+| 6 | Watch the console for /tasks and /projects | one query each: LEFT JOIN / two COUNT subqueries |
 
 Guided exercise three: build the projects section in your TaskFlow. It’s the biggest exercise in the chapter, so take your time, and compare with the chapter’s code when you’re stuck. The model, the repository interface and class, and the registration in `Program.cs`. Build. The controller, starting with the read actions and create. The views. Copy the task views’ structure: it’s the same pattern. Test the unique rule with different capitals. Add the project drop-down to the task form.
 
@@ -333,12 +373,30 @@ Remember to load the choices in every action that shows the form. And read the c
 
 ### The projects section: what to remember
 
-{{picture 24-106-0 | The projects section: what to remember. An input class for forms; the id from the address; A projection for lists, Include for details; Rules that need data > ModelState errors; The database guarantees: unique index, foreign key; Reload the drop-down whenever the form is shown}}
+- An input class for forms; the id from the address.
+- A projection for lists, Include for details.
+- Rules that need data become ModelState errors.
+- The database guarantees: unique index, foreign key.
+- Reload the drop-down whenever the form is shown.
 
 Let’s collect what you’ve learned while building the projects section. A separate input class lists what a form may send, and the id always comes from the address. Lists of numbers use a projection; pages that show related objects use Include. Rules that need the database become model errors, next to the ordinary validation messages. And the database guarantees them underneath, with the unique index and the foreign key. Whenever a form with a drop-down is shown again, its choices must be loaded again.
 
 ### The project and its tasks: one query
 
-{{picture 24-107-0 | The project and its tasks: one query. Text in a terminal window. The text of the lesson describes it.}}
+```text
+# FindWithTasksAsync: Include, with OrderBy inside
+SQL> SELECT "p0"."Id", "p0"."Description", "p0"."Name", "t"."Id", "t"."CreatedOn",
+  "t"."Done", "t"."Due", "t"."Notes", "t"."Priority", "t"."ProjectId", "t"."Title",
+  "t"."Version"
+     FROM (
+         SELECT "p"."Id", "p"."Description", "p"."Name"
+         FROM "Projects" AS "p"
+         WHERE "p"."Id" = @id
+         LIMIT 1
+     ) AS "p0"
+     LEFT JOIN "Tasks" AS "t" ON "p0"."Id" = "t"."ProjectId"
+     ORDER BY "p0"."Id", "t"."Done", "t"."Title"
+     parameters: @id='?' (DbType = Int32)
+```
 
 And the details page’s query. Include can sort the related rows: Include, `p.Tasks.OrderBy` done, then by title. The SQL: a subquery for the project, limited to one, then a left join to its tasks, ordered so EF Core can group them back under the project. One round trip.

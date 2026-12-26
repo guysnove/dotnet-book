@@ -6135,3 +6135,1251 @@ overdue-health:
     rx: '^Healthy: [^\n]*\s+Degraded: 1 [^\n]*\s+Degraded: 3 '
     say: 'Healthy, Degraded: 1, Degraded: 3'
     hint: Count again for each check.
+cafe-queries:
+  chapter: 23
+  title: Three queries for the café
+  task: 'Finish the three methods with LINQ. Let the **database** do the work: `Where`, `OrderBy`, `Skip` and `Take` come before `ToListAsync`.'
+  start:
+    CafeQueries.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class CafeQueries
+      {
+          private readonly CafeContext _db;
+
+          public CafeQueries(CafeContext db)
+          {
+              _db = db;
+          }
+
+          // The drinks that cost less than maxCents, the cheapest first.
+          public async Task<List<MenuItem>> CheapDrinksAsync(int maxCents)
+          {
+              return await _db.MenuItems.ToListAsync();
+          }
+
+          // The names of the items that contain the text, in any capitals, sorted by name.
+          public async Task<List<string>> SearchAsync(string text)
+          {
+              return new List<string>();
+          }
+
+          // Page 1 has the orders 1 to 10, page 2 has the orders 11 to 20.
+          public async Task<List<Order>> OrderPageAsync(int page)
+          {
+              return await _db.Orders.ToListAsync();
+          }
+      }
+    Program.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      var db = await CafeContext.CreateAsync();
+      var cafe = new CafeQueries(db);
+      Db.Show = true;   // print each command that goes to the database
+
+      foreach (var item in await cafe.CheapDrinksAsync(250))
+      {
+          Console.WriteLine($"{item.Name}: {item.PriceCents}");
+      }
+      Console.WriteLine(string.Join(", ", await cafe.SearchAsync("TEA")));
+      Console.WriteLine(string.Join(", ", (await cafe.OrderPageAsync(2)).Select(o => o.Id)));
+    Cafe.cs: '@@Cafe.cs'
+    EntityFrameworkCore.cs: '@@EntityFrameworkCore.cs'
+  hints:
+  - '`.Where(m => m.Category == "Drink" && m.PriceCents < maxCents)`, and then `.OrderBy(m => m.PriceCents)`.'
+  - 'With SQLite, Contains sees “Tea” and “tea” as different. Use ToLower on both sides: `m.Name.ToLower().Contains(lower)`.'
+  - 'Page 2 skips 10 orders, and page 3 skips 20: `.Skip((page - 1) * 10).Take(10)`. Sort first, so that the pages are always the same.'
+  model:
+    CafeQueries.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class CafeQueries
+      {
+          private readonly CafeContext _db;
+
+          public CafeQueries(CafeContext db)
+          {
+              _db = db;
+          }
+
+          // The drinks that cost less than maxCents, the cheapest first.
+          public async Task<List<MenuItem>> CheapDrinksAsync(int maxCents)
+          {
+              return await _db.MenuItems
+                              .Where(m => m.Category == "Drink" && m.PriceCents < maxCents)
+                              .OrderBy(m => m.PriceCents)
+                              .ToListAsync();
+          }
+
+          // The names of the items that contain the text, in any capitals, sorted by name.
+          public async Task<List<string>> SearchAsync(string text)
+          {
+              string lower = text.ToLower();
+              return await _db.MenuItems
+                              .Where(m => m.Name.ToLower().Contains(lower))
+                              .OrderBy(m => m.Name)
+                              .Select(m => m.Name)
+                              .ToListAsync();
+          }
+
+          // Page 1 has the orders 1 to 10, page 2 has the orders 11 to 20.
+          public async Task<List<Order>> OrderPageAsync(int page)
+          {
+              return await _db.Orders
+                              .OrderBy(o => o.Id)
+                              .Skip((page - 1) * 10)
+                              .Take(10)
+                              .ToListAsync();
+          }
+      }
+  tests:
+  - label: drinks under 250
+    main: |-
+      var db = await CafeContext.CreateAsync(); var cafe = new CafeQueries(db);
+      §
+      Console.WriteLine(string.Join(", ", (await cafe.CheapDrinksAsync(250)).Select(m => m.Name)));
+    rx: ^Tea, Coffee$
+    say: Tea, Coffee
+    hint: Tea cake is not a drink. Check the category too.
+  - label: a new juice, for 200
+    main: |-
+      var db = await CafeContext.CreateAsync(); var cafe = new CafeQueries(db);
+      §
+      db.MenuItems.Add(new() { Name = "Juice", Category = "Drink", PriceCents = 200 }); await db.SaveChangesAsync();
+      Console.WriteLine(string.Join(", ", (await cafe.CheapDrinksAsync(300)).Select(m => m.Name)));
+    rx: ^Tea, Juice, Coffee, Hot chocolate$
+    say: Tea, Juice, Coffee, Hot chocolate
+    hint: Use the parameter maxCents, and sort by the price.
+  - label: search for TEA
+    main: |-
+      var db = await CafeContext.CreateAsync(); var cafe = new CafeQueries(db);
+      §
+      Console.WriteLine(string.Join(", ", await cafe.SearchAsync("TEA")));
+    rx: ^Tea, Tea cake$
+    say: Tea, Tea cake
+    hint: Make both sides lower case.
+  - label: search for “t”, sorted
+    main: |-
+      var db = await CafeContext.CreateAsync(); var cafe = new CafeQueries(db);
+      §
+      Console.WriteLine(string.Join(", ", await cafe.SearchAsync("t")));
+    rx: ^Hot chocolate, Lemon tart, Tea, Tea cake$
+    say: Hot chocolate, Lemon tart, Tea, Tea cake
+    hint: Sort by name with `OrderBy(m => m.Name)`.
+  - label: page 2 of the orders
+    main: |-
+      var db = await CafeContext.CreateAsync(); var cafe = new CafeQueries(db);
+      §
+      Console.WriteLine(string.Join(" ", (await cafe.OrderPageAsync(2)).Select(o => o.Id)));
+    rx: ^11 12 13 14 15 16 17 18 19 20$
+    say: 11 12 13 14 15 16 17 18 19 20
+    hint: Skip one page of 10, and take 10.
+  - label: who does the filtering?
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = await CafeContext.CreateAsync(); var cafe = new CafeQueries(db);
+      §
+      await cafe.CheapDrinksAsync(250); await cafe.SearchAsync("tea"); Console.WriteLine(Db.Sql.Count(s => s.Contains("WHERE")) + " of " + Db.Sql.Count + " queries have a WHERE");
+    rx: ^2 of 2 queries
+    say: 2 of 2 queries have a WHERE
+    hint: Write `Where` before `ToListAsync`. Otherwise every row travels to your program first.
+save-changes:
+  chapter: 23
+  title: Add, change, remove, and save
+  task: 'Nothing reaches the database until `SaveChangesAsync`. Finish the three methods. **SetPriceAsync** looks right, but nothing is saved: find both reasons.'
+  start:
+    MenuService.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class MenuService
+      {
+          private readonly CafeContext _db;
+
+          public MenuService(CafeContext db)
+          {
+              _db = db;
+          }
+
+          // Adds an item, and gives its new id.
+          public async Task<int> AddAsync(string name, string category, int priceCents)
+          {
+              var item = new MenuItem { Name = name, Category = category, PriceCents = priceCents };
+
+              return item.Id;
+          }
+
+          // Changes the price. False if there is no such item.
+          public async Task<bool> SetPriceAsync(int id, int priceCents)
+          {
+              var item = await _db.MenuItems.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id);
+              if (item is null)
+              {
+                  return false;
+              }
+              item.PriceCents = priceCents;
+              return true;
+          }
+
+          // Removes the item. False if there is no such item.
+          public async Task<bool> RemoveAsync(int id)
+          {
+              return false;
+          }
+      }
+    Program.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      var service = new MenuService(await CafeContext.CreateAsync());
+      Db.Show = true;   // print each command that goes to the database
+
+      Console.WriteLine($"new id: {await service.AddAsync("Scone", "Cake", 240)}");
+      Console.WriteLine(await service.SetPriceAsync(1, 190));
+
+      // A new context asks the database again.
+      var tea = await new CafeContext().MenuItems.FindAsync(1);
+      Console.WriteLine($"Tea costs {tea!.PriceCents}");
+    Cafe.cs: '@@Cafe.cs'
+    EntityFrameworkCore.cs: '@@EntityFrameworkCore.cs'
+  hints:
+  - '`_db.MenuItems.Add(item);` and then `await _db.SaveChangesAsync();`. After that, `item.Id` is filled in.'
+  - EF Core doesn’t watch an object from `AsNoTracking()`. Load it with `await _db.MenuItems.FindAsync(id)`.
+  - 'For the last one: find it, `_db.MenuItems.Remove(item);`, and save.'
+  model:
+    MenuService.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class MenuService
+      {
+          private readonly CafeContext _db;
+
+          public MenuService(CafeContext db)
+          {
+              _db = db;
+          }
+
+          // Adds an item, and gives its new id.
+          public async Task<int> AddAsync(string name, string category, int priceCents)
+          {
+              var item = new MenuItem { Name = name, Category = category, PriceCents = priceCents };
+              _db.MenuItems.Add(item);
+              await _db.SaveChangesAsync();   // the database chooses the id
+              return item.Id;
+          }
+
+          // Changes the price. False if there is no such item.
+          public async Task<bool> SetPriceAsync(int id, int priceCents)
+          {
+              var item = await _db.MenuItems.FindAsync(id);
+              if (item is null)
+              {
+                  return false;
+              }
+              item.PriceCents = priceCents;
+              await _db.SaveChangesAsync();
+              return true;
+          }
+
+          // Removes the item. False if there is no such item.
+          public async Task<bool> RemoveAsync(int id)
+          {
+              var item = await _db.MenuItems.FindAsync(id);
+              if (item is null)
+              {
+                  return false;
+              }
+              _db.MenuItems.Remove(item);
+              await _db.SaveChangesAsync();
+              return true;
+          }
+      }
+  tests:
+  - label: add a scone
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var service = new MenuService(await CafeContext.CreateAsync());
+      §
+      int id = await service.AddAsync("Scone", "Cake", 240); var x = await new CafeContext().MenuItems.FindAsync(6); Console.WriteLine($"id {id}, in the database: {x?.Name ?? "nothing"}");
+    rx: '^id 6, in the database: Scone$'
+    say: 'id 6, in the database: Scone'
+    hint: Add the object to `_db.MenuItems`, and save.
+  - label: a new price for the tea
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var service = new MenuService(await CafeContext.CreateAsync());
+      §
+      bool ok = await service.SetPriceAsync(1, 190); Console.WriteLine($"{ok}, in the database: {(await new CafeContext().MenuItems.FindAsync(1))!.PriceCents}");
+    rx: '^True, in the database: 190$'
+    say: 'True, in the database: 190'
+    hint: 'Two things are missing: a tracked object, and SaveChangesAsync.'
+  - label: how much is written?
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var service = new MenuService(await CafeContext.CreateAsync());
+      §
+      await service.SetPriceAsync(1, 190); Console.WriteLine(Db.Sql.Last());
+    rx: ^UPDATE MenuItems SET PriceCents WHERE Id = 1$
+    say: UPDATE MenuItems SET PriceCents WHERE Id = 1
+    hint: Load the object and change one property. `Update()` would overwrite every column.
+  - label: remove item 5
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var service = new MenuService(await CafeContext.CreateAsync());
+      §
+      bool ok = await service.RemoveAsync(5); Console.WriteLine($"{ok}, {await new CafeContext().MenuItems.CountAsync()} items are left");
+    rx: ^True, 4 items are left$
+    say: True, 4 items are left
+    hint: '`Remove` only marks the object. The DELETE is sent by SaveChangesAsync.'
+  - label: an item that doesn’t exist
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var service = new MenuService(await CafeContext.CreateAsync());
+      §
+      Console.WriteLine($"{await service.SetPriceAsync(99, 1)} and {await service.RemoveAsync(99)}, and for item 5: {await service.RemoveAsync(5)}");
+    rx: '^False and False, and for item 5: True$'
+    say: 'False and False, and for item 5: True'
+    hint: FindAsync gives null. Then return false.
+one-query:
+  chapter: 23
+  title: From 31 queries to one
+  task: 'This report is right, but it sends 31 queries: one for the orders, and one more for each order. Write it again, so that it sends only **one**, whatever the number of orders.'
+  start:
+    OrderReport.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public record OrderRow(int Id, string Customer, int Lines, int TotalCents);
+
+      public class OrderReport
+      {
+          private readonly CafeContext _db;
+
+          public OrderReport(CafeContext db)
+          {
+              _db = db;
+          }
+
+          // One row for each order, sorted by id. It works, but it's slow.
+          public async Task<List<OrderRow>> GetAsync()
+          {
+              var rows = new List<OrderRow>();
+              foreach (var order in await _db.Orders.OrderBy(o => o.Id).ToListAsync())
+              {
+                  var lines = await _db.OrderLines
+                                       .Include(l => l.MenuItem)
+                                       .Where(l => l.OrderId == order.Id)
+                                       .ToListAsync();
+                  int total = lines.Sum(l => l.Quantity * l.MenuItem!.PriceCents);
+                  rows.Add(new OrderRow(order.Id, order.Customer, lines.Count, total));
+              }
+              return rows;
+          }
+      }
+    Program.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      var db = await CafeContext.CreateAsync();
+      var rows = await new OrderReport(db).GetAsync();
+
+      foreach (var row in rows.Take(3))
+      {
+          Console.WriteLine($"Order {row.Id}, {row.Customer}: {row.Lines} lines, {row.TotalCents} cents");
+      }
+      Console.WriteLine($"{rows.Count} orders, {Db.Sql.Count} queries");
+    Cafe.cs: '@@Cafe.cs'
+    EntityFrameworkCore.cs: '@@EntityFrameworkCore.cs'
+  hints:
+  - There must be no `await` inside a `foreach`.
+  - 'Way 1: `.Include(o => o.Lines).ThenInclude(l => l.MenuItem)` loads everything together. Then calculate in C#.'
+  - 'Way 2: ask only for the values with `.Select(o => new OrderRow(o.Id, o.Customer, o.Lines.Count(), …))`.'
+  model:
+    OrderReport.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public record OrderRow(int Id, string Customer, int Lines, int TotalCents);
+
+      public class OrderReport
+      {
+          private readonly CafeContext _db;
+
+          public OrderReport(CafeContext db)
+          {
+              _db = db;
+          }
+
+          // One row for each order, sorted by id, with one query.
+          public async Task<List<OrderRow>> GetAsync()
+          {
+              return await _db.Orders
+                              .OrderBy(o => o.Id)
+                              .Select(o => new OrderRow(
+                                  o.Id,
+                                  o.Customer,
+                                  o.Lines.Count(),
+                                  o.Lines.Sum(l => l.Quantity * l.MenuItem!.PriceCents)))
+                              .ToListAsync();
+          }
+      }
+  tests:
+  - label: the number of queries
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = await CafeContext.CreateAsync(); var rows = await new OrderReport(db).GetAsync();
+      §
+      Console.WriteLine($"{rows.Count} orders, {Db.Sql.Count} query");
+    rx: ^30 orders, 1 query$
+    say: 30 orders, 1 query
+    hint: Load the lines together with the orders, or let the database count them.
+  - label: orders 1, 2 and 3
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = await CafeContext.CreateAsync(); var rows = await new OrderReport(db).GetAsync();
+      §
+      foreach (var r in rows.Take(3)) Console.WriteLine($"{r.Id} {r.Customer} {r.Lines} {r.TotalCents}");
+    say: 1 Ben 2 620, 2 Ana 3 1745, 3 Ben 1 180
+    hint: The total is the quantity times the price, added up for all lines.
+    lines:
+    - 1 Ben 2 620
+    - 2 Ana 3 1745
+    - 3 Ben 1 180
+  - label: with one more order
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = await CafeContext.CreateAsync(); db.Orders.Add(new Order { Customer = "Cleo" }); await db.SaveChangesAsync(); Db.Sql.Clear();
+      var rows = await new OrderReport(db).GetAsync();
+      §
+      Console.WriteLine($"{rows[^1]}, {Db.Sql.Count} query");
+    rx: ^OrderRow \{ Id = 31, Customer = Cleo, Lines = 0, TotalCents = 0 \}, 1 query$
+    say: order 31, with 0 lines and 0 cents, and still 1 query
+    hint: An order without lines must stay in the list. And the number of queries must not grow.
+search-stats:
+  chapter: 23
+  title: Search, and statistics
+  task: The two new methods of TaskFlow’s repository. **SearchAsync** finds tasks by a part of the title. **StatsAsync** counts the tasks for each priority, with **one** query and `GroupBy`.
+  start:
+    EfTaskRepository.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public record PriorityStats(string Priority, int Tasks, int Done);
+
+      public class EfTaskRepository
+      {
+          private readonly TaskFlowDbContext _db;
+
+          public EfTaskRepository(TaskFlowDbContext db)
+          {
+              _db = db;
+          }
+
+          // A: the tasks whose title contains the text, in any capitals, sorted by title.
+          // An empty text gives an empty list, without asking the database.
+          public async Task<List<TaskItem>> SearchAsync(string? text)
+          {
+              return new List<TaskItem>();
+          }
+
+          // B: for each priority, the number of tasks, and how many are done.
+          public async Task<List<PriorityStats>> StatsAsync()
+          {
+              return new List<PriorityStats>();
+          }
+      }
+    Program.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      var tasks = new EfTaskRepository(await TaskFlowDbContext.CreateAsync());
+      Db.Show = true;   // print each command that goes to the database
+
+      foreach (var task in await tasks.SearchAsync("report"))
+      {
+          Console.WriteLine(task.Title);
+      }
+      foreach (var row in await tasks.StatsAsync())
+      {
+          Console.WriteLine(row);
+      }
+    TaskFlow.cs: '@@TaskFlow23.cs'
+    EntityFrameworkCore.cs: '@@EntityFrameworkCore.cs'
+  hints:
+  - Lower-case the text in C#, and use `t.Title.ToLower().Contains(lower)` in the Where.
+  - Start with `if (string.IsNullOrWhiteSpace(text)) { return new List<TaskItem>(); }`.
+  - '`.GroupBy(t => t.Priority).Select(g => new PriorityStats(g.Key, g.Count(), g.Count(t => t.Done)))`'
+  model:
+    EfTaskRepository.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public record PriorityStats(string Priority, int Tasks, int Done);
+
+      public class EfTaskRepository
+      {
+          private readonly TaskFlowDbContext _db;
+
+          public EfTaskRepository(TaskFlowDbContext db)
+          {
+              _db = db;
+          }
+
+          // A: the tasks whose title contains the text, in any capitals, sorted by title.
+          // An empty text gives an empty list, without asking the database.
+          public async Task<List<TaskItem>> SearchAsync(string? text)
+          {
+              if (string.IsNullOrWhiteSpace(text))
+              {
+                  return new List<TaskItem>();
+              }
+              string lower = text.Trim().ToLower();
+              return await _db.Tasks
+                              .AsNoTracking()
+                              .Where(t => t.Title.ToLower().Contains(lower))
+                              .OrderBy(t => t.Title)
+                              .ToListAsync();
+          }
+
+          // B: for each priority, the number of tasks, and how many are done.
+          public async Task<List<PriorityStats>> StatsAsync()
+          {
+              return await _db.Tasks
+                              .GroupBy(t => t.Priority)
+                              .Select(g => new PriorityStats(g.Key, g.Count(), g.Count(t => t.Done)))
+                              .ToListAsync();
+          }
+      }
+  tests:
+  - label: search for “re”
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var tasks = new EfTaskRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      Console.WriteLine(string.Join(", ", (await tasks.SearchAsync("re")).Select(t => t.Title)));
+    rx: ^Renew licence, Report to Ana, Write report$
+    say: Renew licence, Report to Ana, Write report
+    hint: Ignore capitals on both sides, and sort by the title.
+  - label: search for “REPORT”
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var tasks = new EfTaskRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      Console.WriteLine(string.Join(", ", (await tasks.SearchAsync("REPORT")).Select(t => t.Title)));
+    rx: ^Report to Ana, Write report$
+    say: Report to Ana, Write report
+    hint: Make the text lower case too.
+  - label: an empty text
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var tasks = new EfTaskRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      var a = await tasks.SearchAsync("  "); var b = await tasks.SearchAsync(null); int n = Db.Sql.Count; Console.WriteLine($"{a.Count + b.Count} tasks, {n} queries. For call: {(await tasks.SearchAsync("call")).Count}");
+    rx: '^0 tasks, 0 queries\. For call: 1$'
+    say: '0 tasks, 0 queries. For call: 1'
+    hint: Check the text before you use `_db`.
+  - label: 'an attack: x’ OR ’1’=’1'
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var tasks = new EfTaskRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      Console.WriteLine($"{(await tasks.SearchAsync("x' OR '1'='1")).Count} tasks. For call: {(await tasks.SearchAsync("call")).Count}");
+    rx: '^0 tasks\. For call: 1$'
+    say: '0 tasks. For call: 1'
+    hint: LINQ sends the text as a parameter, so it’s only a text.
+  - label: the statistics
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var tasks = new EfTaskRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      foreach (var r in (await tasks.StatsAsync()).OrderBy(r => r.Priority)) Console.WriteLine($"{r.Priority} {r.Tasks} {r.Done}");
+    say: High 3 1, Low 2 1, Medium 1 0
+    hint: '`g.Count(t => t.Done)` counts only the finished ones.'
+    lines:
+    - High 3 1
+    - Low 2 1
+    - Medium 1 0
+  - label: one query for the statistics
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var tasks = new EfTaskRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      await tasks.StatsAsync(); Console.WriteLine($"{Db.Sql.Count} query{(Db.Sql.Any(s => s.Contains("GROUP BY")) ? " with GROUP BY" : "")}");
+    rx: ^1 query with GROUP BY$
+    say: 1 query with GROUP BY
+    hint: Use GroupBy before ToListAsync.
+project-names:
+  chapter: 24
+  title: No two projects with the same name
+  task: Finish the repository. **NameTakenAsync** asks the database whether **another** project has this name. **AddAsync** gives null when the name is taken. **UpdateAsync** gives NotFound, NameTaken or Saved. A project may always keep its own name.
+  start:
+    EfProjectRepository.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class EfProjectRepository
+      {
+          private readonly TaskFlowDbContext _db;
+
+          public EfProjectRepository(TaskFlowDbContext db)
+          {
+              _db = db;
+          }
+
+          // Does another project already have this name? (The column ignores capitals.)
+          public async Task<bool> NameTakenAsync(string name, int? exceptId = null)
+          {
+              return false;
+          }
+
+          // Adds the project. Null if the name is taken.
+          public async Task<Project?> AddAsync(ProjectInput input)
+          {
+              var project = new Project { Name = input.Name!.Trim(), Description = input.Description };
+              _db.Projects.Add(project);
+              await _db.SaveChangesAsync();
+              return project;
+          }
+
+          public async Task<SaveResult> UpdateAsync(int id, ProjectInput input)
+          {
+              return SaveResult.NotFound;
+          }
+      }
+    Program.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      var projects = new EfProjectRepository(await TaskFlowDbContext.CreateAsync());
+
+      var added = await projects.AddAsync(new ProjectInput { Name = "New website" });
+      Console.WriteLine(added is null ? "the name is taken" : $"added with id {added.Id}");
+
+      Console.WriteLine(await projects.UpdateAsync(1, new ProjectInput { Name = "office MOVE", Description = "To the new building" }));
+    TaskFlow.cs: '@@TaskFlow24.cs'
+    EntityFrameworkCore.cs: '@@EntityFrameworkCore.cs'
+  hints:
+  - '`_db.Projects.AnyAsync(p => p.Name == trimmed && p.Id != exceptId)`. The column has the collation NOCASE, so `==` ignores capitals here.'
+  - 'Trim the name before you compare it: a space at the end must not make a new name.'
+  - 'In UpdateAsync, call `NameTakenAsync(input.Name!, exceptId: id)`. Without the id, a project would find itself.'
+  model:
+    EfProjectRepository.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class EfProjectRepository
+      {
+          private readonly TaskFlowDbContext _db;
+
+          public EfProjectRepository(TaskFlowDbContext db)
+          {
+              _db = db;
+          }
+
+          // Does another project already have this name? (The column ignores capitals.)
+          public async Task<bool> NameTakenAsync(string name, int? exceptId = null)
+          {
+              string trimmed = name.Trim();
+              return await _db.Projects.AnyAsync(p => p.Name == trimmed && p.Id != exceptId);
+          }
+
+          // Adds the project. Null if the name is taken.
+          public async Task<Project?> AddAsync(ProjectInput input)
+          {
+              if (await NameTakenAsync(input.Name!))
+              {
+                  return null;
+              }
+              var project = new Project { Name = input.Name!.Trim(), Description = input.Description };
+              _db.Projects.Add(project);
+              await _db.SaveChangesAsync();
+              return project;
+          }
+
+          public async Task<SaveResult> UpdateAsync(int id, ProjectInput input)
+          {
+              var project = await _db.Projects.FindAsync(id);
+              if (project is null)
+              {
+                  return SaveResult.NotFound;
+              }
+              if (await NameTakenAsync(input.Name!, exceptId: id))
+              {
+                  return SaveResult.NameTaken;
+              }
+              project.Name = input.Name!.Trim();
+              project.Description = input.Description;
+              await _db.SaveChangesAsync();
+              return SaveResult.Saved;
+          }
+      }
+  tests:
+  - label: add “New website”
+    main: |-
+      var projects = new EfProjectRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      var x = await projects.AddAsync(new ProjectInput { Name = " New website " }); var y = await projects.AddAsync(new ProjectInput { Name = "New website" }); Console.WriteLine($"{x?.Id}, and again: {(y is null ? "taken" : "added")}");
+    rx: '^4, and again: taken$'
+    say: '4, and again: taken'
+    hint: Check the name before you add the project.
+  - label: add “office MOVE”
+    main: |-
+      var projects = new EfProjectRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      Console.WriteLine(await projects.AddAsync(new ProjectInput { Name = "office MOVE" }) is null ? "taken" : "added");
+    rx: ^taken$
+    say: taken
+    hint: “Office move” is already there.
+  - label: add “ Office move ”, with spaces
+    main: |-
+      var projects = new EfProjectRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      Console.WriteLine(await projects.AddAsync(new ProjectInput { Name = " Office move " }) is null ? "taken" : "added");
+    rx: ^taken$
+    say: taken
+    hint: Trim the name before you compare.
+  - label: change only the description
+    main: |-
+      var projects = new EfProjectRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      var r = await projects.UpdateAsync(1, new ProjectInput { Name = "Office move", Description = "Soon" }); Console.WriteLine($"{r}, {(await new TaskFlowDbContext().Projects.FindAsync(1))!.Description}");
+    rx: ^Saved, Soon$
+    say: Saved, Soon
+    hint: A project must not be “taken” by itself. Give NameTakenAsync the id to leave out.
+  - label: take the name of another project
+    main: |-
+      var projects = new EfProjectRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      var r = await projects.UpdateAsync(2, new ProjectInput { Name = "OFFICE move" }); Console.WriteLine($"{r}, {(await new TaskFlowDbContext().Projects.FindAsync(2))!.Name}");
+    rx: ^NameTaken, Quarterly report$
+    say: NameTaken, and the old name stays
+    hint: Check the name before you change the project.
+  - label: project 99
+    main: |-
+      var projects = new EfProjectRepository(await TaskFlowDbContext.CreateAsync());
+      §
+      Console.WriteLine($"{await projects.UpdateAsync(99, new ProjectInput { Name = "X1" })}, project 1: {await projects.UpdateAsync(1, new ProjectInput { Name = "X1" })}");
+    rx: '^NotFound, project 1: Saved$'
+    say: 'NotFound, project 1: Saved'
+    hint: FindAsync gives null for a missing project.
+delete-project:
+  chapter: 24
+  title: Deleting a project safely
+  task: 'Finish **DeleteConfirmed**. A missing project gives 404. A project with tasks isn’t deleted: put a message in `TempData["Error"]`, and go back to its delete page. Otherwise delete it, put a message in `TempData["Message"]`, and go to the list. Both messages contain the name of the project.'
+  start:
+    ProjectsController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+      using Microsoft.EntityFrameworkCore;
+
+      [Route("projects")]
+      public class ProjectsController : Controller
+      {
+          private readonly TaskFlowDbContext _db;
+
+          public ProjectsController(TaskFlowDbContext db)
+          {
+              _db = db;
+          }
+
+          [HttpGet("")]
+          public async Task<IActionResult> Index()
+          {
+              return View(await _db.Projects.OrderBy(p => p.Name).ToListAsync());
+          }
+
+          // "Are you sure?"
+          [HttpGet("{id:int}/delete")]
+          public async Task<IActionResult> Delete(int id)
+          {
+              var project = await _db.Projects.FindAsync(id);
+              return project is null ? NotFound() : View(project);
+          }
+
+          [HttpPost("{id:int}/delete")]
+          [ValidateAntiForgeryToken]
+          public async Task<IActionResult> DeleteConfirmed(int id)
+          {
+              return RedirectToAction(nameof(Index));
+          }
+      }
+    Program.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      await TaskFlowDbContext.CreateAsync();   // the sample data
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddDbContext<TaskFlowDbContext>();
+      var app = builder.Build();
+      app.Run();
+
+      Server.Get("/projects/3/delete");
+      Server.Post("/projects/3/delete");
+      Server.Get("/projects");
+      Console.WriteLine(Server.TempData["Message"]);
+    TaskFlow.cs: '@@TaskFlow24.cs'
+    AspNetCore.cs: '@@AspNetCore.cs'
+    EntityFrameworkCore.cs: '@@EntityFrameworkCore.cs'
+  hints:
+  - The page can be out of date when somebody clicks the button. So the POST checks everything again.
+  - '`await _db.Tasks.AnyAsync(t => t.ProjectId == id)` tells you whether the project still has tasks.'
+  - '`return RedirectToAction(nameof(Delete), new { id });` goes back to the delete page.'
+  - '`_db.Projects.Remove(project);` and `await _db.SaveChangesAsync();`'
+  model:
+    ProjectsController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+      using Microsoft.EntityFrameworkCore;
+
+      [Route("projects")]
+      public class ProjectsController : Controller
+      {
+          private readonly TaskFlowDbContext _db;
+
+          public ProjectsController(TaskFlowDbContext db)
+          {
+              _db = db;
+          }
+
+          [HttpGet("")]
+          public async Task<IActionResult> Index()
+          {
+              return View(await _db.Projects.OrderBy(p => p.Name).ToListAsync());
+          }
+
+          // "Are you sure?"
+          [HttpGet("{id:int}/delete")]
+          public async Task<IActionResult> Delete(int id)
+          {
+              var project = await _db.Projects.FindAsync(id);
+              return project is null ? NotFound() : View(project);
+          }
+
+          [HttpPost("{id:int}/delete")]
+          [ValidateAntiForgeryToken]
+          public async Task<IActionResult> DeleteConfirmed(int id)
+          {
+              var project = await _db.Projects.FindAsync(id);
+              if (project is null)
+              {
+                  return NotFound();
+              }
+              if (await _db.Tasks.AnyAsync(t => t.ProjectId == id))
+              {
+                  TempData["Error"] = $"\"{project.Name}\" still has tasks. Move them, or delete them, first.";
+                  return RedirectToAction(nameof(Delete), new { id });
+              }
+              _db.Projects.Remove(project);
+              await _db.SaveChangesAsync();
+              TempData["Message"] = $"Deleted the project \"{project.Name}\".";
+              return RedirectToAction(nameof(Index));
+          }
+      }
+  tests:
+  - label: project 3, without tasks
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = await TaskFlowDbContext.CreateAsync(); var builder = WebApplication.CreateBuilder(args); builder.Services.AddDbContext<TaskFlowDbContext>(); builder.Build();
+      §
+      Server.Post("/projects/3/delete"); Server.Get("/projects");
+    rx: '302 Found, Location: /projects\s[^]*view Index: Office move, Quarterly report\s*$'
+    say: 302 to /projects, and it’s gone from the list
+    hint: Remove the project, and save.
+  - label: the message
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = await TaskFlowDbContext.CreateAsync(); var builder = WebApplication.CreateBuilder(args); builder.Services.AddDbContext<TaskFlowDbContext>(); builder.Build();
+      §
+      Server.Post("/projects/3/delete"); Console.WriteLine(Server.TempData["Message"] ?? "(no message)");
+    rx: Team events[^\n]*$
+    say: a message with “Team events”
+    hint: Set `TempData["Message"]` before you redirect.
+  - label: project 1, with two tasks
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = await TaskFlowDbContext.CreateAsync(); var builder = WebApplication.CreateBuilder(args); builder.Services.AddDbContext<TaskFlowDbContext>(); builder.Build();
+      §
+      Server.Post("/projects/1/delete"); Console.WriteLine($"still there: {await new TaskFlowDbContext().Projects.AnyAsync(p => p.Id == 1)}");
+    rx: '302 Found, Location: /projects/1/delete\s+still there: True'
+    say: 302 to its delete page, and it’s still there
+    hint: Ask for the tasks before you delete. The database would refuse it too, but with an error page.
+  - label: the reason
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = await TaskFlowDbContext.CreateAsync(); var builder = WebApplication.CreateBuilder(args); builder.Services.AddDbContext<TaskFlowDbContext>(); builder.Build();
+      §
+      Server.Post("/projects/1/delete"); Console.WriteLine(Server.TempData["Error"] ?? "(no message)");
+    rx: Office move[^\n]*$
+    say: a message with “Office move”
+    hint: Set `TempData["Error"]`, with the name of the project.
+  - label: project 99
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = await TaskFlowDbContext.CreateAsync(); var builder = WebApplication.CreateBuilder(args); builder.Services.AddDbContext<TaskFlowDbContext>(); builder.Build();
+      §
+      Server.Post("/projects/99/delete");
+    rx: 404 Not Found
+    say: '404'
+    hint: 'Never a silent success: return `NotFound()`.'
+lost-update:
+  chapter: 24
+  title: Stop the lost update
+  task: 'Ana and Ben open the same form: task 2, version 1. Ana saves. Then Ben saves with his old form, and Ana’s change is lost. Repair **UpdateAsync**: it saves only when the task still has the version of the form, and then the version goes up by 1. Otherwise it answers `Conflict`. The context already knows that Version is a concurrency token.'
+  start:
+    EfTaskRepository.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class EfTaskRepository
+      {
+          private readonly TaskFlowDbContext _db;
+
+          public EfTaskRepository(TaskFlowDbContext db)
+          {
+              _db = db;
+          }
+
+          // input.Version is the version of the task when the form was shown.
+          public async Task<SaveResult> UpdateAsync(int id, TaskInput input)
+          {
+              var task = await _db.Tasks.FindAsync(id);
+              if (task is null)
+              {
+                  return SaveResult.NotFound;
+              }
+
+              task.Title = input.Title!.Trim();
+              task.Priority = input.Priority;
+              await _db.SaveChangesAsync();
+              return SaveResult.Saved;
+          }
+      }
+    Program.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      await TaskFlowDbContext.CreateAsync();
+      Db.Show = true;   // print each command that goes to the database
+
+      // Both forms were shown with version 1.
+      var ana = new TaskInput { Title = "Call supplier", Priority = "Low", Version = 1 };
+      var ben = new TaskInput { Title = "Call supplier about prices", Priority = "High", Version = 1 };
+
+      // Each request has its own context.
+      Console.WriteLine($"Ana: {await new EfTaskRepository(new TaskFlowDbContext()).UpdateAsync(2, ana)}");
+      Console.WriteLine($"Ben: {await new EfTaskRepository(new TaskFlowDbContext()).UpdateAsync(2, ben)}");
+    TaskFlow.cs: '@@TaskFlow24.cs'
+    EntityFrameworkCore.cs: '@@EntityFrameworkCore.cs'
+  hints:
+  - 'EF Core puts the **original** version in the WHERE of the UPDATE. FindAsync loads the version of now, so tell EF Core the one from the form: `_db.Entry(task).Property(t => t.Version).OriginalValue = input.Version;`'
+  - 'Give the row its next version: `task.Version = input.Version + 1;`'
+  - When no row matches, SaveChangesAsync throws a `DbUpdateConcurrencyException`. Catch it, and return `SaveResult.Conflict`.
+  model:
+    EfTaskRepository.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      public class EfTaskRepository
+      {
+          private readonly TaskFlowDbContext _db;
+
+          public EfTaskRepository(TaskFlowDbContext db)
+          {
+              _db = db;
+          }
+
+          // input.Version is the version of the task when the form was shown.
+          public async Task<SaveResult> UpdateAsync(int id, TaskInput input)
+          {
+              var task = await _db.Tasks.FindAsync(id);
+              if (task is null)
+              {
+                  return SaveResult.NotFound;
+              }
+
+              // The UPDATE only works if the row still has the version of the form.
+              _db.Entry(task).Property(t => t.Version).OriginalValue = input.Version;
+
+              task.Title = input.Title!.Trim();
+              task.Priority = input.Priority;
+              task.Version = input.Version + 1;
+              try
+              {
+                  await _db.SaveChangesAsync();
+                  return SaveResult.Saved;
+              }
+              catch (DbUpdateConcurrencyException)
+              {
+                  return SaveResult.Conflict;   // someone else saved first
+              }
+          }
+      }
+  tests:
+  - label: Ana saves
+    main: |-
+      await TaskFlowDbContext.CreateAsync();
+      Task<SaveResult> Save(string title, string priority, int version, int id = 2) => new EfTaskRepository(new TaskFlowDbContext()).UpdateAsync(id, new TaskInput { Title = title, Priority = priority, Version = version });
+      async Task<string> Now() { var t = (await new TaskFlowDbContext().Tasks.FindAsync(2))!; return $"{t.Title}, {t.Priority}, version {t.Version}"; }
+      §
+      Console.WriteLine($"{await Save("Call supplier", "Low", 1)}: {await Now()}");
+    rx: '^Saved: Call supplier, Low, version 2$'
+    say: 'Saved: Call supplier, Low, version 2'
+    hint: Each save raises the version by 1.
+  - label: Ana saves, and then Ben
+    main: |-
+      await TaskFlowDbContext.CreateAsync();
+      Task<SaveResult> Save(string title, string priority, int version, int id = 2) => new EfTaskRepository(new TaskFlowDbContext()).UpdateAsync(id, new TaskInput { Title = title, Priority = priority, Version = version });
+      async Task<string> Now() { var t = (await new TaskFlowDbContext().Tasks.FindAsync(2))!; return $"{t.Title}, {t.Priority}, version {t.Version}"; }
+      §
+      await Save("Call supplier", "Low", 1); Console.WriteLine($"{await Save("Call supplier about prices", "High", 1)}: {await Now()}");
+    rx: '^Conflict: Call supplier, Low, version 2$'
+    say: Conflict, and Ana’s change stays
+    hint: Ben’s form still says version 1, but the row has version 2.
+  - label: Ben saves again, with version 2
+    main: |-
+      await TaskFlowDbContext.CreateAsync();
+      Task<SaveResult> Save(string title, string priority, int version, int id = 2) => new EfTaskRepository(new TaskFlowDbContext()).UpdateAsync(id, new TaskInput { Title = title, Priority = priority, Version = version });
+      async Task<string> Now() { var t = (await new TaskFlowDbContext().Tasks.FindAsync(2))!; return $"{t.Title}, {t.Priority}, version {t.Version}"; }
+      §
+      await Save("Call supplier", "Low", 1); await Save("Call supplier about prices", "High", 1); Console.WriteLine($"{await Save("Call supplier about prices", "Low", 2)}: {await Now()}");
+    rx: '^Saved: Call supplier about prices, Low, version 3$'
+    say: Saved, with both changes, version 3
+    hint: The next version is the one of the form plus 1.
+  - label: the UPDATE
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      await TaskFlowDbContext.CreateAsync();
+      Task<SaveResult> Save(string title, string priority, int version, int id = 2) => new EfTaskRepository(new TaskFlowDbContext()).UpdateAsync(id, new TaskInput { Title = title, Priority = priority, Version = version });
+      async Task<string> Now() { var t = (await new TaskFlowDbContext().Tasks.FindAsync(2))!; return $"{t.Title}, {t.Priority}, version {t.Version}"; }
+      §
+      await Save("Call supplier", "Low", 1); Console.WriteLine(Db.Sql.Last());
+    rx: ^UPDATE Tasks SET Priority, Version WHERE Id = 2 AND Version = 1$
+    say: UPDATE Tasks SET Priority, Version WHERE Id = 2 AND Version = 1
+    hint: Set the original value, and let EF Core compare it. A check with `if` leaves a small gap between reading and saving.
+  - label: task 99
+    main: |-
+      await TaskFlowDbContext.CreateAsync();
+      Task<SaveResult> Save(string title, string priority, int version, int id = 2) => new EfTaskRepository(new TaskFlowDbContext()).UpdateAsync(id, new TaskInput { Title = title, Priority = priority, Version = version });
+      async Task<string> Now() { var t = (await new TaskFlowDbContext().Tasks.FindAsync(2))!; return $"{t.Title}, {t.Priority}, version {t.Version}"; }
+      §
+      Console.WriteLine($"{await Save("New title", "Low", 0, 99)}, and task 4: {await Save("New title", "Low", 0, 4)}");
+    rx: '^NotFound, and task 4: Saved$'
+    say: 'NotFound, and task 4: Saved'
+    hint: Keep the check for null.
+cafe-admin:
+  chapter: 24
+  title: Improve the generated code
+  task: The scaffolder wrote this controller. Improve it in three places. **A:** deleting a missing item gives 404, and a good delete leaves a message with the name in `TempData["Message"]`. **B:** `PriceText` shows 220 cents as 2.20, always with a dot. **C:** Edit changes only the columns that are different, and never trusts an id from the form.
+  start:
+    MenuItemsController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+      using Microsoft.EntityFrameworkCore;
+
+      public class MenuItemsController : Controller
+      {
+          private readonly CafeContext _context;
+
+          public MenuItemsController(CafeContext context)
+          {
+              _context = context;
+          }
+
+          public async Task<IActionResult> Index()
+          {
+              return View(await _context.MenuItems.ToListAsync());
+          }
+
+          // C: load the item, copy the four values, save. The id comes from the address.
+          [HttpPost]
+          [ValidateAntiForgeryToken]
+          public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Category,PriceCents,Available")] MenuItem menuItem)
+          {
+              if (id != menuItem.Id)
+              {
+                  return NotFound();
+              }
+              if (!ModelState.IsValid)
+              {
+                  return View(menuItem);
+              }
+              _context.Update(menuItem);
+              await _context.SaveChangesAsync();
+              return RedirectToAction(nameof(Index));
+          }
+
+          // A: a missing item is a 404. Say what was deleted.
+          [HttpPost, ActionName("Delete")]
+          [ValidateAntiForgeryToken]
+          public async Task<IActionResult> DeleteConfirmed(int id)
+          {
+              var menuItem = await _context.MenuItems.FindAsync(id);
+              if (menuItem != null)
+              {
+                  _context.MenuItems.Remove(menuItem);
+              }
+              await _context.SaveChangesAsync();
+              return RedirectToAction(nameof(Index));
+          }
+      }
+    MenuItem.cs: |
+      using System.ComponentModel.DataAnnotations;
+      using Microsoft.EntityFrameworkCore;
+
+      public class MenuItem
+      {
+          public int Id { get; set; }
+
+          [Required] public string Name { get; set; } = "";
+          [Required] public string Category { get; set; } = "";
+          [Range(1, 10000)] public int PriceCents { get; set; }
+          public bool Available { get; set; } = true;
+
+          // B: the price for people. 220 cents is "2.20".
+          public string PriceText => "";
+      }
+
+      public class CafeContext : DbContext
+      {
+          public DbSet<MenuItem> MenuItems => Set<MenuItem>();
+      }
+    Program.cs: |
+      using Microsoft.EntityFrameworkCore;
+
+      var db = new CafeContext();
+      db.MenuItems.Add(new MenuItem { Name = "Tea", Category = "Drink", PriceCents = 180 });
+      db.MenuItems.Add(new MenuItem { Name = "Coffee", Category = "Drink", PriceCents = 220 });
+      await db.SaveChangesAsync();
+      Db.Show = true;   // print each command that goes to the database
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddDbContext<CafeContext>();
+      var app = builder.Build();
+      app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
+      app.Run();
+
+      Server.Post("/MenuItems/Edit/2", "Id=2&Name=Coffee&Category=Drink&PriceCents=240&Available=true");
+      Server.Post("/MenuItems/Delete/99");
+      Console.WriteLine(new MenuItem { PriceCents = 220 }.PriceText);
+    AspNetCore.cs: '@@AspNetCore.cs'
+    EntityFrameworkCore.cs: '@@EntityFrameworkCore.cs'
+  hints:
+  - 'A: when FindAsync gives null, `return NotFound();` before anything else.'
+  - 'B: `(PriceCents / 100m).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)`. With `100` instead of `100m`, the cents would be lost.'
+  - 'C: take Id out of `[Bind(…)]`. Then `FindAsync(id)`, copy the four values, and `SaveChangesAsync()`.'
+  model:
+    MenuItemsController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+      using Microsoft.EntityFrameworkCore;
+
+      public class MenuItemsController : Controller
+      {
+          private readonly CafeContext _context;
+
+          public MenuItemsController(CafeContext context)
+          {
+              _context = context;
+          }
+
+          public async Task<IActionResult> Index()
+          {
+              return View(await _context.MenuItems.ToListAsync());
+          }
+
+          // C: load the item, copy the four values, save. The id comes from the address.
+          [HttpPost]
+          [ValidateAntiForgeryToken]
+          public async Task<IActionResult> Edit(int id, [Bind("Name,Category,PriceCents,Available")] MenuItem input)
+          {
+              if (!ModelState.IsValid)
+              {
+                  return View(input);
+              }
+              var menuItem = await _context.MenuItems.FindAsync(id);
+              if (menuItem == null)
+              {
+                  return NotFound();
+              }
+              menuItem.Name = input.Name;
+              menuItem.Category = input.Category;
+              menuItem.PriceCents = input.PriceCents;
+              menuItem.Available = input.Available;
+              await _context.SaveChangesAsync();
+              return RedirectToAction(nameof(Index));
+          }
+
+          // A: a missing item is a 404. Say what was deleted.
+          [HttpPost, ActionName("Delete")]
+          [ValidateAntiForgeryToken]
+          public async Task<IActionResult> DeleteConfirmed(int id)
+          {
+              var menuItem = await _context.MenuItems.FindAsync(id);
+              if (menuItem == null)
+              {
+                  return NotFound();
+              }
+              _context.MenuItems.Remove(menuItem);
+              await _context.SaveChangesAsync();
+              TempData["Message"] = $"Deleted {menuItem.Name}.";
+              return RedirectToAction(nameof(Index));
+          }
+      }
+    MenuItem.cs: |
+      using System.ComponentModel.DataAnnotations;
+      using Microsoft.EntityFrameworkCore;
+
+      public class MenuItem
+      {
+          public int Id { get; set; }
+
+          [Required] public string Name { get; set; } = "";
+          [Required] public string Category { get; set; } = "";
+          [Range(1, 10000)] public int PriceCents { get; set; }
+          public bool Available { get; set; } = true;
+
+          // B: the price for people. 220 cents is "2.20".
+          public string PriceText =>
+              (PriceCents / 100m).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+      }
+
+      public class CafeContext : DbContext
+      {
+          public DbSet<MenuItem> MenuItems => Set<MenuItem>();
+      }
+  tests:
+  - label: 'A: delete item 3'
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = new CafeContext(); db.MenuItems.AddRange(new MenuItem { Name = "Tea", Category = "Drink", PriceCents = 180 }, new MenuItem { Name = "Coffee", Category = "Drink", PriceCents = 220 }, new MenuItem { Name = "Lemon tart", Category = "Cake", PriceCents = 375 });
+      await db.SaveChangesAsync(); Db.Sql.Clear();
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddDbContext<CafeContext>(); builder.Build();
+      §
+      Server.Post("/MenuItems/Delete/3"); Console.WriteLine(Server.TempData["Message"] ?? "(no message)"); Server.Get("/MenuItems");
+    rx: '302 Found, Location: /MenuItems\s[^]*Lemon tart[^]*Index: Tea, Coffee\s*$'
+    say: 302, a message with Lemon tart, and it’s gone
+    hint: Set `TempData["Message"]` with the name of the item.
+  - label: 'A: delete it again'
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = new CafeContext(); db.MenuItems.AddRange(new MenuItem { Name = "Tea", Category = "Drink", PriceCents = 180 }, new MenuItem { Name = "Coffee", Category = "Drink", PriceCents = 220 }, new MenuItem { Name = "Lemon tart", Category = "Cake", PriceCents = 375 });
+      await db.SaveChangesAsync(); Db.Sql.Clear();
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddDbContext<CafeContext>(); builder.Build();
+      §
+      Server.Post("/MenuItems/Delete/3"); Server.Post("/MenuItems/Delete/3");
+    rx: 302 Found[^]*404 Not Found
+    say: 302, and then 404
+    hint: Nothing was deleted the second time, so don’t say that it worked.
+  - label: 'B: 220, 5 and 1000 cents'
+    main: |-
+      §
+      Console.WriteLine(string.Join(", ", new[] { 220, 5, 1000 }.Select(c => new MenuItem { PriceCents = c }.PriceText)));
+    rx: ^2\.20, 0\.05, 10\.00$
+    say: 2.20, 0.05, 10.00
+    hint: Divide by `100m`, and use the format "0.00".
+  - label: 'C: change only the price'
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = new CafeContext(); db.MenuItems.AddRange(new MenuItem { Name = "Tea", Category = "Drink", PriceCents = 180 }, new MenuItem { Name = "Coffee", Category = "Drink", PriceCents = 220 }, new MenuItem { Name = "Lemon tart", Category = "Cake", PriceCents = 375 });
+      await db.SaveChangesAsync(); Db.Sql.Clear();
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddDbContext<CafeContext>(); builder.Build();
+      §
+      Server.Post("/MenuItems/Edit/2", "Id=2&Name=Coffee&Category=Drink&PriceCents=240&Available=true"); Console.WriteLine(Db.Sql.Last());
+    rx: 302 Found[^]*UPDATE MenuItems SET PriceCents WHERE Id = 2\s*$
+    say: UPDATE MenuItems SET PriceCents WHERE Id = 2
+    hint: '`_context.Update(…)` writes every column. Load the item, and copy the values.'
+  - label: 'C: another id in the form'
+    main: |-
+      using Microsoft.EntityFrameworkCore;
+      var db = new CafeContext(); db.MenuItems.AddRange(new MenuItem { Name = "Tea", Category = "Drink", PriceCents = 180 }, new MenuItem { Name = "Coffee", Category = "Drink", PriceCents = 220 }, new MenuItem { Name = "Lemon tart", Category = "Cake", PriceCents = 375 });
+      await db.SaveChangesAsync(); Db.Sql.Clear();
+      var builder = WebApplication.CreateBuilder(args); builder.Services.AddDbContext<CafeContext>(); builder.Build();
+      §
+      Server.Post("/MenuItems/Edit/2", "MenuItem.Id=1&Id=2&Name=Hacked&Category=Drink&PriceCents=1&Available=true"); Server.Get("/MenuItems"); Server.Post("/MenuItems/Edit/99", "Id=99&Name=New&Category=Drink&PriceCents=1&Available=true");
+    rx: 'Index: Tea, Hacked, Lemon tart[^]*404 Not Found'
+    say: item 2 changed, and 404 for item 99
+    hint: Use only the parameter id, and check for null.

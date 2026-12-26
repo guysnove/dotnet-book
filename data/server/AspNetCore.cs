@@ -200,6 +200,8 @@ namespace Microsoft.AspNetCore.Mvc
     public class HttpGetAttribute(string? template = null) : HttpMethodAttribute("GET", template) { }
     public class HttpPostAttribute(string? template = null) : HttpMethodAttribute("POST", template) { }
     public class ValidateAntiForgeryTokenAttribute : Attribute { }
+    public class ActionNameAttribute(string name) : Attribute { public string Name => name; }
+    public class BindAttribute(string names) : Attribute { public string[] Names => names.Split(',', StringSplitOptions.TrimEntries); }
     public class FromRouteAttribute : Attribute { }
     public class FromQueryAttribute : Attribute { }
     public class FromFormAttribute : Attribute { }
@@ -334,7 +336,7 @@ namespace Microsoft.AspNetCore.Builder
                 foreach (var m in t.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly).Where(m => !m.IsSpecialName))
                 {
                     var http = m.GetCustomAttribute<HttpMethodAttribute>(); var route = m.GetCustomAttribute<RouteAttribute>(); string? own = http?.Template ?? route?.Template; string method = http?.Method ?? "ANY";
-                    if (start is null && own is null) list.Add(new() { Method = method, Pattern = $"{name}/{m.Name}/{{id?}}", Controller = t, Action = m, Conventional = true });
+                    if (start is null && own is null) list.Add(new() { Method = method, Pattern = $"{name}/{m.GetCustomAttribute<ActionNameAttribute>()?.Name ?? m.Name}/{{id?}}", Controller = t, Action = m, Conventional = true });
                     else list.Add(new() { Method = method, Pattern = own is not null && own.StartsWith('/') ? own[1..] : string.Join("/", new[] { start, own }.Where(x => !string.IsNullOrEmpty(x))), Controller = t, Action = m, Name = http?.Name ?? route?.Name ?? "" });
                 }
             }
@@ -413,7 +415,7 @@ namespace Microsoft.AspNetCore.Builder
                 case JsonResult j: return Json(j.Value, Web);
                 case OkObjectResult o: return Json(o.Value, Web);
                 case RedirectResult r: c.Response.StatusCode = r.Permanent ? 301 : 302; c.Response.Headers["Location"] = r.Url; return "";
-                case RedirectToActionResult r: c.Response.StatusCode = r.Permanent ? 301 : 302; c.Response.Headers["Location"] = Address(x => x.Action is not null && x.Method != "POST" && x.Action.Name == r.ActionName && x.Controller!.Name == (r.ControllerName ?? own) + "Controller", r.RouteValues); return "";
+                case RedirectToActionResult r: c.Response.StatusCode = r.Permanent ? 301 : 302; c.Response.Headers["Location"] = Address(x => x.Action is not null && x.Method != "POST" && (x.Action.GetCustomAttribute<ActionNameAttribute>()?.Name ?? x.Action.Name) == r.ActionName && x.Controller!.Name == (r.ControllerName ?? own) + "Controller", r.RouteValues); return "";
                 case RedirectToRouteResult r: c.Response.StatusCode = r.Permanent ? 301 : 302; c.Response.Headers["Location"] = Address(x => x.Name == r.RouteName, r.RouteValues); return "";
                 default: return result?.ToString() ?? "";
             }
@@ -468,7 +470,7 @@ namespace Microsoft.AspNetCore.Builder
                 try { value = JsonSerializer.Deserialize(c.Request.Body, t, Web); return value is not null; } catch (JsonException) { why = $"Failed to read parameter \"{t.Name} {name}\" from the request body as JSON."; return false; }
             }
             value = Activator.CreateInstance(t)!; var bad = new HashSet<string>();
-            foreach (var q in t.GetProperties().Where(q => q.CanWrite && Simple(q.PropertyType)))
+            var allowed = p.GetCustomAttribute<BindAttribute>()?.Names; foreach (var q in t.GetProperties().Where(q => q.CanWrite && Simple(q.PropertyType) && (allowed is null || allowed.Contains(q.Name))))
             {
                 if (!c.Request.Form.TryGetValue(q.Name, out var text) && !route.TryGetValue(q.Name, out text) && !c.Request.Query.TryGetValue(q.Name, out text)) continue;
                 if (q.PropertyType == typeof(string) && text.Trim() == "") { q.SetValue(value, null); continue; }

@@ -462,3 +462,55 @@ ch21-place:
   - {question: "Measure how long **each** request takes.", options: ["Middleware", "A controller action", "A BackgroundService"], right: 0, why: "Middleware sees every request."}
   - {question: "Delete old files every night.", options: ["Middleware", "A view component", "A BackgroundService"], right: 2, why: "It must run without any request."}
   - {question: "The highest number of open tasks. It’s different on the test site.", options: ["A number in the controller", "Configuration, read through options", "A partial view"], right: 1, why: "Then you can change it without changing the code."}
+ch23-words:
+  - {question: "What does `db.Tasks.Add(task)` do in the database?", options: ["It sends an INSERT at once", "Nothing yet: SaveChangesAsync sends the INSERT", "It creates the table"], right: 1, why: "Add only puts the task on EF Core’s list of changes."}
+  - {question: "You want to use PostgreSQL instead of SQLite. What changes in most of your code?", options: ["Every LINQ query", "The provider package and one line in Program.cs", "All the classes"], right: 1, why: "The provider writes the right SQL for its database. The migrations must be made again, too."}
+  - {question: "How long does one DbContext live in a web app?", options: ["For one request", "As long as the app runs", "For one query"], right: 0, why: "AddDbContext registers it as scoped."}
+ch23-migration:
+  - {question: "You just ran `dotnet ef migrations add InitialCreate`. Does taskflow.db exist now?", options: ["Yes, with the Tasks table", "Yes, but empty", "No: adding a migration only writes C# files", "Only if the app is running"], right: 2, why: "Creating a migration writes code. Applying it (`database update` or MigrateAsync) changes the database."}
+ch23-routine:
+  - {question: "You add the property `CreatedOn` to TaskItem and run the app. The page shows “no such column: t.CreatedOn”. What did you forget?", options: ["A new migration, and applying it", "To delete the database", "SaveChangesAsync"], right: 0, why: "The class has the property, but the table doesn’t have the column yet."}
+  - {question: "The table already has 500 tasks. Why is the new column `DateOnly?`, with a question mark?", options: ["Dates always need one", "The old rows have no value for it", "It’s faster"], right: 1, why: "A nullable column keeps the existing rows as they are."}
+  - {question: "Your real app has data. EnsureCreatedAsync or MigrateAsync?", options: ["EnsureCreatedAsync", "MigrateAsync"], right: 1, why: "EnsureCreated can’t change a database that already exists."}
+ch23-async:
+  - {question: "What does `await` do for the server?", options: ["It makes each query faster", "While one request waits, its thread can serve another one", "It saves the data"], right: 1, why: "The query takes just as long. But the server can handle more visitors at once."}
+  - {question: "`var task = _tasks.FindAsync(3);`, without await. What is in `task`?", options: ["The task with id 3", "A Task object: the promise of an answer", "null"], right: 1, why: "Only `await` takes the answer out of it."}
+ch23-tracking:
+  - {question: "The list’s query uses `AsNoTracking()`. The code changes the title of one of those tasks, and calls SaveChangesAsync. What happens?", options: ["The title is updated", "Nothing is saved", "An exception", "The task is deleted"], right: 1, why: "EF Core doesn’t watch these objects, so there is nothing to save. And there is no error."}
+ch23-where:
+  - {question: "`(await db.MenuItems.ToListAsync()).Where(m => m.PriceCents < 250)`. Who does the filtering?", options: ["The database", "Your program, after every row has travelled"], right: 1, why: "`ToListAsync` runs the query. Everything after it is ordinary C#."}
+  - {question: "SQLite, and `Where(m => m.Name.Contains(\"t\"))`. Does it find “Tea”?", options: ["Yes", "No, because T is a capital"], right: 1, why: "In SQLite, Contains looks at capitals. Use ToLower on both sides."}
+  - {question: "`Where(m => Rules.IsCheap(m))` calls your own method. What happens?", options: ["EF Core reads your method and translates it", "An exception: it could not be translated", "It returns all rows"], right: 1, why: "SQL doesn’t know your C# method. Write the condition directly in the query."}
+ch23-state:
+  - {question: "You loaded a task and changed its title. What is its state?", options: ["Added", "Modified", "Unchanged", "Detached"], right: 1, why: "EF Core compares it with the values it loaded."}
+  - {question: "Which columns does the UPDATE write then?", options: ["All of them", "Only the title"], right: 1, why: "Only what changed. `Update(obj)` on an object that you built would write all of them."}
+ch23-n1:
+  - {question: "A page shows 200 orders. It runs one query for the list, and one more inside a `foreach`. How many queries is that?", options: ["2", "200", "201"], right: 2, why: "1 + 200. That’s the N+1 problem."}
+  - {question: "The page needs only the name of the customer and the total of each order. What’s best?", options: ["A query in the loop", "`Include`, with all lines and menu items", "`Select`, with only these values"], right: 2, why: "The database calculates the total, and only the values you show travel."}
+ch24-crud:
+  - {question: "Which request **shows** the form for a new project?", options: ["GET /projects/new", "POST /projects/new", "GET /projects"], right: 0, why: "GET shows, and POST changes."}
+  - {question: "A form comes back with error messages. Which status code is it?", options: ["200", "302", "404"], right: 0, why: "It’s simply a page. Only a successful POST redirects with 302."}
+ch24-nullable:
+  - {question: "Why is `TaskItem.ProjectId` an `int?` with a question mark, and not an `int`?", options: ["To save space", "A task may have no project, and existing tasks have none yet", "EF Core requires it", "So the id can be negative"], right: 1, why: "A plain int would force every existing task into some project during the migration."}
+ch24-rebuild:
+  - {question: "The migration AddProjects rebuilt the Tasks table. What happened to the five existing tasks?", options: ["They were deleted", "They were copied into the new table, with the same ids", "Only finished tasks were kept", "They were moved to Projects"], right: 1, why: "`INSERT INTO ef_temp_Tasks … SELECT … FROM Tasks` copies every row, before the old table is dropped."}
+ch24-nocase:
+  - {question: "The column Name is now NOCASE. What does `DELETE FROM Projects WHERE Name = 'office move'` delete?", options: ["Only the row in small letters", "Both “Office move” and “office move”", "Nothing", "The whole table"], right: 1, why: "The comparison ignores capitals now. Run a SELECT with the same WHERE first, and then delete by Id."}
+ch24-except:
+  - {question: "Why does UpdateAsync call `NameTakenAsync(name, exceptId: id)`?", options: ["To make it faster", "So that a project keeping its own name isn’t “taken” by itself", "To allow duplicate names", "Because ids can change"], right: 1, why: "Without it, saving “Office move” unchanged would find “Office move”, itself, and refuse."}
+ch24-refresh:
+  - {question: "You created “Quarterly report”, and the browser shows its page. You press Refresh. What happens?", options: ["A second project is added", "An error: the name is taken", "The project’s page reloads, and nothing is added", "The form is shown again"], right: 2, why: "Post, redirect, get: the last request was the GET for /projects/2."}
+ch24-choices:
+  - {question: "A due date in the past sends the form back, but the action forgot `LoadProjectChoicesAsync()`. What does the visitor see?", options: ["The form, with all the projects", "The form, but the drop-down offers only “(no project)”", "An error page", "A redirect"], right: 1, why: "This was tested on a copy of TaskFlow: status 200, the message, and no projects. There is no error anywhere, so load the choices on every path that shows the form."}
+ch24-include:
+  - {question: "If GetAllAsync forgot `.Include(t => t.Project)`, what would the task list show in the column Project?", options: ["The right names, more slowly", "Nothing: task.Project would be null", "An error page", "Only the first project"], right: 1, why: "EF Core loads only the related data that you ask for."}
+ch24-link:
+  - {question: "A page has `<a href=\"/tasks/4/delete\">Delete</a>`. In TaskFlow, what does clicking it do?", options: ["It deletes task 4", "It shows the confirmation page", "It returns 400", "Nothing"], right: 1, why: "A link always sends a GET. Only the form on that page, with its POST and its token, deletes."}
+ch24-check:
+  - {question: "The delete page hides the button when the project has tasks. Why does DeleteConfirmed still check?", options: ["It doesn’t need to", "The page can be out of date when the button is clicked", "To make it slower", "Because GET can’t check"], right: 1, why: "In the test, Team events got a task in another tab. The POST was refused, with a clear message."}
+ch24-version:
+  - {question: "Why does the controller call `ModelState.Remove(\"Version\")` before it sets input.Version?", options: ["To delete the task’s version", "Otherwise the form would show the old, posted version", "To skip validation", "EF Core requires it"], right: 1, why: "Tag helpers prefer the posted value over the one in the model. The next save would then conflict again, for ever."}
+  - {question: "The form has version 3, but the row now has version 4. How many rows does the UPDATE change?", options: ["0, so it’s a conflict", "1", "All rows"], right: 0, why: "`WHERE Id = @id AND Version = 3` finds nothing."}
+ch24-review:
+  - {question: "The generated Edit uses `_context.Update(menuItem)`. Only the price changed. What does the UPDATE write?", options: ["Only the price", "Every column"], right: 1, why: "EF Core never saw the old values, so it writes all of them, also over somebody else’s change."}
+  - {question: "Two tabs show the same delete page. Both click Delete. What does the generated code answer the second time?", options: ["404", "A redirect, as if it had worked", "An exception"], right: 1, why: "It skips the missing item silently. A 404 is more honest."}

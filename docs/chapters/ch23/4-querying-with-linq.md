@@ -9,7 +9,9 @@ lesson: 4
 
 ### EF Lab: Chapter 22’s café, through EF Core
 
-{{picture 23-072-0 | EF Lab: Chapter 22’s café, through EF Core. Three classes, one context, and a dozen small experiments; Every run starts from a fresh database: 3 menu items and 30 orders with 2 lines each. The SQL EF Core sends is printed.}}
+> **Three classes, one context, and a dozen small experiments**
+>
+> Every run starts from a fresh database: 3 menu items and 30 orders with 2 lines each. The SQL EF Core sends is printed.
 
 To understand EF Core properly, let’s leave TaskFlow for a while, and experiment in a small console app, EF Lab. It uses the café database from the last chapter’s practice: menu items, orders, and order lines. Each experiment is one dotnet run, with its name after two dashes. Every run starts from a fresh database: three menu items, and 30 orders with two lines each. And every SQL command EF Core sends is printed, so we can see exactly what our C# became.
 
@@ -49,7 +51,14 @@ Then the sample data: three menu items, then 30 orders, each with two lines, cre
 
 ### Guided exercise 4: predict, then run
 
-{{picture 23-080-0 | Guided exercise 4: predict, then run. Step Do this Check; 1 cd ch23/code/EfLab; dotnet build Build succeeded 5 Read the 'query' case in Program.cs; write down the SQL on paper, before running you expect 3 dotnet run query columns, WHERE, ORDER 4 Same for query-variable: constants or parameters? @category, @maxPrice 5 Change 250 to 200 in 'query'; predict the results; run only one drink left 6 Run any experiment twice identical output: a fresh database; each time}}
+| Step | Do this | Check |
+| --- | --- | --- |
+| 1 | `cd ch23/code/EfLab; dotnet build` | Build succeeded |
+| 2 | Read the “query” case in Program.cs; write down the SQL you expect | on paper, before running |
+| 3 | `dotnet run -- query` | compare: columns, WHERE, ORDER BY |
+| 4 | Same for `query-variable`: constants or parameters? | @category, @maxPrice |
+| 5 | Change 250 to 200 in “query”; predict the results; run | only one drink left |
+| 6 | Run any experiment twice | identical output: a fresh database each time |
 
 Guided exercise four, for the lab. The skill to build is predicting the SQL before you see it, then checking. Step one: go to the EF Lab folder, and build it. Step two: read the query experiment in `Program.cs`, and write down, on paper, the SQL you expect: which columns, which where, which order by. Step three: run it, and compare. Don’t worry about the quotes and the aliases, like m. Check the meaning. Step four: the same for query variable. Before running: will the values be constants, or parameters? Step five: change the code. 250 becomes 200. Predict the results, then run. Coffee costs 220, so only tea is left. Step six: run any experiment twice.
 
@@ -65,7 +74,16 @@ The first experiment: a query, in LINQ. Menu items, where the category is Drink 
 
 ### The SQL it became
 
-{{picture 23-082-0 | The SQL it became. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 - EfLab (a fresh cafe.db each run); ### dotnet run -- query; SQL> SELECT "m"."Id", "m"."Category", "m"."Name", "m"."PriceCents"; FROM "MenuItems" AS "m"; WHERE "m"."Category" = 'Drink' AND "m"."PriceCents" < 250; ORDER BY "m"."PriceCents"; parameters: []; Tea: 180; Coffee: 220}}
+```text
+$ dotnet run -- query
+SQL> SELECT "m"."Id", "m"."Category", "m"."Name", "m"."PriceCents"
+     FROM "MenuItems" AS "m"
+     WHERE "m"."Category" = 'Drink' AND "m"."PriceCents" < 250
+     ORDER BY "m"."PriceCents"
+     parameters: []
+Tea: 180
+Coffee: 220
+```
 
 And the SQL. Select the four columns, from `MenuItems` as m, `WHERE Category = 'Drink' AND PriceCents < 250`, `ORDER BY` price cents. Exactly the query you wrote by hand in the last chapter’s practice, solution one. Then the results: tea, coffee. But look closely: Drink and 250 appear directly in the SQL, not as parameters. Is that injection? No: they were constants, written in the C# code itself, so EF Core knows they can’t come from a user. Let’s see what happens with variables.
 
@@ -77,7 +95,14 @@ The same question, but the category and the price are in variables, lines 49 and
 
 ### Variables become parameters, automatically
 
-{{picture 23-084-0 | Variables become parameters, automatically. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 - EfLab (a fresh cafe.db each run); ### dotnet run -- query-variable; SQL> SELECT "m"."Id", "m"."Category", "m"."Name", "m"."PriceCents"; FROM "MenuItems" AS "m"; WHERE "m"."Category" = @category AND "m"."PriceCents" < @maxPrice; parameters: [@category='?' (Size = 5), @maxPrice='?' (DbType = Int32)]; 2 drinks}}
+```text
+$ dotnet run -- query-variable
+SQL> SELECT "m"."Id", "m"."Category", "m"."Name", "m"."PriceCents"
+     FROM "MenuItems" AS "m"
+     WHERE "m"."Category" = @category AND "m"."PriceCents" < @maxPrice
+     parameters: [@category='?' (Size = 5), @maxPrice='?' (DbType = Int32)]
+2 drinks
+```
 
 Now the where clause says at category, and at max price: parameters, named after the variables. EF Core decides automatically: anything that could vary is sent as a parameter. You don’t have to remember. That’s the protection from the last chapter, built in.
 
@@ -89,7 +114,19 @@ Next, a detail that surprised me while building this chapter’s practice. Conta
 
 ### Contains is case-sensitive in SQLite
 
-{{picture 23-086-0 | Contains is case-sensitive in SQLite. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 EfLab (a fresh cafe.db each run); ### dotnet run -- contains; SQL> SELECT "m"."Name"; FROM "MenuItems" AS "m"; WHERE instr("m"."Name", 't') > 0; parameters: []; SQL> SELECT "m"."Name"; FROM "MenuItems" AS "m"; WHERE instr(lower("m"."Name"), 't') > 0; parameters: []; Contains("t"): Lemon tart; ToLower().Contains("t"): Lemon tart, Tea}}
+```text
+$ dotnet run -- contains
+SQL> SELECT "m"."Name"
+     FROM "MenuItems" AS "m"
+     WHERE instr("m"."Name", 't') > 0
+     parameters: []
+SQL> SELECT "m"."Name"
+     FROM "MenuItems" AS "m"
+     WHERE instr(lower("m"."Name"), 't') > 0
+     parameters: []
+Contains("t"):           Lemon tart
+ToLower().Contains("t"): Lemon tart, Tea
+```
 
 The SQL: not like, as you might expect, but instr, a SQLite function that finds one text inside another, exactly, including capital letters. So contains small t found only lemon tart. Tea, with a capital T, was missed. The second query used lower, on the name, and found both. This is why reading the SQL matters. In C#, string `.Contains` is case-sensitive too, so EF Core is being consistent. But visitors searching for tea, or Tea, expect the same results.
 
@@ -103,7 +140,15 @@ A few more querying experiments. Almost every list on a website is shown in page
 
 ### Skip and Take become OFFSET and LIMIT
 
-{{picture 23-088-0 | Skip and Take become OFFSET and LIMIT. Real output .NET SDK 10.0.114 - EF Core 10.0.14 - EfLab (a fresh cafe.db each run); ### dotnet run -- page; FROM "Orders" AS "o"; ORDER BY "o"."Id"; LIMIT @p OFFSET @p; parameters: [@p='?' (DbType = Int32)]; Page 2: orders 6, 7, 8, 9, 10}}
+```text
+$ dotnet run -- page
+SQL> SELECT "o"."Id"
+     FROM "Orders" AS "o"
+     ORDER BY "o"."Id"
+     LIMIT @p OFFSET @p
+     parameters: [@p='?' (DbType = Int32)]
+Page 2: orders 6, 7, 8, 9, 10
+```
 
 The SQL: select the id, from orders, order by id, limit, and offset, both sent as parameters. Limit and offset are SQLite’s words for take and skip. And the result: page two holds orders six to ten. Exactly what we asked for.
 
@@ -115,7 +160,22 @@ Next, the questions that return a single value. `CountAsync`, with a condition: 
 
 ### Count, Any and Sum: computed by the database
 
-{{picture 23-090-0 | Count, Any and Sum: computed by the database. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 - EfLab (a fresh cafe.db each run); ### dotnet run -- aggregates; SQL> SELECT COUNT(*); FROM "Orders" AS "o"; WHERE "o"."Customer" = 'Ana'; parameters: []; SQL> SELECT EXISTS (; SELECT 1; FROM "MenuItems" AS "m"; WHERE "m"."Category" = 'Cake'); parameters: []; SQL> SELECT COALESCE(SUM("o"."Quantity"), 0); FROM "OrderLines" AS "o"; parameters: []; Ana's orders: 15. Any cake: True. Items sold: 90.}}
+```text
+$ dotnet run -- aggregates
+SQL> SELECT COUNT(*)
+     FROM "Orders" AS "o"
+     WHERE "o"."Customer" = 'Ana'
+     parameters: []
+SQL> SELECT EXISTS (
+     SELECT 1
+     FROM "MenuItems" AS "m"
+     WHERE "m"."Category" = 'Cake')
+     parameters: []
+SQL> SELECT COALESCE(SUM("o"."Quantity"), 0)
+     FROM "OrderLines" AS "o"
+     parameters: []
+Ana's orders: 15. Any cake: True. Items sold: 90.
+```
 
 Three queries. Select `COUNT(*)`, where customer is Ana. Select exists, select one, where category is Cake: exists stops at the first match, which is cheaper than counting. And select coalesce, sum of quantity, zero. Coalesce is there in case there are no rows: the sum of nothing is NULL in SQL, and EF Core turns that into zero. The answers: Ana has 15 orders, there is a cake, and 90 items were sold. Only three small numbers travelled from the database to the program. Compare that with loading every order line into memory, and adding them up in C#: same answer, far more work.
 
@@ -127,29 +187,65 @@ Now, a limit of EF Core. Line 228: `MenuItems`, where `Rules.IsCheap` of m. `IsC
 
 ### EF Core can’t translate your own methods
 
-{{picture 23-092-0 | EF Core can’t translate your own methods. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 - EfLab (a fresh cafe.db each run); ### dotnet run -- untranslatable; The LINQ expression 'DbSet<MenuItem>(); .Where(m => Rules.IsCheap(m))' could not be translated. Either rewrite the query in a; form that can be translated, or switch to client evaluation explicitly by inserting a; call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See; https://go.microsoft.com/fwlink/?linkid=2101038 for more information.}}
+```text
+$ dotnet run -- untranslatable
+The LINQ expression 'DbSet<MenuItem>()
+    .Where(m => Rules.IsCheap(m))' could not be translated. Either rewrite the query in a
+      form that can be translated, or switch to client evaluation explicitly by inserting a
+      call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See
+      https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+```
 
 It refuses, with an exception, when the query runs. The LINQ expression, where `Rules.IsCheap`, could not be translated. EF Core can translate properties, comparisons, and many known methods, like Contains and `ToLower`, but it can’t look inside your own method, so it can’t turn it into SQL. The message offers two ways out. Rewrite the query, here simply where price cents is less than 250, which translates perfectly. Or switch to client evaluation: load all the rows, with `ToListAsync`, and then filter in C#. That works, but loads the whole table. Prefer the rewrite, almost always.
 
 ### LINQ, and the SQL it becomes
 
-{{picture 23-093-0 | LINQ, and the SQL it becomes. LINQ SQL; Where(m > m.Category c) WHERE "Category" = @c OrderBy(...). ThenBy(...) ORDER BY; Select(m > m.Name) SELECT "Name" Skip(5).Take(5) LIMIT @p OFFSET @p CountAsync AnyAsync SumAsync COUNT(*) EXISTS SUM Contains("t") instr(...) > (case-sensitive) GroupBy(t > t.Priority) GROUP BY "Priority"; Include(o > o.Lines) LEFT JOIN "OrderLines"}}
+| LINQ | SQL |
+| --- | --- |
+| `Where(m => m.Category == c)` | `WHERE "Category" = @c` |
+| `OrderBy(…).ThenBy(…)` | `ORDER BY …, …` |
+| `Select(m => m.Name)` | `SELECT "Name"` |
+| `Skip(5).Take(5)` | `LIMIT @p OFFSET @p` |
+| `CountAsync` / `AnyAsync` / `SumAsync` | `COUNT(*)` / `EXISTS` / `SUM` |
+| `Contains("t")` | `instr(…) > 0` (case-sensitive) |
+| `GroupBy(t => t.Priority)` | `GROUP BY "Priority"` |
+| `Include(o => o.Lines)` | `LEFT JOIN "OrderLines"` |
 
 Here’s a summary of the translations you’ve seen in this chapter. Keep it nearby while you practise. Where becomes where, with parameters for variables. Order by, `ThenBy`, becomes order by, with commas. Select, a projection, chooses columns. Skip and take become limit and offset. Count, any and sum become count, exists and sum. Contains becomes instr, which is case-sensitive in SQLite. `GroupBy` becomes group by. You’ll use it in the practice. And Include becomes a left join, which you’ll meet in the case study.
 
 If you can’t predict the SQL for a query, print it, with the log or `ToQueryString`. After a few weeks, you’ll predict it most of the time.
 
+[Write it here and check it](practice.md#cafe-queries){ .btn }
+
 ### Filter in the database, or in C#?
 
-{{picture 23-094-0 | Filter in the database, or in C#? In the database In C#, after loading; Where before ToListAsync ToListAsync before Where; db.MenuItems (await db.MenuItems.ToListAsync()); .Where(m m.PriceCents < 250) .Where(m; .ToListAsync(); > only matching rows travel > every row travels first; Both give the same answer. The order of ToListAsync and Where decides where the work happens.}}
+| In the database: Where before ToListAsync | In C#, after loading: ToListAsync before Where |
+| --- | --- |
+| `db.MenuItems` | `(await db.MenuItems.ToListAsync())` |
+| `.Where(m => m.PriceCents < 250)` | `.Where(m => Rules.IsCheap(m))` |
+| `.ToListAsync()` | `.ToList()` |
+| only matching rows travel | every row travels first |
+
+Both give the same answer. The order of ToListAsync and Where decides where the work happens.
 
 The untranslatable experiment raises an important question: where does the filtering happen? It depends on one thing: whether Where comes before, or after, `ToListAsync`. On the left, Where comes first. EF Core translates it, the database filters, and only the matching rows travel to your program. On the right, `ToListAsync` comes first. Every row is loaded into memory, and then ordinary LINQ filters the list, in C#. Now your own method works, because it’s just C#.
 
 But on a table of a million rows, you’ve loaded a million rows to keep a few. Same answer, very different cost. So: filter, sort, count and page before `ToListAsync`, in the database, whenever you can. Do in C# only what the database can’t.
 
+{{ask ch23-where}}
+
 ### Seeing the SQL without running it: ToQueryString
 
-{{picture 23-095-0 | Seeing the SQL without running it: ToQueryString. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 - EfLab (a fresh cafe.db each run); ### dotnet run -- to-query-string; .param set @p 5; SELECT "o"."Id", "o"."Customer", "o"."OrderedOn"; FROM "Orders" AS "o"; WHERE "o"."Customer" = 'Ana'; ORDER BY "o"."OrderedOn" DESC; LIMIT @p}}
+```text
+$ dotnet run -- to-query-string
+.param set @p 5
+
+SELECT "o"."Id", "o"."Customer", "o"."OrderedOn"
+FROM "Orders" AS "o"
+WHERE "o"."Customer" = 'Ana'
+ORDER BY "o"."OrderedOn" DESC
+LIMIT @p
+```
 
 You can also ask EF Core for the SQL without running the query, with `ToQueryString`. Here: Ana’s orders, newest first, take five. The result starts with a line for sqlite3, `.param` set at p five, followed by the select with limit at p. So you can paste it into sqlite3, and run it yourself, which is a great way to check a slow or surprising query.
 
@@ -161,7 +257,14 @@ You’ve noticed that the logs show parameters as question marks. Sometimes, whi
 
 ### Sensitive data logging shows the values
 
-{{picture 23-097-0 | Sensitive data logging shows the values. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 - EfLab (a fresh cafe.db each run); ### dotnet run -- sensitive; SQL> SELECT "m"."Name"; FROM "MenuItems" AS "m"; WHERE "m"."PriceCents" > @limit; parameters: [@limit='300']; Lemon tart}}
+```text
+$ dotnet run -- sensitive
+SQL> SELECT "m"."Name"
+     FROM "MenuItems" AS "m"
+     WHERE "m"."PriceCents" > @limit
+     parameters: [@limit='300']
+Lemon tart
+```
 
 Now the parameter line says at `Limit='300'`: the real value, instead of a question mark. And the result: lemon tart, the only item above 300 cents. That’s useful on your own computer. But think about what TaskFlow’s log would contain with it switched on: every title, every note, and later, in Chapter 25, users’ email addresses. Logs are often kept for weeks, and read by more people than the database. That’s why it’s off by default. If you use it, only in Development, and never commit it switched on for production.
 
@@ -173,12 +276,28 @@ One more querying detail: the methods that return one object. There are several,
 
 ### First, Single, FirstOrDefault: what each one asks
 
-{{picture 23-099-0 | First, Single, FirstOrDefault: what each one asks. Real output - .NET SDK 10.0.114 - EF Core 10.0.14 - EfLab (a fresh cafe.db each run); $ dotnet run -- single # 1. FirstAsync; SQL> SELECT "m"."Id", "m"."Category", "m"."Name", "m"."PriceCents"; FROM "MenuItems" AS "m"; WHERE "m"."Category" = 'Drink'; LIMIT 1; parameters: []; First drink: Tea}}
+```text
+$ dotnet run -- single   # 1. FirstAsync
+SQL> SELECT "m"."Id", "m"."Category", "m"."Name", "m"."PriceCents"
+     FROM "MenuItems" AS "m"
+     WHERE "m"."Category" = 'Drink'
+     LIMIT 1
+     parameters: []
+First drink: Tea
+```
 
 `FirstAsync`: limit one. First drink: tea.
 
 `SingleAsync`: limit two, as we saw earlier, because it has to check there isn’t a second one. There is, so it threw: sequence contains more than one element.
 
-{{picture 23-101-0 | First, Single, FirstOrDefault: what each one asks. Real output .NET SDK 10.0.114 - EF Core 10.0.14 - EfLab (a fresh cafe.db each run); $ # 3. FirstOrDefaultAsync; SQL> SELECT "m"."Id", "m"."Category", "m"."Name", "m"."PriceCents"; FROM "MenuItems" AS "m"; WHERE "m"."Category" = 'Soup'; LIMIT 1; parameters: []; FirstOrDefault for Soup: null}}
+```text
+# 3. FirstOrDefaultAsync
+SQL> SELECT "m"."Id", "m"."Category", "m"."Name", "m"."PriceCents"
+     FROM "MenuItems" AS "m"
+     WHERE "m"."Category" = 'Soup'
+     LIMIT 1
+     parameters: []
+FirstOrDefault for Soup: null
+```
 
 And `FirstOrDefault`, for soup: limit one, no row, so null, without an exception. So which should you use? `FirstOrDefault`, or `FindAsync`, when the thing might not exist, like a task id from the address: then you check for null, and return 404. Single, when more than one would mean your data is broken, and you’d want to know loudly. And plain First, only when you’re sure there’s at least one.

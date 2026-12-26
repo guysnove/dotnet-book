@@ -9,7 +9,9 @@ lesson: 1
 
 ### What Chapter 22’s hand-written code needed
 
-{{picture 23-004-0 | What Chapter 22’s hand-written code needed. SQL for every action; SELECT, INSERT, UPDATE... written and kept in step with the classes by; hand; Copying, column by column; reader.Getint32(0), GetString(1)... and back again into parameters; Discipline; one concatenated string, and the database is open to injection}}
+- **SQL for every action:** SELECT, INSERT, UPDATE… written, and kept in step with the classes, by hand.
+- **Copying, column by column:** `reader.GetInt32(0)`, `GetString(1)`… and back again into parameters.
+- **Discipline:** one concatenated string, and the database is open to injection.
 
 Let’s remember what talking to a database by hand involved, in the last chapter. SQL for every action: a select, an insert, an update, each written by hand, and kept in step with the C# classes. Add a property to task item, and every statement must change. Copying data column by column: `reader.GetInt32(0)`, `reader.GetString(1)`, and the reverse for every parameter. Long, repetitive, and easy to get wrong. And discipline: one string joined with a plus sign, and the database is open to injection. All of this is necessary, but none of it is the interesting part of your app. An ORM takes it over.
 
@@ -17,7 +19,7 @@ Let’s remember what talking to a database by hand involved, in the last chapte
 
 ### An object-relational mapper, in one picture
 
-{{picture 23-005-0 | An object-relational mapper, in one picture. C# classes LINQ EF Core; Taskitem: Id, Title, Priority, Due... _db.Tasks.Where(t > !t.Done) translates, tracks changes, uses parameters; writes; > Database the Tasks table in taskflow.db; SQL; Objects again SELECT FROM "Tasks" WHERE NOT "Done"; a filled in}}
+{{picture 23-005-0 | A diagram. C# classes, like TaskItem, and LINQ, like _db.Tasks.Where(t => !t.Done), go to EF Core. It translates, tracks changes and uses parameters. It writes SQL: SELECT … FROM "Tasks" WHERE NOT "Done". The database, the Tasks table in taskflow.db, answers with rows, and they become objects again: a List<TaskItem>, filled in.}}
 
 Here’s what an object-relational mapper, or ORM, does, in one picture. You write C# classes, like task item, and ask questions in LINQ, which you learned in Chapter 9: tasks, where not done. Entity Framework Core, EF Core for short, translates the LINQ into SQL, with parameters for every value. The database runs the SQL, and returns rows. And EF Core turns the rows back into objects: a list of task items, with every property filled in.
 
@@ -25,7 +27,15 @@ You work with objects. EF Core does the copying. You’ll see the real SQL at ev
 
 ### Adding one task: by hand, and with EF Core
 
-{{picture 23-006-0 | Adding one task: by hand, and with EF Core. Chapter 22: by hand Chapter 23: EF Core; you write the SQL and copy each value you work with an object; cmd.CommandText = "INSERT INTO var task = new TaskItem; VALUES ($title, $priority, db.Tasks.Add(task); cmd.Parameters.AddWithValue(..) 6 await db.SaveChangesAsync(); task.Id is now filled in SELECT Last_insert_rowid(); Both send the same kind of SQL, with parameters. EF Core writes it for you.}}
+| Chapter 22: by hand | Chapter 23: EF Core |
+| --- | --- |
+| you write the SQL and copy each value | you work with an object |
+| `cmd.CommandText = "INSERT INTO …` | `var task = new TaskItem { … };` |
+| `VALUES ($title, $priority, …)"` | `db.Tasks.Add(task);` |
+| `cmd.Parameters.AddWithValue(…)`, six times | `await db.SaveChangesAsync();` |
+| `cmd.ExecuteNonQuery()`, `SELECT last_insert_rowid()` | `// task.Id is now filled in` |
+
+Both send the same kind of SQL, with parameters. EF Core writes it for you.
 
 To make the difference concrete, here’s adding one task, both ways. On the left, the way from the last chapter. You write the insert statement as text. You add each value as a parameter, one line per column, six of them. You execute it. And then you ask the database for the id it chose. If you add a column to the table, you must remember to change this code too. On the right, with EF Core.
 
@@ -33,7 +43,12 @@ You create a task item, an ordinary C# object. You add it to the Tasks set. You 
 
 ### What EF Core does, and what it doesn’t
 
-{{picture 23-007-0 | What EF Core does, and what it doesn’t. It does; write SELECT, INSERT, UPDATE, DELETE -; use parameters - turn rows into objects - track changes create and change tables (migrations); It doesn't; design your tables for you - make slow queries fast - stop you writing a query inside a loop remove the need to understand SQL}}
+| It does | It doesn’t |
+| --- | --- |
+| write SELECT, INSERT, UPDATE, DELETE | design your tables for you |
+| use parameters | make slow queries fast |
+| turn rows into objects, and track changes | stop you writing a query inside a loop |
+| create and change tables (migrations) | remove the need to understand SQL |
 
 It’s worth being clear, from the start, about what EF Core does for you, and what it doesn’t. It writes the everyday SQL: select, insert, update, and delete. It always uses parameters for values that could change. It turns rows into objects and back. It keeps track of what you changed. And it creates and changes tables, through migrations. What it doesn’t do: it doesn’t design your tables. You still decide what’s required, what’s unique, which rules to check.
 
@@ -41,13 +56,24 @@ It doesn’t make a badly designed query fast. It won’t stop you from asking t
 
 ### The words EF Core uses
 
-{{picture 23-008-0 | The words EF Core uses. Word Meaning In TaskFlow; entity a class whose objects are stored as rows DbContext the session with the database; knows the TaskFlowDbContext entities DbSet<T> one table, as something you can query and Tasks add to provider the package for one database product ...EntityFrameworkCore.Sqlite migration InitialCreate, AddCreatedOn; design}}
+| Word | Meaning | In TaskFlow |
+| --- | --- | --- |
+| entity | a class whose objects are stored as rows | TaskItem |
+| DbContext | the session with the database; knows the entities | TaskFlowDbContext |
+| `DbSet<T>` | one table, as something you can query and add to | Tasks |
+| provider | the package for one database product | …EntityFrameworkCore.Sqlite |
+| migration | a recorded change to the database’s design | InitialCreate, AddCreatedOn |
 
 EF Core has its own vocabulary. Five words cover most of it. An entity is a class whose objects are stored as rows: task item. A DbContext is your app’s session with the database. It knows the entities, sends the SQL, and keeps track of changes. TaskFlow’s is called TaskFlow `DbContext`. A DbSet is one table, as a C# property you can query and add to. A provider is the package for one particular database: SQLite here. Change the provider, and most of the same code works with SQL Server or PostgreSQL, because the provider handles most of the dialect differences from the last chapter. And a migration is a recorded change to the database’s design, created from your code. You’ll make two.
 
 ### One library, many databases: providers
 
-{{picture 23-009-0 | One library, many databases: providers. Database Provider package in Program.cs; SQLite Microsoft.EntityFrameworkCore.Sqlite UseSqlite SQL Server Microsoft.EntityFrameworkCore.SqlServer PostgreSQL Npgsql.EntityFrameworkCore.PostgreSQL; (tests) Microsoft.EntityFrameworkCore.InMemory UselnMemoryDatabase}}
+| Database | Provider package | In Program.cs |
+| --- | --- | --- |
+| SQLite | `Microsoft.EntityFrameworkCore.Sqlite` | `UseSqlite` |
+| SQL Server | `Microsoft.EntityFrameworkCore.SqlServer` | `UseSqlServer` |
+| PostgreSQL | `Npgsql.EntityFrameworkCore.PostgreSQL` | `UseNpgsql` |
+| (tests) | `Microsoft.EntityFrameworkCore.InMemory` | `UseInMemoryDatabase` |
 
 A word more about providers, because you’ll meet these names in job adverts and documentation. This course uses only SQLite, but here are the common ones. SQLite: a file, no server. Perfect for learning, and for small apps like TaskFlow. `SqlServer`: Microsoft’s database server, very common in companies that use .NET. PostgreSQL: a popular open-source database server. Its provider is made by the Npgsql project, not by Microsoft. And an in-memory provider, sometimes used in tests, though it doesn’t behave exactly like a real database: no check constraints, for example. Moving from one to another means changing the package and the Use line, then regenerating the migrations, because each database’s SQL dialect is different. Much of your LINQ can stay the same. But before you switch, check the settings that belong to one database, the SQL that EF Core writes, and the rules for comparing text. In [Chapter 24](../ch24/2-unique-names-and-a-failed-migration.md), you’ll use `NOCASE`, a rule that only SQLite knows. So run your tests on the new database too.
 
@@ -55,13 +81,29 @@ A word more about providers, because you’ll meet these names in job adverts an
 
 ### Three packages, and one tool
 
-{{picture 23-010-0 | Three packages, and one tool. The commands, run in the TaskFlow folder (versions as added: 10.0.14); 2. `dotnet add package Microsoft.EntityFrameworkCore.Sqlite; info: PackageReference for package 'Microsoft.EntityFrameworkCore.Sqlite' version '10.0.14' added to file '../TaskFlow.csproj'. 3. `dotnet add package Microsoft.EntityFrameworkCore.Design; (needed by the dotnet ef tool at design time); $ dotnet add package Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore; (a health check that tries the database) … The picture shows more.}}
+```text
+$ dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+info : PackageReference for package 'Microsoft.EntityFrameworkCore.Sqlite' version '10.0.14' added to file '…/TaskFlow.csproj'.
+$ dotnet add package Microsoft.EntityFrameworkCore.Design
+(needed by the dotnet ef tool at design time)
+$ dotnet add package Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore
+(a health check that tries the database)
+$ dotnet tool install --global dotnet-ef
+Tool 'dotnet-ef' (version '10.0.14') was successfully installed.
+```
 
 First, the packages. In the TaskFlow folder: dotnet add package, `Microsoft.EntityFrameworkCore.Sqlite`. That’s EF Core itself, plus the SQLite provider. NuGet chose version 10.0.14, matching .NET 10. Then the Design package, which the migrations tool needs while you develop. And a small package that adds a health check for the database, which fulfils a promise from Chapter 21. And, once per computer, the dotnet ef tool. On some systems, you’ll need to open a new terminal afterwards, so it can be found. Check with dotnet ef, `--version`.
 
 ### Guided exercise 1: set up EF Core in your TaskFlow
 
-{{picture 23-011-0 | Guided exercise 1: set up EF Core in your TaskFlow. A picture. The text of the lesson describes it.}}
+| Step | Do this | You should see |
+| --- | --- | --- |
+| 1 | Open a terminal in your TaskFlow folder (where TaskFlow.csproj is) | `ls` shows TaskFlow.csproj |
+| 2 | `dotnet add package Microsoft.EntityFrameworkCore.Sqlite` | …version '10.0.14' added… |
+| 3 | `dotnet add package Microsoft.EntityFrameworkCore.Design` | a second PackageReference |
+| 4 | `dotnet tool install --global dotnet-ef` | successfully installed (or: already installed) |
+| 5 | `dotnet ef --version` | a version number, 10.0.x |
+| 6 | `dotnet build` | Build succeeded, 0 errors |
 
 Guided exercise one. Let’s do this together, in your own copy of TaskFlow.
 
@@ -103,8 +145,10 @@ Notice the lifetime changed too: add scoped, not add singleton. The repository u
 
 ### One request, one context
 
-{{picture 23-016-0 | One request, one context. A request arrives A scope is created TaskFlowDbContext GET /tasks for this request only created, given to the repository; The scope ends The response is sent Queries, SaveChanges context disposed, connection returned the page, or a redirect through the context's connection}}
+{{picture 23-016-0 | A diagram. A request arrives: GET /tasks. A scope is created, for this request only. TaskFlowDbContext is created and given to the repository. Queries and SaveChanges go through the context’s connection. The response is sent: the page, or a redirect. The scope ends: the context is disposed, and the connection returned.}}
 
 Let’s picture what scoped means, for a context, during one request. A request arrives, for example for the task list. ASP.NET Core creates a scope for it: a small container for the services that belong to this request only. When the controller needs the repository, and the repository needs the context, a new TaskFlow `DbContext` is created, inside this scope. Another visitor, at the same moment, gets a different one. The repository uses it to query and save.
 
 The response is sent. And when the request ends, the scope ends, and the context is disposed. Its database connection goes back to a pool, ready for the next request. You never write any of this. `AddDbContext`, and add scoped, are enough. But knowing it helps you understand the error messages, and why a singleton must never hold a context.
+
+{{ask ch23-words}}
