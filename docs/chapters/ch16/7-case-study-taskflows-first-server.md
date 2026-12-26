@@ -21,21 +21,32 @@ And lines 18 to 28: POST `/api/tasks`. The parameter input is a `NewTask` record
 
 ### The API, tested with curl
 
-{{picture 16-090-0 | The API, tested with curl. Real output - .NET SDK 10.0.114 - answered by TaskFlow; $ curl -i -X POST ../api/tasks -H "Content-Type: application/json" \; --data '{"title":"Order new cups","priority":"Low", HTTP/1.1 201 Created; Content-Type: application/json; charset=utf-8; Date: (the date and time); Server: Kestrel; Location: /api/tasks/5; Transfer-Encoding: chunked; {"id":5,"title":"Order new cups","priority": "Low", "due":"2026-11-20" ,"done": false} … The picture shows more.}}
+```text
+$ curl -i -X POST …/api/tasks -H "Content-Type: application/json" \
+    --data '{"title":"Order new cups","priority":"Low","due":"2026-11-20"}'
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: (the date and time)
+Server: Kestrel
+Location: /api/tasks/5
+Transfer-Encoding: chunked
+
+{"id":5,"title":"Order new cups","priority":"Low","due":"2026-11-20","done":false}
+$ curl -i -X POST …/api/tasks -H "Content-Type: application/json" --data '{"title":"   ","priority":"Low"}'
+HTTP/1.1 400 Bad Request
+…
+"A task needs a title."
+```
 
 First, I tested the API on its own, with curl. A POST, with a content type header saying the body is JSON, and the body: a new task. The real answer: 201 created. A location header with the new task’s address, `/api/tasks/5`. That address doesn’t work yet: this first server can only list all tasks. Try it, and you get 404. And the task itself, with id five, and done false. And a task whose title is only spaces: 400 `BadRequest`, a task needs a title. The server’s own check worked, even though no browser was involved. Testing an API directly like this, before writing any page, is a good habit.
 
-### QUICK CHECK
+[Write it here and check it](practice.md#first-server){ .btn }
 
-{{picture 16-091-0 | Question: Why does the server check the title, when the page's form already has required? A) It doesn't need to. B) Anyone can send any request, without the page (like curl did). C) Because JavaScript can't check text. D) Only to make the code longer.}}
+### Quick check
 
-A quick check. Why does the server check the title, when the page’s form already has required?
+{{ask ch16-title}}
 
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-{{picture 16-091-1 | Question: Why does the server check the title, when the page's form already has required? A) it doesn't need to. B) Anyone can send any request, without the page (like curl did). C) Because JavaScript can't check text. D) Only to make the code longer. Note: Browser checks are a convenience; the server is the only place you control.}}
-
-B. Anyone can send any request, without using your page at all, exactly as curl just did. The server is the only place you control.
+### The page’s script: tasks.js
 
 {{code 16/TaskFlow/wwwroot/tasks.js 2-16}}
 
@@ -45,11 +56,10 @@ The page’s script is now much simpler than Chapter 15’s, because the server 
 
 And the submit listener sends the new task with fetch and POST, like SendOrder in the last chapter, then loads and renders the list again. An empty due date is sent as null.
 
-</details>
 
 ### TaskFlow, with its data on the server
 
-{{picture 16-094-0 | TaskFlow, with its data on the server. Screenshot. localhost:5298/ Chromium served by TaskFlow; TaskFlow My tasks Projects Sign out My tasks New task Priority {Medium Due mm/dd/yyyy; 6 open tasks; Write report (High), due 2026-11-02; Call supplier (High), due 2026-11-05 Renew licence (Medium), due 2026-11-03 Plan team lunch (Low); Order new cups (Low), due 2026-11-20; Book the plumber (High); TaskFlow served by ASP.NET Core, Chapter 16}}
+{{picture 16-094-0 | Screenshot: TaskFlow at localhost:5298. A form to add a task, and six open tasks. The last two, “Order new cups” and “Book the plumber”, were added through the server.}}
 
 The real page, after the browser added book the plumber. There are 6 tasks: the four starting tasks, order new cups, which curl had added, and the new one. The page and curl both talked to the same server, so they see the same data. After a reload, the list still had 6 tasks, because they’re on the server now, not in one browser. Any browser, on any device, that opens this address sees the same list.
 
@@ -57,7 +67,13 @@ But this case study also shows the limits, honestly. The tasks are kept in a lis
 
 ### Stop the server, and the new tasks are gone
 
-{{picture 16-095-0 | Stop the server, and the new tasks are gone. Real output .NET SDK 10.0.114 - answered by TaskFlow, run twice; $ # first run: add a task, then count; HTTP/1.1 201 Created; tasks; $ # Ctrl+C, dotnet run again, then count; 4 tasks}}
+```text
+# first run: add a task, then count
+HTTP/1.1 201 Created
+5 tasks
+# Ctrl+C, dotnet run again, then count
+4 tasks
+```
 
 To prove that limit, rather than just claim it, I tested it. First run: add a task called remember me: 201 created. The list now has five tasks. Then I stopped the app with Control and C, started it again, and asked for the list: four tasks. Remember me is gone, because the list lived only in the app’s memory, and the memory was cleared when the app stopped. A database keeps data on disk, and survives restarts. That’s why Chapters 22 to 24 exist.
 
@@ -65,23 +81,39 @@ To prove that limit, rather than just claim it, I tested it. First run: add a ta
 
 ### Independent practice (in your practice materials)
 
-{{picture 16-096-0 | Independent practice (in your practice materials). A — Greetings and prices cake API; GET (with a default), and GET /api/cakes returns an array; GET GET /cents/{euros:decimal}, which refuses /api/cakes/{index:int} returns one cake, or negative prices. 404 with a helpful message.}}
+- **A, greetings and prices:** `GET /greet?name=…` (with a default), and `GET /cents/{euros:decimal}`, which refuses negative prices.
+- **B, a tiny cake API:** `GET /api/cakes` returns an array. `GET /api/cakes/{index:int}` returns one cake, or 404 with a helpful message.
 
 And two independent exercises. Solutions are in the PracticeApi project. Practice A: a greeting endpoint, that reads a name from the query string, and says hello, stranger, if there isn’t one. And a price converter, from euros to cents, with a decimal route constraint, that refuses negative prices with a 400. Practice B: a tiny cake API. One endpoint returns all the cakes as JSON. Another returns one cake by its position, or a 404 with a helpful message if the position doesn’t exist.
 
+[Write greetings and prices here](practice.md#greet-cents){ .btn } [Write the cake API here](practice.md#cake-api){ .btn }
+
 ### Hints, if you get stuck
 
-{{picture 16-097-0 | Hints, if you get stuck. a parameter like string? name is read from A: optional query values and is null when it's missing {euros:decimal} only matches numbers; A: a decimal route Results.BadRequest for negatives return the array itself; ASP.NET Core writes the; B: JSON arrays become JSON; B: Results.NotFound("message") can carry a message too}}
+- **A, optional query values:** a parameter like `string? name` is read from `?name=…`, and is null when it’s missing.
+- **A, a decimal route:** `{euros:decimal}` only matches numbers. Use `Results.BadRequest` for negatives.
+- **B, arrays become JSON:** return the array itself. ASP.NET Core writes the JSON.
+- **B, helpful 404s:** `Results.NotFound("message")` can carry a message too.
 
 A few hints. Try without them first. For practice A, a nullable string parameter, like `string?` name, is read from the query string, and is null when it’s missing. Use `string.IsNullOrWhiteSpace` to check it. A route with `euros:decimal` only matches numbers. Inside, return `Results.BadRequest` for a negative price. For practice B, return the array itself, and ASP.NET Core writes the JSON. And `Results.NotFound` can carry a message, to tell the caller what went wrong. Remember that positions in an array start at zero.
 
 ### The solutions, tested
 
-{{picture 16-098-0 | The solutions, tested. Real output .NET SDK 10.0.114 - answered by PracticeApi; $ GET /greet?name=Ana; HTTP/1.1 200 OK Ana! $ GET /greet; HTTP/1.1 200 OK Hello, stranger! $ GET /cents/2.5; HTTP/1.1 200; $ GET /cents/-1; HTTP/1.1 400 Bad Request "A price can't be negative."; $ GET /cents/abc; HTTP/1.1 404 Not Found}}
+| Request | Status | Body |
+| --- | --- | --- |
+| `GET /greet?name=Ana` | 200 OK | `Hello, Ana!` |
+| `GET /greet` | 200 OK | `Hello, stranger!` |
+| `GET /cents/2.5` | 200 OK | `{"euros":2.5,"cents":250}` |
+| `GET /cents/-1` | 400 Bad Request | `"A price can't be negative."` |
+| `GET /cents/abc` | 404 Not Found | (nothing) |
 
 Here are the solutions’ real answers. Greet with name Ana: hello Ana. Without a name: hello, stranger. Cents of 2.5: 200 with euros 2.5, and cents 250. Minus one: 400 a price can’t be negative. And abc: 404 because the decimal constraint didn’t match, so no endpoint was found.
 
-{{picture 16-099-0 | The solutions, tested. Real output .NET SDK 10.0.114 - answered by PracticeApi; $ GET /api/cakes; HTTP/1.1 200 OK ["Sponge","Lemon cake"]; $ GET /api/cakes/1; HTTP/1.1 200 OK "Lemon tart"; $ GET /api/cakes/7; HTTP/1.1 404 Not Found "There are only 3 cakes (0 to 2)."}}
+| Request | Status | Body |
+| --- | --- | --- |
+| `GET /api/cakes` | 200 OK | `["Sponge","Lemon tart","Carrot cake"]` |
+| `GET /api/cakes/1` | 200 OK | `"Lemon tart"` |
+| `GET /api/cakes/7` | 404 Not Found | `"There are only 3 cakes (0 to 2)."` |
 
 And the cakes: all three, cake number one, which is lemon tart, because positions start at zero, and cake number seven: 404 there are only three cakes, zero to two.
 
@@ -89,7 +121,15 @@ And the cakes: all three, cake number one, which is lemon tart, because position
 
 ### Common mistakes, and how to spot them
 
-{{picture 16-100-0 | Common mistakes, and how to spot them. Mistake; Changing code while the app runs Running two copies; Using the wrong port; A file outside wwwroot; UseDefaultFiles missing, or after UseStaticFiles; Expecting an env var to change the environment; Running a real site in Development; What happens; nothing changes in the browser address already in use; the browser can't connect; 404 for your CSS or image; gives 404 instead of index.html launchSettings.json wins; error details shown to everyone; Fix … The picture shows more.}}
+| Mistake | What happens | Fix |
+| --- | --- | --- |
+| Changing code while the app runs | nothing changes in the browser | Ctrl+C, then `dotnet run` again |
+| Running two copies | “address already in use” | stop the other terminal’s app |
+| Using the wrong port | the browser can’t connect | read “Now listening on” |
+| A file outside wwwroot | 404 for your CSS or image | put public files in wwwroot |
+| `UseDefaultFiles` missing, or after `UseStaticFiles` | `/` gives 404 instead of index.html | `UseDefaultFiles` first; the order matters |
+| Expecting an environment variable to change the environment | `launchSettings.json` wins | `--no-launch-profile`, or edit it |
+| Running a real site in Development | error details are shown to everyone | Production on real servers |
 
 Here are the common mistakes for this chapter. Changing the code while the app is running, and wondering why nothing changes. Stop it with Control and C, and run it again. Running two copies at once: the second says the address is already in use. Using the wrong port: always read the now listening on line, because every project has its own port. Putting public files outside wwwroot, and getting 404 for your stylesheet. Forgetting use default files, or putting it after use static files: /then gives 404 instead of `index.html`.
 
@@ -97,6 +137,10 @@ The pipeline runs in exactly the order of your code. Expecting an environment va
 
 ### When a page won’t load: a checklist
 
-{{picture 16-101-0 | When a page won’t load: a checklist. look for "Now listening on" in the terminal, with no error; Is the app running? Right address? same scheme, host and port as "Now listening on"; curl -i, or the Network panel: 404, 405, 400 and 500 each point; What different; Read the console fail: and warn: lines explain 500s and binding problems; Restarted? Ctrl+C and dotnet run after every code change}}
+1. **Is the app running?** Look for “Now listening on” in the terminal, with no error after it.
+2. **Is the address right?** Use the same scheme, host and port as “Now listening on”.
+3. **What is the status?** Use `curl -i` or the Network panel. 404, 405, 400 and 500 each point somewhere different.
+4. **Read the console.** Lines with `fail:` and `warn:` explain 500s and binding problems.
+5. **Did you restart?** Ctrl+C and `dotnet run` after every code change.
 
 And when a page won’t load, work through this checklist, in order. Is the app running? Look for now listening on, with no error after it. Is the address exactly right: the same scheme, host, and port? What’s the status code? 404 means no matching endpoint or file. 405, the wrong method. 400 a value that couldn’t be read. 500 an exception in your code. Read the console: fail and warn lines explain most problems. And did you restart after changing the code? This one catches everybody.

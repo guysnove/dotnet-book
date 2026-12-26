@@ -9,7 +9,7 @@ lesson: 3
 
 ### How View() finds its file
 
-{{picture 17-037-0 | How View() finds its file. HelloController.Greet() Views/Hello/Greet.cshtml; return View(greeting); looked for first; if not found; Views/Shared/Greet.cshtml; looked for next}}
+{{picture 17-037-0 | HelloController.Greet() says: return View(greeting). ASP.NET Core first looks for Views/Hello/Greet.cshtml. If that is not found, it looks for Views/Shared/Greet.cshtml.}}
 
 Now, views. When an action says return View, without giving a name, how does ASP.NET Core know which file to use? It uses the names of the controller and the action. For the Greet action, in the hello controller, it first looks for Views, `/Hello`, `/greet` `.cshtml`. The folder is named after the controller, without the word Controller, and the file is named after the action. If that file doesn’t exist, it looks in the Shared folder: `Views/Shared/Greet.cshtml`.
 
@@ -33,7 +33,7 @@ And lines 8 to 11: an ordinary C# for loop, with an at sign in front. It runs `M
 
 ### The same view, two different models
 
-{{picture 17-040-0 | The same view, two different models. Screenshot. MvcBasics; Home Privacy; Hello, Ana! Greeting number 1; 2026 - MvcBasics - Privacy; /Hello/Greet?name=Ana; Chromium answered by MvcBasics; MvcBasics Home Privacy; Hello, Ben! Greeting number 1 Greeting number 2; Greeting number 3; 2026 - MvcBasics - Privacy; /Hello/Greet/3?name=Ben}}
+{{picture 17-040-0 | Two screenshots of the same view. /Hello/Greet?name=Ana shows “Hello, Ana!” and one line, Greeting number 1. /Hello/Greet/3?name=Ben shows “Hello, Ben!” and three lines, Greeting number 1, 2 and 3.}}
 
 Here are two real results. On the left, `/Hello/Greet?name=Ana`. The name came from the query string, and there was no id, so the action used one. Hello, Ana, and one greeting. The page also has the MvcBasics menu bar and footer, which came from the layout, not from `Greet.cshtml`. On the right, `/Hello/Greet/3?name=Ben`. This time, the id, three, came from the route, so the loop ran three times.
 
@@ -59,13 +59,29 @@ Line 32 writes the visitor’s comment, with its script tag. Line 34 is an email
 
 ### Razor.cshtml in the browser
 
-{{picture 17-044-0 | Razor.cshtml in the browser. Screenshot. localhost:5267/Hello/Razor Chromium answered by MvcBasics; MvcBasics Home Privacy; A tour of Razor 2+3=5; There are 3 drinks. Good morning! Coffee Tea Hot chocolate; A visitor wrote: <script>alert('hi')</script> Great cake! Email us: hello@sunnycafe.example; Greet Ana}}
+{{picture 17-044-0 | Screenshot: the page A tour of Razor. It shows “2 + 3 = 5”, “There are 3 drinks.”, “Good morning!”, a list with Coffee, Tea and Hot chocolate, a visitor’s message with a script tag shown as plain text, an email address, and a link “Greet Ana”.}}
 
 Here’s the page in Chromium. Two plus `3=5`. There are three drinks. Good morning, because the hour was nine. The three drinks, in a list. And the email address, untouched. Now look at the visitor’s comment. The browser shows the script tag as text: less than, script, greater than, and so on. It did not run it. I checked: no alert box appeared. Let’s look at the HTML the server really sent, to see why.
 
 ### The HTML the browser received
 
-{{picture 17-045-0 | The HTML the browser received. Real output - .NET SDK 10.0.114 - the <main> part of curl /Hello/Razor; $ curl; <main role="main" class="pb-3">; <!-- An HTML comment: it IS sent to the browser. -->; <h1>A tour of Razor</h1>; <p>2 + 3 = 5</p>; <p>There are 3 drinks.</p>; <p>Good morning!</p>; <UL>; <Li>Tea</li>; <Li>Hot; <p>A visitor wrote: alert (&#x27; hi&#x27;)&1lt;/scripté&gt; Great cake!</p>; <p>Email us: hello@sunnycafe.example</p>; <p><a href="/Hello/Greet ?name=Ana">Greet Ana</a></p>; </main>}}
+```html
+<main b-g6hc99xztx role="main" class="pb-3">
+<!-- An HTML comment: it IS sent to the browser. -->
+<h1>A tour of Razor</h1>
+<p>2 + 3 = 5</p>
+<p>There are 3 drinks.</p>
+    <p>Good morning!</p>
+<ul>
+<li>Coffee</li>
+<li>Tea</li>
+<li>Hot chocolate</li>
+</ul>
+<p>A visitor wrote: &lt;script&gt;alert(&#x27;hi&#x27;)&lt;/script&gt; Great cake!</p>
+<p>Email us: hello@sunnycafe.example</p>
+<p><a href="/Hello/Greet?name=Ana">Greet Ana</a></p>
+</main>
+```
 
 This is the main part of the real response, from curl. All the C# has gone. The browser only ever receives plain HTML. Razor ran on the server, and its output is what you see here. The Razor comment has disappeared completely, but the HTML comment is there, for anyone to read. Two plus three became five. Only the good morning paragraph was sent. And the loop produced three list items. Now the visitor’s comment. Every less than sign became ampersand, l t, semicolon. Every greater than sign became ampersand, gt, semicolon.
 
@@ -75,23 +91,43 @@ And finally, the link. The tag helper turned `asp-controller` hello, `asp-action
 
 ### Razor in one table
 
-{{picture 17-046-0 | Razor in one table. @Model.Name write a value (HTML-encoded) @(2 + 3) write the result of a longer expression var x = 1; run C#, write nothing; @if @foreach C# decisions and loops around HTML @model Greeting this view's model type; note a comment that is never sent; a real sign}}
+| You write | It means |
+| --- | --- |
+| `@Model.Name` | write a value (HTML-encoded) |
+| `@(2 + 3)` | write the result of a longer expression |
+| `@{ var x = 1; }` | run C#, write nothing |
+| `@if (…) { … }`, `@foreach (…) { … }` | C# decisions and loops around HTML |
+| `@model Greeting` | this view’s model type |
+| `@* note *@` | a comment that is never sent |
+| `@@` | a real @ sign |
 
 Here’s Razor in one table. You’ll come back to it often while you practise. At, followed by a name: write that value into the HTML, encoded. At with brackets: write the result of a longer expression. At with curly brackets: a code block, which runs C# but writes nothing. `@if`, `@foreach`, and the other C# statements: decisions and loops, with HTML inside them. `@model`: the type of this view’s model. At star: a Razor comment, never sent. And two at signs: a real at sign, in the rare cases where Razor would misunderstand one.
 
 ### Where should the C# go?
 
-{{picture 17-047-0 | Where should the C# go? Controller Model or service View; deciding: which data, rules about the data, like only what's needed to which view, not found or IsOverdue, or how tasks display: loops, ifs, redirect. are sorted. formatting.}}
+| Place | What belongs there |
+| --- | --- |
+| Controller | deciding: which data, which view, not found or redirect |
+| Model or service | rules about the data, like IsOverdue, or how tasks are sorted |
+| View | only what’s needed to display: loops, ifs, formatting |
 
 Razor lets you write almost any C# inside a view. That’s powerful, and a little dangerous. So, where should each kind of code go? The controller decides: which data to get, which view to show, or whether to answer not found, or redirect. Rules about the data belong in the model, or in a service. In TaskFlow, the rule for overdue lives in the task item class, and the sort order lives in the repository.
 
 Then every page uses the same rule. If the overdue rule were written in three different views, sooner or later one would be different from the others. And the view should only contain what it needs to display things: loops, simple ifs, and formatting, like turning a date into Thu five Nov. A good test: if you could explain a line of a view as a business rule, like a task is late when, it probably belongs in the model. Keeping views simple makes them easy to redesign, and keeps the rules in one place, where Chapter 28’s tests can check them.
 
+{{ask ch17-razor}}
+
 ## Tag helpers {: data-t="2761" }
 
 ### Tag helpers: let ASP.NET Core write the addresses
 
-{{picture 17-048-0 | Tag helpers: let ASP.NET Core write the addresses. In the view; <a asp-controller="Home" asp-action="Index">; <a asp-controller="Tasks" asp-action="Index">; <a asp-action="Details" asp-route-id="2">; <a asp-action="Greet" asp-route-name="Ana">; <form asp-action="Create" method="post">; Inthe HTML sent; <a href="/">; <a href="/Tasks">; <a href="/Tasks/Details/2">; <a href="/Hello/Greet?name=Ana">; <form action="/Tasks/Create"> + a hidden token}}
+| In the view | In the HTML that is sent |
+| --- | --- |
+| `<a asp-controller="Home" asp-action="Index">` | `<a href="/">` |
+| `<a asp-controller="Tasks" asp-action="Index">` | `<a href="/Tasks">` |
+| `<a asp-action="Details" asp-route-id="2">` | `<a href="/Tasks/Details/2">` |
+| `<a asp-action="Greet" asp-route-name="Ana">` | `<a href="/Hello/Greet?name=Ana">` |
+| `<form asp-action="Create" method="post">` | `<form action="/Tasks/Create">` and a hidden token |
 
 Tag helpers are attributes, starting with asp dash, that ASP.NET Core turns into ordinary HTML on the server. They’re switched on by one line in a file called view imports, which we’ll look at shortly. Every example on the right is real output from this chapter’s apps. `asp-controller` Home, `asp-action` Index, became `href="/"`. The routing system knows that Home and Index are the defaults, so it writes the shortest address. Tasks and Index became `/Tasks`.
 
@@ -101,7 +137,7 @@ If you leave out `asp-controller`, the current controller is used. `asp-route-id
 
 ### A mistake on purpose: the missing view
 
-{{picture 17-049-0 | A mistake on purpose: the missing view. A screenshot of the page in the browser. The text of the lesson describes it.}}
+{{picture 17-049-0 | Screenshot: the developer exception page. “InvalidOperationException: The view ‘Missing’ was not found. The following locations were searched: /Views/Hello/Missing.cshtml, /Views/Shared/Missing.cshtml”.}}
 
 Now, the mistake I made on purpose. The Missing action returns View, but I never created a view file called Missing. Here’s what really happened when I opened `/Hello/Missing`. This is the developer exception page, from Chapter 16. It’s shown because the app runs in Development. The heading says: an unhandled exception occurred while processing the request. Then the most useful line: InvalidOperationException. The view Missing was not found. The following locations were searched: `/Views/Hello/Missing.cshtml`, and `/Views/Shared/Missing.cshtml`. These are exactly the two places from the diagram earlier.
 

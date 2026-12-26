@@ -336,3 +336,70 @@ ch4-git:
   - {question: "You changed a file. What do you type to save a snapshot?", options: ["`git add .` and then `git commit -m \"…\"`", "`git status` and then `git log`", "`git init`"], right: 0, why: "First choose what goes in, and then seal it with a message."}
   - {question: "You broke `Program.cs`, and you haven’t committed it. How do you go back?", options: ["`git log Program.cs`", "`git restore Program.cs`", "`rm Program.cs`"], right: 1, why: "The file goes back to how it was in the last commit. Your uncommitted changes to it are gone."}
   - {question: "What is the difference between Git and GitHub?", options: ["They are two names for the same thing", "GitHub is the newer version of Git", "Git is a program on your computer, and GitHub is a website that hosts Git projects"], right: 2, why: "You can use Git without GitHub, also offline."}
+ch16-http:
+  - {question: "`http://localhost:5270/menu.html?size=large#cakes`. Which part never reaches the server?", options: ["`/menu.html`", "`?size=large`", "`#cakes`"], right: 2, why: "The browser keeps the fragment, and uses it to scroll."}
+  - {question: "A page has one stylesheet and two pictures. How many requests does the browser send?", options: ["1", "2", "4"], right: 2, why: "One for the page, one for the stylesheet, and one for each picture."}
+  - {question: "What do you need to build an ASP.NET Core app?", options: ["Only the runtime", "The .NET SDK", "Only a browser"], right: 1, why: "The SDK has the tools and the runtime. A server that only runs the app needs just the runtime."}
+ch16-run:
+  - {question: "You changed Program.cs while the app runs. The browser still shows the old text. What do you do?", options: ["Press Ctrl+C, and then `dotnet run` again", "Restart the computer", "Delete Program.cs"], right: 0, why: "`dotnet run` builds once, at the start. (`dotnet watch` restarts for you.)"}
+  - {question: "Which address do you open in the browser?", options: ["Always `http://localhost:80`", "The one after “Now listening on”", "The address of the .csproj file"], right: 1, why: "Every project gets its own port."}
+ch16-abc:
+  - {question: "The app has `app.MapGet(\"/menu/{id:int}\", …)`. What does `GET /menu/abc` return?", options: ["200 with an empty body", "400 Bad Request", "404 Not Found: no endpoint matches", "500: the code crashes"], right: 2, why: "The `:int` constraint doesn’t match, so your code never runs."}
+  - {question: "An endpoint returns a `List<MenuItem>`. What does the browser receive?", options: ["The text `System.Collections.Generic.List`", "JSON, with status 200", "An HTML list"], right: 1, why: "ASP.NET Core turns objects, lists and arrays into JSON."}
+ch16-static:
+  - {question: "A request for `/hello.txt` was answered by UseStaticFiles. Did the endpoint for `/` run?", options: ["Yes, every endpoint runs for every request", "No, static files answered, so the pipeline stopped there", "Only if the file was missing", "Yes, but after the response was sent"], right: 1, why: "Middleware that answers a request doesn’t call next, so later steps never run."}
+ch16-settings:
+  - {question: "`appsettings.json` says that Cafe:Name is “Sunny Café”. The environment variable `Cafe__Name` is “Rainy Café”. Which one does the app use?", options: ["Sunny Café: files always win", "Rainy Café: environment variables come later, so they win", "Both, joined together", "Neither: it’s an error"], right: 1, why: "Later sources override earlier ones. That is how servers change settings without editing files."}
+  - {question: "Where should a real database password go?", options: ["In `appsettings.json`", "In a comment in Program.cs", "In user secrets, or an environment variable on the server"], right: 2, why: "Files in the project end up in Git, where others can read them."}
+ch16-title:
+  - {question: "The page’s form already has `required`. Why does the server check the title too?", options: ["It doesn’t need to", "Anyone can send any request without the page, like curl did", "JavaScript can’t check text", "Only to make the code longer"], right: 1, why: "Checks in the browser are a convenience. The server is the only place you control."}
+ch16-status:
+  - {question: "`GET /menu/2`", options: ["200", "400", "404", "405"], right: 0, why: "Item 2 is the tea."}
+  - {question: "`GET /menu/9`", options: ["200", "400", "404", "405"], right: 2, why: "The endpoint runs, finds nothing, and returns `Results.NotFound()`."}
+  - {question: "`GET /search`, without a search word", options: ["200", "400", "404", "405"], right: 1, why: "The request itself is not complete, so the endpoint returns `Results.BadRequest`."}
+  - {question: "`POST /menu`", options: ["200", "400", "404", "405"], right: 3, why: "The address exists, but only for GET."}
+ch17-mvc:
+  - {question: "Which part decides that a missing task gives a 404?", options: ["The model", "The view", "The controller"], right: 2, why: "The controller decides what to answer."}
+  - {question: "Where does the rule “overdue means: not done, and due before today” belong?", options: ["In the model, TaskItem", "In every view that shows a badge", "In the layout"], right: 0, why: "It is a rule about the data. In one place, it is right everywhere."}
+  - {question: "Which part contains the HTML of the list?", options: ["`TaskItem.cs`", "`Views/Tasks/Index.cshtml`", "`Program.cs`"], right: 1, why: "A view shows the data."}
+ch17-route:
+  - {question: "`/Tasks/Details/2` with the default route. What runs?", options: ["`DetailsController.Tasks(2)`", "`TasksController.Details(2)`", "`TasksController.Index()`"], right: 1, why: "First the controller, then the action, then the id."}
+  - {question: "And `/Tasks`?", options: ["`TasksController.Index()`", "`HomeController.Tasks()`", "Nothing: 404"], right: 0, why: "Without an action, the default is Index."}
+  - {question: "An action ends with `return RedirectToAction(\"Index\");`. What does the browser get?", options: ["The HTML of Index, with status 200", "Status 302 and an address, and then it asks for that address", "Status 404"], right: 1, why: "A redirect is an instruction: go there. The browser sends a second request."}
+ch17-razor:
+  - {question: "A visitor typed `<script>alert('hi')</script>` as a comment. The view has `@comment`. What happens?", options: ["The script runs in every browser", "It is shown as harmless text", "Razor deletes the comment"], right: 1, why: "Razor encodes values. The browser shows the characters, and doesn’t run them."}
+  - {question: "Which comment does a visitor never receive?", options: ["`<!-- note -->`", "`@* note *@`", "Both are sent"], right: 1, why: "An HTML comment is in the page source. A Razor comment stays on the server."}
+  - {question: "`return View();` in `HelloController.Greet`. Which file does ASP.NET Core look for first?", options: ["`Views/Hello/Greet.cshtml`", "`Views/Greet/Hello.cshtml`", "`Views/Shared/Greet.cshtml`"], right: 0, why: "Folder: the controller. File: the action. After that, it looks in Shared."}
+ch17-layout:
+  - {question: "You want a new link in the menu on every page. Which file do you change?", options: ["Every view", "`_Layout.cshtml`", "`Program.cs`"], right: 1, why: "The layout is the frame around every page."}
+  - {question: "After adding a task, a message must survive the redirect. Where do you put it?", options: ["In `ViewData`", "In `TempData`", "In a local variable"], right: 1, why: "ViewData lives for one request. A redirect starts a new one, and TempData is still there."}
+ch17-form:
+  - {question: "Why does the POST action redirect instead of returning the page?", options: ["Because a refresh would send the form again", "Because redirects are faster", "Because a view can’t show a list"], right: 0, why: "This is called Post-Redirect-Get. After the redirect, a refresh only repeats the GET."}
+  - {question: "Why is Done a form with POST, and not a link?", options: ["Links can’t have colours", "A GET must never change data: a robot or a browser could follow the link", "POST is shorter"], right: 1, why: "Programs that prepare pages in advance follow links by themselves."}
+  - {question: "The input is called `name=\"taskTitle\"`, and the action has the parameter `string? title`. What arrives?", options: ["The text that was typed", "null", "An error page"], right: 1, why: "The names must match. ASP.NET Core doesn’t guess."}
+ch17-life:
+  - {question: "TaskRepository keeps the tasks in a list. How must you register it?", options: ["`AddSingleton`: one for the whole app", "`AddScoped`: a new one for each request", "It doesn’t need to be registered"], right: 0, why: "With AddScoped, each request starts with a new list, so your changes vanish."}
+  - {question: "“Unable to resolve service for type TaskRepository”. What did you forget?", options: ["The view", "The line in Program.cs that registers the service", "The Tasks folder"], right: 1, why: "`builder.Services.AddSingleton<TaskRepository>();`"}
+ch18-match:
+  - {question: "`GET /tasks/0` with the pattern `tasks/{id:int:min(1)}`", options: ["200", "404"], right: 1, why: "0 is a whole number, but it is less than 1."}
+  - {question: "`GET /c/code/TEAS` with the pattern `c/code/{code:length(3)}`", options: ["200", "404"], right: 1, why: "TEAS has four letters."}
+  - {question: "`GET /c/default` with the pattern `c/default/{word=hello}`", options: ["200", "404"], right: 0, why: "The word is missing, so it becomes hello."}
+  - {question: "`GET /c/docs/guide/routing/intro` with the pattern `c/docs/{*path}`", options: ["200", "404"], right: 0, why: "The star catches everything that is left, also the slashes."}
+  - {question: "`GET /Tasks`, when the route says `tasks`", options: ["200", "404"], right: 0, why: "Routing ignores capital letters."}
+ch18-lab:
+  - {question: "`GET /blog/2026/11/opening-day`", options: ["200", "404", "500"], right: 0, why: "The year and the month are numbers, and 11 is a month."}
+  - {question: "`GET /blog/2026/13/opening-day`", options: ["200", "404", "500"], right: 1, why: "The month must be from 1 to 12."}
+  - {question: "`GET /c/int/4.5`", options: ["200", "404", "500"], right: 1, why: "4.5 is not a whole number."}
+  - {question: "`GET /c/alpha/Ana3`", options: ["200", "404", "500"], right: 1, why: "`alpha` allows only letters."}
+  - {question: "`GET /items/special`, with the patterns `items/special` and `items/{name}`", options: ["200, the special offer", "200, item: special", "500, because two patterns match"], right: 0, why: "A fixed word beats a parameter."}
+  - {question: "`GET /lab/same`, where two actions have the same route and method", options: ["200, from the first one", "404", "500, AmbiguousMatchException"], right: 2, why: "Routing can’t choose, so it reports an error."}
+ch18-where:
+  - {question: "Which task? (`3`)", options: ["In the route: `/tasks/3`", "In the query string: `/tasks?id=3`"], right: 0, why: "It identifies the page. Without it, there is no page."}
+  - {question: "Sort the list by title", options: ["In the route: `/tasks/title`", "In the query string: `/tasks?sort=title`"], right: 1, why: "It’s optional, and it only changes how the same list is shown."}
+  - {question: "A search word", options: ["In the route: `/tasks/report`", "In the query string: `/tasks/search?q=report`"], right: 1, why: "A form with `method=\"get\"` makes exactly such an address."}
+ch18-moved:
+  - {question: "`/Tasks/Details/1` has become `/tasks/1`, for good. What should the old address answer?", options: ["404", "302", "301"], right: 2, why: "301 means: moved permanently. Browsers and search engines update their copy."}
+  - {question: "After adding a task, the browser must go to the list. Which one now?", options: ["302", "301", "200"], right: 0, why: "This is “go here for now”. With a 301, the browser could remember it and skip the form address."}
+ch18-errors:
+  - {question: "What should visitors see when your code crashes in Production?", options: ["The exception and the line of code", "A friendly page, perhaps with a request ID", "A blank page"], right: 1, why: "The details go in the log. They would help an attacker, and not a visitor."}
+  - {question: "`NotFound()` sends an empty page. What shows the friendly one?", options: ["`UseStatusCodePagesWithReExecute(\"/status/{0}\")`", "`UseStaticFiles()`", "`UseRouting()`"], right: 0, why: "It sees an error status without a body, and runs `/status/404` to fill it."}

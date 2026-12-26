@@ -3445,3 +3445,1033 @@ tag-count:
     - {label: the three tags, ordered: true, hint: "Every tag needs a row, also the one with 0."}
     - {label: after Write report is done, setup: "UPDATE Tasks SET Done = 1 WHERE Id = 1;", ordered: true, hint: "Only the tasks with `Done = 0` count."}
     - {label: with a tag that no task has, setup: "INSERT INTO Tags (Name) VALUES ('later');", ordered: true, hint: "`COUNT(*)` gives 1 for an empty group. `COUNT(Tasks.Id)` gives 0."}
+cafe-menu-api:
+  chapter: 16
+  title: Sunny Café’s menu API
+  task: "Add the missing endpoints. `/menu/{id:int}` gives one item, or 404. `/menu/vegetarian` gives the vegetarian items. `/menu/under/{price:decimal}` gives only the **names** of the items that cost less. `/search?q=…` gives the items whose name contains the word, in any case, and 400 without a word."
+  server: true
+  start:
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+
+      var menu = new List<MenuItem>
+      {
+          new(1, "Coffee", 2.20m, true),
+          new(2, "Tea", 1.80m, true),
+          new(3, "Bacon roll", 4.50m, false),
+          new(4, "Lemon tart", 3.50m, true),
+      };
+
+      app.MapGet("/menu", () => menu);
+
+      // Your four endpoints go here.
+
+
+      app.Run();
+
+      // These requests go to your app, like with curl. Add your own.
+      Server.Get("/menu");
+      Server.Get("/menu/2");
+    MenuItem.cs: |
+      record MenuItem(int Id, string Name, decimal Price, bool Vegetarian);
+    AspNetCore.cs: "@@AspNetCore.cs"
+  hints:
+    - "One item: `app.MapGet(\"/menu/{id:int}\", (int id) => { var item = menu.Find(m => m.Id == id); … });`. Return `Results.NotFound()` when item is null, and `Results.Ok(item)` otherwise."
+    - "`menu.Where(m => m.Price < price).Select(m => m.Name)` gives the names."
+    - "The parameter of the search is `string? q`. It comes from the query string by itself."
+    - "`m.Name.Contains(q, StringComparison.OrdinalIgnoreCase)` ignores capital letters."
+  model:
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+
+      var menu = new List<MenuItem>
+      {
+          new(1, "Coffee", 2.20m, true),
+          new(2, "Tea", 1.80m, true),
+          new(3, "Bacon roll", 4.50m, false),
+          new(4, "Lemon tart", 3.50m, true),
+      };
+
+      app.MapGet("/menu", () => menu);
+
+      app.MapGet("/menu/{id:int}", (int id) =>
+      {
+          var item = menu.Find(m => m.Id == id);
+          return item is null ? Results.NotFound() : Results.Ok(item);
+      });
+
+      app.MapGet("/menu/vegetarian", () => menu.Where(m => m.Vegetarian));
+
+      app.MapGet("/menu/under/{price:decimal}", (decimal price) =>
+          menu.Where(m => m.Price < price).Select(m => m.Name));
+
+      app.MapGet("/search", (string? q) =>
+          string.IsNullOrWhiteSpace(q)
+              ? Results.BadRequest("Please give a search word, like /search?q=tea")
+              : Results.Ok(menu.Where(m => m.Name.Contains(q, StringComparison.OrdinalIgnoreCase))));
+
+      app.Run();
+
+      Server.Get("/menu/2");
+      Server.Get("/search?q=TEA");
+  tests:
+    - {label: GET /menu/2, add: "Server.Get(\"/menu/2\");", rx: "200 OK, \\{.*\"name\":\"Tea\"", say: "200, with the tea", hint: "Find the item with that id, and return `Results.Ok(item)`."}
+    - {label: GET /menu/9, add: "Server.Get(\"/menu/9\");", rx: "404 Not Found", say: "404", hint: "`Find` gives null when there is no such item. Then return `Results.NotFound()`."}
+    - {label: GET /menu/abc, add: "Server.Get(\"/menu/abc\"); Server.Get(\"/menu/1\");", rx: "abc -> 404 Not Found[^]*200 OK", say: "404, while /menu/1 still works", hint: "The constraint `:int` in the pattern lets only whole numbers through."}
+    - {label: GET /menu/vegetarian, add: "Server.Get(\"/menu/vegetarian\");", rx: "200 OK, \\[.*Coffee.*Tea.*Lemon tart", not: [Bacon], say: "three items, without the bacon roll", hint: "Use `Where(m => m.Vegetarian)`."}
+    - {label: GET /menu/under/3, add: "Server.Get(\"/menu/under/3\");", rx: "200 OK, \\[\"Coffee\",\"Tea\"\\]", say: "[\"Coffee\",\"Tea\"]", hint: "Only the names: add `.Select(m => m.Name)`."}
+    - {label: "GET /search?q=TEA", add: "Server.Get(\"/search?q=TEA\");", rx: "200 OK, \\[\\{[^{]*\"Tea\"[^{]*\\}\\]", say: "200, with one item", hint: "TEA and Tea must match. Use `StringComparison.OrdinalIgnoreCase`."}
+    - {label: GET /search, add: "Server.Get(\"/search\");", rx: "400 Bad Request", say: "400", hint: "Check `string.IsNullOrWhiteSpace(q)` first, and return `Results.BadRequest(…)`."}
+open-now-api:
+  chapter: 16
+  title: Is the café open?
+  task: "Write the method behind `/api/open-now`. From Monday to Friday the café is open from 8:00 to 18:00, and on Saturday from 9:00 to 17:00. It’s closed on Sunday. At closing time itself, it’s closed."
+  server: true
+  start:
+    OpeningHours.cs: |
+      static class OpeningHours
+      {
+          public static bool IsOpen(DateTime moment)
+          {
+              TimeOnly time = TimeOnly.FromDateTime(moment);
+
+              return false; // Change this.
+          }
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+
+      app.MapGet("/api/open-now", (DateTime? at) =>
+      {
+          DateTime moment = at ?? DateTime.Now;
+          bool open = OpeningHours.IsOpen(moment);
+          return new { open, message = open ? "We're open now. Come in!" : "We're closed right now." };
+      });
+
+      app.Run();
+
+      Server.Get("/api/open-now?at=2026-11-05T09:30"); // a Thursday
+      Server.Get("/api/open-now?at=2026-11-08T12:00"); // a Sunday
+      Server.Get("/api/open-now?at=tomorrow");
+    AspNetCore.cs: "@@AspNetCore.cs"
+  hints:
+    - "`moment.DayOfWeek` is `DayOfWeek.Sunday`, `DayOfWeek.Saturday` and so on."
+    - "`time >= new TimeOnly(8, 0) && time < new TimeOnly(18, 0)`"
+  model:
+    OpeningHours.cs: |
+      static class OpeningHours
+      {
+          public static bool IsOpen(DateTime moment)
+          {
+              TimeOnly time = TimeOnly.FromDateTime(moment);
+
+              return moment.DayOfWeek switch
+              {
+                  DayOfWeek.Sunday => false,
+                  DayOfWeek.Saturday => time >= new TimeOnly(9, 0) && time < new TimeOnly(17, 0),
+                  _ => time >= new TimeOnly(8, 0) && time < new TimeOnly(18, 0),
+              };
+          }
+      }
+  tests:
+    - {label: "Thursday, 07:59 and 08:00", add: "Server.Get(\"/api/open-now?at=2026-11-05T07:59\"); Server.Get(\"/api/open-now?at=2026-11-05T08:00\");", rx: "false[^]*true", say: "closed, then open", hint: "8:00 itself is open, so use `>=`."}
+    - {label: "Thursday, 17:59 and 18:00", add: "Server.Get(\"/api/open-now?at=2026-11-05T17:59\"); Server.Get(\"/api/open-now?at=2026-11-05T18:00\");", rx: "true[^]*false", say: "open, then closed", hint: "18:00 itself is closed, so use `<`."}
+    - {label: "Saturday, 08:30 and 09:00", add: "Server.Get(\"/api/open-now?at=2026-11-07T08:30\"); Server.Get(\"/api/open-now?at=2026-11-07T09:00\");", rx: "false[^]*true", say: "closed, then open", hint: "On Saturday, the café opens at 9:00."}
+    - {label: "Saturday, 17:00", add: "Server.Get(\"/api/open-now?at=2026-11-07T16:59\"); Server.Get(\"/api/open-now?at=2026-11-07T17:00\");", rx: "true[^]*false", say: "open at 16:59, and closed at 17:00", hint: "On Saturday, it closes at 17:00."}
+    - {label: "Sunday, 12:00", add: "Server.Get(\"/api/open-now?at=2026-11-08T12:00\"); Server.Get(\"/api/open-now?at=2026-11-09T12:00\");", rx: "false[^]*true", say: "closed, and open on Monday", hint: "Deal with Sunday first."}
+first-server:
+  chapter: 16
+  title: TaskFlow’s first server
+  task: "Finish the API. `POST /api/tasks` reads a `NewTask` from JSON. A blank title gives 400. Otherwise, it adds the task and answers 201 with the address of the new task. And `GET /api/tasks/{id:int}` gives one task, or 404, so that this address really works."
+  server: true
+  start:
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+
+      var tasks = new List<TaskItem>
+      {
+          new(1, "Write report", "High", new DateOnly(2026, 11, 2), false),
+          new(2, "Call supplier", "High", new DateOnly(2026, 11, 5), false),
+      };
+
+      app.MapGet("/api/tasks", () => tasks);
+
+      app.MapPost("/api/tasks", (NewTask input) =>
+      {
+          // A blank title? Then answer 400.
+          // Otherwise: choose the next id, add a TaskItem, and answer 201.
+          return Results.Ok();
+      });
+
+      // And one more endpoint, for a single task.
+
+
+      app.Run();
+
+      Server.Post("/api/tasks", "{\"title\":\"Order new cups\",\"priority\":\"Low\",\"due\":\"2026-11-20\"}");
+      Server.Get("/api/tasks");
+    TaskItem.cs: |
+      record TaskItem(int Id, string Title, string Priority, DateOnly? Due, bool Done);
+      record NewTask(string Title, string Priority, DateOnly? Due);
+    AspNetCore.cs: "@@AspNetCore.cs"
+  hints:
+    - "`if (string.IsNullOrWhiteSpace(input.Title)) { return Results.BadRequest(\"A task needs a title.\"); }`"
+    - "The next id is `tasks.Max(t => t.Id) + 1`."
+    - "`return Results.Created($\"/api/tasks/{id}\", task);` sends 201, the address in the Location header, and the task."
+  model:
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+
+      var tasks = new List<TaskItem>
+      {
+          new(1, "Write report", "High", new DateOnly(2026, 11, 2), false),
+          new(2, "Call supplier", "High", new DateOnly(2026, 11, 5), false),
+      };
+
+      app.MapGet("/api/tasks", () => tasks);
+
+      app.MapPost("/api/tasks", (NewTask input) =>
+      {
+          if (string.IsNullOrWhiteSpace(input.Title))
+          {
+              return Results.BadRequest("A task needs a title.");
+          }
+          int id = tasks.Max(t => t.Id) + 1;
+          var task = new TaskItem(id, input.Title.Trim(), input.Priority, input.Due, false);
+          tasks.Add(task);
+          return Results.Created($"/api/tasks/{id}", task);
+      });
+
+      app.MapGet("/api/tasks/{id:int}", (int id) =>
+      {
+          var task = tasks.Find(t => t.Id == id);
+          return task is null ? Results.NotFound() : Results.Ok(task);
+      });
+
+      app.Run();
+  tests:
+    - {label: POST a new task, add: "Server.Post(\"/api/tasks\", \"{\\\"title\\\":\\\"Order new cups\\\",\\\"priority\\\":\\\"Low\\\",\\\"due\\\":\\\"2026-11-20\\\"}\"); Server.Post(\"/api/tasks\", \"{\\\"title\\\":\\\"Water the plants\\\",\\\"priority\\\":\\\"Low\\\"}\");", rx: "201 Created, Location: /api/tasks/(\\d+), .*Order new cups[^]*201 Created, Location: /api/tasks/(?!\\1)\\d+", say: "201 with a Location, and a new id for each task", hint: "Return `Results.Created($\"/api/tasks/{id}\", task)`, and work out the id from the list."}
+    - {label: the list after that, add: "Server.Post(\"/api/tasks\", \"{\\\"title\\\":\\\"Water the plants\\\",\\\"priority\\\":\\\"Low\\\"}\"); Server.Get(\"/api/tasks\");", rx: "GET /api/tasks -> 200 OK, .*Water the plants", say: has the new task, hint: "Don’t forget `tasks.Add(task);`."}
+    - {label: a title of three spaces, add: "Server.Post(\"/api/tasks\", \"{\\\"title\\\":\\\"   \\\",\\\"priority\\\":\\\"Low\\\"}\"); Server.Get(\"/api/tasks\");", rx: "400 Bad Request[^]*supplier\"[^{]*\\]\\s*$", say: "400, and nothing is added", hint: "`IsNullOrWhiteSpace` also catches spaces. Check it before you add anything."}
+    - {label: GET /api/tasks/2, add: "Server.Get(\"/api/tasks/2\");", rx: "200 OK, \\{.*Call supplier", say: "200, with one task", hint: "Add `app.MapGet(\"/api/tasks/{id:int}\", (int id) => …)`."}
+    - {label: GET /api/tasks/99, add: "Server.Get(\"/api/tasks/99\"); Server.Get(\"/api/tasks/1\");", rx: "404 Not Found[^]*200 OK", say: "404, while /api/tasks/1 works", hint: "Return `Results.NotFound()` when there is no such task."}
+greet-cents:
+  chapter: 16
+  title: Greetings and prices
+  task: "`GET /greet?name=…` answers “Hello, Ana!”, and “Hello, stranger!” without a name. `GET /cents/{euros:decimal}` gives an object with `euros` and `cents`, and 400 for a negative price."
+  server: true
+  start:
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+
+
+
+      app.Run();
+
+      Server.Get("/greet?name=Ana");
+      Server.Get("/greet");
+      Server.Get("/cents/2.5");
+      Server.Get("/cents/-1");
+    AspNetCore.cs: "@@AspNetCore.cs"
+  hints:
+    - "The parameter is `string? name`, with a question mark, because it may be missing."
+    - "`new { euros, cents = (int)Math.Round(euros * 100) }` becomes `{\"euros\":2.5,\"cents\":250}`."
+    - "Use `Results.Ok(…)` and `Results.BadRequest(…)` in the same endpoint."
+  model:
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+
+      app.MapGet("/greet", (string? name) =>
+          string.IsNullOrWhiteSpace(name) ? "Hello, stranger!" : $"Hello, {name.Trim()}!");
+
+      app.MapGet("/cents/{euros:decimal}", (decimal euros) =>
+          euros < 0
+              ? Results.BadRequest("A price can't be negative.")
+              : Results.Ok(new { euros, cents = (int)Math.Round(euros * 100) }));
+
+      app.Run();
+
+      Server.Get("/greet?name=Ana");
+      Server.Get("/cents/2.5");
+  tests:
+    - {label: "GET /greet?name=Ana", add: "Server.Get(\"/greet?name=Ana\");", rx: "200 OK, \"?Hello, Ana!", say: "Hello, Ana!", hint: "Put the name in the text with `$\"Hello, {name}!\"`."}
+    - {label: "GET /greet", add: "Server.Get(\"/greet\");", rx: "200 OK, \"?Hello, stranger!", say: "Hello, stranger!", hint: "Without the question mark in `string? name`, the server answers 400."}
+    - {label: "GET /cents/2.5", add: "Server.Get(\"/cents/2.5\");", rx: "200 OK, \\{\"euros\":2\\.5,\"cents\":250\\}", say: "{\"euros\":2.5,\"cents\":250}", hint: "The names must be `euros` and `cents`, and cents is a whole number."}
+    - {label: "GET /cents/-1 and /cents/0", add: "Server.Get(\"/cents/-1\"); Server.Get(\"/cents/0\");", rx: "-1 -> 400 Bad Request[^]*/0 -> 200 OK", say: "400, then 200", hint: "Zero is allowed. Only less than zero is wrong."}
+    - {label: "GET /cents/abc", add: "Server.Get(\"/cents/abc\"); Server.Get(\"/cents/1\");", rx: "abc -> 404 Not Found[^]*200 OK", say: "404, while /cents/1 works", hint: "Use the constraint `:decimal` in the pattern."}
+cake-api:
+  chapter: 16
+  title: A tiny cake API
+  task: "`GET /api/cakes` gives the whole array. `GET /api/cakes/{index:int}` gives one cake, or 404 with a message that says how many cakes there are."
+  server: true
+  start:
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+
+      var cakes = new[] { "Sponge", "Lemon tart", "Carrot cake" };
+
+
+
+      app.Run();
+
+      Server.Get("/api/cakes");
+      Server.Get("/api/cakes/1");
+      Server.Get("/api/cakes/7");
+    AspNetCore.cs: "@@AspNetCore.cs"
+  hints:
+    - "Return the array itself. ASP.NET Core writes the JSON."
+    - "A good index is at least 0, and smaller than `cakes.Length`."
+    - "`Results.NotFound($\"There are only {cakes.Length} cakes.\")` sends a message with the 404."
+  model:
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      var app = builder.Build();
+
+      var cakes = new[] { "Sponge", "Lemon tart", "Carrot cake" };
+
+      app.MapGet("/api/cakes", () => cakes);
+
+      app.MapGet("/api/cakes/{index:int}", (int index) =>
+          index >= 0 && index < cakes.Length
+              ? Results.Ok(cakes[index])
+              : Results.NotFound($"There are only {cakes.Length} cakes (0 to {cakes.Length - 1})."));
+
+      app.Run();
+
+      Server.Get("/api/cakes/1");
+      Server.Get("/api/cakes/7");
+  tests:
+    - {label: GET /api/cakes, add: "Server.Get(\"/api/cakes\");", rx: "200 OK, \\[\"Sponge\",\"Lemon tart\",\"Carrot cake\"\\]", say: the array as JSON, hint: "`app.MapGet(\"/api/cakes\", () => cakes);`"}
+    - {label: GET /api/cakes/0 and /2, add: "Server.Get(\"/api/cakes/0\"); Server.Get(\"/api/cakes/2\");", rx: "200 OK, \"Sponge\"[^]*200 OK, \"Carrot cake\"", say: "Sponge, then Carrot cake", hint: "Both ends of the array are allowed."}
+    - {label: GET /api/cakes/3, add: "Server.Get(\"/api/cakes/3\");", rx: "404 Not Found, .*3", say: "404, with a message that has the number 3", hint: "The last index is 2. Check `index < cakes.Length`."}
+    - {label: GET /api/cakes/-1, add: "Server.Get(\"/api/cakes/-1\"); Server.Get(\"/api/cakes/1\");", rx: "404 Not Found[^]*200 OK", say: "404, while /api/cakes/1 works", hint: "-1 is a whole number, so it passes the constraint. Check it yourself."}
+overdue-item:
+  chapter: 17
+  title: "The model: when is a task overdue?"
+  task: "Finish `IsOverdue`. A task is overdue when it isn’t done, it has a due date, and that date is before today."
+  start:
+    TaskItem.cs: |
+      public class TaskItem
+      {
+          public int Id { get; set; }
+          public string Title { get; set; } = "";
+          public string Priority { get; set; } = "Medium";
+          public DateOnly? Due { get; set; }   // null means "no due date"
+          public bool Done { get; set; }
+
+          public bool IsOverdue(DateOnly today)
+          {
+              return false; // Change this.
+          }
+      }
+    Program.cs: |
+      var today = new DateOnly(2026, 11, 7);
+      var task = new TaskItem { Title = "Write report", Due = new DateOnly(2026, 11, 5) };
+      Console.WriteLine(task.IsOverdue(today));
+  hints: ["Three things must be true at the same time, so join them with `&&`.", "`Due is not null` and `Due < today`"]
+  model:
+    TaskItem.cs: |
+      public class TaskItem
+      {
+          public int Id { get; set; }
+          public string Title { get; set; } = "";
+          public string Priority { get; set; } = "Medium";
+          public DateOnly? Due { get; set; }   // null means "no due date"
+          public bool Done { get; set; }
+
+          public bool IsOverdue(DateOnly today)
+          {
+              return !Done && Due is not null && Due < today;
+          }
+      }
+  tests:
+    - {label: due two days ago, main: "var t = new TaskItem { Due = new DateOnly(2026, 11, 5) };\n§\nConsole.WriteLine(t.IsOverdue(new DateOnly(2026, 11, 7)));", has: ["True"], say: "True", hint: "The date is before today, and the task isn’t done."}
+    - {label: due today, main: "var t = new TaskItem { Due = new DateOnly(2026, 11, 7) };\n§\nConsole.WriteLine(t.IsOverdue(new DateOnly(2026, 11, 7)) ? \"True\" : \"False, and yesterday: \" + new TaskItem { Due = new DateOnly(2026, 11, 6) }.IsOverdue(new DateOnly(2026, 11, 7)));", rx: "^False.*True", say: "False, but yesterday gives True", hint: "There is still time today. So use `<`, and not `<=`."}
+    - {label: "late, but done", main: "var t = new TaskItem { Due = new DateOnly(2026, 11, 5), Done = true };\n§\nConsole.WriteLine(t.IsOverdue(new DateOnly(2026, 11, 7)) ? \"True\" : \"False, and not done: \" + new TaskItem { Due = new DateOnly(2026, 11, 5) }.IsOverdue(new DateOnly(2026, 11, 7)));", rx: "^False.*True", say: "False, but not done gives True", hint: "A finished task is never overdue: `!Done`."}
+    - {label: without a due date, main: "var t = new TaskItem();\n§\nConsole.WriteLine(t.IsOverdue(new DateOnly(2026, 11, 7)) ? \"True\" : \"False, and with a date: \" + new TaskItem { Due = new DateOnly(2026, 11, 5) }.IsOverdue(new DateOnly(2026, 11, 7)));", rx: "^False.*True", say: "False, but a late date gives True", hint: "Without a date, nothing can be late."}
+task-store:
+  chapter: 17
+  title: "The repository: keeping the tasks"
+  task: "Finish the four methods. `GetAll` puts unfinished tasks first, and then sorts by due date, with tasks without a date last. `Find` gives a task or null. `Add` gives the new task the next free id. `MarkDone` gives false when there is no such task."
+  start:
+    TaskRepository.cs: |
+      public class TaskRepository
+      {
+          private readonly List<TaskItem> _tasks = new();
+
+          public List<TaskItem> GetAll()
+          {
+              return _tasks;
+          }
+
+          public TaskItem? Find(int id)
+          {
+              return null;
+          }
+
+          public TaskItem Add(string title, string priority, DateOnly? due)
+          {
+              var task = new TaskItem { Id = 1, Title = title, Priority = priority, Due = due };
+
+              return task;
+          }
+
+          public bool MarkDone(int id)
+          {
+              return false;
+          }
+      }
+    TaskItem.cs: |
+      public class TaskItem
+      {
+          public int Id { get; set; }
+          public string Title { get; set; } = "";
+          public string Priority { get; set; } = "Medium";
+          public DateOnly? Due { get; set; }
+          public bool Done { get; set; }
+      }
+    Program.cs: |
+      var repository = new TaskRepository();
+      repository.Add("Plan team lunch", "Low", null);
+      repository.Add("Write report", "High", new DateOnly(2026, 11, 5));
+      repository.MarkDone(1);
+
+      foreach (var task in repository.GetAll())
+      {
+          Console.WriteLine($"{task.Id} {task.Title} {task.Due} {(task.Done ? "done" : "")}");
+      }
+  hints:
+    - "The next id is 1 for an empty list, and `_tasks.Max(t => t.Id) + 1` otherwise."
+    - "`OrderBy(t => t.Done)` puts false before true. Then add `.ThenBy(t => t.Due ?? DateOnly.MaxValue)`."
+    - "`_tasks.FirstOrDefault(t => t.Id == id)` gives null when nothing fits."
+  model:
+    TaskRepository.cs: |
+      public class TaskRepository
+      {
+          private readonly List<TaskItem> _tasks = new();
+
+          public List<TaskItem> GetAll()
+          {
+              return _tasks.OrderBy(t => t.Done)
+                           .ThenBy(t => t.Due ?? DateOnly.MaxValue)
+                           .ToList();
+          }
+
+          public TaskItem? Find(int id)
+          {
+              return _tasks.FirstOrDefault(t => t.Id == id);
+          }
+
+          public TaskItem Add(string title, string priority, DateOnly? due)
+          {
+              int id = _tasks.Count == 0 ? 1 : _tasks.Max(t => t.Id) + 1;
+              var task = new TaskItem { Id = id, Title = title, Priority = priority, Due = due };
+              _tasks.Add(task);
+              return task;
+          }
+
+          public bool MarkDone(int id)
+          {
+              var task = Find(id);
+              if (task is null)
+              {
+                  return false;
+              }
+              task.Done = true;
+              return true;
+          }
+      }
+  tests:
+    - {label: add two tasks, main: "var r = new TaskRepository();\n§\nvar a = r.Add(\"A\", \"Low\", null); var b = r.Add(\"B\", \"Low\", null);\nConsole.WriteLine($\"ids {a.Id} and {b.Id}, {r.GetAll().Count} tasks\");", rx: "ids 1 and 2, 2 tasks", say: "ids 1 and 2, 2 tasks", hint: "Add the task to `_tasks`, and work out the id before that."}
+    - {label: find task 2 and task 9, main: "var r = new TaskRepository(); r.Add(\"A\", \"Low\", null); r.Add(\"B\", \"Low\", null);\n§\nConsole.WriteLine($\"{r.Find(2)?.Title ?? \"null\"} and {r.Find(9)?.Title ?? \"null\"}\");", rx: "^B and null", say: B and null, hint: "Look for the task with that id."}
+    - {label: mark task 1 and task 9, main: "var r = new TaskRepository(); r.Add(\"A\", \"Low\", null);\n§\nConsole.WriteLine($\"{r.MarkDone(1)} and {r.MarkDone(9)}, done: {r.GetAll().Count(t => t.Done)}\");", rx: "^True and False, done: 1", say: "True and False, done: 1", hint: "Set `task.Done = true` only when the task exists."}
+    - {label: the order by date, main: "var r = new TaskRepository(); r.Add(\"NoDate\", \"Low\", null); r.Add(\"Late\", \"Low\", new DateOnly(2026, 11, 12)); r.Add(\"Early\", \"Low\", new DateOnly(2026, 11, 5));\n§\nConsole.WriteLine(string.Join(\" \", r.GetAll().Select(t => t.Title)));", rx: "^Early Late NoDate", say: Early Late NoDate, hint: "A task without a date must act as if its date were very far away: `t.Due ?? DateOnly.MaxValue`."}
+    - {label: the order after Early is done, main: "var r = new TaskRepository(); r.Add(\"NoDate\", \"Low\", null); r.Add(\"Late\", \"Low\", new DateOnly(2026, 11, 12)); r.Add(\"Early\", \"Low\", new DateOnly(2026, 11, 5)); r.MarkDone(3);\n§\nConsole.WriteLine(string.Join(\" \", r.GetAll().Select(t => t.Title)));", rx: "^Late NoDate Early", say: Late NoDate Early, hint: "Sort by `Done` first, and then by the date."}
+tasks-controller:
+  chapter: 17
+  title: "The controller: details, add and done"
+  task: "Finish the three actions. **Details** shows one task, or answers 404. **Create** (POST) shows the form again when the title is blank, and otherwise adds the task and redirects to the list. **Done** marks a task as done and redirects, or answers 404."
+  server: true
+  start:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          public IActionResult Index()
+          {
+              return View(_repository.GetAll());
+          }
+
+          public IActionResult Details(int id)
+          {
+              // Find the task. No task? Then 404.
+              return View();
+          }
+
+          [HttpGet]
+          public IActionResult Create()
+          {
+              return View();
+          }
+
+          [HttpPost]
+          [ValidateAntiForgeryToken]
+          public IActionResult Create(string? title, string priority, DateOnly? due)
+          {
+              return View();
+          }
+
+          [HttpPost]
+          [ValidateAntiForgeryToken]
+          public IActionResult Done(int id)
+          {
+              return View();
+          }
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton<TaskRepository>();
+      var app = builder.Build();
+
+      app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
+
+      app.Run();
+
+      // These requests go to your app. Add your own.
+      Server.Get("/Tasks");
+      Server.Get("/Tasks/Details/1");
+      Server.Post("/Tasks/Create", "title=Order new cups&priority=Low&due=2026-11-20");
+      Server.Post("/Tasks/Done/1");
+      Server.Get("/Tasks");
+    TaskRepository.cs: "@@TaskFlow17.cs"
+    AspNetCore.cs: "@@AspNetCore.cs"
+  hints:
+    - "`var task = _repository.Find(id); if (task is null) { return NotFound(); } return View(task);`"
+    - "A blank title is `string.IsNullOrWhiteSpace(title)`. Put a message in `ViewData[\"Error\"]`, and return `View()`."
+    - "End with `return RedirectToAction(nameof(Index));`. The browser then asks for the list."
+    - "`_repository.MarkDone(id)` gives false when there is no such task."
+  model:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          public IActionResult Index()
+          {
+              return View(_repository.GetAll());
+          }
+
+          public IActionResult Details(int id)
+          {
+              var task = _repository.Find(id);
+              if (task is null)
+              {
+                  return NotFound();
+              }
+              return View(task);
+          }
+
+          [HttpGet]
+          public IActionResult Create()
+          {
+              return View();
+          }
+
+          [HttpPost]
+          [ValidateAntiForgeryToken]
+          public IActionResult Create(string? title, string priority, DateOnly? due)
+          {
+              if (string.IsNullOrWhiteSpace(title))
+              {
+                  ViewData["Error"] = "Please give the task a title.";
+                  return View();
+              }
+              var task = _repository.Add(title.Trim(), priority, due);
+              TempData["Message"] = $"Added \"{task.Title}\".";
+              return RedirectToAction(nameof(Index));
+          }
+
+          [HttpPost]
+          [ValidateAntiForgeryToken]
+          public IActionResult Done(int id)
+          {
+              if (!_repository.MarkDone(id))
+              {
+                  return NotFound();
+              }
+              return RedirectToAction(nameof(Index));
+          }
+      }
+  tests:
+    - {label: GET /Tasks/Details/1, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/Tasks/Details/1\");", rx: "200 OK, view Details: Write report", say: "200, the view Details with the task", hint: "Give the task to the view: `return View(task);`."}
+    - {label: GET /Tasks/Details/99, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/Tasks/Details/99\");", rx: "404 Not Found", say: "404", hint: "When Find gives null, return `NotFound()`."}
+    - {label: POST a title of spaces, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Post(\"/Tasks/Create\", \"title=   &priority=Low\"); Console.WriteLine(Server.ViewData[\"Error\"] is null ? \"no message\" : \"with a message\"); Server.Get(\"/Tasks\");", rx: "200 OK, view Create[^]*with a message[^]*lunch\\s*$", say: "the form again, with a message, and nothing is added", hint: "Set `ViewData[\"Error\"]`, and return `View()` before you add anything."}
+    - {label: POST a good task, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Post(\"/Tasks/Create\", \"title=Order+new+cups&priority=Low&due=2026-11-06\"); Server.Get(\"/Tasks\");", rx: "302 Found, Location: /Tasks\\s[^]*Write report, Order new cups, Call supplier", say: "302 to /Tasks, and the task is in the list", hint: "Call `_repository.Add(…)` with all three values, and then redirect."}
+    - {label: POST /Tasks/Done/1, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Post(\"/Tasks/Done/1\"); Server.Get(\"/Tasks\");", rx: "302 Found, Location: /Tasks\\s[^]*lunch, Write report", say: "302, and Write report is now last", hint: "Call `_repository.MarkDone(id)`, and then redirect."}
+    - {label: POST /Tasks/Done/99, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Post(\"/Tasks/Done/99\");", rx: "404 Not Found", say: "404", hint: "MarkDone gives false for a missing task. Then return `NotFound()`."}
+    - {label: GET /Tasks/Done/1, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/Tasks/Done/1\"); Server.Post(\"/Tasks/Done/1\");", rx: "GET [^]*404 Not Found[^]*POST [^]*302 Found", say: "404, while POST works", hint: "Keep `[HttpPost]` above Done, because a GET must never change data."}
+high-tasks-page:
+  chapter: 17
+  title: High-priority tasks
+  task: "Add the action **High**, for `/Tasks/High`. It shows only the tasks with priority High, and it uses the view **Index** again. Put the text “High-priority tasks” in `ViewData[\"Heading\"]`."
+  server: true
+  start:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          public IActionResult Index()
+          {
+              return View(_repository.GetAll());
+          }
+
+          // Add the action High here.
+
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton<TaskRepository>();
+      var app = builder.Build();
+
+      app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
+
+      app.Run();
+
+      Server.Get("/Tasks/High");
+      Console.WriteLine(Server.ViewData["Heading"]);
+    TaskRepository.cs: "@@TaskFlow17.cs"
+    AspNetCore.cs: "@@AspNetCore.cs"
+  hints:
+    - "`_repository.GetAll().Where(t => t.Priority == \"High\").ToList()`"
+    - "`return View(\"Index\", tasks);` chooses the view by its name."
+  model:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          public IActionResult Index()
+          {
+              return View(_repository.GetAll());
+          }
+
+          public IActionResult High()
+          {
+              var tasks = _repository.GetAll().Where(t => t.Priority == "High").ToList();
+              ViewData["Heading"] = "High-priority tasks";
+              return View("Index", tasks);
+          }
+      }
+  tests:
+    - {label: GET /Tasks/High, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/Tasks/High\");", rx: "200 OK, view Index: Write report, Call supplier\\s*$", say: "the view Index, with two tasks", hint: "Without a name, `View(tasks)` looks for High.cshtml, and that doesn’t exist."}
+    - {label: the heading, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/Tasks/High\"); Console.WriteLine(Server.ViewData[\"Heading\"]);", rx: "High-priority tasks\\s*$", say: "High-priority tasks", hint: "`ViewData[\"Heading\"] = \"High-priority tasks\";`"}
+    - {label: GET /Tasks, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/Tasks\"); Server.Get(\"/Tasks/High\");", rx: "lunch[^]*High -> 200", say: still shows all four tasks, hint: "Leave the action Index as it was."}
+new-addresses:
+  chapter: 18
+  title: TaskFlow’s new addresses
+  task: "Give the controller attribute routes: `/tasks` for the list, `/tasks/3` for one task (ids are at least 1), `/tasks/new` for both Create actions, and `POST /tasks/3/done` for Done. Only change the attributes."
+  server: true
+  start:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet]
+          public IActionResult Index()
+          {
+              return View(_repository.GetAll());
+          }
+
+          [HttpGet]
+          public IActionResult Details(int id)
+          {
+              var task = _repository.Find(id);
+              return task is null ? NotFound() : View(task);
+          }
+
+          [HttpGet]
+          public IActionResult Create()
+          {
+              return View();
+          }
+
+          [HttpPost]
+          public IActionResult Create(string? title, string priority, DateOnly? due)
+          {
+              if (string.IsNullOrWhiteSpace(title))
+              {
+                  return View();
+              }
+              _repository.Add(title.Trim(), priority, due);
+              return RedirectToAction(nameof(Index));
+          }
+
+          [HttpPost]
+          public IActionResult Done(int id)
+          {
+              return _repository.MarkDone(id) ? RedirectToAction(nameof(Index)) : NotFound();
+          }
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton<TaskRepository>();
+      var app = builder.Build();
+
+      app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
+
+      app.Run();
+
+      Server.Get("/tasks");
+      Server.Get("/tasks/1");
+      Server.Get("/tasks/0");
+      Server.Get("/tasks/new");
+      Server.Post("/tasks/1/done");
+    TaskRepository.cs: "@@TaskFlow17.cs"
+    AspNetCore.cs: "@@AspNetCore.cs"
+  hints:
+    - "`[Route(\"tasks\")]` above the class: every address in this controller then starts with tasks."
+    - "`[HttpGet(\"\")]` is /tasks itself, and `[HttpGet(\"new\")]` is /tasks/new."
+    - "`[HttpGet(\"{id:int:min(1)}\")]` accepts only whole numbers from 1."
+  model:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index()
+          {
+              return View(_repository.GetAll());
+          }
+
+          [HttpGet("{id:int:min(1)}")]
+          public IActionResult Details(int id)
+          {
+              var task = _repository.Find(id);
+              return task is null ? NotFound() : View(task);
+          }
+
+          [HttpGet("new")]
+          public IActionResult Create()
+          {
+              return View();
+          }
+
+          [HttpPost("new")]
+          public IActionResult Create(string? title, string priority, DateOnly? due)
+          {
+              if (string.IsNullOrWhiteSpace(title))
+              {
+                  return View();
+              }
+              _repository.Add(title.Trim(), priority, due);
+              return RedirectToAction(nameof(Index));
+          }
+
+          [HttpPost("{id:int:min(1)}/done")]
+          public IActionResult Done(int id)
+          {
+              return _repository.MarkDone(id) ? RedirectToAction(nameof(Index)) : NotFound();
+          }
+      }
+  tests:
+    - {label: GET /tasks/1, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks\"); Server.Get(\"/tasks/1\");", rx: "view Index[^]*view Details: Write report", say: "the task, and /tasks still gives the list", hint: "You need `[Route(\"tasks\")]` on the class, and a pattern with `{id…}` on Details."}
+    - {label: "GET /tasks/0 and /tasks/abc", main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/0\"); Server.Get(\"/tasks/abc\"); Server.Get(\"/tasks/2\"); Console.WriteLine(typeof(TasksController).GetMethod(\"Details\")!.GetCustomAttributes(true).OfType<Microsoft.AspNetCore.Mvc.HttpGetAttribute>().First().Template is string t && t.Contains(\"min(1)\") ? \"min(1) is there\" : \"without min(1)\");", rx: "404[^]*404[^]*200[^]*is there", say: "404 and 404, stopped by the constraint", hint: "Add two constraints after id: `{id:int:min(1)}`."}
+    - {label: GET and POST /tasks/new, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/new\"); Server.Post(\"/tasks/new\", \"title=Order+cups&priority=Low\");", rx: "view Create[^]*302 Found, Location: /tasks\\s*$", say: "the form, then 302 to /tasks", hint: "The two actions have the same address, but different methods: `[HttpGet(\"new\")]` and `[HttpPost(\"new\")]`."}
+    - {label: POST /tasks/1/done, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Post(\"/tasks/1/done\"); Server.Get(\"/tasks/1/done\");", rx: "302 Found, Location: /tasks\\s[^]*404", say: "302 to /tasks, and GET gives 404", hint: "`[HttpPost(\"{id:int:min(1)}/done\")]`"}
+    - {label: the old /Tasks/Details/1, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/Tasks/Details/1\"); Server.Get(\"/tasks/1\");", rx: "Details/1 -> 404[^]*200", say: "404: attribute routes replace the old ones", hint: "This happens by itself, as soon as the action has its own route."}
+filter-sort:
+  chapter: 18
+  title: Filter and sort the list
+  task: "Finish `Index(string? show, string? sort)`. With `show=open`, only unfinished tasks appear. `sort` can be `priority` (High, Medium, Low) or `title`. Anything else keeps the order of the repository. Finished tasks always stay at the end."
+  server: true
+  start:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index(string? show, string? sort)
+          {
+              var tasks = _repository.GetAll();
+
+              return View(tasks);
+          }
+
+          // High first, then Medium, then Low.
+          private static int PriorityRank(string priority) => priority switch
+          {
+              "High" => 0,
+              "Medium" => 1,
+              _ => 2,
+          };
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton<TaskRepository>();
+      var app = builder.Build();
+      app.Run();
+
+      Server.Get("/tasks");
+      Server.Get("/tasks?show=open");
+      Server.Get("/tasks?sort=title");
+    TaskRepository.cs: "@@TaskFlow17.cs"
+    AspNetCore.cs: "@@AspNetCore.cs"
+  hints:
+    - "`if (show == \"open\") { tasks = tasks.Where(t => !t.Done).ToList(); }`"
+    - "`tasks.OrderBy(t => t.Done).ThenBy(t => PriorityRank(t.Priority)).ToList()`"
+    - "Nobody can trust an address. With `sort=banana`, just show the normal list."
+  model:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index(string? show, string? sort)
+          {
+              var tasks = _repository.GetAll();
+
+              if (show == "open")
+              {
+                  tasks = tasks.Where(t => !t.Done).ToList();
+              }
+
+              if (sort == "priority")
+              {
+                  tasks = tasks.OrderBy(t => t.Done).ThenBy(t => PriorityRank(t.Priority)).ToList();
+              }
+              else if (sort == "title")
+              {
+                  tasks = tasks.OrderBy(t => t.Done).ThenBy(t => t.Title).ToList();
+              }
+
+              return View(tasks);
+          }
+
+          // High first, then Medium, then Low.
+          private static int PriorityRank(string priority) => priority switch
+          {
+              "High" => 0,
+              "Medium" => 1,
+              _ => 2,
+          };
+      }
+  tests:
+    - {label: "GET /tasks?show=open, with task 1 done", main: "var builder = WebApplication.CreateBuilder(args); var r = new TaskRepository(); r.MarkDone(1); builder.Services.AddSingleton(r); builder.Build();\n§\nServer.Get(\"/tasks?show=open\");", rx: "view Index: Call supplier, Renew licence, Plan team lunch\\s*$", say: three tasks, hint: "Keep only the tasks that are not done."}
+    - {label: "GET /tasks?sort=title", main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks?sort=title\");", rx: "view Index: Call supplier, Plan team lunch, Renew licence, Write report", say: from Call supplier to Write report, hint: "Sort with `ThenBy(t => t.Title)`."}
+    - {label: "GET /tasks?sort=priority, with a new Medium task", main: "var builder = WebApplication.CreateBuilder(args); var r = new TaskRepository(); r.Add(\"Fix the lift\", \"High\", null); r.Add(\"Buy paper\", \"Medium\", new DateOnly(2026, 11, 1)); builder.Services.AddSingleton(r); builder.Build();\n§\nServer.Get(\"/tasks?sort=priority\");", rx: "view Index: Write report, Call supplier, Fix the lift, Buy paper, Renew licence, Plan team lunch", say: "High, then Medium, then Low", hint: "Sorting the words gives High, Low, Medium. Use `PriorityRank`."}
+    - {label: "GET /tasks?sort=title, with Call supplier done", main: "var builder = WebApplication.CreateBuilder(args); var r = new TaskRepository(); r.MarkDone(2); builder.Services.AddSingleton(r); builder.Build();\n§\nServer.Get(\"/tasks?sort=title\");", rx: "view Index: Plan team lunch, Renew licence, Write report, Call supplier", say: Call supplier is last, hint: "Start with `OrderBy(t => t.Done)`, and use `ThenBy` for the rest."}
+    - {label: "GET /tasks?show=banana&sort=banana", main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks?show=banana&sort=banana\"); Server.Get(\"/tasks?sort=title\");", rx: "banana -> 200 OK, view Index: Write report, Call supplier, Renew licence, Plan team lunch[^]*Index: Call supplier", say: the normal list, hint: "Unknown values must not cause an error."}
+priority-page:
+  chapter: 18
+  title: Tasks by priority
+  task: "Add an action for `GET /tasks/priority/{level}`. Only high, medium and low are allowed, in small or capital letters. Anything else gives 404, because of a constraint. Show the tasks with the view Index."
+  server: true
+  start:
+    TasksController.cs: &c18 |
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index()
+          {
+              return View(_repository.GetAll());
+          }
+
+          // Add your action here.
+
+      }
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton<TaskRepository>();
+      var app = builder.Build();
+      app.Run();
+
+      Server.Get("/tasks/priority/high");
+      Server.Get("/tasks/priority/urgent");
+    TaskRepository.cs: "@@TaskFlow17.cs"
+    AspNetCore.cs: "@@AspNetCore.cs"
+  hints:
+    - "`[HttpGet(\"priority/{level:regex(^(high|medium|low)$)}\")]`"
+    - "`t.Priority.Equals(level, StringComparison.OrdinalIgnoreCase)` is true for “High” and “high”."
+    - "`return View(\"Index\", tasks);`"
+  model:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index()
+          {
+              return View(_repository.GetAll());
+          }
+
+          [HttpGet("priority/{level:regex(^(high|medium|low)$)}")]
+          public IActionResult ByPriority(string level)
+          {
+              var tasks = _repository.GetAll()
+                                     .Where(t => t.Priority.Equals(level, StringComparison.OrdinalIgnoreCase))
+                                     .ToList();
+              return View("Index", tasks);
+          }
+      }
+  tests:
+    - {label: GET /tasks/priority/high, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/priority/high\");", rx: "200 OK, view Index: Write report, Call supplier\\s*$", say: "the view Index, with two tasks", hint: "“High” and “high” are different texts. Compare them without looking at capital letters."}
+    - {label: GET /tasks/priority/LOW, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/priority/LOW\");", rx: "200 OK, view Index: Plan team lunch\\s*$", say: one task, hint: "A regex constraint ignores capital letters by itself. Your own comparison must do that too."}
+    - {label: GET /tasks/priority/urgent, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/priority/urgent\"); Server.Get(\"/tasks/priority/medium\");", rx: "urgent -> 404 Not Found[^]*200 OK", say: "404, while medium works", hint: "Add the constraint `regex(^(high|medium|low)$)` to level."}
+    - {label: GET /tasks/priority/highest, main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/priority/highest\"); Server.Get(\"/tasks/priority/high\");", rx: "highest -> 404 Not Found[^]*200 OK", say: "404", hint: "Without `^` and `$`, “highest” also fits, because it contains high."}
+search-page:
+  chapter: 18
+  title: Search the tasks
+  task: "Add an action for `GET /tasks/search?q=…`. It shows the tasks whose title contains the word, in any case, with the view Index. Without a word, it redirects to the list."
+  server: true
+  start:
+    TasksController.cs: *c18
+    Program.cs: |
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddControllersWithViews();
+      builder.Services.AddSingleton<TaskRepository>();
+      var app = builder.Build();
+      app.Run();
+
+      Server.Get("/tasks/search?q=report");
+      Server.Get("/tasks/search");
+    TaskRepository.cs: "@@TaskFlow17.cs"
+    AspNetCore.cs: "@@AspNetCore.cs"
+  hints:
+    - "The action starts with `[HttpGet(\"search\")]` and has the parameter `string? q`."
+    - "`t.Title.Contains(q.Trim(), StringComparison.OrdinalIgnoreCase)`"
+    - "`if (string.IsNullOrWhiteSpace(q)) { return RedirectToAction(nameof(Index)); }`"
+  model:
+    TasksController.cs: |
+      using Microsoft.AspNetCore.Mvc;
+
+      [Route("tasks")]
+      public class TasksController : Controller
+      {
+          private readonly TaskRepository _repository;
+
+          public TasksController(TaskRepository repository)
+          {
+              _repository = repository;
+          }
+
+          [HttpGet("")]
+          public IActionResult Index()
+          {
+              return View(_repository.GetAll());
+          }
+
+          [HttpGet("search")]
+          public IActionResult Search(string? q)
+          {
+              if (string.IsNullOrWhiteSpace(q))
+              {
+                  return RedirectToAction(nameof(Index));
+              }
+              var tasks = _repository.GetAll()
+                                     .Where(t => t.Title.Contains(q.Trim(), StringComparison.OrdinalIgnoreCase))
+                                     .ToList();
+              return View("Index", tasks);
+          }
+      }
+  tests:
+    - {label: "GET /tasks/search?q=REPORT", main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/search?q=REPORT\");", rx: "200 OK, view Index: Write report\\s*$", say: "the view Index, with Write report", hint: "Use `StringComparison.OrdinalIgnoreCase` in Contains."}
+    - {label: "GET /tasks/search?q=cake", main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/search?q=cake\");", rx: "200 OK, view Index: an empty list", say: "200, with an empty list", hint: "Nothing found is a good answer. It is not a 404."}
+    - {label: "GET /tasks/search?q=", main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/search?q=\");", rx: "302 Found, Location: /tasks\\s*$", say: "302 to /tasks", hint: "Check for an empty word first, and return `RedirectToAction(nameof(Index))`."}
+    - {label: "GET /tasks/search", main: "var builder = WebApplication.CreateBuilder(args); builder.Services.AddSingleton<TaskRepository>(); builder.Build();\n§\nServer.Get(\"/tasks/search\");", rx: "302 Found, Location: /tasks\\s*$", say: "302 to /tasks", hint: "Without `?q=`, the parameter is null."}

@@ -4,8 +4,12 @@ chapter: 18
 
 # Practice for chapter 18
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 ## Before you start
 - Start from your Chapter 17 TaskFlow (or copy `chapters/ch17/code/TaskFlow`).
@@ -28,6 +32,8 @@ Run RoutingLab and predict each result **before** you send it. Then check with c
 | GET /items/special | | 200 OK — the fixed word wins |
 | GET /lab/same | | 500 Internal Server Error — AmbiguousMatchException |
 
+{{ask ch18-lab}}
+
 ## Guided exercise 1 — TaskFlow's new addresses
 1. Add `[Route("tasks")]` to `TasksController`.
 2. Add `[HttpGet("")]` to Index, `[HttpGet("{id:int:min(1)}", Name = "TaskDetails")]` to Details, `[HttpGet("new")]` / `[HttpPost("new")]` to the two Create actions, `[HttpPost("{id:int:min(1)}/done")]` to Done.
@@ -42,6 +48,8 @@ Run RoutingLab and predict each result **before** you send it. Then check with c
 | GET /tasks/new | 200 OK |
 | GET /Tasks/Index | 404 Not Found (attribute routes replace the conventional route) |
 
+{{exercise new-addresses}}
+
 ## Guided exercise 2 — filters, logging and a friendly 404
 1. `Index(string? show, string? sort)`: `show == "open"` keeps unfinished tasks; `sort` is `priority`, `title`, or anything else (due date). Put the active choices in `ViewData["Show"]` and `ViewData["Sort"]`.
 2. In the view, a `<nav aria-label="Filter and sort">` with five tag-helper links using `asp-route-show` and `asp-route-sort`, and `aria-current="@(… ? "true" : null)"`.
@@ -55,6 +63,8 @@ Run RoutingLab and predict each result **before** you send it. Then check with c
 | GET /tasks/99, /tasks/abc, /nothing/here | 404, with the friendly "Page not found" page |
 | Console | one line per request, e.g. `GET /tasks -> 200 in … ms` |
 
+{{exercise filter-sort}}
+
 ## Guided exercise 3 — old addresses and the crawler
 1. Add `OldLinksController` with `[HttpGet("Tasks/Details/{id:int}")]` → `RedirectToRoutePermanent("TaskDetails", new { id })` and `[HttpGet("Tasks/Create")]` → `RedirectToActionPermanent("Create", "Tasks")`.
 2. `curl -i` both: expect `301 Moved Permanently (Location: /tasks/1)` and `301 Moved Permanently (Location: /tasks/new)`.
@@ -63,8 +73,12 @@ Run RoutingLab and predict each result **before** you send it. Then check with c
 ## Independent practice A — tasks by priority (solution: `Solutions/TaskFlowPractice`)
 `GET /tasks/priority/{level}` where level must be high, medium or low (a `regex(...)` constraint). Show only those tasks with the Index view and a heading such as "2 high priority tasks". Anything else → 404.
 
+{{exercise priority-page}}
+
 ## Independent practice B — search (same solution project)
 `GET /tasks/search?q=…` lists tasks whose title contains `q` (ignoring case). Empty or missing `q` → redirect to `/tasks`. Add a small `method="get"` search form to the list.
+
+{{exercise search-page}}
 
 ## Stretch goals (not built or tested for this chapter)
 - Make the "all" link include `show=all` too (or remove `show=all` everywhere), so each view has one address.
@@ -378,8 +392,6 @@ return problems == 0 ? 0 : 2;
 ```
 Results: `/tasks/0` and `/tasks/abc` → 404 with the friendly page; `/Tasks/Details/1` → 301 Moved Permanently (Location: /tasks/1); the crawler on the finished TaskFlow: "Checked 19 addresses, 0 broken." (exit code 0); on CaseLinks: "Checked 19 addresses, 1 broken.".
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Independent practice A and B (Solutions/TaskFlowPractice)</summary>
@@ -424,8 +436,6 @@ The search form added to `Views/Tasks/Index.cshtml`:
 </form>
 ```
 Results: /tasks/priority/high 200 OK, /tasks/priority/HIGH 200 OK, /tasks/priority/urgent 404 Not Found, /tasks/search?q=report 200 OK ("Tasks containing "report""), /tasks/search?q= 302 Found (Location: /tasks).
-
-
 
 </details>
 

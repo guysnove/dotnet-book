@@ -7,7 +7,18 @@ lesson: 2
 
 ### Project templates
 
-{{picture 16-017-0 | Project templates. Text in a terminal window. The text of the lesson describes it.}}
+| Template name | Short name | Language |
+| --- | --- | --- |
+| ASP.NET Core Empty | `web` | C#, F# |
+| ASP.NET Core Web API | `webapi` | C#, F# |
+| ASP.NET Core Web App (Model-View-Controller) | `mvc` | C#, F# |
+| ASP.NET Core Web App (Razor Pages) | `webapp`, `razor` | C# |
+| Blazor Web App | `blazor` | C# |
+| Class Library | `classlib` | C#, F#, VB |
+| Console App | `console` | C#, F#, VB |
+| xUnit Test Project | `xunit` | C#, F#, VB |
+
+These are the lines used in this course, from `dotnet new list`.
 
 Let’s create a web application. In Chapter 4, you created console apps with dotnet new console. The SDK includes many more templates: starting points for different kinds of project. Here’s part of the real list, from dotnet new list. The ones that matter for this course: ASP.NET Core Empty, short name web, the smallest possible web app. Web API, for apps that send and receive JSON. Model View Controller, short name MVC, and Razor Pages, short name webapp: two ways of building web sites whose pages are made by C#.
 
@@ -15,11 +26,27 @@ And Console App, Class Library, and xUnit Test Project, which you know or will m
 
 ### dotnet new web
 
-{{picture 16-018-0 | dotnet new web. Real output - .NET SDK 10.0.114; $ dotnet new web -n HelloWeb; The template "ASP.NET Core Empty" was created; Processing post-creation actions... Restoring; Determining projects to restore... Restored (in 384 ms). Restore succeeded.}}
+```text
+$ dotnet new web -n HelloWeb
+The template "ASP.NET Core Empty" was created successfully.
+
+Processing post-creation actions...
+Restoring …/HelloWeb/HelloWeb.csproj:
+  Determining projects to restore...
+  Restored …/HelloWeb/HelloWeb.csproj (in 384 ms).
+Restore succeeded.
+```
 
 In a terminal, in the folder where you keep your projects, type dotnet new web, `-n`, HelloWeb. Dash n gives the project its name, and a folder with the same name. Here’s the real output: the template was created successfully, and then the packages it needs were restored.
 
-{{picture 16-019-0 | dotnet new web. Text in a terminal window. The text of the lesson describes it.}}
+```text
+# the files it created
+HelloWeb/HelloWeb.csproj
+HelloWeb/Program.cs
+HelloWeb/Properties/launchSettings.json
+HelloWeb/appsettings.Development.json
+HelloWeb/appsettings.json
+```
 
 And here are the five files it created. Just five. A project file, `Program.cs`, two settings files, and `launchSettings.json`, in a folder called Properties. Let’s look at each one. Open the folder in VS Code.
 
@@ -47,7 +74,17 @@ Line 7, `LaunchBrowser`, asks dotnet run to open a browser for you. And lines 9 
 
 ### dotnet run
 
-{{picture 16-023-0 | dotnet run. Real output - .NET SDK 10.0.114; $ cd HelloWeb; dotnet run; Using Launch settings from /home/claude/course/chapters/ch16/code/HelloWeb/Properties/LaunchSettings.json... info: Microsoft.Hosting.Lifetime[14]; Now Listening on: info: Microsoft.Hosting.Lifetime[0]; Application started. Press Ctrl+C to shut down. info: Microsoft.Hosting.Lifetime[0]; Application is shutting down...}}
+```text
+$ cd HelloWeb
+$ dotnet run
+Using launch settings from …/HelloWeb/Properties/launchSettings.json...
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5020
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+```
 
 Now run it. In the terminal, go into the project folder, and type dotnet run. It builds the project, then starts it. Here’s the real output, from start to finish. Using launch settings: it found the profile. Then four messages from the app itself. Now listening on: `http://localhost:5020`. That’s the address to use. Application started: press Control C to shut down. Hosting environment: Development, from the launch settings. And the content root path: the project’s folder.
 
@@ -55,7 +92,10 @@ Notice that the command doesn’t finish, like a console app does. The server ke
 
 ### localhost, ports, and Kestrel
 
-{{picture 16-024-0 | localhost, ports, and Kestrel. localhost; Port; Kestrel; Only you; name that always means "this same computer"; a number from 1 to 65535 that picks one program on a computer; web sites normally use 80 (http) and 443 (https); the web server inside every ASP.NET Core app: it listens on the port and receives requests; an app on localhost can't be reached from other computers; that's what deployment is for}}
+- **localhost:** a name that always means “this same computer”.
+- **Port:** a number from 1 to 65535 that picks one program on a computer. Web sites normally use 80 (http) and 443 (https).
+- **Kestrel:** the web server inside every ASP.NET Core app. It listens on the port and receives requests.
+- **Only you:** an app on localhost can’t be reached from other computers. That’s what deployment is for.
 
 A few words in that output deserve a clear explanation. Localhost is a special name that always means this same computer. A request to localhost never leaves your machine. The number after the colon is the port. A computer can run many programs that talk over the network, and the port number picks which one should receive a request. Real web sites use port 80 for HTTP, and 443 for HTTPS. Browsers add those for you, which is why you never type them. During development, each project uses its own random port, so several can run at once. Kestrel is the web server inside every ASP.NET Core app.
 
@@ -63,7 +103,10 @@ It listens on that port, receives each request, and hands it to your code. In ol
 
 ### Where’s Main?
 
-{{picture 16-025-0 | Where’s Main? Program.cs has no class and no Main: the compiler; Top-level statements writes them for you; The same in Chapter1 your first console apps worked the same way; can still go at the bottom of Program.cs, or in their; classes and records own files; the command-line arguments still exist, as a variable called; args args}}
+- **Top-level statements:** Program.cs has no class and no Main. The compiler writes them for you.
+- **The same in Chapter 1:** your first console apps worked the same way.
+- **Classes and records:** can still go at the bottom of Program.cs, or in their own files.
+- **args:** the command-line arguments still exist, as a variable called `args`.
 
 You may have noticed that `Program.cs` has no class, and no Main method. Where does the program start? This style is called top-level statements. The compiler wraps your lines in a hidden class and Main method, so the first line of the file is where the program starts. Your console apps from Chapter 5 worked exactly the same way. You can still add classes and records at the bottom of the file, as CafeApi does, or better, in their own files as the app grows.
 
@@ -71,7 +114,19 @@ And the command-line arguments are still available, in a variable called args, w
 
 ### Three real requests
 
-{{picture 16-026-0 | Three real requests. Real output - .NET SDK 10.0.114 - answered by HelloWeb; $ curl -i http://localhost:5020/nothing; HTTP/1.1 404 Not Found; Content-Length: 0; Date: (the date and time); server: Kestrel; $ curl -i -X POST; HTTP/1.1 405 Method Not Allowed; Content-Length: 0; Date: (the date and time); Server: Kestrel; Allow: GET}}
+```text
+$ curl -i http://localhost:5020/nothing
+HTTP/1.1 404 Not Found
+Content-Length: 0
+Date: (the date and time)
+Server: Kestrel
+$ curl -i -X POST http://localhost:5020/
+HTTP/1.1 405 Method Not Allowed
+Content-Length: 0
+Date: (the date and time)
+Server: Kestrel
+Allow: GET
+```
 
 You’ve already seen the response for `/`: 200 OK, hello world. Here are two more real requests to the same app. Slash nothing: 404 not found, with a content length of zero: no body at all. There’s no endpoint for that path, so ASP.NET Core answered not found by itself. And a POST to slash. Dash capital X POST tells curl to use the POST method. The answer: 405 method not allowed, with a header called allow: GET.
 
@@ -79,10 +134,31 @@ The path exists, but only for GET, because the endpoint was created with map get
 
 ### The https profile
 
-{{picture 16-027-0 | The https profile. Text in a terminal window. The text of the lesson describes it.}}
+```text
+$ dotnet run --launch-profile https
+warn: Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServer[8]
+      The ASP.NET Core developer certificate is not trusted. For information about trusting the
+      ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: https://localhost:7144
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5020
+      Application started. Press Ctrl+C to shut down.
+      Hosting environment: Development
+```
 
 Real web sites use HTTPS: the same HTTP, but encrypted, so nobody between the browser and the server can read or change it. You can try it locally with the second launch profile: dotnet run, `--launch-profile`, HTTPS. Now the app listens on two addresses: HTTPS on port 7144 and HTTP on port 5020. And a warning: the ASP.NET Core developer certificate is not trusted. Encryption needs a certificate. The SDK creates one for localhost, but your computer must be told to trust it. On Windows and Mac, the command dotnet `dev-certs` HTTPS `--trust` does that, once. Until then, browsers show a warning page.
 
-{{picture 16-028-0 | The https profile. Real output - .NET SDK 10.0.114; $ curl -ik; HTTP/2 200; content-type: text/plain; charset=utf-8; date: (the date and time); server: Kestrel; Hello World!}}
+```text
+$ curl -ik https://localhost:7144/
+HTTP/2 200
+content-type: text/plain; charset=utf-8
+date: (the date and time)
+server: Kestrel
+
+Hello World!
+```
 
 And curl, with `-k`, which tells curl to accept the untrusted certificate. The answer: HTTP/2, 200 hello world. Over HTTPS, curl and Kestrel agreed to use HTTP version two, a faster version, so the headers are written in lower case. The content is identical. In this course, the HTTP profile is enough on your own computer, and Chapter 29 sets up HTTPS for real.
+
+{{ask ch16-run}}

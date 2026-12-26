@@ -4,8 +4,12 @@ chapter: 17
 
 # Practice for chapter 17
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 ## Before you start
 - Check your tools: `dotnet --version` should start with 10.
@@ -53,6 +57,10 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 | /Tasks/Details/99 | blank page; `curl -i` shows 404 |
 | Remove the AddSingleton line, run, open /Tasks | "Unable to resolve service for type ...TaskRepository" (put it back!) |
 
+{{exercise overdue-item}}
+
+{{exercise task-store}}
+
 ## Guided exercise 3 — adding tasks, and marking them done
 1. Add `[HttpGet] Create()` and `[HttpPost] [ValidateAntiForgeryToken] Create(string? title, string priority, DateOnly? due)`. Blank title → `ViewData["Error"]` and `return View();`. Otherwise add, set `TempData["Message"]`, `return RedirectToAction(nameof(Index));`.
 2. `Views/Tasks/Create.cshtml`: `<form asp-action="Create" method="post">` with fields named exactly `title`, `priority`, `due`.
@@ -70,11 +78,15 @@ Try each exercise in your own editor first. The answers are at the end of the pa
 | `curl -i -X POST .../Tasks/Create --data "title=Sneaky&priority=High"` | 400 (no anti-forgery token) |
 | Phone-sized window | menu folds away; the form fields are full width |
 
+{{exercise tasks-controller}}
+
 ## Independent practice A — Sunny Café's menu in MVC (solution: `Solutions/CafeMvc`)
 Create `CafeMvc` with `dotnet new mvc`. Add a `MenuItem` model (Id, Name, Size, Price, Vegetarian), a `MenuController` with `Index` and `Details(int id)`, the two views, and a **Menu** link in the layout. Prices show with two decimals (`ToString("0.00")`). `Details` returns 404 for an unknown id.
 
 ## Independent practice B — high-priority tasks (solution: `Solutions/TaskFlowHigh`)
 Add `GET /Tasks/High` to TaskFlow. It shows only tasks with priority "High", **reusing the Index view** (`return View("Index", tasks);`). The heading and the tab title should say "High-priority tasks". Add links to switch between all tasks and high-priority only.
+
+{{exercise high-tasks-page}}
 
 ## Stretch goals (no solution provided — these were not built or tested for this chapter)
 - Show the number of overdue tasks next to "still to do".
@@ -124,8 +136,6 @@ The menu in `Views/Shared/_Layout.cshtml`:
                     </ul>
 ```
 Result: the About page's tab title was `About - TaskFlow`; the menu's links became `href="/"`, `href="/Tasks"` and `href="/Home/About"`.
-
-
 
 </details>
 
@@ -393,8 +403,6 @@ else
 ```
 Results: `/Tasks` showed "4 of 4 tasks still to do."; `/Tasks/Details/1` showed due "Thursday 5 November 2026" and an Overdue badge; `/Tasks/Details/4` showed "No due date" and "To do"; `/Tasks/Details/99` returned `404` with an empty body.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 3 — adding and marking done</summary>
@@ -439,8 +447,6 @@ Results:
 - "Order new cups": `POST /Tasks/Create` → `302`, then `GET /Tasks` → `200`; the list said "5 of 5 tasks still to do." with the green message. After refresh: "5 of 5 tasks still to do.", and the message had gone.
 - Done on "Write report": `POST /Tasks/Done/1` → `302`, then "4 of 5 tasks still to do.".
 - `GET /Tasks/Done/1` → `404`. A POST to `/Tasks/Create` without the token → `400`.
-
-
 
 </details>
 
@@ -538,8 +544,6 @@ public class MenuController : Controller
 ```
 Results: `/Menu/Details/3` showed "one slice, €3.75"; `/Menu/Details/9` returned `404`.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Independent practice B — Solutions/TaskFlowHigh</summary>
@@ -573,8 +577,6 @@ The start of `Views/Tasks/Index.cshtml`, changed to use the heading:
 ```
 Result: `/Tasks/High` showed "High-priority tasks" and "2 of 2 tasks still to do.", with only "Write report" and "Call supplier"; the tab title was `High-priority tasks - TaskFlow`.
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Case study — the vanishing task (CaseScoped and CaseFixed)</summary>
@@ -585,8 +587,6 @@ builder.Services.AddScoped<TaskRepository>();     // CaseScoped: the bug
 builder.Services.AddSingleton<TaskRepository>();  // CaseFixed: the fix
 ```
 With `AddScoped`, the log showed 7 repositories for one short test, and the list stayed at "4 of 4 tasks still to do." after adding. With `AddSingleton`, the log showed 1 repository, and the list went to "5 of 5 tasks still to do.".
-
-
 
 </details>
 

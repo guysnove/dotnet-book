@@ -9,7 +9,27 @@ lesson: 5
 
 ### The MVC template: what’s inside
 
-{{picture 16-063-0 | The MVC template: what’s inside. Text in a terminal window. The text of the lesson describes it.}}
+```text
+# the files (not counting bin, obj and wwwroot/lib)
+MvcPeek/MvcPeek.csproj
+MvcPeek/Program.cs
+MvcPeek/appsettings.Development.json
+MvcPeek/appsettings.json
+MvcPeek/Controllers/HomeController.cs
+MvcPeek/Models/ErrorViewModel.cs
+MvcPeek/Properties/launchSettings.json
+MvcPeek/Views/_ViewImports.cshtml
+MvcPeek/Views/_ViewStart.cshtml
+MvcPeek/Views/Home/Index.cshtml
+MvcPeek/Views/Home/Privacy.cshtml
+MvcPeek/Views/Shared/Error.cshtml
+MvcPeek/Views/Shared/_Layout.cshtml
+MvcPeek/Views/Shared/_Layout.cshtml.css
+MvcPeek/Views/Shared/_ValidationScriptsPartial.cshtml
+MvcPeek/wwwroot/favicon.ico
+MvcPeek/wwwroot/css/site.css
+MvcPeek/wwwroot/js/site.js
+```
 
 The empty template is perfect for learning, but real web sites usually start from a bigger template. Here are the files of a new MVC project, from dotnet new MVC. There are more of them, but you already recognise `Program.cs`, the project file, the settings, and wwwroot. The new folders are the letters of MVC. Controllers: C# classes whose methods answer requests. Views: Razor files, ending in `.cshtml`, which are HTML with C# mixed in.
 
@@ -27,7 +47,7 @@ Then more middleware, in order: redirect to HTTPS, routing, and authorization, w
 
 ### MVC and Razor Pages: the same starting page
 
-{{picture 16-066-0 | MVC and Razor Pages: the same starting page. Screenshot. localhost:5266/ Chromium - dotnet new mvc; MvcPeek Home Privacy; Welcome; Learn about building Web apps with ASP.NET Core. 2026 - MvcPeek - Privacy}}
+{{picture 16-066-0 | Screenshot: the start page of a new MVC project. A menu with MvcPeek, Home and Privacy, the word Welcome, and a link to learn about building web apps with ASP.NET Core.}}
 
 Here’s the MVC template, really running: a navigation bar, a welcome heading, and a footer, styled with Bootstrap. I also ran the Razor Pages template, and its first page looks exactly the same, apart from the name in the corner. The difference is inside. In MVC, a request goes to a controller, which chooses a view. In Razor Pages, each page is a file in a Pages folder, with its own small C# class next to it. Both are good, and both use Razor.
 
@@ -35,17 +55,38 @@ This course uses MVC for TaskFlow, because it separates the parts clearly, which
 
 ### A first look at publishing
 
-{{picture 16-067-0 | A first look at publishing. Real output - .NET SDK 10.0.114; $ dotnet publish -c Release -o publish # in HelLoWeb; Determining projects to restore... ALL projects are up-to-date for restore. ->; HelloWeb -> ../publish/}}
+```text
+$ dotnet publish -c Release -o publish   # in HelloWeb
+Determining projects to restore...
+  All projects are up-to-date for restore.
+  HelloWeb -> …/HelloWeb/bin/Release/net10.0/HelloWeb.dll
+  HelloWeb -> …/publish/
+```
 
 Before we move to the exercises, a first look at where all this ends up. Dotnet publish, with `-c` Release, builds an optimised version of the app, and copies everything a server needs into one folder. Here’s the real output for HelloWeb.
 
-{{picture 16-068-0 | A first look at publishing. Real output - .NET SDK 10.0.114; $ # the files in publish; HeLLoWeb; HeLLoWeb.deps.json; HeLLoWeb.pdb; HeLLoWeb.runtimeconfig.json; HeLLoWeb.staticwebassets.endpoints.json; json; appsettings. json; web.config; (105 KB in total)}}
+```text
+# the files in publish
+HelloWeb
+HelloWeb.deps.json
+HelloWeb.dll
+HelloWeb.pdb
+HelloWeb.runtimeconfig.json
+HelloWeb.staticwebassets.endpoints.json
+appsettings.Development.json
+appsettings.json
+web.config
+(105 KB in total)
+```
 
 And the files: 9 of them, about 105 kilobytes. `HelloWeb.dll` is your compiled code, plus a small launcher, the settings files, and files that describe the app’s dependencies. There’s no C# source code at all. Copy this folder to a server with the .NET runtime, and it runs. Chapter 29 does this for real, for TaskFlow.
 
 ### Working in VS Code
 
-{{picture 16-069-0 | Working in VS Code. C# Dev Kit; Microsoft's VS Code extension for C#: errors as you type, Intellisense, and a Solution Explorer; Run and debug; Terminal; F5 starts the app with the debugger, so breakpoints from Chapter 10 work in endpoints; opens a terminal inside VS Code, for dotnet run and; curl; Visual Studio; on Windows, Visual Studio (Community edition is free) does all of this too}}
+- **C# Dev Kit:** Microsoft’s VS Code extension for C#: errors as you type, IntelliSense, and a Solution Explorer.
+- **Run and debug:** F5 starts the app with the debugger, so breakpoints from Chapter 10 work in endpoints.
+- **Terminal:** Ctrl + backtick opens a terminal inside VS Code, for `dotnet run` and `curl`.
+- **Visual Studio:** on Windows, Visual Studio (the Community edition is free) does all of this too.
 
 A few tips for working on web apps in VS Code. If you haven’t already, install the C# Dev Kit extension from Microsoft. It shows errors as you type, suggests names, and adds a Solution Explorer. F5 starts the app with the debugger attached. Set a breakpoint inside an endpoint, as you learned in Chapter 10 then send a request from the browser or curl: the app pauses on that line, and you can inspect the request’s values. Control and the backtick key opens a terminal inside VS Code, where you can run dotnet run in one terminal, and curl in another.
 
@@ -53,7 +94,13 @@ And on Windows, Visual Studio, whose Community edition is free for learning, doe
 
 ### Which template, when?
 
-{{picture 16-070-0 | Which template, when? Template Short name Use it for; ASP.NET Core Empty web learning; tiny services; full control; Web App web sites with many pages: TaskFlow (Model-View-Controller) (Chapter 17); Web App (Razor Pages) webapp page-focused sites; a simpler structure Web API webapi JSON for apps and JavaScript (Chapter 26); interactive pages written in C# instead of; Blazor Web App blazor JavaScript}}
+| Template | Short name | Use it for |
+| --- | --- | --- |
+| ASP.NET Core Empty | `web` | learning; tiny services; full control |
+| Web App (Model-View-Controller) | `mvc` | web sites with many pages: TaskFlow (Chapter 17) |
+| Web App (Razor Pages) | `webapp` | page-focused sites; a simpler structure |
+| Web API | `webapi` | JSON for apps and JavaScript (Chapter 26) |
+| Blazor Web App | `blazor` | interactive pages written in C# instead of JavaScript |
 
 Here’s a summary of when to use each template. Empty, for learning and very small services, as in this chapter. MVC, for web sites with many pages. That’s TaskFlow, from the next chapter. Razor Pages, for page-focused sites, with a simpler structure. Web API, for applications that only send and receive JSON, for phone apps, or for JavaScript in the browser. That’s Chapter 26. And Blazor, which lets you write interactive pages in C# instead of JavaScript. It’s outside this course, but worth knowing about. All of them are the same ASP.NET Core underneath: the same builder, pipeline, settings, and services.
 
@@ -71,7 +118,13 @@ And lines 19 to 25: `MapPost`, `/echo`, which reads the request body, prints it,
 
 ### NuGet: adding a library
 
-{{picture 16-073-0 | NuGet: adding a library. Real output - .NET SDK 10.0.114; $ dotnet add package Humanizer.Core; info: Adding PackageReference for package into project '../PackageDemo/PackageDemo.csproj'. info: Restoring packages for ../PackageDemo/PackageDemo.csproj... info: PackageReference for package version '3.0.10' added to file '../PackageDemo/PackageDemo.csproj'. log Restored ../PackageDemo/PackageDemo.csproj (in 1.37 sec).}}
+```text
+$ dotnet add package Humanizer.Core
+info : Adding PackageReference for package 'Humanizer.Core' into project '…/PackageDemo/PackageDemo.csproj'.
+info : Restoring packages for …/PackageDemo/PackageDemo.csproj...
+info : PackageReference for package 'Humanizer.Core' version '3.0.10' added to file '…/PackageDemo/PackageDemo.csproj'.
+log  : Restored …/PackageDemo/PackageDemo.csproj (in 1.37 sec).
+```
 
 One more tool you’ll use constantly: NuGet, the package manager for .NET. A package is a library: code written by someone else, which you can use in your project. There are hundreds of thousands, on `nuget.org`, including Entity Framework Core, which you’ll use for databases in Chapter 23. Here’s a real example. Humanizer is a popular, free package that turns values into friendly English. In the project folder: dotnet add package `Humanizer.Core`. It downloaded version 3.0.1 oh, added a reference to the project file, and restored it.
 
@@ -83,6 +136,15 @@ The project file gained three lines: an item group, with a package reference, `H
 
 ### PackageDemo, really running
 
-{{picture 16-075-0 | PackageDemo, really running. Real output - .NET SDK 10.0.114 - answered by PackageDemo; $ GET /wait/90; Your table will be ready in 1 hour, 30 minutes. $ GET /wait/5; Your table will be ready in 5 minutes. $ GET /items/1; You ordered 1 item. GET /items/3; You ordered 3 items.}}
+```text
+GET /wait/90
+Your table will be ready in 1 hour, 30 minutes.
+GET /wait/5
+Your table will be ready in 5 minutes.
+GET /items/1
+You ordered 1 item.
+GET /items/3
+You ordered 3 items.
+```
 
 The real answers. 90 minutes: your table will be ready in one hour, 30 minutes. Five minutes: five minutes. And one item, three items: singular and plural, handled for you. A small thing, but writing and testing it yourself would take time. Before adding a package to a real project, check that it’s popular, still maintained, and has a licence that allows your use. Every package you add is code you’re trusting.

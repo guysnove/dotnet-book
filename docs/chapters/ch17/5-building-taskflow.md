@@ -7,7 +7,9 @@ lesson: 5
 
 ### TaskFlow’s first real pages
 
-{{picture 17-064-0 | TaskFlow’s first real pages. A model, a place to keep tasks, a controller, and three views; - TaskRepository - TasksController - Index, Details and Create views}}
+> **A model, a place to keep tasks, a controller, and three views.**
+>
+> TaskItem, TaskRepository, TasksController, and the views Index, Details and Create.
 
 You now know all the pieces. Let’s use them to build TaskFlow’s pages. Here’s the plan. A model class, task item, for one task. A class that keeps the list of tasks, called `TaskRepository`. A tasks controller, with actions for the list, one task’s details, adding a task, and marking a task as done. And three views: Index, Details, and Create. We’ll build them in that order, and run the app after each step.
 
@@ -19,6 +21,8 @@ First, the model. Create a file called `TaskItem.cs`, in the Models folder. Line
 
 And Done, true or false. And lines 13 to 16: a method, is overdue. It takes today’s date as a parameter, and returns true if the task isn’t done, has a due date, and that date is before today. Why pass today in, instead of reading the clock inside the method? Because it makes the method easy to test. In Chapter 28, you’ll write automatic tests for it, and choose any date you like for today.
 
+[Write it here and check it](practice.md#overdue-item){ .btn }
+
 ### Keeping the tasks: Services/TaskRepository.cs
 
 {{code 17/TaskFlow/Services/TaskRepository.cs 5-20}}
@@ -27,27 +31,29 @@ Next, a class that keeps the tasks. Make a new folder called Services, and in it
 
 In Chapter 23 the repository will use a real database instead. The controller won’t need to know any SQL. It will only need small edits, because the methods also become asynchronous. Line 10: a lock. A web server answers many requests at the same time. If two requests changed the list at the very same moment, the list could be damaged. Lock blocks, which you’ll see below, make requests take turns with the list. You don’t need to understand the details yet: just know why it’s there. Lines 12 to 20: the constructor adds four sample tasks. New, followed by empty brackets and curly brackets, creates a task item and sets its properties: C# knows the type, because the list only holds task items. Their due dates are calculated from today: two days ago, tomorrow, in five days, and none. So whenever you run it, the first task is overdue, and the others aren’t.
 
-{{code 17/TaskFlow/Services/TaskRepository.cs 29-44}}
+{{code 17/TaskFlow/Services/TaskRepository.cs 22-31}}
 
 Lines 23 to 31: get all. It returns the tasks sorted: unfinished ones first, then by due date. Tasks with no due date use the biggest possible date, so they go last. These are the LINQ methods, order by and then by, from Chapter 9.
 
-{{code 17/TaskFlow/Services/TaskRepository.cs 53-66}}
+{{code 17/TaskFlow/Services/TaskRepository.cs 33-40}}
 
 Lines 34 to 40: find. It returns the task with that id, or null, if there isn’t one. That’s what the question mark after task item means.
+
+{{code 17/TaskFlow/Services/TaskRepository.cs 42-51}}
+
+Lines 42 to 51: add. It works out the next id, one more than the biggest, creates the task, adds it, and returns it.
+
+{{code 17/TaskFlow/Services/TaskRepository.cs 53-66}}
+
+And lines 54 to 66: mark done. It finds the task, and returns false if there’s no such task. Otherwise, it sets Done to true, and returns true.
 
 ### Registering the repository in Program.cs
 
 {{code 17/TaskFlow/Program.cs 1-11}}
 
-Lines 42 to 51: add. It works out the next id, one more than the biggest, creates the task, adds it, and returns it.
-
-{{code 17/TaskFlow/Program.cs 1-11}}
-
-And lines 54 to 66: mark done. It finds the task, and returns false if there’s no such task. Otherwise, it sets Done to true, and returns true.
-
-{{code 17/TaskFlow/Program.cs 1-11}}
-
 Now, how will the controller get the repository? Through dependency injection, which you met in Chapter 16. First, register it, in `Program.cs`. Line 1: using `TaskFlow.Services`, so `Program.cs` knows the class. And line 9: `builder.Services.AddSingleton`, `TaskRepository`. Singleton means: create one task repository, the first time it’s needed, and give that same object to everyone, for as long as the app runs. That’s exactly what we want: one shared list of tasks. Remember the other choice from Chapter 16: add scoped, which makes a new object for every request. For TaskFlow’s repository, that would be a serious bug. Keep that thought: it’s the subject of this chapter’s case study.
+
+[Write the repository here and check it](practice.md#task-store){ .btn }
 
 ### Why a separate repository?
 
@@ -90,7 +96,14 @@ Otherwise, lines 26 to 54: a table, with a row for each task. Line 33: the row g
 
 ### Date format codes used in TaskFlow
 
-{{picture 17-078-0 | Date format codes used in TaskFlow. Code Means Example; day of the month, no leading zero 5; ddd dddd short full day name Thu Thursday; MMM MMMM short full month name (capital M: month) Nov November; yyyy four-digit year 2026; "ddd MMM" the list's format Thu 5 Nov; the details page's format Thursday 5 November 2026; yyyy"}}
+| Code | Means | Example |
+| --- | --- | --- |
+| `d` | day of the month, no leading zero | 5 |
+| `ddd`, `dddd` | short and full day name | Thu, Thursday |
+| `MMM`, `MMMM` | short and full month name (a capital M is for month) | Nov, November |
+| `yyyy` | four-digit year | 2026 |
+| `"ddd d MMM"` | the list’s format | Thu 5 Nov |
+| `"dddd d MMMM yyyy"` | the details page’s format | Thursday 5 November 2026 |
 
 Lines 36 to 42: the due date. Line 37 formats it, like Thu five Nov. If the date is null, `?.` gives null, and the two question marks replace it with a dash. Then, if the task is overdue, a red badge. And lines 43 to 50: for tasks that aren’t done, a small form, with a Done button. It’s a form, not a link, because it changes data, and changes should always be sent with POST. More on that very soon.
 
@@ -100,13 +113,27 @@ And four ys give the year. So ddd d MMM gives Thu five Nov, in the list, and the
 
 ### /Tasks: the list, built by the server
 
-{{picture 17-080-0 | /Tasks: the list, built by the server. Screenshot. Chromium TaskFlow, on Saturday 7 November; TaskFlow Home My tasks About; My tasks 4 of 4 tasks still to do. Task Priority Due; Write report High Thu 5 Nov Call supplier High Sun 8 Nov Renew licence Medium Thu 12 Nov Plan team lunch Low; 2026 - TaskFlow - Privacy - built in Chapter 17}}
+{{picture 17-080-0 | Screenshot: /Tasks on Saturday 7 November. “4 of 4 tasks still to do”, and a table with Write report (High, Thu 5 Nov, Overdue), Call supplier (High, Sun 8 Nov), Renew licence (Medium, Thu 12 Nov) and Plan team lunch (Low, no date).}}
 
 Run the app, and click My tasks. Here’s the real result, on Saturday, the 7th of November. Four of four tasks still to do. The four sample tasks, in the table. Write report, due two days earlier, has the red overdue badge. Plan team lunch has no due date, so it shows a dash, and it’s last. The address bar says `/Tasks`. The menu, the title in the tab, and the footer came from the layout. And the page arrived complete: there’s no JavaScript involved in showing these tasks.
 
 ### One row of the real HTML
 
-{{picture 17-081-0 | One row of the real HTML. Screenshot. Real output .NET SDK 10.0.114 the second row of /Tasks, as Chromium received it; $ the row for task 2, Call supplier; <tr class="">; <td><a href="/Tasks/Details/2">Call; <td>High</td>; <td>; Sun 8 Nov; </td>; <td>; <form method="post" action="/Tasks/Done/2">; <button type="submit" class="btn btn-outline-success btn-sm">Done</button>; <input name="__RequestVerificationToken" type="hidden" (about 150 characters)">; </form>; </td>; </tr>}}
+```html
+<tr class="">
+<td><a href="/Tasks/Details/2">Call supplier</a></td>
+<td>High</td>
+<td>
+Sun 8 Nov
+</td>
+<td>
+  <form method="post" action="/Tasks/Done/2">
+    <button type="submit" class="btn btn-outline-success btn-sm">Done</button>
+    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8O48chkRIR… (about 150 characters)">
+  </form>
+</td>
+</tr>
+```
 
 Let’s look at the HTML of one row, as the browser received it. This is the row for Call supplier. The class attribute is empty, because the task isn’t done. The link’s H ref is `/Tasks/Details/2`, written by the tag helper. The date became Sun eight Nov. There’s no badge, because it isn’t overdue. And the form: method post, action `/Tasks/Done/2`. Inside it, after the button, there’s an input you didn’t write: type hidden, name `__RequestVerificationToken`, with a long, random value. I’ve shortened it.
 
@@ -124,7 +151,7 @@ Line 14 formats the date in full: the day’s name, the date, the month’s name
 
 ### /Tasks/Details/1
 
-{{picture 17-084-0 | /Tasks/Details/1. Screenshot. Chromium - after clicking 'Write report'; TaskFlow Home About; Write report Priority High Due Thursday 5 November 2026; Status; Back to my tasks; 2026 - TaskFlow - Privacy - built in Chapter 17}}
+{{picture 17-084-0 | Screenshot: the details page of Write report. Priority: High. Due: Thursday 5 November 2026. Status: a red Overdue badge. Below it is a link, Back to my tasks.}}
 
 Line 33: a link back to the list.
 
@@ -132,7 +159,7 @@ Click Write report in the list, and here’s its details page. The address: `/Ta
 
 ### The whole journey of GET /Tasks/Details/1
 
-{{picture 17-086-0 | The whole journey of GET /Tasks/Details/1. Browser Middleware Routing new TasksController GET /Tasks/Details/1 static files? no Tasks - Details - id=1 + the TaskRepository; Response _Layout.cshtml Details.cshtml Details(1) 200 OK, the HTML @RenderBody() @model Find(1) > the task}}
+{{picture 17-086-0 | Eight steps. The browser sends GET /Tasks/Details/1. Middleware: is it a static file? No. Routing: Tasks, Details, id = 1. A new TasksController is made, with the TaskRepository. Details(1) calls Find(1) and gets the task. Details.cshtml, with @model TaskItem, makes HTML. _Layout.cshtml puts it at @RenderBody(). The response is 200 OK with the HTML.}}
 
 Let’s pause, and follow that one click from start to finish, because now you know every step. The browser sends GET `/Tasks/Details/1`. It passes through the middleware in `Program.cs`. Static assets checks whether it’s a file in wwwroot. It isn’t, so it carries on. Routing matches the default pattern: controller Tasks, action Details, and id one. ASP.NET Core creates a new tasks controller, and passes the singleton task repository into its constructor. It calls Details, with id one. Model binding filled in the one.
 
@@ -140,7 +167,7 @@ The action asks the repository to find task one, and gets it back. The action re
 
 ### /Tasks/Details/99: a task that doesn’t exist
 
-{{picture 17-087-0 | /Tasks/Details/99: a task that doesn’t exist. A screenshot of the page in the browser. The text of the lesson describes it.}}
+{{picture 17-087-0 | Screenshot: /Tasks/Details/99. A blank page, with status 404 and an empty body.}}
 
 And one more unusual case: `/Tasks/details/99`. There’s no task 99, so Find returned null, and the action returned Not Found. Curl confirmed: 404, content length zero. And in the browser, a blank page. That’s the correct status code, and much better than a crash. Without the null check, the view would have tried to read `Model.Title` from null, and the visitor would get a 500 error instead. A friendlier not found page comes in Chapter 18.
 
@@ -148,7 +175,9 @@ And one more unusual case: `/Tasks/details/99`. There’s no task 99, so Find re
 
 ### Guided exercise 2: the list and details pages
 
-{{picture 17-088-0 | Guided exercise 2: the list and details pages. Build Taskitem, TaskRepository, TasksController (Index, Details) and two views; Then test: /Tasks, a details page, a task with no due date, and /Tasks/Details/99.}}
+> **Build TaskItem, TaskRepository, TasksController (Index, Details) and two views.**
+>
+> Then test `/Tasks`, a details page, a task with no due date, and `/Tasks/Details/99`.
 
 Guided exercise two: build everything from this section yourself, in your own TaskFlow project.
 

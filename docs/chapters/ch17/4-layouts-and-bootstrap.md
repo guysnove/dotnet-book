@@ -9,7 +9,7 @@ lesson: 4
 
 ### View + layout = the page
 
-{{picture 17-050-0 | View + layout = the page. The view The layout One complete page; Tasks/Index.cshtml: just the middle Shared/_Layout.cshtml: <head>, the view placed where of the page menu, footer @RenderBody() is}}
+{{picture 17-050-0 | The view, Tasks/Index.cshtml, is just the middle of the page. The layout, Shared/_Layout.cshtml, has the head, the menu and the footer. Together they make one complete page: the view is placed where @RenderBody() is.}}
 
 You’ve seen that every page has the same menu bar and footer, but the Greet view contained only a heading and some paragraphs. Where did the rest come from? From the layout. A view only describes the middle of its page: the part that’s different on every page. The layout is a shared frame: the doctype, the head with the stylesheets, the menu, and the footer. The view runs first, and its HTML is kept aside.
 
@@ -33,27 +33,39 @@ Lines 52 to 54: three scripts: jQuery, Bootstrap’s JavaScript, which opens the
 
 ### Who chooses the layout? _ViewStart.cshtml
 
-{{picture 17-053-0 | Who chooses the layout? _ViewStart.cshtml. Text in a terminal window. The text of the lesson describes it.}}
+{{code 17/TaskFlow/Views/_ViewStart.cshtml 1-3}}
 
 How does every view know to use this layout? Through `_ViewStart.cshtml`, in the Views folder. Its code runs before every view, and sets `Layout = "_Layout"`. That’s the whole file. So every view gets the layout automatically. A single view can choose a different layout, or none at all, by setting Layout itself, in its own code block. For example, `Layout = null` gives a page with no layout, which is occasionally useful for something like a printable page.
 
 ### Shared using lines: _ViewImports.cshtml
 
-{{picture 17-054-0 | Shared using lines: _ViewImports.cshtml. TaskFlow/Views/_ViewImports.cshtml; ﻿@using TaskFlow; using TaskFlow.Models}}
+{{code 17/TaskFlow/Views/_ViewImports.cshtml 1-3}}
 
 And `_ViewImports.cshtml`. Its lines apply to every view in the folder, and its subfolders. Lines 1 and 2: `@using` TaskFlow, and `@using` `TaskFlow.Models`. Like using lines in C#, they mean views can write task item, instead of `TaskFlow.Models.TaskItem`. That’s why the Greet view could say `@model` Greeting, without a namespace. And line 3: at add tag helper, star, comma, `Microsoft.ASP`.NET Core dot `Mvc.TagHelpers`. This switches on all the built-in tag helpers. If you ever see asp dash attributes appearing unchanged in your HTML, check that this line is present.
 
 ### Three ways to pass data to a view
 
-{{picture 17-055-0 | Three ways to pass data to a view. Checked by the; How Use it for; return View(task); + @model Model Taskitem yes the page's main data ViewData ViewData["Title"] = "About"; small extras, like the title; quotes ViewBag ViewBag.Title = "About"; no: dynamic the same as ViewData a message that must; TempData TempData["Message"] no; survive a redirect}}
+| What to compare | How | Checked by the compiler? | Use it for |
+| --- | --- | --- | --- |
+| Model | `return View(task);` and `@model TaskItem` | yes | the page’s main data |
+| ViewData | `ViewData["Title"] = "About";` | no: a name in quotes | small extras, like the title |
+| ViewBag | `ViewBag.Title = "About";` | no: dynamic | the same as ViewData |
+| TempData | `TempData["Message"] = "…";` | no | a message that must survive a redirect |
 
 You’ve now seen several ways for a controller, or a view, to pass data along. Let’s compare them, because beginners often mix them up. The model: the controller passes it with View, and the view declares its type with `@model`. The compiler checks every use, as you’ll see in the debugging section. Use the model for the page’s main data. This should be your first choice. `ViewData`: a dictionary of named values. Fine for small extras, like the page’s title.
 
 But the name is just text in quotes, so a spelling mistake isn’t caught: you just get nothing. `ViewBag`: the same storage as `ViewData`, written with a dot instead of square brackets. It’s dynamic, which means the compiler doesn’t check it either. You’ll see it in older examples online. This course uses `ViewData`, because it’s clearer that the values aren’t checked. And `TempData`, which keeps a value until the next request reads it, even across a redirect. You’ll use it in TaskFlow for a success message, shown once, after adding a task.
 
+{{ask ch17-layout}}
+
 ### The strange b-... attributes
 
-{{picture 17-056-0 | The strange b-... attributes. Real output - .NET SDK 10.0.114 the start of TaskFlow's <header>, from curl /Tasks; $ curl http://Localhost:5135/Tasks; <header; <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-1i.. <div b-0q78196033; <a class="navbar-brand" href="/">TaskFlow</a>}}
+```html
+<header b-oq78i96033>
+    <nav b-oq78i96033 class="navbar navbar-expand-sm navbar-toggleable-sm …">
+        <div b-oq78i96033 class="container-fluid">
+            <a class="navbar-brand" href="/">TaskFlow</a>
+```
 
 If you look at the HTML of any page, you’ll notice odd attributes, like b dash, followed by ten letters and numbers. Here’s the real start of TaskFlow’s header. They come from a feature called CSS isolation. The template includes a file called `_Layout.cshtml.css`, next to the layout. Its rules should apply only to the layout’s elements. So when the app is built, ASP.NET Core gives every element in the layout this extra attribute, and rewrites the CSS rules to match only elements that have it.
 
@@ -63,7 +75,15 @@ The result is the TaskFlow dot `styles.css` file you saw in the network list. Yo
 
 ### Bootstrap classes you’ll see in TaskFlow
 
-{{picture 17-057-0 | Bootstrap classes you’ll see in TaskFlow. class What it does; container centres the content, with a sensible maximum width navbar the menu bar, which folds away on small screens; btn btn-primary btn-sm a button (or a link that looks like one): blue, small table a tidy table, with lines between rows; alert alert-success a coloured message box (green: success, red: danger) badge text-bg-danger a small coloured label, like 'Overdue'; form-control form-select mb-3 full-width form fields, with space below}}
+| Class | What it does |
+| --- | --- |
+| `container` | centres the content, with a sensible maximum width |
+| `navbar …` | the menu bar, which folds away on small screens |
+| `btn btn-primary btn-sm` | a button (or a link that looks like one): blue, small |
+| `table` | a tidy table, with lines between rows |
+| `alert alert-success` | a coloured message box (green: success, red: danger) |
+| `badge text-bg-danger` | a small coloured label, like “Overdue” |
+| `form-control form-select mb-3` | full-width form fields, with space below |
 
 The template uses Bootstrap, so TaskFlow will too. Bootstrap is a large CSS file with ready-made classes. You add a class to an element, and it gets a finished look. You wrote all your CSS by hand in Chapters 13 and 14, which is the best way to learn. Bootstrap is a shortcut that many real projects use. Container centres the content. Navbar and its friends make the menu bar. BTN makes a button. BTN primary makes it blue, and BTNSM makes it small.
 
@@ -73,7 +93,9 @@ You can put these classes on a link too, so that it looks like a button. Table g
 
 ### Guided exercise 1: TaskFlow’s menu and About page
 
-{{picture 17-058-0 | Guided exercise 1: TaskFlow’s menu and About page. Add an About page, and put TaskFlow's own links In the menu; 1 action (About), 1 view (Views/Home/About.cshtml), and 3 links in _Layout.cshtml: Home, My tasks, About.}}
+> **Add an About page, and put TaskFlow’s own links in the menu.**
+>
+> One action (About), one view (`Views/Home/About.cshtml`), and three links in `_Layout.cshtml`: Home, My tasks, About.
 
 Time for the first guided exercise.
 
@@ -105,12 +127,24 @@ Step three: the menu, in the layout. Three list items, each with a link. Home: h
 
 ### Checking the result: the menu’s real HTML
 
-{{picture 17-062-0 | Checking the result: the menu’s real HTML. A screenshot of the page in the browser. The text of the lesson describes it.}}
+```html
+<ul b-oq78i96033 class="navbar-nav flex-grow-1">
+    <li b-oq78i96033 class="nav-item">
+        <a class="nav-link text-dark" href="/">Home</a>
+    </li>
+    <li b-oq78i96033 class="nav-item">
+        <a class="nav-link text-dark" href="/Tasks">My tasks</a>
+    </li>
+    <li b-oq78i96033 class="nav-item">
+        <a class="nav-link text-dark" href="/Home/About">About</a>
+    </li>
+</ul>
+```
 
 And here’s the menu’s real HTML, as the browser received it. The tag helpers produced three H refs: slash, `/Tasks`, and `/Home/About`. One warning: tag helpers don’t check that the controller really exists. I tested it: a link with `asp-controller="Nope"`, a controller that doesn’t exist, became `href="/Nope"`, with no error at all. Clicking it gives a 404. So after changing the menu, click every link.
 
 ### The About page
 
-{{picture 17-063-0 | The About page. Screenshot. localhost:5135/Home/About Chromium TaskFlow; TaskFlow Home My tasks About; About TaskFlow; TaskFlow is the project we build together in this course. So far it is an ASP.NET Core MVC application that lists, shows and adds tasks. The tasks live in the server's memory, so they disappear when the app stops. 2026 - TaskFlow - Privacy - built in Chapter 17}}
+{{picture 17-063-0 | Screenshot: the page About TaskFlow, with the menu Home, My tasks and About, and two short paragraphs about the project.}}
 
 And the About page, in Chromium. The new menu, with Home, My tasks, and About. The heading and paragraphs from `About.cshtml`. The footer, from the layout. And in the tab, the title: About, dash, TaskFlow. Exercise one is done.

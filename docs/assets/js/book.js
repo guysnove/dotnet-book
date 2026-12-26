@@ -46,9 +46,12 @@
         const f = errs[0].file; if (f && f !== L.ed.cur) L.ed.show(f); L.ed.mark({ err: errs.filter(p => !p.file || p.file === L.ed.cur).map(p => p.line) }); const b = el("div", "probs");
         errs.slice(0, 3).forEach(p => { const x = el("p"); x.append(el("strong", "", `${p.file ? p.file + ", line" : "Line"} ${p.line}, ${p.id}: `), p.message); if (LAB.HELP[p.id]) x.append(el("br"), LAB.HELP[p.id]); b.append(x); }); res.replaceChildren(el("p", "", "The program did not run yet, because the compiler found a mistake. Fix the first one, then check again."), b);
       }
+      // A mistake outside Program.cs is in the file that the reader changed.
+      const guess = () => { const o = names.filter(f => f !== "Program.cs"), c = o.filter(f => files[f] !== d.start[f]); return o.length === 1 ? o[0] : c.length === 1 ? c[0] : ""; };
+      const where = async errs => { await LAB.locate(files, errs); errs.forEach(p => { if (p.file !== "Program.cs") p.file = p.file || (names.length > 1 ? guess() : ""); }); return errs; };
       function judge(t, r) {
         const all = r.text, crash = all.includes("\u0003"), typed = t.type && t.type.length, cut = t.add || t.main ? all.lastIndexOf(MARK) : typed ? all.lastIndexOf("\u0002") : 0, out = plain(t.whole ? all.replace(/\u0001[^\u0002]*\u0002/g, "\n") : cut < 0 ? "" : all.slice(t.add || t.main ? cut + MARK.length : typed ? cut + 1 : 0)).trim(), ns = numbers(out), ls = rows_(out); let note = "", early = false;
-        const code = names.map(f => files[f]).join("\n").replace(/^\s*\/\/.*$/gm, ""), is = (rx, s) => new RegExp(rx, "iu").test(s);
+        const code = names.filter(f => f !== "AspNetCore.cs").map(f => files[f]).join("\n").replace(/^\s*\/\/.*$/gm, ""), is = (rx, s) => new RegExp(rx, "iu").test(s);
         if (typed && cut < 0) note = "Your program did not read the answer. Use Console.ReadLine()."; else if (crash && byCall && cut < 0) { note = "Your own lines crashed before the test could start. Choose “Run it” to see the message."; early = true; } else if (crash) note = "Your program crashed."; else if (r.needsInput) note = byCall ? "The test cannot type an answer, so please remove Console.ReadLine()." : typed ? "Your program asks for more answers than the exercise describes." : "This program should not ask for anything."; else if (!out && !t.code) note = typed ? "Your program printed nothing after the answer." : byCall ? "There was no answer." : "Your program printed nothing.";
         const ok = !note && (t.has || []).every(w => hasWord(out, w)) && !(t.not || []).some(w => hasWord(out, w)) && (t.num || []).every(x => near(ns, x)) && !(t.nonum || []).some(x => near(ns, x)) && (!t.seq || run(ns, t.seq)) && (!t.lines || t.lines.join("\n") === ls.join("\n")) && !(ls.length < (t.minlines || 0)) && !(ls.length > (t.maxlines || 1e9)) && (!t.rx || is(t.rx, out)) && (!t.rxall || is(t.rxall, plain(all))) && (!t.code || is(t.code, code));
         return { t, ok, out, note, early };
@@ -72,10 +75,10 @@
         if (d.sql) return goSql(); if (d.web) return goWeb(); if (busy) return; busy = true; check.disabled = true; L.probs.replaceChildren(); L.stepBox.hidden = true; L.ed.mark({}); L.con.replaceChildren(el("span", "hint", "Choose “Run it” to try the program yourself.")); res.replaceChildren(el("p", "small", "Checking. The first time, this downloads the C# compiler (about 10 MB)."));
         const rows = [], mine = files["Program.cs"], free = () => { check.disabled = false; busy = false; }; let stop = null;
         try {
-          if (byCall) { const r = await runCSharp(d.tests[0].main ? { ...files, "Program.cs": "Console.WriteLine();\n" } : files, "", false, 1), errs = r.problems.filter(p => p.error); if (errs.length) { if (d.tests[0].main && names.length === 2) errs.forEach(p => { p.file = names.find(f => f !== "Program.cs"); }); broken(errs); free(); return; } }
+          if (byCall) { const r = await runCSharp(d.tests[0].main ? { ...files, "Program.cs": "Console.WriteLine();\n" } : files, "", false, 1), errs = r.problems.filter(p => p.error); if (errs.length) { broken(d.tests[0].main ? (errs.forEach(p => { p.file = guess(); }), errs) : await where(errs)); free(); return; } }
           for (const t of d.tests) {
             const r = await runCSharp({ ...files, "Program.cs": t.main ? t.main.replace("§", SAY) : t.add ? mine + SAY + t.add + "\n" : mine }, (t.type || []).map(x => x + "\n").join(""), false, 1), errs = r.problems.filter(p => p.error);
-            if (errs.length && !byCall) { broken(await LAB.locate(files, errs)); free(); return; }
+            if (errs.length && !byCall) { broken(await where(errs)); free(); return; }
             rows.push(errs.length ? { t, ok: false, out: "", note: `The test could not use your code. The compiler says: ${errs[0].message.replace(/\.?$/, ".")} Check the names and the parameters.` } : judge(t, r));
           }
         } catch (e) { if (/10 seconds/.test(e.message)) { if (rows.length < d.tests.length) rows.push({ t: d.tests[rows.length], ok: false, out: "", note: e.message }); } else stop = e.message; }
