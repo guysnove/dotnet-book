@@ -9622,3 +9622,960 @@ quick-delete:
     say: a message with 404
     js: const D=()=>$$('#quick-list li').map(l=>[l,[...l.querySelectorAll('button')].find(b=>/delete/i.test(b.textContent))]);await wait(60);const b=D()[0]&&D()[0][1];if(!b)return [false,'no button'];await fetch('/api/tasks/1',{method:'DELETE',headers:{'X-CSRF-TOKEN':'secret-token-198'}});b.click();await wait(80);const m=$('#quick-message').textContent;return [/404/.test(m), m||'(no message)']
     hint: Look at response.status. Everything but 204 needs a message.
+safe-query:
+  chapter: 27
+  title: A search that can’t be attacked
+  task: 'This search is made by gluing strings, so a visitor can change the command. Repair it. The two **values** travel as the parameters `$user` and `$term`. The **column** to sort by can’t be a parameter, so choose it from a fixed list: Title, Due or Priority. Anything else means Title.'
+  start:
+    TaskSearch.cs: |
+      public record SqlCommandText(string Text, Dictionary<string, object> Parameters);
+
+      public static class TaskSearch
+      {
+          // The tasks of one user whose title contains the term. sort is "title", "due" or "priority".
+          public static SqlCommandText Build(int userId, string term, string? sort, bool descending)
+          {
+              string sql = "SELECT Id, Title FROM Tasks WHERE UserId = " + userId
+                         + " AND Title LIKE '%" + term + "%'"
+                         + " ORDER BY " + sort + (descending ? " DESC" : "");
+              return new SqlCommandText(sql, new Dictionary<string, object>());
+          }
+      }
+    Program.cs: |
+      var normal = TaskSearch.Build(1, "report", "due", false);
+      Console.WriteLine(normal.Text);
+
+      // What does the command look like now?
+      var attack = TaskSearch.Build(1, "' OR 1=1 --", "Title; DROP TABLE Tasks; --", false);
+      Console.WriteLine(attack.Text);
+      foreach (var p in attack.Parameters)
+      {
+          Console.WriteLine($"{p.Key} = {p.Value}");
+      }
+  hints:
+  - In the text of the command, write `UserId = $user`, and add `["$user"] = userId` to the dictionary.
+  - '`LIKE ''%'' || $term || ''%''`: in SQLite, `||` joins texts. The term itself is never part of the command.'
+  - 'For the column, use a switch expression: `"due" => "Due"`, `"priority" => "Priority"`, and `_ => "Title"` for everything else.'
+  model:
+    TaskSearch.cs: |
+      public record SqlCommandText(string Text, Dictionary<string, object> Parameters);
+
+      public static class TaskSearch
+      {
+          // The tasks of one user whose title contains the term. sort is "title", "due" or "priority".
+          public static SqlCommandText Build(int userId, string term, string? sort, bool descending)
+          {
+              // A column can't be a parameter. So it's chosen from a fixed list, never copied from the input.
+              string column = sort switch
+              {
+                  "due" => "Due",
+                  "priority" => "Priority",
+                  _ => "Title",
+              };
+              string sql = "SELECT Id, Title FROM Tasks WHERE UserId = $user AND Title LIKE '%' || $term || '%'"
+                         + " ORDER BY " + column + (descending ? " DESC" : "");
+              return new SqlCommandText(sql, new Dictionary<string, object> { ["$user"] = userId, ["$term"] = term });
+          }
+      }
+  tests:
+  - label: a normal search
+    main: |-
+      var c = TaskSearch.Build(7, "report", "title", false);
+      §
+      Console.WriteLine($"{c.Text} | {string.Join(", ", c.Parameters.OrderBy(p => p.Key).Select(p => p.Key + "=" + p.Value))}");
+    rx: \$user.*\$term.*ORDER BY Title \| .*\$term=%?report%?, \$user=7
+    say: 'two parameters: $term=report and $user=7'
+    hint: Write the names $user and $term in the command, and put the values in the dictionary.
+  - label: the attack ’ OR 1=1 --
+    main: |-
+      var c = TaskSearch.Build(1, "' OR 1=1 --", "title", false);
+      §
+      Console.WriteLine($"{(c.Text.Contains("1=1") ? "in the command!" : "only in a parameter")}, {c.Parameters.Values.Any(v => v.ToString()!.Contains("1=1"))}");
+    rx: ^only in a parameter, True$
+    say: only in a parameter, True
+    hint: The term must never be joined to the text with +.
+  - label: sort by due, the latest first
+    main: |-
+      var c = TaskSearch.Build(1, "x", "due", true);
+      §
+      Console.WriteLine(c.Text);
+    rx: ORDER BY Due DESC;?$
+    say: … ORDER BY Due DESC
+    hint: A bool chooses the word DESC. That is safe, because the word comes from your code.
+  - label: sort by priority
+    main: |-
+      var c = TaskSearch.Build(1, "x", "priority", false);
+      §
+      Console.WriteLine(c.Text);
+    rx: ORDER BY Priority;?$
+    say: … ORDER BY Priority
+    hint: Add it to the list of columns.
+  - label: sort by “Title; DROP TABLE Tasks; --”
+    main: |-
+      var c = TaskSearch.Build(1, "x", "Title; DROP TABLE Tasks; --", false);
+      §
+      Console.WriteLine(c.Text);
+    rx: ^(?!.*DROP).*ORDER BY Title;?$
+    say: … ORDER BY Title
+    hint: Never copy the text. Choose one of your own three names.
+  - label: no sort at all
+    main: |-
+      var c = TaskSearch.Build(1, "x", null, false);
+      §
+      Console.WriteLine(c.Text);
+    rx: ORDER BY Title;?$
+    say: … ORDER BY Title
+    hint: '`_ => "Title"` also catches null.'
+safe-comment:
+  chapter: 27
+  title: Show what a visitor typed, safely
+  task: 'This method writes a comment into a page, exactly as it was typed. So a visitor can add code to the page. Encode the name and the text. For the website, encoding isn’t enough: show the link only if the address starts with http or https. Otherwise leave it out.'
+  start:
+    CommentView.cs: |
+      using System.Text.Encodings.Web;
+
+      public static class CommentView
+      {
+          // One comment as HTML: the name, a link to the person's site, and the text.
+          public static string Render(string name, string? website, string text)
+          {
+              string link = $" <a href=\"{website}\">website</a>";
+              return $"<article><h2>{name}{link}</h2><p>{text}</p></article>";
+          }
+      }
+    Program.cs: |
+      Console.WriteLine(CommentView.Render("Ana", "https://example.com", "Great cake!"));
+      Console.WriteLine(CommentView.Render("Ben", null, "I <3 coffee & tea"));
+      Console.WriteLine(CommentView.Render("<img src=x onerror=\"alert('hi')\">", "javascript:alert('hi')", "Hello"));
+  hints:
+  - '`HtmlEncoder.Default.Encode(text)` changes `<` into `&lt;`, and so on. The browser then shows the text instead of using it.'
+  - '`Uri.TryCreate(website, UriKind.Absolute, out Uri? uri)` is false for null and for nonsense. Then look at `uri.Scheme`.'
+  - Encode the address too, because it stands inside an attribute.
+  model:
+    CommentView.cs: |
+      using System.Text.Encodings.Web;
+
+      public static class CommentView
+      {
+          // One comment as HTML: the name, a link to the person's site, and the text.
+          public static string Render(string name, string? website, string text)
+          {
+              string link = "";
+              // Encoding isn't enough here: "javascript:" is a valid address. Allow only two kinds.
+              if (Uri.TryCreate(website, UriKind.Absolute, out Uri? uri) && (uri.Scheme == "http" || uri.Scheme == "https"))
+              {
+                  link = $" <a href=\"{HtmlEncoder.Default.Encode(website!)}\">website</a>";
+              }
+              return $"<article><h2>{HtmlEncoder.Default.Encode(name)}{link}</h2><p>{HtmlEncoder.Default.Encode(text)}</p></article>";
+          }
+      }
+  tests:
+  - label: a normal comment
+    main: |-
+      §
+      Console.WriteLine(CommentView.Render("Ana", "https://example.com", "Great cake!"));
+      Console.WriteLine(CommentView.Render("Ana", null, "a < b"));
+    say: the article, with a link. And “a < b” as text
+    hint: A normal comment must look as before.
+    has:
+    - <article><h2>Ana <a href="https://example.com">website</a></h2><p>Great cake!</p></article>
+    - a &lt; b
+  - label: a name with an image tag
+    main: |-
+      §
+      string html = CommentView.Render("<img src=x onerror=alert(1)>", null, "Hi");
+      Console.WriteLine($"{html.Contains("<img")}, {html.Contains("&lt;img")}");
+    rx: ^False, True$
+    say: no <img, but &lt;img
+    hint: Encode the name.
+  - label: a text with a script
+    main: |-
+      §
+      string html = CommentView.Render("Ben", null, "<script>alert(1)</script>");
+      Console.WriteLine($"{html.Contains("<script")}, {html.Contains("&lt;script")}");
+    rx: ^False, True$
+    say: no <script, but &lt;script
+    hint: Encode the text.
+  - label: the website javascript:alert(1)
+    main: |-
+      §
+      string html = CommentView.Render("Ben", "javascript:alert(1)", "<b>");
+      Console.WriteLine($"{html.Contains("javascript", StringComparison.OrdinalIgnoreCase)}, {html.Contains("<a ")}, {html.Contains("<b>")}");
+    rx: ^False, False, False$
+    say: no link at all
+    hint: Allow only http and https.
+  - label: no website
+    main: |-
+      §
+      string html = CommentView.Render("Ben", null, "<b>");
+      Console.WriteLine($"{html.Contains("<a ")}, {html.Contains("<b>")}, {html.Contains("Ben")}");
+    rx: ^False, False, True$
+    say: no link, and the name is there
+    hint: For null, leave the link out.
+  - label: a website with a quote in it
+    main: |-
+      §
+      string html = CommentView.Render("Ben", "https://x.example/\" onclick=\"alert(1)", "Hi");
+      Console.WriteLine(html.Contains("\" onclick=\"") ? "the attribute was closed" : "safe");
+      Console.WriteLine(CommentView.Render("Ben", null, "<i>").Contains("<i>") ? "not encoded" : "encoded");
+    say: safe, and encoded
+    hint: Encode the address inside the attribute too.
+    lines:
+    - safe
+    - encoded
+safe-headers:
+  chapter: 27
+  title: Four headers for every response
+  task: 'Write the middleware. It adds `X-Content-Type-Options: nosniff`, a `Referrer-Policy`, a `Permissions-Policy`, and a `Content-Security-Policy`. The policy allows scripts only from your own files (`script-src ''self''`), and lets no other site show TaskFlow in a frame (`frame-ancestors ''none''`). Then register it in Program.cs, in the right place: **every** response needs the headers, also /old and a 404.'
+  start:
+    SecurityHeadersMiddleware.cs: |
+      public class SecurityHeadersMiddleware
+      {
+          private readonly RequestDelegate _next;
+
+          public SecurityHeadersMiddleware(RequestDelegate next)
+          {
+              _next = next;
+          }
+
+          public Task InvokeAsync(HttpContext context)
+          {
+              // Add the four headers here.
+
+              return _next(context);
+          }
+      }
+    Program.cs: |
+      var app = WebApplication.CreateBuilder(args).Build();
+
+      // Maintenance: /old is answered here, and goes no further.
+      app.Use(async (context, next) =>
+      {
+          if (context.Request.Path == "/old")
+          {
+              context.Response.StatusCode = 410;
+              await context.Response.WriteAsync("This page is gone.");
+              return;
+          }
+          await next(context);
+      });
+
+      // Add your middleware. Where?
+
+      app.MapGet("/", () => "Welcome to TaskFlow");
+      app.Run();
+
+      Server.Headers("/");
+      Server.Headers("/old");
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - '`context.Response.Headers["X-Content-Type-Options"] = "nosniff";`'
+  - 'The policy is one text. A semicolon separates its rules: `"default-src ''self''; script-src ''self''; frame-ancestors ''none''"`.'
+  - '`app.UseMiddleware<SecurityHeadersMiddleware>();` The step for /old answers alone. So your middleware must come before it.'
+  model:
+    SecurityHeadersMiddleware.cs: |
+      public class SecurityHeadersMiddleware
+      {
+          private readonly RequestDelegate _next;
+
+          public SecurityHeadersMiddleware(RequestDelegate next)
+          {
+              _next = next;
+          }
+
+          public Task InvokeAsync(HttpContext context)
+          {
+              var headers = context.Response.Headers;
+              headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self'; "
+                                                 + "img-src 'self' data:; object-src 'none'; frame-ancestors 'none'";
+              headers["X-Content-Type-Options"] = "nosniff";
+              headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+              headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+              return _next(context);
+          }
+      }
+    Program.cs: |
+      var app = WebApplication.CreateBuilder(args).Build();
+
+      app.UseMiddleware<SecurityHeadersMiddleware>();   // first, so that every response gets the headers
+
+      // Maintenance: /old is answered here, and goes no further.
+      app.Use(async (context, next) =>
+      {
+          if (context.Request.Path == "/old")
+          {
+              context.Response.StatusCode = 410;
+              await context.Response.WriteAsync("This page is gone.");
+              return;
+          }
+          await next(context);
+      });
+
+      app.MapGet("/", () => "Welcome to TaskFlow");
+      app.Run();
+
+      Server.Headers("/");
+      Server.Headers("/old");
+  tests:
+  - label: nosniff
+    add: Server.Headers("/");
+    rx: 'X-Content-Type-Options: nosniff'
+    say: 'X-Content-Type-Options: nosniff'
+    hint: Is the middleware registered with `app.UseMiddleware<…>()`?
+  - label: the two other small headers
+    add: Server.Headers("/");
+    say: a Referrer-Policy and a Permissions-Policy
+    hint: For example `strict-origin-when-cross-origin` and `camera=(), microphone=()`.
+    has:
+    - 'Referrer-Policy:'
+    - 'Permissions-Policy:'
+  - label: the Content-Security-Policy
+    add: Server.Headers("/");
+    rx: 'Content-Security-Policy: (?=[^\n]*script-src ''self''(;|$|\n))(?=[^\n]*frame-ancestors ''none'')(?![^\n]*unsafe)'
+    say: script-src 'self' and frame-ancestors 'none'
+    hint: 'Don’t add ''unsafe-inline'': it allows exactly what the policy should stop.'
+  - label: a page that doesn’t exist
+    add: Server.Headers("/nothing");
+    say: 404, with the headers
+    hint: A middleware near the start sees every response.
+    has:
+    - 404 Not Found
+    - 'X-Content-Type-Options: nosniff'
+  - label: /old, answered by another middleware
+    add: Server.Headers("/old");
+    say: 410, with the headers
+    hint: The step for /old never calls next. So your middleware must stand before it.
+    has:
+    - '410'
+    - 'X-Content-Type-Options: nosniff'
+slow-down:
+  chapter: 27
+  title: 'Too many attempts: 429, and when to come back'
+  task: ASP.NET Core has a rate limiter. Here you build a small one, to see how it works. **TryEnter** allows 5 tries for each address in one minute. The first try starts the minute. When it’s over, the count begins again. The **middleware** answers a refused try with 429, the header `Retry-After` in whole seconds, and a text with “Too many attempts”.
+  start:
+    SignInLimiter.cs: |
+      // At most "limit" tries for each key (here: an IP address) in each window of time.
+      public class SignInLimiter
+      {
+          private readonly int _limit;
+          private readonly TimeSpan _window;
+          private readonly TimeProvider _time;
+          private readonly Dictionary<string, (DateTimeOffset Start, int Count)> _tries = new();
+
+          public SignInLimiter(int limit, TimeSpan window, TimeProvider time)
+          {
+              _limit = limit;
+              _window = window;
+              _time = time;
+          }
+
+          // True if the try is allowed. Otherwise wait is the time until the next window.
+          public bool TryEnter(string key, out TimeSpan wait)
+          {
+              wait = TimeSpan.Zero;
+              return true;
+          }
+      }
+
+      public class LimiterMiddleware
+      {
+          private readonly RequestDelegate _next;
+          private readonly SignInLimiter _limiter;
+
+          public LimiterMiddleware(RequestDelegate next, SignInLimiter limiter)
+          {
+              _next = next;
+              _limiter = limiter;
+          }
+
+          public async Task InvokeAsync(HttpContext context)
+          {
+              string address = context.Request.Query["ip"];   // in a real app: context.Connection.RemoteIpAddress
+
+              if (context.Request.Path == "/account/signin" && !_limiter.TryEnter(address, out TimeSpan wait))
+              {
+                  // Too many tries: 429, the header Retry-After in whole seconds, and a friendly text.
+
+                  return;
+              }
+              await _next(context);
+          }
+      }
+    Program.cs: |
+      var clock = new TestClock();
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton(new SignInLimiter(5, TimeSpan.FromMinutes(1), clock));
+      var app = builder.Build();
+      app.UseMiddleware<LimiterMiddleware>();
+      app.MapPost("/account/signin", () => "Email or password is incorrect.");
+      app.MapGet("/", () => "Welcome");
+      app.Run();
+
+      for (int i = 1; i <= 6; i++)
+      {
+          Server.Post("/account/signin?ip=10.0.0.7");
+      }
+      clock.Now += TimeSpan.FromSeconds(61);
+      Server.Post("/account/signin?ip=10.0.0.7");
+    Clock.cs: |
+      // A clock that you can turn forward.
+      public class TestClock : TimeProvider
+      {
+          public DateTimeOffset Now { get; set; } = new(2026, 11, 8, 9, 0, 0, TimeSpan.Zero);
+          public override DateTimeOffset GetUtcNow() => Now;
+      }
+    AspNetCore.cs: '@@AspNetCore.cs'
+  hints:
+  - 'Keep two things for each key: when its window started, and how many tries there were. `_tries.TryGetValue(key, out var tries)` finds them.'
+  - 'No entry yet, or `now >= tries.Start + _window`: start again with `(now, 0)`.'
+  - The waiting time is `tries.Start + _window - now`. Round it up with `Math.Ceiling`.
+  - '`context.Response.StatusCode = StatusCodes.Status429TooManyRequests;` and then `await context.Response.WriteAsync("…");`'
+  model:
+    SignInLimiter.cs: |
+      // At most "limit" tries for each key (here: an IP address) in each window of time.
+      public class SignInLimiter
+      {
+          private readonly int _limit;
+          private readonly TimeSpan _window;
+          private readonly TimeProvider _time;
+          private readonly Dictionary<string, (DateTimeOffset Start, int Count)> _tries = new();
+
+          public SignInLimiter(int limit, TimeSpan window, TimeProvider time)
+          {
+              _limit = limit;
+              _window = window;
+              _time = time;
+          }
+
+          // True if the try is allowed. Otherwise wait is the time until the next window.
+          public bool TryEnter(string key, out TimeSpan wait)
+          {
+              wait = TimeSpan.Zero;
+              var now = _time.GetUtcNow();
+              if (!_tries.TryGetValue(key, out var tries) || now >= tries.Start + _window)
+              {
+                  tries = (now, 0);                       // a new window starts
+              }
+              if (tries.Count >= _limit)
+              {
+                  wait = tries.Start + _window - now;
+                  return false;
+              }
+              _tries[key] = (tries.Start, tries.Count + 1);
+              return true;
+          }
+      }
+
+      public class LimiterMiddleware
+      {
+          private readonly RequestDelegate _next;
+          private readonly SignInLimiter _limiter;
+
+          public LimiterMiddleware(RequestDelegate next, SignInLimiter limiter)
+          {
+              _next = next;
+              _limiter = limiter;
+          }
+
+          public async Task InvokeAsync(HttpContext context)
+          {
+              string address = context.Request.Query["ip"];   // in a real app: context.Connection.RemoteIpAddress
+
+              if (context.Request.Path == "/account/signin" && !_limiter.TryEnter(address, out TimeSpan wait))
+              {
+                  // Too many tries: 429, the header Retry-After in whole seconds, and a friendly text.
+                  context.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+                  context.Response.Headers["Retry-After"] = ((int)Math.Ceiling(wait.TotalSeconds)).ToString();
+                  await context.Response.WriteAsync("Too many attempts. Please wait a minute, then try again.");
+                  return;
+              }
+              await _next(context);
+          }
+      }
+  tests:
+  - label: six quick tries
+    main: |-
+      var clock = new TestClock();
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton(new SignInLimiter(5, TimeSpan.FromMinutes(1), clock));
+      var app = builder.Build();
+      app.UseMiddleware<LimiterMiddleware>();
+      app.MapPost("/account/signin", () => "Email or password is incorrect.");
+      app.MapGet("/", () => "Welcome");
+      string Try(string ip) => Server.Send("POST", "/account/signin?ip=" + ip, "")[..3]; string Many(int n, string ip) => string.Join(" ", Enumerable.Range(1, n).Select(_ => Try(ip)));
+      §
+      Console.WriteLine(Many(6, "10.0.0.7"));
+    rx: ^200 200 200 200 200 429$
+    say: five times 200, then 429
+    hint: Count the tries. The sixth is one too many.
+  - label: another address
+    main: |-
+      var clock = new TestClock();
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton(new SignInLimiter(5, TimeSpan.FromMinutes(1), clock));
+      var app = builder.Build();
+      app.UseMiddleware<LimiterMiddleware>();
+      app.MapPost("/account/signin", () => "Email or password is incorrect.");
+      app.MapGet("/", () => "Welcome");
+      string Try(string ip) => Server.Send("POST", "/account/signin?ip=" + ip, "")[..3]; string Many(int n, string ip) => string.Join(" ", Enumerable.Range(1, n).Select(_ => Try(ip)));
+      §
+      Many(6, "10.0.0.7"); Console.WriteLine($"{Try("10.0.0.7")}, and another address: {Try("10.0.0.8")}");
+    rx: '^429, and another address: 200$'
+    say: '429, and another address: 200'
+    hint: Each key has its own count.
+  - label: after 61 seconds
+    main: |-
+      var clock = new TestClock();
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton(new SignInLimiter(5, TimeSpan.FromMinutes(1), clock));
+      var app = builder.Build();
+      app.UseMiddleware<LimiterMiddleware>();
+      app.MapPost("/account/signin", () => "Email or password is incorrect.");
+      app.MapGet("/", () => "Welcome");
+      string Try(string ip) => Server.Send("POST", "/account/signin?ip=" + ip, "")[..3]; string Many(int n, string ip) => string.Join(" ", Enumerable.Range(1, n).Select(_ => Try(ip)));
+      §
+      Many(6, "10.0.0.7"); clock.Now += TimeSpan.FromSeconds(61); Console.WriteLine(Many(6, "10.0.0.7"));
+    rx: ^200 200 200 200 200 429$
+    say: five new tries, then 429
+    hint: When the window is over, start a new one, with a count of zero.
+  - label: Retry-After, after 20 seconds
+    main: |-
+      var clock = new TestClock();
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton(new SignInLimiter(5, TimeSpan.FromMinutes(1), clock));
+      var app = builder.Build();
+      app.UseMiddleware<LimiterMiddleware>();
+      app.MapPost("/account/signin", () => "Email or password is incorrect.");
+      app.MapGet("/", () => "Welcome");
+      string Try(string ip) => Server.Send("POST", "/account/signin?ip=" + ip, "")[..3]; string Many(int n, string ip) => string.Join(" ", Enumerable.Range(1, n).Select(_ => Try(ip)));
+      §
+      Try("10.0.0.7"); clock.Now += TimeSpan.FromSeconds(20.5); Many(4, "10.0.0.7"); Server.Headers("/"); Server.Send("POST", "/account/signin?ip=10.0.0.7", ""); var limiter = app.Services.GetRequiredService<SignInLimiter>(); limiter.TryEnter("10.0.0.7", out var wait); Console.WriteLine($"wait {wait.TotalSeconds} seconds");
+    rx: wait 39\.5 seconds$
+    say: 39.5 seconds until the next window
+    hint: 'The window starts with the first try: start + window - now.'
+  - label: the answer for the visitor
+    main: |-
+      var clock = new TestClock();
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton(new SignInLimiter(5, TimeSpan.FromMinutes(1), clock));
+      var app = builder.Build();
+      app.UseMiddleware<LimiterMiddleware>();
+      app.MapPost("/account/signin", () => "Email or password is incorrect.");
+      app.MapGet("/", () => "Welcome");
+      string Try(string ip) => Server.Send("POST", "/account/signin?ip=" + ip, "")[..3]; string Many(int n, string ip) => string.Join(" ", Enumerable.Range(1, n).Select(_ => Try(ip)));
+      §
+      Many(5, "10.0.0.7"); clock.Now += TimeSpan.FromSeconds(20.5); Console.WriteLine(Server.Send("POST", "/account/signin?ip=10.0.0.7", "")); Console.WriteLine("Retry-After: " + Server.LastHeader("Retry-After"));
+    say: '429 with a friendly text, and Retry-After: 40'
+    hint: Set the status, the header and the text in the middleware.
+    has:
+    - 429 Too Many Requests
+    - Too many attempts
+    - 'Retry-After: 40'
+  - label: the other pages
+    main: |-
+      var clock = new TestClock();
+
+      var builder = WebApplication.CreateBuilder(args);
+      builder.Services.AddSingleton(new SignInLimiter(5, TimeSpan.FromMinutes(1), clock));
+      var app = builder.Build();
+      app.UseMiddleware<LimiterMiddleware>();
+      app.MapPost("/account/signin", () => "Email or password is incorrect.");
+      app.MapGet("/", () => "Welcome");
+      string Try(string ip) => Server.Send("POST", "/account/signin?ip=" + ip, "")[..3]; string Many(int n, string ip) => string.Join(" ", Enumerable.Range(1, n).Select(_ => Try(ip)));
+      §
+      Many(6, "10.0.0.7"); Console.WriteLine($"{Try("10.0.0.7")}, home page: {Server.Send("GET", "/?ip=10.0.0.7", "")}");
+    rx: '^429, home page: 200 OK, Welcome$'
+    say: 429, but the home page still works
+    hint: Only the sign-in page has the limit.
+first-tests:
+  chapter: 28
+  title: Your first unit tests
+  task: '`IsOverdue` says whether a task is late: it’s **not done**, and its due date is **before** today. One test is already here. Write three more: a task that is due today, a finished task, and a task without a due date. Then the page runs your tests with the right code, and with copies that have a mistake. Good tests find each mistake.'
+  start:
+    TaskItemTests.cs: |
+      public class TaskItemTests
+      {
+          // A fixed "today": the result never depends on the real date.
+          private static readonly DateOnly Today = new(2026, 11, 8);
+
+          [Fact]
+          public void IsOverdue_DueYesterdayAndNotDone_IsTrue()
+          {
+              // Arrange: build what the test needs
+              var task = new TaskItem { Title = "Call supplier", Due = Today.AddDays(-1) };
+
+              // Act: do the one thing being tested
+              bool overdue = task.IsOverdue(Today);
+
+              // Assert: check the result
+              Assert.True(overdue);
+          }
+
+          // Write three more tests: due today, a finished task, and a task without a due date.
+
+      }
+    Program.cs: |
+      Tests.Run();   // like "dotnet test"
+    TaskFlow.cs: '@@TaskFlow28.cs'
+    Xunit.cs: '@@Xunit.cs'
+  hints:
+  - 'Each test is a method with `[Fact]` above it. A good name says what is tested, and what should happen: `IsOverdue_DueToday_IsFalse`.'
+  - '`var task = new TaskItem { Title = "Call supplier", Due = Today };` and then `Assert.False(task.IsOverdue(Today));`'
+  - For the finished task, the due date must be in the past. Otherwise the test can’t find anything.
+  model:
+    TaskItemTests.cs: |
+      public class TaskItemTests
+      {
+          // A fixed "today": the result never depends on the real date.
+          private static readonly DateOnly Today = new(2026, 11, 8);
+
+          [Fact]
+          public void IsOverdue_DueYesterdayAndNotDone_IsTrue()
+          {
+              // Arrange: build what the test needs
+              var task = new TaskItem { Title = "Call supplier", Due = Today.AddDays(-1) };
+
+              // Act: do the one thing being tested
+              bool overdue = task.IsOverdue(Today);
+
+              // Assert: check the result
+              Assert.True(overdue);
+          }
+
+          [Fact]
+          public void IsOverdue_DueToday_IsFalse()
+          {
+              var task = new TaskItem { Title = "Call supplier", Due = Today };
+              Assert.False(task.IsOverdue(Today));
+          }
+
+          [Fact]
+          public void IsOverdue_DoneTask_IsFalse()
+          {
+              var task = new TaskItem { Title = "Write report", Due = Today.AddDays(-5), Done = true };
+              Assert.False(task.IsOverdue(Today));
+          }
+
+          [Fact]
+          public void IsOverdue_NoDueDate_IsFalse()
+          {
+              var task = new TaskItem { Title = "Plan team lunch", Due = null };
+              Assert.False(task.IsOverdue(Today));
+          }
+      }
+  tests:
+  - label: the right code
+    main: |-
+      §
+      var r = Tests.Run(true); Console.WriteLine($"failed: {r.Failed}, {(r.Passed >= 4 ? "enough tests" : $"only {r.Passed} passed")}");
+    rx: '^failed: 0, enough tests$'
+    say: at least 4 tests, and none fails
+    hint: A test that fails with the right code is wrong itself. Read its message.
+  - label: 'mistake: a task for today counts as late'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(1));
+    rx: ^found$
+    say: your tests find it
+    hint: Test a task with `Due = Today`.
+  - label: 'mistake: a finished task counts as late'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(2));
+    rx: ^found$
+    say: your tests find it
+    hint: Test a task with `Done = true` and a due date in the past.
+  - label: 'mistake: a task without a date counts as late'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(3));
+    rx: ^found$
+    say: your tests find it
+    hint: Test a task with `Due = null`.
+  - label: 'mistake: no task is ever late'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(4));
+    rx: ^found$
+    say: your tests find it
+    hint: 'Keep the first test: due yesterday, and not done.'
+boundary-tests:
+  chapter: 28
+  title: Tests at the boundaries
+  task: A title has **3 to 80** characters, and spaces at the ends don’t count. A value in the middle, like “Call the supplier”, passes even when the rule is wrong by one. Add the values that matter, with `[InlineData]`.
+  start:
+    TitleTests.cs: |
+      public class TitleTests
+      {
+          // The rule: a title has 3 to 80 characters. Spaces at the ends don't count.
+          [Theory]
+          [InlineData("Call the supplier", true)]
+          public void Title_Length_IsChecked(string title, bool expected)
+          {
+              Assert.Equal(expected, TaskRules.IsValidTitle(title));
+          }
+
+          // 80 and 81 characters are long to type. new string('a', 80) makes them.
+
+      }
+    Program.cs: |
+      Tests.Run();   // like "dotnet test"
+    TaskFlow.cs: '@@TaskFlow28.cs'
+    Xunit.cs: '@@Xunit.cs'
+  hints:
+  - 'Take the values just inside and just outside each boundary: 2, 3, 80 and 81 characters.'
+  - Each `[InlineData(…)]` line is one run of the test, with its own values.
+  - A text such as `"  a  "` has 5 characters, but only one that counts.
+  model:
+    TitleTests.cs: |
+      public class TitleTests
+      {
+          // The rule: a title has 3 to 80 characters. Spaces at the ends don't count.
+          [Theory]
+          [InlineData("Call the supplier", true)]
+          [InlineData("ab", false)]        // just too short
+          [InlineData("abc", true)]        // the shortest one
+          [InlineData("  a  ", false)]     // spaces don't count
+          public void Title_Length_IsChecked(string title, bool expected)
+          {
+              Assert.Equal(expected, TaskRules.IsValidTitle(title));
+          }
+
+          // 80 and 81 characters are long to type. new string('a', 80) makes them.
+          [Theory]
+          [InlineData(80, true)]
+          [InlineData(81, false)]
+          public void Title_LongTitles_AreChecked(int length, bool expected)
+          {
+              Assert.Equal(expected, TaskRules.IsValidTitle(new string('a', length)));
+          }
+      }
+  tests:
+  - label: the right code
+    main: |-
+      §
+      var r = Tests.Run(true); Console.WriteLine($"failed: {r.Failed}, {(r.Passed >= 6 ? "enough tests" : $"only {r.Passed} passed")}");
+    rx: '^failed: 0, enough tests$'
+    say: at least 6 tests, and none fails
+    hint: A test that fails with the right code is wrong itself. Read its message.
+  - label: 'mistake: 3 characters are refused'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(5));
+    rx: ^found$
+    say: your tests find it
+    hint: Test a title with exactly 3 characters.
+  - label: 'mistake: 80 characters are refused'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(6));
+    rx: ^found$
+    say: your tests find it
+    hint: Test a title with exactly 80 characters.
+  - label: 'mistake: 2 characters are accepted'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(7));
+    rx: ^found$
+    say: your tests find it
+    hint: Test a title with 2 characters.
+  - label: 'mistake: 81 characters are accepted'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(8));
+    rx: ^found$
+    say: your tests find it
+    hint: Test a title with 81 characters.
+  - label: 'mistake: spaces count too'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(9));
+    rx: ^found$
+    say: your tests find it
+    hint: Test a short title with spaces around it.
+red-to-green:
+  chapter: 28
+  title: From red to green
+  task: 'This time the tests come first, and they are red: the method doesn’t exist yet. Write `IsDueSoon(DateOnly today, int days)` in TaskItem.cs. It’s true for a task that isn’t done, and that is due between today and today + days, both included. Choose “Run it” as often as you like, until all 7 tests are green.'
+  start:
+    TaskItem.cs: |
+      public class TaskItem
+      {
+          public string Title { get; set; } = "";
+          public DateOnly? Due { get; set; }
+          public bool Done { get; set; }
+
+          // Write IsDueSoon here, until all tests are green.
+
+      }
+    IsDueSoonTests.cs: |
+      // These tests were written first. Now write the code.
+      public class IsDueSoonTests
+      {
+          private static readonly DateOnly Today = new(2026, 11, 8);
+
+          [Theory]
+          [InlineData(0, true)]      // due today: soon
+          [InlineData(1, true)]      // tomorrow
+          [InlineData(2, true)]      // the last day of a 2-day window
+          [InlineData(3, false)]     // just outside the window
+          [InlineData(-1, false)]    // yesterday: that's overdue, not "soon"
+          public void IsDueSoon_TwoDayWindow(int dueInDays, bool expected)
+          {
+              var task = new TaskItem { Title = "Renew licence", Due = Today.AddDays(dueInDays) };
+              Assert.Equal(expected, task.IsDueSoon(Today, days: 2));
+          }
+
+          [Fact]
+          public void IsDueSoon_DoneTask_IsFalse()
+          {
+              var task = new TaskItem { Title = "Renew licence", Due = Today, Done = true };
+              Assert.False(task.IsDueSoon(Today, days: 2));
+          }
+
+          [Fact]
+          public void IsDueSoon_NoDueDate_IsFalse()
+          {
+              var task = new TaskItem { Title = "Renew licence" };
+              Assert.False(task.IsDueSoon(Today, days: 2));
+          }
+      }
+    Program.cs: |
+      Tests.Run();   // like "dotnet test"
+    Xunit.cs: '@@Xunit.cs'
+  hints:
+  - 'At first, the compiler complains: there is no method IsDueSoon. That’s the first red. Write the header of the method.'
+  - '`today.AddDays(days)` is the last day of the window.'
+  - '`Due >= today` is false when Due is null. So you need no extra check for a task without a date.'
+  model:
+    TaskItem.cs: |
+      public class TaskItem
+      {
+          public string Title { get; set; } = "";
+          public DateOnly? Due { get; set; }
+          public bool Done { get; set; }
+
+          // Not done, and due between today and today + days, inclusive.
+          public bool IsDueSoon(DateOnly today, int days)
+          {
+              return !Done && Due >= today && Due <= today.AddDays(days);
+          }
+      }
+  tests:
+  - label: the 7 tests
+    main: |
+      §
+      var r = Tests.Run(true); Console.WriteLine($"Failed: {r.Failed}, Passed: {r.Passed}");
+    rx: '^Failed: 0, Passed: 7$'
+    say: 'Failed: 0, Passed: 7'
+    hint: 'Run the program, and read the first test that fails: what was expected, and what did it get?'
+  - label: a window of 5 days
+    main: |
+      var today = new DateOnly(2026, 11, 8); bool Soon(int due, int days, bool done = false) => new TaskItem { Due = today.AddDays(due), Done = done }.IsDueSoon(today, days);
+      §
+      Console.WriteLine($"{Soon(5, 5)} {Soon(6, 5)}");
+    rx: ^True False$
+    say: True for day 5, False for day 6
+    hint: Use the parameter days, not the number 2.
+  - label: a window of 0 days
+    main: |
+      var today = new DateOnly(2026, 11, 8); bool Soon(int due, int days, bool done = false) => new TaskItem { Due = today.AddDays(due), Done = done }.IsDueSoon(today, days);
+      §
+      Console.WriteLine($"{Soon(0, 0)} {Soon(1, 0)} {Soon(0, 0, true)}");
+    rx: ^True False False$
+    say: True only for a task that is due today
+    hint: Both ends of the window belong to it.
+dto-tests:
+  chapter: 28
+  title: Unit tests for TaskDto.From
+  task: '`TaskDto.From` copies what a client may see. Write tests that would notice a mistake: the name of the project must be copied, a task without a project must give null (and no crash), and the version must be copied. You decide the names of the tests.'
+  start:
+    TaskDtoTests.cs: |
+      public class TaskDtoTests
+      {
+          [Fact]
+          public void From_CopiesTheTitle()
+          {
+              var dto = TaskDto.From(new TaskItem { Id = 7, Title = "Order chairs", Project = new Project { Id = 1, Name = "Office move" } });
+              Assert.Equal("Order chairs", dto.Title);
+          }
+
+          // Three things can still go wrong: the project's name, a task without a project, and the version.
+
+      }
+    Program.cs: |
+      Tests.Run();   // like "dotnet test"
+    TaskFlow.cs: '@@TaskFlow28.cs'
+    Xunit.cs: '@@Xunit.cs'
+  hints:
+  - '`Project = new Project { Id = 1, Name = "Office move" }` gives a task its project. Then check `dto.ProjectName`.'
+  - For a task without a project, `Assert.Null(dto.ProjectName)` is enough. A crash makes a test fail too.
+  - Choose a version that isn’t 0. Otherwise a forgotten copy looks right.
+  model:
+    TaskDtoTests.cs: |
+      public class TaskDtoTests
+      {
+          [Fact]
+          public void From_CopiesTheTitle()
+          {
+              var dto = TaskDto.From(new TaskItem { Id = 7, Title = "Order chairs", Project = new Project { Id = 1, Name = "Office move" } });
+              Assert.Equal("Order chairs", dto.Title);
+          }
+
+          // Three things can still go wrong: the project's name, a task without a project, and the version.
+          [Fact]
+          public void From_CopiesTheProjectName()
+          {
+              var dto = TaskDto.From(new TaskItem { Title = "Order chairs", Project = new Project { Id = 1, Name = "Office move" } });
+              Assert.Equal("Office move", dto.ProjectName);
+          }
+
+          [Fact]
+          public void From_TaskWithoutProject_HasNullProjectName()
+          {
+              var dto = TaskDto.From(new TaskItem { Title = "Plan team lunch" });
+              Assert.Null(dto.ProjectName);
+          }
+
+          [Fact]
+          public void From_CopiesTheVersion()
+          {
+              var dto = TaskDto.From(new TaskItem { Title = "Order chairs", Version = 3 });
+              Assert.Equal(3, dto.Version);
+          }
+      }
+  tests:
+  - label: the right code
+    main: |-
+      §
+      var r = Tests.Run(true); Console.WriteLine($"failed: {r.Failed}, {(r.Passed >= 4 ? "enough tests" : $"only {r.Passed} passed")}");
+    rx: '^failed: 0, enough tests$'
+    say: at least 4 tests, and none fails
+    hint: A test that fails with the right code is wrong itself. Read its message.
+  - label: 'mistake: the project’s name is forgotten'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(11));
+    rx: ^found$
+    say: your tests find it
+    hint: Use a task with a project, and compare `dto.ProjectName`.
+  - label: 'mistake: a task without a project crashes'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(10));
+    rx: ^found$
+    say: your tests find it
+    hint: Use a task without a project.
+  - label: 'mistake: the version is always 0'
+    main: |-
+      §
+      Console.WriteLine(Tests.Judge(12));
+    rx: ^found$
+    say: your tests find it
+    hint: Use a task with `Version = 3`.

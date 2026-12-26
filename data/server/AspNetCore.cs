@@ -478,6 +478,10 @@ namespace Microsoft.AspNetCore.Builder
         public static void Get(string address) => Console.WriteLine($"GET {address} -> {Send("GET", address, "")}");
         public static void Post(string address, string body = "") => Console.WriteLine($"POST {address} -> {Send("POST", address, body)}");
         public static void Put(string address, string body = "") => Console.WriteLine($"PUT {address} -> {Send("PUT", address, body)}");
+        // The status, and every header of the answer, like curl -D -
+        public static void Headers(string address) { string all = Send("GET", address, ""); Console.WriteLine($"GET {address} -> {Last!.Response.StatusCode} {Name(Last.Response.StatusCode)}"); foreach (var h in Last.Response.Headers) Console.WriteLine($"{h.Key}: {h.Value}"); }
+        static HttpContext? Last;
+        public static string LastHeader(string name) => Last?.Response.Headers[name] ?? "";
         public static void Delete(string address) => Console.WriteLine($"DELETE {address} -> {Send("DELETE", address, "")}");
 
         // Who sends the next requests? In a real app, the sign-in cookie says it.
@@ -503,7 +507,7 @@ namespace Microsoft.AspNetCore.Builder
 
         public static string Send(string method, string address, string body)
         {
-            var context = new HttpContext(); var parts = address.Split('?', 2);
+            var context = Last = new HttpContext(); var parts = address.Split('?', 2);
             context.Request.Method = method; context.Request.Path = parts[0]; context.Request.Body = body; context.Request.Headers["User-Agent"] = "this page";
             if (parts.Length > 1) { context.Request.QueryString = "?" + parts[1]; Pairs(parts[1], context.Request.Query); }
             if (!body.TrimStart().StartsWith('{')) Pairs(body, context.Request.Form, context.Request.All);
@@ -526,7 +530,7 @@ namespace Microsoft.AspNetCore.Builder
             static string Text(string s) => Uri.UnescapeDataString(s.Replace('+', ' '));
             foreach (var p in text.Split('&', StringSplitOptions.RemoveEmptyEntries)) { var kv = p.Split('=', 2); string k = Text(kv[0]), v = kv.Length > 1 ? Text(kv[1]) : ""; into.TryAdd(k, v); all?.Add((k, v)); }
         }
-        internal static string Name(int s) => s switch { 200 => "OK", 201 => "Created", 204 => "No Content", 301 => "Moved Permanently", 302 => "Found", 400 => "Bad Request", 401 => "Unauthorized", 409 => "Conflict", 413 => "Payload Too Large", 415 => "Unsupported Media Type", 429 => "Too Many Requests", 403 => "Forbidden", 404 => "Not Found", 405 => "Method Not Allowed", 500 => "Internal Server Error", 503 => "Service Unavailable", _ => "" };
+        internal static string Name(int s) => s switch { 200 => "OK", 201 => "Created", 204 => "No Content", 301 => "Moved Permanently", 302 => "Found", 400 => "Bad Request", 401 => "Unauthorized", 409 => "Conflict", 410 => "Gone", 413 => "Payload Too Large", 415 => "Unsupported Media Type", 429 => "Too Many Requests", 403 => "Forbidden", 404 => "Not Found", 405 => "Method Not Allowed", 500 => "Internal Server Error", 503 => "Service Unavailable", _ => "" };
 
         // ---- choosing the endpoint ----
         static List<Endpoint> All()

@@ -4,8 +4,12 @@ chapter: 28
 
 # Practice for chapter 28
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+In this chapter you write tests, and the page checks your tests. It runs them with the right code, and with copies that have a mistake. Good tests accept the first, and refuse the others. Each box has a tiny copy of xUnit. `Tests.Run()` works like `dotnet test`. Git, the debugger and the integration tests still need your own computer.
 
 All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114 and git version 2.43.0.
 
@@ -14,6 +18,12 @@ All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114 and 
 2. In `TaskFlow.Tests`: `dotnet test --list-tests` — each [Theory] case is listed separately.
 3. In `TaskItem.IsOverdue`, change `Due < today` to `Due <= today`; run `dotnet test`. Predict first: `IsOverdue_DueToday_IsFalse` should fail.
 4. Read the failure (name, Expected/Actual, file:line), undo the change, run again: green.
+
+{{exercise first-tests}}
+
+{{exercise boundary-tests}}
+
+{{exercise red-to-green}}
 
 ## Guided exercise 2 — Git from zero
 1. Copy `ch28/code` to a new folder; `dotnet build`; `git init -b main` (set `git config user.name` / `user.email` if asked).
@@ -45,9 +55,9 @@ All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114 and 
 
 Solutions: `code/Solutions/TaskDtoTests.cs`, `code/Solutions/RateLimitTests.cs`, and the answers at the end of this page.
 
+{{exercise dto-tests}}
+
 ## Answers
-
-
 
 <details class="answer" markdown="1"><summary>A. TaskDtoTests.cs</summary>
 
@@ -89,8 +99,6 @@ public class TaskDtoTests
 }
 
 ```
-
-
 
 </details>
 
@@ -140,8 +148,6 @@ Passed: 4
 
 Whole suite with the solutions: `Passed!  - Failed:     0, Passed:    34, Skipped:     0, Total:    34, Duration: 27 s - TaskFlow.Tests.dll (net10.0)`
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>Reference: the chapter's real outputs</summary>
@@ -185,8 +191,6 @@ git bisect bad d9f1dace207cdcee0333c2a7d036a60de9f25a3c
 git bisect bad 239202288364dda76cfade067e7cd3b97217662e
 ## first bad commit: [239202288364dda76cfade067e7cd3b97217662e] Simplify FindAsync
 ```
-
-
 
 </details>
 

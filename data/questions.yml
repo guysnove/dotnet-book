@@ -848,3 +848,460 @@ ch26-q62:
   - ProjectSummary is an entity
   right: 1
   why: '`ProjectSummary` already contains only chosen, safe fields: id, name, description, and counts. It’s a DTO in everything but name. Writing another class with the same fields would add nothing. `ApiController` certainly doesn’t remove fields for you.'
+
+ch27-q11:
+- question: TaskFlow already encodes output. Why add a Content Security Policy as well?
+  options:
+  - Encoding is slow
+  - In case some view, some day, doesn't encode
+  - Browsers require both
+  - CSP replaces encoding
+  right: 1
+  why: 'In case some view, some day, doesn’t encode: a new developer, a quick fix, a friendly feature request. Each layer assumes the others might fail. The case study shows exactly that situation.'
+ch27-q12:
+- question: Why did `' OR 1=1 --` return Ben’s tasks, when `' OR '1'='1` didn’t?
+  options:
+  - '`1=1` is faster'
+  - SQLite ignores the second one
+  - The second one was blocked
+  - '`--` turned the rest of the command into a comment'
+  right: 3
+  why: Two dashes start a comment, so the rest of the original command, the closing percent and quote, was ignored. In the first attempt, that leftover percent made the extra condition false. Small details decide whether an attack works, so never rely on an attack being hard.
+ch27-q13:
+- question: Which rule would have prevented BOTH the leak and the dropped table?
+  options:
+  - Send the search text as a parameter
+  - Remove the word DROP from input
+  - Use a faster database
+  - Limit the search box to 20 characters
+  right: 0
+  why: Sending the text as a parameter. A twenty-character limit would still allow `' OR 1=1--`. Removing the word DROP misses drop in other spellings, and every other dangerous command. Parameters don’t try to recognise attacks. They make the text data, whatever it contains.
+ch27-q14:
+- question: Which of these EF Core calls is NOT protected against injection?
+  options:
+  - '`db.Tasks.FromSqlRaw("… ''" + term + "'' …")`'
+  - '`db.Tasks.Where(t => t.Title.Contains(term))`'
+  - '`db.Tasks.FromSql($"… {term} …")`'
+  - '`db.Database.ExecuteSql($"… {term} …")`'
+  right: 0
+  why: '`FromSqlRaw` with string concatenation. LINQ, `FromSql`, and `ExecuteSql` all turn values into parameters. The names are confusingly similar, which is exactly why the analyzer warning exists.'
+ch27-q21:
+- question: 'A search page shows: `No results for "@Html.Raw(query)"`. What kind of XSS is possible?'
+  options:
+  - Stored
+  - Reflected
+  - DOM-based
+  - None
+  right: 1
+  why: Reflected. The code comes from the request, the search text, and is echoed straight back. An attacker would send someone a link with a script in the search text. With `@query` instead, it’s just text.
+ch27-q22:
+- question: Ben's name contains HTML, and the menu shows it on every page. Why is Ben's own browser safe?
+  options:
+  - Browsers never run code in names
+  - The name is too short
+  - The layout uses `@`, and encodes it
+  - Ben is the author, so it’s allowed
+  right: 2
+  why: The layout writes the name with `@`, so it’s encoded, on every page, for everyone. The same text is harmless or dangerous depending only on how it’s written into the page.
+ch27-q23:
+- question: Where should HTML encoding happen?
+  options:
+  - When the text is written into a page
+  - It isn't needed with HTTPS
+  - When the text is saved to the database
+  - When the user submits the form
+  right: 0
+  why: 'When the text is written into a page. The database holds the text exactly as typed, because it may also go into JSON, a spreadsheet, or an email, and each format has its own encoding. Razor encodes at exactly the right moment: when it writes the page.'
+ch27-q24:
+- question: A security header like CSP is added. Which statement is true?
+  options:
+  - It encrypts the page
+  - It limits what injected code can do, but the bug is still there
+  - It fixes XSS bugs in your views
+  - It replaces Razor's encoding
+  right: 1
+  why: 'They limit what an attack can do, but the bug in your code is still there. You’ll see exactly that in the case study: a broken view, and a page that stays safe anyway. Fix the bug, and keep the net.'
+ch27-q25:
+- question: Why is SecurityHeadersMiddleware registered early, before routing and authentication?
+  options:
+  - Authentication needs the headers
+  - It runs faster there
+  - 'So every response gets the headers: pages, errors, redirects and files'
+  - Middleware order doesn't matter
+  right: 2
+  why: 'So every response gets the headers: pages, error pages, redirects, and static files. You saw it on the 307 redirect in the HTTPS section: the headers were there too. Middleware placed later would miss responses produced before it.'
+ch27-q26:
+- question: TaskFlow’s CSP has `script-src 'self'`. A page contains `<button onclick="save()">`. What happens when it’s clicked?
+  options:
+  - The browser asks the user
+  - 'Nothing: the inline handler is blocked'
+  - The page reloads
+  - '`save()` runs'
+  right: 1
+  why: 'Nothing. Inline event handlers count as inline script, and are blocked. The fix is the style `quick.js` already uses: give the button an id, and attach the handler from a script file, with `addEventListener`.'
+ch27-q27:
+- question: Why did only 4 of the 12 pages log the CSP message?
+  options:
+  - Those pages used HTTPS
+  - The other pages had no forms with a validation summary
+  - The console was cleared
+  - The policy wasn't sent on those pages
+  right: 1
+  why: Only pages with a form, and a validation summary, rendered that inline style. The policy was sent on every page, as the headers showed. Problems caused by a policy appear only where the blocked thing exists, which is why every page needs a visit.
+ch27-q31:
+- question: curl needed `-k` for `https://localhost:7176`. Why?
+  options:
+  - Port 7176 is blocked
+  - HTTPS is disabled in Development
+  - The site wasn't encrypted
+  - The development certificate isn't trusted on that computer
+  right: 3
+  why: 'The development certificate isn’t trusted on that computer; the app’s own log said so. The traffic was still encrypted, but curl couldn’t verify who it was talking to. Never use `-k` against real sites: it switches off exactly the check that stops impostors.'
+ch27-q32:
+- question: A visitor’s browser received HSTS from taskflow.example yesterday. Today they type `http://taskflow.example`. What happens?
+  options:
+  - The browser switches to HTTPS before sending anything
+  - The site shows an error
+  - Nothing changes
+  - The request goes out over HTTP, then gets redirected
+  right: 0
+  why: The browser switches to HTTPS before sending anything. Without HSTS, the first request would go out as plain HTTP, and only then be redirected, which gives an attacker on the network a moment to interfere. HSTS removes that moment.
+ch27-q41:
+- question: Why is the API's partition key the user's name, not only the IP address?
+  options:
+  - IP addresses can't be read
+  - Names are shorter
+  - It's required by `[ApiController]`
+  - So one busy office (one IP) doesn't share a single API allowance
+  right: 3
+  why: 'Many people can share one IP address: an office, a school, a family. If the API counted per address, one busy user could use up everyone’s allowance. For signed-in users, a counter per user is fairer. For sign-in itself, nobody is signed in yet, so the address is all we have.'
+ch27-q42:
+- question: You add `[EnableRateLimiting("signin")]`, but forget `app.UseRateLimiter()`. What happens?
+  options:
+  - Requests get 429 immediately
+  - The app fails to start
+  - 'The attribute has no effect: nothing enforces it'
+  - Only the API is limited
+  right: 2
+  why: 'The attribute has no effect: it only marks the endpoint, and nothing enforces it. Like authorization, a feature needs both its service, its middleware, and its markers. Always test the limit, with curl, after adding it, exactly as we did.'
+ch27-q43:
+- question: Why did only 3 of the 6 curl sign-in attempts get through, when the limit is 5?
+  options:
+  - The lockout started
+  - The window was 30 seconds
+  - curl is slower
+  - The two registrations used the same “signin” policy and IP address
+  right: 3
+  why: 'The two registrations, a moment earlier, used the same sign in policy, from the same IP address. Same policy, same partition key: one shared counter. If registering should have its own allowance, give it its own policy.'
+ch27-q44:
+- question: Why does TaskFlow set RejectionStatusCode to 429?
+  options:
+  - 429 is faster
+  - The default is 503, which wrongly suggests the server is down
+  - Browsers require it
+  - To trigger the lockout
+  right: 1
+  why: The default is 503, Service Unavailable, which suggests the server is broken or overloaded. 429 Too Many Requests, says exactly what happened, so a client knows to wait and retry, and your monitoring doesn’t report a false outage.
+ch27-q45:
+- question: A school with 500 students shares one IP address. With TaskFlow's sign-in limit, what happens at 9 a.m.?
+  options:
+  - Nothing special
+  - The lockout protects them
+  - Each student gets 5 attempts
+  - 'Most students get 429: they share 5 attempts per minute'
+  right: 3
+  why: Most students get 429, because they all share five attempts per minute. That’s the trade-off you saw with Ana. For such users, real sites raise the limit, or count per account plus per address, or show a challenge instead of refusing.
+ch27-q51:
+- question: appsettings.json says SiteName = TaskFlow. An environment variable `TaskFlow__SiteName` = Demo is set. What does the app use?
+  options:
+  - Demo
+  - TaskFlow
+  - An error
+  - Both, joined
+  right: 0
+  why: 'Demo. Environment variables come later in the list, so they override the JSON file. That’s what makes them useful on servers: the same code, with different settings, without changing any file.'
+ch27-q52:
+- question: Your teammate clones TaskFlow from Git and runs it. Do they get your user secrets?
+  options:
+  - Yes, they’re in the project folder
+  - Only if they run `dotnet user-secrets init`
+  - 'No: `secrets.json` lives in your user profile, outside the project'
+  - Only on Windows
+  right: 2
+  why: No. The secrets file lives in your user profile, outside the project folder, so it’s never committed, and never shared. Your teammate sets their own secrets, on their own computer. The project file only contains the id that links the two.
+ch27-q53:
+- question: Why does the environment variable use `ConnectionStrings__TaskFlow`, with two underscores?
+  options:
+  - It’s a typo
+  - Colons aren’t allowed in variable names everywhere, so `__` stands for `:`
+  - To hide it
+  - Two underscores mean secret
+  right: 1
+  why: Colons aren’t allowed in environment variable names on every operating system, so ASP.NET Core reads a double underscore as the section separator. `ConnectionStrings__TaskFlow` means `ConnectionStrings:TaskFlow`.
+ch27-q54:
+- question: '`dotnet list package --vulnerable` reports a problem in a package TaskFlow doesn’t reference directly. What does that mean?'
+  options:
+  - It's not your problem
+  - Only the package's author is affected
+  - The tool is wrong
+  - 'It''s a transitive dependency: one of your packages uses it, so your app does too'
+  right: 3
+  why: 'It’s a transitive dependency: one of your packages uses it, so it runs inside your app, like any other code. Usually the fix is updating the package that brings it in, to a version that uses a fixed version.'
+ch27-q61:
+- question: Ben's code ran in Ana's browser, but TaskFlow's sign-in cookie is HttpOnly. Is Ana safe?
+  options:
+  - 'No: the script can send requests, and the browser adds the cookie automatically'
+  - Yes, because of HTTPS
+  - 'Yes: the script can''t read the cookie'
+  - Yes, because of the anti-forgery token
+  right: 0
+  why: 'No. `HttpOnly` stops the script from reading the cookie, not from using it: every request the script sends goes to TaskFlow, so the browser adds the cookie. And because the script runs on TaskFlow’s own pages, it can read anti-forgery tokens too. Once script runs in your origin, most defences are behind it.'
+ch27-q62:
+- question: With the headers on, the image tag was still in the page. Why didn't the attack work?
+  options:
+  - CSP blocked the inline onerror handler
+  - Razor encoded the name
+  - The image loaded correctly
+  - Ana wasn't an admin
+  right: 0
+  why: The Content Security Policy blocked the inline on error handler. Razor didn’t encode anything, because `Html.Raw` switched that off; you could see the broken image. The browser simply refused to run the code. That’s a layer catching what another layer missed.
+ch27-q63:
+- question: You find `@Html.Raw(Model.HelpText)`, where HelpText comes from a .resx file your team writes. Is it a problem?
+  options:
+  - Yes, CSP will block it
+  - 'Probably not: users can''t change it — but check that''s really true'
+  - Only on mobile
+  - 'Always: Html.Raw is forbidden'
+  right: 1
+  why: 'Probably not, because users can’t change it. `Html.Raw` exists for exactly this: HTML you wrote yourself. But check that it’s really true, and stays true: if, next year, help texts become editable in an admin page, this line becomes the case study.'
+ch28-q11:
+- question: A bug that was fixed last month comes back after an unrelated change. What is it called?
+  options:
+  - A race condition
+  - A regression
+  - A merge conflict
+  - A feature
+  right: 1
+  why: 'A regression: the software went backwards. Automatic tests that cover old bugs are called regression tests, and the case study shows one at work.'
+ch28-q12:
+- question: Which kind of test could catch "Ben can read Ana's task"?
+  options:
+  - A unit test of TaskItem
+  - An integration test that sends requests as two users
+  - A test of the CSS
+  - 'None: it can only be found by hand'
+  right: 1
+  why: 'An integration test, sending requests as two users. The bug isn’t in one small piece: it’s in how sign-in, the controller and the query work together. You’ll write exactly that test.'
+ch28-q13:
+- question: Why does TaskItemTests use a fixed date instead of `DateOnly.FromDateTime(DateTime.Today)`?
+  options:
+  - It's shorter
+  - Dates are slow
+  - So the result never depends on when the test runs
+  - xUnit can't read the clock
+  right: 2
+  why: 'So the result never depends on when the test runs. A test that passes on Monday and fails on Saturday is worse than no test: people learn to ignore it.'
+ch28-q14:
+- question: A `[Theory]` has 3 `[InlineData]` lines. How many test results does `dotnet test` report for it?
+  options:
+  - '0'
+  - It depends on the assertions
+  - '3'
+  - '1'
+  right: 2
+  why: Three. Each line is a separate run, with its values shown in the name, so a failure tells you exactly which case broke.
+ch28-q21:
+- question: Why does each AccountServiceTests test start with an empty database?
+  options:
+  - xUnit deletes the file
+  - '`Migrate()` deletes data'
+  - xUnit creates a new instance per test, and each opens its own `:memory:` database
+  - SQLite resets every second
+  right: 2
+  why: xUnit creates a new instance of the test class for every test. Each instance opens its own in-memory connection, which is a brand-new database, and Dispose closes it afterwards. Tests can’t affect each other.
+ch28-q22:
+- question: '`SameEmail_InOtherCapitals_IsRefused` passes. Which part of TaskFlow makes it pass?'
+  options:
+  - The NOCASE collation on Users.Email, created by the migrations
+  - The C# string comparison
+  - xUnit
+  - The password hasher
+  right: 0
+  why: The NOCASE collation on the email column, created by the migrations from Chapter 25. Because the test runs the real migrations, it tests the database’s own rule too. A fake repository couldn’t have caught a mistake there.
+ch28-q23:
+- question: Where does the exit code of dotnet test matter?
+  options:
+  - Only on Windows
+  - It’s the number of tests
+  - 'In scripts and CI: 0 means all passed, anything else means failure'
+  - Nowhere
+  right: 2
+  why: 'In scripts and in CI: zero means everything passed, anything else means something failed. You’ll see two tools rely on it: GitHub Actions, and git bisect.'
+ch28-q31:
+- question: 'Which pair of test values best checks the rule "title: 3 to 80 characters"?'
+  options:
+  - Only 40
+  - 10 and 50
+  - 0 and 1000
+  - 2 and 81 (plus 3 and 80)
+  right: 3
+  why: Two and 81 just outside, plus three and 80 just inside. Values in the middle, like 50 would pass even with an off-by-one mistake.
+ch28-q32:
+- question: 'Before running the tests: which of the five InlineData cases will the version with `>` and `<` get wrong?'
+  options:
+  - 0 and 2
+  - 1 only
+  - -1 and 3
+  - None
+  right: 0
+  why: 'Zero and two: both ends of the window. Greater than leaves out today, and less than leaves out the last day. Let’s see if the tests agree.'
+ch28-q33:
+- question: The version with the mistake used `>` and `<`. Which cases failed?
+  options:
+  - Only due in 3 days
+  - Due today and due on the last day of the window
+  - Only the done task
+  - All seven
+  right: 1
+  why: 'Due today, and due on the last day. Greater than excluded today, and less than excluded the last day. The middle case, tomorrow, passed, which is why a quick manual test might have said: works for me.'
+ch28-q41:
+- question: In an integration test with WebApplicationFactory, what is real?
+  options:
+  - Middleware, controllers, sign-in, the database. Only the network is skipped
+  - Only the controllers
+  - Only the database
+  - 'Nothing: everything is faked'
+  right: 0
+  why: 'Almost everything: middleware, controllers, sign-in, anti-forgery, rate limits, and a real SQLite database. Only the network is skipped: requests go straight from the `HttpClient` into the app.'
+ch28-q42:
+- question: Why does `RegisterAsync` first GET the register page?
+  options:
+  - Browsers always do
+  - To read the anti-forgery token, which the POST must include
+  - To check the page title
+  - To warm up the server
+  right: 1
+  why: It reads the anti-forgery token from the page. Without the token, the POST gets 400, which is exactly what the security test checks.
+ch28-q43:
+- question: Why do the test’s emails include a new GUID, like `ana-3f2c…@example.com`?
+  options:
+  - Emails must be random
+  - xUnit requires it
+  - To hide the email
+  - So the test can run many times on the same database without "email taken"
+  right: 3
+  why: The tests in this class share one app and one database, through the class fixture. Unique emails mean each test’s accounts never clash with another’s, whatever order they run in.
+ch28-q51:
+- question: In the stack trace, which line should you look at first?
+  options:
+  - Any line with "System"
+  - The line with the most text
+  - The last line
+  - The first line in your own code
+  right: 3
+  why: The first line in your own code. Lines from the framework show how the program got there, but the mistake is usually in code you wrote.
+ch28-q52:
+- question: A test fails only on Saturdays. What's the most likely cause?
+  options:
+  - The computer is tired
+  - A missing semicolon
+  - The test (or the code) uses the real current date
+  - An xUnit bug
+  right: 2
+  why: 'Something uses the real current date: the test, or the code it calls. That’s exactly why TaskFlow passes today, or a Time Provider, around, and why the tests use a fixed date.'
+ch28-q61:
+- question: Why shouldn’t `bin/` and `obj/` be committed?
+  options:
+  - Git can't store them
+  - They're secret
+  - They're rebuilt by dotnet build; storing them bloats history and adds noise
+  - They're too small
+  right: 2
+  why: dotnet build recreates them whenever needed. Storing them would bloat the history, and every build would show hundreds of changed files, hiding the real changes. Commit what you write; generate the rest.
+ch28-q62:
+- question: You committed taskflow.db last week, then added `*.db` to .gitignore. Is the database still in the repository?
+  options:
+  - Only on GitHub
+  - No, `.gitignore` removed it
+  - 'Yes: `.gitignore` only affects untracked files, and history keeps old versions'
+  - It's encrypted
+  right: 2
+  why: Yes. The gitignore only affects files Git isn’t tracking yet. You’d need git rm `--cached` to stop tracking it, and even then, last week’s commits still contain it. If it held real users’ data, treat it as leaked. That’s why the gitignore comes before the first commit.
+ch28-q63:
+- question: Which commit message is best?
+  options:
+  - asdf
+  - Show due-soon count for 3 days instead of 2
+  - changes
+  - fix
+  right: 1
+  why: Show due soon count for three days instead of two. It says what changed, and hints why. In the case study, readable messages made the bisect result instantly understandable.
+ch28-q64:
+- question: In the output of `git diff`, what do lines starting with - and + mean?
+  options:
+  - Old and new commits
+  - Comments
+  - Removed lines and added lines
+  - Errors and warnings
+  right: 2
+  why: 'Removed lines, and added lines. A changed line appears as one of each: the old version with minus, the new with plus.'
+ch28-q65:
+- question: Git said "Fast-forward" when merging feature/footer. Why?
+  options:
+  - main had no new commits since the branch started, so it just moved forward
+  - The merge was quick
+  - There was a conflict
+  - The branch was deleted
+  right: 0
+  why: 'Main had no new commits since the branch started, so there was nothing to combine: Git simply moved main forward to the branch’s latest commit.'
+ch28-q71:
+- question: You know commit 1 was good and commit 6 is bad. What does `git bisect` need from you?
+  options:
+  - A way to decide good or bad for any commit — here, a test
+  - The bug's line number
+  - A new branch
+  - All commit messages rewritten
+  right: 0
+  why: A way to decide good or bad for any commit. You can answer by hand, with git bisect good and git bisect bad, or give it a test command, and let it answer by itself.
+ch28-q72:
+- question: Why didn't the person who made "Simplify `FindAsync`" notice the bug?
+  options:
+  - They didn't run the app
+  - The compiler warned them
+  - Git hid it
+  - The bug only appears with two accounts; testing as yourself, everything works
+  right: 3
+  why: 'The bug only appears with two accounts. Testing as yourself, every page works, and every task you open is yours. That’s exactly why the two-account integration test exists: it tests what people forget.'
+ch28-q73:
+- question: Why use git revert instead of deleting the bad commit from history?
+  options:
+  - It deletes the later commits too
+  - It keeps history honest and doesn't rewrite commits others may already have
+  - revert is faster
+  - Git can't delete commits
+  right: 1
+  why: Revert adds a new commit that undoes the change, so the history stays honest, and nothing others already have is rewritten. Rewriting shared history causes real trouble for everyone who pulled it.
+ch28-q74:
+- question: 'The workflow says runs-on: ubuntu-latest, but you develop on Windows. Is that a problem?'
+  options:
+  - Only for tests
+  - 'No: .NET is cross-platform; it even catches OS-specific assumptions'
+  - CI can't run .NET
+  - Yes, .NET only runs on Windows
+  right: 1
+  why: 'No: .NET is cross-platform, and this whole course was recorded on Linux. Running tests on a different system is even useful: it catches assumptions, like backslashes hard-coded in file paths.'
+ch28-q75:
+- question: The CI workflow runs on every pull request. What's the main benefit?
+  options:
+  - Faster typing
+  - It deploys the app
+  - It writes the tests
+  - Changes are tested before they reach main, for everyone, automatically
+  right: 3
+  why: Every change is tested before it reaches main, for everyone, automatically. Nobody has to remember to run the tests, and nobody can forget.
+ch27-nosniff:
+  - {question: "TaskFlow lets users upload files, and serves them back. Which header stops a browser from treating an uploaded .txt file as a script or a page?", options: ["Referrer-Policy", "X-Content-Type-Options: nosniff", "Permissions-Policy", "Strict-Transport-Security"], right: 1, why: "Without it, some browsers look at the content and guess its type. With it, they trust the Content-Type header that the server sent."}
+  - {question: "Which header keeps the full address of a TaskFlow page private, when a user clicks a link to another site?", options: ["Content-Security-Policy", "X-Frame-Options", "Referrer-Policy: strict-origin-when-cross-origin", "Permissions-Policy"], right: 2, why: "The other site learns only that the visitor came from TaskFlow, and not which page. So paths like /tasks/42 stay private."}
+ch28-factory:
+  - {question: "Why does TaskFlowFactory override the connection string?", options: ["SQLite needs it", "To make tests faster", "So that tests never read or change your real taskflow.db", "WebApplicationFactory requires it"], right: 2, why: "Imagine a test that deletes tasks, run against your real data. Each factory gets its own temporary file, deleted afterwards."}
+  - {question: "Why is the factory’s database file deleted in Dispose?", options: ["So that every run starts clean, and no test data is left behind", "Only to save disk space", "SQLite requires it", "To hide the tests"], right: 0, why: "Leftover files would pile up in the temporary folder. Worse, a later run could accidentally depend on them."}

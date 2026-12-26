@@ -31,43 +31,37 @@ And the lockout. Five wrong passwords, then even the right one is refused: `Lock
 
 ### In-memory SQLite, or a fake?
 
-{{picture 28-027-0 | In-memory SQLite, or a fake? SQLite in memory A fake repository; AccountServiceTests OverdueSummaryTests; real SQL, real migrations no database at all; catches NOCASE, unique index... instant; slower tests only the logic above it; tests the database rules too needs an interface to stand in for; Both are useful. Use the database when its rules matter to the test; a fake when they don't.}}
+| What to compare | SQLite in memory | A fake repository |
+| --- | --- | --- |
+| Used in | AccountServiceTests | OverdueSummaryTests |
+| What runs | real SQL, real migrations | no database at all |
+| What it tests | the database rules too: NOCASE, unique index… | only the logic above it |
+| Speed | a little slower | instant |
+| Needs | a database package | an interface to stand in for |
 
-{{picture 28-027-1 | Question: Why does each AccountServiceTests test start with an empty database? A) xUnit deletes the file. B) xUnit creates a new instance per test; each opens its own 'memory: database. C) Migrate() deletes data. D) SQLite resets every second.}}
+Both are useful. Use the database when its rules matter to the test; a fake when they don’t.
 
 There are two ways to deal with a database in tests, and this chapter uses both. SQLite in memory: real SQL, real migrations. It caught real rules, like the NOCASE email. A little slower, but it tests the database’s rules too. A fake: no database at all, instant, and it only tests the logic above it. It needs an interface, so the fake can stand in. You’ll see one in a moment. Use the real database when its rules matter to the test, and a fake when they don’t.
 
-### CHECKPOINT - PAUSE AND THINK
+### Quick check
 
-{{picture 28-028-0 | Question: Why does each AccountServiceTests test start with an empty database? A) xUnit deletes the file. B) xUnit creates a new instance per test; each opens its own :memory: database. C) Migrate() deletes data. D) SQLite resets every second. Note: New instance per test > new connection > new in-memory database; Dispose closes it.}}
-
-A checkpoint. Why does each test start with an empty database?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-B. xUnit creates a new instance of the test class for every test. Each instance opens its own in-memory connection, which is a brand-new database, and Dispose closes it afterwards. Tests can’t affect each other.
-
-</details>
+{{ask ch28-q21}}
 
 ### One idea per test
 
-{{picture 28-029-0 | One idea per test. One giant test Small, focused tests; TestAccounts() four methods; register, sign in, lockout, admin... in one method each checks one rule; the first failure hides the rest each failure names its rule; result: "something in accounts" easy to read, easy to fix; Several asserts are fine — as long as they check one idea (like the lockout's before and after).}}
+| What to compare | One giant test: `TestAccounts()` | Small, focused tests: four methods |
+| --- | --- | --- |
+| What it checks | register, sign in, lockout, admin… in one method | each checks one rule |
+| A failure | hides the rest | names its rule |
+| A red result says | “something in accounts” | exactly what to fix |
 
-{{picture 28-029-1 | Question: SameEmail_InOtherCapitals_IsRefused passes. Which part of TaskFlow makes it pass? A) The C# string comparison. B) The NOCASE collation on Users.Email, created by the migrations. C) xUnit. D) The password hasher.}}
+Several asserts are fine, as long as they check one idea (like the lockout’s before and after).
 
 Why four small tests, instead of one big one? One giant test that registers, signs in, checks lockout and admin, all at once: the first failure stops it, hiding everything after. And a red result only says: something in accounts is broken. Small, focused tests: each checks one rule, and each failure names its rule. Several asserts in one test are fine, as long as they check one idea, like the lockout test checking before and after the five minutes.
 
-### CHECKPOINT - PAUSE AND THINK
+### Quick check
 
-{{picture 28-030-0 | Question: SameEmail_InOtherCapitals_IsRefused passes. Which part of TaskFlow makes It pass? A) The C# string comparison. B) The NOCASE collation on Users.Email, created by the migrations. C) xUnit. D) The password hasher. Note: The test runs the real migrations, so the database's own rule is tested too.}}
-
-A checkpoint. The test for the same email in other capitals passes. What makes it pass?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-B. The NOCASE collation on the email column, created by the migrations from Chapter 25. Because the test runs the real migrations, it tests the database’s own rule too. A fake repository couldn’t have caught a mistake there.
-
-</details>
+{{ask ch28-q22}}
 
 ## Unit tests with a fake {: data-t="1326" }
 
@@ -83,7 +77,12 @@ Then: create the component with the fake repository, the fake clock, options wit
 
 ### Stand-ins for tests: the names you’ll hear
 
-{{picture 28-033-0 | Stand-ins for tests: the names you’ll hear. Name What it is In this chapter; Fake a simple working version (in memory) InMemoryTaskRepository; Stub returns fixed answers SignedInUser: always user 1; (not used; libraries like Moq, Mock also checks how it was called NSubstitute); Fake clock time you control FakeTimeProvider}}
+| Name | What it is | In this chapter |
+| --- | --- | --- |
+| Fake | a simple working version (in memory) | InMemoryTaskRepository |
+| Stub | returns fixed answers | SignedInUser: always user 1 |
+| Mock | also checks how it was called | (not used; libraries like Moq, NSubstitute) |
+| Fake clock | time you control | FakeTimeProvider |
 
 Stand-ins for real dependencies have names, and you’ll hear them in every team. A fake: a simple, working version, like the in-memory repository. A stub: returns fixed answers, like `SignedInUser`, always user one. A mock: also records how it was called, so the test can check, for example, that Save was called once. Libraries like Moq and NSubstitute create them. We didn’t need one. And the fake clock. All of them work because TaskFlow depends on interfaces and abstractions, not on concrete classes.
 
@@ -91,52 +90,110 @@ Stand-ins for real dependencies have names, and you’ll hear them in every team
 
 ### dotnet test --list-tests
 
-{{picture 28-034-0 | dotnet test --list-tests. Text in a terminal window. The text of the lesson describes it.}}
+```text
+$ dotnet test --list-tests
+TaskFlow.Tests.Unit.AccountServiceTests.FirstUser_IsAdmin_SecondIsNot
+TaskFlow.Tests.Unit.AccountServiceTests.Password_IsNeverStoredAsTyped
+TaskFlow.Tests.Unit.AccountServiceTests.SameEmail_InOtherCapitals_IsRefused
+TaskFlow.Tests.Unit.AccountServiceTests.FiveWrongPasswords_LockTheAccount_ForFiveMinutes
+TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_TwoDayWindow(dueInDays: 0, expected: True)
+TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_TwoDayWindow(dueInDays: 1, expected: True)
+TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_TwoDayWindow(dueInDays: 2, expected: True)
+TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_TwoDayWindow(dueInDays: 3, expected: False)
+TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_TwoDayWindow(dueInDays: -1, expected: False)
+TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_DoneTask_IsFalse
+TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_NoDueDate_IsFalse
+TaskFlow.Tests.Unit.OverdueSummaryTests.Summary_CountsOverdueAndDueSoon
+```
 
 Dotnet test, `--list` tests, shows every test it found, without running them. Here are the unit tests. Notice each theory appears once per Inline Data line, with its values in parentheses: priority High, priority Medium, and so on. 24 unit tests in all, including the Is `DueSoon` tests you’ll write test-first in a moment.
 
-{{picture 28-035-0 | dotnet test --list-tests. Text in a terminal window. The text of the lesson describes it.}}
+```text
+# …continued
+TaskFlow.Tests.Unit.TaskInputTests.Title_Length_IsChecked(title: "ab", valid: False)
+TaskFlow.Tests.Unit.TaskInputTests.Title_Length_IsChecked(title: "abc", valid: True)
+TaskFlow.Tests.Unit.TaskInputTests.Title_Length_IsChecked(title: "Call the supplier about the delivery date", valid: True)
+TaskFlow.Tests.Unit.TaskInputTests.Title_81Characters_IsRejectedWithTheFriendlyMessage
+TaskFlow.Tests.Unit.TaskInputTests.Priority_KnownValues_AreAccepted(priority: "High")
+TaskFlow.Tests.Unit.TaskInputTests.Priority_KnownValues_AreAccepted(priority: "Medium")
+TaskFlow.Tests.Unit.TaskInputTests.Priority_KnownValues_AreAccepted(priority: "Low")
+TaskFlow.Tests.Unit.TaskInputTests.Priority_Urgent_IsRejected
+TaskFlow.Tests.Unit.TaskItemTests.IsOverdue_DueYesterdayAndNotDone_IsTrue
+TaskFlow.Tests.Unit.TaskItemTests.IsOverdue_DueToday_IsFalse
+TaskFlow.Tests.Unit.TaskItemTests.IsOverdue_DoneTask_IsFalse
+TaskFlow.Tests.Unit.TaskItemTests.IsOverdue_NoDueDate_IsFalse
+```
 
 The rest of the list: the Task Input theories, and the Task Item facts. Every name is a sentence about one rule.
 
-### CHECKPOINT - PAUSE AND THINK
+### Quick check
 
-{{picture 28-036-0 | Question: Where does the exit code of dotnet test matter? A) Nowhere. B) In scripts and CI: 0 means all passed, anything else means failure. C) Only on Windows. D) It's the number of tests.}}
-
-A checkpoint. Where does dotnet test’s exit code matter?
-
-<details class="answer" markdown="1"><summary>Show the answer</summary>
-
-{{picture 28-036-2 | Question: Where does the exit code of dotnet test matter? A) Nowhere. B) In scripts and CI: O means all passed, anything else means failure. C) Only on Windows. D) It's the number of tests. Note: CI servers and git bisect run both rely on it.}}
-
-B. In scripts and in CI: zero means everything passed, anything else means something failed. You’ll see two tools rely on it: GitHub Actions, and git bisect.
-
-</details>
+{{ask ch28-q23}}
 
 ### dotnet test
 
-{{picture 28-037-0 | dotnet test. Real output - SDK 10.0.114 in ch28/code (the solution); $ dotnet test; Failed! - Failed: 2, Passed: 5, Skipped: 0, Total: 7, Duration: 383 ms - TaskFlow.Tests.dll (net10.0)}}
+```text
+$ dotnet test
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 15 s - TaskFlow.Tests.dll (net10.0)
+```
 
 And dotnet test, in the folder with the solution, builds both projects, and runs everything. One line of summary: Passed. Failed zero, passed 30, skipped zero, total 30, and the duration. Green. That’s the line you want to see, and it’s the line you’ll check after every change from now on. 30 includes the integration tests, which you’ll meet soon. In Visual Studio, the Test Explorer window shows the same tests in a tree, with green ticks and red crosses. In VS Code, the C# Dev Kit extension adds a Testing view. Both run the same tests as the command.
 
 ### What dotnet test does
 
-{{picture 28-038-0 | What dotnet test does. Build Discover Run Report; TaskFlow + TaskFlow.Tests find [Fact] and [Theory] each test, in parallel by class summary + exit code}}
+1. **Build:** TaskFlow + TaskFlow.Tests.
+2. **Discover:** find `[Fact]` and `[Theory]`.
+3. **Run:** each test, in parallel by class.
+4. **Report:** a summary, and the exit code.
 
 What happens when you type dotnet test? Four steps. Build: both projects, the app and the tests. Discover: find every method marked Fact or Theory. Run them. xUnit runs test classes in parallel by default, which is one more reason tests must not share state. And report: the summary line, and an exit code: zero if everything passed. That exit code will matter a lot in the case study.
 
 ### The unit tests, with their times
 
-{{picture 28-039-0 | The unit tests, with their times. Text in a terminal window. The text of the lesson describes it.}}
+```text
+# every unit test, as reported (1/2)
+Passed TaskFlow.Tests.Unit.OverdueSummaryTests.Summary_CountsOverdueAndDueSoon [169 ms]
+Passed TaskFlow.Tests.Unit.AccountServiceTests.FiveWrongPasswords_LockTheAccount_ForFiveMinutes [13 s]
+Passed TaskFlow.Tests.Unit.AccountServiceTests.FirstUser_IsAdmin_SecondIsNot [1 s]
+Passed TaskFlow.Tests.Unit.AccountServiceTests.Password_IsNeverStoredAsTyped [1 s]
+Passed TaskFlow.Tests.Unit.AccountServiceTests.SameEmail_InOtherCapitals_IsRefused [1 s]
+Passed TaskFlow.Tests.Unit.TaskItemTests.IsOverdue_NoDueDate_IsFalse [< 1 ms]
+Passed TaskFlow.Tests.Unit.TaskItemTests.IsOverdue_DoneTask_IsFalse [10 ms]
+Passed TaskFlow.Tests.Unit.TaskItemTests.IsOverdue_DueToday_IsFalse [< 1 ms]
+Passed TaskFlow.Tests.Unit.TaskItemTests.IsOverdue_DueYesterdayAndNotDone_IsTrue [< 1 ms]
+Passed TaskFlow.Tests.Unit.TaskInputTests.Title_Length_IsChecked(title: "Call the supplier about the delivery date", valid: True) [74 ms]
+Passed TaskFlow.Tests.Unit.TaskInputTests.Title_Length_IsChecked(title: "abc", valid: True) [< 1 ms]
+Passed TaskFlow.Tests.Unit.TaskInputTests.Title_Length_IsChecked(title: "ab", valid: False) [< 1 ms]
+```
 
 With normal verbosity, every test is listed, with its time. Look at the numbers: most unit tests take under a millisecond, shown as less than one ms. The `AccountServiceTests` take longer, because each one creates a database and runs the migrations, and hashing passwords is slow on purpose, as you learned in Chapter 25.
 
-{{picture 28-040-0 | The unit tests, with their times. Real output - .NET SDK 10.0.114 - dotnet test --logger "console;verbosity=normal" (unit tests); $ # (2/2); Passed TaskFlow. "Medium") [2 ms]; Passed TaskFlow.Tests.Unit.TaskInputTests.Priority_KnownValues_AreAccepted(priority: "Low") [< 1 ms]; Passed TaskFlow. Tests.Unit.TaskInputTests.Priority_KnownValues_AreAccepted(priority: "High") [< 1 ms]; Passed Tests.Unit.TaskInputTests.Title_81Characters_IsRejectedWithTheFriendlyMessage [1 ms]; Passed Tests.Unit.TaskInputTests.Priority_Urgent_IsRejected [< 1 ms] … The picture shows more.}}
+```text
+# (2/2)
+Passed TaskFlow.Tests.Unit.TaskInputTests.Priority_KnownValues_AreAccepted(priority: "Medium") [2 ms]
+Passed TaskFlow.Tests.Unit.TaskInputTests.Priority_KnownValues_AreAccepted(priority: "Low") [< 1 ms]
+Passed TaskFlow.Tests.Unit.TaskInputTests.Priority_KnownValues_AreAccepted(priority: "High") [< 1 ms]
+Passed TaskFlow.Tests.Unit.TaskInputTests.Title_81Characters_IsRejectedWithTheFriendlyMessage [1 ms]
+Passed TaskFlow.Tests.Unit.TaskInputTests.Priority_Urgent_IsRejected [< 1 ms]
+Passed TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_TwoDayWindow(dueInDays: 0, expected: True) [< 1 ms]
+Passed TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_TwoDayWindow(dueInDays: 3, expected: False) [< 1 ms]
+Passed TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_TwoDayWindow(dueInDays: -1, expected: False) [< 1 ms]
+Passed TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_TwoDayWindow(dueInDays: 1, expected: True) [< 1 ms]
+Passed TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_TwoDayWindow(dueInDays: 2, expected: True) [< 1 ms]
+Passed TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_DoneTask_IsFalse [< 1 ms]
+Passed TaskFlow.Tests.Unit.IsDueSoonTests.IsDueSoon_NoDueDate_IsFalse [< 1 ms]
+```
 
 The second half of the list: the same pattern. Milliseconds for pure logic, longer wherever a database is created. 24 unit tests and 6 integration tests: a small version of the testing pyramid. Many fast tests at the bottom, fewer slow ones above them.
 
 ### Useful dotnet test options (all used in this chapter)
 
-{{picture 28-041-0 | Useful dotnet test options (all used in this chapter). Option Does; --list-tests; --filter; --logger "console;verbosity=normal"; --no-build --no-restore; --collect:"XPlat Code Coverage"; list tests without running them; run only matching tests; show every test, and the app's log; skip steps already done; measure which lines ran}}
+| Option | Does |
+| --- | --- |
+| `--list-tests` | list tests without running them |
+| `--filter "FullyQualifiedName~IsDueSoon"` | run only matching tests |
+| `--logger "console;verbosity=normal"` | show every test, and the app’s log |
+| `--no-build` / `--no-restore` | skip steps already done (CI) |
+| `--collect:"XPlat Code Coverage"` | measure which lines ran |
 
 A few options for dotnet test, all of which you’ll see in this chapter. List tests: see what exists, without running anything. Filter: run only tests whose full name contains some text. Perfect while working on one feature, and for git bisect. Logger with normal verbosity: every test’s name and time, plus the app’s own log for integration tests. No build and no restore: skip steps already done, as CI does. And collect code coverage, to see which lines the tests ran.

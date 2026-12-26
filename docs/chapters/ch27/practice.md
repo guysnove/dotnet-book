@@ -4,8 +4,12 @@ chapter: 27
 
 # Practice for chapter 27
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your program in the box and select “Check my answer”. The page runs it with several tests and shows what works and what does not yet. An exercise without a box is for your own editor.
 { .lead }
+
+Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
+
+A web page can’t run a real server. So two of the boxes have a tiny copy of ASP.NET Core. `Server.Headers(…)` shows the headers of an answer, like `curl -D -`. HTTPS, user secrets and the attacks on a real browser still need your own computer.
 
 All results quoted here were produced by the code in `code/` on Sunday 08 November 2026 with .NET SDK 10.0.114.
 Only run these attacks against your own apps on your own computer.
@@ -16,11 +20,15 @@ Only run these attacks against your own apps on your own computer.
 3. Open `/account/register`, F12 → Console: "Applying inline style violates … 'style-src 'self''" (from the validation summary's `<li style="display:none">`).
 4. Try `Content-Security-Policy-Report-Only` as the header name in `SecurityHeadersMiddleware`; look at the console again (not shown in the lessons — discover it), then change it back.
 
+{{exercise safe-headers}}
+
 ## Guided exercise 2 — injection, by hand (SecurityLab)
 1. `dotnet run -- search` → 1 row, 2 rows, then 4 rows (Ben's too).
 2. `dotnet run -- params` → 1 row, then 0 rows.
 3. Write your own term in `Search()`, e.g. `' OR Owner = 'ben' --`; predict the SQL first.
 4. Fix `Search()` with a parameter, like `SearchSafely()`.
+
+{{exercise safe-query}}
 
 ## Guided exercise 3 — the case study yourself
 1. `cd code/CaseStoredXss`; start with `Security__Headers=false dotnet run` (PowerShell: `$env:Security__Headers="false"; dotnet run`).
@@ -31,6 +39,8 @@ Only run these attacks against your own apps on your own computer.
 3. As Ana, open `/admin/users` → "Ben was here".
 4. Restart without the variable; open the page again with F12 → Console: page intact, "Executing inline event handler violates … The action has been blocked."
 
+{{exercise safe-comment}}
+
 ## Independent exercise A — a friendly 429 page
 When the rate limiter refuses a page request, show "Too many attempts" and what to do, instead of "Something went wrong".
 
@@ -38,6 +48,8 @@ When the rate limiter refuses a page request, show "Too many attempts" and what 
 Add a `Retry-After` header (seconds) to every 429. Hint: `options.OnRejected`, `context.Lease.TryGetMetadata(MetadataName.RetryAfter, out TimeSpan …)`.
 
 Solutions: `code/Solutions/TaskFlowPractice`, and the answers at the end of this page.
+
+{{exercise slow-down}}
 
 ## Bonus — review an app of your own (with permission)
 - Search for `FromSqlRaw`, `ExecuteSqlRaw`, `"SELECT" +`.
@@ -90,8 +102,6 @@ You've tried this too often in a short time. Please wait a minute, then try agai
 Go to my tasks or the home page.
 ```
 
-
-
 </details>
 
 <details class="answer" markdown="1"><summary>B. Program.cs — OnRejected</summary>
@@ -116,8 +126,6 @@ Retry-After: 60
 
 API: first 429 on request 20, `Retry-After: 10`.
 Note: in this test both values equalled the full window length (60 s, 10 s), not the time remaining.
-
-
 
 </details>
 
@@ -207,8 +215,6 @@ permissions-policy: camera=(), microphone=(), geolocation=()
 | 2  | <img src=x onerror="document.body.innerHTML='Ben was here'"> | ben@example.com |
 +----+--------------------------------------------------------------+-----------------+
 ```
-
-
 
 </details>
 
