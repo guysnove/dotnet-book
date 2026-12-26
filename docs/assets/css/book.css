@@ -131,3 +131,5 @@ select,input,.md-typeset code,.md-typeset pre,.mono,.con,.vars,.ed,.ed pre,.ed t
   .md-typeset .exercise .result table:not([class]) :is(th, td) { min-width: 0; padding: .45em .5em; overflow-wrap: anywhere; }
   .exercise .result td code, .exercise .result td pre { font-size: .95em; white-space: pre-wrap; padding: 0; }
 }
+.result .sql td:nth-child(2) { font-family: var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.result .sql td div + div { border-top: 1px solid var(--line, #d5cdea); margin-top: .25em; padding-top: .25em; }

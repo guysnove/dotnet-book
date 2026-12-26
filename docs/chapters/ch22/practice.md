@@ -4,8 +4,10 @@ chapter: 22
 
 # Practice for chapter 22
 
-Try each exercise in your own editor first. The answers are at the end of the page, and every one opens only when you select it.
+Write your SQL in the box and select “Check my answer”. The page tries it on the sample data, and often on other data too, and shows what works and what does not yet. An exercise without a box is for sqlite3 on your own computer.
 { .lead }
+
+Every check starts with fresh data, so you can’t break anything. Your work is saved in this browser. The course’s own answers are at the end of the page, and each one opens only when you select it.
 
 ## Before you start
 - Install sqlite3: macOS has it; Ubuntu/Debian `sudo apt install sqlite3`; Windows: sqlite.org/download.html → "sqlite-tools-win-x64" zip → copy `sqlite3.exe` into the `Sql` folder and run `.\sqlite3`.
@@ -22,6 +24,20 @@ Write a query for each:
 5. Number of tasks per priority (High 2, Low 1, Medium 1)
 6. Overdue tasks, using '2026-11-07' as today (Write report)
 
+{{exercise high-tasks}}
+
+{{exercise no-date}}
+
+{{exercise title-search}}
+
+{{exercise soonest-two}}
+
+{{exercise per-priority}}
+
+{{exercise overdue-tasks}}
+
+{{exercise repair-queries}}
+
 ## Guided exercise 2 — changing data, safely
 1. Insert two tasks (one with every column, one with only a title); use `last_insert_rowid()`.
 2. Mark one done with `UPDATE … WHERE Id = …`; delete the other by Id. Wrap each change in `BEGIN; … COMMIT;` and check `changes()` first.
@@ -29,11 +45,27 @@ Write a query for each:
 4. `BEGIN; UPDATE Tasks SET Done = 1;` — look at the damage — `ROLLBACK;` and check the table is back.
 5. (2b) In `cafe.db`: BEGIN, an order and two lines (one with Quantity 0), ROLLBACK, check counts; then again correctly with COMMIT.
 
+{{exercise add-tasks}}
+
+{{exercise safe-change}}
+
+{{exercise missing-where}}
+
+{{exercise cafe-order}}
+
 ## Guided exercise 3 — projects, joins and an index
 1. `.read 03_projects.sql`
 2. Inner join (4 rows), left join (5 rows), tasks per project (Office move 2, Quarterly report 1, Team events 1).
 3. An orphan task with ProjectId 99: accepted without `PRAGMA foreign_keys = ON;`, refused with it. Try deleting a project that has tasks.
 4. `EXPLAIN QUERY PLAN` for the overdue query, `CREATE INDEX IX_Tasks_Due ON Tasks (Due);`, and again: SCAN becomes SEARCH.
+
+{{exercise rooms-table}}
+
+{{exercise every-task}}
+
+{{exercise project-count}}
+
+{{exercise due-index}}
 
 ## Guided exercise 4 — SQL from C#, and the injection test
 1. In `Sql`: `sqlite3 demo.db` then `.read 01_schema.sql` and `.read 02_seed.sql`.
@@ -42,8 +74,12 @@ Write a query for each:
 4. Also try `add "Book dentist"`, `objects`, and `add-bad "Fix bike"`.
 5. Run TaskFlow's `Data/queries.sql` on a copy of taskflow.db, setting parameters with `.param set`. Dates need inner quotes: `.param set $due "'2026-11-09'"`.
 
+{{ask ch22-inject}}
+
 ## Guided exercise 5 — the café's new menu
 In a copy of cafe.db: try `.import --csv --skip 1 menu_extra.csv MenuItems` (it fails — read why), import through a staging table, then change one price with `INSERT … ON CONFLICT (Name) DO UPDATE …`, then export the menu to CSV and open it in a spreadsheet.
+
+{{exercise new-price}}
 
 ## Independent practice — Sunny Café (cafe.sql)
 `sqlite3 cafe.db` → `.read cafe.sql`. Answer in SQL:
@@ -56,8 +92,24 @@ In a copy of cafe.db: try `.import --csv --skip 1 menu_extra.csv MenuItems` (it 
 7. Raise cake prices by 10%, rounded to whole cents, then check
 Solutions: `cafe_solutions.sql` and solutions.md.
 
-## Challenge (no solution provided)
+{{exercise cheap-drinks}}
+
+{{exercise menu-count}}
+
+{{exercise ana-orders}}
+
+{{exercise order-totals}}
+
+{{exercise best-seller}}
+
+{{exercise never-ordered}}
+
+{{exercise cake-prices}}
+
+## Challenge
 Add a `Tags` and `TaskTags` table to your taskflow.db, tag three tasks, and write a query listing each tag with the number of **unfinished** tasks that have it. Check for the fan-out problem.
+
+{{exercise tag-count}}
 
 ## Answers
 
@@ -122,7 +174,6 @@ sqlite> SELECT Id, Title, Due FROM Tasks WHERE Done = 0 AND Due < '2026-11-07';
 | 1  | Write report | 2026-11-05 |
 +----+--------------+------------+
 ```
-
 
 
 </details>
@@ -235,7 +286,6 @@ sqlite> SELECT o.Customer, m.Name, l.Quantity FROM Orders AS o
 ```
 
 
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 3</summary>
@@ -317,7 +367,6 @@ sqlite> EXPLAIN QUERY PLAN SELECT * FROM Tasks WHERE Due < '2026-11-07';
 QUERY PLAN
 `--SEARCH Tasks USING INDEX IX_Tasks_Due (Due<?)
 ```
-
 
 
 </details>
@@ -431,7 +480,6 @@ sqlite> SELECT * FROM Tasks;
 ```
 
 
-
 </details>
 
 <details class="answer" markdown="1"><summary>Guided exercise 5</summary>
@@ -461,7 +509,6 @@ sqlite> SELECT Name, PriceCents FROM MenuItems WHERE Name = 'Tea';
 | Tea  | 190        |
 +------+------------+
 ```
-
 
 
 </details>
@@ -572,7 +619,6 @@ sqlite> SELECT Name, printf('%.2f', PriceCents / 100.0) AS Price
 | Carrot cake | 3.85  |
 +-------------+-------+
 ```
-
 
 
 </details>

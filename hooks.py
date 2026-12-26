@@ -127,8 +127,8 @@ def exercise(arg):
     """An exercise that checks the reader's program."""
     i = arg.strip(); x = S["exercises"][i]
     read = lambda v: (CODE / v[1:]).read_text(encoding="utf-8-sig").replace("\r", "") if v.startswith("@") else v
-    files = lambda c: {k: read(v).rstrip() + "\n" for k, v in (c if isinstance(c, dict) else {"Program.cs": c}).items()}
-    data = {**({"web": 1, "root": x.get("root", "")} if x.get("web") else {}), "start": files(x["start"]), "hints": [inline(h) for h in x["hints"]], **({"model": files(x["model"])} if "model" in x else {"solution": x["solution"]}), "tests": [{**t, "hint": inline(t["hint"])} for t in x["tests"]]}
+    files = lambda c: {k: read(v).rstrip() + "\n" for k, v in (c if isinstance(c, dict) else {"query.sql" if x.get("sql") else "Program.cs": c}).items()}
+    data = {**({"web": 1, "root": x.get("root", "")} if x.get("web") else {}), **({"sql": x["sql"], "extra": x.get("extra", "")} if x.get("sql") else {}), "start": files(x["start"]), "hints": [inline(h) for h in x["hints"]], **({"model": files(x["model"])} if "model" in x else {"solution": x["solution"]}), "tests": [{**t, "hint": inline(t["hint"])} for t in x["tests"]]}
     return (f'<section class="exercise" id="{i}" data-id="{i}"><h4>{esc(x["title"])}</h4><p>{inline(x["task"])}</p><noscript>This part needs JavaScript.</noscript>'
             f'<script type="application/json">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script></section>')
 

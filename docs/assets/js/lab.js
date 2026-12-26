@@ -143,20 +143,49 @@ const r=await(async()=>{${safe(t.js)}})();Array.isArray(r)?S(r[0],r[1]):S(r,r?"y
   /* SQL: a real SQLite database in the page. */
   let SQL; const loadSql = () => SQL = SQL || new Promise((ok, no) => { const s = el("script"); s.src = base + "assets/sql/sql-wasm.js"; s.onload = () => initSqlJs({ locateFile: f => base + "assets/sql/" + f }).then(ok, no); s.onerror = () => no(new Error("The database could not be loaded.")); D.head.append(s); });
   const seed = () => fetch(base + "run/22/start.json").then(r => r.json());
+  const newDb = async (which, extra) => { const [S, d] = await Promise.all([loadSql(), seed()]), db = new S.Database(); if (which === "taskflow" || which === "linked") db.run(d.taskflow); if (which === "linked") db.run(d.projects); if (which === "cafe") db.run(d.cafe); if (extra) db.run(extra); return db; };
+  /* Tests for SQL. The same steps run twice, in two new databases: once with the reader's statements and once with the model answer. */
+  async function testSql(mine, model, which, extra, t) {
+    const one = async sql => {
+      const db = await newDb(which, extra), last = q => { const r = db.exec(q); return r.length ? r[r.length - 1] : { columns: [], values: [] }; }, x = { rows: [], cols: 0 };
+      try {
+        if (t.setup) db.run(t.setup);
+        try { const r = last(sql.replace(/^\s*\..*$/gm, "")); x.rows = r.values; x.cols = r.columns.length; } catch (e) { x.err = e.message; }
+        try { db.run("ROLLBACK"); x.open = true; } catch (e) { /* no open transaction: good */ }
+        if (x.err) return x;
+        try {
+          if (t.setup2) db.run(t.setup2);
+          if (t.after) { try { db.run(t.after); x.said = "accepted"; } catch (e) { if (!/constraint failed/.test(e.message)) throw e; x.said = "refused"; } }
+          if (t.probe) { const r = last(t.probe); x.rows = r.values; x.cols = r.columns.length; delete x.said; }
+          if (t.plan) { x.rows = last("EXPLAIN QUERY PLAN " + t.plan).values.map(r => [r[3]]); x.cols = 1; }
+        } catch (e) { x.bad = e.message; }
+        return x;
+      } finally { db.close(); }
+    };
+    if (t.code) { const ok = new RegExp(t.code, "i").test(mine.replace(/--.*$/gm, "")); return { ok, want: t.want, got: ok ? "yes" : "not yet" }; }
+    const a = await one(mine), b = await one(model), cell = c => c === null ? "NULL" : typeof c === "number" ? String(Math.round(c * 1e6) / 1e6) : String(c), text = x => x.said || (x.rows.length ? x.rows.slice(0, 6).map(r => r.map(cell).join(", ")).join("\n") + (x.rows.length > 6 ? `\n… ${x.rows.length} rows` : "") : "no rows");
+    const want = text(b); if (a.err) return { ok: false, want, got: "(an error)", note: `The database says: ${a.err}.` }; if (a.bad) return { ok: false, want, got: "(an error)", note: `The test says: ${a.bad}.` };
+    const A = a.rows.map(r => JSON.stringify(r.map(cell))), B = b.rows.map(r => JSON.stringify(r.map(cell))), sorted = x => [...x].sort().join("\n"), same = sorted(A) === sorted(B), ok = a.said === b.said && same && (!t.ordered || A.join("\n") === B.join("\n")); let note = "";
+    if (!ok && a.open && !t.after) note = "Your transaction never ends, so its changes are lost. Add COMMIT."; else if (!ok && !a.said && !t.probe && !t.plan && a.rows.length && a.cols !== b.cols) note = `Your result has ${a.cols} column${a.cols === 1 ? "" : "s"}, and this task asks for ${b.cols}.`; else if (!ok && same && t.ordered) note = "The rows are right, but their order is not.";
+    return { ok, want, got: text(a), note };
+  }
   function sqlLab(text, which, o = {}) {
-    const lab = el("div", "lab"), files = { "query.sql": text }, ed = editor(files, "query.sql"), out = el("div"), bar = el("div", "bar"), pick = el("select"); let db; out.setAttribute("aria-live", "polite");
+    const lab = el("div", "lab"), files = o.files || { "query.sql": text }, ed = editor(files, "query.sql", w => { if (w === "text" && o.onText) o.onText(); }), out = el("div"), seen = el("div"), bar = el("div", "bar"), pick = el("select"); let db; out.setAttribute("aria-live", "polite");
     [["taskflow", "TaskFlow: Tasks"], ["linked", "TaskFlow: Tasks and Projects"], ["cafe", "Sunny Café: MenuItems, Orders, OrderLines"], ["empty", "An empty database"]].forEach(([v, t]) => { const p = el("option", "", t); p.value = v; pick.append(p); }); pick.value = which; pick.setAttribute("aria-label", "Database");
-    const fresh = async () => { const [S, d] = await Promise.all([loadSql(), seed()]); if (db) db.close(); db = new S.Database(); const w = pick.value; if (w === "taskflow" || w === "linked") db.run(d.taskflow); if (w === "linked") db.run(d.projects); if (w === "cafe") db.run(d.cafe); };
+    const fresh = async () => { const x = await newDb(pick.value, o.extra); if (db) db.close(); db = x; };
     const table = r => { const w = el("div", "tbl"), t = el("table"), h = el("tr"); r.columns.forEach(c => h.append(el("th", "", c))); t.append(h); r.values.slice(0, 100).forEach(v => { const x = el("tr"); v.forEach(c => x.append(el("td", c === null ? "null" : "", c === null ? "NULL" : String(c)))); t.append(x); }); w.tabIndex = 0; w.append(t); return w; };
-    async function run() { out.replaceChildren(el("p", "small", "Working…")); try { if (!db) await fresh(); out.replaceChildren(); const q = files["query.sql"]; if (/^\s*\./m.test(q)) { out.append(note("Lines that start with a dot, such as .tables, belong to the sqlite3 program. This box understands SQL only.")); } const before = db.exec("SELECT total_changes()")[0].values[0][0]; const r = db.exec(q.replace(/^\s*\..*$/gm, "")); r.forEach(x => out.append(table(x), el("p", "small", x.values.length + (x.values.length === 1 ? " row" : " rows")))); const ch = db.exec("SELECT total_changes()")[0].values[0][0] - before; if (ch) out.append(note(`${ch} row${ch === 1 ? "" : "s"} added, changed or deleted.`)); if (!r.length && !ch) out.append(note("Done. No rows to show.")); } catch (e) { out.append(note("The database says: " + e.message, 1)); } }
+    async function run() { out.replaceChildren(el("p", "small", "Working…")); try { if (!db || o.fresh) await fresh(); out.replaceChildren(); const q = files["query.sql"]; if (/^\s*\./m.test(q)) { out.append(note("Lines that start with a dot, such as .tables, belong to the sqlite3 program. This box understands SQL only.")); } const before = db.exec("SELECT total_changes()")[0].values[0][0]; const r = db.exec(q.replace(/^\s*\..*$/gm, "")); r.forEach(x => out.append(table(x), el("p", "small", x.values.length + (x.values.length === 1 ? " row" : " rows")))); const ch = db.exec("SELECT total_changes()")[0].values[0][0] - before; if (ch) out.append(note(`${ch} row${ch === 1 ? "" : "s"} added, changed or deleted.`)); if (!r.length && !ch) out.append(note("Done. No rows to show.")); } catch (e) { out.append(note("The database says: " + e.message, 1)); } }
     const note = (t, bad) => { const p = el("div", "probs" + (bad ? "" : " warn")); p.append(el("p", "", t)); return p; };
-    pick.onchange = async () => { await fresh(); out.replaceChildren(note("You now have a fresh copy of this database.")); }; bar.append(btn("Run", run), pick, btn("Put the data back", async () => { await fresh(); out.replaceChildren(note("The data is back to how it started.")); }, "alt")); if (o.close) bar.append(btn("Close", o.close, "alt"));
+    pick.onchange = async () => { await fresh(); out.replaceChildren(note("You now have a fresh copy of this database.")); }; if (o.fresh) {
+      const look = btn("Look at the tables", async () => { if (look.textContent !== "Look at the tables") { look.textContent = "Look at the tables"; seen.replaceChildren(); return; } const x = await newDb(which, o.extra), names = (x.exec("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY rowid")[0] || { values: [] }).values; seen.replaceChildren(); names.forEach(([n]) => { const r = x.exec(`SELECT * FROM "${n}"`)[0]; seen.append(el("p", "small", n)); if (r) seen.append(table(r)); }); x.close(); if (!names.length) seen.append(note("This database is empty. It has no tables yet.")); look.textContent = "Hide the tables"; }, "alt");
+      bar.append(btn("Run it", run, "alt"), look, btn("Start again", () => { ed.reset(); out.replaceChildren(); o.onReset && o.onReset(); }, "alt"));
+    } else bar.append(btn("Run", run), pick, btn("Put the data back", async () => { await fresh(); out.replaceChildren(note("The data is back to how it started.")); }, "alt")); if (o.close) bar.append(btn("Close", o.close, "alt"));
     if (o.examples) { const ex = el("div", "bar"); ex.append("Examples:"); o.examples.forEach(([t, q, w]) => ex.append(btn(t, () => { files["query.sql"] = q; ed.show("query.sql"); if (w && pick.value !== w) { pick.value = w; fresh().then(run); } else run(); }, "alt"))); lab.append(ex); }
-    lab.append(ed.box, bar, out); return { lab, run };
+    lab.append(ed.box, bar, seen, out); return { lab, run, ed, bar, out };
   }
   function statements(text, a, b) { const L = text.split("\n"); let s = a - 1, e = b - 1; while (s > 0 && !/;\s*(--.*)?$/.test(L[s - 1])) s--; while (e < L.length - 1 && !/;\s*(--.*)?$/.test(L[e])) e++; return L.slice(s, e + 1).join("\n").trim(); }
 
-  window.LAB = { testPage, locate, HELP,  base, el, btn, csLab, webLab, sqlLab, paint };
+  window.LAB = { testPage, testSql, locate, HELP,  base, el, btn, csLab, webLab, sqlLab, paint };
   D.addEventListener("click", async e => {
     const b = e.target.closest("[data-act]"); if (!b) return; const fig = b.closest("figure.code"), act = b.dataset.act, path = fig.dataset.path;
     if (act === "copy") { const t = [...fig.querySelectorAll(".l")].map(l => l.textContent).join(""); try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch (x) { b.textContent = "Select the code to copy it"; } setTimeout(() => b.textContent = "Copy", 1800); return; }

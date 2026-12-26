@@ -3165,3 +3165,283 @@ open-now:
     - {label: "Saturday, 08:30 and 09:00", say: "closed, then open", js: "const a=isOpen(new Date(2026,10,7,8,30)),b=isOpen(new Date(2026,10,7,9,0));return [a===false&&b===true, oc(a)+', then '+oc(b)]", hint: "Saturday is day 6, and it opens an hour later."}
     - {label: "Saturday, 17:00", say: closed, js: "const a=isOpen(new Date(2026,10,7,17,0)),b=isOpen(new Date(2026,10,7,16,59));return [a===false&&b===true, oc(a)]", hint: "On Saturday it closes at 17:00."}
     - {label: "Sunday, 12:00", say: closed, js: "const a=isOpen(new Date(2026,10,8,12,0));return [a===false, oc(a)]", hint: "Sunday is day 0, not day 7."}
+
+# Chapter 22: SQL
+high-tasks:
+  chapter: 22
+  title: The high-priority tasks
+  sql: taskflow
+  task: "Show the `Id` and the `Title` of every task with the priority High."
+  start: "SELECT Id, Title\nFROM Tasks;\n"
+  hints: ["`WHERE` keeps only some rows. It comes after `FROM`, and before the `;`.", "Text goes in single quotes: `'High'`."]
+  model: "SELECT Id, Title\nFROM Tasks\nWHERE Priority = 'High';\n"
+  tests:
+    - {label: the four sample tasks, hint: "Add `WHERE Priority = 'High'`."}
+    - {label: the same query on other tasks, setup: "INSERT INTO Tasks (Title, Priority) VALUES ('Fix the lift', 'High'), ('High shelf', 'Low');", hint: "The query must look at the priority. Don’t choose the rows by their id or title."}
+no-date:
+  chapter: 22
+  title: Tasks without a due date
+  sql: taskflow
+  task: "Show the `Id` and the `Title` of every task that has no due date."
+  start: "SELECT Id, Title\nFROM Tasks\nWHERE Due = NULL;\n"
+  hints: ["Run the query as it is. It gives no rows and no error. Why?", "Nothing is ever equal to NULL, not even NULL. SQL has two special words for this test."]
+  model: "SELECT Id, Title\nFROM Tasks\nWHERE Due IS NULL;\n"
+  tests:
+    - {label: the four sample tasks, hint: "Write `IS NULL` instead of `= NULL`."}
+    - {label: the same query on other tasks, setup: "INSERT INTO Tasks (Title) VALUES ('Water the plants');", hint: "Every task without a date belongs in the result."}
+title-search:
+  chapter: 22
+  title: Search in the titles
+  sql: taskflow
+  task: "Show the `Id` and the `Title` of every task with “en” somewhere in its title."
+  start: "SELECT Id, Title\nFROM Tasks;\n"
+  hints: ["`LIKE` compares text with a pattern. The `%` sign means: any text, or nothing.", "You need a `%` before and after the letters."]
+  model: "SELECT Id, Title\nFROM Tasks\nWHERE Title LIKE '%en%';\n"
+  tests:
+    - {label: the four sample tasks, hint: "Use `WHERE Title LIKE '%en%'`."}
+    - {label: titles that start or end with en, setup: "INSERT INTO Tasks (Title) VALUES ('Enter the costs'), ('Order pen'), ('Book hotel');", hint: "With `%` on both sides, the letters may stand at the start, in the middle or at the end."}
+soonest-two:
+  chapter: 22
+  title: The two tasks due soonest
+  sql: taskflow
+  task: "Show the `Title` and the `Due` date of the two tasks that are due soonest. The earliest date comes first. Tasks without a date come last."
+  start: "SELECT Title, Due\nFROM Tasks\nORDER BY Due\nLIMIT 2;\n"
+  hints: ["Run the query as it is. Which task comes first, and why?", "SQLite puts NULL before every date. `Due IS NULL` is 0 for a task with a date, and 1 for a task without one. You can sort by that."]
+  model: "SELECT Title, Due\nFROM Tasks\nORDER BY Due IS NULL, Due\nLIMIT 2;\n"
+  tests:
+    - {label: the four sample tasks, ordered: true, hint: "Sort by two things: first `Due IS NULL`, and then `Due`."}
+    - {label: "when only one task has a date", setup: "UPDATE Tasks SET Due = NULL WHERE Id IN (2, 3, 4); DELETE FROM Tasks WHERE Id > 2;", ordered: true, hint: "A task without a date may appear, but only after the ones with a date. So sort them last, and don’t leave them out."}
+per-priority:
+  chapter: 22
+  title: How many tasks for each priority?
+  sql: taskflow
+  task: "Show each `Priority` once, with the number of its tasks next to it. The order doesn’t matter."
+  start: "SELECT Priority\nFROM Tasks;\n"
+  hints: ["`COUNT(*)` counts rows.", "`GROUP BY Priority` makes one group, and so one row, for each priority."]
+  model: "SELECT Priority, COUNT(*) AS Tasks\nFROM Tasks\nGROUP BY Priority;\n"
+  tests:
+    - {label: the four sample tasks, hint: "Select `Priority, COUNT(*)`, and add `GROUP BY Priority` at the end."}
+    - {label: with two more tasks, setup: "INSERT INTO Tasks (Title, Priority) VALUES ('A', 'Low'), ('B', 'Low');", hint: "Let the database count. Don’t type the numbers yourself."}
+overdue-tasks:
+  chapter: 22
+  title: The overdue tasks
+  sql: taskflow
+  task: "Today is 7 November 2026. Show the `Id`, the `Title` and the `Due` date of every overdue task: it isn’t done, and its date is before today."
+  start: "SELECT Id, Title, Due\nFROM Tasks;\n"
+  hints: ["There are two conditions, and both must be true. Which word joins them?", "`Done` is 0 for a task that isn’t done. Write the date as `'2026-11-07'`."]
+  model: "SELECT Id, Title, Due\nFROM Tasks\nWHERE Done = 0 AND Due < '2026-11-07';\n"
+  tests:
+    - {label: the four sample tasks, hint: "Use `WHERE Done = 0 AND Due < '2026-11-07'`."}
+    - {label: "a task that is due today", setup: "UPDATE Tasks SET Due = '2026-11-07' WHERE Id = 2;", hint: "Due today is not overdue yet. So use `<`, and not `<=`."}
+    - {label: "a late task that is done", setup: "UPDATE Tasks SET Done = 1 WHERE Id = 1; INSERT INTO Tasks (Title, Due) VALUES ('Pay rent', '2026-11-01');", hint: "A finished task is never overdue. Check `Done` too."}
+repair-queries:
+  chapter: 22
+  title: "Repair the query: priorities with more than one task"
+  sql: taskflow
+  task: "This query should show every priority that has more than one task, with the number. SQLite refuses it. Repair it."
+  start: "SELECT Priority, COUNT(*) AS Tasks\nFROM Tasks\nWHERE COUNT(*) > 1\nGROUP BY Priority;\n"
+  hints: ["Run it, and read the message: misuse of aggregate.", "`WHERE` works before the groups exist. A condition about a group needs another word, and it comes after `GROUP BY`."]
+  model: "SELECT Priority, COUNT(*) AS Tasks\nFROM Tasks\nGROUP BY Priority\nHAVING COUNT(*) > 1;\n"
+  tests:
+    - {label: the four sample tasks, hint: "Remove the `WHERE` line, and add `HAVING COUNT(*) > 1` at the end."}
+    - {label: with two more tasks, setup: "INSERT INTO Tasks (Title, Priority) VALUES ('A', 'Low'), ('B', 'Low');", hint: "The condition is about the number of tasks, not about the name of the priority."}
+add-tasks:
+  chapter: 22
+  title: Add two tasks
+  sql: taskflow
+  task: "Add two tasks. “Book dentist” has the priority Low and is due on 20 November 2026. “Water the plants” gets only a title, so the database fills in the rest."
+  start: "-- Write two INSERT statements.\n\n\n-- This shows the result:\nSELECT * FROM Tasks;\n"
+  hints: ["`INSERT INTO Tasks (Title, Priority, Due) VALUES (…);` The values stand in the same order as the columns.", "For the second task, name only one column: `INSERT INTO Tasks (Title) VALUES (…);`"]
+  model: "INSERT INTO Tasks (Title, Priority, Due) VALUES ('Book dentist', 'Low', '2026-11-20');\nINSERT INTO Tasks (Title) VALUES ('Water the plants');\n\nSELECT * FROM Tasks;\n"
+  tests:
+    - {label: Book dentist, probe: "SELECT Title, Priority, Due, Done FROM Tasks WHERE Title = 'Book dentist'", hint: "Check the spelling, the priority `'Low'`, and the date `'2026-11-20'`: year, month, day."}
+    - {label: Water the plants, probe: "SELECT Title, Priority, Due, Done FROM Tasks WHERE Title = 'Water the plants'", hint: "Give only the title. The default priority is Medium."}
+    - {label: the number of tasks, probe: "SELECT COUNT(*) FROM Tasks", hint: "There were 4 tasks, and you add 2."}
+safe-change:
+  chapter: 22
+  title: Change the data, safely
+  sql: taskflow
+  task: "In **one transaction**: mark task 2 as done, and delete task 4. Then make the changes permanent."
+  start: "BEGIN;\n\n-- Your two changes.\n\n"
+  hints: ["`UPDATE Tasks SET Done = 1 WHERE Id = 2;` changes one row.", "`DELETE FROM Tasks WHERE …;` removes rows. Never leave out the `WHERE`.", "A transaction ends with a word that makes its changes permanent."]
+  model: "BEGIN;\n\nUPDATE Tasks SET Done = 1 WHERE Id = 2;\nDELETE FROM Tasks WHERE Id = 4;\n\nCOMMIT;\n"
+  tests:
+    - {label: the tasks that are done, probe: "SELECT Id, Title FROM Tasks WHERE Done = 1", hint: "Only task 2. Without a `WHERE`, every task would be done."}
+    - {label: the tasks that are left, probe: "SELECT Id, Title FROM Tasks", hint: "Only task 4 goes away."}
+    - {label: the transaction, code: "\\bbegin\\b[^]*\\bcommit\\b", want: "from BEGIN to COMMIT", hint: "Keep `BEGIN;` at the start, and end with `COMMIT;`."}
+missing-where:
+  chapter: 22
+  title: "Repair: the UPDATE without WHERE"
+  sql: taskflow
+  task: "Someone wants to move only “Renew licence” to 30 November 2026. This statement moves every task. Repair it."
+  start: "UPDATE Tasks\nSET Due = '2026-11-30';\n\nSELECT Id, Title, Due FROM Tasks;\n"
+  hints: ["Run it, and look at the damage. Select “Run it” as often as you like: every run starts with fresh data.", "Say which row you mean. The safest choice is its primary key."]
+  model: "UPDATE Tasks\nSET Due = '2026-11-30'\nWHERE Id = 3;\n\nSELECT Id, Title, Due FROM Tasks;\n"
+  tests:
+    - {label: Renew licence, probe: "SELECT Title, Due FROM Tasks WHERE Id = 3", hint: "The new date is `'2026-11-30'`."}
+    - {label: the other tasks, probe: "SELECT Title, Due FROM Tasks WHERE Id <> 3", hint: "They must keep their dates. Add `WHERE Id = 3` before the semicolon."}
+cafe-order:
+  chapter: 22
+  title: A café order, all or nothing
+  sql: cafe
+  task: "Cleo orders 2 teas and 1 hot chocolate on `2026-11-07`. In one transaction, add one row to Orders and two rows to OrderLines. Tea has the id 1 and Hot chocolate has the id 3 in MenuItems."
+  start: "PRAGMA foreign_keys = ON;\nBEGIN;\n\nINSERT INTO Orders (Customer, OrderedOn) VALUES ('Cleo', '2026-11-07');\n-- The café had 3 orders, so this one has the id 4.\n\n\nCOMMIT;\n"
+  hints: ["Each order line has three columns to fill in: `OrderId`, `MenuItemId` and `Quantity`.", "`INSERT INTO OrderLines (OrderId, MenuItemId, Quantity) VALUES (4, 1, 2);` adds the teas."]
+  model: "PRAGMA foreign_keys = ON;\nBEGIN;\n\nINSERT INTO Orders (Customer, OrderedOn) VALUES ('Cleo', '2026-11-07');\nINSERT INTO OrderLines (OrderId, MenuItemId, Quantity) VALUES (4, 1, 2);\nINSERT INTO OrderLines (OrderId, MenuItemId, Quantity) VALUES (4, 3, 1);\n\nCOMMIT;\n"
+  tests:
+    - {label: Cleo’s order, probe: "SELECT Customer, OrderedOn FROM Orders WHERE Id > 3", hint: "Keep the first `INSERT`, and end with `COMMIT;`."}
+    - {label: what Cleo gets, probe: "SELECT m.Name, l.Quantity FROM Orders AS o JOIN OrderLines AS l ON l.OrderId = o.Id JOIN MenuItems AS m ON m.Id = l.MenuItemId WHERE o.Customer = 'Cleo'", hint: "Two rows in OrderLines, both with the order id 4."}
+    - {label: the number of order lines, probe: "SELECT COUNT(*) FROM OrderLines", hint: "There were 6 lines, and you add 2."}
+rooms-table:
+  chapter: 22
+  title: Design a table
+  sql: empty
+  task: "Create a table called `Rooms`. `Id` is the primary key. `Name` is required, and no two rooms may share a name. `Seats` is a required whole number, and must be more than 0. `HasScreen` is 0 unless someone says otherwise."
+  start: "CREATE TABLE Rooms (\n    Id INTEGER PRIMARY KEY\n);\n"
+  hints: ["Write one line for each column, with a comma between them. There is no comma after the last one.", "Required is `NOT NULL`. Different for every row is `UNIQUE`.", "`CHECK (Seats > 0)` refuses other values, and `DEFAULT 0` fills in a value."]
+  model: "CREATE TABLE Rooms (\n    Id         INTEGER PRIMARY KEY,\n    Name       TEXT    NOT NULL UNIQUE,\n    Seats      INTEGER NOT NULL CHECK (Seats > 0),\n    HasScreen  INTEGER NOT NULL DEFAULT 0\n);\n"
+  tests:
+    - {label: "add the room Blue, with 8 seats", after: "INSERT INTO Rooms (Name, Seats) VALUES ('Blue', 8)", hint: "The columns must be called `Name` and `Seats`."}
+    - {label: what is stored for Blue, after: "INSERT INTO Rooms (Name, Seats) VALUES ('Blue', 8)", probe: "SELECT Id, Name, Seats, HasScreen FROM Rooms", hint: "Give `HasScreen` a `DEFAULT 0`."}
+    - {label: a second room called Blue, setup2: "INSERT INTO Rooms (Name, Seats) VALUES ('Blue', 8)", after: "INSERT INTO Rooms (Name, Seats) VALUES ('Blue', 4)", hint: "Add `UNIQUE` to the name."}
+    - {label: a room without a name, after: "INSERT INTO Rooms (Seats) VALUES (8)", hint: "Add `NOT NULL` to the name."}
+    - {label: a room without seats, after: "INSERT INTO Rooms (Name) VALUES ('Red')", hint: "Add `NOT NULL` to `Seats`, and don’t give it a default."}
+    - {label: a room with 0 seats, after: "INSERT INTO Rooms (Name, Seats) VALUES ('Red', 0)", hint: "Add `CHECK (Seats > 0)`."}
+every-task:
+  chapter: 22
+  title: Every task, with its project
+  sql: linked
+  extra: &dentist "INSERT INTO Tasks (Title, Priority) VALUES ('Book dentist', 'Low');"
+  task: "Show the `Title` of **every** task, with the `Name` of its project next to it. “Book dentist” has no project, and it must be in the list too."
+  start: "SELECT Tasks.Title, Projects.Name\nFROM Tasks\nJOIN Projects ON Projects.Id = Tasks.ProjectId;\n"
+  hints: ["Run the query as it is, and count the rows. Which task is missing?", "`JOIN` keeps only the rows with a partner. Another kind of join keeps every row of the first table."]
+  model: "SELECT Tasks.Title, Projects.Name\nFROM Tasks\nLEFT JOIN Projects ON Projects.Id = Tasks.ProjectId;\n"
+  tests:
+    - {label: five tasks, hint: "Write `LEFT JOIN` instead of `JOIN`."}
+    - {label: with one more task, setup: "INSERT INTO Tasks (Title, ProjectId) VALUES ('Order boxes', 1);", hint: "Match `Projects.Id` with `Tasks.ProjectId`."}
+project-count:
+  chapter: 22
+  title: Tasks for each project
+  sql: linked
+  extra: "INSERT INTO Projects (Name) VALUES ('Website');"
+  task: "Show the `Name` of every project, with the number of its tasks. Sort by name. “Website” has no tasks yet, so its number is 0."
+  start: "SELECT Projects.Name, COUNT(*) AS Tasks\nFROM Projects\nLEFT JOIN Tasks ON Tasks.ProjectId = Projects.Id\n"
+  hints: ["Add one group for each project, and then sort.", "`COUNT(*)` counts rows, also the row of Website that has no task in it. `COUNT(Tasks.Id)` skips a NULL."]
+  model: "SELECT Projects.Name, COUNT(Tasks.Id) AS Tasks\nFROM Projects\nLEFT JOIN Tasks ON Tasks.ProjectId = Projects.Id\nGROUP BY Projects.Id\nORDER BY Projects.Name;\n"
+  tests:
+    - {label: the four projects, ordered: true, hint: "You need `GROUP BY Projects.Id`, `ORDER BY Projects.Name`, and a count that gives 0 for Website."}
+    - {label: after Office move gets a task, setup: "INSERT INTO Tasks (Title, ProjectId) VALUES ('Order boxes', 1);", ordered: true, hint: "Let the database count the tasks."}
+due-index:
+  chapter: 22
+  title: An index for the due dates
+  sql: taskflow
+  task: "Searching by due date reads every row. Create an index called `IX_Tasks_Due` that repairs this."
+  start: "-- Create the index here.\n\n\n-- How does SQLite find the rows? SCAN means: it reads every row.\nEXPLAIN QUERY PLAN SELECT * FROM Tasks WHERE Due < '2026-11-07';\n"
+  hints: ["An index belongs to one table, and to one or more of its columns.", "`CREATE INDEX name ON table (column);`"]
+  model: "CREATE INDEX IX_Tasks_Due ON Tasks (Due);\n\nEXPLAIN QUERY PLAN SELECT * FROM Tasks WHERE Due < '2026-11-07';\n"
+  tests:
+    - {label: the index, probe: "SELECT name, tbl_name FROM sqlite_master WHERE type = 'index'", hint: "`CREATE INDEX IX_Tasks_Due ON Tasks (Due);`"}
+    - {label: how SQLite searches by due date, plan: "SELECT * FROM Tasks WHERE Due < '2026-11-07'", hint: "The index must be on the column `Due`."}
+new-price:
+  chapter: 22
+  title: "Insert, or update"
+  sql: cafe
+  task: "The café’s new list has two lines: Tea, a Drink, for 190 cents, and Scone, a Cake, for 240 cents. Tea is already on the menu, so only its price must change. Scone is new. Use `ON CONFLICT`."
+  start: "INSERT INTO MenuItems (Name, Category, PriceCents) VALUES\n    ('Tea', 'Drink', 190),\n    ('Scone', 'Cake', 240);\n\nSELECT * FROM MenuItems;\n"
+  hints: ["Run it, and read the message. Which rule does the second Tea break?", "`ON CONFLICT (Name) DO UPDATE SET …` says what to do when the name already exists. It comes before the semicolon.", "`excluded.PriceCents` is the price in the row that could not be added."]
+  model: "INSERT INTO MenuItems (Name, Category, PriceCents) VALUES\n    ('Tea', 'Drink', 190),\n    ('Scone', 'Cake', 240)\nON CONFLICT (Name) DO UPDATE SET PriceCents = excluded.PriceCents;\n\nSELECT * FROM MenuItems;\n"
+  tests:
+    - {label: Tea and Scone, probe: "SELECT Name, Category, PriceCents FROM MenuItems WHERE Name IN ('Tea', 'Scone')", hint: "End the statement with `ON CONFLICT (Name) DO UPDATE SET PriceCents = excluded.PriceCents;`."}
+    - {label: the id of Tea, probe: "SELECT Id FROM MenuItems WHERE Name = 'Tea'", hint: "The old orders point at this id. So don’t delete Tea and add it again."}
+    - {label: the other prices, probe: "SELECT Name, PriceCents FROM MenuItems WHERE Name NOT IN ('Tea', 'Scone')", hint: "Nothing else on the menu changes."}
+cheap-drinks:
+  chapter: 22
+  title: "Question 1: drinks under 2.50"
+  sql: cafe
+  task: "Show the `Name` and the price of every drink under 2.50, cheapest first. Prices are stored in cents. Show them with two decimals, such as 1.80."
+  start: "SELECT Name, PriceCents\nFROM MenuItems;\n"
+  hints: ["Compare in cents: under 2.50 is `PriceCents < 250`.", "`printf('%.2f', PriceCents / 100.0)` makes 1.80 out of 180. With `100` instead of `100.0`, SQLite would cut off the decimals.", "Sort by `PriceCents`, which is a number."]
+  model: "SELECT Name, printf('%.2f', PriceCents / 100.0) AS Price\nFROM MenuItems\nWHERE Category = 'Drink' AND PriceCents < 250\nORDER BY PriceCents;\n"
+  tests:
+    - {label: the menu, ordered: true, hint: "You need two conditions, `ORDER BY`, and `printf`."}
+    - {label: "a drink for exactly 2.50, and one for 0.95", setup: "INSERT INTO MenuItems (Name, Category, PriceCents) VALUES ('Lemonade', 'Drink', 250), ('Milk', 'Drink', 95), ('Cookie', 'Cake', 150);", ordered: true, hint: "2.50 is not under 2.50, and a cookie is not a drink."}
+menu-count:
+  chapter: 22
+  title: "Question 2: items in each category"
+  sql: cafe
+  task: "Show each `Category`, with the number of its items, sorted by category."
+  start: "SELECT Category\nFROM MenuItems;\n"
+  hints: ["This works like the tasks for each priority."]
+  model: "SELECT Category, COUNT(*) AS Items\nFROM MenuItems\nGROUP BY Category\nORDER BY Category;\n"
+  tests:
+    - {label: the menu, ordered: true, hint: "Use `COUNT(*)`, `GROUP BY Category` and `ORDER BY Category`."}
+    - {label: with a new cake, setup: "INSERT INTO MenuItems (Name, Category, PriceCents) VALUES ('Scone', 'Cake', 240);", ordered: true, hint: "Let the database count."}
+ana-orders:
+  chapter: 22
+  title: "Question 3: everything Ana has ordered"
+  sql: cafe
+  task: "Show the date (`OrderedOn`), the `Name` of the item, and the `Quantity`, for everything that Ana has ordered. Sort by date, and then by name."
+  start: "SELECT Orders.OrderedOn, OrderLines.Quantity\nFROM Orders\nJOIN OrderLines ON OrderLines.OrderId = Orders.Id;\n"
+  hints: ["The name is in a third table, MenuItems. So you need a second `JOIN`.", "`JOIN MenuItems ON MenuItems.Id = OrderLines.MenuItemId`", "After the joins come `WHERE` and `ORDER BY`. You can sort by two columns, with a comma between them."]
+  model: "SELECT Orders.OrderedOn, MenuItems.Name, OrderLines.Quantity\nFROM Orders\nJOIN OrderLines ON OrderLines.OrderId = Orders.Id\nJOIN MenuItems ON MenuItems.Id = OrderLines.MenuItemId\nWHERE Orders.Customer = 'Ana'\nORDER BY Orders.OrderedOn, MenuItems.Name;\n"
+  tests:
+    - {label: Ana’s orders, ordered: true, hint: "Show three columns, in this order: date, name, quantity."}
+    - {label: after Ana orders again, setup: "INSERT INTO Orders (Customer, OrderedOn) VALUES ('Ana', '2026-11-05'); INSERT INTO OrderLines (OrderId, MenuItemId, Quantity) VALUES (4, 1, 1);", ordered: true, hint: "Choose the rows by the name of the customer, not by the ids of the orders."}
+order-totals:
+  chapter: 22
+  title: "Question 4: the total of each order"
+  sql: cafe
+  task: "Show the `Id` of each order, the `Customer`, and the total with two decimals. Sort by the id of the order."
+  start: "SELECT Orders.Id, Orders.Customer\nFROM Orders\nJOIN OrderLines ON OrderLines.OrderId = Orders.Id\nJOIN MenuItems ON MenuItems.Id = OrderLines.MenuItemId;\n"
+  hints: ["One line costs `OrderLines.Quantity * MenuItems.PriceCents`.", "`SUM(…)` adds up the lines of a group. The group is one order.", "Do the sum in cents first. Then `printf('%.2f', SUM(…) / 100.0)`."]
+  model: "SELECT Orders.Id, Orders.Customer,\n       printf('%.2f', SUM(OrderLines.Quantity * MenuItems.PriceCents) / 100.0) AS Total\nFROM Orders\nJOIN OrderLines ON OrderLines.OrderId = Orders.Id\nJOIN MenuItems ON MenuItems.Id = OrderLines.MenuItemId\nGROUP BY Orders.Id\nORDER BY Orders.Id;\n"
+  tests:
+    - {label: the three orders, ordered: true, hint: "Group by `Orders.Id`. Ana has two orders, and they must stay apart."}
+    - {label: after Ben adds 3 coffees, setup: "INSERT INTO OrderLines (OrderId, MenuItemId, Quantity) VALUES (2, 2, 3);", ordered: true, hint: "Multiply the price by the quantity."}
+best-seller:
+  chapter: 22
+  title: "Question 5: the best seller"
+  sql: cafe
+  task: "Which item was sold most? Show one row, with its `Name` and the number sold. Count the quantities, not the order lines."
+  start: "SELECT MenuItems.Name, OrderLines.Quantity\nFROM OrderLines\nJOIN MenuItems ON MenuItems.Id = OrderLines.MenuItemId;\n"
+  hints: ["Make one group for each item, and add up `OrderLines.Quantity`.", "Sort with the highest number first (`DESC`), and keep one row."]
+  model: "SELECT MenuItems.Name, SUM(OrderLines.Quantity) AS Sold\nFROM OrderLines\nJOIN MenuItems ON MenuItems.Id = OrderLines.MenuItemId\nGROUP BY MenuItems.Id\nORDER BY Sold DESC\nLIMIT 1;\n"
+  tests:
+    - {label: the three orders, hint: "Use `SUM`, `GROUP BY`, `ORDER BY … DESC` and `LIMIT 1`."}
+    - {label: after a party orders 10 toasties, setup: "INSERT INTO OrderLines (OrderId, MenuItemId, Quantity) VALUES (2, 6, 10);", hint: "`COUNT` counts order lines. `SUM(OrderLines.Quantity)` counts what was sold."}
+never-ordered:
+  chapter: 22
+  title: "Question 6: what nobody has ordered"
+  sql: cafe
+  task: "Show the `Name` of every item on the menu that nobody has ordered yet."
+  start: "SELECT MenuItems.Name\nFROM MenuItems;\n"
+  hints: ["Use a join that keeps every menu item, also one without an order line.", "For an item without an order line, every column of OrderLines is NULL. Keep only those rows."]
+  model: "SELECT MenuItems.Name\nFROM MenuItems\nLEFT JOIN OrderLines ON OrderLines.MenuItemId = MenuItems.Id\nWHERE OrderLines.Id IS NULL;\n"
+  tests:
+    - {label: the menu, hint: "`LEFT JOIN OrderLines …`, and then `WHERE OrderLines.Id IS NULL`."}
+    - {label: with a new cake, setup: "INSERT INTO MenuItems (Name, Category, PriceCents) VALUES ('Scone', 'Cake', 240);", hint: "Don’t type the name of the item in your query."}
+cake-prices:
+  chapter: 22
+  title: "Question 7: the cakes go up by 10%"
+  sql: cafe
+  task: "Raise the price of every cake by 10%, rounded to whole cents. The other prices stay the same."
+  start: "UPDATE MenuItems\nSET PriceCents = PriceCents\nWHERE Id = 0;\n\nSELECT Name, Category, PriceCents FROM MenuItems;\n"
+  hints: ["10% more is `PriceCents * 1.10`.", "`ROUND(…)` rounds to a whole number, but it still gives 413.0. `CAST(ROUND(…) AS INTEGER)` gives 413.", "Which rows are cakes? That is the `WHERE`."]
+  model: "UPDATE MenuItems\nSET PriceCents = CAST(ROUND(PriceCents * 1.10) AS INTEGER)\nWHERE Category = 'Cake';\n\nSELECT Name, Category, PriceCents FROM MenuItems;\n"
+  tests:
+    - {label: the cakes, probe: "SELECT Name, PriceCents FROM MenuItems WHERE Category = 'Cake'", hint: "The lemon tart goes from 375 to 413 cents, because 412.5 is rounded up."}
+    - {label: the other items, probe: "SELECT Name, PriceCents FROM MenuItems WHERE Category <> 'Cake'", hint: "Add `WHERE Category = 'Cake'`."}
+    - {label: a cake with a new name, setup: "INSERT INTO MenuItems (Name, Category, PriceCents) VALUES ('Scone', 'Cake', 240);", probe: "SELECT Name, PriceCents FROM MenuItems WHERE Name = 'Scone'", hint: "Choose the cakes by their category, not by their names."}
+tag-count:
+  chapter: 22
+  title: "Challenge: unfinished tasks for each tag"
+  sql: linked
+  extra: "CREATE TABLE Tags (Id INTEGER PRIMARY KEY, Name TEXT NOT NULL UNIQUE); CREATE TABLE TaskTags (TaskId INTEGER NOT NULL REFERENCES Tasks (Id), TagId INTEGER NOT NULL REFERENCES Tags (Id), PRIMARY KEY (TaskId, TagId)); INSERT INTO Tags (Name) VALUES ('phone'), ('urgent'), ('outside'); INSERT INTO TaskTags (TaskId, TagId) VALUES (1, 2), (2, 1), (2, 2), (4, 3); UPDATE Tasks SET Done = 1 WHERE Id = 4;"
+  task: "The tables `Tags` and `TaskTags` are ready. Show the `Name` of **every** tag, with the number of its tasks that aren’t done. Sort by name. The tag “outside” belongs only to a finished task, so its number is 0."
+  start: "SELECT *\nFROM Tags;\n"
+  hints: ["Start from Tags. You need two left joins: first TaskTags, and then Tasks.", "With `WHERE Tasks.Done = 0`, the tag “outside” would disappear. Put that condition in the join: `LEFT JOIN Tasks ON Tasks.Id = TaskTags.TaskId AND Tasks.Done = 0`.", "Count something that is NULL when there is no open task."]
+  model: "SELECT Tags.Name, COUNT(Tasks.Id) AS OpenTasks\nFROM Tags\nLEFT JOIN TaskTags ON TaskTags.TagId = Tags.Id\nLEFT JOIN Tasks ON Tasks.Id = TaskTags.TaskId AND Tasks.Done = 0\nGROUP BY Tags.Id\nORDER BY Tags.Name;\n"
+  tests:
+    - {label: the three tags, ordered: true, hint: "Every tag needs a row, also the one with 0."}
+    - {label: after Write report is done, setup: "UPDATE Tasks SET Done = 1 WHERE Id = 1;", ordered: true, hint: "Only the tasks with `Done = 0` count."}
+    - {label: with a tag that no task has, setup: "INSERT INTO Tags (Name) VALUES ('later');", ordered: true, hint: "`COUNT(*)` gives 1 for an empty group. `COUNT(Tasks.Id)` gives 0."}
