@@ -44,9 +44,9 @@ You use forms every day, often without thinking of them as forms. A search box i
 
 {{picture 12-006-0 | Starting FormEcho. Terminal real output; $ cd FormEcho; $ dotnet run; Using Launch settings from ../FormEcho/Properties/LaunchSettings.json... Building... FormEcho is running. Open in your browser. Press Ctrl+C to stop.}}
 
-First, let’s start the server. FormEcho is in this chapter’s code folder. It’s a small ASP.NET Core program. You don’t need to understand its code yet: you’ll learn how it works from Chapter 16. For now, think of it as a helpful tool. Run it with dotnet run, just like your console programs. The real output says FormEcho is running: open `http://localhost:5080` in your browser. Localhost means this computer, and five 08 oh is the port number, which you met in Chapter 2.
+First, let’s start the server. FormEcho is in this chapter’s code folder. It’s a small ASP.NET Core program. You don’t need to understand its code yet: you’ll learn how it works from Chapter 16. For now, think of it as a helpful tool. Run it with `dotnet run`, just like your console programs. The real output says FormEcho is running: open `http://localhost:5080` in your browser. Localhost means this computer, and 5080 is the port number, which you met in Chapter 2.
 
-FormEcho does two jobs. It serves the HTML pages in its wwwroot folder, so the form pages for this chapter go there. And it has an address, `/echo`, which shows you exactly what a form sent, both in the browser and in this terminal. Leave the terminal open while you work. To stop the server, press Control and C.
+FormEcho does two jobs. It serves the HTML pages in its wwwroot folder, so the form pages for this chapter go there. And it has an address, `/echo`, which shows you exactly what a form sent, both in the browser and in this terminal. Leave the terminal open while you work. To stop the server, press Ctrl + C.
 
 ## Your first form {: data-t="369" }
 
@@ -54,7 +54,7 @@ FormEcho does two jobs. It serves the HTML pages in its wwwroot folder, so the f
 
 {{code 12/FormEcho/wwwroot/first-form.html 1-16}}
 
-Here’s your first form: a newsletter sign-up, with one text box and one button. It’s in the wwwroot folder, as `first-form.html`. The form element wraps the controls. Its action attribute says where to send the data: to `/echo`, on this same server. And method says how to send it: get. You’ll see what that means in a moment. The label is the text people read: Your name. Its for attribute matches the id of the input it describes.
+Here’s your first form: a newsletter sign-up, with one text box and one button. It’s in the wwwroot folder, as `first-form.html`. The form element wraps the controls. Its action attribute says where to send the data: to `/echo`, on this same server. And method says how to send it: `get`. You’ll see what that means in a moment. The label is the text people read: Your name. Its for attribute matches the id of the input it describes.
 
 That connection matters, as you’ll see. The input element is the text box. It’s a void element, like img. `type="text"` makes it a single-line text box. And `name="name"` is the most important attribute of all: it’s the name that will be sent with whatever the user types. An input without a name sends nothing. And the button, with `type="submit"`, sends the form when it’s pressed.
 
@@ -62,7 +62,7 @@ That connection matters, as you’ll see. The input element is the text box. It�
 
 {{picture 12-008-0 | The form, filled in. A picture. The text of the lesson describes it.}}
 
-Here it is in the browser, at `localhost:5080` , `/first-form.html`, with Ana typed into the box. The label, the text box, and the button, all drawn by the browser.
+Here it is in the browser, at `localhost:5080/first-form.html`, with Ana typed into the box. The label, the text box, and the button, all drawn by the browser.
 
 ### After pressing Sign up
 
@@ -74,7 +74,7 @@ And after pressing Sign up, the browser loaded FormEcho’s page, which shows wh
 
 {{picture 12-010-0 | What the server printed. Terminal real output from FormEcho; $ # in the terminal where FormEcho is running; GET /echo?name=Ana; name = "Ana"}}
 
-And in the terminal, FormEcho printed the same thing: a GET request to `/echo`, with the query string, and the field `Name=Ana`. This is what the server sees: not the text box, not the label, just names and values. From now on, every time we submit a form, we’ll look at exactly what arrived.
+And in the terminal, FormEcho printed the same thing: a GET request to `/echo`, with the query string, and the field `name = "Ana"`. This is what the server sees: not the text box, not the label, just names and values. From now on, every time we submit a form, we’ll look at exactly what arrived.
 
 ### Pressing Enter submits too
 
@@ -86,7 +86,7 @@ A small but useful fact: you don’t have to click the button. I typed Ben in th
 
 {{picture 12-012-0 | clicking a label, for real. Real output: which element had the focus after clicking each label; $ # first-form.html: click the words "Your name"; focus moved to: #name; $ fix-me.html: Label for="member", but the input's id is "member-name"; focus moved to: BODY (the page itself: nothing happened)}}
 
-Here’s that label connection tested for real. In Chromium, I clicked the words Your name, and asked which element had the focus: the input with id name. The click went straight into the box. And on a page where the label’s for says member, but the input’s id is member name, clicking the label left the focus on the page’s body. Nothing happened. You’ll fix that page later, in this chapter’s debugging exercise.
+Here’s that label connection tested for real. In Chromium, I clicked the words “Your name”, and asked which element had the focus: the input with id name. The click went straight into the box. And on a page where the label’s `for` says `member`, but the input’s id is `member-name`, clicking the label left the focus on the page’s body. Nothing happened. You’ll fix that page later, in this chapter’s debugging exercise.
 
 ### Why every input needs a label
 

@@ -11,9 +11,9 @@ lesson: 5
 
 {{code 06/ParkingMeter/Program.cs 1-13}}
 
-Let’s work through one more complete example together, because it combines several ideas in a clever way. A car park charges one euro 50 for every started hour, and the first ten minutes are free. So 75 minutes means 65 charged minutes, which is two started hours. Two constants: the `PricePerHour`, as a decimal, and the free minutes, as an int. Read the minutes parked. Line 8 subtracts the free minutes. But what if someone parked for only eight minutes? Eight minus ten is minus two, and a negative charge makes no sense. `Math.Max` of zero and the result picks whichever is bigger, so the answer can never go below zero. That’s a neat way to set a lower limit without a decision.
+Let’s work through one more complete example together, because it combines several ideas in a clever way. A car park charges 1.50 euros for every started hour, and the first ten minutes are free. So 75 minutes means 65 charged minutes, which is two started hours. Two constants: the `PricePerHour`, as a decimal, and the free minutes, as an int. Read the minutes parked. Line 8 subtracts the free minutes. But what if someone parked for only eight minutes? Eight minus ten is minus two, and a negative charge makes no sense. `Math.Max` of zero and the result picks whichever is bigger, so the answer can never go below zero. That’s a neat way to set a lower limit without a decision.
 
-Line 9 is the clever part. We need to round up to whole hours: 65 minutes must become two hours. Integer division always rounds down. But if you add 59 before dividing by 60 any leftover minute pushes the result up to the next hour. 65 plus 59 is 124, divided by 60 is two. Exactly 60 minutes plus 59 is 119, divided by 60 is still one. This add-then-divide trick is a classic way to round up with whole numbers. And line 10 multiplies an int by a decimal, giving the price as a decimal.
+Line 9 is the clever part. We need to round up to whole hours: 65 minutes must become two hours. Integer division always rounds down. But if you add 59 before dividing by 60, any leftover minute pushes the result up to the next hour. 65 plus 59 is 124, divided by 60 is two. Exactly 60 minutes plus 59 is 119, divided by 60 is still one. This add-then-divide trick is a classic way to round up with whole numbers. And line 10 multiplies an int by a decimal, giving the price as a decimal.
 
 ### ParkingMeter, tested four ways
 
@@ -36,7 +36,7 @@ And 130 minutes: exactly 120 charged, two hours, three euros. Notice how the tes
 
 `=` puts a value in a box. `==` asks whether two values are equal. Mixing them up is a classic mistake.
 
-Now, bool values. Where do true and false come from? Mostly from comparisons. A comparison operator asks a question about two values, and the answer is a bool. Two equals signs ask: are these equal? `17 == 17` is true. `!=` asks: are these different? 17 is not different from 17 so that’s false. Less than, and greater than, work as in maths. 12.5 is less than 20: true. And less than or equal, greater than or equal. 17 is not greater than or equal to 18: false. Be very careful with the equals sign.
+Now, bool values. Where do true and false come from? Mostly from comparisons. A comparison operator asks a question about two values, and the answer is a bool. Two equals signs ask: are these equal? `17 == 17` is true. `!=` asks: are these different? 17 is not different from 17, so that’s false. Less than, and greater than, work as in maths. 12.5 is less than 20: true. And less than or equal, greater than or equal. 17 is not greater than or equal to 18: false. Be very careful with the equals sign.
 
 One equals sign means assignment: put this value in the box. Two equals signs ask a question: are these the same? Confusing them is one of the most common mistakes in programming, in every language. Luckily, C# usually catches it with a compiler error.
 
@@ -70,13 +70,13 @@ If you want to keep it, you must store it, like line 4 does. Forgetting this is 
 
 Since strings are values you’ll use constantly, here are a few more of their methods. This program cleans up and examines an email address, the kind of thing a sign-up page does. The email has stray spaces, and a mix of capitals. Line 4 chains two methods: Trim removes the spaces, and then ToLower makes it all small letters. Each method returns a new string, so you can call the next method on it straight away.
 
-The result is stored in clean. Line 7 asks whether it contains an at sign. Line 9 finds the position of the at sign with IndexOf. Positions count from zero. Lines 11 and 12 use Substring to cut out pieces. Substring with two numbers means: start at this position, and take this many characters. With one number, it means: start here and take everything to the end. And line 13 replaces every dot with the word dot, in spaces.
+The result is stored in clean. Line 7 asks whether it contains an at sign. Line 9 finds the position of the at sign with IndexOf. Positions count from zero. Lines 11 and 12 use Substring to cut out pieces. Substring with two numbers means: start at this position, and take this many characters. With one number, it means: start here and take everything to the end. And line 13 replaces every dot with the word “dot”, with a space on each side.
 
 ### StringMethods, running
 
 {{output 06/StringMethods}}
 
-Here’s the real output. The cleaned address, with no spaces and all small letters. Its length, 23 characters. It contains an at sign. The at sign is at position 11 counting from zero. So the first 11 characters, positions zero to ten, are the user name: `ana.learner`. And everything after position 11 is the domain: `example.com`. Finally, the version with the dots replaced. Real sign-up pages clean up email addresses like this before saving them, so that a user who types spaces or capitals can still log in later.
+Here’s the real output. The cleaned address, with no spaces and all small letters. Its length, 23 characters. It contains an at sign. The at sign is at position 11, counting from zero. So the first 11 characters, positions zero to ten, are the user name: `ana.learner`. And everything after position 11 is the domain: `example.com`. Finally, the version with the dots replaced. Real sign-up pages clean up email addresses like this before saving them, so that a user who types spaces or capitals can still log in later.
 
 You don’t need to memorise these methods. In VS Code, type a string variable’s name and a dot, and IntelliSense lists every method a string has, with a short description of each.
 
@@ -86,15 +86,15 @@ You don’t need to memorise these methods. In VS Code, type a string variable�
 
 {{code 06/Formatting/Program.cs 1-13}}
 
-Calculating the right number is half the job. The other half is displaying it nicely. Here’s a program called Formatting. Three values: a price of 3.5, a ratio of two thirds, and a visitor count of over a million. Inside the curly braces, after the value, a colon and a format code control how the value is shown. `F2` means fixed-point, with two decimal places. `F3` means three. `N0` means a number with thousands separators, and zero decimal places. P one means a percentage, with one decimal place.
+Calculating the right number is half the job. The other half is displaying it nicely. Here’s a program called Formatting. Three values: a price of 3.5, a ratio of two thirds, and a visitor count of over a million. Inside the curly braces, after the value, a colon and a format code control how the value is shown. `F2` means fixed-point, with two decimal places. `F3` means three. `N0` means a number with thousands separators, and zero decimal places. `P1` means a percentage, with one decimal place.
 
-It multiplies by 100 for you. Line 12 shows alignment. A comma and a number after the value set the width of the space it takes up. A negative number, like minus eight, means left-aligned. A positive number means right-aligned, which is what you want for columns of numbers. And you can combine width and format: price, comma eight, `:F2`. And line 13 uses three more methods from the Math class: Max, the bigger of two numbers; Sqrt, the square root; and Pow, a number raised to a power. Two to the power of ten.
+It multiplies by 100 for you. Line 12 shows alignment. A comma and a number after the value set the width of the space it takes up. A negative number, like minus eight, means left-aligned. A positive number means right-aligned, which is what you want for columns of numbers. And you can combine width and format: `{price,8:F2}`. And line 13 uses three more methods from the Math class: Max, the bigger of two numbers; Sqrt, the square root; and Pow, a number raised to a power. Two to the power of ten.
 
 ### Formatting, running
 
 {{picture 06-076-0 | Formatting, running. Terminal. $ dotnet run; 3.5; 3.50; 0.6666666666666666; 0.667; 1,234,567; 23.7 %; [Tea ][ 3.50]; Max: 9, Sqrt: 4, Pow: 1024}}
 
-Here’s the real output. The price on its own: 3.5. With `F2`: 3.50, which is how prices should look. The ratio on its own: 0.666, and so on, 16 digits. With `F3`: 0.667. Notice that formatting rounds, it doesn’t cut. And the visitors: 1 million, 234,000, 567, with commas, much easier to read. The percentage: 23.7%. In the alignment line, the square brackets show the edges of each space. Tea is on the left of its eight characters, and 3.50 is on the right of its eight. That’s how the case study lines up its columns.
+Here’s the real output. The price on its own: 3.5. With `F2`: 3.50, which is how prices should look. The ratio on its own: 0.666, and so on, 16 digits. With `F3`: 0.667. Notice that formatting rounds, it doesn’t cut. And the visitors: 1,234,567, with commas, much easier to read. The percentage: 23.7%. In the alignment line, the square brackets show the edges of each space. Tea is on the left of its eight characters, and 3.50 is on the right of its eight. That’s how the case study lines up its columns.
 
 And the Math methods: nine, four, and 1,024. One reminder about region settings. This computer uses a dot for decimals and a comma for thousands. On a computer set to Portuguese or German, the same program prints `3,50`, and uses dots or spaces between thousands. The percentage might also look slightly different. That’s not a bug, it’s the program respecting the user’s language. There’s also a C format, for currency, which shows your region’s currency symbol. Because it changes from computer to computer, this book writes the currency explicitly instead.
 

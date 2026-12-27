@@ -16,9 +16,9 @@ lesson: 1
 | Where does “Development” come from? | And how does appsettings.Development.json get used? |
 | Who prints “Now listening on…”? | And how do I write my own messages there? |
 
-Let’s start with four questions. You may have asked yourself some of them while typing TaskFlow’s `Program.cs`. Why did the repository use add singleton? What would add scoped, or add transient, have changed? The answer explains a bug you’ll see later in this chapter, where one visitor gets another visitor’s greeting. Does the order of the `app.Use` lines matter? Yes, very much, and you’ll see exactly why. Where does the word Development come from, and how does the app know to read `appsettings.Development.json`?
+Let’s start with four questions. You may have asked yourself some of them while typing TaskFlow’s `Program.cs`. Why did the repository use `AddSingleton`? What would `AddScoped`, or `AddTransient`, have changed? The answer explains a bug you’ll see later in this chapter, where one visitor gets another visitor’s greeting. Does the order of the `app.Use` lines matter? Yes, very much, and you’ll see exactly why. Where does the word Development come from, and how does the app know to read `appsettings.Development.json`?
 
-And who prints those lines in the terminal, like now listening on? How do you add your own? By the end of this chapter, you’ll be able to answer all four, and you’ll read `Program.cs` like a map.
+And who prints those lines in the terminal, like “Now listening on”? How do you add your own? By the end of this chapter, you’ll be able to answer all four, and you’ll read `Program.cs` like a map.
 
 ## The big picture {: data-t="280" }
 
@@ -26,7 +26,7 @@ And who prints those lines in the terminal, like now listening on? How do you ad
 
 {{picture 21-007-0 | A diagram. CreateBuilder(args): configuration, logging, services. builder.Services.Add…: your services join the list. builder.Build(): the app, services fixed. app.Use… and app.Map…: middleware and endpoints. app.Run(): Kestrel listens for requests. Each request goes through the pipeline, for ever.}}
 
-Here’s the whole story of a web app’s life, in six boxes. Every ASP.NET Core app follows it, including TaskFlow. First, `CreateBuilder`. It reads the configuration, sets up logging, and starts a list of services, with many already in it. Then your own lines add services to that list: controllers, the repository, options. Then build. It creates the app, and from this point, the list of services can’t change. Then `app.Use` and `app.Map` lines describe the pipeline: the middleware each request passes through, and the endpoints that can answer it.
+Here’s the whole story of a web app’s life, in six boxes. Every ASP.NET Core app follows it, including TaskFlow. First, `CreateBuilder`. It reads the configuration, sets up logging, and starts a list of services, with many already in it. Then your own lines add services to that list: controllers, the repository, options. Then `Build`. It creates the app, and from this point, the list of services can’t change. Then the `app.Use…` and `app.Map…` lines describe the pipeline: the middleware each request passes through, and the endpoints that can answer it.
 
 Then `app.Run` starts the web server, Kestrel, which listens for requests, and doesn’t return until the app stops. And from then on, every request goes through the pipeline. The first five boxes happen once, when the app starts. The last one happens thousands of times. Keep this picture in mind: each section of this chapter zooms into one box.
 
@@ -36,7 +36,7 @@ Then `app.Run` starts the web server, Kestrel, which listens for requests, and d
 >
 > `WebApplication.CreateBuilder(args)` creates it with sensible defaults; `builder.Build()` finishes it.
 
-Let’s zoom into the first box. ASP.NET Core calls the thing that runs your app the host. You never see it named in `Program.cs`, but it’s there. The host owns four things that every request will need: the configuration, the logging system, the list of services, and the web server. Create builder makes a host with sensible defaults for all four, and build finishes it. Let’s see the defaults.
+Let’s zoom into the first box. ASP.NET Core calls the thing that runs your app the host. You never see it named in `Program.cs`, but it’s there. The host owns four things that every request will need: the configuration, the logging system, the list of services, and the web server. `CreateBuilder` makes a host with sensible defaults for all four, and `Build` finishes it. Let’s see the defaults.
 
 ### What WebApplication.CreateBuilder(args) sets up for you
 
@@ -48,7 +48,7 @@ Let’s zoom into the first box. ASP.NET Core calls the thing that runs your app
 | Services | a dependency injection container, already holding the framework’s own services |
 | Web server | Kestrel, on the addresses from launchSettings.json or `--urls` |
 
-Here’s what create builder sets up, without you writing a line. The environment: a name, usually Development or Production, read from a variable called `ASPNETCORE_ENVIRONMENT`. If it isn’t set, the answer is Production. That’s on purpose: forgetting to set it should never accidentally show developer error pages to the public. The configuration: settings read from five kinds of places, in this order. You’ll see each of them later. Logging, writing to the console, which is why you see messages in the terminal, among other places.
+Here’s what `CreateBuilder` sets up, without you writing a line. The environment: a name, usually Development or Production, read from a variable called `ASPNETCORE_ENVIRONMENT`. If it isn’t set, the answer is Production. That’s on purpose: forgetting to set it should never accidentally show developer error pages to the public. The configuration: settings read from five kinds of places, in this order. You’ll see each of them later. Logging, writing to the console, which is why you see messages in the terminal, among other places.
 
 A dependency injection container: the list of services, which already holds the framework’s own services before you add any. And Kestrel, ASP.NET Core’s web server, listening on the addresses from `launchSettings.json`.
 
@@ -65,13 +65,13 @@ Transfer-Encoding: chunked
 ArchLab is running.
 ```
 
-You’ve seen Kestrel’s name before, without noticing. Here’s a real response from `ArchLab`, with its headers. Server: Kestrel. Every response you’ve received with curl in this book was sent by Kestrel. Kestrel is ASP.NET Core’s own web server, built in, and it runs on Windows, Mac, and Linux. On your computer, it talks to the browser directly. On many real servers, another program sits in front of it, called a reverse proxy, which handles things like certificates, and passes requests on to Kestrel. Chapter 29 shows a real example. Your code doesn’t change either way.
+You’ve seen Kestrel’s name before, without noticing. Here’s a real response from `ArchLab`, with its headers. One of them says `Server: Kestrel`. Every response you’ve received with curl in this book was sent by Kestrel. Kestrel is ASP.NET Core’s own web server, built in, and it runs on Windows, Mac, and Linux. On your computer, it talks to the browser directly. On many real servers, another program sits in front of it, called a reverse proxy, which handles things like certificates, and passes requests on to Kestrel. Chapter 29 shows a real example. Your code doesn’t change either way.
 
 ### ArchLab: asking the host about itself
 
 {{code 21/ArchLab/Program.cs 66-70}}
 
-`ArchLab` has an endpoint that asks the host about itself. Line 66: `MapGet`, `/host`, with a parameter of type `IWebHostEnvironment`. Minimal API endpoints can ask for services as parameters, and dependency injection fills them in. It returns four lines: the environment’s name, the application’s name, the content root, the folder the app runs from, and a number: how many services were registered before build. That number was saved on line 28 of `Program.cs`, just before `builder.Build`.
+`ArchLab` has an endpoint that asks the host about itself. Line 66: `MapGet`, `/host`, with a parameter of type `IWebHostEnvironment`. Minimal API endpoints can ask for services as parameters, and dependency injection fills them in. It returns four lines: the environment’s name, the application’s name, the content root, the folder the app runs from, and a number: how many services were registered before `Build`. That number was saved on line 28 of `Program.cs`, just before `builder.Build`.
 
 ### GET /host
 
@@ -83,7 +83,7 @@ Content root: /home/you/projects/ArchLab
 Services registered before Build(): 120
 ```
 
-And here’s the real answer. Environment: Development, from the launch profile, which sets that variable for you when you use dotnet run. Application: `ArchLab`. The content root: the project folder. That’s where the app looks for `appsettings.json`, and the reason dotnet run should be started in the project folder, or with the project option. And the surprise: 120 services were registered before build. `ArchLab`’s own lines add only a few. Almost all the others were added by ASP.NET Core: logging, configuration, routing, the options system, and many more. That’s the hidden work behind one line, `CreateBuilder`.
+And here’s the real answer. Environment: Development, from the launch profile, which sets that variable for you when you use `dotnet run`. Application: `ArchLab`. The content root: the project folder. That’s where the app looks for `appsettings.json`, and the reason `dotnet run` should be started in the project folder, or with the project option. And the surprise: 120 services were registered before `Build`. `ArchLab`’s own lines add only a few. Almost all the others were added by ASP.NET Core: logging, configuration, routing, the options system, and many more. That’s the hidden work behind one line, `CreateBuilder`.
 
 ### The lines you see every time you start an app
 
@@ -99,14 +99,14 @@ info: Microsoft.Hosting.Lifetime[0]
       Content root path: /home/you/projects/ArchLab
 ```
 
-Now we can read the lines every app prints at startup. They’re log messages, written by the host itself, with the category `Microsoft.Hosting.Lifetime`. Now listening on: Kestrel has started, at this address. Application started: the pipeline is ready, and requests can arrive. Hosting environment: Development. And `ContentRootPath`: the folder you just saw. So whenever something about settings seems wrong, read these four lines first. They tell you which environment, and which folder, the app is really using.
+Now we can read the lines every app prints at startup. They’re log messages, written by the host itself, with the category `Microsoft.Hosting.Lifetime`. “Now listening on”: Kestrel has started, at this address. “Application started”: the pipeline is ready, and requests can arrive. “Hosting environment”: Development. And “Content root path”: the folder you just saw. So whenever something about settings seems wrong, read these four lines first. They tell you which environment, and which folder, the app is really using.
 
 ### Two phases: the builder, then the app
 
 - **builder (before Build):** `builder.Services`, `builder.Configuration`, `builder.Logging`, `builder.Environment` describe what the app needs.
 - **app (after Build):** `app.Use…`, `app.Map…`, `app.Run()` describe what happens to each request. Services can be used, not added.
 
-So `Program.cs` has two phases, separated by `builder.Build`. Before build, you work with the builder: you add services, adjust configuration, and set up logging. You’re describing what the app will need. After build, you work with the app: you add middleware and endpoints, and finally run it. You can use services here, but not add new ones. If you try to add a service after build, you get an error: the list is read-only by then. That’s why TaskFlow’s `Program.cs` always has the services first, and the pipeline second.
+So `Program.cs` has two phases, separated by `builder.Build`. Before `Build`, you work with the builder: you add services, adjust configuration, and set up logging. You’re describing what the app will need. After `Build`, you work with the app: you add middleware and endpoints, and finally run it. You can use services here, but not add new ones. If you try to add a service after `Build`, you get an error: the list is read-only by then. That’s why TaskFlow’s `Program.cs` always has the services first, and the pipeline second.
 
 ### In older tutorials: Startup.cs
 
@@ -114,9 +114,9 @@ So `Program.cs` has two phases, separated by `builder.Build`. Before build, you 
 | --- | --- |
 | Program.cs created the host; a Startup class had ConfigureServices (services) and Configure (pipeline). | Everything in Program.cs: `builder.Services…` for services, `app.Use…` for the pipeline. Same ideas, less code. |
 
-A note for when you search the web. Many tutorials, and many existing projects, were written for older versions of ASP.NET Core, and they look different. Before .NET 6, a class called Startup had two methods: `ConfigureServices`, where services were added, and Configure, where the pipeline was built. `Program.cs` only created the host. Since .NET 6, which this book uses, all of it lives in `Program.cs`: `builder.Services` for the services, and `app.Use` for the pipeline.
+A note for when you search the web. Many tutorials, and many existing projects, were written for older versions of ASP.NET Core, and they look different. Before .NET 6, a class called `Startup` had two methods: `ConfigureServices`, where services were added, and `Configure`, where the pipeline was built. `Program.cs` only created the host. Since .NET 6, which this book uses, all of it lives in `Program.cs`: `builder.Services` for the services, and the `app.Use…` lines for the pipeline.
 
-The ideas are exactly the same, so when you see a Startup class, translate: `ConfigureServices` is the part before build, and Configure is the part after. Older projects still work. They’re just organised differently.
+The ideas are exactly the same, so when you see a `Startup` class, translate: `ConfigureServices` is the part before `Build`, and `Configure` is the part after. Older projects still work. They’re just organised differently.
 
 ## Environments {: data-t="747" }
 
@@ -124,7 +124,7 @@ The ideas are exactly the same, so when you see a Startup class, translate: `Con
 
 {{code 21/TaskFlow/Properties/launchSettings.json 1-12}}
 
-Now, environments. Remember the startup line, hosting environment: Development? Here’s where it comes from: `Properties/LaunchSettings.json`. It describes launch profiles: ways to start the app from your computer. The http profile, on lines 4 to 12: the address to listen on, line 8, and line 10: an environment variable, `ASPNETCORE_ENVIRONMENT`, equals Development. `dotnet run` uses the first profile by default, so every time you’ve started TaskFlow, it ran in Development. `launchSettings.json` is only for your own computer: it isn’t used when an app is published and runs on a server.
+Now, environments. Remember the startup line that says “Hosting environment: Development”? Here’s where it comes from: `Properties/launchSettings.json`. It describes launch profiles: ways to start the app from your computer. The http profile, on lines 4 to 12: the address to listen on, line 8, and line 10: an environment variable, `ASPNETCORE_ENVIRONMENT`, set to `Development`. `dotnet run` uses the first profile by default, so every time you’ve started TaskFlow, it ran in Development. `launchSettings.json` is only for your own computer: it isn’t used when an app is published and runs on a server.
 
 There, the environment comes from a real environment variable, and if none is set, it’s Production. That’s the safe default you saw earlier.
 
@@ -138,7 +138,7 @@ info: Microsoft.Hosting.Lifetime[14]
 curl localhost:5399/  →  HTTP/1.1 200 OK
 ```
 
-Launch settings also gives the address. You can override it, because the address is configuration too: a key called urls. I started `MoreLab` with `--urls`, and a different port, on the command line. The host said: now listening on, port 5399, and a request to that port got 200 OK. That’s useful when a port is already taken by another app, which happened to me several times while making this book. And it’s how hosting platforms tell an app where to listen: often with an environment variable, `ASPNETCORE_URLS`, which is the same setting, from a different source.
+`launchSettings.json` also gives the address. You can override it, because the address is configuration too: a key called `urls`. I started `MoreLab` with `--urls`, and a different port, on the command line. The host said that it was now listening on port 5399, and a request to that port got 200 OK. That’s useful when a port is already taken by another app, which happened to me several times while making this book. And it’s how hosting platforms tell an app where to listen: often with an environment variable, `ASPNETCORE_URLS`, which is the same setting, from a different source.
 
 ### TaskFlow’s /debug/routes, Development only
 
@@ -155,7 +155,7 @@ Tasks/Details/{id:int}
 tasks/new
 ```
 
-Environments are also a way to keep developer tools away from the public. TaskFlow’s `/debug/routes`, from Chapter 18, is only mapped when Is Development is true. Here’s its real output today: every controller route. Notice what isn’t listed: `/health`, and `/debug/routes` itself. They aren’t controller actions, so the list, which only keeps endpoints with a controller action descriptor, leaves them out. A tool only shows what it was written to show. And in Production, the map get line never runs, so this address isn’t part of the app at all.
+Environments are also a way to keep developer tools away from the public. TaskFlow’s `/debug/routes`, from Chapter 18, is only mapped when `IsDevelopment` is true. Here’s its real output today: every controller route. Notice what isn’t listed: `/health`, and `/debug/routes` itself. They aren’t controller actions, so the list, which only keeps endpoints with a controller action descriptor, leaves them out. A tool only shows what it was written to show. And in Production, the `MapGet` line never runs, so this address isn’t part of the app at all.
 
 ### Three environment names you’ll meet
 
@@ -184,6 +184,6 @@ Banner: STAGING: test data only
 GET /boom  →  HTTP/1.1 500 Internal Server Error (empty body)
 ```
 
-To show more ideas without crowding Arch Lab, I made a second small lab, called `MoreLab`. It has a settings file just for Staging, `appsettings.Staging.json`, with a different banner. Here it is in Development: `IsDevelopment`, true, and the normal banner, welcome to Sunny Café. A request to `/boom`, which throws an exception on purpose, got a 500 with the developer’s error details, including the file and line number. Then in Staging. `IsDevelopment` is false. The banner came from the Staging file: staging, test data only.
+To show more ideas without crowding `ArchLab`, I made a second small lab, called `MoreLab`. It has a settings file just for Staging, `appsettings.Staging.json`, with a different banner. Here it is in Development: `IsDevelopment` is true, and it shows the normal banner, which welcomes you to Sunny Café. A request to `/boom`, which throws an exception on purpose, got a 500 with the developer’s error details, including the file and line number. Then in Staging. `IsDevelopment` is false. The banner came from the Staging file, and says that this is test data only.
 
-And `/boom` still gave 500 but with an empty body: no details for strangers. `MoreLab` has no friendly error page, which is why the body is empty. TaskFlow’s exception handler would show its error page here. One app, three environments, and none of the code checks the name, except through `IsDevelopment`.
+And `/boom` still gave 500, but with an empty body: no details for strangers. `MoreLab` has no friendly error page, which is why the body is empty. TaskFlow’s exception handler would show its error page here. One app, three environments, and none of the code checks the name, except through `IsDevelopment`.

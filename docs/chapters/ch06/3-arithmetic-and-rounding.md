@@ -76,7 +76,7 @@ If either number has decimal places, the division is done with decimals, and the
 | **Every Nth item** | `n % 3 == 0` is true for 3, 6, 9… (colour every third table row) |
 | **Going round in a circle** | Hours on a clock: `(22 + 5) % 24` = 3, so 5 hours after 22:00 is 03:00 |
 
-Integer division and the remainder work beautifully together. Here are four common uses of the remainder operator. Splitting units. 135 divided by 60 is two, the whole hours. And `135 % 60` is 15 the minutes left over. That’s exactly what our program did. The same idea turns seconds into minutes, or cents into euros and cents. Even or odd. A `number % 2` is zero if the number is even, and one if it’s odd. `8 % 2` is zero, so eight is even. Every Nth item.
+Integer division and the remainder work beautifully together. Here are four common uses of the remainder operator. Splitting units. 135 divided by 60 is two, the whole hours. And `135 % 60` is 15, the minutes left over. That’s exactly what our program did. The same idea turns seconds into minutes, or cents into euros and cents. Even or odd. `number % 2` is zero if the number is even, and one if it’s odd. `8 % 2` is zero, so eight is even. Every Nth item.
 
 `number % 3 == 0` is true for three, six, nine, and so on. Web pages use this idea to colour every other row of a table, or to start a new row of products every four items. And going round in a circle, like a clock. 22 plus five is 27, and `27 % 24` is three. So five hours after ten in the evening is three in the morning. The remainder wraps the number back round.
 
@@ -88,7 +88,7 @@ Integer division and the remainder work beautifully together. Here are four comm
 
 {{output 06/Arithmetic}}
 
-When an expression has several operators, which one goes first? C# follows the same rules you learned in maths at school. Two plus three times four. Multiplication comes before addition, so three times four is done first, giving 12, and then two is added. The answer is 14 not 20. If you want the addition first, use brackets. Two plus three, in brackets, times four, is five times four, which is 20. And the real output confirms it: 14 and 20.
+When an expression has several operators, which one goes first? C# follows the same rules you learned in maths at school. Two plus three times four. Multiplication comes before addition, so three times four is done first, giving 12, and then two is added. The answer is 14, not 20. If you want the addition first, use brackets. Two plus three, in brackets, times four, is five times four, which is 20. And the real output confirms it: 14 and 20.
 
 The full rule is: brackets first, then multiplication, division, and remainder, from left to right, then addition and subtraction, from left to right. But you don’t need to memorise it. Here’s a professional tip: if you’re not sure, add brackets. They never hurt, and they make your intention clear to anyone reading the code.
 
@@ -104,11 +104,11 @@ Here’s a prediction exercise, to test everything about operators so far. A is 
 
 {{code 06/Predict/Program.cs 1-8}}
 
-Line 3: ten divided by four, both ints. Integer division: two, not 2.5. Line 4: `10 % 4`. Four goes into ten twice, which is eight, leaving two. Line 5: b is cast to a double first, so the division keeps its decimals: 2.5. The cast applies only to b, and that’s enough. Line 6: multiplication first. Four times two is eight, plus ten is 18. Line 7: the string a, plus ten, gives the string a ten, then plus four gives a 104. Joining, not adding, because the first thing was a string. And line 8: is a greater than b? True. Is b greater than five? False. True and false is false.
+Line 3: ten divided by four, both ints. Integer division: two, not 2.5. Line 4: `10 % 4`. Four goes into ten twice, which is eight, leaving two. Line 5: b is cast to a double first, so the division keeps its decimals: 2.5. The cast applies only to b, and that’s enough. Line 6: multiplication first. Four times two is eight, plus ten is 18. Line 7: the string a, plus ten, gives the string `a10`, then plus four gives `a104`. Joining, not adding, because the first thing was a string. And line 8: is a greater than b? True. Is b greater than five? False. True and false is false.
 
 {{output 06/Predict}}
 
-Here’s the real output, confirming all six. Two, two, 2.5, 18 a 104 and False. If you got all six, you really understand operators.
+Here’s the real output, confirming all six. `2`, `2`, `2.5`, `18`, `a104`, and `False`. If you got all six, you really understand operators.
 
 </details>
 
@@ -128,9 +128,9 @@ You’ll use `++` all the time in Chapter 8, for counting in loops. The real out
 
 {{output 06/PlusPlus}}
 
-You’ll see `++` written in two ways: after the variable, and before it. On a line of its own, they do exactly the same thing. They only differ when used inside a bigger expression. Here’s a real test. `a++`, with the plus signs after, is called post-increment. It gives you the old value first, and then adds one. So b gets five, and then a becomes six. `++` c, with the plus signs before, is pre-increment.
+You’ll see `++` written in two ways: after the variable, and before it. On a line of its own, they do exactly the same thing. They only differ when used inside a bigger expression. Here’s a real test. `a++`, with the plus signs after, is called post-increment. It gives you the old value first, and then adds one. So b gets five, and then a becomes six. `++c`, with the plus signs before, is pre-increment.
 
-It adds one first, and then gives you the new value. So c becomes six, and d gets six. The real output confirms it. A six, b five. `c` six, `d` six. My advice: avoid using `PlusPlus` inside bigger expressions. Put it on its own line, where the two forms are identical, and nobody has to think about it. Clear code beats clever code.
+It adds one first, and then gives you the new value. So c becomes six, and d gets six. The real output confirms it. `a` is six, `b` is five, `c` is six, and `d` is six. My advice: avoid using `++` inside bigger expressions. Put it on its own line, where the two forms are identical, and nobody has to think about it. Clear code beats clever code.
 
 ## Guided exercise 1 {: data-t="2193" }
 
@@ -142,7 +142,7 @@ It adds one first, and then gives you the new value. So c becomes six, and d get
 4. **Calculate:** Fahrenheit = Celsius × 9 / 5 + 32.
 5. **Print** “21.5 C = 70.7 F” with one decimal place: `{fahrenheit:F1}`.
 
-Time for your first guided exercise. You’ll write a temperature converter, from Celsius to Fahrenheit. Create a console app called TempConverter. Ask the user for a temperature in Celsius. The answer is text, so you need to turn it into a number. I’ll explain this line properly later in the chapter. For now, type it exactly as shown: double `celsius = double.Parse`, and inside the brackets, `Console.ReadLine`, two question marks, and zero in quotes. Calculate Fahrenheit, using the formula: Celsius times nine, divided by five, plus 32. Store it in a double variable called fahrenheit.
+Time for your first guided exercise. You’ll write a temperature converter, from Celsius to Fahrenheit. Create a console app called TempConverter. Ask the user for a temperature in Celsius. The answer is text, so you need to turn it into a number. I’ll explain this line properly later in the chapter. For now, type it exactly as shown: `double celsius = double.Parse(Console.ReadLine() ?? "0");`. Calculate Fahrenheit, using the formula: Celsius times nine, divided by five, plus 32. Store it in a double variable called fahrenheit.
 
 And print the result with one decimal place. Inside the curly braces, after the variable name, put `:F1`. That’s a format, which you’ll learn about later too.
 
@@ -150,7 +150,7 @@ And print the result with one decimal place. Inside the curly braces, after the 
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-Test it with zero, which should give 32 and 100, which should give 212.
+Test it with zero, which should give 32, and 100, which should give 212.
 
 {{code 06/TempConverter/Program.cs 1-7}}
 
@@ -158,7 +158,7 @@ Here’s one possible answer. The question, and the conversion of the answer int
 
 {{picture 06-037-2 | Exercise 1, running, and a trap. Terminal real output; $ dotnet run; Temperature in Celsius: 0 C = 32.0 F; 21.5 = 70.7 F; # the same formula, written as 9 / 5 celsius + 32}}
 
-Here’s a real run. 21.5 Celsius is 70.7 Fahrenheit. Correct. Now, a trap. Many people write the formula the other way round: nine divided by five, times celsius, plus 32. In maths, that’s the same thing. But I tested it, and with 21.5, it gives 53.5. Wrong! Can you see why? Nine divided by five is done first, and both are ints. So it’s integer division: 1.8 becomes just one. Then one times 21.5, plus 32 is 53.5.
+Here’s a real run. 21.5 Celsius is 70.7 Fahrenheit. Correct. Now, a trap. Many people write the formula the other way round: nine divided by five, times celsius, plus 32. In maths, that’s the same thing. But I tested it, and with 21.5, it gives 53.5. Wrong! Can you see why? Nine divided by five is done first, and both are ints. So it’s integer division: 1.8 becomes just one. Then one times 21.5, plus 32, is 53.5.
 
 In the first version, celsius times nine came first, which made a double, so the division kept its decimals. The fix is to write 9.0, divided by five. This is exactly the kind of bug that integer division causes, and why you should always test with values where you know the right answer.
 
@@ -166,7 +166,7 @@ In the first version, celsius times nine came first, which made a double, so the
 
 ### Halfway check: four quick questions
 
-We’re about halfway through the chapter. Let’s check what’s stuck so far, with four quick questions. Question one. Which of these three lines is wrong? Int `n = 5`. `n = 6`. Int `n = 7`. Question two. What type is the literal 4.0? And 4.0 m? Question three. What is 20 divided by six, with ints? And `20 % 6`? Question four. X is three. After `x *= 2`, and then `x++`, what is x?
+We’re about halfway through the chapter. Let’s check what’s stuck so far, with four quick questions. Question one. Which of these three lines is wrong? `int n = 5;`, `n = 6;`, or `int n = 7;`? Question two. What type is the literal `4.0`? And `4.0m`? Question three. What is 20 divided by six, with ints? And `20 % 6`? Question four. X is three. After `x *= 2`, and then `x++`, what is x?
 
 {{ask ch6-halfway}}
 
@@ -186,7 +186,7 @@ The answers. One: the third line is wrong, because n is declared twice. The seco
 4. **Minutes and seconds:** use `%` and `/` together.
 5. **Print** “7384 s = 2 h 3 min 4 s”.
 
-Guided exercise two practises integer division and the remainder together. You’ll turn a number of seconds into hours, minutes, and seconds. Create a console app called TimeSplitter. Ask for a number of seconds, and convert the answer with `int.Parse`, the whole-number version of what you used in exercise one. Work out the hours, using division by 3600 the number of seconds in an hour. Work out the minutes and seconds left over, using the remainder operator, and division. This is the tricky part. Think about it step by step. And print it in this format. 7384 seconds should be two hours, three minutes, and four seconds.
+Guided exercise two practises integer division and the remainder together. You’ll turn a number of seconds into hours, minutes, and seconds. Create a console app called TimeSplitter. Ask for a number of seconds, and convert the answer with `int.Parse`, the whole-number version of what you used in exercise one. Work out the hours, using division by 3600, the number of seconds in an hour. Work out the minutes and seconds left over, using the remainder operator, and division. This is the tricky part. Think about it step by step. And print it in this format. 7384 seconds should be two hours, three minutes, and four seconds.
 
 [Write it here and check it](practice.md#time-splitter){ .btn }
 
@@ -196,7 +196,7 @@ Guided exercise two practises integer division and the remainder together. You�
 
 {{output 06/TimeSplitter}}
 
-Here’s one answer. Hours: total divided by 3,600. 7384 divided by 3600 is two, with integer division. Minutes: total, percent 3600 gives the seconds left over after the whole hours: 184. Then divide by 60: three minutes. Remainder and division have the same priority, so they’re done from left to right, which is what we want here. Seconds: `total % 60`. Whatever doesn’t fit into a whole minute. Four. And the real output: two hours, three minutes, four seconds. If you got this, you’ve really understood integer division. Programs that display times, durations, and countdowns all use exactly this technique.
+Here’s one answer. Hours: total divided by 3,600. 7384 divided by 3600 is two, with integer division. Minutes: `total % 3600` gives the seconds left over after the whole hours: 184. Then divide by 60: three minutes. Remainder and division have the same priority, so they’re done from left to right, which is what we want here. Seconds: `total % 60`. Whatever doesn’t fit into a whole minute. Four. And the real output: two hours, three minutes, four seconds. If you got this, you’ve really understood integer division. Programs that display times, durations, and countdowns all use exactly this technique.
 
 </details>
 

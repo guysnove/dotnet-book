@@ -19,7 +19,7 @@ chapter: 13
 - The cascade: specificity first, then order; text properties inherit.
 - Flexbox for rows, grid for rows and columns; custom properties for a theme.
 
-Let’s sum up. A CSS rule is a selector, and declarations of properties and values. Put them in an external file, linked from every page. Selectors choose elements by type, class, id, position, group, state, and attribute. Colours, units, fonts, and line height control how text looks, and contrast keeps it readable. Every element is a box of content, padding, border, and margin, and border box makes widths behave. When rules disagree, the more specific selector wins, then the later one.
+Let’s sum up. A CSS rule is a selector, and declarations of properties and values. Put them in an external file, linked from every page. Selectors choose elements by type, class, id, position, group, state, and attribute. Colours, units, fonts, and line height control how text looks, and contrast keeps it readable. Every element is a box of content, padding, border, and margin, and `border-box` makes widths behave. When rules disagree, the more specific selector wins, then the later one.
 
 And text properties are inherited by children. Flexbox lays items out in a row or column, grid in rows and columns. And custom properties let you change a whole theme from one place. Plus: browsers ignore CSS mistakes silently, so use stylelint and the developer tools.
 
@@ -39,9 +39,9 @@ Here’s a preview of where CSS will live in TaskFlow. In an ASP.NET Core projec
 | Flexbox or grid? | Flexbox for a row or column; grid for rows and columns |
 | How do I make it look good? | Few colours, one or two fonts, lots of space |
 
-Here are some questions beginners often ask about CSS. Should I use a CSS framework, like Bootstrap? Frameworks are collections of ready-made CSS. ASP.NET Core’s templates include Bootstrap, and it’s useful. But learn plain CSS first: frameworks are built on it, and you’ll need it to change anything they do. Why doesn’t my change show? Save, hard-refresh, and check the Styles pane to see whether your rule applies, or is crossed out. Pixels or rem? Rem for font sizes and spacing, pixels for borders. Flexbox or grid? Flexbox for one row or column, grid for rows and columns together.
+Here are some questions beginners often ask about CSS. “Should I use a CSS framework, like Bootstrap?” Frameworks are collections of ready-made CSS. ASP.NET Core’s templates include Bootstrap, and it’s useful. But learn plain CSS first: frameworks are built on it, and you’ll need it to change anything they do. “Why doesn’t my change show?” Save, hard-refresh, and check the Styles pane to see whether your rule applies, or is crossed out. “Pixels or rem?” Rem for font sizes and spacing, pixels for borders. “Flexbox or grid?” Flexbox for one row or column, grid for rows and columns together.
 
-And how do I make things look good? Use few colours, one or two fonts, plenty of space, and be consistent. Copying the spacing and colour habits of sites you like is a great way to learn.
+“And how do I make things look good?” Use few colours, one or two fonts, plenty of space, and be consistent. Copying the spacing and colour habits of sites you like is a great way to learn.
 
 ### This chapter’s words
 
@@ -56,4 +56,4 @@ And how do I make things look good? Use few colours, one or two fonts, plenty of
 | Flexbox / Grid | Layout in one direction / in rows and columns |
 | Custom property | A named value: `--brand`, used with `var(--brand)` |
 
-And this chapter’s key words, in one place. They’re also in your materials. A selector chooses elements. A declaration is a property and a value. The cascade is how the browser picks a winner when rules disagree. Specificity is how strong a selector is. Inheritance is children taking text properties from their parent. The box model: content, padding, border, and margin. Flexbox and grid are the two layout tools. And a custom property is a named value, used with var.
+And this chapter’s key words, in one place. A selector chooses elements. A declaration is a property and a value. The cascade is how the browser picks a winner when rules disagree. Specificity is how strong a selector is. Inheritance is children taking text properties from their parent. The box model: content, padding, border, and margin. Flexbox and grid are the two layout tools. And a custom property is a named value, used with `var()`.

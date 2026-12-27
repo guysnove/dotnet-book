@@ -11,7 +11,7 @@ lesson: 3
 >
 > A database answers over time. While a request waits, the server can work on other requests.
 
-Now the repository. First, a change to the interface, which Chapter 20 promised. Every method becomes asynchronous: `GetAllAsync` returns a Task of a list of task items, instead of the list itself. Why? A database is outside your program: on disk, or across a network. Asking it something takes time, during which your code just waits. With async and await, which you met in JavaScript in Chapter 15, the thread handling the request can be released while it waits, and serve other visitors. On a busy site with a database server, that can make a big difference. TaskFlow’s own database, SQLite, is an exception, as you’ll see in a moment.
+Now the repository. First, a change to the interface, which Chapter 20 promised. Every method becomes asynchronous: `GetAllAsync` returns a `Task<List<TaskItem>>`, instead of the list itself. Why? A database is outside your program: on disk, or across a network. Asking it something takes time, during which your code just waits. With async and await, which you met in JavaScript in Chapter 15, the thread handling the request can be released while it waits, and serve other visitors. On a busy site with a database server, that can make a big difference. TaskFlow’s own database, SQLite, is an exception, as you’ll see in a moment.
 
 ### Waiting, two ways
 
@@ -29,7 +29,7 @@ Let’s make the idea behind async more concrete, because it’s easy to misunde
 When the answer arrives, the first request continues, perhaps on a different thread. Fewer threads serve many more requests. An important point: await doesn’t make a single request faster. The database takes the same time to answer. It lets the server handle more requests at once. That’s why web apps usually await their database calls.
 
 !!! note "SQLite is an exception"
-    The methods of TaskFlow’s repository return a Task, so the same pattern works with different databases. But TaskFlow uses SQLite, and SQLite can’t work this way. Its .NET package, `Microsoft.Data.Sqlite`, runs even the methods that end in Async synchronously: [the thread is not released](https://learn.microsoft.com/dotnet/standard/data/sqlite/async). SQLite reads a file on the same computer, so the wait is usually very short.
+    The methods of TaskFlow’s repository return a `Task`, so the same pattern works with different databases. But TaskFlow uses SQLite, and SQLite can’t work this way. Its .NET package, `Microsoft.Data.Sqlite`, runs even the methods that end in Async synchronously: [the thread is not released](https://learn.microsoft.com/dotnet/standard/data/sqlite/async). SQLite reads a file on the same computer, so the wait is usually very short.
 
     So the name of a method doesn’t tell you whether a thread was released. Only the database package decides that. With SQL Server or PostgreSQL, the same code can release the thread while it waits.
 
@@ -44,9 +44,9 @@ When the answer arrives, the first request continues, perhaps on a different thr
 | Don’t use `.Result` or `.Wait()` | blocks the thread, and can freeze the app |
 | Names end in Async | SaveChangesAsync, ToListAsync, FindAsync |
 
-Here are the rules of async, as you’ll use them every day. A method that uses await is marked async. It returns a Task, or a Task of something: the promise of a result, which the caller awaits. Like a JavaScript promise, from Chapter 15. Await every call to a method ending in Async. If you forget, you get a task instead of the result, and usually a compiler warning, or error, telling you so. Async all the way up.
+Here are the rules of async, as you’ll use them every day. A method that uses `await` is marked `async`. It returns a `Task`, or a `Task<T>` with a value inside: the promise of a result, which the caller awaits. Like a JavaScript promise, from Chapter 15. Await every call to a method ending in `Async`. If you forget, you get a task instead of the result, and usually a compiler warning, or error, telling you so. Async all the way up.
 
-When the repository becomes async, the controller’s actions that call it become async too. ASP.NET Core is at the top, and it knows how to await your actions. Never use `.Result`, or `.Wait`, to get the answer without awaiting. They block the thread, which undoes the whole benefit, and in some apps they can freeze everything. And the convention: methods you should await have names ending in Async. That’s why the repository’s methods were renamed.
+When the repository becomes async, the controller’s actions that call it become async too. ASP.NET Core is at the top, and it knows how to await your actions. Never use `.Result`, or `.Wait()`, to get the answer without awaiting. They block the thread, which undoes the whole benefit, and in some apps they can freeze everything. And the convention: methods you should await have names ending in `Async`. That’s why the repository’s methods were renamed.
 
 {{ask ch23-async}}
 
@@ -54,31 +54,31 @@ When the repository becomes async, the controller’s actions that call it becom
 
 {{code 23/TaskFlow/Services/ITaskRepository.cs 1-15}}
 
-Here’s the interface now. The same five operations, each returning a Task, and each named with Async at the end, which is the .NET convention for methods you should await. `FindAsync` returns a Task of a nullable task item: null when there’s no such task, as before. The in-memory repository still exists, updated to match: it wraps each answer in `Task.FromResult`, an already-finished task, because a list in memory answers instantly. It’s no longer used by the app, but Chapter 28’s tests will be glad of it.
+Here’s the interface now. The same five operations, each returning a `Task`, and each named with `Async` at the end, which is the .NET convention for methods you should await. `FindAsync` returns a `Task<TaskItem?>`: `null` when there’s no such task, as before. The in-memory repository still exists, updated to match: it wraps each answer in `Task.FromResult`, an already-finished task, because a list in memory answers instantly. It’s no longer used by the app, but Chapter 28’s tests will be glad of it.
 
 ### The in-memory repository, updated to match
 
 {{code 23/TaskFlow/Services/InMemoryTaskRepository.cs 25-39}}
 
-Here’s what that looks like in the in-memory repository. `GetAllAsync`, line 25, returns a Task of a list, as the interface demands. But there’s nothing to wait for: the list is in memory. So line 29 wraps the answer in `Task.FromResult`: a task that’s already finished, holding the result. Notice these methods aren’t marked async, and contain no await. They don’t need to: async is only required in a method that uses await. Returning a finished task is the simplest way to satisfy an asynchronous interface with code that answers instantly.
+Here’s what that looks like in the in-memory repository. `GetAllAsync`, line 25, returns a `Task` with a list, as the interface demands. But there’s nothing to wait for: the list is in memory. So line 29 wraps the answer in `Task.FromResult`: a task that’s already finished, holding the result. Notice these methods aren’t marked `async`, and contain no `await`. They don’t need to: `async` is only required in a method that uses `await`. Returning a finished task is the simplest way to satisfy an asynchronous interface with code that answers instantly.
 
 ### Services/EfTaskRepository.cs
 
 {{code 23/TaskFlow/Services/EfTaskRepository.cs 3-17}}
 
-And the new class, `EfTaskRepository`. Line 8: it implements `ITaskRepository`. Line 13: its constructor asks for the context, and the time provider.
+And the new class, `EfTaskRepository`. Line 8: it implements `ITaskRepository`. Line 13: its constructor asks for the context, and the `TimeProvider`.
 
 {{code 23/TaskFlow/Services/EfTaskRepository.cs 19-33}}
 
-Get All Async, lines 20 to 28. This is LINQ, as in Chapter 9: the tasks, ordered by done, then by whether due is null, then by due. The same order as the last chapter’s SQL. Line 23, as no tracking, tells EF Core these objects are only for reading, which saves work. And To List Async runs the query. Find Async, line 32: first or default async, where the id matches, or null.
+`GetAllAsync`, lines 20 to 28. This is LINQ, as in Chapter 9: the tasks, ordered by `Done`, then by whether `Due` is null, then by `Due`. The same order as the last chapter’s SQL. Line 23, `AsNoTracking`, tells EF Core these objects are only for reading, which saves work. And `ToListAsync` runs the query. `FindAsync`, line 32: `FirstOrDefaultAsync`, where the id matches, or `null`.
 
 {{code 23/TaskFlow/Services/EfTaskRepository.cs 35-48}}
 
-Add Async, lines 35 to 48: create a task item from the input, with CreatedOn from the clock, add it to the Tasks set, and line 46, await `SaveChangesAsync`. That’s when the insert is sent. The database chooses the id, and EF Core puts it into `task.Id` for us.
+`AddAsync`, lines 35 to 48: create a `TaskItem` from the input, with `CreatedOn` from the clock, add it to the `Tasks` set, and line 46, `await` the call to `SaveChangesAsync`. That’s when the `INSERT` is sent. The database chooses the id, and EF Core puts it into `task.Id` for us.
 
 {{code 23/TaskFlow/Services/EfTaskRepository.cs 50-71}}
 
-`UpdateAsync`, lines 50 to 63: find the task, this time tracked, change its properties, and save. EF Core notices which properties changed, and updates only those. `MarkDoneAsync`, lines 65 to 71: `ExecuteUpdateAsync`, which sends a single update statement, without loading the task first, and returns the number of rows changed. One, or zero if there’s no such task.
+`UpdateAsync`, lines 50 to 63: find the task, this time tracked, change its properties, and save. EF Core notices which properties changed, and updates only those. `MarkDoneAsync`, lines 65 to 71: `ExecuteUpdateAsync`, which sends a single `UPDATE` statement, without loading the task first, and returns the number of rows changed. One, or zero if there’s no such task.
 
 ### Each repository method, and the SQL it sends
 
@@ -90,15 +90,15 @@ Add Async, lines 35 to 48: create a task item from the input, with CreatedOn fro
 | UpdateAsync | `FindAsync`, change, `SaveChangesAsync()` | SELECT, then UPDATE (changed columns) |
 | MarkDoneAsync | `Where(…).ExecuteUpdateAsync(…)` | one UPDATE, nothing loaded |
 
-Here’s the repository again, as a table: each method, the EF Core code inside it, and the SQL it sends. You’ll see each of these SQL statements in the real console in a few minutes. `GetAllAsync`: a select, with the same order by as in the last chapter. `FindAsync`: a `SELECT` with `WHERE Id = ` a parameter and `LIMIT 1`. `AddAsync`: an insert, returning the new id. `UpdateAsync`: two statements. A select, to load the task, tracked, and then an update, for only the columns that changed.
+Here’s the repository again, as a table: each method, the EF Core code inside it, and the SQL it sends. You’ll see each of these SQL statements in the real console in a few minutes. `GetAllAsync`: a `SELECT`, with the same `ORDER BY` as in the last chapter. `FindAsync`: a `SELECT` with `WHERE Id = ` a parameter and `LIMIT 1`. `AddAsync`: an `INSERT`, returning the new id. `UpdateAsync`: two statements. A `SELECT`, to load the task, tracked, and then an `UPDATE`, for only the columns that changed.
 
-And `MarkDoneAsync`: a single update, without loading anything. Two different ways of updating, each useful. Load, change and save, when you need the object, for example to check it, or to validate it. Execute update, when you just want to set a value.
+And `MarkDoneAsync`: a single `UPDATE`, without loading anything. Two different ways of updating, each useful. Load, change and save, when you need the object, for example to check it, or to validate it. `ExecuteUpdateAsync`, when you just want to set a value.
 
 ### The controller, with async and await
 
 {{code 23/TaskFlow/Controllers/TasksController.cs 53-64}}
 
-The controller’s actions change in a regular way. Details, for example: line 55, public async Task of `IActionResult`. Async in the signature, and a Task around the result. Line 57: await repository dot `FindAsync`. Await waits for the answer without blocking the thread. Everything else is unchanged: the null check, the warning, the 404. Every action that uses the repository got the same three small changes: async, Task, and await. The interface caused all three: its methods now return a Task. The move to a database caused none of them, and the controller still doesn’t know any SQL. ASP.NET Core knows how to run asynchronous actions; you don’t change anything else.
+The controller’s actions change in a regular way. Details, for example: line 55, `public async Task<IActionResult>`. There’s `async` in the signature, and a `Task` around the result. Line 57: `await` the repository’s `FindAsync`. `await` waits for the answer without blocking the thread. Everything else is unchanged: the null check, the warning, the 404. Every action that uses the repository got the same three small changes: `async`, `Task`, and `await`. The interface caused all three: its methods now return a `Task`. The move to a database caused none of them, and the controller still doesn’t know any SQL. ASP.NET Core knows how to run asynchronous actions; you don’t change anything else.
 
 Compare the two versions of Details. Which change was caused by the new interface?
 
@@ -129,7 +129,7 @@ public async Task<IActionResult> Details(int id)
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-All of them. `Find` became `FindAsync` and returns a Task. So the action must await it, and a method that awaits must be marked async and return a Task itself. The database is hidden behind the interface.
+All of them. `Find` became `FindAsync` and returns a `Task`. So the action must `await` it, and a method that awaits must be marked `async` and return a `Task` itself. The database is hidden behind the interface.
 
 </details>
 
@@ -137,7 +137,7 @@ All of them. `Find` became `FindAsync` and returns a Task. So the action must aw
 
 {{code 23/TaskFlow/ViewComponents/OverdueSummaryViewComponent.cs 25-34}}
 
-And the view component, as promised in Chapter 20. Invoke becomes `InvokeAsync`, returning a Task of `IViewComponentResult`, and line 30 awaits `GetAllAsync`. The vc tag in the layout doesn’t change at all: ASP.NET Core finds `InvokeAsync` by itself.
+And the view component, as promised in Chapter 20. `Invoke` becomes `InvokeAsync`, returning a `Task<IViewComponentResult>`, and line 30 awaits `GetAllAsync`. The `vc` tag in the layout doesn’t change at all: ASP.NET Core finds `InvokeAsync` by itself.
 
 ## Does it work? {: data-t="2853" }
 
@@ -145,7 +145,7 @@ And the view component, as promised in Chapter 20. Invoke becomes `InvokeAsync`,
 
 {{picture 23-057-0 | Screenshot of My tasks, on the first run with the database: 4 of 4 tasks still to do. Write report (overdue), Call supplier, Renew licence and Plan team lunch, now from taskflow.db.}}
 
-Now the moment of truth. Here’s the task list. It looks exactly as before: the four tasks, write report overdue, the menu with one overdue task. But these four rows came from the database file, the ones I inserted with sqlite3. Same inputs, same outputs, which is what a correct replacement looks like.
+Now the moment of truth. Here’s the task list. It looks exactly as before: the four tasks, “Write report” overdue, the menu with one overdue task. But these four rows came from the database file, the ones I inserted with sqlite3. Same inputs, same outputs, which is what a correct replacement looks like.
 
 ### Reading one entry in EF Core’s log
 
@@ -161,9 +161,9 @@ info: Microsoft.EntityFrameworkCore.Database.Command[20101]
       LIMIT 1
 ```
 
-Before we look at the SQL behind the list, let’s learn to read one entry in EF Core’s log, exactly as it appears in the console. This one is from asking for task 99. The first line says who logged it: `Microsoft.EntityFrameworkCore.Database.Command`. The log level, info. Then: executed `DbCommand`, in 2 milliseconds. That’s how long the database took: useful when you’re looking for slow queries. Then the parameters, here at id, an int 32 its value hidden as a question mark.
+Before we look at the SQL behind the list, let’s learn to read one entry in EF Core’s log, exactly as it appears in the console. This one is from asking for task 99. The first line says who logged it: `Microsoft.EntityFrameworkCore.Database.Command`. The log level is `info`. Then it says that a command was executed, in 2 milliseconds. That’s how long the database took: useful when you’re looking for slow queries. Then the parameters: here `@id`, an `Int32`, with its value hidden as a question mark.
 
-The command type, text, and the timeout: 30 seconds, after which EF Core gives up waiting. And then the SQL itself. In this chapter, I often show just the SQL part, to keep the screen readable, but this is what you’ll see in your own console.
+Then the command type, Text, and the timeout: 30 seconds, after which EF Core gives up waiting. And then the SQL itself. In this chapter, I often show just the SQL part, to keep the page readable, but this is what you’ll see in your own console.
 
 ### The SQL behind the list
 
@@ -174,7 +174,7 @@ SQL> SELECT "t"."Id", "t"."CreatedOn", "t"."Done", "t"."Due", "t"."Notes", "t"."
      ORDER BY "t"."Done", "t"."Due" IS NULL, "t"."Due"
 ```
 
-And the SQL EF Core sent for the list, from the console. Select every column, from Tasks, order by Done, then Due is null, then Due. Compare it with the query you wrote by hand in the last chapter: it’s the same idea, word for word. Entity Framework Core wrote what you would have written. One observation from the same log: each request for the list ran this query twice. Once for the page, and once for the view component in the menu, which asks for its own data.
+And the SQL EF Core sent for the list, from the console. It selects every column from `Tasks`, with `ORDER BY` on `Done`, then on whether `Due` is null, then on `Due`. Compare it with the query you wrote by hand in the last chapter: it’s the same idea, word for word. Entity Framework Core wrote what you would have written. One observation from the same log: each request for the list ran this query twice. Once for the page, and once for the view component in the menu, which asks for its own data.
 
 For four tasks, that doesn’t matter. On a bigger app, you’d notice it in the log, and could give the component a smaller query of its own. Reading the SQL log is how you find such things.
 
@@ -193,7 +193,7 @@ warn: TaskFlow.Controllers.TasksController[0]
 HTTP/1.1 404 Not Found
 ```
 
-What about a task that doesn’t exist? I asked for task 99. The console shows the query from Find Async: `SELECT`, with `WHERE Id = @id` and `LIMIT 1`. No row came back, so First Or Default returned null. The controller’s null check, unchanged since Chapter 18, logged its warning, task 99 was requested but doesn’t exist, and returned not found. The response: 404. The database changed what’s underneath, but the behaviour you designed is exactly the same.
+What about a task that doesn’t exist? I asked for task 99. The console shows the query from `FindAsync`: `SELECT`, with `WHERE Id = @id` and `LIMIT 1`. No row came back, so `FirstOrDefaultAsync` returned `null`. The controller’s null check, unchanged since Chapter 18, logged its warning about task 99, and returned `NotFound`. The response: 404. The database changed what’s underneath, but the behaviour you designed is exactly the same.
 
 ### The health check now includes the database
 
@@ -211,7 +211,7 @@ Transfer-Encoding: chunked
 Healthy
 ```
 
-And the health endpoint from Chapter 21. It now includes add Db Context check, which asks EF Core whether it can connect to the database. The answer: 200 healthy. If the database file couldn’t be opened, for example because of a wrong path in the connection string, this endpoint would answer unhealthy, with a 503 status. Hosting platforms call it regularly, which is how they find out that an app is running, but can’t reach its data. You’ll use it in Chapter 29.
+And the health endpoint from Chapter 21. It now includes `AddDbContextCheck`, which asks EF Core whether it can connect to the database. The answer: 200, Healthy. If the database file couldn’t be opened, for example because of a wrong path in the connection string, this endpoint would answer unhealthy, with a 503 status. Hosting platforms call it regularly, which is how they find out that an app is running, but can’t reach its data. You’ll use it in Chapter 29.
 
 ### Quick check
 
@@ -221,13 +221,13 @@ And the health endpoint from Chapter 21. It now includes add Db Context check, w
 
 {{picture 23-063-0 | Screenshot of /tasks/5, just added: Book dentist, priority Low, no due date, status To do, and “Added Sun 8 Nov 2026”.}}
 
-Then Chromium added book dentist, with low priority. It got id five, from the database. And its details page shows the new line: added, Sun 8 Nov 2026. For write report, an older row, the same line says: before this was recorded. That’s the NULL, shown honestly.
+Then Chromium added “Book dentist”, with low priority. It got id 5, from the database. And its details page shows a new line with the date it was added, Sun 8 Nov 2026. For “Write report”, an older row, the same line says “before this was recorded”. That’s the NULL, shown honestly.
 
 ### Views/Tasks/Details.cshtml: showing a date that may be missing
 
 {{code 23/TaskFlow/Views/Tasks/Details.cshtml 33-34}}
 
-Here’s the view code behind that line. Created On is nullable, so the view has to handle both cases. `Model.CreatedOn`, question mark, `.ToString`, with a format: the day, the date, the month, the year. The `?.` means: if Created On is null, don’t call To String, just give null. Then the two question marks, the null-coalescing operator from Chapter 6: if the left side is null, use the right side instead. Before this was recorded.
+Here’s the view code behind that line. `CreatedOn` is nullable, so the view has to handle both cases. `Model.CreatedOn?.ToString(…)`, with a format: the day, the date, the month, the year. The `?.` means: if `CreatedOn` is `null`, don’t call `ToString`, just give `null`. Then `??`, the null-coalescing operator from Chapter 6: if the left side is `null`, use the right side instead, which is the text “before this was recorded”.
 
 One line, and the page tells the truth for both new and old tasks. Whenever a column can be NULL, ask yourself what the page should show when it is.
 
@@ -247,15 +247,15 @@ SQL> UPDATE "Tasks" AS "t"
      parameters: @p='?' (DbType = Boolean), @id='?' (DbType = Int32)
 ```
 
-The insert, as EF Core sent it: insert into Tasks, six columns, values at p zero to at p five. Every value is a parameter. Then returning Id: SQLite sends back the id it chose, in the same statement. The values themselves are shown as question marks: EF Core hides them from the log by default, because they might be personal data. And clicking Done on write report: `UPDATE Tasks SET Done = @p WHERE Id = @id`.
+The `INSERT`, as EF Core sent it: six columns, with the values `@p0` to `@p5`. Every value is a parameter. Then `RETURNING "Id"`: SQLite sends back the id it chose, in the same statement. The values themselves are shown as question marks: EF Core hides them from the log by default, because they might be personal data. And clicking Done on “Write report”: `UPDATE Tasks SET Done = @p WHERE Id = @id`.
 
-One statement, two parameters, exactly what execute update async promised. The SQL injection lesson from the last chapter is handled for you, everywhere, by default.
+One statement, two parameters, exactly what `ExecuteUpdateAsync` promised. The SQL injection lesson from the last chapter is handled for you, everywhere, by default.
 
 ### Stop. Start. Book dentist is still there.
 
 {{picture 23-066-0 | Screenshot of My tasks, after stopping and starting the app: 4 of 5 tasks still to do. Book dentist is still in the list, and Write report is still crossed out as done.}}
 
-And now the test this whole part of the book has been building towards. I stopped TaskFlow, and started it again. Here’s the list. Five tasks. Book dentist is still there. Write report is still done, at the bottom, crossed out. The menu says no overdue tasks. Compare that with the beginning of the last chapter, where book dentist vanished. The data now lives in a file on disk, and the app is just a way to see and change it. Restarts, new versions, even a computer being switched off: the tasks stay.
+And now the test this whole part of the book has been building towards. I stopped TaskFlow, and started it again. Here’s the list. Five tasks. “Book dentist” is still there. “Write report” is still done, at the bottom, crossed out. The menu says that there are no overdue tasks. Compare that with the beginning of the last chapter, where “Book dentist” vanished. The data now lives in a file on disk, and the app is just a way to see and change it. Restarts, new versions, even a computer being switched off: the tasks stay.
 
 ### What’s in the file now
 
@@ -272,7 +272,7 @@ $ sqlite3 taskflow.db "SELECT * FROM Tasks"
 +----+-----------------+----------+------------+------+-------+------------+
 ```
 
-And one last check, with sqlite3, outside the app. Five rows. Write report: done, one. Book dentist: id five, with a CreatedOn date. The four older rows: CreatedOn empty, NULL. Exactly what we expected.
+And one last check, with sqlite3, outside the app. Five rows. “Write report” has `Done` set to 1. “Book dentist” has id 5, and a `CreatedOn` date. In the four older rows, `CreatedOn` is empty: NULL. Exactly what we expected.
 
 ```text
 $ sqlite3 taskflow.db "SELECT * FROM __EFMigrationsHistory"
@@ -312,12 +312,12 @@ Now, the database checks them too: a priority outside high, medium and low is re
 | 5 | Open /tasks | Book dentist is still there |
 | 6 | `sqlite3 taskflow.db "SELECT Id, Title FROM Tasks"` | the same rows, outside the app |
 
-Guided exercise three: prove it yourself. This is the test that matters. Step one: run your TaskFlow, and open the task list. Step two: add a task. Open its details page, and check the added date is today. Step three: while you add it, watch the console. Find the insert statement, and its parameters. Step four: stop the app, with Ctrl + C, and start it again. This time, there’s no applying migration in the log, because the history table says both are done. Step five: open the list.
+Guided exercise three: prove it yourself. This is the test that matters. Step one: run your TaskFlow, and open the task list. Step two: add a task. Open its details page, and check the added date is today. Step three: while you add it, watch the console. Find the `INSERT` statement, and its parameters. Step four: stop the app, with Ctrl + C, and start it again. This time, there’s no “Applying migration” in the log, because the history table says both are done. Step five: open the list.
 
-Your task is still there. And step six: look at the same rows with sqlite3, outside the app. If your task is missing after a restart, check two things. Is `Program.cs` registering EF Task Repository, and not the in-memory one? And does your Add Async call Save Changes Async? You’ll recognise that second mistake in the lab shortly.
+Your task is still there. And step six: look at the same rows with sqlite3, outside the app. If your task is missing after a restart, check two things. Is `Program.cs` registering `EfTaskRepository`, and not the in-memory one? And does your `AddAsync` call `SaveChangesAsync`? You’ll recognise that second mistake in the lab shortly.
 
 ### TaskFlow now: how the pieces fit
 
 {{picture 23-071-0 | A diagram. TasksController, with async actions, uses the interface ITaskRepository. EfTaskRepository implements it, with LINQ and SaveChangesAsync. It uses TaskFlowDbContext, scoped, one per request. The context sends SQL to taskflow.db, a SQLite file with Tasks and the history. At startup, MigrateAsync runs, and samples are added if it’s empty.}}
 
-Here’s TaskFlow’s structure now, in one picture, before we go to the lab. The controller, with its asynchronous actions. It only knows the interface, `ITaskRepository`. Which is implemented by EF Task Repository, using LINQ and Save Changes. Which uses the context, one per request. Which sends SQL to the database file. And at startup, before any request, Migrate Async brings the file up to date, and adds the samples if it’s empty. Each piece has one job, and each could be replaced without the others noticing.
+Here’s TaskFlow’s structure now, in one picture, before we go to the lab. The controller, with its asynchronous actions. It only knows the interface, `ITaskRepository`. Which is implemented by `EfTaskRepository`, using LINQ and `SaveChangesAsync`. Which uses the context, one per request. Which sends SQL to the database file. And at startup, before any request, `MigrateAsync` brings the file up to date, and adds the samples if it’s empty. Each piece has one job, and each could be replaced without the others noticing.

@@ -11,13 +11,13 @@ lesson: 2
 
 {{code 11/Headings/index.html 6-21}}
 
-Now, the elements you’ll use most. First, headings. HTML has six levels, h1 to h6. Here’s a page called Headings. H1 is the main heading of the page: usually just one per page, saying what the page is about. Here, Sunny Café. H2 is a section heading, and h3 is a sub-section inside it. Like the chapters, sections, and sub-sections of a book. Each heading is followed by a paragraph. And lines 17 to 19 show h4, h5, and h6, which you’ll rarely need.
+Now, the elements you’ll use most. First, headings. HTML has six levels, h1 to h6. Here’s a page called Headings. `h1` is the main heading of the page: usually just one per page, saying what the page is about. Here, Sunny Café. `h2` is a section heading, and h3 is a sub-section inside it. Like the chapters, sections, and sub-sections of a book. Each heading is followed by a paragraph. And lines 17 to 19 show h4, h5, and h6, which you’ll rarely need.
 
 ### Headings, in the browser
 
 {{picture 11-013-0 | Headings, in the browser. Screenshot. Sunny Café; Fresh coffee and cake in the heart of town. Our story; We opened in 2019 with one coffee machine and three tables. Today; We now serve over two hundred customers a day. Heading level 4; Heading level 5; Heading level 6; Chromium}}
 
-The real screenshot. Each level is smaller than the one before. H5 and h6 are actually smaller than the normal text. Here’s the most important rule about headings: choose them for their meaning, never for their size. Don’t use h3 because you like how big it looks. Search engines use headings to understand your page. Screen reader users jump from heading to heading to find their way around, like a table of contents. So go in order, h1, then h2, then h3, without skipping levels. You’ll change sizes with CSS later.
+The real screenshot. Each level is smaller than the one before. `h5` and `h6` are actually smaller than the normal text. Here’s the most important rule about headings: choose them for their meaning, never for their size. Don’t use h3 because you like how big it looks. Search engines use headings to understand your page. Screen reader users jump from heading to heading to find their way around, like a table of contents. So go in order, h1, then h2, then h3, without skipping levels. You’ll change sizes with CSS later.
 
 ### Whitespace: the browser squashes it
 
@@ -59,9 +59,9 @@ And a paragraph can’t contain another paragraph, or a list. In Chapter 13, CSS
 
 {{code 11/TextTags/index.html 1-17}}
 
-Inside a paragraph, some words need extra meaning. HTML has small tags for that, which sit inside the text. They’re called inline elements. Here’s a page called TextTags. Strong means: this is important. Em, short for emphasis, means: say this word with stress. Really popular. Mark highlights something relevant, like a highlighter pen. Code marks computer code, like a command. Sub and sup make subscript and superscript, for chemistry and maths. Small is for side comments, like small print.
+Inside a paragraph, some words need extra meaning. HTML has small tags for that, which sit inside the text. They’re called inline elements. Here’s a page called TextTags. `strong` means: this is important. `em`, short for emphasis, means: say this word with stress. Really popular. `mark` highlights something relevant, like a highlighter pen. `code` marks computer code, like a command. `sub` and `sup` make subscript and superscript, for chemistry and maths. `small` is for side comments, like small print.
 
-And blockquote is for a quotation. Notice that every one of these tags describes what the text is, not how it should look.
+And `blockquote` is for a quotation. Notice that every one of these tags describes what the text is, not how it should look.
 
 ### Text tags, in the browser
 
@@ -75,17 +75,17 @@ The real screenshot. Strong is bold. Em is italic. Mark has a yellow highlight. 
 
 {{code 11/Lists/index.html 4-19}}
 
-Lists are everywhere on the web: menus, steps, search results, even the links in a navigation bar. HTML has three kinds. Here’s a page called Lists. Ul is an unordered list, for items where the order doesn’t matter, like a shopping list. Each item is an li element: list item.
+Lists are everywhere on the web: menus, steps, search results, even the links in a navigation bar. HTML has three kinds. Here’s a page called Lists. `ul` is an unordered list, for items where the order doesn’t matter, like a shopping list. Each item is an `li` element: list item.
 
 {{code 11/Lists/index.html 20-35}}
 
-Ol is an ordered list, for steps that must happen in order. The browser numbers them for you, so if you add a step in the middle, the numbers update. Lists can be nested. Lines 20 to 23 put a whole ul inside the third list item, before its closing li. That’s important: the inner list belongs inside an li, not directly inside the ol.
+`ol` is an ordered list, for steps that must happen in order. The browser numbers them for you, so if you add a step in the middle, the numbers update. Lists can be nested. Lines 20 to 23 put a whole ul inside the third list item, before its closing li. That’s important: the inner list belongs inside an li, not directly inside the ol.
 
 ### Lists, in the browser
 
 {{picture 11-022-0 | Lists, in the browser. Screenshot. Shopping list; Coffee beans Milk Flour; Opening up; 1. Unlock the door 2. Switch on the coffee machine 3. Put out the cakes; Carrot cake; Lemon tart Words Espresso strong coffee. Latte; Espresso with lots of steamed milk. Chromium}}
 
-And dl is a description list, for terms and their descriptions, like a glossary. Dt is the term. Dd is its description.
+And `dl` is a description list, for terms and their descriptions, like a glossary. `dt` is the term. `dd` is its description.
 
 The real screenshot. The shopping list has bullet points. The opening-up steps are numbered one, two, three. And the nested list under put out the cakes is indented, with a different bullet, an empty circle. The description list shows each term, with its description indented underneath. Remember the TaskFlow tasks from Chapter 10? On a web page, a list of tasks could be a ul, with one li per task. Or, because each task has several columns of data, a table, which you’ll see shortly.
 
@@ -117,27 +117,27 @@ The real screenshot. One, two, three on the outside, and one, two for Lemon and 
 
 {{code 11/Links/index.html 5-20}}
 
-Links are what make the web a web. Here’s a page called Links, with five different kinds. Line 10 is a relative link. Its href is a path from this page’s folder: into a folder called about pages, then a file called `team.html`. Relative links are how pages in your own site link to each other. Line 11 is an absolute link: a full address, starting with `https://`. Use these for other websites. This one goes to MDN, Mozilla’s excellent HTML reference.
+Links are what make the web a web. Here’s a page called Links, with five different kinds. Line 10 is a relative link. Its href is a path from this page’s folder: into a folder called `about-pages`, then a file called `team.html`. Relative links are how pages in your own site link to each other. Line 11 is an absolute link: a full address, starting with `https://`. Use these for other websites. This one goes to MDN, Mozilla’s excellent HTML reference.
 
-Line 12 adds `target="_blank"`, which opens the link in a new tab. Use it sparingly: people usually prefer to decide that themselves. Line 13 starts with mailto colon: clicking it opens the user’s email program, addressed to that email address. And line 14 starts with a hash: a link to a place on the same page. It jumps to the element whose id is hours, which is the heading on line 17. Ids must be unique on a page.
+Line 12 adds `target="_blank"`, which opens the link in a new tab. Use it sparingly: people usually prefer to decide that themselves. Line 13 starts with `mailto:`. Clicking it opens the user’s email program, addressed to that email address. And line 14 starts with a hash: a link to a place on the same page. It jumps to the element whose id is `hours`, which is the heading on line 17. Ids must be unique on a page.
 
 ### Links, in the browser
 
 {{picture 11-027-0 | Links, in the browser. Screenshot. Links; Meet the team (a relative link, to a file in a folder) MDN's HTML guide (an absolute link); MDN in a new tab; Email us; Jump to opening hours; Opening hours; Monday to Saturday, 8:00 to 18:00. Chromium}}
 
-The real screenshot. Links are blue and underlined by default. Once you’ve visited a link, it turns purple. That’s the browser’s way of helping people find their way around. The link text matters. Meet the team tells you where it goes. Avoid link text like click here: people using screen readers often list all the links on a page, and a list of ten click heres is useless. The link text should make sense on its own.
+The real screenshot. Links are blue and underlined by default. Once you’ve visited a link, it turns purple. That’s the browser’s way of helping people find their way around. The link text matters. Meet the team tells you where it goes. Avoid link text like “click here”: people using screen readers often list all the links on a page, and a list of ten “click here”s is useless. The link text should make sense on its own.
 
 ### team.html: linking back up
 
 {{code 11/Links/about-pages/team.html 1-12}}
 
-Here’s the team page, inside the about pages folder. Its link back has href `../index.html`. Two dots mean: go up one folder. So from about pages, go up to the Links folder, and find `index.html` there. That’s the same idea as cd .. in the terminal.
+Here’s the team page, inside the `about-pages` folder. Its link back has href `../index.html`. Two dots mean: go up one folder. So from `about-pages`, go up to the Links folder, and find `index.html` there. That’s the same idea as `cd ..` in the terminal.
 
 ### Following the relative link
 
 {{picture 11-029-0 | Following the relative link. Our team; Ana runs the kitchen, and Ben makes the coffee. Back to the links page}}
 
-And here’s the team page, really open in the browser, after following the link. Look at the address bar text: the file is in the about pages folder. Clicking back to the links page takes you up a folder again.
+And here’s the team page, really open in the browser, after following the link. Look at the address bar text: the file is in the `about-pages` folder. Clicking back to the links page takes you up a folder again.
 
 ### Reading relative paths
 
@@ -149,7 +149,7 @@ And here’s the team page, really open in the browser, after following the link
 | `/index.html` | from the root of the website (on a server) |
 | `#hours` | the element with `id="hours"` on this page |
 
-Relative paths confuse everyone at first. Here’s how to read them. A file name on its own means: in the same folder as this page. A folder name, a slash, and a file: go into that folder first. `../`: go up one folder first. You can repeat it: dot dot `/dot` dot `/` goes up two. A path starting with a single /means: from the root, the top folder of the website. That’s very useful on a real web server, as you’ll see with ASP.NET Core.
+Relative paths confuse everyone at first. Here’s how to read them. A file name on its own means: in the same folder as this page. A folder name, a slash, and a file: go into that folder first. `../`: go up one folder first. You can repeat it: `../../` goes up two. A path starting with a single `/` means: from the root, the top folder of the website. That’s very useful on a real web server, as you’ll see with ASP.NET Core.
 
 But on your own disk it means the top of the whole drive, which is why our pages use relative paths. And a hash and an id: a place on this page. Always use forward slashes in web paths, even on Windows.
 
@@ -162,6 +162,6 @@ But on your own disk it means the top of the whole drive, which is why our pages
 | https://developer.mozilla.org/en-US/docs/Web/HTML | MDN’s HTML guide |
 | Download (PDF) | Download the menu (PDF, 120 KB) |
 
-Here are a few examples of link text, and how to improve them. Click here, for our menu. The link is the words click here, which say nothing. Better: put the link on the words see our menu. Read more. More about what? Five read more links on one page all sound the same. Say what you’ll read about. A long raw web address as the link text is hard to read, and a screen reader will spell out all of it. Use a name instead.
+Here are a few examples of link text, and how to improve them. “Click here for our menu”: the link is the words “click here”, which say nothing. Better: put the link on the words “see our menu”. “Read more”: more about what? Five “read more” links on one page all sound the same. Say what you’ll read about. A long raw web address as the link text is hard to read, and a screen reader will spell out all of it. Use a name instead.
 
 And for a file, say what it is, its type, and its size, so people know what they’re getting before they click. Good link text helps everyone, not only screen reader users.

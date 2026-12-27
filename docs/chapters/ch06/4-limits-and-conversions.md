@@ -40,9 +40,9 @@ Because doubles have tiny errors, comparing them with `==` is risky. You saw tha
 | int to long to double: always safe, nothing is lost | double to int: information may be lost, so you must ask |
 | `double d = 7;` | `int i = (int)3.99;` |
 
-Programs constantly need to convert values from one type to another. C# has two kinds of conversion. Implicit conversions happen automatically, when they’re always safe. An int can always fit into a long, or a double, without losing anything. So double `d = 7` just works: seven becomes 7.0. Explicit conversions are needed when information might be lost. Turning 3.99 into an int loses the decimals. C# won’t do that automatically, which is why you got error CS0266 earlier.
+Programs constantly need to convert values from one type to another. C# has two kinds of conversion. Implicit conversions happen automatically, when they’re always safe. An int can always fit into a long, or a double, without losing anything. So `double d = 7;` just works: seven becomes 7.0. Explicit conversions are needed when information might be lost. Turning 3.99 into an int loses the decimals. C# won’t do that automatically, which is why you got error CS0266 earlier.
 
-If you really want it, you must ask, with a cast: the type you want, in round brackets, in front of the value. Int, in brackets, 3.99. A cast is you telling the compiler: I know information may be lost, do it anyway.
+If you really want it, you must ask, with a cast: the type you want, in round brackets, in front of the value: `(int)3.99`. A cast is you telling the compiler: I know information may be lost, do it anyway.
 
 ### Conversions: casts and rounding
 
@@ -58,7 +58,7 @@ But it’s a double now. The cast of 3.99 gives three, not four! A cast just cho
 
 {{code 06/Conversions/Program.cs 11-20}}
 
-Now the most important conversion of all, for programs that talk to people: turning text into numbers. Everything a user types arrives as a string. Even if they type 42 your program receives the characters four and two, not the number. Line 11: a string containing four and two. Line 12 converts it with `int.Parse`. Parse means: read this text, and work out the number it represents. Lines 13 and 14 show why it matters. Number plus one is a number plus a number. Typed plus one is a string plus a number, which, as you saw in Chapter 5, means joining.
+Now the most important conversion of all, for programs that talk to people: turning text into numbers. Everything a user types arrives as a string. Even if they type 42, your program receives the characters four and two, not the number. Line 11: a string containing four and two. Line 12 converts it with `int.Parse`. Parse means: read this text, and work out the number it represents. Lines 13 and 14 show why it matters. Number plus one is a number plus a number. Typed plus one is a string plus a number, which, as you saw in Chapter 5, means joining.
 
 Line 16 goes the other way. Every value has a ToString method, which turns it into text. You used it with dates in Chapter 5. And line 19: `decimal.Parse`, for prices. Every number type has its own Parse method.
 
@@ -141,7 +141,7 @@ But underneath, it’s doing exactly what you learned here: parsing text into ty
 
 {{output 06/Conversions}}
 
-There’s a safer method, called TryParse. Here’s a first look. You’ll use it properly in the next chapter. `int.TryParse` tries to convert the text. Instead of crashing when it fails, it gives back a bool: true if it worked, false if it didn’t. Here, that answer goes into a variable called ok. The converted number comes out through the second argument, marked with the word out. Out int result means: create an int variable called result, and put the number in it.
+There’s a safer method, called TryParse. Here’s a first look. You’ll use it properly in the next chapter. `int.TryParse` tries to convert the text. Instead of crashing when it fails, it gives back a bool: true if it worked, false if it didn’t. Here, that answer goes into a variable called ok. The converted number comes out through the second argument, marked with the word out. `out int result` means: create an int variable called result, and put the number in it.
 
 The real output: ok is False, because abc isn’t a number, and result is zero. No crash. The program can carry on, and decide what to do. And that’s the missing piece. To decide what to do, for example to print a polite message and ask again, the program needs to make a decision based on that true or false answer. Decisions are exactly what Chapter 7 is about. So for now, we’ll use Parse, and be careful what we type.
 
@@ -217,7 +217,7 @@ The real output: a tip of 7.29 and a total of 55.89. 48.60 times 15 is 729, and 
 4. **Repeat:** do the same for 100, 50, 20 and 10 cents.
 5. **Print** how many of each coin, and what’s left over.
 
-Here’s a fourth guided exercise, because division and remainder are so important. A café till must work out which coins to give as change. You’ll write that calculation. Create a console app called ChangeMaker. Ask for the change in cents, as an int. Working in whole cents is a common trick: whole numbers can’t have rounding errors at all. Three euros 85 is 385 cents. Start with the biggest coin, two euros, which is 200 cents. Divide to find how many two euro coins fit.
+Here’s a fourth guided exercise, because division and remainder are so important. A café till must work out which coins to give as change. You’ll write that calculation. Create a console app called ChangeMaker. Ask for the change in cents, as an int. Working in whole cents is a common trick: whole numbers can’t have rounding errors at all. 3.85 euros is 385 cents. Start with the biggest coin, two euros, which is 200 cents. Divide to find how many 2 euro coins fit.
 
 Then use the remainder to find what’s left to pay. Repeat with one euro, 50 cents, 20 cents, and ten cents. And print how many of each coin, and what’s left over.
 
@@ -233,6 +233,6 @@ Here’s one answer. Two euro coins: cents divided by 200. Then cents becomes th
 
 {{picture 06-066-0 | Exercise 4, running. Terminal - real output (typed: 385); $ dotnet run; Change to give, in cents: 385; 2 euro: 1, 1 euro: 1, 50c: 1, 20c: 1, 10c: 1, Left: 5c}}
 
-The real run with 385 cents: one two euro coin, one one euro coin, 1.50, 120, 110, and five cents left over. Let’s check: 200, plus 100, plus 50 plus 20 plus ten, plus five, is 385. Correct. You might notice that the code repeats the same two lines five times, with different numbers. Whenever you see repetition like this, there’s usually a better way. In Chapter 8, you’ll learn loops, and in Chapter 9, lists, and with those, this program shrinks to a few lines, and works for any set of coins.
+The real run with 385 cents: one 2 euro coin, one 1 euro coin, one 50 cent coin, one 20 cent coin, one 10 cent coin, and 5 cents left over. Let’s check: 200, plus 100, plus 50, plus 20, plus 10, plus 5, is 385. Correct. You might notice that the code repeats the same two lines five times, with different numbers. Whenever you see repetition like this, there’s usually a better way. In Chapter 8, you’ll learn loops, and in Chapter 9, lists, and with those, this program shrinks to a few lines, and works for any set of coins.
 
 </details>

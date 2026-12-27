@@ -28,7 +28,7 @@ Documents
     └── holiday.jpg
 ```
 
-If you saved hundreds of files in one place, it would quickly become a mess. So we organise them in folders. On some systems, folders are called directories. The two words mean the same thing. A folder can contain files, and it can also contain other folders. Here, the Documents folder contains two folders: my course, and photos. Inside my course, there’s a notes folder and a code folder. And inside those, we finally reach actual files: `chapter1.txt`, and `Program.cs`. Because each folder branches into more folders, this structure is called a tree. It’s like a family tree, or an upside-down real tree, with the main folder at the top. Programming projects are organised exactly like this, and in Chapter 17 you’ll see that a real web application is a tree of folders and files.
+If you saved hundreds of files in one place, it would quickly become a mess. So we organise them in folders. On some systems, folders are called directories. The two words mean the same thing. A folder can contain files, and it can also contain other folders. Here, the Documents folder contains two folders: `my-course`, and `photos`. Inside `my-course`, there’s a `notes` folder and a `code` folder. And inside those, we finally reach actual files: `chapter1.txt`, and `Program.cs`. Because each folder branches into more folders, this structure is called a tree. It’s like a family tree, or an upside-down real tree, with the main folder at the top. Programming projects are organised exactly like this, and in Chapter 17 you’ll see that a real web application is a tree of folders and files.
 
 ### A path is a file’s full address
 
@@ -56,16 +56,16 @@ Start at the top folder, and go down one folder at a time until you reach the fi
 | `.html`, `.css`, `.js` | web page files | browser, code editor |
 | `.json` | structured data | code editor, programs |
 
-Look at a file name like `chapter1.txt`. The part after the final dot is called the file extension. It tells you, and the computer, what kind of file this is, and which program should open it. `.txt` means plain text. Just letters, nothing fancy. Any text editor can open it. `.jpg` and `.png` are pictures. `.mp4` is video. The films and clips on your phone are often MP4 files. Dot PDF is a document that looks the same on every computer.
+Look at a file name like `chapter1.txt`. The part after the final dot is called the file extension. It tells you, and the computer, what kind of file this is, and which program should open it. `.txt` means plain text. Just letters, nothing fancy. Any text editor can open it. `.jpg` and `.png` are pictures. `.mp4` is video. The films and clips on your phone are often MP4 files. `.pdf` is a document that looks the same on every computer.
 
-Now the ones that matter for us. `.cs` is C# source code. You will write hundreds of these files during this book. `.html`, `.css`, and `.js` are the files that make up web pages. We will learn all three in Part Three of the book. `And.JSON` holds structured data. You’ll meet it when we connect web pages to servers.
+Now the ones that matter for us. `.cs` is C# source code. You will write hundreds of these files during this book. `.html`, `.css`, and `.js` are the files that make up web pages. We will learn all three in Part Three of the book. And `.json` holds structured data. You’ll meet it when we connect web pages to servers.
 
 ### Two things beginners should know about extensions
 
 - **They may be hidden:** Windows and macOS often hide extensions. Turn them on, because programmers need to see them. Windows: File Explorer, View, Show, File name extensions. macOS: Finder, Settings, Advanced.
 - **Renaming is not converting:** changing `photo.jpg` to `photo.txt` only changes the label.
 
-Two practical warnings about extensions. First, Windows and macOS often hide extensions by default, so a file just looks like chapter one, with no `.txt`. As a programmer, you need to see them, because the difference between `Program.cs` and `Program.cs.txt` matters a lot. So please turn them on. Second, renaming a file does not convert it. If you rename `photo.jpg` to `photo.txt`, the picture inside is still a picture. You’ve only changed the label, and now the computer will try to open it with the wrong program. To really convert a file, you need a program that rewrites its contents.
+Two practical warnings about extensions. First, Windows and macOS often hide extensions by default, so a file just looks like `chapter1`, with no `.txt`. As a programmer, you need to see them, because the difference between `Program.cs` and `Program.cs.txt` matters a lot. So please turn them on. Second, renaming a file does not convert it. If you rename `photo.jpg` to `photo.txt`, the picture inside is still a picture. You’ve only changed the label, and now the computer will try to open it with the wrong program. To really convert a file, you need a program that rewrites its contents.
 
 Here is how to show extensions. On Windows 11, open File Explorer, click View, then Show, then tick File name extensions. On a Mac, open Finder, choose Settings, then Advanced, and tick Show all filename extensions.
 
@@ -85,11 +85,11 @@ $ cat notes/chapter1.txt
 Chapter 1: computers follow instructions
 ```
 
-Let me show you what working with files looks like for a programmer. Instead of clicking with a mouse, we can type commands into a program called the terminal. Everything you see here was actually run on a Linux computer, and the output is real. You’ll install and use your own terminal in Chapter 4, so for now, just watch. The command PWD means print working directory. It answers the question: which folder am I in right now?
+Let me show you what working with files looks like for a programmer. Instead of clicking with a mouse, we can type commands into a program called the terminal. Everything you see here was actually run on a Linux computer, and the output is real. You’ll install and use your own terminal in Chapter 4, so for now, just read along. The command `pwd` means print working directory. It answers the question: which folder am I in right now?
 
-The answer is `/home/student`. MKDIR means make directory. So mkdir my course creates a new folder called my course. CD means change directory. It moves us into that new folder. Now we make two folders at once: notes, and code. LS means list. It shows what’s inside the current folder: our two new folders, code and notes. This next line uses the echo command to write a sentence into a brand new file called `chapter1.txt`, inside the notes folder.
+The answer is `/home/student`. `mkdir` means make directory. So `mkdir my-course` creates a new folder called `my-course`. `cd` means change directory. It moves us into that new folder. Now we make two folders at once: `notes`, and `code`. `ls` means list. It shows what’s inside the current folder: our two new folders, `code` and `notes`. The next command, `echo`, writes a sentence into a brand new file called `chapter1.txt`, inside the `notes` folder.
 
-And cat shows the contents of a file. There’s our sentence, safely stored. Notice that every action we took with a command could also be done with a mouse. The terminal is simply a faster, more precise way to give the computer instructions, which is why programmers use it so much.
+And `cat` shows the contents of a file. There’s our sentence, safely stored. Notice that every action we took with a command could also be done with a mouse. The terminal is simply a faster, more precise way to give the computer instructions, which is why programmers use it so much.
 
 ### The same commands on Windows
 
@@ -101,7 +101,7 @@ And cat shows the contents of a file. There’s our sentence, safely stored. Not
 | Go into a folder | `cd notes` | `cd notes` |
 | Show a file | `cat file.txt` | `cat file.txt` |
 
-If you use Windows, don’t worry. The modern Windows terminal, called PowerShell, understands these same common commands. `pwd`, `ls`, `mkdir`, `cd`, and `cat` all work in PowerShell. Windows also has an older command called dir that lists files. There are a few small differences between systems, and I’ll point them out whenever they matter for what we’re doing.
+If you use Windows, don’t worry. The modern Windows terminal, called PowerShell, understands these same common commands. `pwd`, `ls`, `mkdir`, `cd`, and `cat` all work in PowerShell. Windows also has an older command called `dir` that lists files. There are a few small differences between systems, and I’ll point them out whenever they matter for what we’re doing.
 
 ## What programming means {: data-t="2244" }
 

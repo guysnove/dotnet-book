@@ -9,17 +9,17 @@ lesson: 4
 
 {{picture 10-069-0 | One class per file, grouped in folders. Models folder; namespace TaskFlowModel.Models; Taskitem.cs public class; Program.cs; using TaskFlowModel.Models; ntains; TaskPriority.cs; public enum TaskPriority}}
 
-So far, every class has lived at the bottom of `Program.cs`. In real projects, each class or enum gets its own file, named after it, and related files are grouped into folders. Let’s see how the pieces fit together, before you see TaskFlow’s first real type. The project has a folder called Models. Model is the usual word for a class that describes the data your application is about. TaskFlow’s model is tasks. Inside are two files: `Taskitem.cs`, holding the TaskItem class, and `TaskPriority.cs`, holding the priority enum.
+So far, every class has lived at the bottom of `Program.cs`. In real projects, each class or enum gets its own file, named after it, and related files are grouped into folders. Let’s see how the pieces fit together, before you see TaskFlow’s first real type. The project has a folder called Models. Model is the usual word for a class that describes the data your application is about. TaskFlow’s model is tasks. Inside are two files: `TaskItem.cs`, holding the TaskItem class, and `TaskPriority.cs`, holding the priority enum.
 
-One type per file makes them easy to find. Each file starts with a namespace line: `TaskFlowModel.Models`. A namespace is a family name for a group of types, so that two different libraries can both have a class called Task without clashing. By convention, it matches the project name and the folder. And `Program.cs` starts with using `TaskFlowModel.Models`, which means: let me use the types in that namespace by their short names. You’ve actually seen this already: List lives in a namespace called `System.Collections.Generic`, which .NET includes for you automatically.
+One type per file makes them easy to find. Each file starts with a namespace line: `TaskFlowModel.Models`. A namespace is a family name for a group of types, so that two different libraries can both have a class called Task without clashing. By convention, it matches the project name and the folder. And `Program.cs` starts with `using TaskFlowModel.Models;`, which means: let me use the types in that namespace by their short names. You’ve actually seen this already: List lives in a namespace called `System.Collections.Generic`, which .NET includes for you automatically.
 
 ### Try it: a project with a Models folder
 
 {{picture 10-070-0 | Try it: a project with a Models folder. Terminal. $ dotnet run; Scone (2.50)}}
 
-Here’s how to set up a project like this yourself. I did these steps for real. Create a console project called MyCafe, go into its folder, and make a folder called Models. Then, in VS Code, right-click the Models folder, choose New File, and call it `Product.cs`. Write a namespace line, `MyCafe.Models`, and a simple Product class with a name, a price, a constructor, and ToString. In `Program.cs`, add using `MyCafe.Models`, and create a product.
+Here’s how to set up a project like this yourself. I did these steps for real. Create a console project called MyCafe, go into its folder, and make a folder called Models. Then, in VS Code, right-click the Models folder, choose New File, and call it `Product.cs`. Write a namespace line, `MyCafe.Models`, and a simple Product class with a name, a price, a constructor, and ToString. In `Program.cs`, add `using MyCafe.Models;`, and create a product.
 
-The full code is in this chapter’s MyCafe project. The real file list shows the three files. And dotnet run prints Scone, 250. You don’t need to tell .NET about the new file: every `.cs` file in the project folder is compiled automatically. Try it now, with a class of your own.
+The full code is in this chapter’s MyCafe project. The real file list shows the three files. And `dotnet run` prints Scone, 2.50. You don’t need to tell .NET about the new file: every `.cs` file in the project folder is compiled automatically. Try it now, with a class of your own.
 
 ### TaskPriority.cs
 
@@ -33,7 +33,7 @@ Here’s the first file. Line 1 is the namespace, written with a semicolon at th
 
 And this is TaskItem: the very first piece of TaskFlow. Almost everything you’ve learned in this chapter appears here, so let’s go through it slowly. The properties. Id never changes after the task is created. Title has private set, so it can only change through a method with rules. DueDate is a DateTime with a question mark: a task might have no due date at all, and that’s null. Priority uses the enum, with a default of medium.
 
-And IsDone has private set too. The constructor insists on a real title, and trims away spaces at the ends. Notice nameof, title: it puts the parameter’s name into the exception, so the message says which argument was wrong. If someone later renames the parameter, nameof updates too.
+And IsDone has private set too. The constructor insists on a real title, and trims away spaces at the ends. Notice `nameof(title)`: it puts the parameter’s name into the exception, so the message says which argument was wrong. If someone later renames the parameter, nameof updates too.
 
 ### TaskItem.cs: the rest of the class
 
@@ -76,7 +76,7 @@ It can be empty, but refuse anything longer than 200 characters. You’ll need a
 
 {{code 10/TaskItemExtended/Models/TaskItem.cs 11-23}}
 
-Here’s one answer, in a project called TaskItemExtended. These are lines 11 to 23 of its `TaskItem.cs`: the new Notes property. A private field holds the notes, starting as an empty string, so Notes is never null. And the setter refuses anything over 200 characters, exactly like the Price property refused negative prices. Notice that nameof value is used for the parameter name here, because value is the setter’s hidden parameter.
+Here’s one answer, in a project called TaskItemExtended. These are lines 11 to 23 of its `TaskItem.cs`: the new Notes property. A private field holds the notes, starting as an empty string, so Notes is never null. And the setter refuses anything over 200 characters, exactly like the Price property refused negative prices. Notice that `nameof(value)` is used for the parameter name here, because value is the setter’s hidden parameter.
 
 ### Exercise 3: Reopen and DaysUntilDue
 
@@ -113,7 +113,7 @@ That gives you one place to add rules later. For example, you might record when 
 >
 > Chapter 17 starts the TaskFlow repository; later chapters store tasks in a database and show them on web pages.
 
-Here’s where TaskItem is going. In Chapter 17 TaskFlow becomes a real ASP.NET Core project in its own repository, and a class very much like this one moves into its Models folder. Later chapters store tasks in a database, show them on web pages, and let users add, edit, and complete them. The details will grow: a database needs a few extra things, and web pages need validation. But the core ideas you’ve used today stay the same: an id that never changes, a title that can’t be blank, a nullable due date, a priority enum, and methods that protect the rules. Keep your TaskItemExtended project. It’s a good reference.
+Here’s where TaskItem is going. In Chapter 17, TaskFlow becomes a real ASP.NET Core project in its own repository, and a class very much like this one moves into its Models folder. Later chapters store tasks in a database, show them on web pages, and let users add, edit, and complete them. The details will grow: a database needs a few extra things, and web pages need validation. But the core ideas you’ve used today stay the same: an id that never changes, a title that can’t be blank, a nullable due date, a priority enum, and methods that protect the rules. Keep your TaskItemExtended project. It’s a good reference.
 
 !!! tip "A good place to pause"
     You have just built the most important class of the book. The next two lessons, about inheritance and exceptions, are new ground. Take a break here, or come back tomorrow.

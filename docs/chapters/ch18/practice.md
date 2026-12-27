@@ -12,7 +12,7 @@ Your work is saved in this browser. The book’s own answers are at the end of t
 These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 ## Before you start
-- Start from your Chapter 17 TaskFlow (or copy `chapters/ch17/code/TaskFlow`).
+- Start from your Chapter 17 TaskFlow (or copy `code/17/TaskFlow`).
 - Use two terminals: one for `dotnet run`, one for `curl -i` and the crawler.
 - After every change: Ctrl+C, then `dotnet run` again.
 - Projects in this chapter's `code` folder: `TaskFlow` (finished), `RoutingLab` (playground), `LinkCrawler`, `CaseLinks` (case study), `OrderBug` (middleware-order experiment), `Solutions/TaskFlowPractice`.

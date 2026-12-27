@@ -31,9 +31,9 @@ MvcPeek/wwwroot/css/site.css
 MvcPeek/wwwroot/js/site.js
 ```
 
-The empty template is perfect for learning, but real web sites usually start from a bigger template. Here are the files of a new MVC project, from dotnet new MVC. There are more of them, but you already recognise `Program.cs`, the project file, the settings, and wwwroot. The new folders are the letters of MVC. Controllers: C# classes whose methods answer requests. Views: Razor files, ending in `.cshtml`, which are HTML with C# mixed in.
+The empty template is perfect for learning, but real web sites usually start from a bigger template. Here are the files of a new MVC project, from `dotnet new mvc`. There are more of them, but you already recognise `Program.cs`, the project file, the settings, and wwwroot. The new folders are the letters of MVC. Controllers: C# classes whose methods answer requests. Views: Razor files, ending in `.cshtml`, which are HTML with C# mixed in.
 
-And Models: classes that hold the data passed between them. Model, View, Controller. The layout file, `_Layout.cshtml`, holds the HTML shared by every page: the head, the navigation, and the footer. It includes the viewport line from Chapter 14. wwwroot also has a folder called lib, not shown here, with about nine and a half megabytes of ready-made libraries: Bootstrap, for styling, and j Query. You’ll learn this structure step by step in the next chapter, because it’s how TaskFlow will be built.
+And Models: classes that hold the data passed between them. Model, View, Controller. The layout file, `_Layout.cshtml`, holds the HTML shared by every page: the head, the navigation, and the footer. It includes the viewport line from Chapter 14. wwwroot also has a folder called `lib`, not shown here, with about nine and a half megabytes of ready-made libraries: Bootstrap, for styling, and jQuery. You’ll learn this structure step by step in the next chapter, because it’s how TaskFlow will be built.
 
 ### MvcPeek: Program.cs
 
@@ -43,7 +43,7 @@ And the MVC template’s `Program.cs`. It’s longer, but it uses exactly the id
 
 {{code 16/MvcPeek/Program.cs 14-29}}
 
-Then more middleware, in order: redirect to HTTPS, routing, and authorization, which you’ll use for logins in Chapter 25. `MapStaticAssets` serves wwwroot’s files, with extra optimisations. And `MapControllerRoute`: a pattern for turning paths into controllers and methods. `/home/Privacy` runs the Home controller’s Privacy method. Chapter 18 is all about routing.
+Then more middleware, in order: redirect to HTTPS, routing, and authorization, which you’ll use for logins in Chapter 25. `MapStaticAssets` serves wwwroot’s files, with extra optimisations. And `MapControllerRoute`: a pattern for turning paths into controllers and methods. `/Home/Privacy` runs the Home controller’s Privacy method. Chapter 18 is all about routing.
 
 ### MVC and Razor Pages: the same starting page
 
@@ -88,9 +88,9 @@ And the files: 9 of them, about 105 kilobytes. `HelloWeb.dll` is your compiled c
 - **Terminal:** Ctrl + backtick opens a terminal inside VS Code, for `dotnet run` and `curl`.
 - **Visual Studio:** on Windows, Visual Studio (the Community edition is free) does all of this too.
 
-A few tips for working on web apps in VS Code. If you haven’t already, install the C# Dev Kit extension from Microsoft. It shows errors as you type, suggests names, and adds a Solution Explorer. F5 starts the app with the debugger attached. Set a breakpoint inside an endpoint, as you learned in Chapter 10 then send a request from the browser or curl: the app pauses on that line, and you can inspect the request’s values. Control and the backtick key opens a terminal inside VS Code, where you can run dotnet run in one terminal, and curl in another.
+A few tips for working on web apps in VS Code. If you haven’t already, install the C# Dev Kit extension from Microsoft. It shows errors as you type, suggests names, and adds a Solution Explorer. F5 starts the app with the debugger attached. Set a breakpoint inside an endpoint, as you learned in Chapter 10, then send a request from the browser or curl: the app pauses on that line, and you can inspect the request’s values. Control and the backtick key opens a terminal inside VS Code, where you can run `dotnet run` in one terminal, and curl in another.
 
-And on Windows, Visual Studio, whose Community edition is free for learning, does all of this too, with more built-in tools. Everything in this book works with either. I’m describing these editors, not showing them.
+And on Windows, Visual Studio, whose Community edition is free for learning, does all of this too, with more built-in tools. Everything in this book works with either.
 
 ### Which template, when?
 
@@ -108,7 +108,7 @@ Here’s a summary of when to use each template. Empty, for learning and very sm
 
 {{code 15/ServeHere/Program.cs 4-19}}
 
-Here’s a nice surprise: you’ve already used two ASP.NET Core apps. FormEcho in Chapter 12, and ServeHere in Chapter 15. Here’s ServeHere’s `Program.cs` again. Now you can read every line. Line 7: `CreateBuilder`. Line 8 sets the address in code, instead of in launch settings, so it’s always port 5090. Line 9 clears the logging providers, to keep its console quiet. Line 10: build. Lines 13 to 16: default files and static files, but from a different folder: the folder above the project, so it can serve every example in Chapter 15’s code folder. A file provider says where the files are.
+Here’s a nice surprise: you’ve already used two ASP.NET Core apps. They are FormEcho in Chapter 12, and ServeHere in Chapter 15. Here’s ServeHere’s `Program.cs` again. Now you can read every line. Line 7: `CreateBuilder`. Line 8 sets the address in code, instead of in `launchSettings.json`, so it’s always port 5090. Line 9 clears the logging providers, to keep its console quiet. Line 10: build. Lines 13 to 16: default files and static files, but from a different folder: the folder above the project, so it can serve every example in Chapter 15’s code folder. A file provider says where the files are.
 
 {{code 15/ServeHere/Program.cs 14-29}}
 
@@ -126,13 +126,13 @@ info : PackageReference for package 'Humanizer.Core' version '3.0.10' added to f
 log  : Restored …/PackageDemo/PackageDemo.csproj (in 1.37 sec).
 ```
 
-One more tool you’ll use constantly: NuGet, the package manager for .NET. A package is a library: code written by someone else, which you can use in your project. There are hundreds of thousands, on `nuget.org`, including Entity Framework Core, which you’ll use for databases in Chapter 23. Here’s a real example. Humanizer is a popular, free package that turns values into friendly English. In the project folder: dotnet add package `Humanizer.Core`. It downloaded version 3.0.1 oh, added a reference to the project file, and restored it.
+One more tool you’ll use constantly: NuGet, the package manager for .NET. A package is a library: code written by someone else, which you can use in your project. There are hundreds of thousands, on `nuget.org`, including Entity Framework Core, which you’ll use for databases in Chapter 23. Here’s a real example. Humanizer is a popular, free package that turns values into friendly English. In the project folder, type `dotnet add package Humanizer.Core`. It downloaded version 3.0.10, added a reference to the project file, and restored it.
 
 ### PackageDemo: the project file and Program.cs
 
 {{code 16/PackageDemo/Program.cs 1-14}}
 
-The project file gained three lines: an item group, with a package reference, `Humanizer.Core`, version 3.0.1 oh. That’s all a package is to your project: a name and a version. Anyone who builds the project gets the same version automatically. Line 2: using Humanizer. Line 9: `TimeSpan.FromMinutes`, then `.Humanize`, with two, meaning up to two parts. And line 12: the word item, `.ToQuantity`, with a count.
+The project file gained three lines: an item group, with a package reference: `Humanizer.Core`, version 3.0.10. That’s all a package is to your project: a name and a version. Anyone who builds the project gets the same version automatically. Line 2: `using Humanizer`. Line 9: `TimeSpan.FromMinutes`, then `.Humanize(2)`, meaning up to two parts. And line 12: `ToQuantity`, called on the word “item”, with a count.
 
 ### PackageDemo, really running
 
@@ -147,4 +147,4 @@ GET /items/3
 You ordered 3 items.
 ```
 
-The real answers. 90 minutes: your table will be ready in one hour, 30 minutes. Five minutes: five minutes. And one item, three items: singular and plural, handled for you. A small thing, but writing and testing it yourself would take time. Before adding a package to a real project, check that it’s popular, still maintained, and has a licence that allows your use. Every package you add is code you’re trusting.
+The real answers. For 90 minutes, your table will be ready in one hour, 30 minutes. For five minutes, it simply says five minutes. And one item, three items: singular and plural, handled for you. A small thing, but writing and testing it yourself would take time. Before adding a package to a real project, check that it’s popular, still maintained, and has a licence that allows your use. Every package you add is code you’re trusting.

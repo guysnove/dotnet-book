@@ -37,9 +37,9 @@ But the guess is rarely what you wanted. This is why HTML mistakes are sneaky. N
 
 {{picture 11-061-0 | A validator finds the mistakes. Real output - html-validate 9.7.1 (path shortened, help links omitted); $ html-validate index.html; 8:4 error Unclosed element '<h1>' close-order; 9:4 error <p> element is not permitted as content under <h1> eLement-permitted-content; 9:17 error Unclosed element '<strong>' close-order; 10:14 error Unclosed element close-order; 10:23 error End tag '</strong>' seen but there were open elements close-order; 12:6 error Element is implicitly closed by sibling no-implicit-close … The picture shows more.}}
 
-A validator is a program that checks HTML against the rules. This is a free one called html validate, which you can install with npm, the JavaScript package tool you’ll meet in Chapter 15. Here’s its real output for the Forgiving page. I’ve left out seven of the 14 lines, which are knock-on effects of the same mistakes, to make it readable. Line 8, column four: unclosed element h1. Line 9: a p isn’t allowed inside an h1, and the strong is unclosed.
+A validator is a program that checks HTML against the rules. This is a free one called `html-validate`, which you can install with npm, the JavaScript package tool you’ll meet in Chapter 15. Here’s its real output for the Forgiving page. I’ve left out seven of the 14 lines, which are knock-on effects of the same mistakes, to make it readable. Line 8, column 4: unclosed element h1. Line 9: a p isn’t allowed inside an h1, and the strong is unclosed.
 
-Line 10: the em is unclosed, and strong was closed while other elements were still open. And 12 and 13: list items closed implicitly, meaning without a closing tag. This validator is strict about that by default, which is a good habit to follow. You don’t have to install anything to validate a page, though. The W3C, the organisation that looks after web standards, has a free online checker at validator dot `w3.org`, where you can upload a file or paste your HTML. Validate every page you write, at least until the rules feel natural.
+Line 10: the em is unclosed, and strong was closed while other elements were still open. And 12 and 13: list items closed implicitly, meaning without a closing tag. This validator is strict about that by default, which is a good habit to follow. You don’t have to install anything to validate a page, though. The W3C, the organisation that looks after web standards, has a free online checker at `validator.w3.org`, where you can upload a file or paste your HTML. Validate every page you write, at least until the rules feel natural.
 
 ### The fixed page
 
@@ -55,7 +55,7 @@ And here’s the fixed version, ForgivingFixed, with every element closed in the
 4. **Hover:** hovering over an element in the tree highlights it on the page.
 5. **Try changes:** double-click text to edit it. Changes vanish on refresh.
 
-Every desktop browser has built-in tools to look at a page’s HTML. This screen describes them in Chrome and Edge; Firefox and Safari have the same ideas with slightly different names. View page source, with a right-click or Control and U, shows the HTML exactly as it arrived. You can do this on any website, which is a great way to learn. Inspect, with a right-click on any element, or F12 opens the developer tools.
+Every desktop browser has built-in tools to look at a page’s HTML. This table describes them in Chrome and Edge; Firefox and Safari have the same ideas with slightly different names. View page source, with a right-click or Ctrl + U, shows the HTML exactly as it arrived. You can do this on any website, which is a great way to learn. Inspect, with a right-click on any element, or F12, opens the developer tools.
 
 The Elements panel shows the live DOM: the tree the browser actually built, including its repairs, just like the output you saw a moment ago. Hovering over an element in that tree highlights it on the page, which is a quick way to see where something is. And you can even double-click text, or attributes, to change them and see the effect immediately. The changes only exist in your browser, and disappear when you refresh. You’ll use these tools constantly from now on, especially with CSS and JavaScript.
 
@@ -69,9 +69,9 @@ The Elements panel shows the live DOM: the tree the browser actually built, incl
 | Why does my page look so plain? | That’s normal: looks come from CSS, in Chapter 13 |
 | Do I need a server? | Not for HTML files. ASP.NET Core will be your server from Chapter 16 |
 
-Here are some questions beginners often ask at this point. Upper or lower case tags? Browsers accept both, but the convention is lowercase, so use lowercase. Do attribute values need quotes? Not always, technically. But values with spaces break without them, so always use double quotes, and you’ll never have to think about it. Br, or br with a /before the greater-than sign? Both are valid in modern HTML. The /is an older style you’ll see in many pages.
+Here are some questions beginners often ask at this point. Upper or lower case tags? Browsers accept both, but the convention is lowercase, so use lowercase. Do attribute values need quotes? Not always, technically. But values with spaces break without them, so always use double quotes, and you’ll never have to think about it. `<br>`, or `<br />`? Both are valid in modern HTML. The slash is an older style you’ll see in many pages.
 
-This book leaves it out. Why does my page look so plain? That’s completely normal. The browser’s default style is deliberately simple. The look comes from CSS, in Chapter 13. And do I need a web server? Not for plain HTML files: the browser opens them from your disk. From Chapter 16 ASP.NET Core will be your web server, and it will create pages for you.
+This book leaves it out. Why does my page look so plain? That’s completely normal. The browser’s default style is deliberately simple. The look comes from CSS, in Chapter 13. And do I need a web server? Not for plain HTML files: the browser opens them from your disk. From Chapter 16, ASP.NET Core will be your web server, and it will create pages for you.
 
 ## Guided exercise 1 {: data-t="3295" }
 
@@ -147,7 +147,7 @@ The real screenshot, scrolled down a little to show the lists. The ingredients h
 4. **Rows:** the four open tasks from Chapter 10’s TaskQueries output.
 5. **Footer:** a small note.
 
-Guided exercise three: a first look at a TaskFlow page. In Chapter 10 the TaskQueries program printed four open tasks in the terminal. Now, write them as a web page, by hand. A header, with TaskFlow as the h1, and a nav with links for My tasks, Projects, and Sign out. A main element, with an h2 called My tasks, and a table with a caption. Four columns: Done, Title, Priority, and Due. One row for each of the four open tasks. Mark the overdue dates with the mark element. And a footer with a small note.
+Guided exercise three: a first look at a TaskFlow page. In Chapter 10, the TaskQueries program printed four open tasks in the terminal. Now, write them as a web page, by hand. A header, with TaskFlow as the h1, and a nav with links for My tasks, Projects, and Sign out. A main element, with an h2 called My tasks, and a table with a caption. Four columns: Done, Title, Priority, and Due. One row for each of the four open tasks. Mark the overdue dates with the mark element. And a footer with a small note.
 
 [Write it here and check it](practice.md#task-page){ .btn }
 

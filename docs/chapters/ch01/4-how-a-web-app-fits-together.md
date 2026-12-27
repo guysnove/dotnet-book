@@ -108,7 +108,7 @@ Exercise three. What kind of file is each of these? `holiday.jpg`. `Program.cs`.
 
 Here are some exercises to do on your own, after this chapter. First. Write 8 to 12 precise steps for brushing your teeth, as if for a robot that has never seen a toothbrush. Then ask a friend or family member to read your steps, and look for anything vague or missing. You’ll be surprised how many gaps they find. This is exactly what programmers experience when computers follow their instructions too literally. Second. Explore your own computer. Find out which operating system and version you have, how much memory it has, and how much storage.
 
-Then turn on file extensions, using the steps we covered earlier. And third. Using your normal file manager, create a folder called my course, with a notes folder and a code folder inside it, and save a text file of notes from this chapter in the notes folder. You will reuse this folder throughout the book. You’ll find full instructions, hints, and model answers on the [practice page](practice.md).
+Then turn on file extensions, using the steps we covered earlier. And third. Using your normal file manager, create a folder called `my-course`, with a `notes` folder and a `code` folder inside it, and save a text file of notes from this chapter in the `notes` folder. You will reuse this folder throughout the book. You’ll find full instructions, hints, and model answers on the [practice page](practice.md).
 
 ## Case study {: data-t="3087" }
 
@@ -116,7 +116,7 @@ Then turn on file extensions, using the steps we covered earlier. And third. Usi
 
 {{picture 01-049-0 | The patient picks a doctor and a time. The frontend, the booking page in the browser, sends a request to the backend. The backend checks that the slot is free and books it in the database of doctors, slots and appointments. Then it sends a response: a confirmation page and a reminder message.}}
 
-Let’s bring everything together with a real world case study: a hospital appointment booking system. A patient wants to see a doctor. They choose a doctor, a day, and a time. They do this on a booking page in their browser. That’s the frontend. It shows the available times and a Book button. From the computer’s point of view, the patient’s clicks are input. When they click Book, a request goes to the backend on the hospital’s server.
+Let’s bring everything together with a real-world case study: a hospital appointment booking system. A patient wants to see a doctor. They choose a doctor, a day, and a time. They do this on a booking page in their browser. That’s the frontend. It shows the available times and a Book button. From the computer’s point of view, the patient’s clicks are input. When they click Book, a request goes to the backend on the hospital’s server.
 
 The backend is the process step. It checks that the time slot is still free, because someone else might have just taken it, and then books it. The backend reads and saves information in the database: the list of doctors, their available slots, and every appointment. That’s storage, kept safely even if the server restarts. Finally, the backend sends back a response, which the browser shows as a confirmation page. Later, a reminder message is sent. That’s the output.
 

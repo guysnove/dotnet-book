@@ -9,7 +9,7 @@ Write your page in the box and select “Check my answer”. You see your page w
 
 Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
-**Setup:** in `code/FormEcho`, run `dotnet run`, then open http://localhost:5080/ in your browser. Save your own pages in `FormEcho/wwwroot`, and set every form's `action` to `/echo`. FormEcho shows what it received, both in the browser and in the terminal. Stop it with Ctrl+C. Every solution below is already in `FormEcho/wwwroot`.
+**Setup:** in `code/12/FormEcho`, run `dotnet run`, then open http://localhost:5080/ in your browser. Save your own pages in `FormEcho/wwwroot`, and set every form's `action` to `/echo`. FormEcho shows what it received, both in the browser and in the terminal. Stop it with Ctrl+C. Every solution below is already in `FormEcho/wwwroot`.
 
 ## Guided exercise 1 — a contact form (solution: `contact.html`)
 `method="post"`. Name and email are both required, with the right types and `autocomplete="name"` / `"email"`. A Topic drop-down (A question, A booking, Feedback). A required Message `textarea` with `maxlength="500"`. Submit it empty, then filled in, and read FormEcho's output.
@@ -32,7 +32,7 @@ TaskFlow's header and nav, then a `main` with a form that matches Chapter 10's `
 {{exercise new-task-form}}
 
 ## Challenge — a job application with a file (solution: `apply.html`; for comparison: `apply-no-enctype.html`)
-Two fieldsets: About you (name, email) and The job (role, earliest start date, CV). The CV uses `<input type="file" accept=".pdf" required>`. The form needs `method="post"` and `enctype="multipart/form-data"`. Upload any PDF; `code/sample-cv.pdf` is a small made-up one. Then remove the `enctype` and compare what arrives.
+Two fieldsets: About you (name, email) and The job (role, earliest start date, CV). The CV uses `<input type="file" accept=".pdf" required>`. The form needs `method="post"` and `enctype="multipart/form-data"`. Upload any PDF; `code/12/sample-cv.pdf` is a small made-up one. Then remove the `enctype` and compare what arrives.
 
 {{exercise job-form}}
 
@@ -58,7 +58,7 @@ It passes the validator, but it has three mistakes. Click every label, try the r
 
 ## Answers
 
-All solutions are in `code/FormEcho/wwwroot`. The results below are real. Chromium (headless Playwright) filled in and submitted each form, and FormEcho printed what it received. Validation messages were read from Chromium's `validationMessage`, in American English, so other browsers and languages word them differently.
+All solutions are in `code/12/FormEcho/wwwroot`. The results below are real. Chromium (headless Playwright) filled in and submitted each form, and FormEcho printed what it received. Validation messages were read from Chromium's `validationMessage`, in American English, so other browsers and languages word them differently.
 
 <details class="answer" markdown="1"><summary>Exercise 1 — contact.html</summary>
 

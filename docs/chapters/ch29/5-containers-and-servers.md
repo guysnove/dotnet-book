@@ -13,9 +13,9 @@ lesson: 5
 >
 > Build it once; run the same image on your laptop, a test server, or any cloud.
 
-Containers are the most popular way to deploy web apps today. A container image is a package containing a small operating system layer, the .NET runtime, your published app, and its default settings. Docker is the best-known tool for building and running them. Build the image once, and the same image runs on your laptop, on a test server, or on any cloud. No more: it works on my machine. One honest note: I couldn’t build an image on the computer I used for this book.
+Containers are the most popular way to deploy web apps today. A container image is a package containing a small operating system layer, the .NET runtime, your published app, and its default settings. Docker is the best-known tool for building and running them. Build the image once, and the same image runs on your laptop, on a test server, or on any cloud. No more “it works on my machine”. One honest note: I couldn’t build an image on the computer I used for this book.
 
-Its network only allows package registries, and when I tried to download Microsoft’s base image, the answer was: Forbidden. So the Dockerfile you’re about to see is real and standard, but untested here.
+Its network only allows package registries, and when I tried to download Microsoft’s base image, the answer was “Forbidden”. So the Dockerfile you’re about to see is real and standard, but untested here.
 
 ### A virtual machine, or a container?
 
@@ -43,11 +43,11 @@ Containers make one more thing easy: running several copies of the app, behind a
 
 {{code 29/Deploy/Dockerfile 4-19}}
 
-A Dockerfile is a recipe for an image, read from top to bottom. This one has two stages. Stage one starts FROM the .NET SDK image, the one with the compiler. It copies the project file first, and restores packages, then copies the rest of the code and publishes. Copying the project file alone first is a classic trick: Docker caches each step, so if only your code changed, the slow restore step is reused. Stage two starts again, FROM the smaller ASP.NET runtime image, without the SDK, and copies only the published output from stage one. The final image is much smaller, and contains no source code and no compiler.
+A Dockerfile is a recipe for an image, read from top to bottom. This one has two stages. Stage one starts `FROM` the .NET SDK image, the one with the compiler. It copies the project file first, and restores packages, then copies the rest of the code and publishes. Copying the project file alone first is a classic trick: Docker caches each step, so if only your code changed, the slow restore step is reused. Stage two starts again, `FROM` the smaller ASP.NET runtime image, without the SDK, and copies only the published output from stage one. The final image is much smaller, and contains no source code and no compiler.
 
 {{code 29/Deploy/Dockerfile 11-26}}
 
-Then the settings you know: Production, the port, the connection string, and the keys path, both inside `/data`. VOLUME `/data` marks it as storage that lives outside the container, so the database and the keys survive when the container is replaced. That’s the data protection lesson, applied. And it runs as the image’s non-root user, App UID, which limits the damage if the app is ever compromised; least privilege again. The entry point: dotnet `TaskFlow.dll`. You’d build it with docker build, and run it with docker run, mapping a port and a volume.
+Then the settings you know: Production, the port, the connection string, and the keys path, both inside `/data`. `VOLUME /data` marks it as storage that lives outside the container, so the database and the keys survive when the container is replaced. That’s the data protection lesson, applied. And it runs as the image’s non-root user, `$APP_UID`, which limits the damage if the app is ever compromised; least privilege again. The entry point: `dotnet TaskFlow.dll`. You’d build it with `docker build`, and run it with `docker run`, mapping a port and a volume.
 
 ### The Docker commands you’d use (not run here)
 
@@ -58,9 +58,9 @@ Then the settings you know: Production, the port, the connection string, and the
 | `docker logs -f <container>` | follow the app’s JSON log |
 | `docker stop` / `docker rm` | stop and remove a container (the volume stays) |
 
-For reference, here are the Docker commands you’d use with this Dockerfile. I couldn’t run them here, so treat them as the standard pattern to try on your own computer with Docker installed. Docker build, with the Dockerfile’s path, and a name for the image. Docker run: `-d`, in the background; `-p`, connect port 8080 outside to 8080 inside; and `-v`, a named volume mounted at `/data`, where the database and keys live. Docker logs, to follow the JSON log.
+For reference, here are the Docker commands you’d use with this Dockerfile. I couldn’t run them here, so treat them as the standard pattern to try on your own computer with Docker installed. `docker build`, with the Dockerfile’s path, and a name for the image. `docker run`: `-d`, in the background; `-p`, connect port 8080 outside to 8080 inside; and `-v`, a named volume mounted at `/data`, where the database and keys live. `docker logs`, to follow the JSON log.
 
-And docker stop and remove. The volume survives, with the data, ready for the next version of the container. That’s the whole point of VOLUME `/data`.
+And `docker stop` and `docker rm`. The volume survives, with the data, ready for the next version of the container. That’s the whole point of `VOLUME /data`.
 
 ### Quick check
 
@@ -70,7 +70,7 @@ And docker stop and remove. The volume survives, with the data, ready for the ne
 
 {{code 29/.dockerignore 1-8}}
 
-Next to the Dockerfile’s build context, a file called `.dockerignore` lists what Docker must not copy in, like `.gitignore` for Git. Bin and obj: build output, which the Dockerfile rebuilds anyway. Database files: a developer’s local data, with users’ emails and password hashes, must never end up inside an image that might be shared. The Git history, and the tests, which the image doesn’t need. Smaller, faster builds, and no accidental data leaks.
+Next to the Dockerfile’s build context, a file called `.dockerignore` lists what Docker must not copy in, like `.gitignore` for Git. `bin` and `obj`: build output, which the Dockerfile rebuilds anyway. Database files: a developer’s local data, with users’ emails and password hashes, must never end up inside an image that might be shared. The Git history, and the tests, which the image doesn’t need. Smaller, faster builds, and no accidental data leaks.
 
 ## A Linux server {: data-t="4725" }
 
@@ -78,7 +78,7 @@ Next to the Dockerfile’s build context, a file called `.dockerignore` lists wh
 
 {{code 29/Deploy/taskflow.service 6-21}}
 
-On your own Linux server, something must start TaskFlow at boot, and restart it if it crashes. On most Linux systems, that’s systemd, configured with a service file like this one. It’s a typical example, not run in this chapter. `ExecStart`: the command, dotnet, and the published dll. Restart always, after five seconds. User taskflow: a dedicated account with no other rights. And the environment variables from this chapter: Production, the address, the HTTPS port, the database and the keys, both in a data folder outside the app folder, so deploying a new version means replacing only the app folder. Then systemctl enable `--now` starts it, now and at every boot, and journalctl shows its logs.
+On your own Linux server, something must start TaskFlow at boot, and restart it if it crashes. On most Linux systems, that’s systemd, configured with a service file like this one. It’s a typical example, not run in this chapter. `ExecStart`: the command, `dotnet`, and the published `.dll`. `Restart=always`, after five seconds. `User=taskflow`: a dedicated account with no other rights. And the environment variables from this chapter: Production, the address, the HTTPS port, the database and the keys, both in a data folder outside the app folder, so deploying a new version means replacing only the app folder. Then `systemctl enable --now` starts it, now and at every boot, and `journalctl` shows its logs.
 
 ### Managing the service (systemd commands)
 
@@ -89,7 +89,7 @@ On your own Linux server, something must start TaskFlow at boot, and restart it 
 | `sudo systemctl restart taskflow` | restart (after deploying a new version) |
 | `journalctl -u taskflow -f` | follow the logs |
 
-Once the service file is in place, four commands cover daily life. Again, a standard pattern, not run in this chapter. Enable `--now`: start it now, and at every boot. Status: is it running, since when, and its last log lines. Restart: after copying a new version. And `journalctl -u taskflow -f`: follow the logs, which systemd collects from the app’s console output, our JSON lines.
+Once the service file is in place, four commands cover daily life. Again, a standard pattern, not run in this chapter. `enable --now`: start it now, and at every boot. `status`: is it running, since when, and its last log lines. `restart`: after copying a new version. And `journalctl -u taskflow -f`: follow the logs, which systemd collects from the app’s console output, our JSON lines.
 
 ### Quick check
 
@@ -105,17 +105,17 @@ Once the service file is in place, four commands cover daily life. Again, a stan
 | 4. Point the app folder at the new release | `ln -sfn …/releases/v42 /srv/taskflow/app` |
 | 5. Restart and check | `sudo systemctl restart taskflow`; `curl …/health` |
 
-And a typical manual deployment to such a server, described step by step. Keeping each release in its own folder makes rolling back trivial. Publish. Copy it to a new release folder on the server, here with rsync. Back up, then run the migration bundle. Point the app folder at the new release, with a symbolic link, a kind of shortcut. Restart, and check health. To roll back: point the link at the previous release, and restart. This is what deployment tools automate.
+And a typical manual deployment to such a server, described step by step. Keeping each release in its own folder makes rolling back trivial. Publish. Copy it to a new release folder on the server, here with `rsync`. Back up, then run the migration bundle. Point the app folder at the new release, with a symbolic link, a kind of shortcut. Restart, and check health. To roll back: point the link at the previous release, and restart. This is what deployment tools automate.
 
 ### Deploy/nginx-taskflow.conf: the real proxy
 
 {{code 29/Deploy/nginx-taskflow.conf 1-15}}
 
-And the real reverse proxy: nginx, with a configuration like this. Again, a typical example, not run here. Listen 443 with SSL: HTTPS, with certificate files from Let’s Encrypt. Proxy pass, to TaskFlow on 127.0.0.1, port 5000. And the headers our tiny proxy imitated: X Forwarded For, and X Forwarded Proto, set to the scheme the browser used.
+And the real reverse proxy: nginx, with a configuration like this. Again, a typical example, not run here. `listen 443 ssl`: HTTPS, with certificate files from Let’s Encrypt. `proxy_pass`, to TaskFlow on 127.0.0.1, port 5000. And the headers our tiny proxy imitated: `X-Forwarded-For`, and `X-Forwarded-Proto`, set to the scheme the browser used.
 
 {{code 29/Deploy/nginx-taskflow.conf 6-21}}
 
-And a second server block, on port 80 plain HTTP, which sends every browser to HTTPS with a 301. With that at the proxy, and HSTS from the app, users end up on HTTPS, and stay there.
+And a second server block, on port 80, plain HTTP, which sends every browser to HTTPS with a 301. With that at the proxy, and HSTS from the app, users end up on HTTPS, and stay there.
 
 ### HTTPS certificates with Let’s Encrypt
 
@@ -126,7 +126,7 @@ And a second server block, on port 80 plain HTTP, which sends every browser to H
 5. **nginx uses it:** the ssl_certificate lines.
 6. **Automatic renewal,** before it expires.
 
-Where do those certificate files come from? On your own server, usually from Let’s Encrypt, a free certificate authority. The general flow, described rather than run here: Point your domain name at the server’s address, in your domain’s DNS settings. Run a client program, commonly certbot, which asks Let’s Encrypt for a certificate. Let’s Encrypt checks that you really control the domain, for example by fetching a file the client puts on your server. The certificate is issued: free, and valid for a short time, typically about 90 days. Nginx uses it, through the two certificate lines.
+Where do those certificate files come from? On your own server, usually from Let’s Encrypt, a free certificate authority. The general flow, described rather than run here: Point your domain name at the server’s address, in your domain’s DNS settings. Run a client program, commonly `certbot`, which asks Let’s Encrypt for a certificate. Let’s Encrypt checks that you really control the domain, for example by fetching a file the client puts on your server. The certificate is issued: free, and valid for a short time, typically about 90 days. Nginx uses it, through the two certificate lines.
 
 And the client renews it automatically before it expires. Platforms like Azure App Service do all of this for you. The one job left to you: notice if renewal ever fails, before visitors do.
 

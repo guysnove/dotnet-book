@@ -21,6 +21,6 @@ Here’s what you’ll need. TaskFlow, as you left it at the end of the last cha
 - Test the whole app in memory with WebApplicationFactory
 - Read a failing test and a stack trace; debug methodically
 - Use Git: init, .gitignore, commit, diff, branch, merge, revert
-- Find the commit that broke something with git bisect, and run tests in CI
+- Find the commit that broke something with `git bisect`, and run tests in CI
 
 {{lessons}}

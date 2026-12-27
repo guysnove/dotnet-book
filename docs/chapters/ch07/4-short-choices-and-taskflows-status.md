@@ -13,7 +13,7 @@ lesson: 4
 
 {{output 07/Ternary}}
 
-Here’s the last decision tool, for small choices between two values. It’s called the conditional operator, and it’s often called the ternary operator, because it has three parts. Here’s a program called Ternary. Look at line 3, inside the curly braces. In brackets: a condition, `items = 1`. Then a question mark, then the value to use if it’s true: item. Then a colon, then the value if it’s false: items. Read it as: is items one?
+Here’s the last decision tool, for small choices between two values. It’s called the conditional operator, and it’s often called the ternary operator, because it has three parts. Here’s a program called Ternary. Look at line 3, inside the curly braces. In brackets: a condition, `items == 1`. Then a question mark, then the value to use if it’s true: item. Then a colon, then the value if it’s false: items. Read it as: is items one?
 
 If so, item, otherwise, items. This solves a tiny but very common problem: one item, two items. Getting singular and plural right makes a program feel polished. Line 5 does the same after changing items to three. And line 8 uses it to choose a string, and store it in a variable. If it’s over 25 degrees, iced coffee weather, otherwise hot coffee weather. The real output: you have one item, you have three items, and iced coffee weather, because 31 is over 25. Use the conditional operator for short, simple choices between two values.
 
@@ -121,9 +121,9 @@ Singular or plural: the conditional operator. Two values, one tiny choice. A cou
 4. **Weekend?** `bool isWeekend = day is 6 or 7;` and then an `if`.
 5. **Test** it with 3, 6 and 9.
 
-Guided exercise three practises the switch expression. Create a console app called DayName. Ask for a day number, where one is Monday and seven is Sunday. Use a switch expression to turn the number into the day’s name. The rules are exact values this time, not ranges: one arrow Monday, two arrow Tuesday, and so on. And the discard, `_`, for anything else: not a day. Then decide whether it’s the weekend. Here’s a new piece of syntax to try: day is six or seven.
+Guided exercise three practises the switch expression. Create a console app called DayName. Ask for a day number, where one is Monday and seven is Sunday. Use a switch expression to turn the number into the day’s name. The rules are exact values this time, not ranges: `1 => "Monday"`, `2 => "Tuesday"`, and so on. And the discard, `_`, for anything else: not a day. Then decide whether it’s the weekend. Here’s a new piece of syntax to try: `day is 6 or 7`.
 
-The word is checks a value against a pattern, and or combines patterns. It’s a neat way to write `day == 6 || day == 7`. If it’s the weekend, print a message. Test it with three, six, and nine.
+The word `is` checks a value against a pattern, and `or` combines patterns. It’s a neat way to write `day == 6 || day == 7`. If it’s the weekend, print a message. Test it with three, six, and nine.
 
 [Write it here and check it](practice.md#day-name){ .btn }
 
@@ -131,7 +131,7 @@ The word is checks a value against a pattern, and or combines patterns. It’s a
 
 {{code 07/DayName/Program.cs 4-19}}
 
-Here’s one answer. The switch expression: seven exact values, and the discard. Notice the semicolon after the closing curly brace. The whole switch expression is part of one statement, string name equals, so it needs a semicolon at the end, which is easy to forget. The pattern check with is and or.
+Here’s one answer. The switch expression: seven exact values, and the discard. Notice the semicolon after the closing curly brace. The whole switch expression is part of one statement, `string name = …`, so it needs a semicolon at the end, which is easy to forget. Then the pattern check, with `is` and `or`.
 
 {{code 07/DayName/Program.cs 8-23}}
 
@@ -167,7 +167,7 @@ Here’s one answer. Two guard clauses, each combining TryParse with a range pat
 
 {{code 07/OpeningHours/Program.cs 12-27}}
 
-And the decision. Greater than or equal to the opening hour, and strictly less than the closing hour. So at 19 o’clock exactly, the café has just closed. The colon 0 format prints the hour with two digits, so eight becomes 8.
+And the decision. Greater than or equal to the opening hour, and strictly less than the closing hour. So at 19 o’clock exactly, the café has just closed. The `:00` format prints the hour with two digits, so 8 becomes 08.
 
 {{picture 07-069-0 | Exercise 4, running. Terminal real output (six separate runs; # shows day and hour typed); #3, 8; Open! Today's hours: 08:00-19:00; $ #3, 19; closed. Today's hours: 08:00-19:00; $ #6, 8; closed. Today's hours: 09:00-17:00; #7, 16; Open! Today's hours: 09:00-17:00; Please enter a day from 1 to 7. $ #2, 25; Please enter an hour from to 23.}}
 
@@ -183,7 +183,7 @@ The real results. Wednesday at eight: open. Wednesday at 19: closed, exactly at 
 
 Let’s look ahead to the book project. TaskFlow will show each task with a status: done, overdue, due today, and so on. That’s a decision, and here it is, as a small program called TaskStatus. It uses the DateTime type from Chapter 6. The data: today’s date, a due date of the second of November, and a done flag. The due date is a nullable DateTime, because, as you learned, not every task has a deadline.
 
-The first check: if the task is done, nothing else matters. Its status is just Done. Putting this first is an important design choice. A finished task should never be shown as overdue. Next: due is null means there’s no deadline. Is null is the recommended way to check for null in modern C#.
+The first check: if the task is done, nothing else matters. Its status is just Done. Putting this first is an important design choice. A finished task should never be shown as overdue. Next: `due is null` means there’s no deadline. `is null` is the recommended way to check for null in modern C#.
 
 {{code 07/TaskStatus/Program.cs 13-28}}
 
@@ -209,7 +209,7 @@ And due on the seventh: due in three days. Every branch has now been run at leas
 
 Let’s work through one more complete example, which combines almost everything from this chapter. It’s a password checker, like the hint you see on a sign-up page. The rule we’ll use is the one many security experts recommend today: length matters most. At least 12 characters, and not a well-known common password. First, three bools, each answering one question: is it long enough? Does it contain a space? And is it one of two very common passwords?
 
-The first common check ignores case, so capital letters don’t sneak past it. Naming each check like this makes the decisions below read like plain English. Then the decision, in a carefully chosen order. Empty first. Common second. A common password is bad however long it is, so this check must come before the length check.
+The check for a common password ignores case, so capital letters don’t sneak past it. Naming each check like this makes the decisions below read like plain English. Then the decision, in a carefully chosen order. Empty first. Common second. A common password is bad however long it is, so this check must come before the length check.
 
 {{code 07/PasswordCheck/Program.cs 14-29}}
 
@@ -219,7 +219,7 @@ Too short third. It even calculates how many characters are missing, and uses th
 
 {{picture 07-076-0 | PasswordCheck, tested. Terminal real output (seven separate runs; # shows what was typed); $ # (nothing); Please type a password. $ # sunny; Too short: add 7 more characters. $ # sunnycafe20; Too short: add 1 more character. $ # sunnycafe202; Strong enough. $ # PASSWORD123456; Too common - attackers try this one first. $ # Sunny2026Lisbon; Strong enough. $ # coffee cake and tea; Strong (a passphrase with spaces - great!)}}
 
-Seven real runs. Sunny: too short, add seven more characters. sunnycafe20, 11 characters: add one more character, singular. The conditional operator got the grammar right. Sunny cafe 202 exactly 12 characters: strong enough. The boundary works. Password 123456, in capitals: too common. It’s 14 characters long, so if the length check had come first, it would have been accepted. The order of the checks really matters. And the last two are strong, with extra praise for the passphrase.
+Seven real runs. `sunny`: too short, add seven more characters. `sunnycafe20`, 11 characters: add one more character, singular. The conditional operator got the grammar right. `sunnycafe202`, exactly 12 characters: strong enough. The boundary works. Password 123456, in capitals: too common. It’s 14 characters long, so if the length check had come first, it would have been accepted. The order of the checks really matters. And the last two are strong, with extra praise for the passphrase.
 
 A real password checker would use a long list of known common passwords, not just two. Storing and searching a list needs collections, which are coming in Chapter 9.
 
@@ -229,7 +229,7 @@ A real password checker would use a long list of known common passwords, not jus
 
 {{picture 07-077-0 | Mistake 1: = instead of ==. Terminal real compiler output (path shortened, a warning omitted); $ cat Program.cs; int age = 20; if (age >= 18); Console.WriteLine("Exactly 18"); dotnet build; Program.cs(2,5): error Cannot implicitly convert type to 'bool'}}
 
-Now let’s make the classic decision mistakes on purpose, and see what really happens. Mistake one: a single equals sign in a condition. `age = 18`, with one equals sign, is an assignment. It puts 18 into age, and its result is 18 an int. But if needs a bool. So: error CS0029, cannot implicitly convert type int to bool. In some other languages, like C and JavaScript, this mistake isn’t an error, and it causes really nasty bugs. C# catches it for you. When you see cannot convert int to bool in an if, look for a missing equals sign.
+Now let’s make the classic decision mistakes on purpose, and see what really happens. Mistake one: a single equals sign in a condition. `age = 18`, with one equals sign, is an assignment. It puts 18 into age, and its result is 18, an int. But if needs a bool. So: error CS0029, cannot implicitly convert type int to bool. In some other languages, like C and JavaScript, this mistake isn’t an error, and it causes really nasty bugs. C# catches it for you. When you see cannot convert int to bool in an if, look for a missing equals sign.
 
 ### Mistake 2: a semicolon after if
 
@@ -241,7 +241,7 @@ Mistake two is sneakier. A semicolon at the end of the if line. This builds, wit
 
 {{picture 07-079-0 | Mistake 3: no braces, and misleading indentation. Text in a terminal window. The text of the lesson describes it.}}
 
-Mistake three is the reason this book always uses braces. Without braces, an if controls only the single next statement. Look at the indentation. It looks as if both lines belong to the if. But they don’t. Only the first one does. X is two, which isn’t bigger than three, so big is skipped. But really big is printed anyway, because it’s not part of the if at all. Indentation means nothing to the compiler. Only braces define a block.
+Mistake three is the reason this book always uses braces. Without braces, an if controls only the single next statement. Look at the indentation. It looks as if both lines belong to the if. But they don’t. Only the first one does. `x` is two, which isn’t bigger than three, so “Big!” is skipped. But “Really big!” is printed anyway, because it’s not part of the if at all. Indentation means nothing to the compiler. Only braces define a block.
 
 A bug exactly like this, in Apple’s software in 2014, became famous as the goto fail bug, and it weakened the security of millions of devices. So: always use braces.
 
@@ -257,9 +257,9 @@ If the score is 70, grade is never set. The compiler notices that a path exists 
 
 {{picture 07-081-0 | Mistakes 6 and 7: chained comparisons, and missing switch cases. Real output - shows the code lines shortened and wrapped; if (0 10); Program.cs(2,5): error Operator cannot be applied to operands of type 'bool' and 'int'; $ # string size = n switch { < 3 => "small", < 10 => "medium" }; with n = 50; warning CS8509: The switch expression does not handle all possible values of its input type; (it is not exhaustive). For example, the pattern '10' is not covered. Unhandled exception. … The picture shows more.}}
 
-And two final mistakes. In maths, you can write zero is less than a, which is less than ten. In C#, you can’t. The compiler works out zero less than a first, which gives a bool, true. Then it tries true less than ten, which makes no sense. Error CS0019. The correct way is: a greater than zero, and, a less than ten. Two comparisons, joined with and. And a switch expression without a discard.
+And two final mistakes. In maths, you can write 0 < a < 10. In C#, you can’t. The compiler works out `0 < a` first, which gives a bool. Then it tries to check whether that bool is less than ten, which makes no sense. Error CS0019. The correct way is `a > 0 && a < 10`. Two comparisons, joined with and. And a switch expression without a discard.
 
-The compiler warns: CS8509, the switch expression is not exhaustive, and it even gives an example: the pattern ten is not covered. I ignored the warning, and ran it with 50. The program crashed with a SwitchExpressionException: unmatched value was 50. One more reason to read every warning, and to always end a switch expression with a discard.
+The compiler warns: CS8509, the switch expression is not exhaustive, and it even gives an example of a value that is not covered. I ignored the warning, and ran it with 50. The program crashed with a SwitchExpressionException: unmatched value was 50. One more reason to read every warning, and to always end a switch expression with a discard.
 
 ### A friendly message, or an exception?
 

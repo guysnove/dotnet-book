@@ -46,7 +46,7 @@ HTTP/1.1 404 Not Found
 Content-Length: 0
 ```
 
-Let’s test this on the fresh template, with curl, showing just the start of each real response. `/home/Privacy`: 200 OK. The home controller has a privacy method. `/home/Nope`: 404 not found. The home controller exists, but it has no method called Nope. And the content length is zero: the response has no body at all. And `/tasks`: also 404 because there’s no tasks controller yet. When a route can’t find a matching controller and action, the answer is 404. Keep this in mind: when you get an unexpected 404 the first thing to check is the spelling of the controller and the action.
+Let’s test this on the fresh template, with curl, showing just the start of each real response. `/Home/Privacy`: 200 OK. The home controller has a privacy method. `/Home/Nope`: 404 not found. The home controller exists, but it has no method called Nope. And the content length is zero: the response has no body at all. And `/Tasks`: also 404, because there’s no tasks controller yet. When a route can’t find a matching controller and action, the answer is 404. Keep this in mind: when you get an unexpected 404, the first thing to check is the spelling of the controller and the action.
 
 ## Controllers {: data-t="1491" }
 
@@ -54,9 +54,9 @@ Let’s test this on the fresh template, with curl, showing just the start of ea
 
 {{code 17/TaskFlow_0_Template/Controllers/HomeController.cs 1-16}}
 
-Now let’s look at a controller. Here’s the template’s home controller. Lines 1 to 3: using lines, for the namespaces this file needs. `Microsoft.AspNetCore.Mvc` contains the controller base class. And line 5 puts this class in the namespace `TaskFlow.ControLlers`. Line 7: public class `HomeController`, colon, controller. The colon means inherits from, which you learned in Chapter 10. Home controller inherits from a class called Controller, which ASP.NET Core provides. It gives our class lots of useful methods, like View, that you’ll use in every action. Two rules: the class must be public, and its name must end in Controller.
+Now let’s look at a controller. Here’s the template’s home controller. Lines 1 to 3: `using` lines, for the namespaces this file needs. `Microsoft.AspNetCore.Mvc` contains the controller base class. And line 5 puts this class in the namespace `TaskFlow.Controllers`. Line 7: `public class HomeController : Controller`. The colon means inherits from, which you learned in Chapter 10. `HomeController` inherits from a class called `Controller`, which ASP.NET Core provides. It gives our class lots of useful methods, like `View`, that you’ll use in every action. Two rules: the class must be public, and its name must end in Controller.
 
-Lines 9 to 12: the Index action. Every public method in a controller is an action, which means it can answer requests. It returns an `IActionResult`: an interface for any kind of answer, a page, text, a redirect, or an error. And return View means: find the view for this action, and send it as the page.
+Lines 9 to 12: the Index action. Every public method in a controller is an action, which means it can answer requests. It returns an `IActionResult`: an interface for any kind of answer, a page, text, a redirect, or an error. And `return View()` means: find the view for this action, and send it as the page.
 
 {{code 17/TaskFlow_0_Template/Controllers/HomeController.cs 9-24}}
 
@@ -68,21 +68,21 @@ Lines 14 to 17: the Privacy action, which works the same way. And lines 19 to 23
 >
 > A small playground for trying every kind of action result before we build TaskFlow.
 
-Before we build TaskFlow’s pages, let’s practise in a playground. I created a second project, with dotnet new MVC, `-n` MVC Basics, and added one controller of my own, called `HelloController`. It’s in this chapter’s code folder. It contains one small action for each kind of answer a controller can give. Trying them in a separate project means you can experiment freely, without breaking TaskFlow.
+Before we build TaskFlow’s pages, let’s practise in a playground. I created a second project, with `dotnet new mvc -n MvcBasics`, and added one controller of my own, called `HelloController`. It’s in this chapter’s code folder. It contains one small action for each kind of answer a controller can give. Trying them in a separate project means you can experiment freely, without breaking TaskFlow.
 
 ### MvcBasics: HelloController
 
 {{code 17/MvcBasics/Controllers/HelloController.cs 3-18}}
 
-Here’s hello controller. Let’s read it a few actions at a time. Lines 6 and 7 are comments that sum up the rules: a controller is a class whose name ends in Controller, and each public method is an action that answers one kind of request. Lines 11 to 14: Index. It returns Content, with the text hello from a controller. Content sends plain text, with no HTML. Because Index is the default action, the address `/Hello` is enough to reach it.
+Here’s hello controller. Let’s read it a few actions at a time. Lines 6 and 7 are comments that sum up the rules: a controller is a class whose name ends in Controller, and each public method is an action that answers one kind of request. Lines 11 to 14: Index. It returns `Content`, with a short greeting as text. `Content` sends plain text, with no HTML. Because Index is the default action, the address `/Hello` is enough to reach it.
 
 {{code 17/MvcBasics/Controllers/HelloController.cs 34-49}}
 
-Lines 17 to 25: Greet. Look at its parameters: a string called name, and an int called id, both with question marks, so both can be missing. ASP.NET Core fills them in automatically, from the request. Name can come from the query string, and id from the route. This automatic filling-in is called model binding, and Chapter 19 explains it fully. The method creates a Greeting object, a small model, with a default name of friend. Then return View, greeting: show the Greet view, and give it this model.
+Lines 17 to 25: Greet. Look at its parameters: a string called `name`, and an int called `id`, both with question marks, so both can be missing. ASP.NET Core fills them in automatically, from the request. Name can come from the query string, and id from the route. This automatic filling-in is called model binding, and Chapter 19 explains it fully. The method creates a `Greeting` object, a small model, with a default name of “friend”. Then `return View(greeting)`: show the Greet view, and give it this model.
 
 {{code 17/MvcBasics/Controllers/HelloController.cs 48-63}}
 
-Lines 28 to 32: Menu. It returns Json, with two items. Json turns C# objects into JSON data, exactly like returning an object from map get in Chapter 16.
+Lines 28 to 32: Menu. It returns `Json`, with two items. `Json` turns C# objects into JSON data, exactly like returning an object from `MapGet` in Chapter 16.
 
 ### Three addresses, one action
 
@@ -97,11 +97,11 @@ Server: Kestrel
 Hello from a controller!
 ```
 
-Lines 35 to 43: Item, with an id. If the id is less than one, or bigger than the number of cakes, it returns `NotFound`, which means 404. Otherwise, it returns the cake’s name as text. Lines 46 to 49: Old. It returns `RedirectToAction`, index, which tells the browser to go to another address instead.
+Lines 35 to 43: Item, with an id. If the id is less than one, or bigger than the number of cakes, it returns `NotFound`, which means 404. Otherwise, it returns the cake’s name as text. Lines 46 to 49: Old. It returns `RedirectToAction`, with the name of the Index action, which tells the browser to go to another address instead.
 
-And the last two actions, Razor and Missing, both return View. We’ll use them when we look at views. Missing contains a mistake, on purpose.
+And the last two actions, Razor and Missing, both return `View()`. We’ll use them when we look at views. Missing contains a mistake, on purpose.
 
-Let’s call it. Curl `-i`, `/Hello`. 200 OK. Content type: `text/plain`. And the body: hello from a controller. The default action, Index, answered.
+Let’s call it. With `curl -i`, `/Hello` answers 200 OK. The content type is `text/plain`, and the body is our greeting. The default action, Index, answered.
 
 ```text
 $ curl -i http://localhost:5267/hello/index
@@ -116,7 +116,7 @@ Hello from a controller!
 
 Now `/hello/index`, all in small letters. Exactly the same answer. Routes in ASP.NET Core don’t care about capital letters.
 
-And `/Hello` in capitals, `/Index`, with an extra /at the end. Still the same. So all three addresses reach the same action. That’s convenient, but it’s good style to pick one form, usually the one with capitals, like `/hello/index`, and to always write links that way.
+And `/HELLO/Index/`, with capitals, and an extra slash at the end. Still the same. So all three addresses reach the same action. That’s convenient, but it’s good style to pick one form, usually the one with capitals, like `/Hello/Index`, and to always write links that way.
 
 ## Action results {: data-t="1845" }
 
@@ -132,9 +132,9 @@ And `/Hello` in capitals, `/Index`, with an extra /at the end. Still the same. S
 | `return RedirectToAction("Index");` | 302, `Location: /Hello` | after a form is sent |
 | `return BadRequest();` | 400 | a request that makes no sense |
 
-Every one of these methods creates an action result: a description of the answer. The controller class provides them all. Here are the ones you’ll use most. View, with nothing inside the brackets: show the view for this action. And View, with a model: show the view, and give it this data. These two are what most actions return. Content sends plain text. It’s handy for quick tests. Json sends data as JSON, for JavaScript to use. `NotFound` sends 404, with an empty body. `RedirectToAction` sends 302, found, with a header called Location, that tells the browser where to go instead.
+Every one of these methods creates an action result: a description of the answer. The controller class provides them all. Here are the ones you’ll use most. `View()`, with nothing inside the brackets: show the view for this action. And `View(model)`: show the view, and give it this data. These two are what most actions return. `Content` sends plain text. It’s handy for quick tests. `Json` sends data as JSON, for JavaScript to use. `NotFound` sends 404, with an empty body. `RedirectToAction` sends 302, found, with a header called Location, that tells the browser where to go instead.
 
-You’ll use this after every form, as you’ll see later. And `BadRequest` sends 400 for a request that makes no sense. Let’s see the real answers.
+You’ll use this after every form, as you’ll see later. And `BadRequest` sends 400, for a request that makes no sense. Let’s see the real answers.
 
 ### JSON, text and 404
 
@@ -153,7 +153,7 @@ HTTP/1.1 404 Not Found
 Content-Length: 0
 ```
 
-`/Hello/Menu`: 200 content type `application/json`, and the two items. Notice that the names became small letters at the start: name and price, not Name and Price. ASP.NET Core does this on purpose, because small first letters are the usual style in JavaScript. `/Hello/Item/2`: the id, two, came from the address. The answer: cake two, carrot cake. Slash `Item/9`: 404 with an empty body. Our own code returned `NotFound`, because there are only three cakes.
+`/Hello/Menu`: 200, content type `application/json`, and the two items. Notice that the names became small letters at the start: `name` and `price`, not `Name` and `Price`. ASP.NET Core does this on purpose, because small first letters are the usual style in JavaScript. `/Hello/Item/2`: the id, two, came from the address. The answer: cake two, carrot cake. `/Hello/Item/9`: 404, with an empty body. Our own code returned `NotFound`, because there are only three cakes.
 
 ```text
 $ curl -i http://localhost:5267/Hello/Item/abc
@@ -161,13 +161,13 @@ HTTP/1.1 404 Not Found
 Content-Length: 0
 ```
 
-And `/item/abc`. Also 404. But be careful about why, because it’s not what you might guess. The route matched: item, with an id of abc. Then ASP.NET Core tried to turn abc into an int, and couldn’t. When that happens, the parameter gets its default value, which for an int is zero. Then our own check saw zero, which is less than one, and returned `NotFound`. So this 404 came from our code. Without that check, the action would have happily looked for cake number zero. Never assume that a parameter was filled in correctly: check it.
+And `/Hello/Item/abc`. Also 404. But be careful about why, because it’s not what you might guess. The route matched: item, with an id of abc. Then ASP.NET Core tried to turn abc into an int, and couldn’t. When that happens, the parameter gets its default value, which for an int is zero. Then our own check saw zero, which is less than one, and returned `NotFound`. So this 404 came from our code. Without that check, the action would have happily looked for cake number zero. Never assume that a parameter was filled in correctly: check it.
 
 ### A 404 from NotFound(), in a browser
 
 {{picture 17-035-0 | Screenshot: localhost:5267/Hello/Item/9 in Chromium. The page is completely blank, because the 404 has an empty body.}}
 
-And here’s the same 404 `/Hello/Item/9`, opened in Chromium. A completely blank page. That’s because `NotFound` sends no body: no HTML at all. The browser has nothing to draw. It’s correct, but not very friendly. A visitor would think the site is broken. In Chapter 18, you’ll add a proper not found page, with a helpful message. For now, just remember: an empty white page often means a 404 and you can check by looking at the status code, with curl, or in the browser’s developer tools, on the Network tab.
+And here’s the same 404, `/Hello/Item/9`, opened in Chromium. A completely blank page. That’s because `NotFound` sends no body: no HTML at all. The browser has nothing to draw. It’s correct, but not very friendly. A visitor would think the site is broken. In Chapter 18, you’ll add a proper not found page, with a helpful message. For now, just remember: an empty white page often means a 404, and you can check by looking at the status code, with curl, or in the browser’s developer tools, on the Network tab.
 
 ### A redirect, and an unknown controller
 
@@ -181,6 +181,6 @@ HTTP/1.1 404 Not Found
 Content-Length: 0
 ```
 
-`/Hello/Old`: 302 found, and a Location header: `/Hello`. Curl doesn’t follow redirects unless you ask it to, so it just shows us the redirect itself. A browser does follow it. When I opened `/Hello/Old` in Chromium, it immediately asked for `/Hello`, and the address bar ended up showing /Hello. `RedirectToAction` used the name of the action, Index, and the routing system worked out the address, `/Hello`. Index is the default, so it isn’t written. And `/Goodbye`: 404. There’s no goodbye controller, so no route matches.
+`/Hello/Old`: 302 found, and a Location header: `/Hello`. Curl doesn’t follow redirects unless you ask it to, so it just shows us the redirect itself. A browser does follow it. When I opened `/Hello/Old` in Chromium, it immediately asked for `/Hello`, and the address bar ended up showing `/Hello`. `RedirectToAction` used the name of the action, Index, and the routing system worked out the address, `/Hello`. Index is the default, so it isn’t written. And `/Goodbye`: 404. There’s no goodbye controller, so no route matches.
 
 {{ask ch17-route}}

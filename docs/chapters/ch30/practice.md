@@ -12,8 +12,8 @@ Your work is saved in this browser. The book’s own answers are at the end of t
 These are the pieces of the checklist feature, one for each layer: the logic, the repository, the API, and the missing test. The database, the server and xUnit are tiny copies. The pages, the migration, Git and the upgrade still need your own computer.
 
 All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114 and EF Core 10.0.14.
-Start from the finished code in `code/TaskFlow` (or your own build of the checklist feature).
-Run the tests with `dotnet test` in `code/` before you start: everything should pass.
+Start from the finished code in `code/30/TaskFlow` (or your own build of the checklist feature).
+Run the tests with `dotnet test` in `code/30/` before you start: everything should pass.
 
 ## Guided exercise 1 — "1 of 1 step done" (test first)
 1. In `TaskFlow.Tests/Unit/StepProgressTests.cs`, add `StepProgress_OneStepDone_IsSingular`: one ticked step → `"1 of 1 step done"`.
@@ -44,7 +44,7 @@ Run the tests with `dotnet test` in `code/` before you start: everything should 
 - **A. Move a step up.** An ↑ button on every step but the first; `POST /tasks/{taskId}/steps/{stepId}/up` swaps its `Position` with the step just above it (the highest position lower than its own). Moving the first step up does nothing and is not an error. Test both.
 - **B. "All steps are done".** When every step is ticked and the task isn't done, show "All steps are done. Mark the whole task as done?" with a button that posts to the existing `Tasks/Done` action. Test that the message appears only then.
 
-Solutions: `code/Solutions/Practice` (a full copy of TaskFlow with all five exercises; 47 tests pass). See also the answers at the end of this page.
+Solutions: `code/30/Solutions/Practice` (a full copy of TaskFlow with all five exercises; 47 tests pass). See also the answers at the end of this page.
 
 ## Challenges (no solutions)
 1. Edit a step's text: a form, an action, validation, and `PUT /api/tasks/{taskId}/steps/{stepId}`.
@@ -89,7 +89,7 @@ Build the smallest version through every layer, test it, deploy it, and add one 
 
 ## Answers
 
-All solutions live in `code/Solutions/Practice`, a full copy of TaskFlow. `dotnet test` there: 47 passed, 0 failed (run on 8 November 2026).
+All solutions live in `code/30/Solutions/Practice`, a full copy of TaskFlow. `dotnet test` there: 47 passed, 0 failed (run on 8 November 2026).
 
 <details class="answer" markdown="1"><summary>Guided 1 — singular "step"</summary>
 
@@ -211,7 +211,7 @@ Test: `IB_AllStepsDone_SuggestsMarkingTheTaskDone`.
 
 <details class="answer" markdown="1"><summary>Case study fix also in the solution</summary>
 
-The rate-limit fix (partition the API limit by `ClaimTypes.NameIdentifier`, not `Identity.Name`) is in both `code/TaskFlow` and the solution. Without it, these practice tests got 429, because every test user is named "Pat".
+The rate-limit fix (partition the API limit by `ClaimTypes.NameIdentifier`, not `Identity.Name`) is in both `code/30/TaskFlow` and the solution. Without it, these practice tests got 429, because every test user is named "Pat".
 
 </details>
 

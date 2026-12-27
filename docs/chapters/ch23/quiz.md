@@ -20,7 +20,7 @@ chapter: 23
 - Include and Select avoid N+1.
 - TaskFlow: async repository, SQLite, tasks survive restarts.
 
-Let’s sum up. An ORM maps classes to tables, and writes the SQL for you, always with parameters. EF Core needs a context, DbSets, and a provider, and add `DbContext` registers the context as scoped. Migrations change the database’s design step by step: create one, read it, apply it. LINQ becomes SQL, and you can always read it. Change tracking records what you add and change, and Save Changes sends it all, in one transaction. Include and Select avoid the `N+1` problem. And TaskFlow now has an asynchronous repository, backed by SQLite, and its tasks survive restarts.
+Let’s sum up. An ORM maps classes to tables, and writes the SQL for you, always with parameters. EF Core needs a context, `DbSet`s, and a provider, and `AddDbContext` registers the context as scoped. Migrations change the database’s design step by step: create one, read it, apply it. LINQ becomes SQL, and you can always read it. Change tracking records what you add and change, and `SaveChangesAsync` sends it all, in one transaction. `Include` and `Select` avoid the `N+1` problem. And TaskFlow now has an asynchronous repository, backed by SQLite, and its tasks survive restarts.
 
 ### Before Chapter 24: check your TaskFlow
 
@@ -32,4 +32,4 @@ Let’s sum up. An ORM maps classes to tables, and writes the SQL for you, alway
 | /health answers Healthy | open it in the browser |
 | ITaskRepository is async everywhere | `dotnet build`: 0 warnings about await |
 
-Before you start the next chapter, check your own TaskFlow against this list. The next chapter builds directly on it. Tasks survive a restart. Both migrations are applied: migrations list shows none pending. The SQL appears in the console, in Development. The health endpoint answers healthy. And the build has no warnings about missing awaits. If all five are true, you’re ready.
+Before you start the next chapter, check your own TaskFlow against this list. The next chapter builds directly on it. Tasks survive a restart. Both migrations are applied: `migrations list` shows none pending. The SQL appears in the console, in Development. The health endpoint answers healthy. And the build has no warnings about a missing `await`. If all five are true, you’re ready.

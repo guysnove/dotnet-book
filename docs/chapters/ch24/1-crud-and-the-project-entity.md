@@ -16,9 +16,9 @@ lesson: 1
 | Update | GET a filled form, POST it | UPDATE | change + SaveChangesAsync |
 | Delete | GET “are you sure?”, POST | DELETE | Remove + SaveChangesAsync |
 
-Let’s connect the four operations with everything you’ve learned so far. Each one appears in three languages: the pages and HTTP requests, the SQL, and the EF Core code. Create: a GET shows an empty form, and a POST sends it. In SQL, an insert. In EF Core, Add, then Save Changes. Read: a GET for a list, or for one item. A select. `ToListAsync`, or `FindAsync`. Update: a GET shows a form, already filled in, and a POST sends the changes. An update. Change a tracked object, then save.
+Let’s connect the four operations with everything you’ve learned so far. Each one appears in three languages: the pages and HTTP requests, the SQL, and the EF Core code. Create: a GET shows an empty form, and a POST sends it. In SQL, an `INSERT`. In EF Core, `Add`, then `SaveChangesAsync`. Read: a GET for a list, or for one item. A `SELECT`. `ToListAsync`, or `FindAsync`. Update: a GET shows a form, already filled in, and a POST sends the changes. An `UPDATE`. Change a tracked object, then save.
 
-And delete: a GET shows an are you sure page, and a POST really deletes. A delete statement. Remove, then save. Notice that every change uses POST, never GET. You’ll see why that matters in a moment, with a real test.
+And delete: a GET shows an “are you sure?” page, and a POST really deletes. A `DELETE` statement. `Remove`, then save. Notice that every change uses POST, never GET. You’ll see why that matters in a moment, with a real test.
 
 ### The status codes a CRUD app answers with
 
@@ -54,7 +54,7 @@ Once you see CRUD, you see it everywhere. A few examples, to make the idea concr
 | Edit | /projects/2/edit | GET form, POST |
 | Delete | /projects/2/delete | GET “are you sure?”, POST |
 
-A complete CRUD section usually has five pages. Here they are for projects, with the addresses we’ll use, which follow the same pattern as TaskFlow’s tasks. The list, at `/projects`. The details of one project, with its id in the address. The create form, at `/projects/new`. The edit form, at the project’s address, `/edit`. And the delete confirmation, `/delete`. Five pages, eight actions in the controller, because three of the pages have both a GET and a POST. Once you’ve built one CRUD section, the next one follows the same shape.
+A complete CRUD section usually has five pages. Here they are for projects, with the addresses we’ll use, which follow the same pattern as TaskFlow’s tasks. The list, at `/projects`. The details of one project, with its id in the address. The create form, at `/projects/new`. The edit form, at `/projects/{id}/edit`. And the delete confirmation, at `/projects/{id}/delete`. Five pages, eight actions in the controller, because three of the pages have both a GET and a POST. Once you’ve built one CRUD section, the next one follows the same shape.
 
 {{ask ch24-crud}}
 
@@ -62,9 +62,9 @@ A complete CRUD section usually has five pages. Here they are for projects, with
 
 {{picture 24-007-0 | A diagram. GET /projects/new answers 200 with the empty form. POST /projects/new sends the form’s values. Invalid, or the name is taken: 200, the form again with messages. If it’s fine: INSERT with SaveChangesAsync, then 302 to /projects/2 plus a TempData message, and GET /projects/2 shows “Added the project…”.}}
 
-Here’s creating, as a conversation between browser and server, which is the same shape for every create and edit in this chapter. The browser asks for the empty form, with a GET. The visitor fills it in, and the browser POSTs the values. If anything is wrong, a missing name, or a name that’s taken, the server answers with the same form, the values, and the messages. Nothing is saved. If everything is fine, the insert is sent.
+Here’s creating, as a conversation between browser and server, which is the same shape for every create and edit in this chapter. The browser asks for the empty form, with a GET. The visitor fills it in, and the browser POSTs the values. If anything is wrong, a missing name, or a name that’s taken, the server answers with the same form, the values, and the messages. Nothing is saved. If everything is fine, the `INSERT` is sent.
 
-And the server answers with a redirect, a 302, to the new project’s page, after putting a message in Temp Data. The browser follows it with a GET, and shows the page, with the message. Post, redirect, get: from Chapter 17. Refresh now, and it repeats only the harmless GET.
+And the server answers with a redirect, a 302, to the new project’s page, after putting a message in `TempData`. The browser follows it with a GET, and shows the page, with the message. Post, redirect, get: from Chapter 17. Refresh now, and it repeats only the harmless GET.
 
 ### TaskFlow’s plan for this chapter
 
@@ -83,29 +83,29 @@ Here’s the plan for the chapter. First, a new entity, Project: a class, a tabl
 
 {{code 24/TaskFlow/Models/Project.cs 1-12}}
 
-Let’s start. A new entity class, Project, in the Models folder. An Id, which becomes the primary key. A Name. An optional Description: the question mark means it can be null. And a navigation property: a list of task items, called Tasks. It’s not a column. It’s the way to go from a project to its tasks in C#, like the order’s Lines in the last chapter’s café lab.
+Let’s start. A new entity class, `Project`, in the `Models` folder. An `Id`, which becomes the primary key. A `Name`. An optional `Description`: the question mark means it can be null. And a navigation property: a list of `TaskItem` objects, called `Tasks`. It’s not a column. It’s the way to go from a project to its tasks in C#, like the order’s Lines in the last chapter’s café lab.
 
 ### One project, many tasks
 
 {{picture 24-010-0 | A diagram. The table Projects has Id, Name (unique) and Description. The foreign key Tasks.ProjectId points to Projects.Id, and NULL means no project. One project has many tasks.}}
 
-Before the code, the picture. This is the same relationship you designed in SQL in Chapter 22, with the Projects and Tasks tables. One project. Each task can point to one project, through a Project Id column: a foreign key. NULL means the task has no project. And many tasks can point to the same project. One to many. In C#, the foreign key is an int property, and the navigation properties let you go either way: from a task to its project, and from a project to its list of tasks.
+Before the code, the picture. This is the same relationship you designed in SQL in Chapter 22, with the Projects and Tasks tables. One project. Each task can point to one project, through a `ProjectId` column: a foreign key. NULL means the task has no project. And many tasks can point to the same project. One to many. In C#, the foreign key is an `int?` property, and the navigation properties let you go either way: from a task to its project, and from a project to its list of tasks.
 
 ### TaskItem: the other side of the relationship
 
 {{code 24/TaskFlow/Models/TaskInput.cs 22-25}}
 
-And task item gets the other side. `ProjectId`: a nullable int. This will be the foreign key column. Nullable, because a task doesn’t have to belong to a project, and because the tasks that already exist don’t belong to one yet. And Project: a navigation property, from a task to its project. Again, not a column. There’s also a property called Version, for the case study later. I’ll show you everything in its final form, but we’ll add the pieces to the database one migration at a time, so each step stays small and easy to check.
+And `TaskItem` gets the other side. `ProjectId`: a nullable `int`. This will be the foreign key column. Nullable, because a task doesn’t have to belong to a project, and because the tasks that already exist don’t belong to one yet. And `Project`: a navigation property, from a task to its project. Again, not a column. There’s also a property called `Version`, for the case study later. I’ll show you everything in its final form, but we’ll add the pieces to the database one migration at a time, so each step stays small and easy to check.
 
 ### TaskInput: two new fields
 
 {{code 24/TaskFlow/Models/TaskInput.cs 21-36}}
 
-And the form’s input class, `TaskInput`, gets two new properties. `ProjectId`, a nullable int, displayed as Project, optional: what the drop-down sends.
+And the form’s input class, `TaskInput`, gets two new properties. `ProjectId`, a nullable `int`, with a label that says it’s optional: what the drop-down sends.
 
 {{code 24/TaskFlow/Models/TaskInput.cs 25-40}}
 
-And Version: the version the edit form was shown with, which the case study needs. `TaskInput.From` copies both from an existing task, so the edit form starts with the right project selected, and the right version in its hidden field.
+And `Version`: the version the edit form was shown with, which the case study needs. `TaskInput.From` copies both from an existing task, so the edit form starts with the right project selected, and the right version in its hidden field.
 
 ### Quick check
 
@@ -115,11 +115,11 @@ And Version: the version the edit form was shown with, which the case study need
 
 {{code 24/TaskFlow/Data/TaskFlowDbContext.cs 14-28}}
 
-The context. One new DbSet: Projects.
+The context. One new `DbSet`: `Projects`.
 
 {{code 24/TaskFlow/Data/TaskFlowDbContext.cs 29-44}}
 
-Then, in On Model Creating, the relationship, described in words that read almost like English. Has one project, with many tasks, has foreign key `ProjectId`. And `OnDelete`, Restrict. That answers an important question: what should happen to a project’s tasks, if someone tries to delete the project? Restrict means: refuse. The database won’t delete a project that still has tasks. We’ll compare this with the other choices later. Then the project’s own rules. The name is required, at most 60 characters. Ignore the `UseCollation` line for now: it’s the fix for a problem you’ll meet very soon. And an index on Name, with `IsUnique`: no two projects can have the same name. The database itself will enforce that.
+Then, in `OnModelCreating`, the relationship, described in words that read almost like English: `HasOne`, `WithMany`, `HasForeignKey`. A task has one project, with many tasks, and the foreign key is `ProjectId`. Then `OnDelete`, with `Restrict`. That answers an important question: what should happen to a project’s tasks, if someone tries to delete the project? `Restrict` means: refuse. The database won’t delete a project that still has tasks. We’ll compare this with the other choices later. Then the project’s own rules. The name is required, at most 60 characters. Ignore the `UseCollation` line for now: it’s the fix for a problem you’ll meet very soon. And an index on `Name`, with `IsUnique`: no two projects can have the same name. The database itself will enforce that.
 
 ### A real first attempt: dotnet ef in a freshly copied project
 
@@ -131,13 +131,13 @@ $ dotnet ef migrations add AddProjects
 Unable to retrieve project metadata. Ensure it's an SDK-style project.
 ```
 
-Time for a migration. I’d just copied TaskFlow from the last chapter’s folder, without its bin and obj folders, which hold build output and are never shared. I ran dotnet ef migrations add, and got this. Assets file, `project.assets.json`, not found. Run a NuGet package restore. The project’s packages had never been restored in this new folder. The obj folder is where the restore records them, and dotnet ef reads it. The fix is simple: run dotnet build, which restores first, and then the migration command works. You’ll meet this whenever you copy, or download, a project: build it once before using dotnet ef.
+Time for a migration. I’d just copied TaskFlow from the last chapter’s folder, without its `bin` and `obj` folders, which hold build output and are never shared. I ran `dotnet ef migrations add`, and got this error: the assets file, `project.assets.json`, wasn’t found. The project’s packages had never been restored in this new folder. The `obj` folder is where the restore records them, and `dotnet ef` reads it. The fix is simple: run `dotnet build`, which restores first, and then the migration command works. You’ll meet this whenever you copy, or download, a project: build it once before using `dotnet ef`.
 
 ### The generated migration: AddProjects
 
 {{code 24/TaskFlow/Migrations/20261108052810_AddProjects.cs 11-26}}
 
-After a build, the migration was created. Let’s read it, as always, before applying it. First: add column `ProjectId` to Tasks, an integer, nullable. Then create table Projects: Id, Name, Description.
+After a build, the migration was created. Let’s read it, as always, before applying it. First, it adds the column `ProjectId` to `Tasks`, a nullable integer. Then it creates the `Projects` table: `Id`, `Name`, `Description`.
 
 {{code 24/TaskFlow/Migrations/20261108052810_AddProjects.cs 36-51}}
 
@@ -145,7 +145,7 @@ Then two indexes: one on `Tasks.ProjectId`, which EF Core adds for every foreign
 
 ### Guided exercise 1: add Project to your TaskFlow
 
-And finally, add foreign key, from `Tasks.ProjectId` to `Projects.Id`, with on delete restrict. Readable, and exactly what we described. But the SQL behind that last step is a surprise.
+And finally, it adds the foreign key, from `Tasks.ProjectId` to `Projects.Id`, with `Restrict` for deletes. Readable, and exactly what we described. But the SQL behind that last step is a surprise.
 
 | Step | Do this | You should see |
 | --- | --- | --- |
@@ -160,7 +160,7 @@ Guided exercise one. Add projects to your own TaskFlow, step by step.
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-Add the Project class, with its four properties. Add `ProjectId` and Project to task item. Both nullable. In the context: the DbSet, the relationship, `onDelete` restrict, and the unique index on the name. For now, you can leave out the collation; you’ll add it in the next exercise, as I did. Create the migration. If you copied the project, remember to build first. Print the SQL with migrations script, and find the table rebuild. Back up the database, then apply the migration, and check the schema with sqlite3. You should see the foreign key constraint in the Tasks table.
+Add the `Project` class, with its four properties. Add `ProjectId` and `Project` to `TaskItem`. Both nullable. In the context: the `DbSet`, the relationship, with `Restrict`, and the unique index on the name. For now, you can leave out the collation; you’ll add it in the next exercise, as I did. Create the migration. If you copied the project, remember to build first. Print the SQL with `migrations script`, and find the table rebuild. Back up the database, then apply the migration, and check the schema with sqlite3. You should see the foreign key constraint in the `Tasks` table.
 
 </details>
 
@@ -184,7 +184,7 @@ $ sqlite3 taskflow.db   # the five tasks from the end of Chapter 23
 +----+-----------------+----------+------------+------+
 ```
 
-To make this realistic, I started with a database exactly like the one at the end of the last chapter: the two older migrations applied, and the same five tasks, with write report done, and book dentist added on the day.
+To make this realistic, I started with a database exactly like the one at the end of the last chapter: the two older migrations applied, and the same five tasks, with “Write report” done, and “Book dentist” added on the day.
 
 ```text
 $ dotnet ef migrations list
@@ -195,7 +195,7 @@ $ dotnet ef migrations list
 20261108052901_AddTaskVersion (Pending)
 ```
 
-Migrations list: the first two are applied, and three new ones are pending. `AddProjects`, which you’ve just read. And two more you’ll meet in this chapter: Project Names Ignore Case, and Add Task Version. Let’s look at the SQL for the first one before applying it.
+`migrations list` shows that the first two are applied, and three new ones are pending. `AddProjects`, which you’ve just read. And two more you’ll meet in this chapter: `ProjectNamesIgnoreCase`, and `AddTaskVersion`. Let’s look at the SQL for the first one before applying it.
 
 ### Why test migrations on old data?
 
@@ -222,7 +222,7 @@ CREATE INDEX "IX_Tasks_ProjectId" ON "Tasks" ("ProjectId");
 CREATE UNIQUE INDEX "IX_Projects_Name" ON "Projects" ("Name");
 ```
 
-The first part is what you’d expect: alter table Tasks, add `ProjectId`. Create table Projects. The two indexes.
+The first part is what you’d expect: an `ALTER TABLE` that adds `ProjectId`, a `CREATE TABLE` for `Projects`, and the two indexes.
 
 ```text
 # (part 2)
@@ -246,7 +246,7 @@ FROM "Tasks";
 COMMIT;
 ```
 
-But then: `CreateTable` EF temp Tasks. A brand-new copy of the Tasks table, with every column, the check constraint, and, at the end, the new foreign key constraint. Then insert into the copy, select everything from the old Tasks table.
+But then it creates a table called `ef_temp_Tasks`: a brand-new copy of the `Tasks` table, with every column, the `CHECK` constraint, and, at the end, the new foreign key constraint. Then it copies everything from the old `Tasks` table into it.
 
 ```text
 # (part 3)
@@ -272,9 +272,9 @@ INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
 VALUES ('20261108052810_AddProjects', '10.0.14');
 ```
 
-Then, foreign keys off, drop the old table, and rename the copy to Tasks. Foreign keys back on, the indexes recreated, and the history row. Why all this? SQLite’s alter table can add a column, but it can’t add a foreign key constraint to a table that already exists. So EF Core does what an expert would do by hand: build a new table with the constraint, copy the rows across, and swap the tables. It’s called a table rebuild.
+Then, foreign keys off, drop the old table, and rename the copy to `Tasks`. Foreign keys back on, the indexes recreated, and the history row. Why all this? SQLite’s `ALTER TABLE` can add a column, but it can’t add a foreign key constraint to a table that already exists. So EF Core does what an expert would do by hand: build a new table with the constraint, copy the rows across, and swap the tables. It’s called a table rebuild.
 
-Notice one detail: it happens in several separate transactions, with begin and commit more than once. Remember that. It will matter in a few minutes.
+Notice one detail: it happens in several separate transactions, with `BEGIN` and `COMMIT` more than once. Remember that. It will matter in a few minutes.
 
 ### Applied, and checked
 
@@ -288,7 +288,7 @@ DELETE FROM "__EFMigrationsLock";
 Done.
 ```
 
-I applied it with database update, `AddProjects`. The last few commands: the indexes, the history row, and done.
+I applied it with `dotnet ef database update AddProjects`. The last few commands create the indexes, and add the history row.
 
 ```text
 $ sqlite3 taskflow.db ".schema Projects" ".schema Tasks"
@@ -314,7 +314,7 @@ CREATE INDEX "IX_Tasks_Due" ON "Tasks" ("Due");
 CREATE INDEX "IX_Tasks_ProjectId" ON "Tasks" ("ProjectId");
 ```
 
-And sqlite3 confirms it. The Projects table, with its unique index on Name. And the Tasks table, rebuilt: the same columns, plus `ProjectId`, and the foreign key constraint, references Projects, `onDelete` restrict. The five tasks were copied across with their ids, so nothing was lost.
+And sqlite3 confirms it. The `Projects` table, with its unique index on `Name`. And the `Tasks` table, rebuilt: the same columns, plus `ProjectId`, and the foreign key constraint, with `ON DELETE RESTRICT`. The five tasks were copied across with their ids, so nothing was lost.
 
 ### Quick check
 

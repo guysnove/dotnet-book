@@ -13,13 +13,13 @@ Now the case study. The pages worked when I clicked through them, and the API an
 
 {{code 30/TaskFlow.Tests/Integration/StepsTests.cs 20-34}}
 
-First, a helper, because every test needs the same start: a new user, signed in, with one task. `UserWithTaskAsync` registers through the real form, reads the anti-forgery token from the quick list page, and creates a task through the API. Each user gets a unique email, with a `NewGuid` inside, so tests never collide, even when they share one app and one database. And it returns three things at once, in a tuple: the browser, its token, and the new task’s id. A tuple, written in round brackets, is a quick way to return several values without writing a class.
+First, a helper, because every test needs the same start: a new user, signed in, with one task. `UserWithTaskAsync` registers through the real form, reads the anti-forgery token from the quick list page, and creates a task through the API. Each user gets a unique email, with a new GUID inside, so tests never collide, even when they share one app and one database. And it returns three things at once, in a tuple: the browser, its token, and the new task’s id. A tuple, written in round brackets, is a quick way to return several values without writing a class.
 
 ### Criterion 6, as a test
 
 {{code 30/TaskFlow.Tests/Integration/StepsTests.cs 102-117}}
 
-Here’s criterion six as code: nobody else can see, tick or remove my steps. Ana gets a task with one step. Ben gets his own task. Through the API, Ben reading Ana’s steps, and ticking her step, must both get 404. Through the pages, Ben uses a valid token, from his own task’s page, with Ana’s ids in the address: 404. And a sneakier attempt: his own task’s id, with Ana’s step id. Also 404 because the step must belong to the task in the address.
+Here’s criterion six as code: nobody else can see, tick or remove my steps. Ana gets a task with one step. Ben gets his own task. Through the API, Ben reading Ana’s steps, and ticking her step, must both get 404. Through the pages, Ben uses a valid token, from his own task’s page, with Ana’s ids in the address: 404. And a sneakier attempt: his own task’s id, with Ana’s step id. Also 404, because the step must belong to the task in the address.
 
 {{code 30/TaskFlow.Tests/Integration/StepsTests.cs 107-122}}
 
@@ -29,7 +29,7 @@ And finally, the most important check: Ana’s step is still not done. A 404 tha
 
 {{code 30/TaskFlow.Tests/Integration/StepsTests.cs 74-84}}
 
-And one more, for criterion one: an empty step, posted through the form, must show the task’s page again, 200, not a redirect, with the message: please write what the step is. Its last line checks that the page’s own Edit link still works. That line wasn’t in my first version. You’ll see in a moment why I added it.
+And one more, for criterion one: an empty step, posted through the form, must show the task’s page again, 200, not a redirect, with the message “Please write what the step is.” Its last line checks that the page’s own Edit link still works. That line wasn’t in my first version. You’ll see in a moment why I added it.
 
 ### The first run
 
@@ -45,7 +45,7 @@ Failed!  - Failed:     3, Passed:    37, Skipped:     0, Total:    40, Duration:
   TaskFlow.Tests.dll (net10.0)
 ```
 
-Here’s the first run of the full suite, with the new tests. Three failed, 37 passed. All 30 old tests still pass: good, the feature broke nothing that was already there. The failures look different from each other. Add step, empty text: expected 200, got something else. And two tests that never reached their checks: response status code does not indicate success, 302 found. The rule for investigating: one problem at a time, starting with the strangest. And a 302 in a test that only reads a page is strange.
+Here’s the first run of the full suite, with the new tests. Three failed, 37 passed. All 30 old tests still pass: good, the feature broke nothing that was already there. The failures look different from each other. The test about the empty step expected 200, and got something else. And two tests never reached their checks, because a request was answered with 302 (Found). The rule for investigating: one problem at a time, starting with the strangest. And a 302 in a test that only reads a page is strange.
 
 ### One problem at a time
 
@@ -64,7 +64,7 @@ Before investigating, a rule that saves hours. Three failures don’t mean three
 
 Problem one: why a 302? First clue: the stack trace shows the 302 came from `TokenFromAsync`, reading the quick list page. A 302 there is a redirect to the sign-in page. So the user wasn’t signed in, even though the helper had just registered them. Second clue: most of the other tests in the same class registered their users without any trouble. So registering works, just not every time. What changes from one registration to the next?
 
-And that’s the cause: Chapter 27’s rate limit. Registering is limited to five per minute, per IP address. Every test user comes from the same address, and the new test class registers eight users in a few seconds. The sixth registration was refused with 429 too many requests, so that user never signed in. So the app was right! The limit works exactly as designed. The tests behaved like an attacker: many registrations, from one address, in seconds. Chapter 28’s 30 tests only registered a handful of users per class, so they never hit it.
+And that’s the cause: Chapter 27’s rate limit. Registering is limited to five per minute, per IP address. Every test user comes from the same address, and the new test class registers eight users in a few seconds. The sixth registration was refused with 429, too many requests, so that user never signed in. So the app was right! The limit works exactly as designed. The tests behaved like an attacker: many registrations, from one address, in seconds. Chapter 28’s 30 tests only registered a handful of users per class, so they never hit it.
 
 ### Checking the theory
 
@@ -80,7 +80,7 @@ registration 7: 429
 registration 8: 429
 ```
 
-A theory is only a theory until you check it. So I wrote a small, temporary test, against Chapter 29’s TaskFlow: register eight users through the real form, one after another, and record each answer. Registrations one to five: 302 the redirect after success. Six, seven and eight: 429. Theory confirmed, with evidence. Then I deleted the probe: its job was done.
+A theory is only a theory until you check it. So I wrote a small, temporary test, against Chapter 29’s TaskFlow: register eight users through the real form, one after another, and record each answer. Registrations one to five: 302, the redirect after success. Six, seven and eight: 429. Theory confirmed, with evidence. Then I deleted the probe: its job was done.
 
 ### Quick check
 
@@ -90,13 +90,13 @@ A theory is only a theory until you check it. So I wrote a small, temporary test
 
 {{code 30/TaskFlow/Program.cs 66-74}}
 
-How to fix it? Not by removing the limit, and not by switching rate limiting off in tests, which would mean the tests no longer test the real app. Instead, the number becomes a setting. `Configuration.GetValue`, with the key `RateLimits:SignInPerMinute`, and a default of five. Production, with no setting, keeps exactly the same limit as before. And the policy uses that number.
+How to fix it? Not by removing the limit, and not by switching rate limiting off in tests, which would mean the tests no longer test the real app. Instead, the number becomes a setting. The code calls `GetValue`, with the key `RateLimits:SignInPerMinute`, and a default of five. Production, with no setting, keeps exactly the same limit as before. And the policy uses that number.
 
 ### ...and the tests raise it
 
 {{code 30/TaskFlow.Tests/Integration/TaskFlowFactory.cs 12-19}}
 
-In the test factory, one more `UseSetting`: a thousand per minute, with a comment that explains why. A future reader, maybe you in a year, needs that reason, or they’ll think the limit was switched off by mistake. And Chapter 28’s practice exercise, a test that checks the limit really answers 429 still makes sense: it would set its own, smaller number.
+In the test factory, one more `UseSetting`: a thousand per minute, with a comment that explains why. A future reader, maybe you in a year, needs that reason, or they’ll think the limit was switched off by mistake. And Chapter 28’s practice exercise, a test that checks the limit really answers 429, still makes sense: it would set its own, smaller number.
 
 ### Run 2: one failure left
 
@@ -108,7 +108,7 @@ Failed!  - Failed:     1, Passed:    39, Skipped:     0, Total:    40, Duration:
   TaskFlow.Tests.dll (net10.0)
 ```
 
-Committed, and run again. 39 pass. One failure left: add step, empty text. Expected 200, and the actual value was internal server error: 500. The page crashed. A 500 in a test is often easier to understand than in a browser, if you look at the server’s log. The test output hides it by default; asking for detailed output shows it.
+Committed, and run again. 39 pass. One failure left: the test about the empty step. It expected 200, and got 500, an internal server error. The page crashed. A 500 in a test is often easier to understand than in a browser, if you look at the server’s log. The test output hides it by default; asking for detailed output shows it.
 
 ### Problem 2: the server’s own words
 
@@ -122,9 +122,9 @@ at Microsoft.AspNetCore.Mvc.TagHelpers.PartialTagHelper.ProcessAsync(TagHelperCo
   context, TagHelperOutput output)
 ```
 
-Here’s the exception: the partial `view_Steps` was not found. And the list of places that were searched: `Views/Steps`, and `Views/Shared`. `Views/Steps`? The partial lives in `Views/Tasks`. Here’s what happened. When a view asks for a partial by its short name, ASP.NET Core looks in the folder of the current controller, then in Shared. Normally, the Details view is shown by Tasks Controller, so the current folder is Tasks, and it’s found. But the add action, in Steps Controller, shows the same view when the input is invalid.
+Here’s the exception: the partial view `_Steps` was not found. And the list of places that were searched: `Views/Steps`, and `Views/Shared`. `Views/Steps`? The partial lives in `Views/Tasks`. Here’s what happened. When a view asks for a partial by its short name, ASP.NET Core looks in the folder of the current controller, then in `Shared`. Normally, the `Details` view is shown by `TasksController`, so the current folder is `Tasks`, and it’s found. But the `Add` action, in `StepsController`, shows the same view when the input is invalid.
 
-Now the current controller is Steps, and the search starts in the wrong folder. In the browser, I’d only ever tried valid steps, so I never saw it. The test tried the empty one. That’s the value of writing a test for every criterion, including the unhappy paths.
+Now the current controller is `Steps`, and the search starts in the wrong folder. In the browser, I’d only ever tried valid steps, so I never saw it. The test tried the empty one. That’s the value of writing a test for every criterion, including the unhappy paths.
 
 ### How to read a failing test
 
@@ -133,7 +133,7 @@ Now the current controller is Steps, and the search starts in the wrong folder. 
 - **The stack trace:** where in the test
 - **The server’s log:** why
 
-This is a good moment for a general skill: reading a failing test. There are four parts, and beginners often read only the first. The test’s name: which behaviour broke. Good names, like add step, empty text, shows the message, tell you before you read any code. Expected and actual: the gap between what should happen and what did. 200 expected, 500 actual: the server crashed. The stack trace, read from the top: which line of the test failed. Not where the bug is, just where it was noticed.
+This is a good moment for a general skill: reading a failing test. There are four parts, and beginners often read only the first. The test’s name: which behaviour broke. Good names, like `AddStep_EmptyText_ShowsTheMessage`, tell you before you read any code. Expected and actual: the gap between what should happen and what did. 200 expected, 500 actual: the server crashed. The stack trace, read from the top: which line of the test failed. Not where the bug is, just where it was noticed.
 
 And the server’s log, the most useful part, which the test output hides by default. `--logger "console;verbosity=detailed"` shows it.
 
@@ -141,7 +141,7 @@ And the server’s log, the most useful part, which the test output hides by def
 
 {{code 30/TaskFlow/Views/Tasks/Details.cshtml 49-50}}
 
-The fix: give the partial’s full path, starting with `~/`, the root of the project. A full path is found the same way, whichever controller is running. The same change went `into_Steps`, `for_Add` Step. And a comment explains why, so nobody shortens it back.
+The fix: give the partial’s full path, starting with `~/`, the root of the project. A full path is found the same way, whichever controller is running. The same change went into `_Steps`, for `_AddStep`. And a comment explains why, so nobody shortens it back.
 
 ### Problem 3: a page that looked fine
 
@@ -157,9 +157,9 @@ Delete -> /Steps/Delete/5
 Back to my tasks -> /Steps
 ```
 
-The page now appeared, with the message. But before committing, I looked at the page the test received, and noticed something wrong: its links. So I added that last assertion, the one about the Edit link, and ran the tests again. Failure: sub-string not found. The test proves the problem exists. Here are the three links on that page: Edit pointed to `/Steps/Edit/5`. Delete, to `/Steps/Delete/5`. Back to my tasks, to `/Steps`. All three broken.
+The page now appeared, with the message. But before committing, I looked at the page the test received, and noticed something wrong: its links. So I added that last assertion, the one about the Edit link, and ran the tests again. It failed: the text wasn’t found. The test proves the problem exists. Here are the three links on that page: Edit pointed to `/Steps/Edit/5`. Delete, to `/Steps/Delete/5`. Back to my tasks, to `/Steps`. All three broken.
 
-The same cause as problem two: `asp-action`, without `asp-controller`, means an action of the current controller. When `StepsController` shows the page, that’s Steps. There’s no Edit action there, so the link helper fell back to the conventional route, and produced an address that leads nowhere. I recorded these links with a small temporary test that saved the page, and then deleted it. The permanent proof is the assertion in the real test.
+The same cause as problem two: `asp-action`, without `asp-controller`, means an action of the current controller. When `StepsController` shows the page, that’s `Steps`. There’s no `Edit` action there, so the link helper fell back to the conventional route, and produced an address that leads nowhere. I recorded these links with a small temporary test that saved the page, and then deleted it. The permanent proof is the assertion in the real test.
 
 ### The fix: links that name their controller
 
@@ -185,7 +185,7 @@ And the final run: 40 passed, none failed. 30 old tests, three new unit tests, s
 
 {{code 30/TaskFlow.Tests/Integration/RateLimitTests.cs 17-31}}
 
-There’s a fourth problem, and it was found later. After the feature seemed finished, I wrote and tested the solutions for this chapter’s exercises. Their tests failed with 429 `TooManyRequests`, for users who’d only made a handful of requests. The clue: every user in those tests had the same display name, Pat. And Chapter 27’s API rate limit used `User.Identity.Name` as its partition key: the bucket each request is counted in. In TaskFlow, the name claim holds the display name.
+There’s a fourth problem, and it was found later. After the feature seemed finished, I wrote and tested the solutions for this chapter’s exercises. Their tests failed with 429 `TooManyRequests`, for users who’d only made a handful of requests. The clue: every user in those tests had the same display name, Pat. And Chapter 27’s API rate limit used `User.Identity.Name` as its partition key, which decides the bucket each request is counted in. In TaskFlow, the name claim holds the display name.
 
 So every user called Pat shared one bucket of 20 requests. On a real site, two people called Maria could block each other. This bug had been there since Chapter 27, and no test had noticed.
 
@@ -201,7 +201,7 @@ Expected: OK
 Actual:   TooManyRequests
 ```
 
-Before fixing a bug, write a test that shows it. Two users, both called Sam, with different emails. The first Sam makes 25 requests, and must get at least 1429: his limit works. And the other Sam, a different person, must still get 200.
+Before fixing a bug, write a test that shows it. Two users, both called Sam, with different emails. The first Sam makes 25 requests, and must get at least one 429: his limit works. And the other Sam, a different person, must still get 200.
 
 ```text
 $ dotnet test
@@ -211,7 +211,7 @@ Passed!  - Failed:     0, Passed:    41, Skipped:     0, Total:    41, Duration:
 
 Red: the new test fails. The second Sam got `TooManyRequests`, without making a single request before.
 
-The fix, as a diff: the partition key becomes the user’s id, from the name identifier claim. Every user has a different id, by definition. A comment says why, so nobody changes it back to the name.
+The fix, as a diff: the partition key becomes the user’s id, from the `NameIdentifier` claim. Every user has a different id, by definition. A comment says why, so nobody changes it back to the name.
 
 And green: 41 tests. I added that fix to the branch as a tenth commit, before merging, as you’ll see in the history. The lesson: choose identifiers that are really unique. A display name is for people to read, not for code to tell people apart.
 
@@ -254,12 +254,12 @@ Let’s check our work against the plan: every acceptance criterion, and the tes
 | 400 with no body on a POST | the anti-forgery token: missing, or from another user |
 | 404 for something that exists | the ownership rule, or the route constraints |
 | 429 Too Many Requests | the rate limit, and what it’s partitioned by |
-| A page without data, and no error | a missing Include, or a filter that’s too strict |
+| A page without data, and no error | a missing `Include`, or a filter that’s too strict |
 | A link to /Steps/Edit/5 | asp-action without asp-controller in a shared view |
 
-Every symptom in this chapter pointed somewhere specific. Here they are as a toolkit you can keep. A 302 to the sign-in page, where you expected a page: is the user really signed in? In the case study, they weren’t, because their registration had been refused. A 500: go straight to the server’s log. The exception’s message usually names the problem. A 400 with no body on a post: the anti-forgery token. A 404 for something that exists: the ownership rule, or a route constraint.
+Every symptom in this chapter pointed somewhere specific. Here they are as a toolkit you can keep. A 302 to the sign-in page, where you expected a page: is the user really signed in? In the case study, they weren’t, because their registration had been refused. A 500: go straight to the server’s log. The exception’s message usually names the problem. A 400 with no body on a POST: the anti-forgery token. A 404 for something that exists: the ownership rule, or a route constraint.
 
-A 429: the rate limit, and, as we learned, what it’s partitioned by. A page without data, and no error at all: a missing Include, or a filter that’s too strict. And a link to a strange address: a shared view that doesn’t name its controller.
+A 429: the rate limit, and, as we learned, what it’s partitioned by. A page without data, and no error at all: a missing `Include`, or a filter that’s too strict. And a link to a strange address: a shared view that doesn’t name its controller.
 
 ### What the case study teaches
 
@@ -300,7 +300,7 @@ Expected: NotFound
 Actual:   OK
 ```
 
-Mistake one: in `ToggleAsync`, use `_db.Steps`, instead of `MySteps`. One word different. Everything still compiles, every page still works for Ana. It’s exactly the kind of slip Chapter 25’s case study was about. The tests: one failed, Ben cannot see, tick or remove Ana’s steps. Expected not found, actual: OK. Ben’s toggle request succeeded: he really ticked Ana’s step. Without this test, that hole would have gone to production silently.
+Mistake one: in `ToggleAsync`, use `_db.Steps`, instead of `MySteps`. One word different. Everything still compiles, every page still works for Ana. It’s exactly the kind of slip Chapter 25’s case study was about. The tests: one failed, the one about Ben and Ana’s steps. It expected `NotFound`, and got `OK`. Ben’s toggle request succeeded: he really ticked Ana’s step. Without this test, that hole would have gone to production silently.
 
 ### Mistake 2: forgetting an Include
 
@@ -313,4 +313,4 @@ Failed!  - Failed:     1, Passed:     6, Skipped:     0, Total:     7, Duration:
   TaskFlow.Tests.dll (net10.0)
 ```
 
-Mistake two: remove the Include of the steps from `GetAllAsync`. What would you expect? An error? There’s none. Entity Framework doesn’t load related data unless you ask. Each task’s Steps list is simply empty, so Step Progress returns null, and the list shows no progress at all. No exception, no warning, no log message. The feature just quietly doesn’t work. The test, task list shows step progress, caught it: sub-string not found. Silent failures like this one are the best argument for automated tests. You’d only notice by looking very carefully at the right page, with the right data.
+Mistake two: remove the `Include` of the steps from `GetAllAsync`. What would you expect? An error? There’s none. Entity Framework doesn’t load related data unless you ask. Each task’s `Steps` list is simply empty, so `StepProgress` returns `null`, and the list shows no progress at all. No exception, no warning, no log message. The feature just quietly doesn’t work. The test `TaskList_ShowsStepProgress` caught it. Silent failures like this one are the best argument for automated tests. You’d only notice by looking very carefully at the right page, with the right data.

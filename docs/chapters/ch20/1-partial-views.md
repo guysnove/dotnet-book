@@ -23,7 +23,7 @@ $ diff  <(the form in Create.cshtml)  <(the form in Edit.cshtml)
 >     <a asp-route="TaskDetails" asp-route-id="@id" class="btn btn-link">Cancel</a>
 ```
 
-Let’s measure the problem, instead of guessing. I used a tool called diff, which compares two pieces of text, and shows only the lines that differ. I compared the form in `Create.cshtml` with the form in `Edit.cshtml`, from the end of Chapter 19. Here’s its real output. Only three places differ. Line 1: the form’s opening tag, Create or Edit. And lines 26 and 27: the button’s text, and where cancel goes. Everything in between, 24 lines with every field, its label, and its message, is identical in both files. 24 identical lines might not sound like much.
+Let’s measure the problem, instead of guessing. I used a tool called `diff`, which compares two pieces of text, and shows only the lines that differ. I compared the form in `Create.cshtml` with the form in `Edit.cshtml`, from the end of Chapter 19. Here’s its real output. Only three places differ. Line 1: the form’s opening tag, Create or Edit. And lines 26 and 27: the button’s text, and where cancel goes. Everything in between, 24 lines with every field, its label, and its message, is identical in both files. 24 identical lines might not sound like much.
 
 But imagine adding a new field, like a project, to tasks. You’d have to add it in two places, and if you forgot one, the edit page would quietly lose that field. This is the problem we’ll solve first.
 
@@ -36,7 +36,7 @@ But imagine adding a new field, like a project, to tasks. You’d have to add it
 | Tag helper | a C# class that turns a custom tag into HTML | `<priority value="High" />` |
 | View component | a piece of page with its own C# logic and services | the overdue count in the menu |
 
-ASP.NET Core gives you four main tools for reuse. You already know the first. The layout: the frame around every page, from Chapter 17. A partial view: a piece of Razor markup, in its own file, given a model, and placed inside other views. TaskFlow will get two: the shared form fields, and a status badge. A tag helper: you’ve used many, like `asp-for`. Now you’ll write your own: a C# class that turns a custom tag, like priority `value="High"`, into HTML.
+ASP.NET Core gives you four main tools for reuse. You already know the first. The layout: the frame around every page, from Chapter 17. A partial view: a piece of Razor markup, in its own file, given a model, and placed inside other views. TaskFlow will get two: the shared form fields, and a status badge. A tag helper: you’ve used many, like `asp-for`. Now you’ll write your own: a C# class that turns a custom tag, like `<priority value="High" />`, into HTML.
 
 And a view component: a piece of a page with its own C# logic, which can use services, like the task repository. TaskFlow’s menu will show how many tasks are overdue, on every page. Let’s take them one at a time.
 
@@ -59,13 +59,13 @@ And widgets that find their own data, wherever they’re placed: the number of i
 >
 > Name it with an underscore, give it a model, and place it with `<partial name="…" model="…" />`.
 
-First, partial views. A partial view is an ordinary Razor file, but it isn’t a page on its own. It’s a piece, meant to be placed inside other views. By convention, its name starts with an underscore, like `_Layout`, so you can tell at a glance that it isn’t a page. It can have its own `@model` line. And you place it with the partial tag helper: partial, name equals, the file’s name, and model equals, the data to give it.
+First, partial views. A partial view is an ordinary Razor file, but it isn’t a page on its own. It’s a piece, meant to be placed inside other views. By convention, its name starts with an underscore, like `_Layout`, so you can tell at a glance that it isn’t a page. It can have its own `@model` line. And you place it with the partial tag helper: `<partial name="…" model="…" />`, with the file’s name, and the data to give it.
 
 ### Views/Tasks/_TaskFields.cshtml
 
 {{code 20/TaskFlow/Views/Tasks/_TaskFields.cshtml 1-16}}
 
-Here’s TaskFlow’s first partial view, `_TaskFields`, in the `Views/Tasks` folder. Line 1: `@model`, `TaskInput`, the same model as both forms. Line 2: a Razor comment saying what it’s for, and how to use it. Partial views are used from other files, so a comment like this saves the next person from searching.
+Here’s TaskFlow’s first partial view, `_TaskFields`, in the `Views/Tasks` folder. Line 1: `@model TaskInput`, the same model as both forms. Line 2: a Razor comment saying what it’s for, and how to use it. Partial views are used from other files, so a comment like this saves the next person from searching.
 
 {{code 20/TaskFlow/Views/Tasks/_TaskFields.cshtml 4-27}}
 
@@ -75,7 +75,7 @@ And the rest is exactly the four field blocks that were copied in both forms: ti
 
 {{code 20/TaskFlow/Views/Tasks/Create.cshtml 3-18}}
 
-And here’s `Create.cshtml` now. Look at line 11: one line, partial, `name="_TaskFields"`, `model="Model"`. That’s where the 24 lines used to be. The form tag, the button, and the cancel link stay here, because they’re what makes this page different from the edit page. `Edit.cshtml` got exactly the same change. Now a new field is added in one place, and both forms get it.
+And here’s `Create.cshtml` now. Look at line 11: one line, `<partial name="_TaskFields" model="Model" />`. That’s where the 24 lines used to be. The form tag, the button, and the cancel link stay here, because they’re what makes this page different from the edit page. `Edit.cshtml` got exactly the same change. Now a new field is added in one place, and both forms get it.
 
 ### Edit.cshtml, now
 
@@ -91,7 +91,7 @@ Lines 17 to 19: the Scripts section with the validation scripts, as in Chapter 1
 
 {{picture 20-012-0 | Screenshot: the page “Edit task” at /tasks/2/edit, with the title Call supplier, priority High, the due date, empty notes, and the buttons Save and Cancel. The menu shows “1 overdue task”.}}
 
-And the edit page in Chromium, for call supplier. The title, the priority, high, the due date, and the notes are all filled in from the task, through the partial, exactly as before. The partial doesn’t care whether it’s inside an add form or an edit form: it just draws fields for the model it’s given.
+And the edit page in Chromium, for “Call supplier”. The title, the priority, high, the due date, and the notes are all filled in from the task, through the partial, exactly as before. The partial doesn’t care whether it’s inside an add form or an edit form: it just draws fields for the model it’s given.
 
 ### Did the HTML change?
 
@@ -102,13 +102,13 @@ And the edit page in Chromium, for call supplier. The title, the priority, high,
 +<a href="/Home/Privacy">Privacy</a> - Chapter 20
 ```
 
-A refactoring like this, changing how code is organised without changing what it does, should produce the same result. So I checked. I compared the HTML of `/tasks/new`, as curl received it in Chapter 19 with the HTML now, ignoring indentation. Here are all the lines that differ. Only three. A new link in the menu, one overdue task, which you’ll build later in this chapter. And the footer, which now says Chapter 20. The form itself, every label, input, rule and message, is exactly the same. That’s how you know a refactoring is safe: compare the output before and after.
+A refactoring like this, changing how code is organised without changing what it does, should produce the same result. So I checked. I compared the HTML of `/tasks/new`, as curl received it in Chapter 19, with the HTML now, ignoring indentation. Here are all the lines that differ. Only three. A new link in the menu, one overdue task, which you’ll build later in this chapter. And the footer, which now says Chapter 20. The form itself, every label, input, rule and message, is exactly the same. That’s how you know a refactoring is safe: compare the output before and after.
 
 ### Validation still works through the partial
 
 {{picture 20-014-0 | Screenshot with JavaScript off, after the title “ab”: a red box and a message below the title box both say “A title needs 3 to 80 characters.”}}
 
-And a functional check. With JavaScript off, I sent a title of two letters. The server’s message appeared in the summary, and under the field, with the red border. Validation messages work inside a partial, because the partial receives the same model, and the same model state, as the page.
+And a functional check. With JavaScript off, I sent a title of two letters. The server’s message appeared in the summary, and under the field, with the red border. Validation messages work inside a partial, because the partial receives the same model, and the same `ModelState`, as the page.
 
 ### Where ASP.NET Core looks for a partial
 
@@ -124,9 +124,9 @@ Where does ASP.NET Core look for a partial named `_TaskFields`? The same way it 
 
 {{picture 20-016-0 | Screenshot of the developer exception page. “InvalidOperationException: The partial view '_TaskFeilds' was not found. The following locations were searched: /Views/Lab/_TaskFeilds.cshtml, /Views/Shared/_TaskFeilds.cshtml”.}}
 
-To try out the rest of this chapter’s ideas without touching TaskFlow, I built a small playground project called UI Lab. It’s in your code folder. Its first page has a mistake on purpose: a partial tag that asks for `_TaskFeilds`, with the E and the I swapped. A very ordinary typo. The project built without any error, because the partial’s name is just a piece of text.
+To try out the rest of this chapter’s ideas without touching TaskFlow, I built a small playground project called `UiLab`. It’s in your code folder. Its first page has a mistake on purpose: a partial tag that asks for `_TaskFeilds`, with the E and the I swapped. A very ordinary typo. The project built without any error, because the partial’s name is just a piece of text.
 
-The compiler can’t know whether a file with that name exists. The mistake only shows up when the page is requested, and then the whole page fails, with status 500. Read the message: the partial view `_TaskFeilds` was not found. The following locations were searched: `Views/Lab`, then `Views/Shared`. Exactly the search order from the table you just saw. So when you get this error, compare the paths in the message with your real file names, letter by letter. The difference is usually a typo, or a file in the wrong folder.
+The compiler can’t know whether a file with that name exists. The mistake only shows up when the page is requested, and then the whole page fails, with status 500. Read the message: the partial view `_TaskFeilds` was not found. Then it lists where it searched: `Views/Lab`, then `Views/Shared`. Exactly the search order from the table you just saw. So when you get this error, compare the paths in the message with your real file names, letter by letter. The difference is usually a typo, or a file in the wrong folder.
 
 ## Partials with a prefix {: data-t="788" }
 
@@ -148,13 +148,13 @@ First, the model. Lines 3 to 7: an address, with a street and a town. Both are n
 
 {{code 20/UiLab/Views/Lab/_AddressFields.cshtml 1-9}}
 
-The partial, `_AddressFields`. Line 1: `@model` Address. It knows nothing about deliveries, or about home and work. It just draws a label and an input for the street, and for the town, with `asp-for`, exactly as you learned in Chapter 19.
+The partial, `_AddressFields`. Line 1: `@model Address`. It knows nothing about deliveries, or about home and work. It just draws a label and an input for the street, and for the town, with `asp-for`, exactly as you learned in Chapter 19.
 
 ### Views/Lab/Addresses.cshtml
 
 {{code 20/UiLab/Views/Lab/Addresses.cshtml 1-14}}
 
-And the page. Line 1: `@model` Delivery. Then two field sets, each with a legend, Home and Work. Field set and legend are the proper HTML way to group related fields, and screen readers announce the legend with each field inside. Look at lines 7 and 11. Instead of model equals, they say `for="Home"`, and `for="Work"`. For works like `asp-for`: it names a property of the page’s model. The partial receives that property, the home address or the work address, as its model. And it also receives a prefix: Home, or Work, which `asp-for` adds to every field name inside.
+And the page. Line 1: `@model Delivery`. Then two fieldsets, each with a legend, Home and Work. `fieldset` and `legend` are the proper HTML way to group related fields, and screen readers announce the legend with each field inside. Look at lines 7 and 11. Instead of `model="…"`, they say `for="Home"`, and `for="Work"`. `for` works like `asp-for`: it names a property of the page’s model. The partial receives that property, the home address or the work address, as its model. And it also receives a prefix: Home, or Work, which `asp-for` adds to every field name inside.
 
 ### The field names the browser received
 
@@ -166,9 +166,9 @@ And the page. Line 1: `@model` Delivery. Then two field sets, each with a legend
 <input class="form-control" type="text" id="Work_Town" name="Work.Town" value="">
 ```
 
-Here are the four inputs, as curl received them. The first two: id `Home_Street`, name `Home.Street`, and `Home.Town`. The last two: `Work.Street` and `Work.Town`. The same partial, but the names are different, because of the prefix. Notice the ids too: `Home_Street`, with an underscore, because a dot in an id would be awkward for CSS and JavaScript. And the labels’ for attributes matched those ids, so clicking the label Street under Work puts the cursor in the right box.
+Here are the four inputs, as curl received them. The first two: id `Home_Street`, name `Home.Street`, and `Home.Town`. The last two: `Work.Street` and `Work.Town`. The same partial, but the names are different, because of the prefix. Notice the ids too: `Home_Street`, with an underscore, because a dot in an id would be awkward for CSS and JavaScript. And the labels’ `for` attributes matched those ids, so clicking the label Street under Work puts the cursor in the right box.
 
-If you’d used `model="Model.Home"` instead of `for`, the names would have been plain Street and Town, twice. That’s the difference between model and for.
+If you’d used `model="Model.Home"` instead of `for`, the names would have been plain Street and Town, twice. That’s the difference between `model` and `for`.
 
 ### Does model binding understand the names?
 
@@ -178,7 +178,7 @@ Home: 1 Sea Road, Brighton
 Work: 5 Mill Lane, Hove
 ```
 
-And the test that matters: I filled the form in Chromium, with one sea road, Brighton, for home, and five mill lane, Hove, for work, and submitted it. The post action simply writes back what it received. Here’s the real result. Every value arrived in the right place. Model binding read `Home.Street`, found the delivery’s home property, and set its street, exactly like the nested order example in Chapter 19. So the rule is: when a partial draws form fields for a part of the page’s model, use for, not model, and the names will bind back correctly.
+And the test that matters: I filled the form in Chromium, with 1 Sea Road, Brighton, for home, and 5 Mill Lane, Hove, for work, and submitted it. The post action simply writes back what it received. Here’s the real result. Every value arrived in the right place. Model binding read `Home.Street`, found the delivery’s home property, and set its street, exactly like the nested order example in Chapter 19. So the rule is: when a partial draws form fields for a part of the page’s model, use `for`, not `model`, and the names will bind back correctly.
 
 ### model=“...” or for=“...”?
 
@@ -189,10 +189,10 @@ And the test that matters: I filled the form in Chromium, with one sea road, Bri
 | Binds back to Delivery? | no: the names don’t say “Home” | yes |
 | Use it for | showing data, like a badge | form fields for part of the model |
 
-Here’s the difference in a table, because it confuses many people. Both give the partial the same model: the home address. But only for adds the prefix, so the field names become `Home.Street`, instead of plain Street. Which means only for produces names that bind back to the delivery’s home address. So use model for partials that only show data, like TaskFlow’s status badge. And use for when a partial draws inputs for one part of a bigger model. TaskFlow’s task fields partial used `model="Model"`, which is fine, because it draws fields for the whole model, with no prefix needed.
+Here’s the difference in a table, because it confuses many people. Both give the partial the same model: the home address. But only `for` adds the prefix, so the field names become `Home.Street`, instead of plain Street. Which means only `for` produces names that bind back to the delivery’s home address. So use `model` for partials that only show data, like TaskFlow’s status badge. And use `for` when a partial draws inputs for one part of a bigger model. TaskFlow’s task fields partial used `model="Model"`, which is fine, because it draws fields for the whole model, with no prefix needed.
 
 ### Quick check: predict the name
 
-A quick check, to make sure the idea of prefixes has landed. Suppose you add a property called Postcode to the address class, and a label and input for it in the partial. In the work address, with `for="Work"`, what will the input’s name be?
+A quick check, to make sure the idea of prefixes has landed. Suppose you add a property called `Postcode` to the address class, and a label and input for it in the partial. In the work address, with `for="Work"`, what will the input’s name be?
 
 {{ask ch20-prefix}}

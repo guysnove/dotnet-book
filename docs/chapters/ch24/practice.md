@@ -13,7 +13,7 @@ A web page can’t open a real SQLite file. And it can’t run a real server. So
 
 ## Before you start
 - .NET 10 SDK, `dotnet-ef` (Chapter 23), sqlite3 (Chapter 22). For scaffolding: `dotnet tool install --global dotnet-aspnet-codegenerator`.
-- Code: `ch24/code/TaskFlow` (the finished app), `CaseLostUpdate` (Chapter 23's TaskFlow, port 5421), `CafeAdmin` (scaffolded, port 5196), `Solutions/CafeAdminImproved` (port 5197).
+- Code: `code/24/TaskFlow` (the finished app), `CaseLostUpdate` (Chapter 23's TaskFlow, port 5421), `CafeAdmin` (scaffolded, port 5196), `Solutions/CafeAdminImproved` (port 5197).
 - Every output in the answers is real: .NET SDK 10.0.114, EF Core 10.0.14, sqlite3 3.45.1, run on Sunday 8 November 2026.
 - If you copy a project, run `dotnet build` once before `dotnet ef` (otherwise: "Assets file … project.assets.json not found").
 

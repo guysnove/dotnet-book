@@ -84,7 +84,7 @@ You are ready when you can say yes to all of these:
 - `dotnet --version` prints a version number that starts with 10.
 - You have created and run a second app, without looking at the steps.
 - You have changed that app in VS Code, and seen the new result.
-- That app has at least one Git commit, and `git log --oneline` shows it.
+- That app has at least one `git commit`, and `git log --oneline` shows it.
 
 ## Answers
 

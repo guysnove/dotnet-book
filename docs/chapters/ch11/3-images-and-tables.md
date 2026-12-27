@@ -11,9 +11,9 @@ lesson: 3
 
 {{code 11/Images/index.html 4-19}}
 
-Next, images. Here’s a page called Images. The two pictures are simple drawings I created with code for this book, saved as PNG files in a folder called images. Line 9 is an img element. It’s a void element: no closing tag. Src, for source, is the path to the image file, a relative path like a link. Width and height give its size in pixels. Including them lets the browser reserve the right space before the image has loaded, so the page doesn’t jump around.
+Next, images. Here’s a page called Images. The two pictures are simple drawings I created with code for this book, saved as PNG files in a folder called images. Line 9 is an `img` element. It’s a void element: no closing tag. `src`, for source, is the path to the image file, a relative path like a link. Width and height give its size in pixels. Including them lets the browser reserve the right space before the image has loaded, so the page doesn’t jump around.
 
-And alt is the alternative text: a description of the image in words. It’s read aloud by screen readers, shown if the image can’t load, and used by search engines. It’s not optional. Describe what matters about the picture, as you would to a friend on the phone. Lines 11 to 14 wrap an image in a figure, with a figcaption: a caption that belongs to the image. And line 17 points to `muffin.png`, which doesn’t exist. I’ve done that on purpose, so you can see what happens.
+And `alt` is the alternative text: a description of the image in words. It’s read aloud by screen readers, shown if the image can’t load, and used by search engines. It’s not optional. Describe what matters about the picture, as you would to a friend on the phone. Lines 11 to 14 wrap an image in a figure, with a figcaption: a caption that belongs to the image. And line 17 points to `muffin.png`, which doesn’t exist. I’ve done that on purpose, so you can see what happens.
 
 ### Images, in the browser
 
@@ -38,9 +38,9 @@ But never leave alt out completely. And images for the web are usually PNG, JPEG
 | A chart of sales | chart | Sales rose from 120 to 200 cups a day in 2026 |
 | A decorative swirl | swirl | (empty: `alt=""`) |
 
-Writing good alt text is a skill. Here are some examples. A photo of today’s cake. Image tells nobody anything. Describe what matters: a slice of lemon tart with whipped cream. A logo that’s also a link to the home page. The file name is useless. Describe what the link does: Sunny Café home page. A chart. Describe what it shows, not just that it’s a chart. In the example, sales rose from 120 to 200 cups a day. Those numbers are invented for this example.
+Writing good alt text is a skill. Here are some examples. A photo of today’s cake: the word “image” tells nobody anything. Describe what matters: a slice of lemon tart with whipped cream. A logo that’s also a link to the home page. The file name is useless. Describe what the link does: Sunny Café home page. A chart. Describe what it shows, not just that it’s a chart. In the example, sales rose from 120 to 200 cups a day. Those numbers are invented for this example.
 
-And a purely decorative swirl, that adds nothing: an empty alt, so screen readers skip it. You don’t need to start alt text with image of: screen readers already announce that it’s an image.
+And a purely decorative swirl, that adds nothing: an empty alt, so screen readers skip it. You don’t need to start alt text with “image of”: screen readers already announce that it’s an image.
 
 ### Image file types on the web
 
@@ -60,7 +60,7 @@ And GIF, an old format, mostly used today for small animations. Whatever you cho
 
 {{code 11/Media/index.html 1-16}}
 
-Video and audio work much like images. Here’s a page called Media, with a six-second test video and a three-second tone that I generated for this book. The video element has a src, a size, and the controls attribute, which tells the browser to show play, pause, and volume buttons. Controls is a boolean attribute: it has no value. Being there means yes. The text inside the lesson element is a fallback, only shown by browsers that can’t play video at all.
+Video and audio work much like images. Here’s a page called Media, with a six-second test video and a three-second tone that I generated for this book. The video element has a src, a size, and the controls attribute, which tells the browser to show play, pause, and volume buttons. Controls is a boolean attribute: it has no value. Being there means yes. The text inside the `video` element is a fallback, only shown by browsers that can’t play video at all.
 
 It offers a download link instead. And audio works the same way. The video is a WebM file, a free video format that every modern browser can play.
 
@@ -76,17 +76,17 @@ The real screenshot. The browser drew its own player for each one, with a play b
 
 {{code 11/Tables/index.html 5-20}}
 
-When data has rows and columns, like a menu with items, sizes, and prices, use a table. Tables have the most tags of anything in this chapter, but each one is simple. Here’s a page called Tables. Table wraps everything. The `border="1"` attribute draws simple lines between cells, so you can see the structure. It’s an old-fashioned attribute: in Chapter 13, you’ll draw borders with CSS instead. Caption is the table’s title. Thead is the header part. Tr is a table row.
+When data has rows and columns, like a menu with items, sizes, and prices, use a table. Tables have the most tags of anything in this chapter, but each one is simple. Here’s a page called Tables. `table` wraps everything. The `border="1"` attribute draws simple lines between cells, so you can see the structure. It’s an old-fashioned attribute: in Chapter 13, you’ll draw borders with CSS instead. `caption` is the table’s title. `thead` is the header part. `tr` is a table row.
 
-And th is a header cell: a column heading. `scope="coL"` says it’s the heading for its column, which helps screen readers announce, for example, price, 2.20.
+And `th` is a header cell: a column heading. `scope="col"` says it’s the heading for its column, which helps screen readers announce, for example, “Price, 2.20”.
 
 {{code 11/Tables/index.html 17-33}}
 
-Tbody holds the data rows. Each tr has one td, a table data cell, for each column, in the same order as the headings.
+`tbody` holds the data rows. Each `tr` has one `td`, a table data cell, for each column, in the same order as the headings.
 
 {{code 11/Tables/index.html 27-42}}
 
-And tfoot is the footer. `colspan="2"` makes one cell stretch across two columns. There’s also rowspan, which makes a cell stretch down several rows. You’ll use it in a practice exercise.
+And `tfoot` is the footer. `colspan="2"` makes one cell stretch across two columns. There’s also rowspan, which makes a cell stretch down several rows. You’ll use it in a practice exercise.
 
 ### Tables, in the browser
 
@@ -105,6 +105,6 @@ The real screenshot. It’s small and plain, because tables are only as wide as 
 - ul, ol and dl; a for links; img always with alt.
 - table, tr, th and td, only for data.
 
-We’re about halfway, so let’s check in. If any of these feel shaky, rewatch that part, because the rest of the chapter builds on them. A page is a tree of elements, each made of tags, content, and attributes. Every page has the doctype, html with lang, a head, and a body. Headings go from h1 to h6, in order, chosen for their meaning. Whitespace collapses, so use p for paragraphs, and br only where a line break is part of the content. Three kinds of list, a for links, and img, always with alt text. And tables, only for data. Next: how to give a whole page its structure.
+We’re about halfway, so let’s check in. If any of these feel shaky, read that part again, because the rest of the chapter builds on them. A page is a tree of elements, each made of tags, content, and attributes. Every page has the doctype, html with lang, a head, and a body. Headings go from h1 to h6, in order, chosen for their meaning. Whitespace collapses, so use p for paragraphs, and br only where a line break is part of the content. Three kinds of list, a for links, and img, always with alt text. And tables, only for data. Next: how to give a whole page its structure.
 
 {{ask ch11-links}}

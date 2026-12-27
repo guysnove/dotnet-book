@@ -45,15 +45,15 @@ Notice the space inside the first string, after Hi. Without it, you’d get Hith
 
 {{code 05/BusinessCard/Program.cs 1-9}}
 
-Let’s write a real program. It’s called BusinessCard, and it prints a small business card, made of text. I created it with dotnet new console, `-o`, BusinessCard, and replaced the code in `Program.cs` with this. The first line is my own comment, saying what the program does. It’s a good habit to start every program like this. Then five WriteLine statements. Each one prints one line of the card. The plus signs, dashes, and vertical bars are just characters inside strings.
+Let’s write a real program. It’s called BusinessCard, and it prints a small business card, made of text. I created it with `dotnet new console -o BusinessCard`, and replaced the code in `Program.cs` with this. The first line is my own comment, saying what the program does. It’s a good habit to start every program like this. Then five WriteLine statements. Each one prints one line of the card. The plus signs, dashes, and vertical bars are just characters inside strings.
 
-The computer doesn’t know it’s drawing a box. It just prints exactly the characters you give it, including all the spaces, which is how the right-hand edge of the card lines up. And then three statements that work together. Write, Made with, and a space. Write, C#. And WriteLine, an exclamation mark. The first two stay on the same line, and the last one finishes the line. Let’s run it and see.
+The computer doesn’t know it’s drawing a box. It just prints exactly the characters you give it, including all the spaces, which is how the right-hand edge of the card lines up. And then three statements that work together. `Write` prints “Made with ”, ending with a space. Another `Write` prints “C#”. And `WriteLine` prints an exclamation mark. The first two stay on the same line, and the last one finishes the line. Let’s run it and see.
 
 ### BusinessCard, running
 
 {{picture 05-015-0 | BusinessCard, running. Terminal. $ dotnet run; +------------------------------+; | Ana Learner |; | Junior Web Developer |; | ana@example.com |; +------------------------------+; Made with C#!; Name: Ana; City: Lisbon; She said "hello" to me.; Files live in C:\Users\Ana}}
 
-Here’s the real output. The card, perfectly lined up, and underneath it: Made with C#, exclamation mark, on one line. Three statements, one line of output.
+Here’s the real output. The card, perfectly lined up, and underneath it, `Made with C#!`, on one line. Three statements, one line of output.
 
 ## Special characters {: data-t="1158" }
 
@@ -68,7 +68,7 @@ Here’s the real output. The card, perfectly lined up, and underneath it: Made 
 
 The backslash `\` means “the next character is special”. It’s called an escape character.
 
-Here’s a puzzle. A string starts and ends with double quotes. So how do you print a double quote? And how do you put a new line in the middle of a string? The answer is escape sequences. Backslash n means a new line. Wherever you put it in a string, the text after it starts on the next line. So one WriteLine can print several lines. Backslash t means a tab. A tab jumps forward to the next column, which is handy for lining things up. Backslash, double quote, gives you a double quote inside a string, without ending the string.
+Here’s a puzzle. A string starts and ends with double quotes. So how do you print a double quote? And how do you put a new line in the middle of a string? The answer is escape sequences. `\n` means a new line. Wherever you put it in a string, the text after it starts on the next line. So one WriteLine can print several lines. `\t` means a tab. A tab jumps forward to the next column, which is handy for lining things up. `\"` gives you a double quote inside a string, without ending the string.
 
 And because the backslash is now special, how do you print an actual backslash? Two of them. `\\` prints one backslash. You’ll need this for Windows folder paths, which are full of backslashes. In each case, the backslash means: the next character is special, don’t treat it normally. The backslash is called the escape character, because it lets the next character escape its usual meaning. And together, the two characters are called an escape sequence.
 
@@ -78,9 +78,9 @@ And because the backslash is now special, how do you print an actual backslash? 
 
 {{output 05/BusinessCard}}
 
-These are the last three lines of the BusinessCard program. Line 10 uses tabs and a new line. Name, colon, tab, Ana. Then `\n`, so City starts on a new line. Then another tab, and Lisbon. Line 11 prints a sentence with double quotes inside it. Each inner quote has a backslash in front. And line 12 prints a Windows folder path. Each backslash in the path is written as two. And here’s the real output. Name and City on separate lines, with Ana and Lisbon lined up in a column, thanks to the tabs. She said, hello, in quotes, to me.
+Lines 10 to 12 are the last three lines of the BusinessCard program. Line 10 uses tabs and a new line. `Name:`, a tab, and Ana. Then `\n`, so City starts on a new line. Then another tab, and Lisbon. Line 11 prints a sentence with double quotes inside it. Each inner quote has a backslash in front. And line 12 prints a Windows folder path. Each backslash in the path is written as two. And here’s the real output. Name and City on separate lines, with Ana and Lisbon lined up in a column, thanks to the tabs. Then `She said "hello" to me.`
 
-And the Windows path, with single backslashes. In the picture, I’ve drawn each tab as spaces, because a tab’s width depends on your terminal.
+And the Windows path, with single backslashes. How wide each tab looks depends on your terminal.
 
 ### Practice: predict the output
 
@@ -176,7 +176,7 @@ Console.WriteLine("Hello");
 
 Explain the why. Good code already shows the what.
 
-What makes a comment good? This comment isn’t helpful. It says print hello, right above a line that obviously prints hello. It repeats what the code already says, so it just adds clutter. This one is helpful. It explains why the line exists: the kiosk prints this greeting when a customer walks in. That’s something the code alone can’t tell you. So, the rule of thumb: comments explain the why. Good, clear code already shows the what. While you’re learning, though, it’s perfectly fine to write comments that explain things to yourself. Many beginners keep comments like, this prints a blank line, as a personal reminder. Your future self, reading your code next month, will thank you.
+What makes a comment good? The first comment isn’t helpful. It says “print hello”, right above a line that obviously prints hello. It repeats what the code already says, so it just adds clutter. The second one is helpful. It explains why the line exists: the kiosk prints this greeting when a customer walks in. That’s something the code alone can’t tell you. So, the rule of thumb: comments explain the why. Good, clear code already shows the what. While you’re learning, though, it’s perfectly fine to write comments that explain things to yourself. Many beginners keep comments like “this prints a blank line” as a personal reminder. Your future self, reading your code next month, will thank you.
 
 ## Guided exercise 1 {: data-t="1621" }
 
@@ -188,9 +188,9 @@ What makes a comment good? This comment isn’t helpful. It says print hello, ri
 4. **Combine:** use `Write` at least once, and `\n` or `\t` at least once.
 5. **Run:** use `dotnet run` and check the edges line up.
 
-Time for your first guided exercise. You’ll make your own business card. Here are the steps. Create a new console app called MyCard. `dotnet new console -o MyCard`. Then cd MyCard, and code dot, to open it in VS Code. Delete the template code in `Program.cs`, and start with a comment saying what your program does. Print a business card with your name, a job title you’d like to have one day, and your city. Draw a border around it if you like. Use `Console.Write` at least once, and an escape sequence, `\n` or `\t`, at least once.
+Time for your first guided exercise. You’ll make your own business card. Here are the steps. Create a new console app called MyCard. `dotnet new console -o MyCard`. Then `cd MyCard`, and `code .`, to open it in VS Code. Delete the template code in `Program.cs`, and start with a comment saying what your program does. Print a business card with your name, a job title you’d like to have one day, and your city. Draw a border around it if you like. Use `Console.Write` at least once, and an escape sequence, `\n` or `\t`, at least once.
 
-Then run it with dotnet run, and check that the edges of your card line up. If they don’t, count the spaces.
+Then run it with `dotnet run`, and check that the edges of your card line up. If they don’t, count the spaces.
 
 [Write it here and check it](practice.md#my-card){ .btn }
 

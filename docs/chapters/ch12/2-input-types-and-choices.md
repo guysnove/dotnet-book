@@ -11,7 +11,7 @@ lesson: 2
 
 {{code 12/FormEcho/wwwroot/input-types.html 7-22}}
 
-The input element has a type attribute, and changing it changes the control completely. Here’s a page called input types, with nine of them. This time, the form’s method is post. Text: a normal text box. Email: a text box for an email address, which the browser can check. Password: a text box that hides what you type. Number: a box for numbers, with up and down arrows, and optional min and max. Date and time: boxes with a calendar or a clock. Tel: for phone numbers.
+The input element has a type attribute, and changing it changes the control completely. Here’s a page called `input-types.html`, with nine of them. This time, the form’s method is `post`. Text: a normal text box. Email: a text box for an email address, which the browser can check. Password: a text box that hides what you type. Number: a box for numbers, with up and down arrows, and optional min and max. Date and time: boxes with a calendar or a clock. Tel: for phone numbers.
 
 It looks like a text box, but on a phone it shows a number keypad. Search: a text box for searching, usually with a small cross to clear it. And range: a slider, for when the exact number doesn’t matter much.
 
@@ -19,7 +19,7 @@ It looks like a text box, but on a phone it shows a number keypad. Search: a tex
 
 {{picture 12-016-0 | Input types, filled in. A screenshot of the page in the browser. The text of the lesson describes it.}}
 
-The real screenshot, with values filled in. The password shows dots instead of letters. The number box is narrow. The date shows 11, 14, 2026, with a calendar icon, and the time shows 9:30 AM, with a clock icon. The search box has a small cross, to clear it. Notice the date is shown month first, the American way, because this browser’s language is set to American English. A browser set to British English, or Portuguese, shows the same date as 14, 11, 2026. The user sees their own format. Now let’s see what’s actually sent.
+The real screenshot, with values filled in. The password shows dots instead of letters. The number box is narrow. The date shows 11/14/2026, with a calendar icon, and the time shows 9:30 AM, with a clock icon. The search box has a small cross, to clear it. Notice the date is shown month first, the American way, because this browser’s language is set to American English. A browser set to British English, or Portuguese, shows the same date as 14/11/2026. The user sees their own format. Now let’s see what’s actually sent.
 
 ### Input types: the rest of the page
 
@@ -31,17 +31,17 @@ And scrolled down, the rest of the page: the phone and search boxes, the range s
 
 {{picture 12-018-0 | What the input types sent. Terminal - real output from FormEcho; $ after pressing Send; POST /echo; t = "Hello"; email = "ana@example.com"; pw =; n= "3"; d = "2026-11-14"; tm = "09:30"; tel = "+10000000000"; s = "Lemon"; "5"}}
 
-The real output. A POST request to `/echo`. Notice there’s no question mark in the address this time: with POST, the data is sent inside the request, not in the address. More on that shortly. And look at the values. The password arrived as plain text: secret 123. The dots were only on the screen. The date arrived as `2026-11-14`: year, month, day, whatever format the user saw. And the time arrived as 9 30, in 24-hour time, not 9:30 AM. That’s very helpful: the server always gets the same, unambiguous format.
+The real output. A POST request to `/echo`. Notice there’s no question mark in the address this time: with POST, the data is sent inside the request, not in the address. More on that shortly. And look at the values. The password arrived as plain text: `secret123`. The dots were only on the screen. The date arrived as `2026-11-14`: year, month, day, whatever format the user saw. And the time arrived as `09:30`, in 24-hour time, not 9:30 AM. That’s very helpful: the server always gets the same, unambiguous format.
 
-And the slider sent five: its middle value, because nobody moved it. Every value is sent as text, even numbers. The server has to turn three into the number three, exactly like `int.Parse` in your C# programs. ASP.NET Core will do that for you.
+And the slider sent five: its middle value, because nobody moved it. Every value is sent as text, even numbers. The server has to turn the text “3” into the number 3, exactly like `int.Parse` in your C# programs. ASP.NET Core will do that for you.
 
 ### How special characters travel
 
 {{picture 12-019-0 | How special characters travel. Real output: the address after a GET search for café & cake 50%; $ # get-post.html: search for café & cake 50%; http://Localhost :5080/echo ?q=caf%C3%A9+%26+cake+50%25; GET /echo?q=caf%C3%A9+%26+cake+50%25; q = "café & cake 50%"}}
 
-What happens to special characters in a GET address? I searched for café, ampersand, cake, 50%. Here’s the real address. Spaces became plus signs. The é became `%C3%A9`: the two bytes that UTF-8 uses for é, written as codes. The ampersand became `%26`, because a real ampersand separates fields in a query string. And the percent sign itself became `%25`. This is URL encoding, and the browser does it for you.
+What happens to special characters in a GET address? I searched for “café & cake 50%”. Here’s the real address. Spaces became plus signs. The é became `%C3%A9`: the two bytes that UTF-8 uses for é, written as codes. The ampersand became `%26`, because a real ampersand separates fields in a query string. And the percent sign itself became `%25`. This is URL encoding, and the browser does it for you.
 
-And the server decoded it all back to exactly what was typed: café and cake 50%. You’ll almost never need to encode by hand, but now you know why addresses sometimes look like this. If you ever see `%20` in an address, that’s a space, as you saw in Chapter 11.
+And the server decoded it all back to exactly what was typed: “café & cake 50%”. You’ll almost never need to encode by hand, but now you know why addresses sometimes look like this. If you ever see `%20` in an address, that’s a space, as you saw in Chapter 11.
 
 ### Choosing an input type
 
@@ -76,13 +76,13 @@ And here’s a quick guide to choosing the right control for a question. Exactly
 
 {{code 12/FormEcho/wwwroot/choices.html 8-23}}
 
-Often you want people to choose rather than type. Here’s a page called choices, a coffee order. Lines 11 to 19 are radio buttons, for choosing exactly one option. What makes them a group is that they share the same name: size. Choosing one un-chooses the others. Each has its own id, for its label, and its own value, which is what’s sent. The checked attribute on medium makes it chosen to begin with. Like controls, it’s a boolean attribute: it has no value.
+Often you want people to choose rather than type. Here’s a page called `choices.html`, a coffee order. Lines 11 to 19 are radio buttons, for choosing exactly one option. What makes them a group is that they share the same name: `size`. Choosing one un-chooses the others. Each has its own id, for its label, and its own value, which is what’s sent. The checked attribute on medium makes it chosen to begin with. Like controls, it’s a boolean attribute: it has no value.
 
 The fieldset groups related controls, and draws a box around them. The legend is the group’s caption. Screen readers read the legend with each option: size, small; size, medium. Without it, small, medium, and large would be meaningless on their own.
 
 {{code 12/FormEcho/wwwroot/choices.html 17-32}}
 
-Lines 21 to 27 are checkboxes, for choosing any number of options, including none. Here, both share the name extras, so the server will receive a list.
+Lines 21 to 27 are checkboxes, for choosing any number of options, including none. Here, both share the name `extras`, so the server will receive a list.
 
 ### choices.html: drop-downs and text areas
 
@@ -113,9 +113,9 @@ For longer forms, this is often the clearest layout. Either way, each checkbox a
 
 {{picture 12-027-0 | What the choices sent. Terminal real output from FormEcho; $ # after pressing Order; POST /echo; size = "Large"; extras =; extras = "extra-shot"; cake = "Lemon"; notes = "Not too hot, please"}}
 
-And the real output. `Size=large`: only the chosen radio button is sent, with its value, not its label. Extras appears twice, once for each ticked box: oat milk and extra shot. Unticked boxes send nothing at all. `cake = "Lemon"`, the value of the chosen option, not the text Lemon tart. And the note. Two lessons here. First: the value attribute is what the server sees, so make values simple and stable, like lemon, and use the visible text for people.
+And the real output. `size = "large"`: only the chosen radio button is sent, with its value, not its label. Extras appears twice, once for each ticked box: oat milk and extra shot. Unticked boxes send nothing at all. `cake = "lemon"`, the value of the chosen option, not the text Lemon tart. And the note. Two lessons here. First: the value attribute is what the server sees, so make values simple and stable, like lemon, and use the visible text for people.
 
-You can change Lemon tart to Lemon tart with cream, and the server code won’t break. Second: a name can arrive several times. ASP.NET Core can collect repeated names into a list, like a List of string in C#.
+You can change Lemon tart to Lemon tart with cream, and the server code won’t break. Second: a name can arrive several times. ASP.NET Core can collect repeated names into a list, like a `List<string>` in C#.
 
 ### When nothing is chosen
 
@@ -129,11 +129,11 @@ If you show that text on a page later, the browser will squash the new line into
 
 {{code 12/FormEcho/wwwroot/more-choices.html 10-25}}
 
-Three more ways to offer choices. Here’s a page called more choices. Multiple on a select turns it into a list where several options can be chosen, by holding Control, or Command on a Mac. `size="6"` shows six rows. Optgroup groups the options under headings that can’t be chosen themselves: sponges and tarts.
+Three more ways to offer choices. Here’s a page called `more-choices.html`. `multiple` on a select turns it into a list where several options can be chosen, by holding Control, or Command on a Mac. `size="6"` shows six rows. `optgroup` groups the options under headings that can’t be chosen themselves: sponges and tarts.
 
 {{code 12/FormEcho/wwwroot/more-choices.html 17-36}}
 
-And a datalist offers suggestions for a normal text box. The input’s list attribute matches the datalist’s id. People can pick a suggestion, or type anything else.
+And a `datalist` offers suggestions for a normal text box. The input’s list attribute matches the datalist’s id. People can pick a suggestion, or type anything else.
 
 ### More choices, in the browser
 

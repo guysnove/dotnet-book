@@ -16,7 +16,7 @@ lesson: 6
 5. **Start the new version,** then check /health.
 6. **Healthy? Done.** Unhealthy? Roll back.
 
-The last idea: continuous deployment. Chapter 28’s workflow tested every push. Teams often go one step further, and deploy automatically. A reviewed change is pushed to main. CI builds and tests it, exactly as in the last chapter. If green, it publishes, or builds a container image. Then backs up the database, and runs the migration bundle. Starts the new version, and checks `/health`. Healthy: done. Unhealthy: go back to the previous version, which is easy when every version is a published folder or an image with a version number. That’s why the health check returning 200, and not 307, mattered so much.
+The last idea: continuous deployment. Chapter 28’s workflow tested every push. Teams often go one step further, and deploy automatically. A reviewed change is pushed to `main`. CI builds and tests it, exactly as in the last chapter. If green, it publishes, or builds a container image. Then backs up the database, and runs the migration bundle. Starts the new version, and checks `/health`. Healthy: done. Unhealthy: go back to the previous version, which is easy when every version is a published folder or an image with a version number. That’s why the health check returning 200, and not 307, mattered so much.
 
 ### Deploying without downtime
 
@@ -27,7 +27,7 @@ The last idea: continuous deployment. Chapter 28’s workflow tested every push.
 | Slots (Azure App Service) | deploy to a staging slot, then swap | a platform feature |
 | Backward-compatible migrations | add columns first; remove old ones later | planning |
 
-Restarting the app means a few seconds when nobody is answering. Bigger sites avoid even that. Rolling deployments: replace copies of the app one at a time, so some are always answering. They must share data protection keys, as you saw. Blue green: start the new version next to the old one, test it, then switch the proxy over in one step. Switching back is just as quick. Platforms often build this in: Azure App Service calls them deployment slots.
+Restarting the app means a few seconds when nobody is answering. Bigger sites avoid even that. Rolling deployments: replace copies of the app one at a time, so some are always answering. They must share data protection keys, as you saw. Blue-green deployments: start the new version next to the old one, test it, then switch the proxy over in one step. Switching back is just as quick. Platforms often build this in: Azure App Service calls them deployment slots.
 
 And the database: change it in steps that both versions can live with. Add a column first; remove an old one only in a later deployment. For TaskFlow, a few seconds of restart is perfectly acceptable. Knowing the options matters when it isn’t.
 
@@ -89,7 +89,7 @@ One last thought before the exercises. Deployment isn’t a single event at the 
 >
 > Same proxy, same settings, same kind of server. Problems like this chapter’s are found there, not by users.
 
-The case study’s lesson, made into a habit: a staging environment. It’s a copy of production, set up the same way, with test data or a safe copy of real data, where every release goes first. Same proxy, same settings, same kind of server. ASP.NET Core even has an environment name for it: Staging, with `app.Environment` dot Is Staging. Every problem in this chapter’s case study would have appeared there, in front of the team, rather than in front of users.
+The case study’s lesson, made into a habit: a staging environment. It’s a copy of production, set up the same way, with test data or a safe copy of real data, where every release goes first. Same proxy, same settings, same kind of server. ASP.NET Core even has an environment name for it: `Staging`, with `app.Environment.IsStaging()`. Every problem in this chapter’s case study would have appeared there, in front of the team, rather than in front of users.
 
 ### A deployment runbook: write it down
 
@@ -111,12 +111,12 @@ Even with automation, teams keep a written runbook: a short document saying exac
 
 | Step | Do this | You should see |
 | --- | --- | --- |
-| 1 | In ch29/code/TaskFlow: `dotnet publish -c Release -o ../publish` | a publish folder |
+| 1 | In code/29/TaskFlow: `dotnet publish -c Release -o ../publish` | a publish folder |
 | 2 | `cd ../publish`; set `ASPNETCORE_ENVIRONMENT=Production`, `ASPNETCORE_URLS=http://127.0.0.1:5000`, `ConnectionStrings__TaskFlow="Data Source=prod.db"` | (PowerShell: `$env:NAME="value"`) |
 | 3 | `dotnet TaskFlow.dll` | JSON log lines; “Hosting environment: Production” |
 | 4 | Open http://127.0.0.1:5000, register; check the list | no sample tasks |
 
-Guided exercise one: publish TaskFlow and run it in Production on your own computer. Publish to a folder next to the project. In that folder, set the three environment variables. In PowerShell, use `$env:` `Name=value`. Start it with dotnet `TaskFlow.dll`, and read the JSON log: find hosting environment Production, and the warnings we discussed. Open it in a browser, and register. The task list is empty: no samples in Production.
+Guided exercise one: publish TaskFlow and run it in Production on your own computer. Publish to a folder next to the project. In that folder, set the three environment variables. In PowerShell, use `$env:NAME = "value"`. Start it with `dotnet TaskFlow.dll`, and read the JSON log: find the line that says the environment is Production, and the warnings we discussed. Open it in a browser, and register. The task list is empty: no samples in Production.
 
 ### Guided exercise 2: the proxy experiments
 
@@ -127,7 +127,7 @@ Guided exercise one: publish TaskFlow and run it in Production on your own compu
 | 3 | `curl -s -D - -o /dev/null http://127.0.0.1:8080/` and …/health | 200 (with forwarded headers) |
 | 4 | Comment out `app.UseForwardedHeaders()`, publish and run again; repeat | 307 to https://… |
 
-Guided exercise two: repeat the case study’s proxy experiment. Start the published TaskFlow, now with the HTTPS port set to 443. In a second terminal, start the tiny proxy. Ask for the home page and the health check through port 8080: 200. Then comment out `UseForwardedHeaders`, publish again, restart, and repeat: 307. Put the line back. On Linux, you can also try two client addresses with curl `--interface`, as in the case study.
+Guided exercise two: repeat the case study’s proxy experiment. Start the published TaskFlow, now with the HTTPS port set to 443. In a second terminal, start the tiny proxy. Ask for the home page and the health check through port 8080: 200. Then comment out `UseForwardedHeaders`, publish again, restart, and repeat: 307. Put the line back. On Linux, you can also try two client addresses with `curl --interface`, as in the case study.
 
 ### Guided exercise 3: the keys experiment
 
@@ -138,15 +138,15 @@ Guided exercise two: repeat the case study’s proxy experiment. Start the publi
 | 3 | Now set `DataProtection__KeysPath` to a folder; register again; restart with a new HOME | still signed in |
 | 4 | Look inside the keys folder | key-….xml |
 
-Guided exercise three: the data protection experiment, on Linux or macOS. Run the published app with the home folder variable pointing at an empty folder, and register. Restart it with a different empty home folder, and reload your tasks: you’re signed out. Then set the keys path to a fixed folder, register again, and restart with yet another home folder: still signed in. And open the key file, to see what protects every cookie. On Windows, the default location is different, but the keys path setting works the same way.
+Guided exercise three: the data protection experiment, on Linux or macOS. Run the published app with the `HOME` variable pointing at an empty folder, and register. Restart it with a different empty home folder, and reload your tasks: you’re signed out. Then set the keys path to a fixed folder, register again, and restart with yet another home folder: still signed in. And open the key file, to see what protects every cookie. On Windows, the default location is different, but the keys path setting works the same way.
 
 ## Independent practice {: data-t="5693" }
 
 - **A.** Make /health answer JSON: the overall status, the time it took, and each check’s name and status (hint: `HealthCheckOptions.ResponseWriter`).
 - **B.** Write backup.sh: a timestamped, checked SQLite backup that keeps only the newest 7 copies.
-- Solutions: `ch29/code/Solutions` (TaskFlowPractice, backup.sh).
+- Solutions: `code/29/Solutions` (TaskFlowPractice, backup.sh).
 
-Two exercises on your own. A: make `/health` answer with JSON: the overall status, how long the checks took, and each check’s name and status. Monitoring tools love that. Hint: `HealthCheckOptions` has a `ResponseWriter`. B: a backup script: a timestamped SQLite backup, checked with integrity check, that keeps only the newest seven copies. The solutions are in the Solutions folder.
+Two exercises on your own. A: make `/health` answer with JSON: the overall status, how long the checks took, and each check’s name and status. Monitoring tools love that. Hint: `HealthCheckOptions` has a `ResponseWriter`. B: a backup script: a timestamped SQLite backup, checked with `PRAGMA integrity_check`, that keeps only the newest seven copies. The solutions are in the `Solutions` folder.
 
 ### Hints, before you look
 
@@ -155,7 +155,7 @@ Two exercises on your own. A: make `/health` answer with JSON: the overall statu
 - B: `set -euo pipefail`; `sqlite3 db ".backup 'file'"`
 - B: `ls -1t | tail -n +8` lists all but the newest 7
 
-Some hints, if you’re stuck. For A: Map Health Checks accepts options. Set `ResponseWriter` to an async lambda that receives the context and the report. The report has a status, a total duration, and Entries: a dictionary of each check’s result. For B: start the script with set `-euo` pipefail, and use the same `.backup` command as in the chapter. And to keep the newest seven: ls `-1t` lists newest first; tail plus eight skips the first seven lines.
+Some hints, if you’re stuck. For A: `MapHealthChecks` accepts options. Set `ResponseWriter` to an `async` lambda that receives the context and the report. The report has a status, a total duration, and `Entries`: a dictionary of each check’s result. For B: start the script with `set -euo pipefail`, and use the same `.backup` command as in the chapter. And to keep the newest seven: `ls -1t` lists newest first; `tail -n +8` skips the first seven lines.
 
 ## Independent practice: solutions {: data-t="5775" }
 
@@ -180,15 +180,15 @@ Transfer-Encoding: chunked
 {"status":"Healthy","totalMs":103,"checks":[{"name":"TaskFlowDbContext","status":"Healthy"}]}
 ```
 
-Tested in Production: 200 `application/json`. Cache control no store: health answers must never be cached, which ASP.NET Core sets for you. And the body: status Healthy, a total in milliseconds, and one check, `TaskFlowDbContext`, Healthy. That’s the database check TaskFlow already had: `AddDbContextCheck`, in `Program.cs`.
+Tested in Production: 200, `application/json`. `Cache-Control: no-store`: health answers must never be cached, and ASP.NET Core sets that for you. And the body: the status Healthy, a total in milliseconds, and one check, `TaskFlowDbContext`, Healthy. That’s the database check TaskFlow already had: `AddDbContextCheck`, in `Program.cs`.
 
 ### Solution B: backup.sh
 
 {{code 29/Solutions/backup.sh 1-13}}
 
-Solution B, a Bash script. Set `-euo` pipefail makes it stop at the first error, which is exactly what you want from a backup script. The database and the backup folder come from the arguments. The file name includes the date and time. Then sqlite three `.backup`, the safe copy. Then PRAGMA integrity check on the copy; if it isn’t ok, print an error and exit with one, so whatever runs the script knows it failed.
+Solution B, a Bash script. `set -euo pipefail` makes it stop at the first error, which is exactly what you want from a backup script. The database and the backup folder come from the arguments. The file name includes the date and time. Then sqlite3’s `.backup`, the safe copy. Then `PRAGMA integrity_check` on the copy; if it isn’t ok, print an error and exit with 1, so whatever runs the script knows it failed.
 
-And the clean-up line: list the backups, newest first, skip the first seven with tail plus eight, and remove the rest. On a server, you’d run it every night, with a scheduler like cron or a systemd timer, and copy the backups to another machine.
+And the clean-up line: list the backups, newest first, skip the first seven with `tail -n +8`, and remove the rest. On a server, you’d run it every night, with a scheduler like cron or a systemd timer, and copy the backups to another machine.
 
 ### Solution B, tested: nine runs
 
@@ -205,7 +205,7 @@ Backed up to variants/practice/backups/taskflow-20261108-140844.db
 Backups kept: 7
 ```
 
-Tested: I ran it nine times, a second apart. The first runs: backed up, and backups kept: one, then two. Runs eight and nine: backups kept: seven, each time.
+Tested: I ran it nine times, a second apart. After the first run, one backup was kept; after the second, two. After runs eight and nine, seven were kept, each time.
 
 ```text
 $ ls -1 backups

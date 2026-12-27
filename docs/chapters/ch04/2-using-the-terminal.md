@@ -37,7 +37,7 @@ And it’s often the only way. Many developer tools, including dotnet and git, a
 | Ubuntu Linux | Ctrl + Alt + T | Terminal, running bash |
 | Any of them | inside VS Code: View, then Terminal | the integrated terminal |
 
-Here’s how to open a terminal on each system. On Windows 11 right-click the start button and choose Terminal, or search for Terminal. It opens Windows Terminal, which runs a shell called PowerShell. On a Mac, press Command and Space, type Terminal, and press return. The Mac’s shell is called zsh. On Ubuntu Linux, press Control, Alt, and T together. Linux usually uses a shell called bash. And once you’ve installed Visual Studio Code, you can open a terminal right inside it, from the View menu.
+Here’s how to open a terminal on each system. On Windows 11, right-click the start button and choose Terminal, or search for Terminal. It opens Windows Terminal, which runs a shell called PowerShell. On a Mac, press Command and Space, type Terminal, and press return. The Mac’s shell is called zsh. On Ubuntu Linux, press Control, Alt, and T together. Linux usually uses a shell called bash. And once you’ve installed Visual Studio Code, you can open a terminal right inside it, from the View menu.
 
 You’ll use that one most of the time. The different shells, PowerShell, zsh, and bash, have small differences, but the commands in this book work in all of them, and I’ll point out any differences that matter.
 
@@ -51,7 +51,7 @@ You’ll use that one most of the time. The different shells, PowerShell, zsh, a
 
 Make a folder in the terminal, and it appears in File Explorer or Finder straight away. They are two views of one filing cabinet.
 
-Here’s something that reassures many beginners. The terminal doesn’t have its own secret set of files. It works on exactly the same files and folders you see in File Explorer, Finder, or your Linux file manager. In your file manager, you click to open a folder, drag to move a file, and right-click to make a new folder. In the terminal, you do the same things by typing: cd to open a folder, MV to move a file, and MKDIR to make a new folder. Make a folder in the terminal, and it appears in your file manager straight away. They’re simply two different views of the same filing cabinet. While you’re learning, it’s a great idea to keep both open side by side, and watch your commands take effect.
+Here’s something that reassures many beginners. The terminal doesn’t have its own secret set of files. It works on exactly the same files and folders you see in File Explorer, Finder, or your Linux file manager. In your file manager, you click to open a folder, drag to move a file, and right-click to make a new folder. In the terminal, you do the same things by typing: `cd` to open a folder, `mv` to move a file, and `mkdir` to make a new folder. Make a folder in the terminal, and it appears in your file manager straight away. They’re simply two different views of the same filing cabinet. While you’re learning, it’s a great idea to keep both open side by side, and watch your commands take effect.
 
 ### Reading the prompt
 
@@ -61,9 +61,9 @@ Here’s something that reassures many beginners. The terminal doesn’t have it
 | macOS (zsh) | `ana@MacBook ~ %` |
 | Linux (bash) | `ana@laptop:~$` |
 
-When a terminal opens, it shows a prompt, a short piece of text that means: I’m ready, type a command. Prompts look slightly different on each system, but they share a useful feature. On Windows, the prompt starts with PS, for PowerShell, then shows the folder you’re currently in: C colon, Users, Ana. Then a greater-than sign, and that’s where you type. On a Mac, you’ll see your username, your computer’s name, a tilde symbol, and a percent sign.
+When a terminal opens, it shows a prompt, a short piece of text that means: I’m ready, type a command. Prompts look slightly different on each system, but they share a useful feature. On Windows, the prompt starts with PS, for PowerShell, then shows the folder you’re currently in: `C:\Users\Ana`. Then a greater-than sign, and that’s where you type. On a Mac, you’ll see your username, your computer’s name, a tilde symbol, and a percent sign.
 
-The tilde is shorthand for your home folder. On Linux, it’s similar: user, at, computer name, colon, tilde, and a dollar sign. Notice that every prompt tells you where you are, which folder you’re in right now. That matters, because commands act on the current folder. In the book’s demonstrations, the prompt is shortened to a simple dollar sign. You never type the prompt itself, only what comes after it.
+The tilde is shorthand for your home folder. On Linux, it’s similar: your username, an at sign, the computer’s name, a colon, a tilde, and a dollar sign. Notice that every prompt tells you where you are, which folder you’re in right now. That matters, because commands act on the current folder. In the book’s demonstrations, the prompt is shortened to a simple dollar sign. You never type the prompt itself, only what comes after it.
 
 ### Windows: PowerShell or Command Prompt?
 
@@ -78,7 +78,7 @@ If your prompt doesn’t start with PS, open a new PowerShell tab: click the sma
 
 Windows users, one important detail. Windows has two different shells, and they understand different commands. PowerShell is the modern one, and it’s the one to use for this book. It understands the commands we use, like `ls`, `cat`, `cp`, `mv`, `rm`, and `pwd`. It’s the default in Windows Terminal, and its prompt starts with the letters PS. Command Prompt, sometimes called cmd, is much older, dating back to the DOS era of the 1980s.
 
-It uses different commands, like dir, type, copy, and del, so many commands in this book won’t work there. So check your prompt. If it doesn’t start with PS, you’re probably in Command Prompt. In Windows Terminal, click the small arrow next to the plus button, and open a PowerShell tab instead. Dotnet and git work in both shells, but the file commands don’t.
+It uses different commands, like `dir`, `type`, `copy`, and `del`, so many commands in this book won’t work there. So check your prompt. If it doesn’t start with PS, you’re probably in Command Prompt. In Windows Terminal, click the small arrow next to the plus button, and open a PowerShell tab instead. `dotnet` and `git` work in both shells, but the file commands don’t.
 
 ### The commands you need first
 
@@ -93,7 +93,7 @@ It uses different commands, like dir, type, copy, and del, so many commands in t
 
 Here are the first six commands you need. You met some of them in Chapter 1. These work in PowerShell, zsh, and bash. `pwd` means print working directory. It answers: where am I? `ls` means list. It shows what’s in the current folder. `cd` means change directory. `cd projects` moves you into the projects folder. In `cd ..`, the two dots mean the parent folder, the one above, so it goes up one level. `mkdir` means make directory. It creates a new folder.
 
-And clear, which clears the screen when it gets cluttered. On Windows, cls also works. That’s it. With these six, you can move around your computer confidently.
+And `clear` clears the screen when it gets cluttered. On Windows, `cls` also works. That’s it. With these six, you can move around your computer confidently.
 
 ### Moving around: a real session
 
@@ -109,9 +109,9 @@ $ pwd
 /home/student/projects
 ```
 
-Let’s follow these commands in a real session. I ran a few steps in a different order, but every output shown is real. Start: where am I? `/home/student`, the home folder. Make a folder called projects. Nothing is printed. In the terminal, silence usually means success. Change directory into `projects/HelloDotnet`, a folder we’ll create later in this chapter. You can go down several levels at once by joining folder names with slashes. Where am I now? `/home/student/projects/HelLoDotnet`.
+Let’s follow these commands in a real session. I ran a few steps in a different order, but every output shown is real. Start: where am I? `/home/student`, the home folder. Make a folder called projects. Nothing is printed. In the terminal, silence usually means success. Change directory into `projects/HelloDotnet`, a folder we’ll create later in this chapter. You can go down several levels at once by joining folder names with slashes. Where am I now? `/home/student/projects/HelloDotnet`.
 
-The prompt and PWD always agree. Now cd .., up one level. And PWD confirms we’re back in projects. You can always find your way with `pwd`, and by listing with `ls`.
+The prompt and `pwd` always agree. Now `cd ..`, up one level. And `pwd` confirms we’re back in projects. You can always find your way with `pwd`, and by listing with `ls`.
 
 ### Absolute and relative paths
 
@@ -124,7 +124,7 @@ The prompt and PWD always agree. Now cd .., up one level. And PWD confirms we’
 
 Like a full postal address, or “two doors down from here”. And `~` is short for your home folder.
 
-You’ll see two kinds of path. This distinction will save you a lot of confusion. An absolute path is the full address, starting from the very top: `/home/student/projects`, or on Windows, C:\ Users, and so on. It works from anywhere, because it doesn’t depend on where you are. A relative path gives directions from where you are now. `projects/HelloDotnet` means: from here, go into projects, then HelloDotnet. Some symbols are useful here. Two dots (`..`) mean the folder above.
+You’ll see two kinds of path. This distinction will save you a lot of confusion. An absolute path is the full address, starting from the very top: `/home/student/projects`, or on Windows, `C:\Users\Ana\projects`. It works from anywhere, because it doesn’t depend on where you are. A relative path gives directions from where you are now. `projects/HelloDotnet` means: from here, go into projects, then HelloDotnet. Some symbols are useful here. Two dots (`..`) mean the folder above.
 
 A single dot means this folder. And tilde means your home folder. It’s like the difference between a full postal address, and saying two doors down from here. Both are useful. But a relative path only works if you start from the right place, which is why checking where you are, with `pwd`, is such a good habit.
 
@@ -135,7 +135,7 @@ A single dot means this folder. And tilde means your home folder. It’s like th
 3. **Ctrl + C:** stops a running program (for example, your web server).
 4. **Quotes:** folder names with spaces need quotes: `cd "My Projects"`.
 
-Four small tricks that will save you hours. Tab completion. Start typing a file or folder name, press the tab key, and the terminal completes it for you. It’s faster, and it prevents spelling mistakes. The up arrow brings back your previous commands, one at a time, so you can run them again without retyping. Control and C stops a running program. When you start a web server later in the book, it keeps running until you press Ctrl + C.
+Four small tricks that will save you hours. Tab completion. Start typing a file or folder name, press the tab key, and the terminal completes it for you. It’s faster, and it prevents spelling mistakes. The up arrow brings back your previous commands, one at a time, so you can run them again without retyping. Ctrl + C stops a running program. When you start a web server later in the book, it keeps running until you press Ctrl + C.
 
 And quotes. If a folder name contains spaces, put it in quotes, like `cd "My Projects"`. Even better, avoid spaces in folder names for code projects altogether. Developers use dashes, or join words together, like `my-course`.
 
@@ -165,7 +165,7 @@ And third, safe names for code. Use letters, digits, dashes, and underscores. No
 
 {{picture 04-022-0 | You type dotnet --version. The terminal searches the PATH, a list of folders, in order. It finds the program, for example C:\Program Files\dotnet\dotnet.exe. Installers add their folder to the PATH. Terminals read the PATH when they open, so you need a new terminal after installing.}}
 
-Here’s a question that explains the most common installation problem. When you type dotnet, how does the terminal know where the dotnet program is? You type a command name. The terminal looks through a list of folders called the PATH, one by one, in order, looking for a program with that name. PATH is an environment variable: a setting that programs can read, kept by the operating system. When it finds a match, it runs it. On Windows, that’s usually C colon, Program Files, dotnet, `dotnet.exe`. On the Linux machine used for this book, a command called which shows that dotnet lives in `/user/bin`. Installers add their own folder to the PATH.
+Here’s a question that explains the most common installation problem. When you type dotnet, how does the terminal know where the dotnet program is? You type a command name. The terminal looks through a list of folders called the PATH, one by one, in order, looking for a program with that name. PATH is an environment variable: a setting that programs can read, kept by the operating system. When it finds a match, it runs it. On Windows, that’s usually `C:\Program Files\dotnet\dotnet.exe`. On the Linux machine used for this book, a command called `which` shows that dotnet lives in `/usr/bin`. Installers add their own folder to the PATH.
 
 But a terminal reads the PATH only when it opens. That’s exactly why a terminal that was already open says command not found, and why opening a new terminal fixes it. Now you know not just the fix, but the reason.
 
@@ -182,9 +182,9 @@ But a terminal reads the PATH only when it opens. That’s exactly why a termina
 
 Files deleted with `rm` do **not** go to the Recycle Bin or Trash. Check twice before you press Enter.
 
-Here’s how to work with files. Most commands are the same on every system, with one exception. To create an empty file, Mac and Linux use touch. In PowerShell, use `New-Item`. To write a line of text into a file, echo, the text in quotes, a greater-than sign, and the file name. That works everywhere. Cat shows a file’s contents. CP copies a file. MV moves a file, or renames it. Renaming is just moving a file to a new name in the same folder.
+Here’s how to work with files. Most commands are the same on every system, with one exception. To create an empty file, Mac and Linux use `touch`. In PowerShell, use `New-Item`. To write a line of text into a file, type `echo`, the text in quotes, a greater-than sign, and the file name. That works everywhere. `cat` shows a file’s contents. `cp` copies a file. `mv` moves a file, or renames it. Renaming is just moving a file to a new name in the same folder.
 
-And RM removes, which means deletes, a file. A serious warning about that last one. Files deleted with RM do not go to the recycle bin or the trash. They’re gone. So always double-check the file name, and the folder you’re in, before pressing enter on an RM command.
+And `rm` removes, which means deletes, a file. A serious warning about that last one. Files deleted with `rm` do not go to the recycle bin or the trash. They’re gone. So always double-check the file name, and the folder you’re in, before pressing enter on an `rm` command.
 
 {{ask ch4-terminal}}
 
@@ -209,7 +209,7 @@ $ ls
 notes.txt
 ```
 
-Let’s see those file commands in a real session. Everything here was actually run. Create a practice folder, and go into it. Write a line of text into a new file called `notes.txt`, using echo and the greater-than sign. The greater-than sign means: send the output into this file, instead of the screen. Cat shows the file’s contents. There’s our sentence. Copy the file to `backup.txt`, and list the folder. Two files now. Rename the backup to `old-notes.txt`, using move, and list again. Same two files, but one has a new name.
+Let’s see those file commands in a real session. Everything here was actually run. Create a practice folder, and go into it. Write a line of text into a new file called `notes.txt`, using `echo` and the greater-than sign. The greater-than sign means: send the output into this file, instead of the screen. `cat` shows the file’s contents. There’s our sentence. Copy the file to `backup.txt`, and list the folder. Two files now. Rename the backup to `old-notes.txt`, using `mv`, and list again. Same two files, but one has a new name.
 
 And finally, remove `old-notes.txt`, and list. Only `notes.txt` remains. Try this exact sequence yourself, in a practice folder. Doing it with your own hands is the fastest way to get comfortable.
 
@@ -230,9 +230,9 @@ xUnit Test Project                   xunit          [C#],F#,VB  Test/xUnit
 
 Most commands explain themselves: `dotnet --help`, `dotnet new --help`, `git --help`.
 
-Here’s a habit that will serve you for your whole career: when you’re not sure how a command works, ask the command itself. For example, dotnet new list shows every project template the SDK knows about. This is a real, shortened version of its output, with some rows and a little column space removed so it fits here. Look at the short names. Console, which you’re about to use. Mvc, the template you’ll use for TaskFlow in Chapter 17. Webapi, for Chapter 26.
+Here’s a habit that will serve you for your whole career: when you’re not sure how a command works, ask the command itself. For example, `dotnet new list` shows every project template the SDK knows about. This is a real, shortened version of its output, with some rows and a little column space removed so it fits here. Look at the short names. `console`, which you’re about to use. `mvc`, the template you’ll use for TaskFlow in Chapter 17. `webapi`, for Chapter 26.
 
-And xUnit, a test project, for Chapter 28. There’s even one called gitignore, which will come in handy very soon. And almost every command explains itself if you add `--help`. Dotnet `--help`, git `--help`, and so on. Reading help output is a skill, and it gets easier with practice.
+And `xunit`, a test project, for Chapter 28. There’s even one called `gitignore`, which will come in handy very soon. And almost every command explains itself if you add `--help`: `dotnet --help`, `git --help`, and so on. Reading help output is a skill, and it gets easier with practice.
 
 ### Your folders for this book
 
@@ -243,4 +243,4 @@ projects/                (in your home folder)
 └── TaskFlow/            the main course project (from Chapter 17)
 ```
 
-Let’s agree on a simple folder layout for the book, so your work stays organised. Make a folder called projects in your home folder. Inside it, a practice folder, for small experiments and exercises from each chapter. A HelloDotnet folder, for the first app you’ll create in a few minutes. Actually, dotnet will create this folder for you. And later, from Chapter 17, a TaskFlow folder for the main project. Keeping things organised like this from day one will make your life much easier. Professional developers keep every project in its own folder, and so will you.
+Let’s agree on a simple folder layout for the book, so your work stays organised. Make a folder called `projects` in your home folder. Inside it, a `practice` folder, for small experiments and exercises from each chapter. A HelloDotnet folder, for the first app you’ll create in a few minutes. Actually, dotnet will create this folder for you. And later, from Chapter 17, a TaskFlow folder for the main project. Keeping things organised like this from day one will make your life much easier. Professional developers keep every project in its own folder, and so will you.

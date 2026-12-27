@@ -9,9 +9,9 @@ lesson: 8
 
 {{picture 21-143-0 | A diagram of one request. Kestrel receives the bytes and makes an HttpContext. RequestTimingMiddleware starts its stopwatch. UseRouting chooses TasksController.Done. DI creates the controller. Done(1) runs: MarkDone, and it logs “Task 1 marked done”. 302 to /tasks goes back out. The timing logs “POST /tasks/1/done -> 302 in … ms”. The scope ends, and scoped services are disposed.}}
 
-Let’s put the whole chapter together, by following one real request, from the console you saw earlier: clicking Done on write report, which sends POST `/tasks/1/done`. Kestrel receives the request, and creates an `HttpContext` for it, along with a new scope for scoped services. The `RequestTimingMiddleware` starts its stopwatch, and calls next. Routing looks at the method and the path, and chooses the tasks controller’s Done action. Dependency injection creates a tasks controller, giving it the singleton repository, the time provider, and a logger. Done runs, with id one from the route.
+Let’s put the whole chapter together, by following one real request, from the console you saw earlier: clicking Done on “Write report”, which sends POST `/tasks/1/done`. Kestrel receives the request, and creates an `HttpContext` for it, along with a new scope for scoped services. The `RequestTimingMiddleware` starts its stopwatch, and calls `next`. Routing looks at the method and the path, and chooses the tasks controller’s Done action. Dependency injection creates a tasks controller, giving it the singleton repository, the `TimeProvider`, and a logger. Done runs, with id 1 from the route.
 
-It marks the task done, and logs, task one marked done. It returns a redirect, 302 to `/tasks`, which travels back out through the pipeline. The timing middleware gets control back, and logs: POST `/tasks/1/done`, 302 in 14 milliseconds. You saw that exact line earlier. And the scope ends: any scoped services are disposed. Then the browser follows the redirect, and the whole journey starts again, for GET `/tasks`. Every part of that journey is something you can now name, change, and debug.
+It marks the task done, and logs that. It returns a redirect, 302 to `/tasks`, which travels back out through the pipeline. The timing middleware gets control back, and logs: POST `/tasks/1/done`, 302 in 14 milliseconds. You saw that exact line earlier. And the scope ends: any scoped services are disposed. Then the browser follows the redirect, and the whole journey starts again, for GET `/tasks`. Every part of that journey is something you can now name, change, and debug.
 
 ### TaskFlow’s services: who needs what
 
@@ -23,7 +23,7 @@ It marks the task done, and logs, task one marked done. It returns a redirect, 3
 | `ILogger<T>` | singleton | – | TasksController, timing middleware |
 | TasksController | per request | repository, clock, logger | routing |
 
-Here’s TaskFlow’s services as a map: what each one needs, and who uses it. Drawing a table like this is a good habit, and a quick way to check the lifetime rule. `TimeProvider`: a singleton, needing nothing. The repository: a singleton, needing the time provider, which is also a singleton. Allowed: same or longer lifetime. Options and loggers: singletons, provided by the framework. And the controller: ASP.NET Core creates a new one for every request, and it may use any of these, because they all live longer than it does. Every arrow points from a shorter life to an equal or longer one. No captives.
+Here’s TaskFlow’s services as a map: what each one needs, and who uses it. Drawing a table like this is a good habit, and a quick way to check the lifetime rule. `TimeProvider`: a singleton, needing nothing. The repository: a singleton, needing the `TimeProvider`, which is also a singleton. Allowed: same or longer lifetime. Options and loggers: singletons, provided by the framework. And the controller: ASP.NET Core creates a new one for every request, and it may use any of these, because they all live longer than it does. Every arrow points from a shorter life to an equal or longer one. No captives.
 
 ### Program.cs: Chapter 20 > Chapter 21
 
@@ -39,7 +39,7 @@ $ diff ch20/TaskFlow/Program.cs ch21/TaskFlow/Program.cs
 > // 1. The builder: configuration, logging and the list of services.
 ```
 
-Here’s the real difference between TaskFlow’s `Program.cs` at the end of Chapter 20 and now, piece by piece. Lines starting with a less than sign were removed; lines starting with greater than were added. First: the using for diagnostics went, with the inline middleware. Two usings came in, for the middleware and settings folders, and the first numbered comment.
+Here’s the real difference between TaskFlow’s `Program.cs` at the end of Chapter 20 and now, piece by piece. Lines starting with a less than sign were removed; lines starting with greater than were added. First: the `using` for diagnostics went, with the inline middleware. Two `using` lines came in, for the middleware and settings folders, and the first numbered comment.
 
 ```text
 9,10c11,12
@@ -52,11 +52,11 @@ Here’s the real difference between TaskFlow’s `Program.cs` at the end of Cha
 > // The clock: ask for TimeProvider instead of calling DateTime.Today directly.
 ```
 
-Then the repository’s registration changed: the old class on its own became the interface and the in memory class.
+Then the repository’s registration changed: the old class on its own became the interface and the in-memory class.
 
-Then new services: the time provider, and the start of the options registration.
+Then new services: the `TimeProvider`, and the start of the options registration.
 
-The rest of the options, health checks, and the comment that marks build.
+The rest of the options, health checks, and the comment that marks `Build`.
 
 ```text
 < // Log every request: method, path, status code and the time it took.
@@ -72,7 +72,7 @@ The rest of the options, health checks, and the comment that marks build.
 > app.UseMiddleware<RequestTimingMiddleware>();
 ```
 
-In the pipeline, the nine lines of inline middleware were replaced by one line: use middleware, request timing middleware.
+In the pipeline, the nine lines of inline middleware were replaced by one line: `UseMiddleware<RequestTimingMiddleware>()`.
 
 ```text
 > // 4. The endpoints: what can answer a request.
@@ -83,7 +83,7 @@ In the pipeline, the nine lines of inline middleware were replaced by one line: 
 > // 5. Start listening for requests.
 ```
 
-And finally, map health checks, and the last two numbered comments. Nothing about routes or controllers changed. This chapter was about the skeleton, not the features.
+And finally, `MapHealthChecks`, and the last two numbered comments. Nothing about routes or controllers changed. This chapter was about the skeleton, not the features.
 
 ### Every TaskFlow file this chapter touched
 
@@ -108,7 +108,7 @@ changed:  appsettings.Development.json
 changed:  appsettings.json
 ```
 
-And every file that changed. New folders: Middleware and Settings. In Services: the old `TaskRepository` file was replaced by `ITaskRepository` and `InMemoryTaskRepository`, plus the time provider helper. The controller, the view component and its view, the layout, the badge, two task views, view imports, and both settings files changed too. Most of those changes were small: asking for an interface instead of a class, or a time provider instead of `DateTime.Today`. Small, consistent changes like these are what make the bigger change, the database, easy.
+And every file that changed. New folders: `Middleware` and `Settings`. In `Services`: the old `TaskRepository` file was replaced by `ITaskRepository` and `InMemoryTaskRepository`, plus the `TimeProvider` helper. The controller, the view component and its view, the layout, the badge, two task views, `_ViewImports.cshtml`, and both settings files changed too. Most of those changes were small: asking for an interface instead of a class, or a `TimeProvider` instead of `DateTime.Today`. Small, consistent changes like these are what make the bigger change, the database, easy.
 
 ### A day in the life of TaskFlow on a server (Chapter 29)
 
@@ -126,7 +126,7 @@ When you release a new version, the platform asks the old one to stop. The stopp
 >
 > Then: change a log level with an environment variable, and stop the app with Ctrl+C to see the service stop.
 
-Guided exercise four. In TaskFlow, ask for `ILogger` of tasks controller, and log the three events: a missing task, as a warning; a task created; and a task marked done. Use templates with named placeholders, never dollar signs. Add the two health check lines, and visit `/health`. Then, in Arch Lab or your own empty project, write a background service that logs a message every five seconds, register it, and watch it in the console. Press Ctrl + C, and check that its last message appears.
+Guided exercise four. In TaskFlow, ask for an `ILogger<TasksController>`, and log the three events: a missing task, as a warning; a task created; and a task marked done. Use templates with named placeholders, never dollar signs. Add the two health check lines, and visit `/health`. Then, in `ArchLab` or your own empty project, write a background service that logs a message every five seconds, register it, and watch it in the console. Press Ctrl + C, and check that its last message appears.
 
 Finally, start TaskFlow with the variable `Logging__LogLevel__TaskFlow`, set to Warning, and confirm that the information messages disappear, while the warning stays.
 
@@ -148,6 +148,6 @@ And a recap of logging, background work, and health checks. Ask for `ILogger` of
 | Cannot consume scoped service 'Basket' from singleton 'MenuCache' | a captive dependency | lifetimes |
 | Cannot resolve scoped service 'OrderSession' from root provider | scoped service where there is no request | constructors |
 
-You’ve now seen three ways an app can refuse to start. They’re good failures: loud, immediate, and precise. Here they are together, so you’ll recognise them. `OptionsValidationException`: a setting breaks one of its rules. Look at the configuration, and the property named in the message. Cannot consume scoped service from singleton: a captive dependency. Look at the two lifetimes named in the message. Cannot resolve scoped service from root provider: a scoped service requested outside any request, usually in a middleware’s constructor, or a background service.
+You’ve now seen three ways an app can refuse to start. They’re good failures: loud, immediate, and precise. Here they are together, so you’ll recognise them. `OptionsValidationException`: a setting breaks one of its rules. Look at the configuration, and the property named in the message. “Cannot consume scoped service from singleton”: a captive dependency. Look at the two lifetimes named in the message. “Cannot resolve scoped service from root provider”: a scoped service requested outside any request, usually in a middleware’s constructor, or a background service.
 
 Look at the constructor. In each case, the message names the exact types. Read it slowly, and it tells you where to go.

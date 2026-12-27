@@ -32,7 +32,7 @@ Its Add method refuses bad quantities. Its Total is calculated in exactly one pl
 
 Two words are at the heart of this chapter: class and object. Let’s get them clear. A class is a blueprint. It describes what every menu item will have: a name and a price. Like a cookie cutter, or an architect’s plan for a house. A class on its own holds no real data. An object is a real thing built from that blueprint, with its own values. You create one with the word new. Coffee is one object: name Coffee, price 2.20. Cake is another object from the same class, with different values.
 
-And tea is a third. One class, as many objects as you like. Each object is also called an instance of the class. You’ve been doing this for a while without the words: every new List of string created a new object from the List class.
+And tea is a third. One class, as many objects as you like. Each object is also called an instance of the class. You’ve been doing this for a while without the words: every `new List<string>()` created a new object from the List class.
 
 ## Your first class {: data-t="306" }
 
@@ -40,15 +40,15 @@ And tea is a third. One class, as many objects as you like. Each object is also 
 
 {{code 10/FirstClass/Program.cs 1-17}}
 
-Here’s your first class, in a program called FirstClass. Look at the bottom first. The word class, then the name, MenuItem, in PascalCase, and curly braces. Inside: two fields. A field is a variable that belongs to the object. Each MenuItem object will have its own Name and its own Price. Public means that code outside the class can use them. Classes go after the top-level statements, just like methods did. Line 2 creates an object: MenuItem `coffee = new` MenuItem, with brackets.
+Here’s your first class, in a program called FirstClass. Look at the bottom first. The word class, then the name, MenuItem, in PascalCase, and curly braces. Inside: two fields. A field is a variable that belongs to the object. Each MenuItem object will have its own Name and its own Price. Public means that code outside the class can use them. Classes go after the top-level statements, just like methods did. Line 2 creates an object: `MenuItem coffee = new MenuItem();`.
 
-The type of the variable is the class you just designed. New builds a fresh object in memory, and coffee now refers to it. Lines 3 and 4 set that object’s fields, with a dot. `coffee.Name = "Coffee"`. The dot means: inside this object, exactly as it did for `Console.WriteLine`. Lines 6 to 8 create a second, separate object, cake, with its own values. And the last two lines read the values back.
+The type of the variable is the class you just designed. `new` builds a fresh object in memory, and coffee now refers to it. Lines 3 and 4 set that object’s fields, with a dot. `coffee.Name = "Coffee"`. The dot means: inside this object, exactly as it did for `Console.WriteLine`. Lines 6 to 8 create a second, separate object, cake, with its own values. And the last two lines read the values back.
 
 ### FirstClass, running
 
 {{output 10/FirstClass}}
 
-The real output: coffee costs 2.20 cake costs 3.75. Two objects, each keeping its own data. This works, but it has the same weakness as tuples: anyone can set Price to minus five, or forget to set the name at all. Public fields like these are actually rare in real C# code. In the next few minutes, you’ll replace them with properties and a constructor, which let the class protect its own data. That’s the difference between a bag of values and a real object.
+The real output: coffee costs 2.20, cake costs 3.75. Two objects, each keeping its own data. This works, but it has the same weakness as tuples: anyone can set Price to minus five, or forget to set the name at all. Public fields like these are actually rare in real C# code. In the next few minutes, you’ll replace them with properties and a constructor, which let the class protect its own data. That’s the difference between a bag of values and a real object.
 
 ### The words of object-oriented programming
 
@@ -73,7 +73,7 @@ Here are the words of object-oriented programming, which you’ll hear constantl
 
 Before writing more code, a question every beginner asks: how do I know which classes to create? Here’s a simple, reliable trick that professionals use too. Describe what happens in plain sentences, as if you were explaining it to a friend. A customer orders coffee and cake. The order has lines. The till prints a receipt. The nouns, the things, are candidates for classes: customer, order, line, `MenuItem`, receipt. Not every noun becomes a class.
 
-The receipt, for example, could just be text that the order produces. But it’s a good start. Describing words, like a name, a price, a quantity, or a total, become properties. Verbs, the actions, become methods: add an item, calculate the total, print the receipt. Ask: which object should do this? Usually it’s the object that owns the data the action needs. The order owns the lines, so the order calculates the total. And rules, like a quantity must be from 1 to 20 go inside the class that owns that data, so they can never be skipped.
+The receipt, for example, could just be text that the order produces. But it’s a good start. Describing words, like a name, a price, a quantity, or a total, become properties. Verbs, the actions, become methods: add an item, calculate the total, print the receipt. Ask: which object should do this? Usually it’s the object that owns the data the action needs. The order owns the lines, so the order calculates the total. And rules, like a quantity must be from 1 to 20, go inside the class that owns that data, so they can never be skipped.
 
 You’ll see this exact design in the case study, and it’s how you’ll design TaskFlow too: a task has a title and a due date, and can be marked done.
 
@@ -87,9 +87,9 @@ You’ll see this exact design in the case study, and it’s how you’ll design
 | `Console`, `Math` | Static classes: only static members |
 | `FormatException`, `ArgumentException` | Classes that inherit from Exception |
 
-Before we go on, here’s something that might surprise you. You’ve been using classes since Chapter 5. They were written by the .NET team, with exactly the tools you’re about to learn. List and Dictionary are classes. The type in angle brackets makes them generic: the same class works for any item type you choose. That’s why new List of string creates an object. String is a class too, but a special one: once a string object is created, it can never be changed. ToUpper gives you a new string. Int, decimal, bool, and DateTime are structs, which are value types.
+Before we go on, here’s something that might surprise you. You’ve been using classes since Chapter 5. They were written by the .NET team, with exactly the tools you’re about to learn. List and Dictionary are classes. The type in angle brackets makes them generic: the same class works for any item type you choose. That’s why `new List<string>()` creates an object. String is a class too, but a special one: once a string object is created, it can never be changed. ToUpper gives you a new string. Int, decimal, bool, and DateTime are structs, which are value types.
 
-You’ll see what that means later in this chapter. Console and Math are static classes, holding only static members. That’s why you never write new Console. And the exceptions you’ve seen, like FormatException, are classes that inherit from a class called Exception. By the end of this chapter, every row of this table will make complete sense.
+You’ll see what that means later in this chapter. Console and Math are static classes, holding only static members. That’s why you never write `new Console()`. And the exceptions you’ve seen, like FormatException, are classes that inherit from a class called Exception. By the end of this chapter, every row of this table will make complete sense.
 
 ## Properties {: data-t="636" }
 
@@ -97,7 +97,7 @@ You’ll see what that means later in this chapter. Console and Math are static 
 
 {{code 10/Properties/Program.cs 20-35}}
 
-In C#, an object’s data is normally exposed through properties, not public fields. A property looks like a field from the outside, but it can run code when it’s read or changed. Here’s a program called Properties. Line 22 is the simplest kind: an auto-property. Name, then get, semicolon, set, semicolon, in curly braces. Get means it can be read. Set means it can be changed. C# creates a hidden field to hold the value for you. Most properties you’ll write look exactly like this.
+In C#, an object’s data is normally exposed through properties, not public fields. A property looks like a field from the outside, but it can run code when it’s read or changed. Here’s a program called Properties. Line 22 is the simplest kind: an auto-property. It’s `Name { get; set; }`. `get` means it can be read. `set` means it can be changed. C# creates a hidden field to hold the value for you. Most properties you’ll write look exactly like this.
 
 Lines 24 to 35 are a full property, with a rule. The value is kept in a private field called price, on line 20. Private means only code inside the class can touch it. The get part just returns the field. The set part runs whenever someone assigns a new price. The new value arrives in a special variable called value. If it’s negative, the property throws an exception and refuses. Otherwise, it stores it. So it’s now impossible to give a menu item a negative price.
 
@@ -133,7 +133,7 @@ And an arrow with an expression: a calculated property, worked out fresh every t
 
 Let’s see two of those kinds in action: init, and a keyword called required. This program is called InitOnly. Settings has three properties with get and init. They can be set in an object initializer, and never again afterwards. Tables and VatRate have default values after the equals sign, so if you don’t set them, they’re eight and 23%. ShopName also has the word required. That means: whoever creates a Settings object must set this property in the initializer.
 
-Forgetting it is a build error, not a crash later. Line 2 sets the shop name and the tables. The real output: Sunny Cafe has 12 tables, VAT 23%. The P zero format shows a number as a percentage with no decimals. This is an easy way to make objects that are complete when created, and can’t be changed by accident afterwards. ASP.NET Core uses exactly this style for its settings.
+Forgetting it is a build error, not a crash later. Line 2 sets the shop name and the tables. The real output: Sunny Cafe has 12 tables, VAT 23%. The `P0` format shows a number as a percentage with no decimals. This is an easy way to make objects that are complete when created, and can’t be changed by accident afterwards. ASP.NET Core uses exactly this style for its settings.
 
 ### What init and required refuse
 
@@ -163,7 +163,7 @@ And you can combine both, as TaskFlow’s TaskItem will: the constructor takes t
 
 With an object initializer, someone could still forget to set the name. A constructor solves that. It’s a special method that runs when an object is created, and it can insist on the values it needs. Here’s a program called Constructors. The constructor, on line 13, looks like a method with the same name as the class, and no return type. It takes a name and a price. It checks them, and if they’re fine, it sets the properties.
 
-Now it’s impossible to create a menu item without a valid name and price. Notice the properties on lines 10 and 11 only have get. They’re set in the constructor, and can never change afterwards. A class can have more than one constructor, as long as their parameters differ. Line 21 is a second constructor with just a name. The part after the colon, this, name, zero m, means: run the other constructor with a price of zero. That avoids repeating the checks.
+Now it’s impossible to create a menu item without a valid name and price. Notice the properties on lines 10 and 11 only have get. They’re set in the constructor, and can never change afterwards. A class can have more than one constructor, as long as their parameters differ. Line 21 is a second constructor with just a name. The part after the colon, `this(name, 0m)`, means: run the other constructor with a price of zero. That avoids repeating the checks.
 
 {{output 10/Constructors}}
 

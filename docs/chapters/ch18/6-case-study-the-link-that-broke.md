@@ -9,13 +9,13 @@ lesson: 6
 >
 > A real bug, kept in a copy of TaskFlow called CaseLinks: the routes changed, but one link didn’t.
 
-Time for this chapter’s case study. It’s about a kind of bug that appears whenever routes change, and it’s easy to miss, because nothing crashes and nothing fails to build. Imagine this. In an earlier version of TaskFlow’s About page, someone wrote a friendly sentence: new here? Add your first task. With the link typed by hand. Then the routes changed, as they did in this chapter. I kept that situation in a copy of TaskFlow, called `CaseLinks`, so you can run it yourself.
+Time for this chapter’s case study. It’s about a kind of bug that appears whenever routes change, and it’s easy to miss, because nothing crashes and nothing fails to build. Imagine this. In an earlier version of TaskFlow’s About page, someone wrote a friendly sentence that invites new visitors to add their first task, with the link typed by hand. Then the routes changed, as they did in this chapter. I kept that situation in a copy of TaskFlow, called `CaseLinks`, so you can run it yourself.
 
 ### Step 1: the symptom
 
 {{picture 18-088-0 | Screenshot: CaseLinks after clicking “Add your first task”. The friendly page says “Page not found”.}}
 
-Step one: the symptom. On the About page, I clicked add your first task. And here’s what really appeared: page not found. At least it’s the friendly page now. The address bar shows  `/Tasks/Create`, with a capital T and a capital C. Curl confirmed 404 for that address. And one more check: Chapter 17’s address for a task, `/Tasks/Details/1`, was also 404 in `CaseLinks`. So old bookmarks are broken too.
+Step one: the symptom. On the About page, I clicked “Add your first task”. And here’s what really appeared: page not found. At least it’s the friendly page now. The address bar shows `/Tasks/Create`, with a capital T and a capital C. Curl confirmed 404 for that address. And one more check: Chapter 17’s address for a task, `/Tasks/Details/1`, was also 404 in `CaseLinks`. So old bookmarks are broken too.
 
 ### Step 2: the cause
 
@@ -29,7 +29,7 @@ This one couldn’t, because it wasn’t a tag helper. Fixing this one link is e
 
 {{code 18/LinkCrawler/Program.cs 5-19}}
 
-Step three: a tool. `LinkCrawler` is a small C# console program, created with dotnet new console. It starts at one page, follows every link to another page on the same site, and reports the status code of each one. It’s in this chapter’s code folder. Let’s read it. Lines 5 to 9: it needs one argument, the starting address. Lines 11 to 13: an HTTP client, the class C# programs use to send requests, like a browser without a screen. `AllowAutoRedirect` is false, so we can see redirects, instead of silently following them.
+Step three: a tool. `LinkCrawler` is a small C# console program, created with `dotnet new console`. It starts at one page, follows every link to another page on the same site, and reports the status code of each one. It’s in this chapter’s code folder. Let’s read it. Lines 5 to 9: it needs one argument, the starting address. Lines 11 to 13: an HTTP client, the class C# programs use to send requests, like a browser without a screen. `AllowAutoRedirect` is false, so we can see redirects, instead of silently following them.
 
 Lines 15 to 18: a queue of addresses still to visit, and a dictionary that remembers, for every address, which page linked to it. That’s how the report can say where a broken link was found.
 
@@ -92,7 +92,7 @@ A tool is only useful if you know its limits. Here’s what this crawler can’t
 1. **Fix the link:** in About.cshtml, write `<a asp-controller="Tasks" asp-action="Create">`. The routing system writes `/tasks/new`.
 2. **Keep old addresses alive:** in OldLinksController, `/Tasks/Create` and `/Tasks/Details/{id}` answer 301, to the new addresses.
 
-Step five: fix it, in two layers. First, the link itself: replace the hand-typed `href` with a tag helper, `asp-controller` Tasks, `asp-action` Create. Now it can never go out of date. Second, for every copy of the old address outside the app, in bookmarks, emails, and search engines: the `OldLinksController` you saw earlier, with its 301 redirects. That’s why TaskFlow has it. Either fix alone would leave a gap. Together, they cover both the links you control, and the ones you don’t.
+Step five: fix it, in two layers. First, the link itself: replace the hand-typed `href` with a tag helper, `asp-controller="Tasks"` and `asp-action="Create"`. Now it can never go out of date. Second, for every copy of the old address outside the app, in bookmarks, emails, and search engines: the `OldLinksController` you saw earlier, with its 301 redirects. That’s why TaskFlow has it. Either fix alone would leave a gap. Together, they cover both the links you control, and the ones you don’t.
 
 ### Step 6: check the fix
 
@@ -109,7 +109,7 @@ $ dotnet run -- http://localhost:5135/
 Checked 19 addresses, 0 broken.
 ```
 
-Step six: check the fix the same way the problem was found. Here’s the end of the crawler’s real report on the finished TaskFlow. Every address answered 200. Checked 19 addresses, zero broken, and the exit code was 0. And with curl, the old addresses answered 301, as you saw earlier. Whenever you change routes, run a crawler like this one. It turns can’t-miss-anything into a ten-second check.
+Step six: check the fix the same way the problem was found. Here’s the end of the crawler’s real report on the finished TaskFlow. Every address answered 200. Checked 19 addresses, zero broken, and the exit code was 0. And with curl, the old addresses answered 301, as you saw earlier. Whenever you change routes, run a crawler like this one. It turns a careful search into a ten-second check.
 
 ### Other ways to catch broken links
 
@@ -118,7 +118,7 @@ Step six: check the fix the same way the problem was found. Here’s the end of 
 - **The browser’s Network tab:** shows every request a page makes, and its status.
 - **Automatic tests:** Chapter 28: request every important address on every change.
 
-The crawler is one tool. Here are others that work well together. Prevention first: use tag helpers, and redirect to action, everywhere, so that links can’t go out of date. The request log you added: 404s in the log show you real visitors arriving at dead addresses, including ones the crawler can’t see, like old bookmarks. The browser’s developer tools, on the Network tab, show every request a page makes, with its status code, which is great for one page at a time. And automatic tests, in Chapter 28, which can request every important address every time you change the code.
+The crawler is one tool. Here are others that work well together. Prevention first: use tag helpers, and `RedirectToAction`, everywhere, so that links can’t go out of date. The request log you added: 404s in the log show you real visitors arriving at dead addresses, including ones the crawler can’t see, like old bookmarks. The browser’s developer tools, on the Network tab, show every request a page makes, with its status code, which is great for one page at a time. And automatic tests, in Chapter 28, which can request every important address every time you change the code.
 
 ## Guided exercise 3 {: data-t="4819" }
 
@@ -128,9 +128,9 @@ The crawler is one tool. Here are others that work well together. Prevention fir
 >
 > 301s for `/Tasks/Details/{id}` and `/Tasks/Create`, then `dotnet new console -n LinkCrawler`. Fix every broken link it finds.
 
-Guided exercise three. Add the `OldLinksController`, with its two permanent redirects, and test them with curl `-i`. Check the status, 301 and the Location header. Then create the crawler: dotnet new console, `-n` `LinkCrawler`, and type in the program, reading each part as you go. Run it against your own TaskFlow. If you’ve typed any links by hand in your views, it may find something. Fix every broken link with a tag helper, and run it again, until it reports zero broken.
+Guided exercise three. Add the `OldLinksController`, with its two permanent redirects, and test them with `curl -i`. Check the status, 301, and the `Location` header. Then create the crawler with `dotnet new console -n LinkCrawler`, and type in the program, reading each part as you go. Run it against your own TaskFlow. If you’ve typed any links by hand in your views, it may find something. Fix every broken link with a tag helper, and run it again, until it reports zero broken.
 
-And a final experiment: open the developer tools in your browser, on the Network tab, and visit an old address. You’ll see the 301 and then the request for the new address.
+And a final experiment: open the developer tools in your browser, on the Network tab, and visit an old address. You’ll see the 301, and then the request for the new address.
 
 ### Your test plan for this chapter’s TaskFlow
 
@@ -153,9 +153,9 @@ Here’s a complete test plan for your TaskFlow at the end of this chapter. Ever
 - **A, tasks by priority:** `GET /tasks/priority/{level}`: only high, medium or low (a regex constraint). Anything else is 404. Reuse the Index view.
 - **B, search:** `GET /tasks/search?q=…`: tasks whose title contains q (any case). An empty q redirects to `/tasks`. Add a small GET form on the list.
 
-Two independent exercises. The solution is the Task Flow Practice project, under Solutions, and I ran it. Practice A: `/tasks/priority/high`, medium, or low, which shows only those tasks. Use a regex constraint so that any other word gives 404. Reuse the Index view, with a heading that says how many tasks there are. Practice B: a search. `/tasks/search`, question mark, q equals some text, shows the tasks whose titles contain that text, ignoring capital letters.
+Two independent exercises. The solution is the `TaskFlowPractice` project, under Solutions, and I ran it. Practice A: `/tasks/priority/high`, medium, or low, which shows only those tasks. Use a regex constraint so that any other word gives 404. Reuse the Index view, with a heading that says how many tasks there are. Practice B: a search. An address like `/tasks/search?q=report` shows the tasks whose titles contain that text, ignoring capital letters.
 
-If q is empty, redirect to the list. Add a small search form to the list page. It should use method GET, because searching doesn’t change anything, and so that search results can be bookmarked.
+If `q` is empty, redirect to the list. Add a small search form to the list page. It should use method GET, because searching doesn’t change anything, and so that search results can be bookmarked.
 
 [Write tasks by priority here](practice.md#priority-page){ .btn } [Write the search here](practice.md#search-page){ .btn }
 
@@ -168,9 +168,9 @@ If q is empty, redirect to the list. Add a small search form to the list page. I
 - **B:** when `string.IsNullOrWhiteSpace(q)`, return `RedirectToAction(nameof(Index))`.
 - **Both:** set `ViewData["Show"]` and `ViewData["Sort"]`, which the Index view reads.
 
-Try both exercises yourself first. If you’re stuck, here are some hints. For A, the regex is: a caret, then high, medium, or low in brackets, separated by vertical bars, then a dollar sign. The caret means start, and the dollar means end, so the whole segment must be one of the three words. The tasks store High with a capital H, but the address uses small letters, so compare with ordinal ignore case. Both actions reuse the Index view, with return View, Index, and the list, and put a heading in `ViewData`, as in Chapter 17’s practice B.
+Try both exercises yourself first. If you’re stuck, here are some hints. For A, the regex is `^(high|medium|low)$`. The caret, `^`, means start, and the dollar sign means end, so the whole segment must be one of the three words. The tasks store High with a capital H, but the address uses small letters, so compare with `OrdinalIgnoreCase`. Both actions reuse the Index view, by returning `View` with the name “Index” and the list, and put a heading in `ViewData`, as in Chapter 17’s practice B.
 
-For B, the search form uses method get, and `asp-action` Search, with one input named q. Because it’s a GET form, the browser puts q in the query string for you. If q is empty or just spaces, redirect to Index. And remember that the Index view now reads `ViewData` show and sort, for the filter links. Any action that reuses the view should set them too, so the links and the bold current option make sense. The solution sets show to all, and sort to due.
+For B, the search form uses `method="get"`, and `asp-action="Search"`, with one input named `q`. Because it’s a GET form, the browser puts `q` in the query string for you. If `q` is empty or just spaces, redirect to Index. And remember that the Index view now reads `show` and `sort` from `ViewData`, for the filter links. Any action that reuses the view should set them too, so the links and the bold current option make sense. The solution sets `show` to `all`, and `sort` to `due`.
 
 ### The solution’s two actions
 
@@ -180,13 +180,13 @@ Here are the solution’s two actions. Practice A: the route uses a regex constr
 
 {{code 18/Solutions/TaskFlowPractice/Controllers/TasksController.cs 60-75}}
 
-Practice B: Search, with q from the query string. If it’s empty, redirect to Index. Otherwise, filter with Contains, again ignoring case.
+Practice B: Search, with `q` from the query string. If it’s empty, redirect to Index. Otherwise, filter with `Contains`, again ignoring case.
 
 ### The solutions, running
 
 {{picture 18-106-0 | Two screenshots. /tasks/priority/high: the heading “2 high priority tasks”, with Write report and Call supplier. /tasks/search?q=report: the heading “Tasks containing ‘report’”, with Write report.}}
 
-And the real results. `/tasks/priority/high`: two high priority tasks, write report and call supplier. With capital letters, HIGH, it also worked: regex constraints in routes ignore case. And `/tasks/priority/urgent` gave the friendly 404. And the search: I typed report, and clicked Search. The address became `/tasks/search`, question mark, `q=report`, and the page shows tasks containing report: just one. An empty search redirected to `/tasks`, with a 302.
+And the real results. `/tasks/priority/high`: two high priority tasks, “Write report” and “Call supplier”. With capital letters, HIGH, it also worked: regex constraints in routes ignore case. And `/tasks/priority/urgent` gave the friendly 404. And the search: I typed “report”, and clicked Search. The address became `/tasks/search?q=report`, and the page shows the tasks containing that word: just one. An empty search redirected to `/tasks`, with a 302.
 
 ### The solutions, tested with curl
 
@@ -199,7 +199,7 @@ And the real results. `/tasks/priority/high`: two high priority tasks, write rep
 | `GET /tasks/search?q=` | 302 Found, to `/tasks` |
 | `GET /tasks/search` | 302 Found, to `/tasks` |
 
-And here’s every test from the solution, with curl. Priority high, and HIGH in capitals: both 200. Urgent: 404 refused by the regex constraint. Search for report: 200. An empty q, and no q at all: both 302 Location `/tasks`. If your solution behaves the same way for all six, it’s correct, even if your code looks a little different from mine.
+And here’s every test from the solution, with curl. Priority high, and HIGH in capitals: both 200. Urgent: 404, refused by the regex constraint. Search for report: 200. An empty `q`, and no `q` at all: both 302, with Location `/tasks`. If your solution behaves the same way for all six, it’s correct, even if your code looks a little different from mine.
 
 ## Common mistakes {: data-t="5177" }
 
@@ -228,6 +228,6 @@ In TaskFlow, a GET to `/tasks/1/done`, which only accepts POST, answered 404. I 
 5. Still unsure? Set `Microsoft.AspNetCore.Routing` to Debug, and read why.
 6. Did your own code return `NotFound()`? Check the log’s timing and the action.
 
-And a checklist for the most common routing problem: an unexpected 404. Work through it in order. One: open `/debug/routes`, and check that the address you expect is in the list, spelled the way you think. Two: check the method. A GET to a POST-only action gives 404 in MVC. Three: check the constraints. Does every value pass? Zero fails min one. Four: does the action have an attribute route? Then the conventional addresses don’t reach it. Five: still unsure? Switch the routing category to debug, with an environment variable, and read routing’s own explanation.
+And a checklist for the most common routing problem: an unexpected 404. Work through it in order. One: open `/debug/routes`, and check that the address you expect is in the list, spelled the way you think. Two: check the method. A GET to a POST-only action gives 404 in MVC. Three: check the constraints. Does every value pass? Zero fails `min(1)`. Four: does the action have an attribute route? Then the conventional addresses don’t reach it. Five: still unsure? Switch the routing category to debug, with an environment variable, and read routing’s own explanation.
 
 And six: remember that your own code can return `NotFound` too, like Details for a missing task. If routing says the request matched an endpoint, the 404 came from your action.

@@ -20,7 +20,7 @@ chapter: 22
 - Foreign keys and `JOIN` (inner, left); indexes and query plans
 - From C#: connection, command, reader; parameters, never pasted text
 
-Let’s sum up. A database keeps data on disk, enforces rules, and serves many users at once. It stores rows in tables, each row identified by a primary key, and NULL means no value. Create table defines columns, types, and rules. Select asks questions: filter, sort, limit, count, and group. Insert, update, and delete change data, safely with where and transactions. Foreign keys link tables, joins combine them, and indexes make searches fast. And C# talks to a database with a connection, a command, and a reader, always with parameters.
+Let’s sum up. A database keeps data on disk, enforces rules, and serves many users at once. It stores rows in tables, each row identified by a primary key, and NULL means no value. `CREATE TABLE` defines columns, types, and rules. `SELECT` asks questions: filter, sort, limit, count, and group. `INSERT`, `UPDATE`, and `DELETE` change data, safely with `WHERE` and transactions. Foreign keys link tables, joins combine them, and indexes make searches fast. And C# talks to a database with a connection, a command, and a reader, always with parameters.
 
 ### Words from this chapter
 
@@ -56,4 +56,4 @@ CREATE INDEX IX_Tasks_Due ON Tasks (Due);
 PRAGMA foreign_keys = ON;   -- SQLite only
 ```
 
-That is a one-page cheat sheet, with the shapes of everything you’ve used. Reading: select with where, order by and limit; grouping; and a left join. Changing, inside a transaction: insert, update, delete, each with where, and commit, or rollback. And design: create table, create index, and SQLite’s foreign key pragma. Keep it next to you while you practise. After a few days, you won’t need it.
+That is a one-page cheat sheet, with the shapes of everything you’ve used. Reading: `SELECT` with `WHERE`, `ORDER BY` and `LIMIT`; grouping; and a `LEFT JOIN`. Changing, inside a transaction: `INSERT`, `UPDATE`, `DELETE`, the last two with `WHERE`, and `COMMIT`, or `ROLLBACK`. And design: `CREATE TABLE`, `CREATE INDEX`, and SQLite’s foreign key `PRAGMA`. Keep it next to you while you practise. After a few days, you won’t need it.

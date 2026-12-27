@@ -9,17 +9,17 @@ lesson: 5
 
 {{code 30/TaskFlow/Api/StepsApiController.cs 8-20}}
 
-Step five: the API, for programs. The comment lists its five endpoints, with their answers. And the attributes are exactly those of Chapter 26’s tasks API, copied on purpose. API controller: automatic 400 for invalid input. `SkipStatusCodePages`: errors stay JSON. `AutoValidateAntiforgeryToken`: posts and deletes need the X CSRF token header. Produces JSON. And Chapter 27’s rate limit for the API. Consistency is a feature. Someone who knows the tasks API can guess how the steps API behaves, and they’ll be right.
+Step five: the API, for programs. The comment lists its five endpoints, with their answers. And the attributes are exactly those of Chapter 26’s tasks API, copied on purpose. `[ApiController]`: automatic 400 for invalid input. `[SkipStatusCodePages]`: errors stay JSON. `[AutoValidateAntiforgeryToken]`: POST and DELETE need the `X-CSRF-TOKEN` header. `[Produces]`: the answers are JSON. And Chapter 27’s rate limit for the API. Consistency is a feature. Someone who knows the tasks API can guess how the steps API behaves, and they’ll be right.
 
 ### The API: reading and adding
 
 {{code 30/TaskFlow/Api/StepsApiController.cs 29-44}}
 
-Get all: null from the repository becomes 404. Otherwise, 200 with each step turned into a step DTO.
+`GetAll`: `null` from the repository becomes 404. Otherwise, 200, with each step turned into a `StepDto`.
 
 {{code 30/TaskFlow/Api/StepsApiController.cs 48-63}}
 
-Add: the same `StepInput` class as the form. If the text is empty, or too long, the API controller attribute answers 400 before this code even runs. And on success, `CreatedAtAction`: 201 with a Location header pointing at the new step’s own address, built from `GetById`’s route.
+`Add`: the same `StepInput` class as the form. If the text is empty, or too long, the `[ApiController]` attribute answers 400 before this code even runs. And on success, `CreatedAtAction`: 201, with a `Location` header pointing at the new step’s own address, built from `GetById`’s route.
 
 ### StepDto: only what a program needs
 
@@ -56,7 +56,7 @@ $ GET /api/tasks/5/steps
   …
 ```
 
-Here’s the API answering real requests, sent with Ana’s sign-in cookie, and her anti-forgery token for the posts and deletes. Get the steps of her task: 200 and a JSON array, in order of position. The first two are done, as I ticked them on the page. The pages and the API share one database, so they always agree.
+Here’s the API answering real requests, sent with Ana’s sign-in cookie, and her anti-forgery token for the posts and deletes. GET the steps of her task: 200, and a JSON array, in order of position. The first two are done, as I ticked them on the page. The pages and the API share one database, so they always agree.
 
 ### Quick check
 
@@ -79,7 +79,7 @@ Location: http://localhost:5135/api/tasks/5/steps/5
 }
 ```
 
-Post a step: return the keys. 201 created. The Location header points at the new step, 5, on task 5. And the body is the new step, at position five.
+POST a step, “Return the keys”: 201 Created. The `Location` header points at the new step, 5, on task 5. And the body is the new step, at position 5.
 
 ```text
 $ POST /api/tasks/5/steps
@@ -100,7 +100,7 @@ $ POST /api/tasks/5/steps
 }
 ```
 
-With an empty text: 400, and a problem details object, with the same message as the form: please write what the step is. One rule, written once, working in two places.
+With an empty text: 400, and a problem details object, with the same message as the form: “Please write what the step is.” One rule, written once, working in two places.
 
 ### The API, for real (3)
 
@@ -123,7 +123,7 @@ $ POST /api/tasks/5/steps
 }
 ```
 
-121 characters: 400, a step can be at most 120 characters.
+With 121 characters: 400, and the message about 120 characters.
 
 ```text
 $ POST /api/tasks/999/steps
@@ -141,7 +141,7 @@ $ POST /api/tasks/5/steps
   Request","status":400,"traceId":"00-d8c05e25024e7f8f6790c2242a2caa7d-d9d8cfa2aceeb596-00"}
 ```
 
-A task that doesn’t exist, 999: 404. And no anti-forgery token: 400 with no body. The request never reached the action. A malicious page could make Ana’s browser send this post, with her cookie, but it can’t read her token. That’s Chapter 26’s protection, inherited by simply copying an attribute.
+A task that doesn’t exist, 999: 404. And no anti-forgery token: 400, with no body. The request never reached the action. A malicious page could make Ana’s browser send this POST, with her cookie, but it can’t read her token. That’s Chapter 26’s protection, inherited by simply copying an attribute.
 
 ### The API, for real (4)
 
@@ -163,7 +163,7 @@ $ DELETE /api/tasks/5/steps/5
 (no body)
 ```
 
-Toggle the new step: 200 and the step, now done: true. Delete it: 204 no content.
+Toggle the new step: 200, and the step, now with `"done": true`. Delete it: 204 No Content.
 
 ```text
 $ DELETE /api/tasks/5/steps/5
@@ -191,7 +191,7 @@ $ GET /tasks/5   # the page, in Ben's browser
 Page not found - TaskFlow (dev)
 ```
 
-Then I registered Ben, in a separate browser, and he tried Ana’s task and steps, with his own valid token. Get the steps: 404. Toggle her first step: 404. Delete it: 404. And the task’s page, in his browser: page not found. Criterion six, by hand. The automated test checks the same thing on every run.
+Then I registered Ben, in a separate browser, and he tried Ana’s task and steps, with his own valid token. GET the steps: 404. Toggle her first step: 404. Delete it: 404. And the task’s page, in his browser: “page not found”. Criterion six, by hand. The automated test checks the same thing on every run.
 
 ### Criterion 7: deleting a task deletes its steps
 
@@ -210,7 +210,7 @@ $ sqlite3 -header -table taskflow.db 'SELECT Id, Text, Done, Position, TaskItemI
 +----+-----------------+------+----------+------------+
 ```
 
-And criterion seven, checked in the database itself. Here’s the Steps table, with sqlite three. Ana’s checklist on task 5, and two steps on a short-lived task, 6. Notice the positions on task 5: one to four, then six. Step five, return the keys, was deleted. Positions only need to be in order; gaps don’t matter.
+And criterion seven, checked in the database itself. Here’s the `Steps` table, with sqlite3. Ana’s checklist on task 5, and two steps on a short-lived task, 6. Notice the positions on task 5: 1 to 4, then 6. The step at position 5, “Return the keys”, was deleted. Positions only need to be in order; gaps don’t matter.
 
 ```text
 $ DELETE /api/tasks/6   # Ana deletes 'Short-lived task'
@@ -218,7 +218,7 @@ $ sqlite3 taskflow.db 'SELECT count(*) FROM Steps WHERE TaskItemId = 6;'
 0
 ```
 
-Then Ana deleted the short-lived task, through the API. Count the steps of that task: zero. The task repository only removed the task. Its steps were removed by the database, because of on delete cascade. A detail for the curious: sqlite three, on the command line, has foreign keys switched off by default, for old compatibility reasons: pragma foreign keys says 0. Entity Framework Core switches them on for every connection it opens, which is why the cascade worked. If you delete rows by hand in sqlite three, remember to switch them on first.
+Then Ana deleted the short-lived task, through the API. Count the steps of that task: zero. The task repository only removed the task. Its steps were removed by the database, because of `ON DELETE CASCADE`. A detail for the curious: sqlite3, on the command line, has foreign keys switched off by default, for old compatibility reasons: `PRAGMA foreign_keys` says 0. Entity Framework Core switches them on for every connection it opens, which is why the cascade worked. If you delete rows by hand in sqlite3, remember to switch them on first.
 
 ### The SQL of that delete
 
@@ -237,7 +237,7 @@ RETURNING 1;
 -- parameters: @p0='?' (DbType = Int32), @p1='?' (DbType = Int32)
 ```
 
-And the proof that the database did the work: the SQL Entity Framework sent for that delete. A select, to find the task, through My Tasks. Then one delete, from Tasks, with the version check from Chapter 24. Not a single statement about Steps. The two steps disappeared because of the foreign key’s on delete cascade, inside the database.
+And the proof that the database did the work: the SQL Entity Framework sent for that delete. A `SELECT`, to find the task, through `MyTasks`. Then one `DELETE`, from `Tasks`, with the version check from Chapter 24. Not a single statement about `Steps`. The two steps disappeared because of the foreign key’s `ON DELETE CASCADE`, inside the database.
 
 ### Quick check
 

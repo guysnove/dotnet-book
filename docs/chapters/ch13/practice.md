@@ -9,7 +9,7 @@ Write your page in the box and select “Check my answer”. You see your page w
 
 Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
-Open any `.html` file in `code/` by double-clicking it. After each change, save your `.css` file and refresh the browser (Ctrl+F5 or Cmd+Shift+R forces a fresh copy). Check every stylesheet with stylelint.
+Open any `.html` file in `code/13/` by double-clicking it. After each change, save your `.css` file and refresh the browser (Ctrl+F5 or Cmd+Shift+R forces a fresh copy). Check every stylesheet with stylelint.
 
 ## Guided exercise 1 — style your About me page (solution: `Ex_AboutMe`)
 Copy Chapter 11's About me page and add `<link rel="stylesheet" href="style.css">`. Then:
@@ -68,7 +68,7 @@ Rebuild the card yourself, one step at a time. Refresh after every step.
 
 ## Answers
 
-Every solution is in `code/`. The screenshots in the lessons are real Chromium screenshots of these files. The measurements came from the browser's computed styles (`getComputedStyle`) and element sizes (`getBoundingClientRect`), read back by `../shoot.py`. Contrast ratios were calculated with the standard WCAG formula.
+Every solution is in `code/13/`. The screenshots in the lessons are real Chromium screenshots of these files. The measurements came from the browser's computed styles (`getComputedStyle`) and element sizes (`getBoundingClientRect`). Contrast ratios were calculated with the standard WCAG formula.
 
 <details class="answer" markdown="1"><summary>Key results (real values)</summary>
 

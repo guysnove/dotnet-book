@@ -34,7 +34,7 @@ Let’s sum up. Authentication asks who you are; authorization asks what you may
 | Program.cs | cookie auth, fallback policy, middleware order |
 | TagHelpers/ShowWhenTagHelper.cs, _Layout | the menu changes when signed in |
 
-Here’s everything that changed in TaskFlow, so you can check your copy. New: the User class, and the account forms. Owners on tasks and projects, and the migration. New services: accounts, and the current user. The repositories, filtered by owner. New controllers: accounts, and admin. `Program.cs`: authentication, the fallback policy, and the middleware. And the menu, which changes when you sign in.
+Here’s everything that changed in TaskFlow, so you can check your copy. New: the `User` class, and the account forms. Owners on tasks and projects, and the migration. New services: accounts, and the current user. The repositories, filtered by owner. New controllers: accounts, and admin. `Program.cs`: authentication, the fallback policy, and the middleware. And the menu, which changes when you sign in.
 
 ### Before Chapter 26: check your TaskFlow
 
@@ -54,4 +54,4 @@ Before the next chapter, check your TaskFlow against this list. Signed out, only
 - **Chapter 27: Security.** XSS, CSRF, uploads, injection: the rest of the threat list.
 - **Chapter 28: Tests.** The two-account test and lockout, automated.
 
-This work continues in the next three chapters. In Chapter 26, the API will apply the same ownership rules, to programs instead of browsers. In Chapter 27, security covers the rest of the threat list, such as scripts injected into pages, which Http Only was protecting against. And in Chapter 28, the two-account test and the lockout will become automated tests, using a fake current user and a fake clock.
+This work continues in the next three chapters. In Chapter 26, the API will apply the same ownership rules, to programs instead of browsers. In Chapter 27, security covers the rest of the threat list, such as scripts injected into pages, which `HttpOnly` was protecting against. And in Chapter 28, the two-account test and the lockout will become automated tests, using a fake current user and a fake clock.

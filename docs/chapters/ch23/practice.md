@@ -14,7 +14,7 @@ A web page can’t open a real SQLite file. So each box has one more file: a tin
 ## Before you start
 - .NET 10 SDK. Install the migrations tool once: `dotnet tool install --global dotnet-ef` (check with `dotnet ef --version`; on Linux/macOS, `~/.dotnet/tools` must be on your PATH).
 - sqlite3 from Chapter 22, to look inside the database.
-- Code: `ch23/code/TaskFlow` (the app), `ch23/code/EfLab` (the café lab), `ch23/code/Solutions/TaskFlowPractice` (practice solutions).
+- Code: `code/23/TaskFlow` (the app), `code/23/EfLab` (the café lab), `code/23/Solutions/TaskFlowPractice` (practice solutions).
 - Every output in the answers is real: .NET SDK 10.0.114, EF Core 10.0.14, run on Sunday 8 November 2026 (due dates depend on that day).
 
 ## Guided exercise 1 — set up EF Core in your TaskFlow
@@ -43,7 +43,7 @@ A web page can’t open a real SQLite file. So each box has one more file: a tin
 If it's missing: is `EfTaskRepository` registered (not the in-memory one)? Does AddAsync call `SaveChangesAsync`?
 
 ## Guided exercise 4 — EfLab: predict, then run
-In `ch23/code/EfLab`: `dotnet build`. For each experiment, read its `case` in Program.cs, **write down the SQL you expect**, then run `dotnet run -- <name>` and compare.
+In `code/23/EfLab`: `dotnet build`. For each experiment, read its `case` in Program.cs, **write down the SQL you expect**, then run `dotnet run -- <name>` and compare.
 Order: query, query-variable, contains, to-query-string, page, aggregates, untranslatable, single, sensitive, add, track, forgot-save, no-tracking, remove, find-twice, add-order, bulk, update-detached, bulk-delete, n-plus-one, no-include, include, project, foreign-key, all-or-nothing, transaction, raw-sql.
 Then change `250` to `200` in "query", predict, and run (only Tea is left). Each run recreates cafe.db, so nothing you do lasts.
 

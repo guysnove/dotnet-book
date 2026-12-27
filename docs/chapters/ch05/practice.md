@@ -98,7 +98,7 @@ In each project folder that works: `dotnet new gitignore`, `git init`, `git add 
 
 ## Answers
 
-Every solution below was built and run with .NET SDK 10.0.114; the outputs shown are real. Full projects are in `code/`.
+Every solution below was built and run with .NET SDK 10.0.114; the outputs shown are real. Full projects are in `code/05/`.
 
 <details class="answer" markdown="1"><summary>Exercise 1</summary>
 

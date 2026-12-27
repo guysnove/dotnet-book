@@ -21,13 +21,13 @@ Format the numbers with two decimal places, in fixed-width columns. And print th
 
 Here’s the first part of CafeBill. Three constants: the price of a coffee, the price of a cake, and the tax rate, 23%, written as 0.23. All decimal, with the m suffix. The two questions. Notice that the questions themselves use interpolation with `F2`, so the prices are shown properly. Each answer is converted with `int.Parse`, using the pattern you now understand completely. Line 13 calculates the subtotal. Multiplication happens before addition, so this is coffees times the coffee price, plus cakes times the cake price.
 
-Here, an int is multiplied by a decimal. That’s fine: C# converts the int to a decimal automatically, and the result is a decimal. Line 14 calculates the tax, and rounds it to two decimal places with `Math.Round`, comma two. 14.10 times 0.23 is 3.243, and you can’t pay three tenths of a cent. Rounding at this point means the total really is the sum of the numbers printed on the bill. Line 15 adds up the total, and line 16 counts the items.
+Here, an int is multiplied by a decimal. That’s fine: C# converts the int to a decimal automatically, and the result is a decimal. Line 14 calculates the tax, and rounds it to two decimal places with `Math.Round`, giving it a second argument, 2. 14.10 times 0.23 is 3.243, and you can’t pay three tenths of a cent. Rounding at this point means the total really is the sum of the numbers printed on the bill. Line 15 adds up the total, and line 16 counts the items.
 
 ### CafeBill: printing the bill
 
 {{code 06/CafeBill/Program.cs 18-25}}
 
-And here’s the second part: printing. Lines 19 and 20 print one line for each product. The name, left-aligned in ten characters. The quantity, right-aligned in four. The price, in six, with two decimals. And the line total, in eight. Notice that a calculation, coffees times CoffeePrice, can go straight inside the braces. Line 21 prints a line of 35 dashes. New string, with a char and a number, makes a string by repeating that character. Much easier than typing 35 dashes, and easier to change.
+And here’s the second part: printing. Lines 19 and 20 print one line for each product. The name, left-aligned in ten characters. The quantity, right-aligned in four. The price, in six, with two decimals. And the line total, in eight. Notice that a calculation, coffees times CoffeePrice, can go straight inside the braces. Line 21 prints a line of 35 dashes. `new string`, with a char and a number, makes a string by repeating that character. Much easier than typing 35 dashes, and easier to change.
 
 And the last four lines print the subtotal, tax, total, and the number of items, all lined up on the right. The widths were chosen so the columns end in the same place.
 
@@ -35,7 +35,7 @@ And the last four lines print the subtotal, tax, total, and the number of items,
 
 {{picture 06-083-0 | CafeBill, running: a normal order and an empty answer. Terminal real output (paths shortened); $ dotnet run # typed: 3, 2; Subtotal 14.10; VAT 23% 3.24; TOTAL (EUR) 17.34; 0 items. Thank you! $ dotnet run # typed: 2, then just Enter; Sunny Cafe - new order; How many coffees (EUR 2.20 each)? 2; How many cakes (EUR 3.75 each)? Unhandled exception. System.FormatException: The input string '' was not in a correct format. at 1 value); at s); at Program.<Main>$(String[] args) in ../CafeBill/Program.cs:line 11}}
 
-Let’s test it. A normal order of three coffees and two cakes gives the bill you saw at the start of the chapter. I’ve cut the top of it here, to save space. Total, 17 34. Let’s double-check the maths ourselves, because a program that calculates money must be checked. 6.60 plus 7.50 is 14.10. 14.10 times 0.23 is 3.243, rounded to 3.24. 14.10 plus 3.24 is 17.34. Correct. Now the unusual input. Two coffees, and then I pressed enter without typing a number of cakes. Crash.
+Let’s test it. A normal order of three coffees and two cakes gives the bill you saw at the start of the chapter. I’ve cut the top of it here, to save space. The total is 17.34. Let’s double-check the maths ourselves, because a program that calculates money must be checked. 6.60 plus 7.50 is 14.10. 14.10 times 0.23 is 3.243, rounded to 3.24. 14.10 plus 3.24 is 17.34. Correct. Now the unusual input. Two coffees, and then I pressed enter without typing a number of cakes. Crash.
 
 FormatException: the input string, empty quotes, was not in a correct format, on line 11. The `??` only protected us from null. An empty string isn’t null, it’s text with no characters, and Parse can’t turn that into a number. A café can’t have its till crash every time someone presses enter too early. The fix is TryParse, plus a decision: if the answer isn’t a number, ask again. That’s the first thing you’ll build in Chapter 7. Finding the problem is already half the work, and you found it by testing with unusual input, just like in Chapter 5.
 

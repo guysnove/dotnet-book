@@ -15,7 +15,7 @@ Sunny Café sells drinks and food. Both have a name and a price. But drinks have
 
 {{code 10/Inheritance/Program.cs 35-50}}
 
-Line 28: class Drink, colon, Product. Read the colon as: is a kind of. A Drink is a kind of Product. It gets Name, Price, and Describe automatically, and adds Millilitres. Its constructor passes the name and price up to Product’s constructor, with colon, base. Base means: my parent class.
+Line 28: `class Drink : Product`. Read the colon as: is a kind of. A Drink is a kind of Product. It gets Name, Price, and Describe automatically, and adds Millilitres. Its constructor passes the name and price up to Product’s constructor, with `: base(…)`. `base` means: my parent class.
 
 {{output 10/Inheritance}}
 
@@ -41,11 +41,11 @@ CashPayment adds the amount given, and calculates the change. CardPayment stores
 
 {{code 10/Payments/Program.cs 5-20}}
 
-And line 11 uses is, with a pattern. P is CashPayment cash means: if this payment is really a cash payment, give me it as a variable called cash, so I can use its Change property. A plain Payment has no Change.
+And line 11 uses `is`, with a pattern. `p is CashPayment cash` means: if this payment is really a cash payment, give me it as a variable called cash, so I can use its Change property. A plain Payment has no Change.
 
 {{output 10/Payments}}
 
-The real output: 20 euros cash, given 25 so five euros change. And a card payment of 14.10. I also built two mistakes. New Payment gives error CS0144: cannot create an instance of the abstract type. And a class that inherits without writing Describe gives CS0534: does not implement inherited abstract member. Again, the compiler enforces the design.
+The real output: 20 euros cash, given 25, so five euros change. And a card payment of 14.10. I also built two mistakes. Writing `new Payment(…)` gives error CS0144: cannot create an instance of the abstract type. And a class that inherits without writing Describe gives CS0534: does not implement inherited abstract member. Again, the compiler enforces the design.
 
 ### ObjectBase: where ToString comes from
 
@@ -55,7 +55,7 @@ Earlier, I said every object has a ToString method. Where does it come from? Fro
 
 {{output 10/ObjectBase}}
 
-The real output. Plain’s ToString, inherited from object, just prints the class name. Named’s own ToString replaces it. GetType, also inherited from object, tells you the real type of any object at runtime. And p is object is true: every object is an object. That’s why you can override ToString in any class: it’s virtual in object, the parent of them all.
+The real output. Plain’s ToString, inherited from object, just prints the class name. Named’s own ToString replaces it. GetType, also inherited from object, tells you the real type of any object at runtime. And `p is object` is true: every object is an object. That’s why you can override ToString in any class: it’s virtual in object, the parent of them all.
 
 ### One call, many shapes: polymorphism
 
@@ -73,7 +73,7 @@ Inheritance shares code between closely related classes. But sometimes very diff
 
 {{code 10/Interfaces/Program.cs 22-37}}
 
-Three classes keep that promise, each in its own way. NoDiscount returns the amount unchanged. PercentDiscount takes off a percentage, rounded to cents. FixedDiscount takes off a fixed amount, but never goes below zero, thanks to `Math.Max`. The colon, IDiscount, means: this class implements the interface. If a class forgets one of the promised members, the build fails.
+Three classes keep that promise, each in its own way. NoDiscount returns the amount unchanged. PercentDiscount takes off a percentage, rounded to cents. FixedDiscount takes off a fixed amount, but never goes below zero, thanks to `Math.Max`. The part `: IDiscount` means: this class implements the interface. If a class forgets one of the promised members, the build fails.
 
 {{output 10/Interfaces}}
 
@@ -81,13 +81,13 @@ In PercentDiscount, notice `this.percent` on line 30. This means: the object its
 
 {{output 10/Interfaces}}
 
-And the loop treats all three the same way: as IDiscounts. The real output: 24.45, 22.01, and 23.45. 10% of 24.45 is 2.445, which `Math.Round` makes 244, using banker’s rounding, as you saw in Chapter 7. Interfaces are everywhere in ASP.NET Core. Later in the book, TaskFlow will have an interface for storing tasks, and the web pages will only know about that interface. That will let you swap a simple list for a real database, without changing a single page. Keep this idea in mind: code that depends on a promise, not on a particular class.
+And the loop treats all three the same way: as IDiscounts. The real output: 24.45, 22.01, and 23.45. 10% of 24.45 is 2.445, which `Math.Round` makes 2.44, using banker’s rounding, as you saw in Chapter 7. Interfaces are everywhere in ASP.NET Core. Later in the book, TaskFlow will have an interface for storing tasks, and the web pages will only know about that interface. That will let you swap a simple list for a real database, without changing a single page. Keep this idea in mind: code that depends on a promise, not on a particular class.
 
 ### Sorting: keeping a promise .NET defines
 
 {{code 10/Sorting/Program.cs 6-21}}
 
-.NET itself defines many interfaces, and when your class implements one, .NET’s own code can work with it. Here’s a program called Sorting. MenuItem implements IComparable of MenuItem. That interface promises one method: CompareTo, which compares this item with another, and returns a negative number if this one comes first, zero if they’re equal, and a positive number if it comes after. Here, items are compared by price, using decimal’s own CompareTo. And if the other item is null, this one comes after it.
+.NET itself defines many interfaces, and when your class implements one, .NET’s own code can work with it. Here’s a program called Sorting. MenuItem implements `IComparable<MenuItem>`. That interface promises one method: CompareTo, which compares this item with another, and returns a negative number if this one comes first, zero if they’re equal, and a positive number if it comes after. Here, items are compared by price, using decimal’s own CompareTo. And if the other item is null, this one comes after it.
 
 Now line 9 can simply call `menu.Sort`. List’s Sort method doesn’t know anything about menu items. It just knows that they keep the IComparable promise, so it can ask any two of them which comes first.
 
@@ -104,7 +104,7 @@ The real output: tea, coffee, cake, cheapest first. Of course, for one-off sorti
 | `IComparable<T>` | I can be compared, so I can be sorted | Sorting |
 | `IDisposable` | Call Dispose when you’ve finished with me | files and databases, later |
 
-You’ve already met several of .NET’s own interfaces without noticing. IEnumerable of T promises: you can loop over me with foreach. Lists, arrays, and dictionaries all keep that promise, which is why LINQ works on all of them. LINQ’s methods are written for IEnumerable, not for any particular collection. IReadOnlyList promises that you can read items by index, but not change them. You’ll see it protecting the order’s lines in the case study. IComparable, which you just implemented.
+You’ve already met several of .NET’s own interfaces without noticing. `IEnumerable<T>` promises: you can loop over me with foreach. Lists, arrays, and dictionaries all keep that promise, which is why LINQ works on all of them. LINQ’s methods are written for IEnumerable, not for any particular collection. IReadOnlyList promises that you can read items by index, but not change them. You’ll see it protecting the order’s lines in the case study. IComparable, which you just implemented.
 
 And IDisposable promises a Dispose method, for objects that hold things like open files or database connections, which must be released. You’ll meet it when TaskFlow talks to a database. Interfaces are how all of .NET fits together.
 

@@ -17,25 +17,25 @@ It has its own C# class, which can ask for services, like the task repository, t
 
 {{code 20/TaskFlow/ViewComponents/OverdueSummaryViewComponent.cs 7-22}}
 
-Here’s TaskFlow’s view component, in a new folder called `ViewComponents`. Line 7: public class, `OverdueSummaryViewComponent`, inheriting from `ViewComponent`. As with controllers and tag helpers, the name matters: without the words `ViewComponent`, it’s called overdue summary. Lines 9 to 14: a constructor that asks for the task repository, exactly like the tasks controller. Dependency injection passes in the same singleton. Lines 16 to 21: Invoke, which runs each time the component is placed on a page. It counts the overdue tasks, and returns View, with the count as the model. The comment says where that view lives.
+Here’s TaskFlow’s view component, in a new folder called `ViewComponents`. Line 7: a public class, `OverdueSummaryViewComponent`, inheriting from `ViewComponent`. As with controllers and tag helpers, the name matters: without the words `ViewComponent`, it’s called `OverdueSummary`. Lines 9 to 14: a constructor that asks for the task repository, exactly like the tasks controller. Dependency injection passes in the same singleton. Lines 16 to 21: `Invoke`, which runs each time the component is placed on a page. It counts the overdue tasks, and returns `View`, with the count as the model. The comment says where that view lives.
 
 ### Its view: Components/OverdueSummary/Default.cshtml
 
 {{code 20/TaskFlow/Views/Shared/Components/OverdueSummary/Default.cshtml 1-10}}
 
-The view component’s view lives in a special place: `Views/Shared` `/Components`, then a folder named after the component, overdue summary, and a file called `Default.cshtml`. That’s where View, with no name, looks. Line 1: `@model`, int: just the count. If it’s zero, a short green message: no overdue tasks. Otherwise, a red link, with the count, and task or tasks, to the list, showing the tasks still to do, sorted by due date. One overdue task, or two overdue tasks: small details like that make an app feel careful.
+The view component’s view lives in a special place: `Views/Shared/Components`, then a folder named after the component, `OverdueSummary`, and a file called `Default.cshtml`. That’s where `View`, with no name, looks. Line 1: `@model int`: just the count. If it’s zero, a short green message: no overdue tasks. Otherwise, a red link, with the count, and task or tasks, to the list, showing the tasks still to do, sorted by due date. One overdue task, or two overdue tasks: small details like that make an app feel careful.
 
 ### Placing it in the layout
 
 {{code 20/TaskFlow/Views/Shared/_Layout.cshtml 35-37}}
 
-And it’s placed in the layout, on line 36, right after the menu’s list of links: vc, colon, overdue summary. Vc stands for view component, and the name is written in small letters with dashes. This is a tag helper too, which is why it also depends on the add tag helper line for TaskFlow, as you just saw. There’s an older way to write the same thing, which you’ll see in tutorials: at await `component.InvokeAsync`, with the name in quotes. Both work. The tag helper form is easier to read, and your editor can check its name.
+And it’s placed in the layout, on line 36, right after the menu’s list of links: `<vc:overdue-summary />`. The letters `vc` stand for view component, and the name is written in small letters with dashes. This is a tag helper too, which is why it also depends on the `@addTagHelper` line for TaskFlow, as you just saw. There’s an older way to write the same thing, which you’ll see in tutorials: `@await Component.InvokeAsync`, with the name in quotes. Both work. The tag helper form is easier to read, and your editor can check its name.
 
 ### The same component, two different moments
 
 {{picture 20-073-0 | Two screenshots. Before: My tasks, with the red link “1 overdue task” in the menu. After Done, on the page About TaskFlow: “No overdue tasks” in green.}}
 
-Here it is working. On the left, the task list, with 1 overdue task in the menu. Then I clicked Done on write report. The menu immediately said no overdue tasks. And on the right, I opened the About page, which has nothing to do with tasks. The menu there says no overdue tasks too, in green. The about view didn’t change at all: the component did its own work, on every page.
+Here it is working. On the left, the task list, with 1 overdue task in the menu. Then I clicked Done on “Write report”. The menu immediately said that there were no overdue tasks. And on the right, I opened the About page, which has nothing to do with tasks. The menu there says no overdue tasks too, in green. The about view didn’t change at all: the component did its own work, on every page.
 
 ## View components, further {: data-t="3150" }
 
@@ -45,21 +45,21 @@ Here it is working. On the left, the task list, with 1 overdue task in the menu.
 >
 > `Invoke(string town)`: each attribute becomes an argument.
 
-TaskFlow’s view component takes no parameters. Many do. In UI Lab, a weather component shows a line about one town, and the page chooses the town with an attribute. The rule is simple: each parameter of Invoke becomes an attribute of the vc tag, with the same name, in small letters with dashes.
+TaskFlow’s view component takes no parameters. Many do. In `UiLab`, a weather component shows a line about one town, and the page chooses the town with an attribute. The rule is simple: each parameter of `Invoke` becomes an attribute of the `vc` tag, with the same name, in small letters with dashes.
 
 ### ViewComponents/WeatherViewComponent.cs
 
 {{code 20/UiLab/ViewComponents/WeatherViewComponent.cs 6-21}}
 
-Line 8: Invoke, with a string parameter called town. Lines 10 to 12, honestly: the weather is made up. It’s chosen from a list, using the length of the town’s name. A real app would ask a weather service, which would be passed in through the constructor, like TaskFlow’s repository. For this lab, the point is the parameter, not the weather. Line 13: return View, with a tuple, a pair of values, town and sky, as the model.
+Line 8: `Invoke`, with a string parameter called `town`. Lines 10 to 12, honestly: the weather is made up. It’s chosen from a list, using the length of the town’s name. A real app would ask a weather service, which would be passed in through the constructor, like TaskFlow’s repository. For this lab, the point is the parameter, not the weather. Line 13: return `View`, with a tuple, a pair of values, `town` and `sky`, as the model.
 
-Lines 17 to 21: a second component, called forgotten, which I left without a view on purpose. You’ll see it fail in a moment.
+Lines 17 to 21: a second component, called `Forgotten`, which I left without a view on purpose. You’ll see it fail in a moment.
 
 ### Views/Home/Index.cshtml
 
 {{code 20/UiLab/Views/Home/Index.cshtml 1-13}}
 
-On the home page, lines 11 and 12: `vc:weather`, `town="Brighton"`, and again with `town="Leeds"`. Two separate calls to Invoke, with two different arguments.
+On the home page, lines 11 and 12: `vc:weather`, `town="Brighton"`, and again with `town="Leeds"`. Two separate calls to `Invoke`, with two different arguments.
 
 ### Two towns, one component
 
@@ -74,13 +74,13 @@ Here’s the result: in Brighton today, rainy. In Leeds today, rainy. Both rainy
 | Every action sets `ViewBag.OverdueCount = …`, so the layout can show it. | The layout asks the component; the component asks the repository. |
 | Forget one action, and that page shows nothing, or crashes. | No action has to remember anything. |
 
-Here’s why view components exist, by showing what people do without them. It’s a pattern you’ll meet in older projects. The trap: every controller action puts the overdue count into view bag, so the layout can display it. Home, About, the task list, the details page, each action needs the same line. Add a new page, forget that line, and the menu is empty on that page, or worse, it crashes. With a view component, the layout asks the component, and the component asks the repository. No action has to remember anything, and a new page gets the count automatically. When you notice the same line being copied into many actions, just to feed the layout, think of a view component.
+Here’s why view components exist, by showing what people do without them. It’s a pattern you’ll meet in older projects. The trap: every controller action puts the overdue count into `ViewBag`, so the layout can display it. Home, About, the task list, the details page, each action needs the same line. Add a new page, forget that line, and the menu is empty on that page, or worse, it crashes. With a view component, the layout asks the component, and the component asks the repository. No action has to remember anything, and a new page gets the count automatically. When you notice the same line being copied into many actions, just to feed the layout, think of a view component.
 
 ### A view component on its own, from a controller
 
 {{code 20/UiLab/Controllers/LabController.cs 33-35}}
 
-A view component can also be returned directly by a controller action. Line 35: return View Component, weather, with an anonymous object holding the town. The response is just the component’s HTML, with no layout around it. Why would you want that? So JavaScript on a page can fetch a fresh copy of one piece, and replace it, without reloading the whole page. The same component draws the piece the first time, and every time after. Here’s what that address returns.
+A view component can also be returned directly by a controller action. Line 35: return `ViewComponent`, with the name “Weather”, and an anonymous object holding the town. The response is just the component’s HTML, with no layout around it. Why would you want that? So JavaScript on a page can fetch a fresh copy of one piece, and replace it, without reloading the whole page. The same component draws the piece the first time, and every time after. Here’s what that address returns.
 
 ### GET /lab/weather: just the fragment
 
@@ -89,13 +89,13 @@ $ curl -s localhost:5293/lab/weather
 <p b-moo1ybx25x class="weather">In Brighton today: rainy.</p>
 ```
 
-Status 200 OK, and one single line of HTML: a paragraph, with the CSS isolation attribute, and class weather. No doctype, no head, no menu. Fetching and swapping pieces of a page with JavaScript is beyond this chapter, but now you know the server side of it.
+Status 200 OK, and one single line of HTML: a paragraph, with the CSS isolation attribute, and the class `weather`. No doctype, no head, no menu. Fetching and swapping pieces of a page with JavaScript is beyond this chapter, but now you know the server side of it.
 
 ### A view component without its view
 
 {{picture 20-081-0 | Screenshot of the developer exception page. “InvalidOperationException: The view 'Components/Forgotten/Default' was not found. The following locations were searched: /Views/Lab/Components/Forgotten/Default.cshtml, /Views/Shared/Components/Forgotten/Default.cshtml”.}}
 
-Finally, the forgotten component, placed on a page with `vc:forgotten`. Its class exists, so the tag helper matched, and the project built. But it has no Default view. Status 500. The message: the view `Components/Forgotten/Default` was not found. The following locations were searched: `Views/Lab/Components/Forgotten`, and `Views/Shared` `/Components/Forgotten`. So view components’ views are looked for in the current controller’s folder first, then in Shared, inside Components, inside a folder named after the component. Create the file in one of those places, and it works.
+Finally, the forgotten component, placed on a page with `vc:forgotten`. Its class exists, so the tag helper matched, and the project built. But it has no `Default` view. The status is 500. The message says that the view `Components/Forgotten/Default` was not found, and lists where it searched: `Views/Lab/Components/Forgotten`, and `Views/Shared/Components/Forgotten`. So view components’ views are looked for in the current controller’s folder first, then in `Shared`, inside `Components`, inside a folder named after the component. Create the file in one of those places, and it works.
 
 ## View components {: data-t="3455" }
 
@@ -148,7 +148,7 @@ If you got the last one right, you’ve understood the most important rule of re
 >
 > Then test: the list, a details page, marking a task done, the About page, and removing the `@addTagHelper` line once.
 
-Guided exercise two. Create the status badge partial in `Views/Shared`, and use it in the list and on the details page. Write the priority tag helper, register it in view imports, and add the CSS. Then build the overdue summary view component, its Default view, and place it in the layout. Test: the list shows labels and badges. A details page shows its status. Mark the overdue task done, and watch the menu change, on every page.
+Guided exercise two. Create the status badge partial in `Views/Shared`, and use it in the list and on the details page. Write the priority tag helper, register it in `_ViewImports.cshtml`, and add the CSS. Then build the overdue summary view component, its `Default` view, and place it in the layout. Test: the list shows labels and badges. A details page shows its status. Mark the overdue task done, and watch the menu change, on every page.
 
 And try the experiment: remove the `addTagHelper` line for TaskFlow, view the source, and find your own tags, untouched. Then put it back.
 

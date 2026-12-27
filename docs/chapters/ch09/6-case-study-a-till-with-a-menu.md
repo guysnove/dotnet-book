@@ -29,7 +29,7 @@ And after the loop, one line: print the day report. Read the main part again, an
 
 {{code 09/CafeOrders/Program.cs 34-49}}
 
-And now the methods, below the main part. ReadItem takes the menu as a parameter. It accepts done, close, or any key on the menu, checked with ContainsKey. Anything else gets a polite message. Because the menu is passed in, the method would work with any menu.
+And now the methods, below the main part. ReadItem takes the menu as a parameter. It accepts “done”, “close”, or any key on the menu, checked with ContainsKey. Anything else gets a polite message. Because the menu is passed in, the method would work with any menu.
 
 {{code 09/CafeOrders/Program.cs 53-68}}
 
@@ -49,7 +49,7 @@ Here’s a complete real run. Customer one orders two coffees and a cake. The re
 
 {{picture 09-124-0 | CafeOrders, running. Terminal real output (same run, continued); Customer 2 (type 'done' to finish the order, 'close' to end the day); item: muffin; Sorry, isn't on the menu. item: tea; how many tea? 3; item: done; 3 x tea 5.40; Total: 5.40; Customer 3 (type 'done' to finish the order, 'close' to end the day); item: close; === End of day ===; Order 1: 8.15; Order 2: 5.40; 2 orders, takings 13.55, average 6.78, biggest 8.15}}
 
-Customer two asks for a muffin, which isn’t on the menu, so ReadItem politely refuses. Then three teas: 5.40. Then close, and the day report lists both orders individually, and the totals: 13.55, an average of 6.78 and a biggest order of 8.15. 13.55 divided by two is 6.775, which rounds to 6.78. The till now remembers every order, as promised. And look how easy it is to change. To sell juice, add one line to the menu dictionary. No other code changes, because every method works from the menu. Data-driven code like this is much easier to grow than code with the products written into it.
+Customer two asks for a muffin, which isn’t on the menu, so ReadItem politely refuses. Then three teas: 5.40. Then close, and the day report lists both orders individually, and the totals: 13.55, an average of 6.78, and a biggest order of 8.15. 13.55 divided by two is 6.775, which rounds to 6.78. The till now remembers every order, as promised. And look how easy it is to change. To sell juice, add one line to the menu dictionary. No other code changes, because every method works from the menu. Data-driven code like this is much easier to grow than code with the products written into it.
 
 ### A test plan for the till
 

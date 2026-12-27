@@ -15,7 +15,7 @@ lesson: 5
 4. **Message:** a required textarea, at most 500 characters.
 5. **Test:** submit it empty, then filled in, and read FormEcho’s output.
 
-Guided exercise one: a contact form. Save it in FormEcho’s wwwroot folder as `contact.html`, so you can open it at `localhost:5080` . It should use the post method, and send to `/echo`. A message is private, so POST is right. A name and an email address, both required, with the right input types, and autocomplete values name and email. A drop-down list for the topic, with three options. A required text area for the message, with a maximum of 500 characters.
+Guided exercise one: a contact form. Save it in FormEcho’s wwwroot folder as `contact.html`, so you can open it at `localhost:5080/contact.html`. It should use the POST method, and send to `/echo`. A message is private, so POST is right. A name and an email address, both required, with the right input types, and the autocomplete values `name` and `email`. A drop-down list for the topic, with three options. A required text area for the message, with a maximum of 500 characters.
 
 Then test it: submit it empty to see the validation, then fill it in and read what FormEcho received. Every control needs a label.
 
@@ -25,7 +25,7 @@ Then test it: submit it empty to see the validation, then fill it in and read wh
 
 {{code 12/FormEcho/wwwroot/contact.html 11-26}}
 
-Here’s one answer. The name and email inputs are required, and each has an autocomplete value. Notice the ids, c name and c email, are different from the names, name and email. The id is for the label. The name is what’s sent. They’re often the same, but they don’t have to be. The topic drop-down, with simple values.
+Here’s one answer. The name and email inputs are required, and each has an autocomplete value. Notice the ids, `c-name` and `c-email`, are different from the names, name and email. The id is for the label. The name is what’s sent. They’re often the same, but they don’t have to be. The topic drop-down, with simple values.
 
 {{code 12/FormEcho/wwwroot/contact.html 19-34}}
 
@@ -88,9 +88,9 @@ One reminder: a minimum length is a start, but the server must check passwords p
 | `current-password` / `new-password` | Logging in / creating a password |
 | `off` | Don’t suggest saved values (use rarely) |
 
-The autocomplete attribute is easy to forget, and it makes a big difference, especially on phones. Here are the values you’ll use most. Name, given name, and family name, for names. Email, and tel, for contact details. Street address and postal code, for addresses. Username, for a login name. Current password on a login form, and new password on a sign-up or change-password form. Password managers rely on these two to fill in, or suggest, the right password.
+The autocomplete attribute is easy to forget, and it makes a big difference, especially on phones. Here are the values you’ll use most. `name`, `given-name`, and `family-name`, for names. `email` and `tel`, for contact details. `street-address` and `postal-code`, for addresses. `username`, for a login name. `current-password` on a login form, and `new-password` on a sign-up or change-password form. Password managers rely on these two to fill in, or suggest, the right password.
 
-And off, which asks the browser not to suggest saved values. Use it rarely, for things like one-time codes. The full list is on MDN, under the autocomplete attribute.
+And `off`, which asks the browser not to suggest saved values. Use it rarely, for things like one-time codes. The full list is on MDN, under the autocomplete attribute.
 
 ## Guided exercise 3 {: data-t="2935" }
 

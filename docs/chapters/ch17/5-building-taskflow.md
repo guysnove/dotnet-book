@@ -11,15 +11,15 @@ lesson: 5
 >
 > TaskItem, TaskRepository, TasksController, and the views Index, Details and Create.
 
-You now know all the pieces. Let’s use them to build TaskFlow’s pages. Here’s the plan. A model class, task item, for one task. A class that keeps the list of tasks, called `TaskRepository`. A tasks controller, with actions for the list, one task’s details, adding a task, and marking a task as done. And three views: Index, Details, and Create. We’ll build them in that order, and run the app after each step.
+You now know all the pieces. Let’s use them to build TaskFlow’s pages. Here’s the plan. A model class, `TaskItem`, for one task. A class that keeps the list of tasks, called `TaskRepository`. A tasks controller, with actions for the list, one task’s details, adding a task, and marking a task as done. And three views: Index, Details, and Create. We’ll build them in that order, and run the app after each step.
 
 ### The model: Models/TaskItem.cs
 
 {{code 17/TaskFlow/Models/TaskItem.cs 1-16}}
 
-First, the model. Create a file called `TaskItem.cs`, in the Models folder. Line 1: the namespace, `TaskFlow.Models`, matching the folder. Line 4: a public class, `TaskItem`. Lines 6 to 10: five properties, the same information TaskFlow has had since Chapter 11. An Id number. A title, starting as an empty string. A priority, which starts as Medium. A due date, of type date only, with a question mark, so it can be null, meaning no due date.
+First, the model. Create a file called `TaskItem.cs`, in the Models folder. Line 1: the namespace, `TaskFlow.Models`, matching the folder. Line 4: a public class, `TaskItem`. Lines 6 to 10: five properties, the same information TaskFlow has had since Chapter 11. An `Id` number. A title, starting as an empty string. A priority, which starts as Medium. A due date, of type `DateOnly`, with a question mark, so it can be null, meaning no due date.
 
-And Done, true or false. And lines 13 to 16: a method, is overdue. It takes today’s date as a parameter, and returns true if the task isn’t done, has a due date, and that date is before today. Why pass today in, instead of reading the clock inside the method? Because it makes the method easy to test. In Chapter 28, you’ll write automatic tests for it, and choose any date you like for today.
+And `Done`, true or false. And lines 13 to 16: a method, `IsOverdue`. It takes today’s date as a parameter, and returns true if the task isn’t done, has a due date, and that date is before today. Why pass `today` in, instead of reading the clock inside the method? Because it makes the method easy to test. In Chapter 28, you’ll write automatic tests for it, and choose any date you like for today.
 
 [Write it here and check it](practice.md#overdue-item){ .btn }
 
@@ -29,29 +29,29 @@ And Done, true or false. And lines 13 to 16: a method, is overdue. It takes toda
 
 Next, a class that keeps the tasks. Make a new folder called Services, and in it, `TaskRepository.cs`. A repository is a common name for a class whose job is to store and find data. The controller will ask the repository for tasks, without knowing how they’re stored. Line 9: a private list of task items, where the tasks live, in the server’s memory. As the comment on line 6 says, they’re lost when the app stops.
 
-In Chapter 23 the repository will use a real database instead. The controller won’t need to know any SQL. It will only need small edits, because the methods also become asynchronous. Line 10: a lock. A web server answers many requests at the same time. If two requests changed the list at the very same moment, the list could be damaged. Lock blocks, which you’ll see below, make requests take turns with the list. You don’t need to understand the details yet: just know why it’s there. Lines 12 to 20: the constructor adds four sample tasks. New, followed by empty brackets and curly brackets, creates a task item and sets its properties: C# knows the type, because the list only holds task items. Their due dates are calculated from today: two days ago, tomorrow, in five days, and none. So whenever you run it, the first task is overdue, and the others aren’t.
+In Chapter 23, the repository will use a real database instead. The controller won’t need to know any SQL. It will only need small edits, because the methods also become asynchronous. Line 10: a lock. A web server answers many requests at the same time. If two requests changed the list at the very same moment, the list could be damaged. `lock` blocks, which you’ll see below, make requests take turns with the list. You don’t need to understand the details yet: just know why it’s there. Lines 12 to 20: the constructor adds four sample tasks. `new() { }` creates a task item and sets its properties: C# knows the type, because the list only holds task items. Their due dates are calculated from today: two days ago, tomorrow, in five days, and none. So whenever you run it, the first task is overdue, and the others aren’t.
 
 {{code 17/TaskFlow/Services/TaskRepository.cs 22-31}}
 
-Lines 23 to 31: get all. It returns the tasks sorted: unfinished ones first, then by due date. Tasks with no due date use the biggest possible date, so they go last. These are the LINQ methods, order by and then by, from Chapter 9.
+Lines 23 to 31: `GetAll`. It returns the tasks sorted: unfinished ones first, then by due date. Tasks with no due date use the biggest possible date, so they go last. These are the LINQ methods `OrderBy` and `ThenBy`, from Chapter 9.
 
 {{code 17/TaskFlow/Services/TaskRepository.cs 33-40}}
 
-Lines 34 to 40: find. It returns the task with that id, or null, if there isn’t one. That’s what the question mark after task item means.
+Lines 34 to 40: `Find`. It returns the task with that id, or `null`, if there isn’t one. That’s what the question mark after `TaskItem` means.
 
 {{code 17/TaskFlow/Services/TaskRepository.cs 42-51}}
 
-Lines 42 to 51: add. It works out the next id, one more than the biggest, creates the task, adds it, and returns it.
+Lines 42 to 51: `Add`. It works out the next id, one more than the biggest, creates the task, adds it, and returns it.
 
 {{code 17/TaskFlow/Services/TaskRepository.cs 53-66}}
 
-And lines 54 to 66: mark done. It finds the task, and returns false if there’s no such task. Otherwise, it sets Done to true, and returns true.
+And lines 54 to 66: `MarkDone`. It finds the task, and returns `false` if there’s no such task. Otherwise, it sets `Done` to `true`, and returns `true`.
 
 ### Registering the repository in Program.cs
 
 {{code 17/TaskFlow/Program.cs 1-11}}
 
-Now, how will the controller get the repository? Through dependency injection, which you met in Chapter 16. First, register it, in `Program.cs`. Line 1: using `TaskFlow.Services`, so `Program.cs` knows the class. And line 9: `builder.Services.AddSingleton`, `TaskRepository`. Singleton means: create one task repository, the first time it’s needed, and give that same object to everyone, for as long as the app runs. That’s exactly what we want: one shared list of tasks. Remember the other choice from Chapter 16: add scoped, which makes a new object for every request. For TaskFlow’s repository, that would be a serious bug. Keep that thought: it’s the subject of this chapter’s case study.
+Now, how will the controller get the repository? Through dependency injection, which you met in Chapter 16. First, register it, in `Program.cs`. Line 1: `using TaskFlow.Services`, so `Program.cs` knows the class. And line 9: `builder.Services.AddSingleton<TaskRepository>()`. Singleton means: create one task repository, the first time it’s needed, and give that same object to everyone, for as long as the app runs. That’s exactly what we want: one shared list of tasks. Remember the other choice from Chapter 16: `AddScoped`, which makes a new object for every request. For TaskFlow’s repository, that would be a serious bug. Keep that thought: it’s the subject of this chapter’s case study.
 
 [Write the repository here and check it](practice.md#task-store){ .btn }
 
@@ -72,19 +72,19 @@ And when the tasks move into a database, every action would need rewriting. A se
 
 {{code 17/TaskFlow/Controllers/TasksController.cs 6-21}}
 
-And now the controller. Create `TasksController.cs`, in the Controllers folder. Here’s the finished file. We’ll read the first half now, and the rest when we build the form. Line 6: public class `TasksController`, inheriting from Controller. Because of its name, it answers addresses starting with `/Tasks`. Lines 8 to 14: a private field for the repository, and a constructor with a `TaskRepository` parameter. You never create a controller yourself. For every request, ASP.NET Core creates a new tasks controller, sees that its constructor needs a task repository, and passes in the one registered in `Program.cs`. That’s dependency injection.
+And now the controller. Create `TasksController.cs`, in the Controllers folder. Here’s the finished file. We’ll read the first half now, and the rest when we build the form. Line 6: a public class, `TasksController`, inheriting from `Controller`. Because of its name, it answers addresses starting with `/Tasks`. Lines 8 to 14: a private field for the repository, and a constructor with a `TaskRepository` parameter. You never create a controller yourself. For every request, ASP.NET Core creates a new tasks controller, sees that its constructor needs a task repository, and passes in the one registered in `Program.cs`. That’s dependency injection.
 
-The constructor just keeps it in the field, for the actions to use. Lines 17 to 21: Index, for `/Tasks`. Get all the tasks from the repository, and return View, with the list as the model. That’s the whole action. It’s short because the work is shared out: the repository finds the data, the view displays it.
+The constructor just keeps it in the field, for the actions to use. Lines 17 to 21: Index, for `/Tasks`. Get all the tasks from the repository, and return `View`, with the list as the model. That’s the whole action. It’s short because the work is shared out: the repository finds the data, the view displays it.
 
 {{code 17/TaskFlow/Controllers/TasksController.cs 20-35}}
 
-Lines 24 to 32: Details, for `/Tasks/details/{id}`. Find the task. If it’s null, return `NotFound`. Otherwise, return View, with the task as the model. Checking for null before using the task is essential: someone can always type an address with an id that doesn’t exist.
+Lines 24 to 32: Details, for `/Tasks/Details/{id}`. Find the task. If it’s `null`, return `NotFound`. Otherwise, return `View`, with the task as the model. Checking for null before using the task is essential: someone can always type an address with an id that doesn’t exist.
 
 ### Views/Tasks/Index.cshtml: the task list
 
 {{code 17/TaskFlow/Views/Tasks/Index.cshtml 1-16}}
 
-Now the list view. Create a folder called Tasks, inside Views, matching the controller’s name, and in it, `Index.cshtml`. Line 1: `@model`, list of task item. The controller passed a list, so the view expects a list. Lines 2 to 6: a code block. The title, My tasks. Today’s date. And left: the number of tasks that aren’t done, counted with LINQ. Lines 10 to 13: if there’s a message waiting in something called `TempData`, show it in a green alert box. We’ll fill that in when we add tasks, so ignore it for now.
+Now the list view. Create a folder called Tasks, inside Views, matching the controller’s name, and in it, `Index.cshtml`. Line 1: `@model List<TaskItem>`. The controller passed a list, so the view expects a list. Lines 2 to 6: a code block. The title, My tasks. Today’s date. And `left`: the number of tasks that aren’t done, counted with LINQ. Lines 10 to 13: if there’s a message waiting in something called `TempData`, show it in a green alert box. We’ll fill that in when we add tasks, so ignore it for now.
 
 {{code 17/TaskFlow/Views/Tasks/Index.cshtml 23-38}}
 
@@ -92,7 +92,7 @@ Lines 15 to 18: a sentence, like three of four tasks still to do, and a link to 
 
 {{code 17/TaskFlow/Views/Tasks/Index.cshtml 36-51}}
 
-Otherwise, lines 26 to 54: a table, with a row for each task. Line 33: the row gets the class `task-done`, if the task is done. That class is in `site.css`, and makes the text grey, with a line through it. Line 34: the title, as a link to the Details action, with `asp-route` id set to the task’s id. Line 35: the priority.
+Otherwise, lines 26 to 54: a table, with a row for each task. Line 33: the row gets the class `task-done`, if the task is done. That class is in `site.css`, and makes the text grey, with a line through it. Line 34: the title, as a link to the Details action, with `asp-route-id` set to the task’s id. Line 35: the priority.
 
 ### Date format codes used in TaskFlow
 
@@ -105,11 +105,11 @@ Otherwise, lines 26 to 54: a table, with a row for each task. Line 33: the row g
 | `"ddd d MMM"` | the list’s format | Thu 5 Nov |
 | `"dddd d MMMM yyyy"` | the details page’s format | Thursday 5 November 2026 |
 
-Lines 36 to 42: the due date. Line 37 formats it, like Thu five Nov. If the date is null, `?.` gives null, and the two question marks replace it with a dash. Then, if the task is overdue, a red badge. And lines 43 to 50: for tasks that aren’t done, a small form, with a Done button. It’s a form, not a link, because it changes data, and changes should always be sent with POST. More on that very soon.
+Lines 36 to 42: the due date. Line 37 formats it, like Thu 5 Nov. If the date is `null`, `?.` gives `null`, and `??` replaces it with a dash. Then, if the task is overdue, a red badge. And lines 43 to 50: for tasks that aren’t done, a small form, with a Done button. It’s a form, not a link, because it changes data, and changes should always be sent with POST. More on that very soon.
 
-The view used `ToString` with a format, ddd d MMM. These little codes are worth knowing, because you’ll format dates on almost every page you build. A single d is the day of the month, without a leading zero: five, not oh five. Three ds give the short day name, Thu, and four give the full name, Thursday. Capital M is the month. Three give Nov, four give November. Watch the capital: small m means minutes, which is a classic mistake.
+The view used `ToString` with a format, `ddd d MMM`. These little codes are worth knowing, because you’ll format dates on almost every page you build. A single `d` is the day of the month, without a leading zero: 5, not 05. `ddd` gives the short day name, Thu, and `dddd` gives the full name, Thursday. Capital `M` is the month. `MMM` gives Nov, and `MMMM` gives November. Watch the capital: small `m` means minutes, which is a classic mistake.
 
-And four ys give the year. So ddd d MMM gives Thu five Nov, in the list, and the longer format gives Thursday five November 2026 on the details page. Day and month names come out in the server’s language. This server used English. A server set to French would write jeudi, and novembre. Keep that in mind when you deploy to a server in another country.
+And `yyyy` gives the year. So `ddd d MMM` gives Thu 5 Nov, in the list, and the longer format gives Thursday 5 November 2026, on the details page. Day and month names come out in the server’s language. This server used English. A server set to French would write jeudi, and novembre. Keep that in mind when you deploy to a server in another country.
 
 ### /Tasks: the list, built by the server
 
@@ -135,7 +135,7 @@ Sun 8 Nov
 </tr>
 ```
 
-Let’s look at the HTML of one row, as the browser received it. This is the row for Call supplier. The class attribute is empty, because the task isn’t done. The link’s `href` is `/Tasks/Details/2`, written by the tag helper. The date became Sun eight Nov. There’s no badge, because it isn’t overdue. And the form: method post, action `/Tasks/Done/2`. Inside it, after the button, there’s an input you didn’t write: type hidden, name `__RequestVerificationToken`, with a long, random value. I’ve shortened it.
+Let’s look at the HTML of one row, as the browser received it. This is the row for Call supplier. The class attribute is empty, because the task isn’t done. The link’s `href` is `/Tasks/Details/2`, written by the tag helper. The date became Sun 8 Nov. There’s no badge, because it isn’t overdue. And the form: method post, action `/Tasks/Done/2`. Inside it, after the button, there’s a hidden input you didn’t write, called `__RequestVerificationToken`, with a long, random value. I’ve shortened it.
 
 The form tag helper added it automatically. It’s a security measure, and you’ll see what it does at the end of this section.
 
@@ -143,7 +143,7 @@ The form tag helper added it automatically. It’s a security measure, and you�
 
 {{code 17/TaskFlow/Views/Tasks/Details.cshtml 1-16}}
 
-Next, the details view, for one task. Line 1: `@model`, `TaskItem`. Just one task this time. Line 3: the page’s title is the task’s own title. Line 7: the title again, as the heading. Lines 9 to 31: a description list, the dl element from Chapter 11, with three pairs: priority, due date, and status. The Bootstrap classes row, col SM two, and col SM ten, put each name and value side by side on wider screens.
+Next, the details view, for one task. Line 1: `@model TaskItem`. Just one task this time. Line 3: the page’s title is the task’s own title. Line 7: the title again, as the heading. Lines 9 to 31: a description list, the dl element from Chapter 11, with three pairs: priority, due date, and status. The Bootstrap classes `row`, `col-sm-2`, and `col-sm-10` put each name and value side by side on wider screens.
 
 {{code 17/TaskFlow/Views/Tasks/Details.cshtml 18-33}}
 
@@ -155,21 +155,21 @@ Line 14 formats the date in full: the day’s name, the date, the month’s name
 
 Line 33: a link back to the list.
 
-Click Write report in the list, and here’s its details page. The address: `/Tasks/Details/1`. Priority, High. Due, Thursday 5 November 2026. Status: overdue, in red. I also opened `/Tasks/Details/4`, Plan team lunch, which has no due date. Its page said: due, no due date, and status, to do. Both branches of the code work. When you test your own pages, always try the unusual cases too: a missing date, an empty list, a very long title.
+Click Write report in the list, and here’s its details page. The address: `/Tasks/Details/1`. Priority, High. Due, Thursday 5 November 2026. Status: overdue, in red. I also opened `/Tasks/Details/4`, Plan team lunch, which has no due date. Its page said that there was no due date, and that the status was “To do”. Both branches of the code work. When you test your own pages, always try the unusual cases too: a missing date, an empty list, a very long title.
 
 ### The whole journey of GET /Tasks/Details/1
 
 {{picture 17-086-0 | Eight steps. The browser sends GET /Tasks/Details/1. Middleware: is it a static file? No. Routing: Tasks, Details, id = 1. A new TasksController is made, with the TaskRepository. Details(1) calls Find(1) and gets the task. Details.cshtml, with @model TaskItem, makes HTML. _Layout.cshtml puts it at @RenderBody(). The response is 200 OK with the HTML.}}
 
-Let’s pause, and follow that one click from start to finish, because now you know every step. The browser sends GET `/Tasks/Details/1`. It passes through the middleware in `Program.cs`. Static assets checks whether it’s a file in wwwroot. It isn’t, so it carries on. Routing matches the default pattern: controller Tasks, action Details, and id one. ASP.NET Core creates a new tasks controller, and passes the singleton task repository into its constructor. It calls Details, with id one. Model binding filled in the one.
+Let’s pause, and follow that one click from start to finish, because now you know every step. The browser sends GET `/Tasks/Details/1`. It passes through the middleware in `Program.cs`. Static assets checks whether it’s a file in wwwroot. It isn’t, so it carries on. Routing matches the default pattern: controller Tasks, action Details, and id 1. ASP.NET Core creates a new tasks controller, and passes the singleton task repository into its constructor. It calls Details, with id one. Model binding filled in the one.
 
-The action asks the repository to find task one, and gets it back. The action returns View, with the task. The view, `Details.cshtml`, runs, with the task as its model, and sets the title. The layout runs, and places the view’s HTML `@RenderBody`. And the finished page goes back as the response: 200 OK. Then the browser asks for the stylesheets and scripts, as separate requests. All of that took a few milliseconds. When something goes wrong, this list of steps is your map: which step failed?
+The action asks the repository to find task one, and gets it back. The action returns View, with the task. The view, `Details.cshtml`, runs, with the task as its model, and sets the title. The layout runs, and places the view’s HTML at `@RenderBody`. And the finished page goes back as the response: 200 OK. Then the browser asks for the stylesheets and scripts, as separate requests. All of that took a few milliseconds. When something goes wrong, this list of steps is your map: which step failed?
 
 ### /Tasks/Details/99: a task that doesn’t exist
 
 {{picture 17-087-0 | Screenshot: /Tasks/Details/99. A blank page, with status 404 and an empty body.}}
 
-And one more unusual case: `/Tasks/details/99`. There’s no task 99, so Find returned null, and the action returned Not Found. Curl confirmed: 404, content length zero. And in the browser, a blank page. That’s the correct status code, and much better than a crash. Without the null check, the view would have tried to read `Model.Title` from null, and the visitor would get a 500 error instead. A friendlier not found page comes in Chapter 18.
+And one more unusual case: `/Tasks/Details/99`. There’s no task 99, so `Find` returned `null`, and the action returned `NotFound`. Curl confirmed: 404, content length zero. And in the browser, a blank page. That’s the correct status code, and much better than a crash. Without the null check, the view would have tried to read `Model.Title` from null, and the visitor would get a 500 error instead. A friendlier not found page comes in Chapter 18.
 
 ## Guided exercise 2 {: data-t="4816" }
 
@@ -183,6 +183,6 @@ Guided exercise two: build everything from this section yourself, in your own Ta
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-The model. The repository, in a Services folder. The registration, in `Program.cs`. The tasks controller, with Index and Details. Then the two views, in `Views/Tasks`. After each step, build with dotnet build, to catch mistakes early, rather than all at the end. Then test four things: the list, a details page, the task with no due date, and an id that doesn’t exist, which should give a blank page with status 404. If you get an error page instead, read its first lines carefully. The most common ones are coming up in the debugging section, with their real messages and fixes.
+The model. The repository, in a Services folder. The registration, in `Program.cs`. The tasks controller, with Index and Details. Then the two views, in `Views/Tasks`. After each step, build with `dotnet build`, to catch mistakes early, rather than all at the end. Then test four things: the list, a details page, the task with no due date, and an id that doesn’t exist, which should give a blank page with status 404. If you get an error page instead, read its first lines carefully. The most common ones are coming up in the debugging section, with their real messages and fixes.
 
 </details>

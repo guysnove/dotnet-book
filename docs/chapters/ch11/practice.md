@@ -9,7 +9,7 @@ Write your page in the box and select “Check my answer”. You see your page w
 
 Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
-Every exercise has a solution in `code/` (named below). Open any `.html` file in a browser by double-clicking it. Type your pages yourself, and check each one with a validator, either https://validator.w3.org/ or `html-validate`.
+Every exercise has a solution in `code/11/` (named below). Open any `.html` file in a browser by double-clicking it. Type your pages yourself, and check each one with a validator, either https://validator.w3.org/ or `html-validate`.
 
 ## Guided exercise 1 — an About me page (solution: `AboutMe`)
 1. Write the full skeleton from memory: `<!DOCTYPE html>`, `<html lang="en">`, a `<head>` with `charset`, `viewport` and `<title>`, then `<body>`.
@@ -52,7 +52,7 @@ Some lessons in this book show a picture of a program running. Choose one, and c
 
 ## Answers
 
-All solution pages are in `code/`. Every screenshot in the lessons was taken by opening these files in Chromium (headless Playwright). Every validator result came from html-validate 9.7.1 with its `recommended` rules, and every C# tool output from actually running the tool (.NET SDK 10.0.114).
+All solution pages are in `code/11/`. Every screenshot in the lessons was taken by opening these files in Chromium (headless Playwright). Every validator result came from html-validate 9.7.1 with its `recommended` rules, and every C# tool output from actually running the tool (.NET SDK 10.0.114).
 
 | Exercise | Solution | Checks (real results) |
 |---|---|---|

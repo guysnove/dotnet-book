@@ -27,13 +27,13 @@ Here’s the plan, as five steps in order. One: print a welcome message. Two: as
 
 Here’s the first part of the program, CafeReceipt. Two comment lines describe what the program does. Anyone opening this file knows immediately what it’s for. Step one. Print the welcome, and then an empty line, using WriteLine with nothing inside. Steps two and three. The two questions, each with Write and ReadLine, stored in variables called customer and drink. This is exactly the pattern from Greeter. And step four, which is new. `DateTime.Now` gives the current date and time, from the computer’s clock. `.ToString` turns it into a string, and the text in quotes says how to format it: four digits for the year, two for the month, and two for the day, with dashes between.
 
-Capital MM means month. Small m m would mean minutes, which is a classic mistake. The result goes into a string variable called today. Notice there’s no question mark after string here, because this method never returns null.
+Capital `MM` means month. Small `mm` would mean minutes, which is a classic mistake. The result goes into a string variable called today. Notice there’s no question mark after string here, because this method never returns null.
 
 ### CafeReceipt: step five, the receipt
 
 {{code 05/CafeReceipt/Program.cs 15-26}}
 
-And here’s step five, the receipt itself. First, an empty line, to separate the questions from the receipt. Then, one single WriteLine. Inside it, a dollar sign, and three double quotes. That’s an interpolated raw string literal. The dollar sign means curly braces will be filled in with values. The three quotes mean everything up to the closing three quotes is printed exactly as written, line by line. The receipt’s lines are written exactly as they should look. Customer, curly customer. Drink, curly drink. Date, curly today.
+And here’s step five, the receipt itself. First, an empty line, to separate the questions from the receipt. Then, one single WriteLine. Inside it, a dollar sign, and three double quotes. That’s an interpolated raw string literal. The dollar sign means curly braces will be filled in with values. The three quotes mean everything up to the closing three quotes is printed exactly as written, line by line. The receipt’s lines are written exactly as they should look. `{customer}`, `{drink}`, and `{today}` stand where the values should go.
 
 The values drop into place. And the closing three quotes, followed by the bracket and semicolon. There’s one more clever detail. See how every line inside is indented by four spaces, the same as the closing quotes? C# removes that shared indentation from every line. So the code can be neatly indented, while the printed receipt starts at the left edge. Compare this with writing 11 separate WriteLine statements. The raw string is far easier to read, and to change.
 
@@ -41,7 +41,7 @@ The values drop into place. And the closing three quotes, followed by the bracke
 
 {{picture 05-059-0 | CafeReceipt, running. Terminal real output (answers typed: Ben, Iced latte); $ dotnet run; Welcome to SUNNY CAFE! Your name: Ben; Your drink: Iced Latte; SUNNY CAFE; Date: 2026-11-04; Customer: Ana; Drink: Iced Latte; Thank you,! Enjoy.}}
 
-And here’s the real result, the same run you saw at the start of the chapter. Now you understand every line that produced it. The welcome. The two questions, answered with Ben, and Iced latte. Then the receipt: today’s date, the fourth of November, 2026 the day I ran the program. Customer Ben. Drink Iced latte. And a personal thank-you. When you run it, you’ll see your own date. Let’s think like the café owner for a moment.
+And here’s the real result, the same run you saw at the start of the chapter. Now you understand every line that produced it. The welcome. The two questions, answered with Ben, and Iced latte. Then the receipt: today’s date, the fourth of November 2026, the day I ran the program. Customer Ben. Drink Iced latte. And a personal thank-you. When you run it, you’ll see your own date. Let’s think like the café owner for a moment.
 
 What would they ask for next? Probably prices, and a total. That needs numbers and arithmetic, which is exactly what Chapter 6 teaches. Then they’d want to handle a customer who types nothing, which needs decisions, from Chapter 7. And then, several drinks per order, which needs loops and lists, from Chapters 8 and 9. Each new chapter will give you the tool for the next request. That’s how real software grows.
 
@@ -62,7 +62,7 @@ How would you fix it? You might shorten long values, or move them onto their own
 3. **Use an argument:** if a word is given after `dotnet run --`, use it as the café’s name.
 4. **Stretch:** print a short tagline under the café’s name, centred by hand.
 
-Here’s a challenge, to stretch what you’ve learned. Start from your own copy of CafeReceipt. Add a third question, for the size of the drink: small, medium, or large. And show it on the receipt. Show the time as well as the date. The format for hours and minutes is capital HH, colon, small mm. Capital HH means hours on a 24-hour clock. Use a command-line argument. If the user runs `dotnet run --` and a name, use that name as the café’s name on the receipt.
+Here’s a challenge, to stretch what you’ve learned. Start from your own copy of CafeReceipt. Add a third question, for the size of the drink: small, medium, or large. And show it on the receipt. Show the time as well as the date. The format for hours and minutes is `HH:mm`. Capital `HH` means hours on a 24-hour clock. Use a command-line argument. If the user runs `dotnet run --` and a name, use that name as the café’s name on the receipt.
 
 Look back at ArgsDemo for how to do that safely. And a stretch goal: add a short tagline under the café’s name, like Fresh coffee daily, and centre it by hand, by counting characters.
 
@@ -105,7 +105,7 @@ And your program must not crash when no arguments are given. Both are described 
 
 Let’s collect the common mistakes from this chapter in one place, so you can recognise them quickly. A missing semicolon gives CS1002. A wrong capital letter usually gives name does not exist, or does not contain a definition for. Single quotes around text give too many characters in character literal. Forgetting the dollar sign doesn’t give an error at all. Your braces are simply printed. That’s why you should always run your program and read its output carefully. Missing spaces don’t give an error either.
 
-The words just run together. Again, read your output. Running dotnet run in the wrong folder, which you saw in Chapter 4, gives couldn’t find a project to run. Use PWD to check where you are. And ignoring warnings. The program runs, so it’s tempting, but warnings point at real future problems. Notice that three of these mistakes produce no error message at all. The compiler can only check that your code is valid. It can’t check that it does what you meant. Only you can do that, by running it and reading the output carefully.
+The words just run together. Again, read your output. Running `dotnet run` in the wrong folder, which you saw in Chapter 4, gives couldn’t find a project to run. Use `pwd` to check where you are. And ignoring warnings. The program runs, so it’s tempting, but warnings point at real future problems. Notice that three of these mistakes produce no error message at all. The compiler can only check that your code is valid. It can’t check that it does what you meant. Only you can do that, by running it and reading the output carefully.
 
 ### Good habits to start today
 
@@ -117,7 +117,7 @@ The words just run together. Again, read your output. Running dotnet run in the 
 
 And here are five habits that will prevent most of those mistakes. Start them today, and they’ll serve you for your whole career. Work in small steps. Write two or three lines, then run the program. If you write 50 lines and then run it, and it breaks, the problem could be anywhere. If you write three, it’s in those three. Save, then run. Unsaved changes are the number one cause of the mystery: I changed it, but nothing changed. Read the output carefully. Compare it with what you expected, character by character: spaces, capitals, punctuation. Type the examples, don’t copy and paste them. It’s slower, but typing builds muscle memory, and you’ll make small mistakes that teach you how to read errors.
 
-And commit working code with Git, which you learned in Chapter 4. Each time a program works, git add dot, and git commit with a message. Then, if you break it later, you can always get back to the working version with git restore. A commit is a save point you can’t lose.
+And commit working code with Git, which you learned in Chapter 4. Each time a program works, type `git add .`, and `git commit` with a message. Then, if you break it later, you can always get back to the working version with `git restore`. A commit is a save point you can’t lose.
 
 ### Reading practice: what does this print?
 
@@ -127,4 +127,4 @@ And commit working code with Git, which you learned in Chapter 4. Each time a pr
 
 Let’s finish this section with a reading exercise. Professional developers spend more time reading code than writing it. This program uses almost everything from this chapter. Read it, and predict the exact output, before I reveal it. There are two small traps. Lines 1 and 2 create two string variables, with values. They don’t have a question mark, because they’re given text directly, so they can never be null. Notice that porto is written with a small p.
 
-Lines 3 and 4. Write prints `Order: `, and stays on the line. Then WriteLine joins drink with space x two. So: Order: Tea x two. Line 5 uses ToUpper inside the curly braces. You can call methods inside interpolation. So: From PORTO, in capitals, with love. Line 6 is the first trap. It’s commented out, so it doesn’t run. Done is never printed. And line 7 is the second trap. Two sets of braces, side by side: the length of Tea, which is three, and the length of porto, which is five. Interpolation puts them next to each other as text, so it prints 35. Not eight, because nothing adds them. Here’s the real output. Order: Tea x two. From PORTO, with love. 35. How did you do?
+Lines 3 and 4. Write prints `Order: `, and stays on the line. Then WriteLine joins `drink` with `" x2"`. So: `Order: Tea x2`. Line 5 uses ToUpper inside the curly braces. You can call methods inside interpolation. So: From PORTO, in capitals, with love. Line 6 is the first trap. It’s commented out, so it doesn’t run. Done is never printed. And line 7 is the second trap. Two sets of braces, side by side: the length of Tea, which is three, and the length of porto, which is five. Interpolation puts them next to each other as text, so it prints 35. Not eight, because nothing adds them. Here’s the real output. `Order: Tea x2`. `From PORTO, with love`. `35`. How did you do?

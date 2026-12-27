@@ -77,15 +77,15 @@ It talks to the database, reading and saving information. And it sends back a re
 
 {{code 03/ShopServer/Program.cs 1-15}}
 
-Here’s Sunny Shop’s real backend, written in C# with ASP.NET Core. It’s short, but it does real work. We’ll look at it in two parts. The first lines create the web application, just like the tiny server in Chapter 2. These two lines tell the server to send the HTML, CSS, and JavaScript files to the browser when they’re requested. So this one server provides the frontend files too. Here is the shop’s list of products: three products, each with an id number, a name, and a price.
+Here’s Sunny Shop’s real backend, written in C# with ASP.NET Core. It’s short, but it does real work. We’ll look at it in two parts. Lines 2 and 3 create the web application, just like the tiny server in Chapter 2. Lines 5 and 6 tell the server to send the HTML, CSS, and JavaScript files to the browser when they’re requested. So this one server provides the frontend files too. Lines 8 to 13 are the shop’s list of products: three products, each with an id number, a name, and a price.
 
-In a real shop, these would come from a database. We’re keeping them in memory to keep this example small. You’ll connect TaskFlow to a real database in Chapter 23. And this line creates an endpoint. An endpoint is a specific path that the backend answers. This one says: when a get request arrives for `/api/products`, send back the list of products. That’s exactly the request the JavaScript made.
+In a real shop, these would come from a database. We’re keeping them in memory to keep this example small. You’ll connect TaskFlow to a real database in Chapter 23. And line 15 creates an endpoint. An endpoint is a specific path that the backend answers. This one says: when a GET request arrives for `/api/products`, send back the list of products. That’s exactly the request the JavaScript made.
 
 ### Sunny Shop’s backend, in C# (part 2)
 
 {{code 03/ShopServer/Program.cs 17-28}}
 
-Now the second part, which handles placing an order. This endpoint answers post requests to `/api/orders`. Remember, post means: create something new. The order arrives in the body of the request, with a product id and a quantity. First, the backend looks for the product with that id. If there’s no such product, it returns 400, `BadRequest`. That’s validation: never trust that the request makes sense. Then it applies a business rule: the total is the product’s price, multiplied by the quantity.
+Now the second part, which handles placing an order. This endpoint answers POST requests to `/api/orders`. Remember, POST means: create something new. The order arrives in the body of the request, with a product id and a quantity. First, the backend looks for the product with that id. If there’s no such product, it returns 400 Bad Request. That’s validation: never trust that the request makes sense. Then it applies a business rule: the total is the product’s price, multiplied by the quantity.
 
 Notice that the price comes from the backend’s own list, not from the browser. Users can’t change it. And finally it returns 201, created, along with the new order’s details. The last lines start the server on port 5080, and describe the shape of a product and an order request.
 
@@ -119,9 +119,9 @@ HTTP/1.1 400 Bad Request
 "No such product"
 ```
 
-Let’s talk to this backend directly, without a browser, using curl. These are real requests and real responses. To keep the screen readable, I’ve hidden a few headers, and the content type header that was sent with each order request. First, get `/api/products`. The answer is 200 OK, with content type `application/json`, and a body that’s a JSON list of the three products. Square brackets for the list, curly brackets for each product. This is exactly what the frontend’s JavaScript received.
+Let’s talk to this backend directly, without a browser, using curl. These are real requests and real responses. To keep this short, I’ve hidden a few headers, and the content type header that was sent with each order request. First, GET `/api/products`. The answer is 200 OK, with content type `application/json`, and a body that’s a JSON list of the three products. Square brackets for the list, curly brackets for each product. This is exactly what the frontend’s JavaScript received.
 
-Second, a post to `/api/orders`, with a JSON body saying: product two, quantity three. The backend answers 201 created, and tells us the new order’s details. Three pairs of sunglasses at 24 dollars: a total of 72. The backend did the maths, using its own prices. And third, an order for product 99, which doesn’t exist. The backend’s validation caught it, and answered 400 `BadRequest`. The bad order was never accepted.
+Second, a post to `/api/orders`, with a JSON body saying: product two, quantity three. The backend answers 201 created, and tells us the new order’s details. Three pairs of sunglasses at 24 dollars: a total of 72. The backend did the maths, using its own prices. And third, an order for product 99, which doesn’t exist. The backend’s validation caught it, and answered 400 Bad Request. The bad order was never accepted.
 
 ### An API: the backend’s menu of requests
 
@@ -133,9 +133,9 @@ Second, a post to `/api/orders`, with a JSON body saying: product two, quantity 
 
 API means Application Programming Interface: an agreed list of requests a program will answer.
 
-What we’ve just been using has a name: an API. That stands for application programming interface. Don’t let the long name worry you. An API is simply an agreed list of requests that a program will answer, and what it will answer with. It’s like a restaurant’s menu. The menu tells customers exactly what they can order. Sunny Shop’s API menu has, so far, get `/api/products`, which lists all the products, and answers 200 with a JSON list.
+What we’ve just been using has a name: an API. That stands for application programming interface. Don’t let the long name worry you. An API is simply an agreed list of requests that a program will answer, and what it will answer with. It’s like a restaurant’s menu. The menu tells customers exactly what they can order. Sunny Shop’s API menu has, so far, GET `/api/products`, which lists all the products, and answers 200 with a JSON list.
 
-And post `/api/orders`, which places an order, and answers 201 with the order’s details, or 400 if the order doesn’t make sense. A real shop would also offer something like get `/api/orders/10` oh one, to see one order’s details. Our tiny shop hasn’t built that yet, so it would answer 404. The API is the contract between frontend and backend. As long as both sides keep to it, each can be changed independently. You’ll design and build TaskFlow’s API in Chapter 26, and even generate documentation for it automatically.
+And POST `/api/orders`, which places an order, and answers 201 with the order’s details, or 400 if the order doesn’t make sense. A real shop would also offer something like GET `/api/orders/1001`, to see one order’s details. Our tiny shop hasn’t built that yet, so it would answer 404. The API is the contract between frontend and backend. As long as both sides keep to it, each can be changed independently. You’ll design and build TaskFlow’s API in Chapter 26, and even generate documentation for it automatically.
 
 What does Sunny Shop’s backend answer? Predict the status code. Umbrella has the id 1.
 
@@ -145,7 +145,7 @@ What does Sunny Shop’s backend answer? Predict the status code. Umbrella has t
 
 {{picture 03-027-0 | A website in a browser and a phone app both talk to the same backend API, with the same rules for everyone. The backend talks to one database, the one source of truth.}}
 
-Here’s a big advantage of putting the rules in the backend and offering an API. Many different frontends can share one backend. A shop’s website, running in a browser,  and its phone apps, on iPhone and Android,  can all send requests to the same backend API. Every customer, on every device, gets the same prices and the same rules, because the rules live in one place. And all of them read and write the same database, so an order placed on your phone appears on the website instantly. Developers call this having one source of truth.
+Here’s a big advantage of putting the rules in the backend and offering an API. Many different frontends can share one backend. A shop’s website, running in a browser, and its phone apps, on iPhone and Android, can all send requests to the same backend API. Every customer, on every device, gets the same prices and the same rules, because the rules live in one place. And all of them read and write the same database, so an order placed on your phone appears on the website instantly. Developers call this having one source of truth.
 
 ## Backend architecture {: data-t="1642" }
 
@@ -169,7 +169,7 @@ It doesn’t know anything about HTTP or databases. It just applies the rules. A
 
 The ideas are the same in every language. What you learn here transfers.
 
-Backends can be written in many languages. In this book, you’ll use C# with ASP.NET Core, which is fast, secure, and widely used in banking, healthcare, government, and many other industries. Here’s C#, with its framework, ASP.NET Core. Java, with a framework called Spring, is popular with large companies. Python, with Django or Fast API, is popular with startups and data companies. JavaScript, and its stricter cousin TypeScript, can also run on servers, using `Node.js`.
+Backends can be written in many languages. In this book, you’ll use C# with ASP.NET Core, which is fast, secure, and widely used in banking, healthcare, government, and many other industries. Here’s C#, with its framework, ASP.NET Core. Java, with a framework called Spring, is popular with large companies. Python, with Django or FastAPI, is popular with startups and data companies. JavaScript, and its stricter cousin TypeScript, can also run on servers, using `Node.js`.
 
 And Go is popular for cloud infrastructure. Here’s the reassuring part. The ideas are the same in every language: requests, responses, endpoints, validation, business rules, and databases. Once you understand them in C#, learning another backend language is mostly learning new spelling.
 
@@ -188,4 +188,4 @@ You’ll install the core tools in Chapter 4.
 
 Here’s a preview of the tools you’ll use to build each tier. You don’t need to remember them now. Each will be introduced carefully when you need it. For the frontend, you’ll write code in an editor called Visual Studio Code, and test it in the browser, using the developer tools you met in Chapter 2. For the backend, you’ll also use Visual Studio Code, together with the .NET software development kit, or SDK, which builds and runs C# programs.
 
-You’ll test it with dotnet run, with curl, with the debugger, and by reading logs. For the database, you’ll write SQL at first, and later use a library called Entity Framework Core, which lets your C# code work with the database more easily. And across everything, you’ll use Git and GitHub to save the history of your work, plus automated tests that check your code every time you change it. You’ll install the core tools, step by step, in the very next chapter.
+You’ll test it with `dotnet run`, with curl, with the debugger, and by reading logs. For the database, you’ll write SQL at first, and later use a library called Entity Framework Core, which lets your C# code work with the database more easily. And across everything, you’ll use Git and GitHub to save the history of your work, plus automated tests that check your code every time you change it. You’ll install the core tools, step by step, in the very next chapter.

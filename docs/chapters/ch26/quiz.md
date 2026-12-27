@@ -32,7 +32,7 @@ Before the summary, a checklist you can use for any API you build. Addresses: no
 - `fetch()` + `textContent`: a page that uses the API.
 - OpenAPI describes what your code declares; minimal APIs: `Map…`, `TypedResults`, `AddValidation` (test it!).
 
-Let’s summarise. A web API answers programs, with JSON. Same HTTP you already knew, same rules, a different format. Methods say what to do, and status codes say what happened. `ApiController`, with `ControllerBase`, gives you automatic validation answers, JSON bodies, and `ProblemDetails`. DTOs out, input models in. The case study showed four real failures without them: a crash, an orphan task, a planted task, and a server error. With cookie sign-in: .NET 10 answers 401 for APIs, `SkipStatusCodePages` keeps errors as JSON, and the anti-forgery token travels in a header. Fetch, with `textContent`, gives you a page that uses the API safely.
+Let’s summarise. A web API answers programs, with JSON. Same HTTP you already knew, same rules, a different format. Methods say what to do, and status codes say what happened. `ApiController`, with `ControllerBase`, gives you automatic validation answers, JSON bodies, and `ProblemDetails`. DTOs out, input models in. The case study showed four real failures without them: a crash, an orphan task, a planted task, and a server error. With cookie sign-in: .NET 10 answers 401 for APIs, `SkipStatusCodePages` keeps errors as JSON, and the anti-forgery token travels in a header. `fetch`, with `textContent`, gives you a page that uses the API safely.
 
 And OpenAPI describes what your code declares, so declare the truth. Minimal APIs are a lighter style, with `TypedResults` and `AddValidation`, which you now know to test.
 
@@ -57,18 +57,18 @@ And over-posting: a client setting fields it shouldn’t, by adding them to the 
 
 - .NET 10: API endpoints get 401, not a redirect.
 - Status code pages turned the API’s 401 into HTML.
-- OpenAPI first described Create as 200, not 201.
+- OpenAPI first described `Create` as 200, not 201.
 - An internal record silently disabled minimal API validation.
 
-Before the quiz, let’s remember the four real surprises from this chapter. None of them came with an error message. Each one was found by looking carefully at a real answer. .NET 10 answers 401, not a redirect, for API endpoints: a recent change that older tutorials won’t mention. The friendly status code pages from [Chapter 18](../ch18/5-friendly-error-pages.md) turned the API’s 401 into an HTML page, until Skip Status Code Pages. The OpenAPI document first described Create as 200, until the code declared the truth. And one missing word, public, silently switched off validation in the minimal API.
+Before the quiz, let’s remember the four real surprises from this chapter. None of them came with an error message. Each one was found by looking carefully at a real answer. .NET 10 answers 401, not a redirect, for API endpoints: a recent change that older tutorials won’t mention. The friendly status code pages from [Chapter 18](../ch18/5-friendly-error-pages.md) turned the API’s 401 into an HTML page, until `SkipStatusCodePages`. The OpenAPI document first described `Create` as 200, until the code declared the truth. And one missing word, `public`, silently switched off validation in the minimal API.
 
 ### This chapter’s code
 
 | File or folder | What’s inside |
 | --- | --- |
-| code/TaskFlow | the API, the Quick list, OpenAPI |
-| code/CaseEntityApi | the case study’s shortcut API |
-| code/MinimalApiLab | the café menu |
-| code/Solutions/TaskFlowPractice | solutions A and B |
+| code/26/TaskFlow | the API, the Quick list, OpenAPI |
+| code/26/CaseEntityApi | the case study’s shortcut API |
+| code/26/MinimalApiLab | the café menu |
+| code/26/Solutions/TaskFlowPractice | solutions A and B |
 
-Everything is in the `code/26` folder of the [book’s code](https://github.com/guysnove/dotnet-book/tree/main/code/26). TaskFlow, with the API and the Quick list. Case Entity API, so you can reproduce the case study yourself, with curl. Minimal API Lab, the café menu. And the solutions to the independent exercises. The exercises themselves are on the [practice page](practice.md).
+Everything is in the `code/26` folder of the [book’s code](https://github.com/guysnove/dotnet-book/tree/main/code/26). TaskFlow, with the API and the Quick list. `CaseEntityApi`, so you can reproduce the case study yourself, with curl. `MinimalApiLab`, the café menu. And the solutions to the independent exercises. The exercises themselves are on the [practice page](practice.md).

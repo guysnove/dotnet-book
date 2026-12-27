@@ -35,9 +35,9 @@ A shop would also have tables for customers and orders, linked together by these
 
 {{code 03/database/shop.sql 1-6}}
 
-To talk to a relational database, we use a language called SQL. Some people say sequel, some say SQL. Both are fine. It stands for structured query language. Here’s the SQL that creates Sunny Shop’s database. Lines starting with two dashes are comments in SQL. Create table makes a new table. Here, a products table with an id, a name, and a price, and an orders table that records which product was ordered, and how many. Insert into adds rows.
+To talk to a relational database, we use a language called SQL. Some people say sequel, some say SQL. Both are fine. It stands for structured query language. Here’s the SQL that creates Sunny Shop’s database. Lines starting with two dashes are comments in SQL. `CREATE TABLE` makes a new table. Here, a products table with an id, a name, and a price, and an orders table that records which product was ordered, and how many. `INSERT INTO` adds rows.
 
-Here, our three products, and two orders. Order 10:01 is for product two, three times. Product two, you’ll remember, is the sunglasses. Notice that SQL reads almost like English. Create table products. Insert into orders. That was a deliberate design choice, made in the 1970s, so that people could ask questions of their data without being expert programmers.
+Here, our three products, and two orders. Order 1001 is for product two, three times. Product two, you’ll remember, is the sunglasses. Notice that SQL reads almost like English. `CREATE TABLE products`. `INSERT INTO orders`. That was a deliberate design choice, made in the 1970s, so that people could ask questions of their data without being expert programmers.
 
 ### Asking the database questions
 
@@ -60,9 +60,9 @@ $ sqlite3 shop.db "SELECT orders.id, products.name, orders.quantity,
 └──────┴──────────────┴──────────┴───────┘
 ```
 
-Now let’s ask the database some questions. These are real queries, run with SQLite, a small database that keeps everything in a single file. You’ll use SQLite for TaskFlow too. The question: select the name and price, from products, where the price is less than 20. The database answers with two rows: the umbrella and the water bottle. The sunglasses, at 24 dollars, were left out. Select is how you read data, and where filters it.
+Now let’s ask the database some questions. These are real queries, run with SQLite, a small database that keeps everything in a single file. You’ll use SQLite for TaskFlow too. The first question: select the name and price, from `products`, where the price is less than 20. The database answers with two rows: the umbrella and the water bottle. The sunglasses, at 24 dollars, were left out. `SELECT` is how you read data, and `WHERE` filters it.
 
-A more powerful question. For each order, show the order’s id, the product’s name, the quantity, and the total. The orders table only stores the product’s id number, so we join it to the products table, matching each order’s product id to a product’s id. And the database calculates each total for us. Order 10:01: three sunglasses, 72 dollars, the same answer our backend calculated. Joining tables like this is the real power of relational databases, and you’ll practise it in Chapter 22.
+A more powerful question. For each order, show the order’s id, the product’s name, the quantity, and the total. The orders table only stores the product’s id number, so we join it to the products table, matching each order’s product id to a product’s id. And the database calculates each total for us. Order 1001: three sunglasses, 72 dollars, the same answer our backend calculated. Joining tables like this is the real power of relational databases, and you’ll practise it in Chapter 22.
 
 ### SQLite and SQL Server: two databases you’ll meet
 
@@ -188,4 +188,4 @@ On small teams, one full-stack developer may do many of these jobs. That’s wha
 
 On a real software team, the work across the tiers is often shared between people with different roles. Knowing these roles helps you understand job adverts, and the people you’ll work with. A UX or UI designer decides how the application should look and feel, and designs the screens, often before any code is written. A frontend developer builds those screens with HTML, CSS, and JavaScript. A backend developer builds the server logic and the API, for example in C#.
 
-A database specialist designs the tables, and keeps the data fast and safe. AQA or test engineer finds problems before users do. QA stands for quality assurance. And a dev ops or platform engineer looks after deployment, servers, and monitoring. On a small team or in a startup, one full stack developer may do many of these jobs. That’s exactly what this book prepares you for: you’ll design, build, test, and deploy TaskFlow yourself. And when you join a bigger team, you’ll understand what everyone else is doing.
+A database specialist designs the tables, and keeps the data fast and safe. A QA or test engineer finds problems before users do. QA stands for quality assurance. And a DevOps or platform engineer looks after deployment, servers, and monitoring. On a small team or in a startup, one full stack developer may do many of these jobs. That’s exactly what this book prepares you for: you’ll design, build, test, and deploy TaskFlow yourself. And when you join a bigger team, you’ll understand what everyone else is doing.

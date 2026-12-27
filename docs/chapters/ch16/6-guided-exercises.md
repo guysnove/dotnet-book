@@ -13,9 +13,9 @@ lesson: 6
 >
 > `dotnet new web`, a record, a list, and the MapGet endpoints. Test with curl and the browser: 200, 404 and 400.
 
-Time for the guided exercises. The finished projects are in this chapter’s code folder. Exercise one: build CafeApi yourself, from an empty project, without copying. Run dotnet new web, `-n` CafeApi. Add the menu item record at the bottom of `Program.cs`, and the list. Then add the endpoints one at a time, running the app and testing each one before writing the next: `/menu`, `/menu/id`, `/Hello/name`, and `/search`. For each, try a normal request, and one that should fail.
+Time for the guided exercises. The finished projects are in this chapter’s code folder. Exercise one: build CafeApi yourself, from an empty project, without copying. Run `dotnet new web -n CafeApi`. Add the menu item record at the bottom of `Program.cs`, and the list. Then add the endpoints one at a time, running the app and testing each one before writing the next: `/menu`, `/menu/{id}`, `/hello/{name}`, and `/search`. For each, try a normal request, and one that should fail.
 
-The real results you saw earlier are your answers. Two tips. After changing the code, stop the app with Control and C, and run it again: a running app doesn’t notice your changes. `dotnet watch` can restart automatically, but on the computer I used for this book it didn’t detect the file changes, so I can’t show you that. And if dotnet run says the address is already in use, an earlier copy is still running in another terminal. Stop that one first.
+The real results you saw earlier are your answers. Two tips. After changing the code, stop the app with Control and C, and run it again: a running app doesn’t notice your changes. `dotnet watch` can restart automatically, but on the computer I used for this book it didn’t detect the file changes, so I can’t show you that. And if `dotnet run` says the address is already in use, an earlier copy is still running in another terminal. Stop that one first.
 
 [Write it here and check it](practice.md#cafe-menu-api){ .btn }
 
@@ -31,7 +31,7 @@ The real results you saw earlier are your answers. Two tips. After changing the 
 | `GET /search` | 400 | q is missing |
 | `POST /menu` | 405 | only GET is mapped |
 
-Here’s a test plan for exercise one. Writing down what you expect, before you test, is what professional testers do. Then any surprise is obvious. The two normal cases: the whole menu, and item two, both 200, with JSON. The two different 404s: no item nine, which comes from our code, and abc, which never reaches our code. The search, in capitals, and the search with no word: 400. And a POST to `/menu`: 405 because only GET is mapped. Use curl with `-i`, so you can see each status code.
+Here’s a test plan for exercise one. Writing down what you expect, before you test, is what professional testers do. Then any surprise is obvious. The two normal cases: the whole menu, and item two, both 200, with JSON. The two different 404s: no item nine, which comes from our code, and abc, which never reaches our code. The search, in capitals, and the search with no word: 400. And a POST to `/menu`: 405, because only GET is mapped. Use curl with `-i`, so you can see each status code.
 
 {{ask ch16-status}}
 
@@ -49,13 +49,13 @@ Exercise two: move Sunny Café’s website into an ASP.NET Core app. Create an e
 
 {{code 16/SunnyCafeSite/Program.cs 5-20}}
 
-Here’s the solution’s `Program.cs`. Lines 5 and 6. Use default files means: when a request is for a folder, like `/`, look for `index.html`. Use static files then sends it. The order matters: default files must come first, because it only changes the path; static files does the sending. Lines 10 to 20: GET `/api/open` now. The parameter at is a nullable date and time, read from the query string. If it’s missing, use the current time.
+Here’s the solution’s `Program.cs`. Lines 5 and 6. `UseDefaultFiles` means: when a request is for a folder, like `/`, look for `index.html`. `UseStaticFiles` then sends it. The order matters: default files must come first, because it only changes the path; static files does the sending. Lines 10 to 20: GET `/api/open-now`. The parameter `at` is a nullable date and time, read from the query string. If it’s missing, use the current time.
 
-Then return an anonymous object, with new and curly braces, which becomes JSON: open, a message, and the moment that was checked. The optional at parameter makes the endpoint easy to test, for any day and time.
+Then return an anonymous object, with `new` and curly braces, which becomes JSON: open, a message, and the moment that was checked. The optional `at` parameter makes the endpoint easy to test, for any day and time.
 
 {{code 16/SunnyCafeSite/Program.cs 15-30}}
 
-And lines 23 to 28: POST `/echo`, for the café’s forms, which have posted to `/echo` since Chapter 12. Read form async reads every field, and the endpoint sends them back as text. It’s a stand-in: Chapter 19 handles forms properly, with model binding and validation.
+And lines 23 to 28: POST `/echo`, for the café’s forms, which have posted to `/echo` since Chapter 12. `ReadFormAsync` reads every field, and the endpoint sends them back as text. It’s a stand-in: Chapter 19 handles forms properly, with model binding and validation.
 
 ### SunnyCafeSite: the opening hours, in C#
 
@@ -79,13 +79,13 @@ HTTP/1.1 400 Bad Request
 Microsoft.AspNetCore.Http.BadHttpRequestException: Failed to bind parameter "Nullable<DateTime> at" from "tomorrow".
 ```
 
-Real tests. Thursday at 9:30: open, we’re open now, come in. The date is written year, month, day, then T, then the time: the standard format, which ASP.NET Core understands. Saturday at 5:30: closed. Sunday at noon: closed. And a value that isn’t a date, tomorrow: 400 bad request. Our code never ran: ASP.NET Core couldn’t turn tomorrow into a date time, and said so: failed to bind parameter. Binding means turning parts of a request into C# values. It’s the subject of Chapter 19.
+Real tests. Thursday at 9:30: open, with the message that the café is open now. The date is written year, month, day, then T, then the time: the standard format, which ASP.NET Core understands. Saturday at 5:30: closed. Sunday at noon: closed. And a value that isn’t a date, tomorrow: 400 bad request. Our code never ran: ASP.NET Core couldn’t turn tomorrow into a `DateTime`, and said so: failed to bind parameter. Binding means turning parts of a request into C# values. It’s the subject of Chapter 19.
 
 ### contact page: open-now.js
 
 {{code 16/SunnyCafeSite/wwwroot/js/open-now.js 3-18}}
 
-And the browser’s side. The contact page now has an empty paragraph with the id open now, and role status, and this small script, with fetch, async, and await, from the last chapter. Line 5: fetch `/api/open` now, with no at, so the server uses the current time. Notice the address starts with a /and no server name: it goes to the same server that sent the page. Then show the message, and add a class, open or closed. If anything fails, show nothing, rather than a wrong answer.
+And the browser’s side. The contact page now has an empty paragraph with the id `open-now`, and `role="status"`, and this small script, with fetch, async, and await, from the last chapter. Line 5: fetch `/api/open-now`, with no `at`, so the server uses the current time. Notice the address starts with a slash, and no server name: it goes to the same server that sent the page. Then show the message, and add a class, `open` or `closed`. If anything fails, show nothing, rather than a wrong answer.
 
 ### The contact page, asking its own server
 

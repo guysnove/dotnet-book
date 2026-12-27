@@ -9,7 +9,7 @@ lesson: 3
 
 {{code 25/TaskFlow/Program.cs 25-34}}
 
-Now signing in. In `Program.cs`: `AddAuthentication`, with the cookie scheme as the default, then `AddCookie`, with its options. The cookie’s name: `TaskFlow.SignIn`. `LoginPath`: where to send a visitor who isn’t signed in, but needs to be. `AccessDeniedPath`: where to send someone who is signed in, but isn’t allowed. Expire `TimeSpan`: 14 days. With Sliding Expiration, using the site renews it, so active people stay signed in, and an abandoned cookie stops working after two weeks.
+Now signing in. In `Program.cs`: `AddAuthentication`, with the cookie scheme as the default, then `AddCookie`, with its options. The cookie’s name: `TaskFlow.SignIn`. `LoginPath`: where to send a visitor who isn’t signed in, but needs to be. `AccessDeniedPath`: where to send someone who is signed in, but isn’t allowed. `ExpireTimeSpan`: 14 days. With `SlidingExpiration`, using the site renews it, so active people stay signed in, and an abandoned cookie stops working after two weeks.
 
 ### Everything Program.cs gained in this chapter
 
@@ -28,7 +28,7 @@ Before the details, here’s everything `Program.cs` gains in this chapter, as a
 
 {{code 25/TaskFlow/Program.cs 36-42}}
 
-Next, a decision with big consequences. You could put an Authorize attribute on every controller that needs a signed-in user. But one day, someone adds a new controller, and forgets. Instead, TaskFlow sets a fallback policy: require an authenticated user, for every endpoint that doesn’t say otherwise. So everything is private by default, and the public pages must say so, with `AllowAnonymous`. A forgotten attribute now means a page is too private, which someone notices at once, rather than too public, which nobody notices until it’s too late. This is called secure by default.
+Next, a decision with big consequences. You could put an `[Authorize]` attribute on every controller that needs a signed-in user. But one day, someone adds a new controller, and forgets. Instead, TaskFlow sets a fallback policy: require an authenticated user, for every endpoint that doesn’t say otherwise. So everything is private by default, and the public pages must say so, with `AllowAnonymous`. A forgotten attribute now means a page is too private, which someone notices at once, rather than too public, which nobody notices until it’s too late. This is called secure by default.
 
 ### Quick check
 
@@ -57,7 +57,7 @@ GET /lib/bootstrap/dist/css/bootstrap.min.css -> 302
   http://localhost:5135/account/signin?ReturnUrl=%2Flib%2Fbootstrap%2Fdist%2Fcss%2Fbootstrap.min.css
 ```
 
-When I first ran this, there was a surprise. The sign-in page loaded, with 200 OK. But its style sheets didn’t. `site.css`: 302 a redirect to the sign-in page. Bootstrap: the same. Why? Since .NET 9, files in wwwroot are served by `MapStaticAssets`, which makes them endpoints. And the fallback policy covers every endpoint that doesn’t say otherwise, including the CSS. A visitor who isn’t signed in can’t even download the styles for the page that would let them sign in.
+When I first ran this, there was a surprise. The sign-in page loaded, with 200 OK. But its style sheets didn’t. `site.css`: 302, a redirect to the sign-in page. Bootstrap: the same. Why? Since .NET 9, files in wwwroot are served by `MapStaticAssets`, which makes them endpoints. And the fallback policy covers every endpoint that doesn’t say otherwise, including the CSS. A visitor who isn’t signed in can’t even download the styles for the page that would let them sign in.
 
 ### What a visitor saw
 
@@ -69,7 +69,7 @@ Here’s what it looked like: plain HTML, no layout, no colours. Secure by defau
 
 {{code 25/TaskFlow/Program.cs 91-92}}
 
-The fix is one call: `MapStaticAssets`, `.AllowAnonymous`. CSS, JavaScript, and images may be downloaded by anyone. They must never contain secrets anyway. And the health check, `MapHealthChecks`, got the same treatment, because hosting platforms don’t sign in. With the fix, `site.css` answered 200, and every page had its styles back. The lesson: when you change who may access what, test as an anonymous visitor too, not only as yourself.
+The fix is one call: `MapStaticAssets().AllowAnonymous()`. CSS, JavaScript, and images may be downloaded by anyone. They must never contain secrets anyway. And the health check, `MapHealthChecks`, got the same treatment, because hosting platforms don’t sign in. With the fix, `site.css` answered 200, and every page had its styles back. The lesson: when you change who may access what, test as an anonymous visitor too, not only as yourself.
 
 ### Quick check
 
@@ -79,15 +79,15 @@ The fix is one call: `MapStaticAssets`, `.AllowAnonymous`. CSS, JavaScript, and 
 
 {{code 25/TaskFlow/Controllers/HomeController.cs 8-11}}
 
-The public pages say so. `HomeController`: `AllowAnonymous`, on the whole class: the home page, About, Privacy, and the status pages, like 404, which must work for everyone. The Account Controller has it too, of course: you must be able to reach the sign-in page without being signed in. Everything else needs an account, without a single Authorize attribute.
+The public pages say so. `HomeController`: `AllowAnonymous`, on the whole class: the home page, About, Privacy, and the status pages, like 404, which must work for everyone. The `AccountController` has it too, of course: you must be able to reach the sign-in page without being signed in. Everything else needs an account, without a single `[Authorize]` attribute.
 
 ### For comparison: the Identity template’s Program.cs
 
 {{code 25/IdentityDemo/Program.cs 9-15}}
 
-For comparison, the same kind of setup in Microsoft’s Identity template. `AddDbContext` with SQLite, then `AddDefaultIdentity`, of `IdentityUser`, with `RequireConfirmedAccount`. One call sets up cookies, password hashing, lockout, and more, and `AddEntityFrameworkStores` keeps the users in its context. The template doesn’t call Use Authentication: since .NET 7, the web application adds it automatically, in the right place, when authentication services are registered. TaskFlow calls it explicitly, so the order is visible when you read `Program.cs`.
+For comparison, the same kind of setup in Microsoft’s Identity template. `AddDbContext` with SQLite, then `AddDefaultIdentity<IdentityUser>`, with `RequireConfirmedAccount`. One call sets up cookies, password hashing, lockout, and more, and `AddEntityFrameworkStores` keeps the users in its context. The template doesn’t call `UseAuthentication`: since .NET 7, the web application adds it automatically, in the right place, when authentication services are registered. TaskFlow calls it explicitly, so the order is visible when you read `Program.cs`.
 
-And the template doesn’t set a fallback policy: its pages are public unless marked Authorize. That’s a choice you make for each app.
+And the template doesn’t set a fallback policy: its pages are public unless marked `[Authorize]`. That’s a choice you make for each app.
 
 ### What must be public, and why
 
@@ -115,7 +115,7 @@ $ curl -i localhost:5135/health
 HTTP/1.1 200 OK
 ```
 
-Testing, as someone who isn’t signed in. The home page: 200. The task list: 302 found, with a Location header: `/account/signin`, question mark, `ReturnUrl` equals `/tasks`. That’s the Login Path option, and the cookie handler added the page you wanted, so it can send you back after signing in. The CSS, after the fix: 200. And the health check: 200.
+Testing, as someone who isn’t signed in. The home page: 200. The task list: 302 found, with a `Location` header that points to `/account/signin`, with `/tasks` in its `ReturnUrl`. That’s the `LoginPath` option, and the cookie handler added the page you wanted, so it can send you back after signing in. The CSS, after the fix: 200. And the health check: 200.
 
 ### A visitor asks for /tasks: the whole journey
 
@@ -127,7 +127,7 @@ Let’s follow one visitor’s complete journey, request by request. She asks fo
 
 {{picture 25-078-0 | Screenshot. The sign-in page, after opening /tasks while signed out: Email, Password, a box “Keep me signed in on this device”, the button Sign in, and the link Create an account.}}
 
-And in the browser: opening `/tasks` while signed out lands here, on the sign-in page, with Return Url `equals % 2` F tasks in the address. Percent two F is how a /is written inside a query string value. Email, password, the Remember Me box, and a link to create an account.
+And in the browser: opening `/tasks` while signed out lands here, on the sign-in page, with `ReturnUrl=%2Ftasks` in the address. `%2F` is how a slash is written inside a query string value. The page has an email, a password, the “Remember me” box, and a link to create an account.
 
 ### The home page, signed out
 
@@ -141,25 +141,25 @@ In the browser, signed out. The menu shows Home and About, and on the right, Sig
 
 {{code 25/TaskFlow/Controllers/AccountController.cs 33-48}}
 
-The `AccountController`, with Allow Anonymous on the class. Register’s POST: validate, then `RegisterAsync`. If it returns null, the email is taken: a model error on the email field. Otherwise, sign the new user in straight away, with `SignInWithCookieAsync`, set a welcome message, and redirect to their tasks. Making people sign in again right after registering is an annoyance with no benefit.
+The `AccountController`, with `[AllowAnonymous]` on the class. Register’s POST: validate, then `RegisterAsync`. If it returns `null`, the email is taken: a model error on the email field. Otherwise, sign the new user in straight away, with `SignInWithCookieAsync`, set a welcome message, and redirect to their tasks. Making people sign in again right after registering is an annoyance with no benefit.
 
 ### Views/Account/Signin.cshtml: carrying the return address
 
 {{code 25/TaskFlow/Views/Account/SignIn.cshtml 3-18}}
 
-The sign-in view has one detail worth showing. The controller puts the return address into `ViewData`. And the form tag helper has `asp-route` `returnUrl`, set to it. So the form posts to `/account/signin`, question mark, `returnUrl` equals the page you wanted. That’s how the address survives the round trip to the POST action.
+The sign-in view has one detail worth showing. The controller puts the return address into `ViewData`. And the form tag helper has `asp-route-returnUrl`, set to it. So the form posts to `/account/signin?returnUrl=…`, with the page you wanted. That’s how the address survives the round trip to the POST action.
 
 ### Register: the form’s checks
 
 {{picture 25-082-0 | Screenshot. The form Create an account, with two red messages: “Use at least 10 characters.” and “The two passwords don’t match.”}}
 
-The register form, filled in badly on purpose: a password that’s too short, and a confirmation that doesn’t match. Use at least ten characters. The two passwords don’t match. The password boxes show dots, thanks to Data Type Password.
+The register form, filled in badly on purpose: a password that’s too short, and a confirmation that doesn’t match. Each mistake gets its own message. The password boxes show dots, thanks to `DataType.Password`.
 
 ### Registered: signed in, with the old tasks
 
 {{picture 25-083-0 | Screenshot. My tasks, after registering Ana. A green box says “Welcome to TaskFlow, Ana!” The list has the five old tasks, and her name and Sign out are at the top right.}}
 
-Then Ana registered properly. She went straight to the task list: welcome to TaskFlow, Ana. And the five tasks from before accounts existed are hers, as the first user. At the top right: her name, and Sign out. And a new menu item, Accounts, because she’s the administrator.
+Then Ana registered properly. She went straight to the task list, with a welcome message. And the five tasks from before accounts existed are hers, as the first user. At the top right: her name, and Sign out. And a new menu item, Accounts, because she’s the administrator.
 
 ### In the log, and in the database
 
@@ -174,7 +174,7 @@ SQL> UPDATE "Tasks" AS "t"
      parameters: @p='?' (DbType = Int32)
 ```
 
-The console: first user one adopted five tasks and two projects. User one registered. Ids, not emails. The SQL: update Tasks, set `UserId`, where `UserId` is null. One statement for all the orphans.
+The console says that user 1 registered, and adopted five tasks and two projects. Ids, not emails. The SQL: an `UPDATE` of `Tasks` that sets `UserId`, `WHERE UserId IS NULL`. One statement for all the orphans.
 
 ```text
 $ sqlite3 taskflow.db "SELECT Id, Email, DisplayName, IsAdmin, substr(PasswordHash, 1, 24) … FROM Users"
@@ -186,7 +186,7 @@ $ sqlite3 taskflow.db "SELECT Id, Email, DisplayName, IsAdmin, substr(PasswordHa
 +----+-----------------+-------------+---------+---------------------------+
 ```
 
-And the Users table, at the end of the run, with a second user you’ll meet soon. The `PasswordHash` column: AQAAAAIAAYag, and then different for each user. The same format you decoded in Password Lab. Nowhere in this database is anyone’s password.
+And the `Users` table, at the end of the run, with a second user you’ll meet soon. The `PasswordHash` column: `AQAAAAIAAYag`, and then different for each user. The same format you decoded in `PasswordLab`. Nowhere in this database is anyone’s password.
 
 ### Checking the log for personal data
 
@@ -214,7 +214,7 @@ The adoption of old tasks was a design decision, so let’s look at the alternat
 
 {{picture 25-088-0 | Screenshot. Create an account, with the email ANA@Example.com. A red box says “There is already an account with this email address.”}}
 
-Then, in another window, someone tried to register `ANA@Example.com`, in capitals. Refused: there is already an account with this email address. The NOCASE collation, from the last chapter, doing its job for email addresses. There’s a trade-off worth knowing. This message tells a stranger that Ana has an account. On the sign-in page, we avoided that. On a registration page, it’s hard to avoid without email confirmation, which the Identity template uses, as you’ll see. For a task app, I accepted it. For a site where membership itself is private, you wouldn’t.
+Then, in another window, someone tried to register `ANA@Example.com`, in capitals. Refused, because there’s already an account with this address. The `NOCASE` collation, from the last chapter, doing its job for email addresses. There’s a trade-off worth knowing. This message tells a stranger that Ana has an account. On the sign-in page, we avoided that. On a registration page, it’s hard to avoid without email confirmation, which the Identity template uses, as you’ll see. For a task app, I accepted it. For a site where membership itself is private, you wouldn’t.
 
 ## Signing in {: data-t="3328" }
 
@@ -222,7 +222,7 @@ Then, in another window, someone tried to register `ANA@Example.com`, in capital
 
 {{code 25/TaskFlow/Controllers/AccountController.cs 108-124}}
 
-How does the cookie get made? `SignInWithCookieAsync`. First, a list of claims. A claim is one fact about the user, as a type and a value. `NameIdentifier`: the user’s id, as text. Name: the display name. Email. And, for administrators, a Role claim: Admin. The claims go into a `ClaimsIdentity`, which goes into a `ClaimsPrincipal`: the user. Then `HttpContext.SignInAsync`, with the cookie scheme. That’s the line that creates the encrypted cookie, and adds the Set Cookie header to the response. `IsPersistent` comes from Remember Me.
+How does the cookie get made? `SignInWithCookieAsync`. First, a list of claims. A claim is one fact about the user, as a type and a value. `NameIdentifier`: the user’s id, as text. `Name`: the display name. `Email`. And, for administrators, a `Role` claim: Admin. The claims go into a `ClaimsIdentity`, which goes into a `ClaimsPrincipal`: the user. Then `HttpContext.SignInAsync`, with the cookie scheme. That’s the line that creates the encrypted cookie, and adds the `Set-Cookie` header to the response. `IsPersistent` comes from `RememberMe`.
 
 ### claims > identity > principal > cookie
 
@@ -241,7 +241,7 @@ The three classes in that method, as nested boxes. Claims: individual facts. A `
 
 {{code 25/TaskFlow/Controllers/AccountController.cs 66-80}}
 
-Sign in’s POST. Validate, then `CheckAsync`. Locked out: a message saying to wait. Failed: one message for every failure. Email or password is incorrect. Never: no account with that email, or: wrong password.
+The POST action for signing in. Validate, then `CheckAsync`. If the account is locked: a message saying to wait. If it failed: one message for every failure, saying that the email or the password is incorrect. It never says which of the two was wrong.
 
 {{code 25/TaskFlow/Controllers/AccountController.cs 76-91}}
 
@@ -264,7 +264,7 @@ The account controller’s requests and answers, in one table. The forms: 200. A
 
 {{picture 25-095-0 | Screenshot. The sign-in page after a wrong password for ana@example.com. A red box says “Email or password is incorrect.”}}
 
-After signing out, a wrong password for Ana: email or password is incorrect. And an email with no account at all, nobody at `example.com`: exactly the same message, word for word. I checked the page text: identical. Someone trying addresses learns nothing.
+After signing out, I tried a wrong password for Ana, and got the usual message. Then an email with no account at all, `nobody@example.com`: exactly the same message, word for word. I checked the page text: identical. Someone trying addresses learns nothing.
 
 ### What the browser can change, and what it can’t
 
@@ -288,7 +288,7 @@ localhost:5135/projects
 localhost:5135/tasks
 ```
 
-Return addresses, tested. Ana, signed out, opened `/projects`. She was sent to sign in, with `returnUrl=/projects`. She signed in, and landed on `/projects`: back where she wanted to be. Then a trick. A link to TaskFlow’s sign-in page, with a return address on another site: evil dot `example.com`. Someone could send that link by email. The page really is TaskFlow, so people trust it, sign in, and, without `IsLocalUrl`, they’d be redirected to a fake page that asks for their password again. It’s called an open redirect. Here, Ana landed on `/tasks`. The outside address was ignored.
+Return addresses, tested. Ana, signed out, opened `/projects`. She was sent to sign in, with `returnUrl=/projects`. She signed in, and landed on `/projects`: back where she wanted to be. Then a trick. A link to TaskFlow’s sign-in page, with a return address on another site: `evil.example.com`. Someone could send that link by email. The page really is TaskFlow, so people trust it, sign in, and, without `IsLocalUrl`, they’d be redirected to a fake page that asks for their password again. It’s called an open redirect. Here, Ana landed on `/tasks`. The outside address was ignored.
 
 [Write it here and check it](practice.md#back-to-the-page){ .btn }
 

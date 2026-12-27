@@ -17,7 +17,7 @@ lesson: 8
 
 Time for this chapter’s case study. Sunny Café’s till, which you’ve built in several chapters, rebuilt from classes, each in its own file, in a Models folder. MenuItem is a record, because a menu item is just data: a name and a price. Menu wraps a dictionary that ignores upper and lower case, with a TryFind method. OrderLine is one line of an order: an item, a quantity, and a line total that’s calculated. Order owns a private list of lines.
 
-Its Add method refuses quantities outside 1 to 20 and merges repeated items into one line. It calculates its own total, and prints its own receipt. And `Program.cs` just uses the objects. It contains no rules at all. Every rule lives with the data it protects.
+Its Add method refuses quantities outside 1 to 20, and merges repeated items into one line. It calculates its own total, and prints its own receipt. And `Program.cs` just uses the objects. It contains no rules at all. Every rule lives with the data it protects.
 
 ### Objects inside objects
 
@@ -31,15 +31,15 @@ When you’re designing, ask: is it a kind of, or does it have? Kind of suggests
 
 {{code 10/CafeClasses/Models/Menu.cs 1-12}}
 
-`MenuItem.cs` is a single line, so I’ll just read it to you: public record MenuItem, with a string Name and a decimal Price. Here’s `Menu.cs`. The dictionary is created with `StringComparer.OrdinalIgnoreCase`. That makes its keys ignore case, so coffee with a small c finds Coffee. Add stores an item under its name. TryFind trims the name and uses TryGetValue, from Chapter 9. The out parameter gives the item back, and the method returns true or false.
+`MenuItem.cs` is a single line: `public record MenuItem(string Name, decimal Price);`. Here’s `Menu.cs`. The dictionary is created with `StringComparer.OrdinalIgnoreCase`. That makes its keys ignore case, so coffee with a small c finds Coffee. Add stores an item under its name. TryFind trims the name and uses TryGetValue, from Chapter 9. The out parameter gives the item back, and the method returns true or false.
 
-So the menu answers the question safely: no exception for a muffin. And Names returns the item names, as an IEnumerable of string: something you can loop over, but not change. The menu’s dictionary stays private.
+So the menu answers the question safely: no exception for a muffin. And Names returns the item names, as an `IEnumerable<string>`: something you can loop over, but not change. The menu’s dictionary stays private.
 
 ### OrderLine.cs
 
 {{code 10/CafeClasses/Models/OrderLine.cs 1-16}}
 
-`OrderLine.cs`. An item, which never changes, and a quantity, which only the class can change. LineTotal is calculated from the price and the quantity, so it’s always right. And AddMore adds to the quantity, with plus equals. Remember this line. It’s going to matter.
+`OrderLine.cs`. An item, which never changes, and a quantity, which only the class can change. LineTotal is calculated from the price and the quantity, so it’s always right. And AddMore adds to the quantity, with `+=`. Remember this line. It’s going to matter.
 
 ### Order.cs
 
@@ -71,7 +71,7 @@ Then it prints the receipt, and tests the rule by adding zero teas.
 
 {{output 10/CafeClasses}}
 
-The real output, which you saw at the start of the chapter. The muffin isn’t on the menu. The two coffee requests are merged into three coffees, 6.60. One cake. Ten 35 in total. And the zero teas are refused. Notice how short and readable `Program.cs` is. It reads almost like a description of what happens at the till.
+The real output, which you saw at the start of the chapter. The muffin isn’t on the menu. The two coffee requests are merged into three coffees, 6.60. One cake. 10.35 in total. And the zero teas are refused. Notice how short and readable `Program.cs` is. It reads almost like a description of what happens at the till.
 
 ### The project’s files
 
@@ -93,7 +93,7 @@ The first line holds a menu item, a quantity of three, and a line total of 6.60.
 
 {{picture 10-159-0 | A bug report: the coffee went missing. Terminal. $ dotnet run; Not on the menu: muffin; Order 1; 1 x Coffee 2.20; 1 x Cake 3.75; Total: 5.95; Refused: Quantity must be from 1 to 20. (Parameter 'quantity')}}
 
-Now imagine a colleague made a small change, and a customer complains: they ordered three coffees, and the receipt says one. This is a project called CafeClassesBug: the same till, with exactly one character changed somewhere. Here’s its real output. One coffee, 2.20 and a total of 5.95. Let’s follow the routine. Reproduce: done, it happens every time. Expect: three coffees, 6.60. Narrow: the coffees were merged wrongly, so the problem is probably where an existing line gets more added. That’s line 26 of `Order.cs`. Let’s put a breakpoint there.
+Now imagine a colleague made a small change, and a customer complains: they ordered three coffees, and the receipt says one. This is a project called CafeClassesBug: the same till, with exactly one character changed somewhere. Here’s its real output. One coffee, 2.20, and a total of 5.95. Let’s follow the routine. Reproduce: done, it happens every time. Expect: three coffees, 6.60. Narrow: the coffees were merged wrongly, so the problem is probably where an existing line gets more added. That’s line 26 of `Order.cs`. Let’s put a breakpoint there.
 
 ### Debugging the till
 
@@ -116,7 +116,7 @@ Step, which is step into, takes us inside AddMore, in `OrderLine.cs`, line 15. Q
 
 Here’s the till’s test plan, with real results from both versions. Notice how a written plan makes a bug obvious. Merging two coffee requests: the working till gives three coffees. The buggy one gives one. A muffin is refused by both: the bug doesn’t affect the menu. The total: 10.35, versus 5.95. And zero teas are refused by both. So the plan narrows the bug down too: only the merge test fails, which points straight at the code that merges lines.
 
-In Chapter 9 you ran a test plan like this by hand. Later in the book, you’ll turn plans like this into automated tests that run in seconds.
+In Chapter 9, you ran a test plan like this by hand. Later in the book, you’ll turn plans like this into automated tests that run in seconds.
 
 ### Extending the till: IDiscount.cs
 
@@ -142,7 +142,7 @@ And the receipt shows the subtotal and discount lines, only when something is ta
 
 {{output 10/CafeDiscounts}}
 
-The real output. Order one has no discount, and looks exactly as before: 10.35. Order two, for a member of staff: two teas and two cakes, 11.10. 10% off is one euro 11 giving 9.99. Adding a whole new feature took one new file and a few changed lines, and `Program.cs` just sets `second.Discount`. A happy hour discount, or a loyalty card, would be one more class each. That’s what good object-oriented design buys you: change in one place, without breaking the rest.
+The real output. Order one has no discount, and looks exactly as before: 10.35. Order two, for a member of staff: two teas and two cakes, 11.10. 10% off is 1.11 euros, giving 9.99. Adding a whole new feature took one new file and a few changed lines, and `Program.cs` just sets `second.Discount`. A happy hour discount, or a loyalty card, would be one more class each. That’s what good object-oriented design buys you: change in one place, without breaking the rest.
 
 ### Design review: what could still be better?
 
@@ -165,7 +165,7 @@ A quick check on the case study. Why could the wrong quantity only have been cau
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-B. Because Quantity has a private set, only OrderLine’s own code can change it. Encapsulation doesn’t just prevent bugs: it limits where a bug can be hiding, which makes debugging much faster.
+Because Quantity has a private set, only OrderLine’s own code can change it. Encapsulation doesn’t just prevent bugs: it limits where a bug can be hiding, which makes debugging much faster.
 
 </details>
 
@@ -185,7 +185,7 @@ This chapter’s challenge: a small library system, with two classes working tog
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-The next screen shows what a working solution prints.
+Below is what a working solution prints.
 
 Here’s the real output of the solution on the [practice page](practice.md). Ana borrows Refactoring. Ben can’t, because Ana has it. Design Patterns isn’t in the library. Ana returns it, and then Ben borrows it. And the list at the end, sorted, shows who has what. If yours behaves the same way, well done. Then compare your code with the solution: there’s more than one good design, and comparing is how you learn new ideas.
 
@@ -260,7 +260,7 @@ And Practice B, student scores. The scores list is private, and the calculated p
 
 {{output 10/Student}}
 
-The real output: Carla’s average is 85 best 95. 140 is refused. And Dan, with no scores, gets zero instead of a crash. Whether zero is the right answer for no scores is a design decision. You could also return a nullable double, and show no scores yet. That’s the kind of question to ask whenever you design a class.
+The real output: Carla’s average is 85, best 95. 140 is refused. And Dan, with no scores, gets zero instead of a crash. Whether zero is the right answer for no scores is a design decision. You could also return a nullable double, and show no scores yet. That’s the kind of question to ask whenever you design a class.
 
 ## Common mistakes {: data-t="7758" }
 
@@ -288,7 +288,7 @@ Overriding a method that isn’t marked virtual. CS0506. Add virtual to the base
 | Ignoring the stack trace | Fixing the wrong place | Read the first line that’s yours |
 | Changing code to see what happens | New bugs, no understanding | Breakpoint, look, then fix |
 
-And the mistakes that the compiler can’t catch, which are more dangerous. Public fields everywhere, so invalid data can appear from any part of the program. Use properties with private setters, and methods with rules. `Expecting = to` copy an object. It copies the arrow. If you need a separate copy, create a new object, or use a record with with. Using something that might be null, without checking. Silencing null warnings with an exclamation mark, when you aren’t sure.
+And the mistakes that the compiler can’t catch, which are more dangerous. Public fields everywhere, so invalid data can appear from any part of the program. Use properties with private setters, and methods with rules. Expecting `=` to copy an object. It copies the arrow. If you need a separate copy, create a new object, or use a record and `with`. Using something that might be null, without checking. Silencing null warnings with an exclamation mark, when you aren’t sure.
 
 The crash just happens later, far from the real cause. Catching every exception, so bugs disappear silently instead of being reported. Ignoring the stack trace, and fixing the wrong place. And changing code at random to see what happens. Use the debugger:
 
@@ -304,4 +304,4 @@ The crash just happens later, far from the real cause. Catching every exception,
 
 And a few debugging mistakes that confuse beginners. Putting a breakpoint on a blank line or a brace. The debugger may move it, or never stop. Put breakpoints on lines with real statements. Stepping into library code, and getting lost. Use step over on lines that call .NET’s own methods, like WriteLine. Use step into only for your own methods. Pressing continue, and the program runs to the end. Set the next breakpoint first. Editing code while paused, then being confused that nothing changed.
 
-The running program is the old version. Stop, fix, rebuild, and debug again. And debugging a Release build, which is optimised, so variables can seem to disappear. Normally, dotnet run and F5 use the Debug build, which is exactly what you want. You’ll meet Release builds when we publish TaskFlow.
+The running program is the old version. Stop, fix, rebuild, and debug again. And debugging a Release build, which is optimised, so variables can seem to disappear. Normally, `dotnet run` and F5 use the Debug build, which is exactly what you want. You’ll meet Release builds when we publish TaskFlow.

@@ -36,7 +36,7 @@ Then validation checks every rule written on the Order class: required fields, l
 | the server knows nothing about them | `asp-for` copies them into the HTML |
 | easy to bypass | the browser checks too, for comfort |
 
-You’ve written form rules before, in Chapter 12 as HTML attributes: required, min length, type email. How is this chapter different? In Chapter 12 the rules lived only in the HTML. The browser checked them, with its own wording, and the server knew nothing about them. Anyone using curl skipped them completely. In this chapter, the rules live on the model, in C#. The server always checks them, with your wording, for every request. And `asp-for` copies them into the HTML, so the browser can check them too, for comfort. One set of rules, written once, checked in both places.
+You’ve written form rules before, in Chapter 12 as HTML attributes: `required`, `minlength`, `type="email"`. How is this chapter different? In Chapter 12, the rules lived only in the HTML. The browser checked them, with its own wording, and the server knew nothing about them. Anyone using curl skipped them completely. In this chapter, the rules live on the model, in C#. The server always checks them, with your wording, for every request. And `asp-for` copies them into the HTML, so the browser can check them too, for comfort. One set of rules, written once, checked in both places.
 
 ## A model for a form {: data-t="373" }
 
@@ -52,19 +52,19 @@ As in the last two chapters, we’ll learn in a playground first. FormsLab is a 
 
 {{code 19/FormsLab/Models/Order.cs 1-15}}
 
-Here’s the model. Each property matches one field of the form. And above the properties, in square brackets, are validation attributes: the rules. Line 1: using `System.ComponentModel.DataAnnotations`, where these attributes live. Lines 8 to 11: Name. Required, with our own error message: please tell us your name. String length 40: at most 40 characters. And Display, with name your name: that’s the label text the form will show. Without Display, the label would just say Name.
+Here’s the model. Each property matches one field of the form. And above the properties, in square brackets, are validation attributes: the rules. Line 1: `using System.ComponentModel.DataAnnotations`, where these attributes live. Lines 8 to 11: `Name`. `Required`, with our own error message, which asks for the name. `StringLength(40)`: at most 40 characters. And `Display`, with the name “Your name”: that’s the label text the form will show. Without `Display`, the label would just say Name.
 
-Lines 13 to 15: Email. Email address checks that it looks like one. There’s no required, so it’s optional, but if it’s filled in, it must look right.
+Lines 13 to 15: `Email`. `EmailAddress` checks that it looks like one. There’s no `Required`, so it’s optional, but if it’s filled in, it must look right.
 
 {{code 19/FormsLab/Models/Order.cs 24-39}}
 
-Lines 17 to 19: Drink. Required, and allowed values, coffee, tea, or chocolate. A drop-down list only offers those three, but remember: anyone can send anything to a server. Allowed values makes sure only those three are accepted. Lines 21 to 25: Size, required, and Quantity, with range one to ten. Quantity is an int, which starts at one.
+Lines 17 to 19: `Drink`. `Required`, and `AllowedValues`: coffee, tea, or chocolate. A drop-down list only offers those three, but remember: anyone can send anything to a server. `AllowedValues` makes sure only those three are accepted. Lines 21 to 25: `Size`, which is required, and `Quantity`, with a `Range` of one to ten. `Quantity` is an `int`, which starts at one.
 
 {{code 19/FormsLab/Models/Order.cs 31-46}}
 
-Line 28: Extras, a list of strings, for the group of checkboxes. Line 31: Take away, a bool, for one checkbox. And lines 33 to 35: Notes, at most 200 characters. Notice that most properties are nullable, with a question mark. That’s on purpose: a visitor might send nothing at all, and the model must be able to say: nothing arrived. Required then turns that into a clear message.
+Line 28: `Extras`, a list of strings, for the group of checkboxes. Line 31: `Takeaway`, a `bool`, for one checkbox. And lines 33 to 35: `Notes`, at most 200 characters. Notice that most properties are nullable, with a question mark. That’s on purpose: a visitor might send nothing at all, and the model must be able to say: nothing arrived. `Required` then turns that into a clear message.
 
-And at the bottom, lines 37 to 45, a method called Validate, for a rule that needs two fields at once. Line 6, at the top, says the class implements an interface for that, `IValidatableObject`. We’ll come back to it after testing the simpler rules.
+And at the bottom, lines 37 to 45, a method called `Validate`, for a rule that needs two fields at once. Line 6, at the top, says the class implements an interface for that, `IValidatableObject`. We’ll come back to it after testing the simpler rules.
 
 ### Validation attributes you’ll use most
 
@@ -78,7 +78,7 @@ And at the bottom, lines 37 to 45, a method called Validate, for a rule that nee
 | `[RegularExpression(…)]` | matches a pattern | a postcode |
 | `[Display(Name = …)]` | not a rule: the label’s text | “Your name” |
 
-Here are the attributes you’ll use most often. They all come from the same namespace. Required: something was sent. For text, an empty string, or just spaces, counts as nothing. String length: a maximum, and optionally a minimum, number of characters. Range: a number between two limits. Email address, and allowed values, which you’ve just seen. Regular expression: the value must match a pattern, like the format of a postcode. And Display isn’t a rule at all.
+Here are the attributes you’ll use most often. They all come from the same namespace. `Required`: something was sent. For text, an empty string, or just spaces, counts as nothing. `StringLength`: a maximum, and optionally a minimum, number of characters. `Range`: a number between two limits. `EmailAddress` and `AllowedValues`, which you’ve just seen. `RegularExpression`: the value must match a pattern, like the format of a postcode. And `Display` isn’t a rule at all.
 
 It gives the property a friendly name, used in labels, and in default error messages. Each rule also has an `ErrorMessage` property. Always write your own messages: friendly, specific, and in the visitor’s language.
 
@@ -93,7 +93,7 @@ It gives the property a friendly name, used in labels, and in default error mess
 | `[Range(1, 10)]` with no ErrorMessage | The field Quantity must be between 1 and 10. |
 | text that can’t become a number | The value 'abc' is not valid for Quantity. |
 
-Some messages appear even when you didn’t write them. Here are four real ones from this chapter. Quantity is an int, which can never be null. So ASP.NET Core treats it as required automatically, and wrote this message into the HTML: the Quantity field is required. You’ll find it in the data val required attribute. The same for the take away bool. Notice that it uses the Display name, take away, with a space. A range attribute without an error message produces: the field Quantity must be between one and ten. Correct, but cold.
+Some messages appear even when you didn’t write them. Here are four real ones from this chapter. `Quantity` is an `int`, which can never be `null`. So ASP.NET Core treats it as required automatically, and wrote a message about that into the HTML. You’ll find it in the `data-val-required` attribute. The same goes for the `Takeaway` bool. Notice that its message uses the `Display` name, “Take away”, with a space. A `Range` attribute without an error message produces a message that the field must be between 1 and 10. Correct, but cold.
 
 You’ll see it in the nested order test. And the conversion message, from model binding itself. These defaults are written for developers, in English. For a real site, write your own message on every attribute: it costs one line, and it’s what your visitors actually read.
 
@@ -101,9 +101,9 @@ You’ll see it in the nested order test. And the conversion message, from model
 
 {{code 19/FormsLab/Controllers/OrderController.cs 10-25}}
 
-The controller follows the pattern you know from Chapter 17, with one important change. Lines 10 to 14: the GET action returns View, with a new Order. So the form starts from an object with its default values, like a quantity of one. Line 19: the POST action has one parameter, an Order. Model binding creates it, and fills it from the form. No more separate parameters for each field. Lines 21 to 24: the important change.
+The controller follows the pattern you know from Chapter 17, with one important change. Lines 10 to 14: the GET action returns `View`, with a new `Order`. So the form starts from an object with its default values, like a quantity of one. Line 19: the POST action has one parameter, an `Order`. Model binding creates it, and fills it from the form. No more separate parameters for each field. Lines 21 to 24: the important change.
 
-If model state is not valid, return View, with the same order. The view receives everything the visitor typed, and shows it again, with the messages. That’s how the form refills itself.
+If `ModelState` is not valid, return `View`, with the same order. The view receives everything the visitor typed, and shows it again, with the messages. That’s how the form refills itself.
 
 {{code 19/FormsLab/Controllers/OrderController.cs 19-34}}
 
@@ -115,15 +115,15 @@ Otherwise, lines 25 to 28: build a short summary, put it in `TempData`, and redi
 
 {{code 19/FormsLab/Views/Order/Create.cshtml 1-16}}
 
-Now the view. Line 1: `@model`, Order. Then the form. Look at the inputs: instead of id, name, and type, they have one attribute: `asp-for`, with a property’s name.
+Now the view. Line 1: `@model Order`. Then the form. Look at the inputs: instead of `id`, `name`, and `type`, they have one attribute: `asp-for`, with a property’s name.
 
 {{code 19/FormsLab/Views/Order/Create.cshtml 31-53}}
 
-Lines 15 to 17: three tag helpers for one field. The label, with `asp-for` Name, writes the label’s text from Display, and connects it to the input. The input, with `asp-for` Name, writes the id, the name, the type, the current value, and the rules for the browser. And the span, with `asp-validation-for`, is where Name’s error message will appear. Line 26: a select, with `asp-for` Drink, and `asp-items`, which builds an option for each drink in the list. Our own option, choose, comes first, with an empty value.
+Lines 15 to 17: three tag helpers for one field. The label, with `asp-for="Name"`, writes the label’s text from `Display`, and connects it to the input. The input, with `asp-for="Name"`, writes the id, the name, the type, the current value, and the rules for the browser. And the span, with `asp-validation-for`, is where Name’s error message will appear. Line 26: a select, with `asp-for="Drink"`, and `asp-items`, which builds an option for each drink in the list. Our own option, “choose”, comes first, with an empty value.
 
 {{code 19/FormsLab/Views/Order/Create.cshtml 11-36}}
 
-Lines 31 to 41: radio buttons, in a fieldset with a legend, as you learned in Chapter 12. Each has `asp-for` Size, and its own value. And lines 47 to 57: the extras checkboxes, written with a plain name, Extras, because they belong to a list.
+Lines 31 to 41: radio buttons, in a fieldset with a legend, as you learned in Chapter 12. Each has `asp-for="Size"`, and its own value. And lines 47 to 57: the extras checkboxes, written with a plain `name="Extras"`, because they belong to a list.
 
 ### What asp-for wrote: the Name field
 
@@ -141,7 +141,7 @@ Line 59: the take away checkbox, with `asp-for`, which does something special, a
 
 Line 11: a validation summary, for messages that don’t belong to one field. And lines 70 to 72: the scripts section, which you met in the layout in Chapter 17. It adds the validation scripts, but only on this page.
 
-Let’s see what those tag helpers really produced. Here’s the Name field, from the real HTML. The label: `for="Name"`, and the text, your name, from Display. The input: type text, id Name, name Name, and an empty value. And maxlength 40, from string length, so the browser won’t even let you type more. And all those attributes starting with `data-val`. `data-val="true"` means: this field has rules. Data val required holds the required message. Data val length, and data val length max, hold the length rule. These are instructions for the validation scripts in the browser. One rule, written once in C#, travelled all the way into the HTML.
+Let’s see what those tag helpers really produced. Here’s the Name field, from the real HTML. The label: `for="Name"`, and the text “Your name”, from `Display`. The input: type text, with `Name` as its id and its name, and an empty value. And `maxlength="40"`, from `StringLength`, so the browser won’t even let you type more. And all those attributes starting with `data-val`. `data-val="true"` means: this field has rules. `data-val-required` holds the required message. `data-val-length` and `data-val-length-max` hold the length rule. These are instructions for the validation scripts in the browser. One rule, written once in C#, travelled all the way into the HTML.
 
 ### One field, three tag helpers
 
@@ -151,7 +151,7 @@ Let’s see what those tag helpers really produced. Here’s the Name field, fro
 | `<input asp-for>` | id, name, type, value, maxlength, and the `data-val-*` rules |
 | `<span asp-validation-for>` | empty until there’s a problem; then the message, for this field only |
 
-So every field in these forms is made of the same three pieces. Learn them once, and every form becomes easy to read. The label: its for attribute, and its text, both from the model. The input: everything the browser needs, including the current value, which is how the form refills itself, and the rules. And the span: empty while all is well. When there’s a problem, it shows that field’s message. Its data val msg for attribute says which field it belongs to, so the browser scripts know where to write. All three point at the same property, so they can never disagree with each other.
+So every field in these forms is made of the same three pieces. Learn them once, and every form becomes easy to read. The label: its `for` attribute, and its text, both from the model. The input: everything the browser needs, including the current value, which is how the form refills itself, and the rules. And the span: empty while all is well. When there’s a problem, it shows that field’s message. Its `data-valmsg-for` attribute says which field it belongs to, so the browser scripts know where to write. All three point at the same property, so they can never disagree with each other.
 
 ### More of what asp-for wrote
 
@@ -166,7 +166,7 @@ So every field in these forms is made of the same three pieces. Learn them once,
 <input type="radio" value="large" id="size-large" class="form-check-input" name="Size">
 ```
 
-A few more details worth noticing. Email: `asp-for` chose `type="email"`, because of the email address attribute. On phones, that brings up a keyboard with an at sign. Size: three radio buttons. Only the first one carries the data val rules. That’s enough, because the browser treats all radio buttons with the same name as one group.
+A few more details worth noticing. Email: `asp-for` chose `type="email"`, because of the `EmailAddress` attribute. On phones, that brings up a keyboard with an at sign. Size: three radio buttons. Only the first one carries the `data-val` rules. That’s enough, because the browser treats all radio buttons with the same name as one group.
 
 ```html
 <!-- Quantity -->
@@ -177,7 +177,7 @@ A few more details worth noticing. Email: `asp-for` chose `type="email"`, becaus
 <input name="__Invariant" type="hidden" value="Quantity" />
 ```
 
-Quantity: `type="number"`, because it’s an int, with the range rule. And right after it, a hidden input called `__Invariant`, with the value Quantity. It tells model binding to read this number the same way in every country, with a dot for decimals, because number inputs always send numbers that way, whatever the visitor’s language.
+Quantity: `type="number"`, because it’s an `int`, with the range rule. And right after it, a hidden input called `__Invariant`, with the value `Quantity`. It tells model binding to read this number the same way in every country, with a dot for decimals, because number inputs always send numbers that way, whatever the visitor’s language.
 
 ### The checkbox trick
 
@@ -191,7 +191,7 @@ Quantity: `type="number"`, because it’s an int, with the range rule. And right
 <input name="Takeaway" type="hidden" value="false"></form>
 ```
 
-And the take away checkbox. The input has `value="true"`. But at the very end of the form, after the anti-forgery token, `asp-for` added a second input: hidden, with the same name, Takeaway, and the value false. Why? Remember from Chapter 12: an unticked checkbox sends nothing at all. So the server couldn’t tell the difference between unticked, and a form that didn’t have this field. With the hidden input, an unticked box sends `Takeaway=False`. A ticked box sends both true and false, and model binding takes the first one: true. You’ll see exactly that in a moment.
+And the take away checkbox. The input has `value="true"`. But at the very end of the form, after the anti-forgery token, `asp-for` added a second input: hidden, with the same name, `Takeaway`, and the value `false`. Why? Remember from Chapter 12: an unticked checkbox sends nothing at all. So the server couldn’t tell the difference between unticked, and a form that didn’t have this field. With the hidden input, an unticked box sends `Takeaway=False`. A ticked box sends both true and false, and model binding takes the first one: true. You’ll see exactly that in a moment.
 
 ### A rule you didn’t write
 
@@ -201,13 +201,13 @@ And the take away checkbox. The input has `value="true"`. But at the very end of
         id="Priority" name="Priority">
 ```
 
-One more thing `asp-for` writes, which surprises people. Here’s TaskFlow’s priority select, which you’ll build soon. Its Priority property has a required attribute, without our own message. So the browser rule carries the default message: the Priority field is required. And even without the required attribute, non-nullable properties, like int, bool, or a string without a question mark when nullable checking is on, are treated as required automatically. That’s why Quantity and Take away had required rules too. If a property should be optional, make it nullable, with a question mark. If it’s required, give it your own message.
+One more thing `asp-for` writes, which surprises people. Here’s TaskFlow’s priority select, which you’ll build soon. Its `Priority` property has a `Required` attribute, without our own message. So the browser rule carries the default message. And even without the `Required` attribute, non-nullable properties, like `int`, `bool`, or a `string` without a question mark when nullable checking is on, are treated as required automatically. That’s why `Quantity` and `Takeaway` had required rules too. If a property should be optional, make it nullable, with a question mark. If it’s required, give it your own message.
 
 ### /order
 
 {{picture 19-026-0 | Screenshot: the page “Order a drink” in FormsLab, with fields for your name, email (optional), drink, size (small, medium, large), quantity (1), extras (oat milk, extra shot, cinnamon) and take away.}}
 
-And here’s the form in Chromium. Every label came from the model: your name, email optional, take away, notes for the barista. Quantity starts at one, from the model’s default value. It looks like an ordinary form, but it’s connected to the Order class in both directions. The class tells the form what to show, and the form fills the class when it’s sent.
+And here’s the form in Chromium. Every label came from the model: your name, email optional, take away, notes for the barista. Quantity starts at one, from the model’s default value. It looks like an ordinary form, but it’s connected to the `Order` class in both directions. The class tells the form what to show, and the form fills the class when it’s sent.
 
 ### The order form, field by field
 

@@ -12,7 +12,7 @@ Your work is saved in this browser. The book’s own answers are at the end of t
 These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 ## Before you start
-- Start from your Chapter 18 TaskFlow (or copy `chapters/ch18/code/TaskFlow`).
+- Start from your Chapter 18 TaskFlow (or copy `code/18/TaskFlow`).
 - Chrome: Network tab (see what a form sends, under Payload), and Ctrl+Shift+P → "Disable JavaScript".
 - After every change: Ctrl+C, `dotnet run`, and **view the page source** of the form.
 - Projects in this chapter's `code` folder: `FormsLab` (playground and practice A), `TaskFlow` (finished), `CaseOverpost`, `CaseHalfFixed` (case study), `Solutions/TaskFlowPractice` (practice B).

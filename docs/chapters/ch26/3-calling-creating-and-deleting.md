@@ -24,17 +24,17 @@ Transfer-Encoding: chunked
 <p>The server answered with status code 401.</p>
 ```
 
-Time to call the API. The first request I sent, while writing this chapter, was without signing in. Every page in TaskFlow requires a sign-in, thanks to the fallback policy from the last chapter, and so does the API. The status was 401 Unauthorized. Good. But look at the rest. Content Type: `text/html`. And the body: 3,000 characters of HTML, the Something went wrong page, with the menu, the footer, and a sentence saying: the server answered with `statusCode` 401.
+Time to call the API. The first request I sent, while writing this chapter, was without signing in. Every page in TaskFlow requires a sign-in, thanks to the fallback policy from the last chapter, and so does the API. The status was 401 Unauthorized. Good. But look at the rest. The `Content-Type` is `text/html`. And the body: 3,000 characters of HTML, the “Something went wrong” page, with the menu, the footer, and a sentence that mentions the status code, 401.
 
-A program can’t do anything useful with that. Two things happened here, and both are worth understanding. First, the 401. In older versions of ASP.NET Core, a request that wasn’t signed in was redirected to the sign-in page, with a 302, even for an API. That was a common problem: the program would follow the redirect, and receive a sign-in form. Since .NET 10 cookie authentication recognises API endpoints, like controllers with `ApiController`, and answers 401 instead.
+A program can’t do anything useful with that. Two things happened here, and both are worth understanding. First, the 401. In older versions of ASP.NET Core, a request that wasn’t signed in was redirected to the sign-in page, with a 302, even for an API. That was a common problem: the program would follow the redirect, and receive a sign-in form. Since .NET 10, cookie authentication recognises API endpoints, like controllers with `ApiController`, and answers 401 instead.
 
-Notice the Location header is still there; only the status code changed. Microsoft’s documentation describes this change, and it’s linked in the resources. Second, the HTML. The 401 had no body, so the status code pages middleware from [Chapter 18](../ch18/5-friendly-error-pages.md) did its job: it replaced it with a friendly page. Friendly for people. Not for programs.
+Notice the `Location` header is still there; only the status code changed. Microsoft’s documentation describes this change. Second, the HTML. The 401 had no body, so the status code pages middleware from [Chapter 18](../ch18/5-friendly-error-pages.md) did its job: it replaced it with a friendly page. Friendly for people. Not for programs.
 
 ### Program.cs: where the HTML came from
 
 {{code 26/TaskFlow/Program.cs 79-94}}
 
-Let’s find where that HTML came from, in `Program.cs`. The pipeline, from [Chapter 21](../ch21/2-the-pipeline-in-depth.md). In Production, `UseExceptionHandler` sends errors to an error page. And here: `UseStatusCodePagesWithReExecute`. When a response has an error status, and no body, this middleware runs the request again, against `/status/the` code, which renders a page. It sits before authentication and authorization, so it also sees the 401 that authorization produces. For pages, that’s exactly what we wanted in [Chapter 18](../ch18/5-friendly-error-pages.md). For the API, it isn’t. Skip Status Code Pages, on the API controller, tells this middleware: leave responses from these endpoints alone. One attribute, and every action in the controller is covered.
+Let’s find where that HTML came from, in `Program.cs`. The pipeline, from [Chapter 21](../ch21/2-the-pipeline-in-depth.md). In Production, `UseExceptionHandler` sends errors to an error page. And here: `UseStatusCodePagesWithReExecute`. When a response has an error status, and no body, this middleware runs the request again, against `/status/` and the code, which renders a page. It sits before authentication and authorization, so it also sees the 401 that authorization produces. For pages, that’s exactly what we wanted in [Chapter 18](../ch18/5-friendly-error-pages.md). For the API, it isn’t. `SkipStatusCodePages`, on the API controller, tells this middleware: leave responses from these endpoints alone. One attribute, and every action in the controller is covered.
 
 ### -NET 10 and cookie redirects: your options
 
@@ -45,7 +45,7 @@ Let’s find where that HTML came from, in `Program.cs`. The pipeline, from [Cha
 | 401/403 for an endpoint not detected | `.DisableCookieRedirect()` | on that endpoint |
 | The old behaviour everywhere | the IgnoreRedirectMetadata switch | project file or AppContext |
 
-Since this change surprised me, here’s what Microsoft’s documentation lists, so you know your options when you meet it in other projects. 401 and 403 for API endpoints: nothing to do. In .NET 10 it’s the default for controllers with `ApiController`, and for minimal API endpoints that read or write JSON. If one endpoint should redirect to the sign-in page anyway, mark it with `AllowCookieRedirect`. If an endpoint isn’t recognised as an API, but should answer 401 mark it with `DisableCookieRedirect`.
+Since this change surprised me, here’s what Microsoft’s documentation lists, so you know your options when you meet it in other projects. 401 and 403 for API endpoints: nothing to do. In .NET 10 it’s the default for controllers with `ApiController`, and for minimal API endpoints that read or write JSON. If one endpoint should redirect to the sign-in page anyway, mark it with `AllowCookieRedirect`. If an endpoint isn’t recognised as an API, but should answer 401, mark it with `DisableCookieRedirect`.
 
 And to bring back the old redirecting behaviour for the whole app, there’s a switch called `IgnoreRedirectMetadata`, set in the project file or in code. You’d only need it for an older app that depends on the redirects. The link to this page is in the resources.
 
@@ -108,7 +108,7 @@ X-Frame-Options: SAMEORIGIN
 <title>Page not found - TaskFlow (dev)</title> …
 ```
 
-One more experiment, which taught me something. `/api/tasks/abc`. The id must be a number, because of the int constraint. 404 but as HTML: content type `text/html`, and TaskFlow’s page not found, title included. Why didn’t Skip Status Code Pages help? Because no action matched. The int constraint means abc doesn’t fit Get By Id, so the request never reached the API controller, and its attributes never applied. The site’s page-not-found handling took over. Is that a problem?
+One more experiment, which taught me something. `/api/tasks/abc`. The id must be a number, because of the `int` constraint. It’s a 404, but as HTML: content type `text/html`, and TaskFlow’s “page not found” page. Why didn’t `SkipStatusCodePages` help? Because no action matched. The `int` constraint means abc doesn’t fit `GetById`, so the request never reached the API controller, and its attributes never applied. The site’s page-not-found handling took over. Is that a problem?
 
 A little. A careful client sends numbers, and will never see this. But if you want every address under `/api` to answer in JSON, there are ways, such as a catch-all endpoint for `/api`. I’m leaving that as a challenge in the exercises. The lesson: test the addresses that don’t exist, too.
 
@@ -128,7 +128,7 @@ Transfer-Encoding: chunked
 {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"Bad Request","status":400,"traceId":"00-…-00"}
 ```
 
-Next, creating a task with curl. `-X POST`. A `Content-Type` header, saying the body is JSON. And `--data`, with the JSON: a title, book meeting room. Ana’s cookie is there. 400, Bad Request, with a Problem Details body that only says: Bad Request. Nothing about the title. The task wasn’t created. Why? Because of Auto Validate Antiforgery Token. A POST that relies on the sign-in cookie must also carry an anti-forgery token, and this one didn’t.
+Next, creating a task with curl. `-X POST`. A `Content-Type` header, saying the body is JSON. And `--data`, with the JSON: a title, “Book meeting room”. Ana’s cookie is there. 400, Bad Request, with a `ProblemDetails` body that only says: Bad Request. Nothing about the title. The task wasn’t created. Why? Because of `AutoValidateAntiforgeryToken`. A POST that relies on the sign-in cookie must also carry an anti-forgery token, and this one didn’t.
 
 ### Why a cookie isn’t enough
 
@@ -141,7 +141,7 @@ Next, creating a task with curl. `-X POST`. A `Content-Type` header, saying the 
 
 You met this attack in Chapter 19, with forms. It’s called cross-site request forgery. Here’s why it applies to an API that uses cookies, too. Ana is signed in to TaskFlow. Her browser holds the cookie. In another tab, she visits some other site. That site contains code that makes her browser send a POST to TaskFlow. For example, to mark tasks done, or delete them. The browser attaches TaskFlow’s cookie automatically, as it does for every request to TaskFlow.
 
-So, to the server, the request looks like Ana’s. The defence: a second secret, the anti-forgery token, which TaskFlow puts inside its own pages. The other site can’t read TaskFlow’s pages, so it can’t get the token. No token, 400. And the forged request fails. Browsers also have a first line of defence: the sign-in cookie is Same Site Lax, which, as you saw in the last chapter, stops it being sent on most requests started by other sites. The token is the second line. Security works in layers, so that one mistake doesn’t open everything.
+So, to the server, the request looks like Ana’s. The defence: a second secret, the anti-forgery token, which TaskFlow puts inside its own pages. The other site can’t read TaskFlow’s pages, so it can’t get the token. No token, 400. And the forged request fails. Browsers also have a first line of defence: the sign-in cookie is `SameSite=Lax`, which, as you saw in the last chapter, stops it being sent on most requests started by other sites. The token is the second line. Security works in layers, so that one mistake doesn’t open everything.
 
 ### Cookies, or tokens?
 
@@ -154,9 +154,9 @@ So, to the server, the request looks like Ana’s. The defence: a second secret,
 
 TaskFlow’s API uses the cookie, because its first client is its own page. A real phone app would usually use tokens.
 
-You may wonder: does a phone app really copy a cookie? Usually not. There are two main ways to identify the caller of an API. Cookies, as in this chapter. The browser sends them automatically. That’s convenient for TaskFlow’s own JavaScript, and it’s exactly why anti-forgery tokens are needed. For a phone app or a script, cookies are possible, as you saw with curl, but awkward. And bearer tokens. After signing in, the client receives a token, a long string, and sends it on purpose, with every request, in a header called Authorization, with the word Bearer. Because the browser never adds it automatically, another site can’t make the browser send it, so there’s no forgery problem.
+You may wonder: does a phone app really copy a cookie? Usually not. There are two main ways to identify the caller of an API. Cookies, as in this chapter. The browser sends them automatically. That’s convenient for TaskFlow’s own JavaScript, and it’s exactly why anti-forgery tokens are needed. For a phone app or a script, cookies are possible, as you saw with curl, but awkward. And bearer tokens. After signing in, the client receives a token, a long string, and sends it on purpose, with every request, in a header called `Authorization`, with the word `Bearer`. Because the browser never adds it automatically, another site can’t make the browser send it, so there’s no forgery problem.
 
-But the server needs a way to issue and check tokens. TaskFlow’s API uses the cookie, because its first client is its own page. ASP.NET Core supports bearer tokens too; you’ll find a link in the resources. The status codes, the DTOs, and everything else in this chapter stay the same either way.
+But the server needs a way to issue and check tokens. TaskFlow’s API uses the cookie, because its first client is its own page. ASP.NET Core supports bearer tokens too. The status codes, the DTOs, and everything else in this chapter stay the same either way.
 
 ### Quick check
 
@@ -166,7 +166,7 @@ But the server needs a way to issue and check tokens. TaskFlow’s API uses the 
 
 {{code 26/TaskFlow/Program.cs 17-21}}
 
-A form sends the token as a hidden field. JavaScript sending JSON has no form fields, so it sends the token in an HTTP header instead. This line, in `Program.cs`, tells ASP.NET Core the header’s name: `X-CSRF-TOKEN`. CSRF is the short name of the attack: cross-site request forgery. The next line is for OpenAPI, later. So now a request that changes something must have both the cookie and the header. Get requests don’t need the token: Auto Validate checks every method except GET, HEAD, OPTIONS and TRACE, which shouldn’t change anything. That’s another reason a GET must never change data.
+A form sends the token as a hidden field. JavaScript sending JSON has no form fields, so it sends the token in an HTTP header instead. This line, in `Program.cs`, tells ASP.NET Core the header’s name: `X-CSRF-TOKEN`. CSRF is the short name of the attack: cross-site request forgery. The next line is for OpenAPI, later. So now a request that changes something must have both the cookie and the header. GET requests don’t need the token: `AutoValidateAntiforgeryToken` checks every method except GET, HEAD, OPTIONS and TRACE, which shouldn’t change anything. That’s another reason a GET must never change data.
 
 ### Quick check
 
@@ -197,7 +197,7 @@ Location: http://localhost:5135/api/tasks/6
 }
 ```
 
-To send requests with the token, I used the browser itself, signed in as Ana: it has the cookie, and I read the token from one of TaskFlow’s pages, exactly as JavaScript will. The request: POST `/api/tasks`, the X CSRF token header, and a body: order chairs, priority High, due in three days, project one. 201 Created. The Location header: `/api/tasks/6`, the new task’s address, built by Created At Action. And the body: the new task, as a DTO, with its id, and the project’s name, Office move, which the client didn’t send, and the server filled in. Version zero, and created on today’s date.
+To send requests with the token, I used the browser itself, signed in as Ana: it has the cookie, and I read the token from one of TaskFlow’s pages, exactly as JavaScript will. The request: POST `/api/tasks`, the `X-CSRF-TOKEN` header, and a body: “Order chairs”, priority High, due in three days, project 1. 201 Created. The `Location` header: `/api/tasks/6`, the new task’s address, built by `CreatedAtAction`. And the body: the new task, as a DTO, with its id, and the project’s name, “Office move”, which the client didn’t send, and the server filled in. Version zero, and created on today’s date.
 
 ### What the token and the cookie look like
 
@@ -207,7 +207,7 @@ To send requests with the token, I used the browser itself, signed in as Ana: it
 | Anti-forgery token (hidden input) | 198 characters | inside the page; quick.js reads it |
 | Anti-forgery cookie | a second, matching cookie | browser cookie, sent automatically |
 
-Here’s what’s travelling with each request, with real sizes from the capture. The sign-in cookie: 646 characters of encrypted data. It’s `HttpOnly`, so JavaScript can’t read it, not even TaskFlow’s own. The anti-forgery token, in the hidden input: 198 characters. JavaScript can read this one, because it’s part of the page. And a third piece: a separate anti-forgery cookie, which ASP.NET Core sets, and checks against the token. The server only accepts the request when the cookie and the token match, and belong to the signed-in user. Another site can make the browser send the cookies, but it can’t read the page, so it can’t supply the matching token.
+Here’s what’s travelling with each request, with real sizes from my test run. The sign-in cookie: 646 characters of encrypted data. It’s `HttpOnly`, so JavaScript can’t read it, not even TaskFlow’s own. The anti-forgery token, in the hidden input: 198 characters. JavaScript can read this one, because it’s part of the page. And a third piece: a separate anti-forgery cookie, which ASP.NET Core sets, and checks against the token. The server only accepts the request when the cookie and the token match, and belong to the signed-in user. Another site can make the browser send the cookies, but it can’t read the page, so it can’t supply the matching token.
 
 ### 400: what’s wrong, field by field
 
@@ -233,7 +233,7 @@ $ POST /api/tasks
 }
 ```
 
-Now mistakes. A title that’s too short, ab, and a priority that doesn’t exist, Urgent. 400. The title: one or more validation errors occurred. And errors, with one entry per field, using the messages from Task Input’s attributes: a title needs 3 to 80 characters. Please choose High, Medium or Low. My code never ran: Api Controller checked the input, and answered on its own.
+Now mistakes. A title that’s too short, “ab”, and a priority that doesn’t exist, “Urgent”. The answer is 400. Its `errors` part has one entry per field, using the messages from `TaskInput`’s attributes. My code never ran: `ApiController` checked the input, and answered on its own.
 
 ```text
 $ POST /api/tasks
@@ -254,7 +254,7 @@ $ POST /api/tasks
 }
 ```
 
-And a project that doesn’t exist: project 99. 400 again, same format, and the message from my own check: there is no such project. A client can treat both kinds of error the same way, which is exactly why Validation Problem exists.
+And a project that doesn’t exist: project 99. 400 again, same format, and the message from my own check, that there’s no such project. A client can treat both kinds of error the same way, which is exactly why `ValidationProblem` exists.
 
 ### JSON names and C# names
 
@@ -262,7 +262,7 @@ And a project that doesn’t exist: project 99. 400 again, same format, and the 
 >
 > Reading ignores capitals; writing uses camelCase. That’s ASP.NET Core’s default for web apps.
 
-A detail you may have noticed. The JSON I sent said title, with a small t. `TaskInput`’s property is Title, with a capital. It worked anyway. ASP.NET Core’s JSON settings for web apps ignore capitals when reading, and write names in camel case: a small first letter, and capitals for later words, like project Name. So C# code can follow C# style, and JSON can follow JavaScript style. Notice that the error messages use the C# names, Title and Priority, with capitals. A small inconsistency, but now you know where it comes from.
+A detail you may have noticed. The JSON I sent said `title`, with a small t. `TaskInput`’s property is `Title`, with a capital. It worked anyway. ASP.NET Core’s JSON settings for web apps ignore capitals when reading, and write names in camel case: a small first letter, and capitals for later words, like `projectName`. So C# code can follow C# style, and JSON can follow JavaScript style. Notice that the error messages use the C# names, `Title` and `Priority`, with capitals. A small inconsistency, but now you know where it comes from.
 
 ### Broken JSON, and fields that aren’t in the input
 
@@ -288,7 +288,7 @@ $ POST /api/tasks
 }
 ```
 
-What if the JSON itself is broken? Here, a closing quote is missing. 400, and two errors. Dollar sign, which means the whole body: the JSON value could not be converted to `TaskInput`, with the position where reading failed. And input: the input field is required, because nothing usable arrived.
+What if the JSON itself is broken? Here, a closing quote is missing. 400, and two errors. The first is called `$`, which means the whole body: the JSON couldn’t be converted to a `TaskInput`, and the message gives the position where reading failed. The second is called `input`: that parameter is required, and nothing usable arrived.
 
 ```text
 $ POST /api/tasks
@@ -311,7 +311,7 @@ Location: http://localhost:5135/api/tasks/7
 }
 ```
 
-And an important one. A body with extra fields: id one, `userId` two, done true, version 50. Someone trying to overwrite task one, give a task to user two, or create it already done. 201 Created. But look at what was created: a new task, number 7, not done, version zero. And the database shows its owner is Ana, user one. Task Input has no Id, no `userId`, no Done, so those fields were simply ignored. Remember that request: the case study sends a similar one to an API without an input model.
+And an important one. A body with extra fields: an `id` of 1, a `userId` of 2, `done` set to true, and a `version` of 50. Someone is trying to overwrite task 1, give a task to user 2, or create it already done. 201 Created. But look at what was created: a new task, number 7, not done, version zero. And the database shows its owner is Ana, user 1. `TaskInput` has no `Id`, no `UserId`, no `Done`, so those fields were simply ignored. Remember that request: the case study sends a similar one to an API without an input model.
 
 ## Updating and deleting {: data-t="3443" }
 
@@ -337,7 +337,7 @@ $ PUT /api/tasks/6
 }
 ```
 
-Updating. Put to the new task’s address, with all its fields, and the Version the client read, zero. The title changes to order 12 chairs. 200, OK, and the updated task: version one now.
+Updating. A PUT to the new task’s address, with all its fields, and the `Version` the client read, 0. The title changes to “Order 12 chairs”. 200 OK, and the updated task: version 1 now.
 
 ```text
 $ PUT /api/tasks/6
@@ -354,7 +354,7 @@ $ PUT /api/tasks/6
 }
 ```
 
-Then a second update, still based on version zero, as if another program had read the task before the first update. 409, Conflict, with the title and detail from my code: the task was changed by someone else. Fetch it again. Without this check, the second update would have silently replaced the first one. You saw that problem, lost updates, in Chapter 24.
+Then a second update, still based on version 0, as if another program had read the task before the first update. 409, Conflict, with the title and detail from my code: the task was changed by someone else, so fetch it again. Without this check, the second update would have silently replaced the first one. You saw that problem, lost updates, in Chapter 24.
 
 ### The SQL behind 200 and 409
 
@@ -367,7 +367,7 @@ SQL> UPDATE "Tasks" SET "Title" = @p0, "Version" = @p1
        @p3='?' (DbType = Int32)
 ```
 
-Behind the scenes, the conflict check is the one from Chapter 24. The first PUT: update tasks, set the title and the version, where the id matches, and the version is still the one the client read. It found the row, and changed it.
+Behind the scenes, the conflict check is the one from Chapter 24. The first PUT sent an `UPDATE` that sets the title and the version, `WHERE` the id matches, and the version is still the one the client read. It found the row, and changed it.
 
 ```text
 # PUT 2: also based on Version 0
@@ -379,7 +379,7 @@ SQL> UPDATE "Tasks" SET "Due" = @p0, "Priority" = @p1, "ProjectId" = @p2, "Title
        @p2='?' (DbType = Int32), @p3='?' (Size = 15), @p4='?' (DbType = Int32), @p6='?' (DbType = Int32)
 ```
 
-The second PUT: the same where clause, with version zero. But the version was now one, so the update matched no rows. EF Core noticed that zero rows changed, and the repository turned that into Conflict. The API turned Conflict into 409. Three layers, each doing one job.
+The second PUT: the same `WHERE` clause, with version 0. But the version was now 1, so the `UPDATE` matched no rows. EF Core noticed that zero rows changed, and the repository turned that into `Conflict`. The API turned `Conflict` into 409. Three layers, each doing one job.
 
 ### Done, delete, and delete again
 
@@ -411,7 +411,7 @@ $ DELETE /api/tasks/6
 }
 ```
 
-And delete it a second time: 404, `NotFound`, because it’s gone. Each status code tells the client exactly what happened.
+And delete it a second time: 404, not found, because it’s gone. Each status code tells the client exactly what happened.
 
 ### Ben, and Ana’s task
 
@@ -431,7 +431,7 @@ DELETE /api/tasks/2  →  404 Not Found
 PUT /api/tasks/2     →  404 Not Found
 ```
 
-Then Ben, a second account, as you learned to test in the last chapter. His list: an empty array. Correct. Ben tries task two, which is Ana’s: reading it, deleting it, and replacing it. 404 404 404. The repository’s My Tasks filter protects the API exactly as it protects the pages.
+Then Ben, a second account, as you learned to test in the last chapter. His list: an empty array. Correct. Ben tries task two, which is Ana’s: reading it, deleting it, and replacing it. 404 each time. The repository’s `MyTasks` filter protects the API exactly as it protects the pages.
 
 ```text
 # Ben's cookie, with the token from Ana's page
@@ -463,7 +463,7 @@ And one more: Ben’s cookie, with the anti-forgery token copied from Ana’s pa
 | GET /api/tasks/2 (Ben, Ana’s task) | 404 Not Found |
 | DELETE /api/tasks/2 (no token) | 400 Bad Request |
 
-Let’s put the answers side by side. Every row is a real request from this chapter, with its real answer. A valid POST: created. A title that’s too short: bad request. Extra fields: created, with the extras ignored. An update with the current version: OK. With an old version: conflict. Marking done: no content. Deleting something already deleted: `NotFound`. Ben asking for Ana’s task: `NotFound`. And a delete without the token: bad request. Nine requests, six different codes, each one meaning something precise. That’s what makes an API easy to program against.
+Let’s put the answers side by side. Every row is a real request from this chapter, with its real answer. A valid POST: created. A title that’s too short: bad request. Extra fields: created, with the extras ignored. An update with the current version: OK. With an old version: conflict. Marking done: no content. Deleting something already deleted: not found. Ben asking for Ana’s task: not found. And a delete without the token: bad request. Nine requests, six different codes, each one meaning something precise. That’s what makes an API easy to program against.
 
 ### Quick check
 

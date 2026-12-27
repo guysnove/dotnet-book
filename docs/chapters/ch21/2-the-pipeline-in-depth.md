@@ -15,7 +15,7 @@ Now the second big idea: the pipeline. You met it in Chapter 18. A request passe
 
 {{code 21/ArchLab/Program.cs 31-46}}
 
-`ArchLab` has three middleware. Look at the first, lines 32 to 37. `app.Use`, with a function that receives the context, the whole request and response, and next: the rest of the pipeline. Line 34: log A, before. Line 35: await next, context. That’s where it hands the request to the next middleware, and waits. Line 36: log A, after.
+`ArchLab` has three middleware. Look at the first, lines 32 to 37. `app.Use`, with a function that receives `context`, the whole request and response, and `next`: the rest of the pipeline. Line 34: log “A before”. Line 35: `await next(context)`. That’s where it hands the request to the next middleware, and waits. Line 36: log “A after”.
 
 {{code 21/ArchLab/Program.cs 42-57}}
 
@@ -35,7 +35,7 @@ info: ArchLab[0]
       A: after
 ```
 
-And here’s the console, for one request. A before. B before. Then the endpoint ran. Then B after. Then A after. Exactly like nested boxes: A wraps B, and B wraps the endpoint. This is why the timing middleware in TaskFlow can measure how long a request took: it starts a stopwatch before calling next, and reads it after next returns, when everything inside has finished.
+And here’s the console, for one request. A before. B before. Then the endpoint ran. Then B after. Then A after. Exactly like nested boxes: A wraps B, and B wraps the endpoint. This is why the timing middleware in TaskFlow can measure how long a request took: it starts a stopwatch before calling `next`, and reads it after `next` returns, when everything inside has finished.
 
 ### Predict: what if B came before A?
 
@@ -47,13 +47,13 @@ A quick prediction, to check you’ve got it. Suppose you swap the two blocks in
 
 {{picture 21-026-0 | A diagram. A: before, then await next(context). B: before, then await next(context). The endpoint writes the response. On the way back: B: after, when the response is known. A: after, the last to see it.}}
 
-Here it is as a picture. The request goes in, through A, then B, to the endpoint. Then it comes back out, through B, then A. Each middleware’s code after await next runs on the way back. That’s where you can read the status code, or the time taken, because by then they’re known.
+Here it is as a picture. The request goes in, through A, then B, to the endpoint. Then it comes back out, through B, then A. Each middleware’s code after `await next` runs on the way back. That’s where you can read the status code, or the time taken, because by then they’re known.
 
 ### MoreLab: a middleware that reports before and after
 
 {{code 21/MoreLab/Program.cs 22-29}}
 
-One question about the way back out: what if something throws an exception? `MoreLab`’s middleware logs which endpoint was chosen before calling next, on line 26, and the status code after, on line 28.
+One question about the way back out: what if something throws an exception? `MoreLab`’s middleware logs which endpoint was chosen before calling `next`, on line 26, and the status code after, on line 28.
 
 ### When an exception passes through
 
@@ -65,9 +65,9 @@ fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
       An unhandled exception has occurred while executing the request.
 ```
 
-For `/boom`, the console shows: chosen endpoint, GET `/boom`. Then the `DeveloperExceptionPageMiddleware` reports an unhandled exception. And the line response sent, from our middleware’s after part, never appeared. The exception travelled back out through our middleware, and skipped the rest of its code, the same way an exception skips the rest of any C# method. That’s why an exception handler must be the outermost box: it’s the one that catches the exception and turns it into a response.
+For `/boom`, the console shows the chosen endpoint, GET `/boom`. Then the `DeveloperExceptionPageMiddleware` reports an unhandled exception. And the line “response sent”, from our middleware’s after part, never appeared. The exception travelled back out through our middleware, and skipped the rest of its code, the same way an exception skips the rest of any C# method. That’s why an exception handler must be the outermost box: it’s the one that catches the exception and turns it into a response.
 
-If your own middleware must always do something afterwards, even after an error, put that code in a finally block, which you met in Chapter 10.
+If your own middleware must always do something afterwards, even after an error, put that code in a `finally` block, which you met in Chapter 10.
 
 ## Short-circuits and branches {: data-t="1263" }
 
@@ -75,7 +75,7 @@ If your own middleware must always do something afterwards, even after an error,
 
 {{code 21/ArchLab/Program.cs 32-50}}
 
-Now the middle one. A middleware doesn’t have to call next. If it doesn’t, the request stops there, and the rest of the pipeline never sees it. That’s called short-circuiting. Line 42: if a setting called `Maintenance:Enabled` is true, then line 45: status 503 Service Unavailable. Line 46: write a friendly message. Line 47: return, without calling next. Otherwise, line 49: call next, as normal. Static files are similar, by the way: when the file you asked for exists, it’s sent straight back, and the request never reaches your controllers.
+Now the middle one. A middleware doesn’t have to call `next`. If it doesn’t, the request stops there, and the rest of the pipeline never sees it. That’s called short-circuiting. Line 42: if a setting called `Maintenance:Enabled` is true, then line 45: status 503 Service Unavailable. Line 46: write a friendly message. Line 47: `return`, without calling `next`. Otherwise, line 49: call `next`, as normal. Static files are similar, by the way: when the file you asked for exists, it’s sent straight back, and the request never reaches your controllers.
 
 ### Maintenance mode, switched on with one setting
 
@@ -93,13 +93,13 @@ info: ArchLab[0]
       A: after
 ```
 
-I started `ArchLab` with an environment variable, `Maintenance__Enabled=true`. You’ll learn that naming later in the chapter. Every address now returns 503 with the message. And the console proves where it stopped: A before, then maintenance, stop here, then A after. B never ran, and neither did any endpoint. And A after still ran, because A had called next, and next returned. That’s why middleware that must see every request, like logging, goes first.
+I started `ArchLab` with an environment variable, `Maintenance__Enabled=true`. You’ll learn that naming later in the chapter. Every address now returns 503 with the message. And the console proves where it stopped: A before, then maintenance, stop here, then A after. B never ran, and neither did any endpoint. And A after still ran, because A had called `next`, and `next` returned. That’s why middleware that must see every request, like logging, goes first.
 
 ### A branch: app.Map
 
 {{code 21/ArchLab/Program.cs 59-64}}
 
-One more shape. Line 60: `app.Map`, `/branch`. This splits the pipeline. Requests whose path starts with `/branch` go down a separate, small pipeline, here just one Run, which always answers. Run is a middleware with no next: it always ends the request. The real response to `/branch/x` was: Answered by the branch.. You won’t use Map often, because endpoint routing does this job better, but it’s good to recognise it. Line 64 is a normal endpoint, which you’ve used since Chapter 16.
+One more shape. Line 60: `app.Map("/branch", …)`. This splits the pipeline. Requests whose path starts with `/branch` go down a separate, small pipeline, here just one `Run`, which always answers. `Run` is a middleware with no `next`: it always ends the request. The real response to `/branch/x` came from that branch. You won’t use `Map` often, because endpoint routing does this job better, but it’s good to recognise it. Line 64 is a normal endpoint, which you’ve used since Chapter 16.
 
 ### Three ways to add middleware
 
@@ -110,7 +110,7 @@ One more shape. Line 60: `app.Map`, `/branch`. This splits the pipeline. Request
 | `app.Map("/path", …)` | a separate pipeline for paths starting with /path | – |
 | `app.UseMiddleware<T>()` | like Use, with the code in a class (next) | usually |
 
-So there are three basic ways to add middleware, plus one you’ll use in TaskFlow. Use: does something, and usually calls next. Run: never calls next. It’s the end of a pipeline. Map: a separate pipeline for one group of paths. And `UseMiddleware`, with a type: the same as Use, but with the code in its own class, which is cleaner, and easier to test. All the built-in Use something methods, like use routing, are short ways of writing exactly this.
+So there are three basic ways to add middleware, plus one you’ll use in TaskFlow. `Use`: does something, and usually calls `next`. `Run`: never calls `next`. It’s the end of a pipeline. `Map`: a separate pipeline for one group of paths. And `UseMiddleware`, with a type: the same as `Use`, but with the code in its own class, which is cleaner, and easier to test. All the built-in methods whose names start with `Use`, like `UseRouting`, are short ways of writing exactly this.
 
 ### Built-in middleware you’ve already used
 
@@ -138,7 +138,7 @@ info: MoreLab[0]
       Response sent: 200
 ```
 
-`MoreLab`’s middleware also shows something about routing. Before calling next, it asked the context for the endpoint, and the answer was already known: HTTP, GET, `/greet`. So routing had already looked at the address and chosen the endpoint, before our middleware ran, even though the endpoint itself runs later, at the end of the pipeline. `MoreLab` never calls use routing. When you don’t call it yourself, `WebApplication` adds it for you at the start of the pipeline, and adds the endpoints at the end. TaskFlow calls use routing explicitly, so that it can control what comes before routing, and put authorization after it. Both are fine. What matters is the idea: routing decides, and the endpoint runs later, so middleware in between can see the decision.
+`MoreLab`’s middleware also shows something about routing. Before calling `next`, it asked the context for the endpoint, and the answer was already known: GET `/greet`. So routing had already looked at the address and chosen the endpoint, before our middleware ran, even though the endpoint itself runs later, at the end of the pipeline. `MoreLab` never calls `UseRouting`. When you don’t call it yourself, `WebApplication` adds it for you at the start of the pipeline, and adds the endpoints at the end. TaskFlow calls `UseRouting` explicitly, so that it can control what comes before routing, and put authorization after it. Both are fine. What matters is the idea: routing decides, and the endpoint runs later, so middleware in between can see the decision.
 
 ### HttpContext: everything about one request
 
@@ -151,7 +151,7 @@ info: MoreLab[0]
 | `context.User` | who is signed in (Chapter 25) |
 | `context.GetEndpoint()` | the endpoint routing chose |
 
-Every middleware received a context. It’s an `HttpContext` object, and it holds everything about one request. Here are its most useful parts. Request: what the browser sent. The method, the path, the query string, headers, cookies, and the body. Response: what you send back. The status code, the headers, and the body. `RequestServices`: the dependency injection container for this request, including this request’s scoped services. You’ll see it in the case study. Items: a small dictionary where middleware can leave a note for code later in the same request. User: who is signed in, which arrives in Chapter 25.
+Every middleware received a context. It’s an `HttpContext` object, and it holds everything about one request. Here are its most useful parts. `Request`: what the browser sent. The method, the path, the query string, headers, cookies, and the body. `Response`: what you send back. The status code, the headers, and the body. `RequestServices`: the dependency injection container for this request, including this request’s scoped services. You’ll see it in the case study. `Items`: a small dictionary where middleware can leave a note for code later in the same request. `User`: who is signed in, which arrives in Chapter 25.
 
 And `GetEndpoint`, the endpoint routing chose. A new context is created for every request, and thrown away afterwards. Nothing in it is shared between visitors.
 
@@ -167,7 +167,7 @@ Now let’s apply this to TaskFlow. I reorganised its `Program.cs` into numbered
 
 The services part has new lines, which we’ll go through one at a time in this chapter: an interface for the repository on line 12, a clock on line 15, settings on lines 18 to 21, and health checks on line 24.
 
-And in the pipeline, line 36: use middleware, `RequestTimingMiddleware`. Chapter 18’s logging middleware, which was written inline, is now a class of its own.
+And in the pipeline, line 36: `app.UseMiddleware<RequestTimingMiddleware>()`. Chapter 18’s logging middleware, which was written inline, is now a class of its own.
 
 ### Why TaskFlow’s middleware is in this order
 
@@ -180,15 +180,15 @@ And in the pipeline, line 36: use middleware, `RequestTimingMiddleware`. Chapter
 | 42 | UseRouting | chooses the endpoint… |
 | 43 | UseAuthorization | …so this can check who may use it (Chapter 25) |
 
-Let’s check TaskFlow’s order, line by line, using what you now know about nested boxes. The exception handler, outside Development, comes first. To catch an exception from anything, it must wrap everything. The timing middleware next, so it sees every request, including ones that end in errors. Status code pages: on the way back out, it sees an empty 404 from the endpoints, and replaces it with the friendly page. It must be outside the endpoints to do that. HTTPS redirection: in the first box, before anything sends a page. Use routing looks at the address, and chooses which endpoint will answer.
+Let’s check TaskFlow’s order, line by line, using what you now know about nested boxes. The exception handler, outside Development, comes first. To catch an exception from anything, it must wrap everything. The timing middleware next, so it sees every request, including ones that end in errors. Status code pages: on the way back out, it sees an empty 404 from the endpoints, and replaces it with the friendly page. It must be outside the endpoints to do that. HTTPS redirection: in the first box, before anything sends a page. `UseRouting` looks at the address, and chooses which endpoint will answer.
 
-It doesn’t run the endpoint yet. So that use authorization, after it, can look at the chosen endpoint, and decide whether this visitor may use it. If these two were swapped, authorization wouldn’t know which endpoint it was protecting. That will matter a lot in Chapter 25 when TaskFlow gets sign-in.
+It doesn’t run the endpoint yet. That way, `UseAuthorization`, after it, can look at the chosen endpoint, and decide whether this visitor may use it. If these two were swapped, authorization wouldn’t know which endpoint it was protecting. That will matter a lot in Chapter 25, when TaskFlow gets sign-in.
 
 ### Middleware/RequestTimingMiddleware.cs
 
 {{code 21/TaskFlow/Middleware/RequestTimingMiddleware.cs 9-24}}
 
-Here’s the middleware class. A middleware class has two parts. A constructor, on line 12, which receives next, a request delegate, meaning the rest of the pipeline, and any services it needs, here a logger. And a method called `InvokeAsync`, on line 18, which receives the context, once per request. The name matters: ASP.NET Core looks for a method called exactly `InvokeAsync`, or Invoke. Inside: start a stopwatch, await next, everything after this middleware, and then log the method, path, query, `StatusCode`, and milliseconds.
+Here’s the middleware class. A middleware class has two parts. A constructor, on line 12, which receives `next`, a `RequestDelegate`, meaning the rest of the pipeline, and any services it needs, here a logger. And a method called `InvokeAsync`, on line 18, which receives `context`, once per request. The name matters: ASP.NET Core looks for a method called exactly `InvokeAsync`, or `Invoke`. Inside: start a stopwatch, `await next`, which runs everything after this middleware, and then log the method, path, query, status code, and milliseconds.
 
 The same work as before, but now it has a name, its own file, and it can be reused or tested. One important detail: a middleware class is created once, when the app starts, not once per request. So never keep data about a request in its fields. You’ll see why that matters in this chapter’s case study.
 
@@ -217,10 +217,10 @@ Then Chromium’s visit: the list, the add form, task five created, Book dentist
 ```text
 # just after startup
 warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
-      Failed to determine the https port for redirect.
+      It couldn’t find the HTTPS port for a redirect.
 ```
 
-While we’re reading the console: this warning appears in every TaskFlow run. Failed to determine the https port for redirect. Now you can understand it. Use HTTPS redirection wants to send visitors to the HTTPS address. But we’re running the http launch profile, which only has an http address, so the middleware doesn’t know where to send them, says so once, and lets requests through. It’s harmless while developing. Starting the app with the https launch profile makes it go away. Real hosting, and HTTPS, are in Chapters 27 and 29. Reading warnings instead of ignoring them is a good habit: most are telling you something useful.
+While we’re reading the console: this warning appears in every TaskFlow run. It couldn’t find the HTTPS port for a redirect. Now you can understand it. `UseHttpsRedirection` wants to send visitors to the HTTPS address. But we’re running the http launch profile, which only has an http address, so the middleware doesn’t know where to send them, says so once, and lets requests through. It’s harmless while developing. Starting the app with the https launch profile makes it go away. Real hosting, and HTTPS, are in Chapters 27 and 29. Reading warnings instead of ignoring them is a good habit: most are telling you something useful.
 
 ## Guided exercise 1 {: data-t="1961" }
 
@@ -230,7 +230,7 @@ While we’re reading the console: this warning appears in every TaskFlow run. F
 >
 > Then swap the A and B blocks, and predict the console before you run it.
 
-Guided exercise one. In a new empty project, made with dotnet new web, or in Arch Lab, add the A and B middleware, and the maintenance one between them. Request the home page, and read the console. Then start the app with the setting `Maintenance:Enabled` set to true, and check that B never runs. Then swap the A and B blocks in `Program.cs`, and before you run it, write down what you expect the console to show. Prediction first, then the experiment: that’s how you really learn how a pipeline behaves. Finally, in TaskFlow, move the inline logging middleware into a `RequestTimingMiddleware` class, and add it with use middleware.
+Guided exercise one. In a new empty project, made with `dotnet new web`, or in `ArchLab`, add the A and B middleware, and the maintenance one between them. Request the home page, and read the console. Then start the app with the setting `Maintenance:Enabled` set to true, and check that B never runs. Then swap the A and B blocks in `Program.cs`, and before you run it, write down what you expect the console to show. Prediction first, then the experiment: that’s how you really learn how a pipeline behaves. Finally, in TaskFlow, move the inline logging middleware into a `RequestTimingMiddleware` class, and add it with `UseMiddleware`.
 
 [Write a log for each request](practice.md#request-log){ .btn } [Write maintenance mode](practice.md#maintenance-mode){ .btn }
 
@@ -243,4 +243,4 @@ Guided exercise one. In a new empty project, made with dotnet new web, or in Arc
 - Routing chooses the endpoint early; the endpoint runs at the end.
 - Order: exception handler first; routing before authorization.
 
-Let’s recap the first half of the chapter, before dependency injection. Create builder sets up the environment, configuration, logging, services, and Kestrel. Build fixes the services. Then come the middleware and endpoints, and run starts listening. Middleware are nested boxes: code before next runs on the way in, code after next on the way out. Not calling next stops the request. An exception skips the code after next, unless you use finally. Routing chooses the endpoint early, and the endpoint runs at the end. And so the order matters: the exception handler first, routing before authorization.
+Let’s recap the first half of the chapter, before dependency injection. `CreateBuilder` sets up the environment, configuration, logging, services, and Kestrel. `Build` fixes the services. Then come the middleware and endpoints, and `Run` starts listening. Middleware are nested boxes: code before `next` runs on the way in, code after `next` on the way out. Not calling `next` stops the request. An exception skips the code after `next`, unless you use `finally`. Routing chooses the endpoint early, and the endpoint runs at the end. And so the order matters: the exception handler first, routing before authorization.

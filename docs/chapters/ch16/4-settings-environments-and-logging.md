@@ -17,7 +17,7 @@ Next, settings. Real applications have values that shouldn’t be written into t
 
 {{code 16/Settings/Program.cs 1-12}}
 
-And reading them. Line 5: `app.Configuration`, with square brackets and a key. A colon separates the levels: `Cafe:Name`. The value is always text, or null if the key is missing, so two question marks give a default. Line 7 uses `GetValue`, with a type, to read a number. Line 9 shows them, and line 10 shows the name of the current environment.
+And reading them. Line 5: `app.Configuration`, with a key in square brackets. A colon separates the levels: `Cafe:Name`. The value is always text, or null if the key is missing, so `??` gives a default. Line 7 uses `GetValue`, with a type, to read a number. Line 9 shows them, and line 10 shows the name of the current environment.
 
 ### Settings, and changing them without touching the code
 
@@ -28,7 +28,7 @@ $ Cafe__Name="Rainy Café" dotnet run   # then: curl /
 Rainy Café opens at 08:00 and has 12 tables.
 ```
 
-The real result: Sunny Café opens at eight o’clock and has 12 tables. All three values came from the file. Settings can also come from other places, which override the file. One of the most useful is environment variables. I started the app with an environment variable called `Cafe__Name`, set to Rainy Café. Two underscores stand for the colon. The real result: Rainy Café opens at eight. The code didn’t change, and neither did the file. This is how real applications get their secret settings, like database passwords, on a server: from environment variables, set on that server, never written in a file that might be shared. On Windows, in PowerShell, you’d set one with `$env:` Cafe `__Name` equals, and the value, before dotnet run. You’ll handle secrets properly in Chapter 27.
+The real result: Sunny Café opens at eight o’clock and has 12 tables. All three values came from the file. Settings can also come from other places, which override the file. One of the most useful is environment variables. I started the app with an environment variable called `Cafe__Name`, set to Rainy Café. Two underscores stand for the colon. The real result: Rainy Café opens at eight. The code didn’t change, and neither did the file. This is how real applications get their secret settings, like database passwords, on a server: from environment variables, set on that server, never written in a file that might be shared. On Windows, in PowerShell, you’d set one with `$env:Cafe__Name = "Rainy Café"`, before `dotnet run`. You’ll handle secrets properly in Chapter 27.
 
 ### Where settings come from (later ones win)
 
@@ -40,9 +40,9 @@ The real result: Sunny Café opens at eight o’clock and has 12 tables. All thr
 | 4. Environment variables | values set on the server |
 | 5. Command-line arguments | a quick change for one run |
 
-Create builder reads settings from several sources, in this order, and when the same key appears twice, the later source wins. First, `appsettings.json`: the defaults. Then app settings dot, the environment’s name, `.json`: for example `appsettings.Development.json`, which the template created. It holds only the differences for that environment. Then user secrets, a store on your own computer, outside the project folder, for passwords during development. It’s only used in Development. Then environment variables, as you just saw.
+`CreateBuilder` reads settings from several sources, in this order, and when the same key appears twice, the later source wins. First, `appsettings.json`: the defaults. Then a settings file with the environment’s name in it: for example `appsettings.Development.json`, which the template created. It holds only the differences for that environment. Then user secrets, a store on your own computer, outside the project folder, for passwords during development. It’s only used in Development. Then environment variables, as you just saw.
 
-And finally, command-line arguments, after dotnet run and two dashes. That’s why Cafe `__Name` replaced the file’s value: environment variables come later.
+And finally, command-line arguments, after `dotnet run` and two dashes. That’s why `Cafe__Name` replaced the file’s value: environment variables come later.
 
 ### Quick check
 
@@ -62,21 +62,21 @@ $ ASPNETCORE_ENVIRONMENT=Production dotnet run --no-launch-profile \
 Environment: Production
 ```
 
-Every ASP.NET Core app runs in an environment, which is just a name. The usual ones are Development, on your own computer, and Production, on the real server that customers use. Apps behave differently in each, as you’ll see in a moment. The name comes from the environment variable `ASPNETCORE_ENVIRONMENT`. But here’s a real surprise. I set that variable to Production, and ran dotnet run. The answer: environment, Development! Why? Because dotnet run used the launch profile, and `launchSettings.json` sets the variable to Development, which replaced mine.
+Every ASP.NET Core app runs in an environment, which is just a name. The usual ones are Development, on your own computer, and Production, on the real server that customers use. Apps behave differently in each, as you’ll see in a moment. The name comes from the environment variable `ASPNETCORE_ENVIRONMENT`. But here’s a real surprise. I set that variable to Production, and ran `dotnet run`. The answer: environment, Development! Why? Because `dotnet run` used the launch profile, and `launchSettings.json` sets the variable to Development, which replaced mine.
 
-The second time, I added `--no-launch-profile`, and gave the address myself with `--urls`. Now the answer: environment, Production. Remember this when a setting seems to be ignored: during development, `launchSettings.json` has the last word for dotnet run. On a real server, launch settings isn’t used at all.
+The second time, I added `--no-launch-profile`, and gave the address myself with `--urls`. Now the answer: environment, Production. Remember this when a setting seems to be ignored: during development, `launchSettings.json` has the last word for `dotnet run`. On a real server, `launchSettings.json` isn’t used at all.
 
 ### Errors: an endpoint that can fail
 
 {{code 16/Errors/Program.cs 1-9}}
 
-Here’s why the environment matters. This tiny app divides two numbers from the path. What happens when b is zero?
+Here’s why the environment matters. This tiny app divides two numbers from the path. What happens when `b` is zero?
 
 ### In Development: the developer exception page
 
 {{picture 16-056-0 | Screenshot: the developer exception page. “An unhandled exception occurred while processing the request. DivideByZeroException: Attempted to divide by zero.” Below it are tabs for Stack, Query, Cookies, Headers and Routing, and line 7 of Program.cs in red.}}
 
-In Development, the browser showed this real page: an unhandled exception occurred. `DivideByZeroException`: attempted to divide by zero. In `Program.cs`, line 7, with the line of code itself. Tabs let you see the request’s query, cookies, headers, and routing. It’s called the developer exception page, and it’s switched on automatically in Development. It’s extremely helpful while you’re building, because it tells you exactly what went wrong, and where. The status code was 500. And the same details were written in the console, marked fail, so you can read them there too.
+In Development, the browser showed this real page: an unhandled exception occurred. `DivideByZeroException`: attempted to divide by zero. In `Program.cs`, line 7, with the line of code itself. Tabs let you see the request’s query, cookies, headers, and routing. It’s called the developer exception page, and it’s switched on automatically in Development. It’s extremely helpful while you’re building, because it tells you exactly what went wrong, and where. The status code was 500. And the same details were written in the console, marked `fail`, so you can read them there too.
 
 ### The same error, in the console
 
@@ -90,7 +90,7 @@ fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
          at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
 ```
 
-And here’s the same error in the app’s real console. Fail, marked in red in a real terminal, from the `DeveloperExceptionPageMiddleware`: an unhandled exception has occurred. Then the exception, divide by zero, and the stack trace, which you learned to read in Chapter 10. Read it from the top: the first line that mentions your own file is the one to look at. `Program.cs`, line 7. The odd name before it, with angle brackets and dollar signs, is the name the compiler gave to the lambda.
+And here’s the same error in the app’s real console. It starts with `fail`, marked in red in a real terminal, from the `DeveloperExceptionPageMiddleware`: an unhandled exception has occurred. Then the exception, divide by zero, and the stack trace, which you learned to read in Chapter 10. Read it from the top: the first line that mentions your own file is the one to look at. `Program.cs`, line 7. The odd name before it, with angle brackets and dollar signs, is the name the compiler gave to the lambda.
 
 The lines after it are inside ASP.NET Core, and can usually be ignored. In Production, the page shows nothing, but this log is still written, which is how developers find out what went wrong.
 
@@ -132,7 +132,7 @@ This request's counter: 2. The menu service has answered 2 requests.
 This request's counter: 2. The menu service has answered 2 requests.
 ```
 
-Five real requests. First, `/count`: this request’s counter, two. The menu service has answered zero requests. Then `/menu`, twice, which calls `GetNames` each time. Then `/count`, twice more. Each time, this request’s counter is two, never more, because a scoped counter is brand new for every request, and this code adds one twice. But the menu service has answered two requests, and remembers it, because it’s a singleton: the same object every time. You’ll register real services from the next chapter, like TaskFlow’s database context, and Chapter 21 explains lifetimes properly. For now, recognise the pattern: register with `builder.Services`, then ask for it as a parameter.
+Five real requests. First, `/count`: this request’s counter is two. The menu service has answered zero requests. Then `/menu`, twice, which calls `GetNames` each time. Then `/count`, twice more. Each time, this request’s counter is two, never more, because a scoped counter is brand new for every request, and this code adds one twice. But the menu service has answered two requests, and remembers it, because it’s a singleton: the same object every time. You’ll register real services from the next chapter, like TaskFlow’s database context, and Chapter 21 explains lifetimes properly. For now, recognise the pattern: register with `builder.Services`, then ask for it as a parameter.
 
 ## Logging {: data-t="3094" }
 
@@ -149,6 +149,6 @@ info: Program[0]
       Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36
 ```
 
-Remember the logger in RequestInfo? A logger is a service too: ask for I Logger, of Program, and ASP.NET Core passes one in. Log information writes an ordinary message. Log warning writes something that deserves attention. Here’s RequestInfo’s real console, after four requests. Info, Program: request for `/info` from curl. The curly braces in the message, path and agent, were filled in with the values. Then, for the order of 50: warn, Program: unusually large order, 50 items.
+Remember the logger in RequestInfo? A logger is a service too: ask for `ILogger<Program>`, and ASP.NET Core passes one in. `LogInformation` writes an ordinary message. `LogWarning` writes something that deserves attention. Here’s RequestInfo’s real console, after four requests. An `info` line from `Program` says that curl asked for `/info`. The names in curly braces in the message, path and agent, were filled in with the values. Then, for the order of 50, a `warn` line says that it’s an unusually large order.
 
 The order of three wasn’t logged at all, because the code only warns above 20. Why not just `Console.WriteLine`? Because logging has levels: trace, debug, information, warning, error, and critical. `appsettings.json` chooses which levels to show, so you can see more detail while developing, and less in production, without changing code. And on a real server, logs can be sent to files or monitoring services, where you can search them. From now on, use a logger in your web apps.

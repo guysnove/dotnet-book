@@ -9,7 +9,7 @@ lesson: 6
 
 {{picture 14-067-0 | Case study: TaskFlow’s task list on a phone. Screenshot. Chromium phone, 390px; TaskFlow TaskFlow My tasks Projects Sign out My tasks Projects Sign out; My tasks My tasks; 4 open tasks, 2 overdue 2n tasks, 2 overdue; Done Title Priority Due Title Priority Due; Write report High 02 Nov (overd Write report High 02 Nov (overdue) Call supplier High 05 Nov Call supplier High 05 Nov; Renew licence Medium 03 Nov (overd Renew licence Medium 03 Nov (overdue); Plan team lunch Low no due date Plan team lunch Low no due date … The picture shows more.}}
 
-Now a case study: TaskFlow, the application you’ll start building in Chapter 17. In Chapters 11 and 13, you made a static preview of its task list page. Many people will check their tasks on a phone, so here it is at 390 pixels wide. The header has been rearranged by a media query, so the menu sits under the name. But tables are a classic problem on phones. A table needs its columns side by side, and the due dates, like two November, overdue, don’t fit. I measured it: the table needs 401 pixels, but only 366 are available.
+Now a case study: TaskFlow, the application you’ll start building in Chapter 17. In Chapters 11 and 13, you made a static preview of its task list page. Many people will check their tasks on a phone, so here it is at 390 pixels wide. The header has been rearranged by a media query, so the menu sits under the name. But tables are a classic problem on phones. A table needs its columns side by side, and the due dates, with the word “overdue” after them, don’t fit. I measured it: the table needs 401 pixels, but only 366 are available.
 
 There are three common solutions. Hide less important columns on small screens. Turn each row into a card, with CSS, which takes a lot of work. Or keep the table, and let just the table scroll sideways, inside a wrapper, while the rest of the page stays still. For a task list with only four columns, the third option is simple and honest: nothing is hidden. On the right, the table has been scrolled to show the due column.
 
@@ -19,13 +19,13 @@ There are three common solutions. Hide less important columns on small screens. 
 
 {{code 14/Ex_TaskList/index.html 19-30}}
 
-Here’s how. In the HTML, the table is wrapped in a section, with the class table wrap. On a desktop, where the table fits, the wrapper changes nothing at all.
+Here’s how. In the HTML, the table is wrapped in a section, with the class `table-wrap`. On a desktop, where the table fits, the wrapper changes nothing at all.
 
 ### Ex_TaskList: style.css (the wrapper)
 
 {{picture 14-069-0 | Ex_TaskList: style.css (the wrapper). Text in a terminal window. The text of the lesson describes it.}}
 
-And here’s the CSS for it: three lines. Overflow x auto: a horizontal scroll bar for this box only, and only when its content is too wide. My first version used a plain div, and it worked with a finger. Then I ran axe on it, at phone width, and it reported two problems.
+And here’s the CSS for it: three lines. `overflow-x: auto` means a horizontal scroll bar for this box only, and only when its content is too wide. My first version used a plain div, and it worked with a finger. Then I ran axe on it, at phone width, and it reported two problems.
 
 ### axe, at phone width: two more problems
 
@@ -52,7 +52,7 @@ Here’s that real result: the wrapper has the focus outline, and the arrow keys
 | **A: About me, day and night** | Give your About me page a dark mode with custom properties, check every colour pair’s contrast, and pass axe. |
 | **B: The timetable and the club site** | Make the timetable usable on a 320px phone, and give the club site a dark mode. Test every page with the keyboard. |
 
-And two independent exercises, described fully on the [practice page](practice.md), with solutions in the code folder. Practice A: give your About me page from Chapter 13 a dark mode, using custom properties and prefers color scheme. Check the contrast of every colour pair, in both modes, and make the page pass axe. Practice B: make the study timetable usable on a phone just 320 pixels wide, and give the garden club site a dark mode. Then test every page with only the keyboard.
+Now two independent exercises, described fully on the [practice page](practice.md), with solutions in the code folder. Practice A: give your About me page from Chapter 13 a dark mode, using custom properties and `prefers-color-scheme`. Check the contrast of every colour pair, in both modes, and make the page pass axe. Practice B: make the study timetable usable on a phone just 320 pixels wide, and give the garden club site a dark mode. Then test every page with only the keyboard.
 
 [Write A here and check it](practice.md#dark-about){ .btn }
 
@@ -84,6 +84,6 @@ In light mode, the same link was fine. The fix was a link colour variable: a dar
 | Colour as the only signal | Some people can’t see the difference | Add words or icons |
 | Trusting one automatic check | Many problems are never reported | Keyboard and screen reader too |
 
-Here are the common mistakes, in one place. Forgetting the viewport line: the phone draws the page 980 pixels wide, and shrinks it. Putting a media query before the normal rules: the normal rules come later, so they win, and the media query seems to do nothing. Fixed widths, or one wide element, like the order form’s text area: the page scrolls sideways, or the phone zooms out. Use max width a hundred percent, and measure. Outline none, to remove the focus ring because it looks untidy: keyboard users are lost. Restyle it if you like, but never remove it.
+Here are the common mistakes, in one place. Forgetting the viewport line: the phone draws the page 980 pixels wide, and shrinks it. Putting a media query before the normal rules: the normal rules come later, so they win, and the media query seems to do nothing. Fixed widths, or one wide element, like the order form’s text area: the page scrolls sideways, or the phone zooms out. Use `max-width: 100%`, and measure. `outline: none`, to remove the focus ring because it looks untidy: keyboard users are lost. Restyle it if you like, but never remove it.
 
 A div or span used as a button: it can’t be reached with the keyboard, and screen readers don’t call it a button. Colour as the only way to show something, like red text for overdue: people who can’t see red miss it. Add words, like overdue, or an icon with a text alternative. And trusting one automatic check. Axe is excellent, but it missed the fake button, and it can’t judge whether alt text is true. Always test with the keyboard, too. And if you can, try a screen reader: VoiceOver on a Mac or iPhone, and NVDA on Windows, are both free.

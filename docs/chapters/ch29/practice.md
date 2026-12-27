@@ -15,7 +15,7 @@ All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114.
 Commands use Linux/macOS syntax (`NAME=value command`). In PowerShell: `$env:NAME="value"` then the command.
 
 ## Guided exercise 1 — publish and run in Production
-1. In `code/TaskFlow`: `dotnet publish -c Release -o ../publish`
+1. In `code/29/TaskFlow`: `dotnet publish -c Release -o ../publish`
 2. In `../publish`: set `ASPNETCORE_ENVIRONMENT=Production`, `ASPNETCORE_URLS=http://127.0.0.1:5000`, `ConnectionStrings__TaskFlow="Data Source=prod.db"`.
 3. `dotnet TaskFlow.dll` — JSON log lines, including "Hosting environment: Production".
 4. Open http://127.0.0.1:5000, register: the task list is empty (no sample data in Production).
@@ -24,7 +24,7 @@ Commands use Linux/macOS syntax (`NAME=value command`). In PowerShell: `$env:NAM
 
 ## Guided exercise 2 — the proxy experiments
 1. Start as in 1, plus `ASPNETCORE_HTTPS_PORT=443`.
-2. Another terminal: `python3 code/Deploy/proxy.py` (listens on 8080).
+2. Another terminal: `python3 code/29/Deploy/proxy.py` (listens on 8080).
 3. `curl -s -D - -o /dev/null http://127.0.0.1:8080/` and `/health` → 200.
 4. Comment out `app.UseForwardedHeaders();`, publish, restart, repeat → 307 to https://…  Put the line back.
    On Linux, try two clients with `curl --interface 127.0.0.3 …` and `--interface 127.0.0.4 …` against `POST /account/signin`.
@@ -41,14 +41,14 @@ Commands use Linux/macOS syntax (`NAME=value command`). In PowerShell: `$env:NAM
 - **A.** Make `/health` answer JSON: overall status, total time, each check's name and status (`HealthCheckOptions.ResponseWriter`).
 - **B.** `backup.sh`: a timestamped SQLite backup with `.backup`, checked with `PRAGMA integrity_check`, keeping the newest 7.
 
-Solutions: `code/Solutions/TaskFlowPractice` (Program.cs) and `code/Solutions/backup.sh`. See also the answers at the end of this page.
+Solutions: `code/29/Solutions/TaskFlowPractice` (Program.cs) and `code/29/Solutions/backup.sh`. See also the answers at the end of this page.
 
 {{exercise health-json}}
 
 {{exercise old-backups}}
 
 ## Not run for this book (read and try on your own machine)
-`code/Deploy/Dockerfile` (+ `code/.dockerignore`), `code/Deploy/taskflow.service`, `code/Deploy/nginx-taskflow.conf`.
+`code/29/Deploy/Dockerfile` (+ `code/29/.dockerignore`), `code/29/Deploy/taskflow.service`, `code/29/Deploy/nginx-taskflow.conf`.
 The computer used for this book could not download Microsoft's container images:
 ```
 Error response from daemon: failed to resolve reference "mcr.microsoft.com/dotnet/aspnet:10.0": failed to do request: Head "https://mcr.microsoft.com/v2/dotnet/aspnet/manifests/10.0": Forbidden

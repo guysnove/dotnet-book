@@ -9,7 +9,7 @@ lesson: 2
 
 {{picture 08-020-0 | The for loop: counting made easy. Code: for (int i = 1; i <= 10; i++) { Console.WriteLine(i); } Below it, the same loop written with while: int j = 1; while (j <= 10) { Console.WriteLine(j); j++; } }}
 
-Very often, you want to repeat something a known number of times: ten times, or once for every number from one to a hundred. You can do that with while, but C# has a loop designed exactly for counting: the for loop. The first line has three parts, separated by semicolons, inside the brackets. Part one: int `i = 1`. This creates the counter variable, and runs once, at the very start. Part two: `i <= 10`. That’s the condition, checked before every iteration, exactly like a while loop. Part three: `i++`.
+Very often, you want to repeat something a known number of times: ten times, or once for every number from one to a hundred. You can do that with while, but C# has a loop designed exactly for counting: the for loop. The first line has three parts, separated by semicolons, inside the brackets. Part one: `int i = 1`. This creates the counter variable, and runs once, at the very start. Part two: `i <= 10`. That’s the condition, checked before every iteration, exactly like a while loop. Part three: `i++`.
 
 That runs after every iteration, to move the counter on. And the body prints i. So this prints the numbers one to ten. Here’s the same loop written with while. The counter is created before the loop, the condition goes in the while, and the `++` goes at the end of the body. It does exactly the same thing. The for loop just gathers the three pieces, start, condition, and step, into one line, where you can see them all together.
 
@@ -85,7 +85,7 @@ A quick bug hunt. This loop is supposed to print the numbers one to five. Before
 
 {{output 08/FindBug}}
 
-It starts at one, and keeps going while i is less than five. So it prints one, two, three, four, and stops. Four numbers, not five. The real output confirms it. It’s an off-by-one error, the most common loop bug of all. There are two correct fixes. Start at one and use `<= 5`. Or start at zero, use `< 5`, and print i plus one. Both run five times.
+It starts at one, and keeps going while i is less than five. So it prints one, two, three, four, and stops. Four numbers, not five. The real output confirms it. It’s an off-by-one error, the most common loop bug of all. There are two correct fixes. Start at one and use `<= 5`. Or start at zero, use `< 5`, and print `i + 1`. Both run five times.
 
 The rule to remember: from one to n inclusive uses less than or equal. From zero to n, not including n, uses less than. When in doubt, count the iterations on your fingers, or trace it in a table.
 
@@ -115,7 +115,7 @@ A quick formula for counting: with less than, the count is the end minus the sta
 4. **Print** lines such as “1 x 7 = 7”. Line the numbers up with `{i,2}` and `{i * n,3}`.
 5. **Test:** try 7, then 12. Do the columns still line up?
 
-Time for guided exercise one: a times table. Create a console app called TimesTable. Ask which times table the user wants, and convert the answer to an int. Write a for loop that counts from one to ten. Inside it, print one line of the table. Use the alignment you learned in Chapter 6, comma two and comma three inside the braces, so the numbers line up in neat columns. Test it with seven, and then with 12. Do the columns still line up?
+Time for guided exercise one: a times table. Create a console app called TimesTable. Ask which times table the user wants, and convert the answer to an int. Write a for loop that counts from one to ten. Inside it, print one line of the table. Use the alignment you learned in Chapter 6, `,2` and `,3` inside the braces, so the numbers line up in neat columns. Test it with seven, and then with 12. Do the columns still line up?
 
 [Write it here and check it](practice.md#times-table){ .btn }
 
@@ -127,13 +127,13 @@ Here’s one answer. Only a handful of lines. The loop runs i from one to ten, a
 
 {{picture 08-032-0 | Exercise 1: one possible answer. Terminal, with 7 typed as the answer. Which times table? 7. Then ten lines, from 1 x 7 = 7 to 10 x 7 = 70, with the numbers lined up.}}
 
-The real output for seven: one times seven is seven, all the way to ten times seven is 70 perfectly lined up. Ten lines of output from a three-line loop. And if you wanted the table up to a thousand, you’d change one number. That’s the power of loops. With 12, the biggest result is 120, which still fits in three characters, so the columns stay neat.
+The real output for seven: one times seven is seven, all the way to ten times seven is 70, perfectly lined up. Ten lines of output from a three-line loop. And if you wanted the table up to a thousand, you’d change one number. That’s the power of loops. With 12, the biggest result is 120, which still fits in three characters, so the columns stay neat.
 
 </details>
 
 ### Halfway check: four quick questions
 
-Halfway check. Four quick questions. One. N starts at zero. `while (n < 3)`, then `n++`. What is n afterwards? Two. Can a while loop’s body run zero times? Can a do while loop’s body? Three. What are the three parts of a for loop’s first line? Four. A for loop from two, while i is at most ten, adding two each time. What does it print?
+Halfway check. Four quick questions. One. `n` starts at zero. While `n < 3`, the loop runs `n++`. What is `n` afterwards? Two. Can a while loop’s body run zero times? Can a do while loop’s body? Three. What are the three parts of a for loop’s first line? Four. A for loop from two, while i is at most ten, adding two each time. What does it print?
 
 {{ask ch8-halfway}}
 
@@ -147,7 +147,7 @@ The answers. One: three. The loop stops as soon as n reaches three. Two: a while
 
 {{code 08/TimesGrid/Program.cs 1-17}}
 
-If you finished exercise one quickly, here’s a harder version to study: a whole times grid, with a header row and a header column, like the ones printed in school books. First, the header row: a little gap, a vertical bar, then a loop that prints the column numbers, each four characters wide. Then a line of dashes, using new string from Chapter 6, with the width calculated from the size. Then the nested loops. Each row starts with its row number and a bar, and the inner loop fills in the products.
+If you finished exercise one quickly, here’s a harder version to study: a whole times grid, with a header row and a header column, like the ones printed in school books. First, the header row: a little gap, a vertical bar, then a loop that prints the column numbers, each four characters wide. Then a line of dashes, using `new string` from Chapter 6, with the width calculated from the size. Then the nested loops. Each row starts with its row number and a bar, and the inner loop fills in the products.
 
 {{picture 08-035-0 | Going further: a full times grid with headers. Terminal. $ dotnet run; | 1 2 3 4 5 6; ----------------------------; 1 | 1 2 3 4 5 6; 2 | 2 4 6 8 10 12; 3 | 3 6 9 12 15 18; 4 | 4 8 12 16 20 24; 5 | 5 10 15 20 25 30; 6 | 6 12 18 24 30 36}}
 

@@ -9,7 +9,7 @@ lesson: 4
 >
 > Not in every task row: in its own table, linked by an id.
 
-Real data has relationships. Suppose TaskFlow’s tasks can belong to projects: an office move, the quarterly report, team events. Each project has a name, and later perhaps a deadline and an owner. Where should that information go? One tempting answer is a Project column in the Tasks table, holding the project’s name, typed again in every task. Let’s see why that’s a problem, and what relational databases do instead.
+Real data has relationships. Suppose TaskFlow’s tasks can belong to projects: an office move, the quarterly report, team events. Each project has a name, and later perhaps a deadline and an owner. Where should that information go? One tempting answer is a `Project` column in the `Tasks` table, holding the project’s name, typed again in every task. Let’s see why that’s a problem, and what relational databases do instead.
 
 ### Why not type the project name in every task?
 
@@ -19,7 +19,7 @@ Real data has relationships. Suppose TaskFlow’s tasks can belong to projects: 
 | Renew licence | Ofice move |
 | Book van | Office Move |
 
-Here’s that design, with an example of what happens in practice. Three tasks for the same project. Call supplier: Office move. Renew licence: Ofice move, with a typo. Now a search for the office move’s tasks misses it. Book van: Office Move, with a capital M. Is that the same project? And if the project is renamed, every task’s text must be changed, and one will always be missed. Repeating the same information in many rows is called redundancy, and it always leads to disagreements like these.
+Here’s that design, with an example of what happens in practice. Three tasks for the same project. “Call supplier” says “Office move”. “Renew licence” says “Ofice move”, with a typo. Now a search for the office move’s tasks misses it. “Book van” says “Office Move”, with a capital M. Is that the same project? And if the project is renamed, every task’s text must be changed, and one will always be missed. Repeating the same information in many rows is called redundancy, and it always leads to disagreements like these.
 
 ### Normalisation, in three plain rules
 
@@ -27,17 +27,17 @@ Here’s that design, with an example of what happens in practice. Three tasks f
 - **Each fact once:** a project’s name lives in Projects only. Tasks store its id.
 - **Columns describe the row’s own thing:** a task’s columns are about the task, not about its project.
 
-Designers have a name for avoiding these problems: normalisation. It has formal rules, called normal forms, but for everyday work, three plain rules cover most of it. One value per cell. Not phone comma urgent in a single tags column. Several values mean another table, as you’ll see with tags. Each fact is stored once. A project’s name lives only in Projects; tasks refer to it by id. And every column describes the row’s own thing.
+Designers have a name for avoiding these problems: normalisation. It has formal rules, called normal forms, but for everyday work, three plain rules cover most of it. One value per cell. Not “phone, urgent” in a single tags column. Several values mean another table, as you’ll see with tags. Each fact is stored once. A project’s name lives only in `Projects`; tasks refer to it by id. And every column describes the row’s own thing.
 
-A project’s deadline belongs in Projects, not copied into each task. Follow these, and most data problems never happen. Break them only on purpose, for example for speed in huge reports, and know what you’re giving up.
+A project’s deadline belongs in `Projects`, not copied into each task. Follow these, and most data problems never happen. Break them only on purpose, for example for speed in huge reports, and know what you’re giving up.
 
 ### The relational way: 03_projects.sql
 
 {{code 22/Sql/03_projects.sql 1-16}}
 
-The relational way: projects get their own table. Lines 2 to 5: create table Projects, with an id, and a name that’s not null, and unique, so two projects can’t share a name. Each project’s name is stored exactly once. Line 6 inserts three projects, with one insert and several sets of values, separated by commas. Line 9: alter table Tasks, add column ProjectId, integer, references Projects, Id. Alter table changes an existing table’s design.
+The relational way: projects get their own table. Lines 2 to 5: `CREATE TABLE Projects`, with an id, and a name that’s `NOT NULL`, and `UNIQUE`, so two projects can’t share a name. Each project’s name is stored exactly once. Line 6 inserts three projects, with one `INSERT` and several sets of values, separated by commas. Line 9: `ALTER TABLE Tasks ADD COLUMN ProjectId INTEGER REFERENCES Projects(Id)`. `ALTER TABLE` changes an existing table’s design.
 
-The new column holds a project’s id, not its name. And references declares the link: a ProjectId must be the id of a real project. A column like this is called a foreign key, because it holds the key of a row in another table. Lines 11 to 13 give each sample task its project, by id. And book dentist gets none: its ProjectId stays NULL, which is allowed, because the column isn’t marked not null. A task doesn’t have to belong to a project.
+The new column holds a project’s id, not its name. And `REFERENCES` declares the link: a `ProjectId` must be the id of a real project. A column like this is called a foreign key, because it holds the key of a row in another table. Lines 11 to 13 give each sample task its project, by id. And “Book dentist” gets none: its `ProjectId` stays NULL, which is allowed, because the column isn’t marked `NOT NULL`. A task doesn’t have to belong to a project.
 
 ### Two tables, linked by ids
 
@@ -76,7 +76,7 @@ sqlite> SELECT Id, Title, ProjectId FROM Tasks;
 +----+-----------------+-----------+
 ```
 
-And the tasks, with their ProjectId. Write report belongs to project two, the quarterly report. Call supplier and renew licence to project one, the office move. Plan team lunch to three. Book dentist to none. To rename the office move, you’d change one row in Projects, and every task would follow, because the tasks only store the number.
+And the tasks, with their `ProjectId`. “Write report” belongs to project 2, the quarterly report. “Call supplier” and “Renew licence” belong to project 1, the office move. “Plan team lunch” belongs to project 3. “Book dentist” belongs to none. To rename the office move, you’d change one row in `Projects`, and every task would follow, because the tasks only store the number.
 
 ### JOIN: putting the tables back together
 
@@ -94,9 +94,9 @@ sqlite> SELECT Tasks.Title, Projects.Name AS Project
 +-----------------+------------------+
 ```
 
-But people want to see names, not numbers. JOIN combines rows from two tables. Select the task’s title, and the project’s name, as Project, from Tasks, inner join Projects, on `Projects.Id = Tasks.ProjectId`. The on part says how rows match: a task goes with the project whose `Id` is the same as its `ProjectId`. Writing the table’s name before each column, like `Tasks.Title`, makes it clear which table each column comes from, which matters when both tables have a column with the same name, like Id.
+But people want to see names, not numbers. `JOIN` combines rows from two tables. This query selects the task’s title, and the project’s name, from `Tasks`, with an `INNER JOIN` to `Projects`, `ON Projects.Id = Tasks.ProjectId`. The `ON` part says how rows match: a task goes with the project whose `Id` is the same as its `ProjectId`. Writing the table’s name before each column, like `Tasks.Title`, makes it clear which table each column comes from, which matters when both tables have a column with the same name, like `Id`.
 
-Look at the result: four rows. Book dentist is missing. An inner join only keeps rows that have a match in both tables, and book dentist has no project. Sometimes that’s what you want. For a task list, it isn’t.
+Look at the result: four rows. “Book dentist” is missing. An inner join only keeps rows that have a match in both tables, and “Book dentist” has no project. Sometimes that’s what you want. For a task list, it isn’t.
 
 ### LEFT JOIN: keep every task
 
@@ -115,7 +115,7 @@ sqlite> SELECT Tasks.Title, Projects.Name AS Project
 +-----------------+------------------+
 ```
 
-Left join keeps every row from the left table, the one after FROM, even when there’s no match. Same query, with left join. Now five rows: book dentist is back, with an empty project, NULL, because there was nothing to match. So: inner join when every row must have a partner, left join when the partner is optional. For TaskFlow, where projects are optional, it would be left join.
+`LEFT JOIN` keeps every row from the left table, the one after `FROM`, even when there’s no match. It’s the same query, with `LEFT JOIN`. Now five rows: “Book dentist” is back, with an empty project, NULL, because there was nothing to match. So: inner join when every row must have a partner, left join when the partner is optional. For TaskFlow, where projects are optional, it would be left join.
 
 ### Short names for tables: aliases
 
@@ -132,7 +132,7 @@ sqlite> SELECT t.Title, p.Name AS Project
 +---------------+-------------+
 ```
 
-Writing `Tasks.` and `Projects.` before every column gets long. Tables can have short aliases: from Tasks as t, join Projects as p. Then `t.Title`, and `p.Name`. The result is the same: the office move’s two tasks. Short aliases, like t and p, are common in real code. Just keep them obvious. A query full of a, b, and c is hard to read a week later.
+Writing `Tasks.` and `Projects.` before every column gets long. Tables can have short aliases: `FROM Tasks AS t JOIN Projects AS p`. Then you write `t.Title`, and `p.Name`. The result is the same: the office move’s two tasks. Short aliases, like `t` and `p`, are common in real code. Just keep them obvious. A query full of `a`, `b`, and `c` is hard to read a week later.
 
 ### Joining and counting: tasks per project
 
@@ -151,7 +151,7 @@ sqlite> SELECT Projects.Name AS Project, COUNT(Tasks.Id) AS Tasks
 +------------------+-------+
 ```
 
-Joins and grouping combine well. Starting from Projects, left join Tasks, group by project, and count the tasks. Office move: two. Quarterly report: one. Team events: one. If a project had no tasks, the left join would still list it, with a count of zero, because count of `Tasks.Id` doesn’t count NULLs.
+Joins and grouping combine well. Start from `Projects`, `LEFT JOIN` `Tasks`, group by project, and count the tasks. Office move: two. Quarterly report: one. Team events: one. If a project had no tasks, the left join would still list it, with a count of zero, because `COUNT(Tasks.Id)` doesn’t count NULLs.
 
 ## A counting bug {: data-t="4118" }
 
@@ -197,7 +197,7 @@ sqlite> SELECT p.Name AS Project, t.Title, tt.TagId
 +-------------+---------------+-------+
 ```
 
-To debug a wrong count, look at the rows before they’re counted. Same joins, no grouping, for the office move. Three rows: call supplier appears twice, once for each of its two tags, and renew licence once. `COUNT(*)` counted rows, not tasks. A join to a table with several matches multiplies the rows. That’s called fan-out.
+To debug a wrong count, look at the rows before they’re counted. Same joins, no grouping, for the office move. Three rows: “Call supplier” appears twice, once for each of its two tags, and “Renew licence” once. `COUNT(*)` counted rows, not tasks. A join to a table with several matches multiplies the rows. That’s called fan-out.
 
 ### The fix: count distinct tasks
 
@@ -216,7 +216,7 @@ sqlite> SELECT p.Name AS Project, COUNT(DISTINCT t.Id) AS Tasks
 +------------------+-------+
 ```
 
-The fix: count distinct `t.Id`: count each task’s id once, however many rows it appears in. Office move: two. Correct. Another fix is not to join the tags at all when you’re counting tasks. The lesson: after any join, ask whether each row is still one task, and if a total looks too big, look at the rows before grouping.
+The fix: `COUNT(DISTINCT t.Id)`, which counts each task’s id once, however many rows it appears in. Office move: two. Correct. Another fix is not to join the tags at all when you’re counting tasks. The lesson: after any join, ask whether each row is still one task, and if a total looks too big, look at the rows before grouping.
 
 ### A method for debugging any query
 
@@ -246,7 +246,7 @@ sqlite> INSERT INTO Tasks (Title, ProjectId) VALUES ('Another orphan', 99);
 Runtime error near line 2: FOREIGN KEY constraint failed (19)
 ```
 
-Now a real SQLite trap. Our schema says ProjectId references Projects. So inserting a task with project 99 which doesn’t exist, should fail. I tried it. It worked: orphan task, project 99 saved without a complaint. That’s because SQLite, for historical reasons, doesn’t enforce foreign keys unless you switch the check on, for each connection, with `PRAGMA foreign_keys = ON`. With that line first, the same kind of insert was refused: FOREIGN KEY constraint failed. Other databases check foreign keys always. With SQLite, remember the pragma. In the next chapter, Entity Framework Core turns it on for you.
+Now a real SQLite trap. Our schema says that `ProjectId` references `Projects`. So inserting a task with project 99, which doesn’t exist, should fail. I tried it. It worked: a task with project 99 was saved without a complaint. That’s because SQLite, for historical reasons, doesn’t enforce foreign keys unless you switch the check on, for each connection, with `PRAGMA foreign_keys = ON`. With that line first, the same kind of insert was refused, because the foreign key constraint failed. Other databases check foreign keys always. With SQLite, remember the `PRAGMA`. In the next chapter, Entity Framework Core turns it on for you.
 
 ### Protecting the other direction
 
@@ -256,7 +256,7 @@ sqlite> DELETE FROM Projects WHERE Name = 'Office move';
 Runtime error near line 2: FOREIGN KEY constraint failed (19)
 ```
 
-Foreign keys also protect the other direction. After removing the orphan task, I tried to delete the office move project, with the check on. Refused: foreign key constraint failed, because two tasks still point at it. Without this rule, those tasks would point at a project that no longer exists. To delete a project, you’d first move or delete its tasks, or declare in the schema what should happen automatically, for example on delete set null, which empties the tasks’ ProjectId. Deciding that is part of designing a database.
+Foreign keys also protect the other direction. After removing the orphan task, I tried to delete the office move project, with the check on. It was refused, because two tasks still point at it. Without this rule, those tasks would point at a project that no longer exists. To delete a project, you’d first move or delete its tasks, or declare in the schema what should happen automatically, for example `ON DELETE SET NULL`, which empties the tasks’ `ProjectId`. Deciding that is part of designing a database.
 
 ### ON DELETE SET NULL
 
@@ -270,7 +270,7 @@ sqlite> CREATE TABLE Tasks (
    ...> );
 ```
 
-Here’s that other choice, for real, in a small separate database. The foreign key says: references Projects, on delete set null.
+Here’s that other choice, for real, in a small separate database. The foreign key says: `REFERENCES Projects … ON DELETE SET NULL`.
 
 ```text
 sqlite> INSERT INTO Projects (Name) VALUES ('Office move');
@@ -285,7 +285,7 @@ sqlite> SELECT * FROM Tasks;
 +----+---------------+-----------+
 ```
 
-Two tasks belong to project one. Then the project is deleted, and this time it’s allowed. The tasks remain, with their ProjectId set to NULL: they simply no longer belong to a project. Other choices are on delete cascade, which deletes the tasks too, and the default, which refuses, as you saw. Cascade is powerful and dangerous: one delete can remove thousands of rows.
+Two tasks belong to project one. Then the project is deleted, and this time it’s allowed. The tasks remain, with their `ProjectId` set to NULL: they simply no longer belong to a project. Other choices are `ON DELETE CASCADE`, which deletes the tasks too, and the default, which refuses, as you saw. `CASCADE` is powerful and dangerous: one delete can remove thousands of rows.
 
 ### Three kinds of relationship
 
@@ -312,7 +312,7 @@ sqlite> CREATE TABLE TaskTags (
    ...> );
 ```
 
-Here’s a many-to-many relationship, built for real. A Tags table, and a join table, `TaskTags`, with just two columns, a task id and a tag id. Its primary key is both columns together, so the same pair can’t appear twice.
+Here’s a many-to-many relationship, built for real. A `Tags` table, and a join table, `TaskTags`, with just two columns, a task id and a tag id. Its primary key is both columns together, so the same pair can’t appear twice.
 
 ```text
 sqlite> INSERT INTO Tags (Name) VALUES ('phone'), ('urgent'), ('outside');
@@ -333,7 +333,7 @@ sqlite> SELECT t.Title, group_concat(g.Name, ', ') AS Tags
 +-----------------+---------------+
 ```
 
-Three tags, and four pairs: write report is urgent, call supplier is phone and urgent, plan team lunch is outside. Then two left joins, through the join table, and group concat, which joins each task’s tag names into one text. Call supplier: phone, urgent. Renew licence has none. And the last row, odd row, is the strange task from the type experiment earlier.
+Three tags, and four pairs: “Write report” is urgent, “Call supplier” is phone and urgent, and “Plan team lunch” is outside. Then two left joins, through the join table, and `GROUP_CONCAT`, which joins each task’s tag names into one text. “Call supplier” has phone and urgent. “Renew licence” has none. And the last row is the strange task from the type experiment earlier.
 
 ### The pair can’t be added twice
 
@@ -342,10 +342,10 @@ sqlite> INSERT INTO TaskTags (TaskId, TagId) VALUES (2, 1);
 Runtime error near line 1: UNIQUE constraint failed: TaskTags.TaskId, TaskTags.TagId (19)
 ```
 
-And the composite primary key at work: adding phone to call supplier a second time was refused, naming both columns. The design itself prevents duplicate tags.
+And the composite primary key at work: adding “phone” to “Call supplier” a second time was refused, naming both columns. The design itself prevents duplicate tags.
 
 ### Sunny Café’s tables, as a diagram
 
 {{picture 22-122-0 | Three tables. OrderLines is in the middle. Many lines belong to one order in Orders, and many lines refer to one item in MenuItems.}}
 
-Designers draw databases as diagrams like this, called entity relationship diagrams. Here’s the café’s, from the practice. Orders, and menu items, are the two main tables. Order lines sits between them, with a foreign key to each. Many lines belong to one order, and many lines refer to one menu item. Together, that’s a many-to-many relationship between orders and menu items, with an extra fact on each link: the quantity. Drawing the diagram before writing create table is a good habit: mistakes are much cheaper to fix on paper.
+Designers draw databases as diagrams like this, called entity relationship diagrams. Here’s the café’s, from the practice. Orders, and menu items, are the two main tables. Order lines sits between them, with a foreign key to each. Many lines belong to one order, and many lines refer to one menu item. Together, that’s a many-to-many relationship between orders and menu items, with an extra fact on each link: the quantity. Drawing the diagram before writing `CREATE TABLE` is a good habit: mistakes are much cheaper to fix on paper.

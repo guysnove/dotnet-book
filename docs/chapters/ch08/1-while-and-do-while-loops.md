@@ -11,7 +11,7 @@ lesson: 1
 
 {{picture 08-002-0 | Where we’re heading: a till for a whole day. Terminal real output (answers typed after each prompt); $ dotnet run; Customer 1: coffees: 3; cakes: 2; Order: EUR 14.10 (takings so far: EUR 14.10); Customer 2: coffees: x; Please type a whole number of or more. coffees: 1; cakes: 0; Order: EUR 2.20 (takings so far: EUR 16.30); === End of day ===; Customers: 3; Sold: 10 coffees, 5 cakes; Takings: EUR 40.75; Average order: EUR 13.58 Biggest: EUR 24.45}}
 
-Here’s where we’re heading: this chapter’s case study. Until now, Sunny Café’s till served one customer, and then the program ended. This version stays open all day. It serves customer one: three coffees and two cakes. Then customer two. Look: the barista typed x by mistake, and the till simply asked again. No stopping, no crash. Then a third customer, which I’ve cut from this screen to save space. And when the barista types close, the till prints an end-of-day report: three customers, ten coffees and five cakes sold, 40 euros 75 taken, the average order, and the biggest order. To build this, the program has to repeat things: repeat for every customer, repeat a question until it’s answered properly, and keep running totals. That’s exactly what loops do.
+Here’s where we’re heading: this chapter’s case study. Until now, Sunny Café’s till served one customer, and then the program ended. This version stays open all day. It serves customer one: three coffees and two cakes. Then customer two. Look: the barista typed x by mistake, and the till simply asked again. No stopping, no crash. Then a third customer, which I’ve cut here to save space. And when the barista types close, the till prints an end-of-day report: three customers, ten coffees and five cakes sold, 40.75 euros taken, the average order, and the biggest order. To build this, the program has to repeat things: repeat for every customer, repeat a question until it’s answered properly, and keep running totals. That’s exactly what loops do.
 
 ### Life without loops
 
@@ -121,7 +121,7 @@ Notice that the condition was checked six times, but the body ran only five time
 
 {{code 08/TraceDoubling/Program.cs 1-8}}
 
-Your turn to trace a loop. X starts at one. While x is less than 20 x doubles, and steps goes up by one. What are x and steps when the loop ends? Make a table like the last one: x before, the condition, x after.
+Your turn to trace a loop. `x` starts at 1. While `x` is less than 20, `x` doubles, and `steps` goes up by one. What are x and steps when the loop ends? Make a table like the last one: x before, the condition, x after.
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -129,7 +129,7 @@ Your turn to trace a loop. X starts at one. While x is less than 20 x doubles, a
 
 {{output 08/TraceDoubling}}
 
-Let’s trace it. X is one: less than 20 so x becomes two, steps one. X is two: x becomes four, steps two. Four becomes eight, steps three. Eight becomes 16, steps four. 16 is still less than 20 so x becomes 32, steps five. Now x is 32, which is not less than 20 so the loop ends. The real output: `X = 32`, `steps = 5`. Notice that x ended up well past 20.
+Let’s trace it. x is one: less than 20, so x becomes two, steps one. x is two: x becomes four, steps two. Four becomes eight, steps three. Eight becomes 16, steps four. 16 is still less than 20, so x becomes 32, steps five. Now x is 32, which is not less than 20, so the loop ends. The real output says the same: x is 32, and steps is 5. Notice that x ended up well past 20.
 
 A while loop only checks its condition at the top, so the last iteration can overshoot. That’s a detail that often matters.
 
@@ -139,9 +139,9 @@ A while loop only checks its condition at the top, so the last iteration can ove
 
 {{code 08/AskUntilValid/Program.cs 1-14}}
 
-Now the promise from Chapter 7: asking again until the answer is valid. Here’s a program called AskUntilValid. Line 2 declares coffees without a value. The loop will fill it in. Line 4 says: while true. The condition is always true, so this loop would go on forever, unless something inside it stops it. This pattern is very common for input loops, and it’s perfectly safe, as long as there’s a way out. Inside: ask the question, and check the answer. TryParse must succeed, and the number must be from 0 to 20.
+Now the promise from Chapter 7: asking again until the answer is valid. Here’s a program called AskUntilValid. Line 2 declares coffees without a value. The loop will fill it in. Line 4 says `while (true)`. The condition is always true, so this loop would go on forever, unless something inside it stops it. This pattern is very common for input loops, and it’s perfectly safe, as long as there’s a way out. Inside: ask the question, and check the answer. TryParse must succeed, and the number must be from 0 to 20.
 
-If both are true, line 9 runs: break. Break means: leave this loop immediately, and continue after it. That’s the way out. If the answer wasn’t valid, the if block is skipped, line 11 prints a message, and the loop goes round again, asking the same question. And only when the loop has finished, which means a valid number has been typed, does line 14 use it. Compare this with Chapter 7, where the program stopped on bad input. Now it’s patient.
+If both are true, line 9 runs: `break`. It means: leave this loop immediately, and continue after it. That’s the way out. If the answer wasn’t valid, the if block is skipped, line 11 prints a message, and the loop goes round again, asking the same question. And only when the loop has finished, which means a valid number has been typed, does line 14 use it. Compare this with Chapter 7, where the program stopped on bad input. Now it’s patient.
 
 ### AskUntilValid, running
 

@@ -24,7 +24,7 @@ Next, something you’ve relied on since Chapter 25 without seeing it. The sign-
 | TempData (“Task added”) | Chapter 19 | one-time messages disappear |
 | Anything you protect yourself | IDataProtector | it can’t be read back |
 
-Here’s everything in TaskFlow that depends on those keys. The sign-in cookie: lose the keys, and everyone is signed out. The anti-forgery tokens: a form that was open during a restart fails with 400 when it’s submitted. TempData, the one-time messages like task added. And anything you protect yourself, with the I `DataProtector` service, for example a link in an email. All of it depends on the same key ring.
+Here’s everything in TaskFlow that depends on those keys. The sign-in cookie: lose the keys, and everyone is signed out. The anti-forgery tokens: a form that was open during a restart fails with 400 when it’s submitted. `TempData`, the one-time messages. And anything you protect yourself, with the `IDataProtector` service, for example a link in an email. All of it depends on the same key ring.
 
 ### Quick check
 
@@ -43,7 +43,7 @@ key-43c95311-22ad-4b50-9e21-04115b7b57df.xml
 Location: http://127.0.0.1:5000/account/signin?ReturnUrl=%2Ftasks
 ```
 
-The experiment. Run one: I started TaskFlow with its home folder set to an empty folder, registered Ana, and opened her tasks: 200 and No tasks yet, add your first one, the empty-start fix working too. And in the home folder: a `.aspnet/DataProtection-Keys` folder, with one file: `key-`, then a GUID, then `.xml`. That’s the key ring. Run two: I stopped TaskFlow and started it again, with a new, empty home folder.
+The experiment. Run one: I started TaskFlow with its home folder set to an empty folder, registered Ana, and opened her tasks: 200, and an empty list, so the empty-start fix works too. And in the home folder: a `.aspnet/DataProtection-Keys` folder, with one file: `key-`, then a GUID, then `.xml`. That’s the key ring. Run two: I stopped TaskFlow and started it again, with a new, empty home folder.
 
 Why would that happen? Because that’s exactly what a container does: every new container starts from a clean image, so anything written inside it, including that keys folder, is gone. Same for many hosting platforms when they move your app. Then Ana’s browser, with the same cookie, asked for her tasks: 302 to the sign-in page. Her cookie couldn’t be decrypted. After every deployment or restart, every user would be signed out, and every half-filled form would fail its anti-forgery check.
 
@@ -55,7 +55,7 @@ Why would that happen? Because that’s exactly what a container does: every new
 
 {{code 29/TaskFlow/Program.cs 100-108}}
 
-The fix, in `Program.cs`. `AddDataProtection`, with `SetApplicationName` TaskFlow, so every copy of the app shares the same keys, even if they run from different folders. Then, if the setting `DataProtection:KeysPath` exists, `PersistKeysToFileSystem`, in that folder. In production, it points to a folder that survives: next to the database, on a mounted volume in a container. In Development, the setting isn’t there, and the default stays.
+The fix, in `Program.cs`. `AddDataProtection`, with `SetApplicationName("TaskFlow")`, so every copy of the app shares the same keys, even if they run from different folders. Then, if the setting `DataProtection:KeysPath` exists, `PersistKeysToFileSystem`, in that folder. In production, it points to a folder that survives: next to the database, on a mounted volume in a container. In Development, the setting isn’t there, and the default stays.
 
 ### Several copies of the app? Share the keys
 
@@ -100,7 +100,7 @@ No XML encryptor configured. Key {3fc7fdea-356d-412f-99b3-a9ef20673898} may be p
   storage in unencrypted form.
 ```
 
-And one more warning to read: no XML encryptor configured. Key, its id, may be persisted to storage in unencrypted form. The key file itself isn’t encrypted. Anyone who can read that folder could forge cookies for TaskFlow. So: protect the folder’s permissions, like the database’s. Larger deployments go further, with Protect Keys With Certificate, or keys stored in a cloud key vault. For a single server with careful file permissions, a private folder is a reasonable start. The resources link to the options.
+And one more warning to read: there’s no XML encryptor, so the key may be stored in unencrypted form. The key file itself isn’t encrypted. Anyone who can read that folder could forge cookies for TaskFlow. So: protect the folder’s permissions, like the database’s. Larger deployments go further, with `ProtectKeysWithCertificate`, or keys stored in a cloud key vault. For a single server with careful file permissions, a private folder is a reasonable start. Microsoft’s documentation describes all the options.
 
 ### Structured data in the log
 
@@ -120,7 +120,7 @@ And one more warning to read: no XML encryptor configured. Key, its id, may be p
 }
 ```
 
-While we’re reading the Production log, here’s one of TaskFlow’s own lines, written by `AccountService` when the first user registered, formatted for reading. The message: first user one adopted zero tasks and zero projects. Zero, because there are no samples in Production any more. And look at State: `UserId` one, Tasks zero, Projects zero, as separate fields, plus the original message template with its placeholders. That’s what structured logging from [Chapter 21](../ch21/7-logging-and-background-work.md) gives you in production: a log tool can search for every line about user one, without parsing sentences. And, as promised in Chapter 23, no email address in sight.
+While we’re reading the Production log, here’s one of TaskFlow’s own lines, written by `AccountService` when the first user registered, formatted for reading. The message says that the first user adopted zero tasks and zero projects. Zero, because there are no samples in Production any more. And look at `State`: `UserId` is 1, `Tasks` is 0, and `Projects` is 0, as separate fields, plus the original message template with its placeholders. That’s what structured logging from [Chapter 21](../ch21/7-logging-and-background-work.md) gives you in production: a log tool can search for every line about user one, without parsing sentences. And, as promised in Chapter 23, no email address in sight.
 
 ## Migrations in production {: data-t="3774" }
 
@@ -136,7 +136,7 @@ While we’re reading the Production log, here’s one of TaskFlow’s own lines
 
 TaskFlow keeps `MigrateAsync` for simplicity. This section shows the separate step, the usual choice for real deployments.
 
-Since Chapter 23, TaskFlow has applied migrations when it starts, with `MigrateAsync`. Is that a good idea in production? It’s simple: nothing to remember. But if a platform starts several copies of the app at once, they all try to migrate. EF Core ten even takes a lock for that, you saw the lock table in the logs. A failed migration means the app won’t start. And the app needs permission to change tables, which, following least privilege from Chapter 27, it shouldn’t really have.
+Since Chapter 23, TaskFlow has applied migrations when it starts, with `MigrateAsync`. Is that a good idea in production? It’s simple: nothing to remember. But if a platform starts several copies of the app at once, they all try to migrate. EF Core 10 even takes a lock for that. A failed migration means the app won’t start. And the app needs permission to change tables, which, following least privilege from Chapter 27, it shouldn’t really have.
 
 The alternative: run migrations as a separate step of the deployment, once, watched by a person or a script, right after a backup, and before starting the new version. TaskFlow keeps `MigrateAsync`, for simplicity, and because a single-server app with SQLite is a reasonable place for it. But let’s see the separate step for real.
 
@@ -151,7 +151,7 @@ Done. Migrations Bundle: efbundle
 Don't forget to copy appsettings.json alongside your bundle if you need it to apply migrations.
 ```
 
-Dotnet ef migrations bundle builds a single executable, called efbundle, containing all of TaskFlow’s migrations. The message reminds you to copy `appsettings.json` next to it if it needs settings; we’ll pass the connection string directly instead.
+`dotnet ef migrations bundle` builds a single executable, called `efbundle`, containing all of TaskFlow’s migrations. The message reminds you to copy `appsettings.json` next to it if it needs settings; we’ll pass the connection string directly instead.
 
 ```text
 $ ./efbundle --connection 'Data Source=/srv/data/fresh.db'
@@ -167,7 +167,7 @@ No migrations were applied. The database is already up to date.
 Done.
 ```
 
-Running it against a new, empty database: applying migration, Initial Create, Add Created On, Add Projects, and so on, all of them, in order, from Chapter 23 to Chapter 25. Then Done. And running it a second time: no migrations were applied. The database is already up to date. Like Migrate Async, it checks the migrations history table, so it’s safe to run on every deployment. On a server, you’d copy efbundle along with the app, and run it just before starting the new version.
+Running it against a new, empty database: it applies `InitialCreate`, `AddCreatedOn`, `AddProjects`, and so on, all of them, in order, from Chapter 23 to Chapter 25. And running it a second time, it has nothing to apply. The database is already up to date. Like `MigrateAsync`, it checks the migrations history table, so it’s safe to run on every deployment. On a server, you’d copy `efbundle` along with the app, and run it just before starting the new version.
 
 ### Quick check
 
@@ -214,9 +214,9 @@ ok
 -rw-r--r-- 1 root root 61440 Nov  8 14:05 after.db
 ```
 
-Before any migration, and every day anyway: a backup. With SQLite, don’t simply copy the file while the app is running: you might copy it in the middle of a write, and the copy can be damaged. And TaskFlow’s database uses write-ahead logging, as the line `PRAGMA journal_mode = 'wal'` in the startup log shows, so recent changes may even be in a second file. Instead, sqlite three’s `.backup` command makes a consistent copy, safely, even while TaskFlow is running.
+Before any migration, and every day anyway: a backup. With SQLite, don’t simply copy the file while the app is running: you might copy it in the middle of a write, and the copy can be damaged. And TaskFlow’s database uses write-ahead logging, as the line `PRAGMA journal_mode = 'wal'` in the startup log shows, so recent changes may even be in a second file. Instead, sqlite3’s `.backup` command makes a consistent copy, safely, even while TaskFlow is running.
 
-Then check it: PRAGMA integrity check says ok, and the users are there: one. Two files of the same size. A backup you’ve never checked isn’t a backup; it’s a hope. And keep copies somewhere else too: a backup on the same disk disappears with the disk. Independent exercise B turns this into a script.
+Then check it: `PRAGMA integrity_check` says ok, and the one user is there. Two files of the same size. A backup you’ve never checked isn’t a backup; it’s a hope. And keep copies somewhere else too: a backup on the same disk disappears with the disk. Independent exercise B turns this into a script.
 
 ### The 3-2-1 rule for backups
 

@@ -12,7 +12,7 @@ Your work is saved in this browser. The book’s own answers are at the end of t
 These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 ## Before you start
-- Start from your Chapter 20 TaskFlow (or copy `chapters/ch20/code/TaskFlow`). The finished version is `chapters/ch21/code/TaskFlow`.
+- Start from your Chapter 20 TaskFlow (or copy `code/20/TaskFlow`). The finished version is `code/21/TaskFlow`.
 - Projects in this chapter's `code` folder: `TaskFlow`, `ArchLab` (port 5301), `MoreLab` (port 5304), `CaseVisitor` (5302) and `CaseVisitorFixed` (5303), `Solutions/TaskFlowPractice`.
 - ArchLab's `/secret` needs a user secret that is **not** in the download: run `dotnet user-secrets set "Cafe:ApiKey" "demo-1234-not-a-real-key"` in the ArchLab folder.
 - Setting an environment variable for one terminal: bash/zsh `export Name=value` · PowerShell `$env:Name = "value"` · Command Prompt `set Name=value`. Or use `dotnet run -- --Section:Key=value`.

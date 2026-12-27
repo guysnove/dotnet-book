@@ -80,7 +80,7 @@ Sunny Cafe now sells tea (EUR 1.80). Starting from `CafeBill`, add tea to the bi
 
 ## Answers
 
-Every program below was built and run with .NET SDK 10.0.114 on a computer that uses a dot for decimals; the outputs shown are real. Full projects are in `code/`.
+Every program below was built and run with .NET SDK 10.0.114 on a computer that uses a dot for decimals; the outputs shown are real. Full projects are in `code/06/`.
 
 <details class="answer" markdown="1"><summary>Exercise 1</summary>
 

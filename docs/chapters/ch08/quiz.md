@@ -29,7 +29,7 @@ And watch out for infinite loops and off-by-one errors, by testing every loop wi
 
 {{output 08/LinqPreview}}
 
-Before we finish, a glimpse of the future. Once you understand loops, C# offers shortcuts for the most common ones. Here’s the total of three orders, calculated with a foreach loop and an accumulator, exactly as you learned in this chapter. And here’s the same total in one word: `orders.Sum`. Also Count and Max. These come from a part of .NET called LINQ, short for Language Integrated Query, which you’ll meet in Chapter 9 and use heavily with databases from Chapter 23. Inside, Sum is a loop with an accumulator, just like yours.
+Before we finish, a glimpse of the future. Once you understand loops, C# offers shortcuts for the most common ones. Here’s the total of three orders, calculated with a foreach loop and an accumulator, exactly as you learned in this chapter. And here’s the same total in one call: `orders.Sum()`. There’s also `Count` and `Max`. These come from a part of .NET called LINQ, short for Language Integrated Query, which you’ll meet in Chapter 9 and use heavily with databases from Chapter 23. Inside, Sum is a loop with an accumulator, just like yours.
 
 The real output: the same 45.10 both ways, plus a count of three and a maximum of 24.45. Why learn the long way first? Because when a shortcut doesn’t do what you expect, you need to understand the loop underneath. And many problems don’t fit a ready-made shortcut. You’ll also see loops inside web pages: in Chapter 17, a foreach written inside HTML will turn a list of tasks into rows of a table.
 

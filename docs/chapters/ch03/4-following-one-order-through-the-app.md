@@ -11,7 +11,7 @@ lesson: 4
 
 {{picture 03-045-0 | Seven steps. 1: click “Place order” (JavaScript). 2: the request, POST /api/orders with JSON. 3: check: logged in? Is the data valid? 4: rules: stock, and price times quantity. 5: save, with INSERT INTO orders. 6: the response, 201 Created with JSON. 7: update the page: “Thank you! Order 1001”.}}
 
-Let’s bring everything together and trace a single order through all three tiers, step by step. One. In the browser, you click Place order. JavaScript notices the click. Two. JavaScript sends a post request to `/api/orders`, with the order as JSON in the body. Product two, quantity three. Three. On the server, the backend receives the request and checks it. Is the user logged in? Does the product exist? Is the quantity sensible? Four. It applies the business rules. Is there enough stock?
+Let’s bring everything together and trace a single order through all three tiers, step by step. One. In the browser, you click Place order. JavaScript notices the click. Two. JavaScript sends a POST request to `/api/orders`, with the order as JSON in the body. Product two, quantity three. Three. On the server, the backend receives the request and checks it. Is the user logged in? Does the product exist? Is the quantity sensible? Four. It applies the business rules. Is there enough stock?
 
 What’s the total, using the real price from the database? Five. It saves the order in the database, using an SQL insert statement. Six. It sends back a response: 201 created, with the order’s details as JSON. And seven. Back in the browser, JavaScript reads the response and updates the page: thank you, your order number is 1001. Three tiers, five languages, one click. And by the end of this book, you’ll be able to build every one of these steps yourself.
 
@@ -29,7 +29,7 @@ What’s the total, using the real price from the database? Five. It saves the o
 
 Let’s use what you’ve learned to preview TaskFlow, the application you’ll build, tier by tier. Signing up and logging in. The frontend shows the forms. The backend checks passwords and issues the session cookie. And the database stores the users. Creating a project. The frontend has a form and a button. The backend validates the name, for example, it can’t be empty. The database stores the project. Adding a task with a due date. The frontend offers a date picker.
 
-The backend checks the date makes sense, and links the task to its project. The database stores the task. Filtering tasks by status, say, showing only tasks that are in progress. The frontend shows a dropdown. The backend builds the right database query. And the database answers it with a select statement and a where clause. And a permission rule: only administrators may delete projects. The frontend hides the delete button from ordinary users, which is friendly.
+The backend checks the date makes sense, and links the task to its project. The database stores the task. Filtering tasks by status, say, showing only tasks that are in progress. The frontend shows a dropdown. The backend builds the right database query. And the database answers it with a `SELECT` statement and a `WHERE` clause. And a permission rule: only administrators may delete projects. The frontend hides the delete button from ordinary users, which is friendly.
 
 But the backend must enforce the rule, which is what actually keeps the data safe, because, as you now know, anything in the browser can be bypassed. This is exactly the kind of thinking professional developers do before writing a single line of code.
 
@@ -168,7 +168,7 @@ Independent practice for after this chapter. One. Pick an app you use often, and
 3. Open `http://localhost:5080` in your browser.
 4. Change a price in `Program.cs`, stop the app (Ctrl + C), run it again, and refresh.
 
-Here’s an optional bonus. Once you’ve installed the tools in Chapter 4, come back and run Sunny Shop on your own computer. Its complete code is in this chapter’s code folder. Get the code folder called ShopServer. In a terminal, move into that folder, and type dotnet run. Then open your browser at `localhost:5080`. You’ll see the same shop you saw in this chapter, running on your own machine. And then experiment. Change a price in `Program.cs`, stop the app with Ctrl + C, run it again, and refresh the page. Seeing your change appear in the browser is a great feeling, and a perfect preview of the book ahead.
+Here’s an optional bonus. Once you’ve installed the tools in Chapter 4, come back and run Sunny Shop on your own computer. Its complete code is in this chapter’s code folder. Get the code folder called ShopServer. In a terminal, move into that folder, and type `dotnet run`. Then open your browser at `localhost:5080`. You’ll see the same shop you saw in this chapter, running on your own machine. And then experiment. Change a price in `Program.cs`, stop the app with Ctrl + C, run it again, and refresh the page. Seeing your change appear in the browser is a great feeling, and a perfect preview of the book ahead.
 
 ## Case study {: data-t="3558" }
 
@@ -176,7 +176,7 @@ Here’s an optional bonus. Once you’ve installed the tools in Chapter 4, come
 
 {{picture 03-055-0 | The frontend, with a course list and a Register button, sends a POST request to the backend. The backend asks: is the student eligible? Are there any seats left? Its rule: no two students in the last seat. It stores students, courses and registrations in the database, with SQL.}}
 
-Let’s apply everything to a case study: a university’s student registration system. The frontend shows the list of courses, with a register button next to each. When a student clicks register, a post request goes to the backend. The backend checks the business rules. Is this student eligible, for example, have they passed the required earlier course? Are there any seats left? The database stores the students, the courses, and the registrations, linking them together with ids, just like orders and products.
+Let’s apply everything to a case study: a university’s student registration system. The frontend shows the list of courses, with a register button next to each. When a student clicks register, a POST request goes to the backend. The backend checks the business rules. Is this student eligible, for example, have they passed the required earlier course? Are there any seats left? The database stores the students, the courses, and the registrations, linking them together with ids, just like orders and products.
 
 And here’s a rule that only the backend and database together can enforce properly. If two students click register for the very last seat at the same moment, only one of them may get it. That can’t be checked in the browser, because neither browser knows about the other student. Problems like this are why the backend and database exist, and they’re the kind of problems professional developers solve every day.
 
@@ -211,6 +211,6 @@ And thinking of HTML as a programming language. HTML describes structure. It can
 | Primary key | a value that uniquely identifies each row |
 | Framework | a ready-made structure that calls your code |
 
-This chapter introduced quite a few new words. Here they are in one place. You may want to copy them into your notes. Frontend and backend: the part in the browser, and the part on the server. An endpoint: a path the backend answers, like get `/api/products`. An API: an agreed list of requests a program will answer. JSON: a text format for data, with names and values in curly brackets, and lists in square brackets. Business rules: the rules of the business itself, like prices, limits, and permissions. Tables, rows, and columns: how a relational database organises its data.
+This chapter introduced quite a few new words. Here they are in one place. You may want to copy them into your notes. Frontend and backend: the part in the browser, and the part on the server. An endpoint: a path the backend answers, like GET `/api/products`. An API: an agreed list of requests a program will answer. JSON: a text format for data, with names and values in curly brackets, and lists in square brackets. Business rules: the rules of the business itself, like prices, limits, and permissions. Tables, rows, and columns: how a relational database organises its data.
 
 A primary key: a value that uniquely identifies each row. And a framework: a ready-made structure that calls your code. If any of these still feel fuzzy, that’s fine. Every one of them will come back, with practice, later in the book.

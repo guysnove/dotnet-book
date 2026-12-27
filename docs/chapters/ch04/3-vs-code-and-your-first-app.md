@@ -24,7 +24,7 @@ There’s a different, much larger program called just Visual Studio, without th
 - **macOS:** open the download, and drag Visual Studio Code into Applications.
 - **Linux:** download the .deb file for Ubuntu and open it, or use your software store.
 
-Installing it is straightforward. Go to `code.visualstudio.com`. The website usually detects your system and offers the right download button. On Windows, run the installer, and accept the defaults. Make sure the option called add to PATH is ticked. It usually is. That lets you open VS Code from the terminal by typing code. On a Mac, open the downloaded file, and drag `VisualStudioCode` into your Applications folder. On Ubuntu Linux, download the file ending in `.deb`, and open it to install, or find `VisualStudioCode` in your software store. And on Windows, the winget package manager works here too: winget install `Microsoft.VisualStudioCode`.
+Installing it is straightforward. Go to `code.visualstudio.com`. The website usually detects your system and offers the right download button. On Windows, run the installer, and accept the defaults. Make sure the option called add to PATH is ticked. It usually is. That lets you open VS Code from the terminal by typing `code`. On a Mac, open the downloaded file, and drag Visual Studio Code into your Applications folder. On Ubuntu Linux, download the file ending in `.deb`, and open it to install, or find Visual Studio Code in your software store. And on Windows, the winget package manager works here too: `winget install Microsoft.VisualStudioCode`.
 
 ### A first look around VS Code
 
@@ -32,7 +32,7 @@ Installing it is straightforward. Go to `code.visualstudio.com`. The website usu
 
 Let’s take a tour of the VS Code window. What you see here is a simplified illustration, not a screenshot, so the exact colours and icons on your screen will be a little different. But the layout is the same. On the far left is the activity bar: a column of icons that switch between views, such as your files, search, source control for Git, and extensions. Next to it is the explorer, showing the files and folders of the project you’ve opened. Click a file to open it.
 
-The big area is the editor, where you read and write code. Each open file gets a tab along the top, just like a web browser. Below the editor is the integrated terminal: a real terminal, already in your project’s folder. You can open it from the View menu, or with the keyboard shortcut Control and the backtick key, which is usually just under Escape. And along the bottom, the status bar shows useful information, such as your Git branch and the language of the current file.
+The big area is the editor, where you read and write code. Each open file gets a tab along the top, just like a web browser. Below the editor is the integrated terminal: a real terminal, already in your project’s folder. You can open it from the View menu, or with the keyboard shortcut Control and the backtick key, which is usually just under Escape. And along the bottom, the status bar shows useful information, such as your `git branch` and the language of the current file.
 
 ### Install the C# Dev Kit extension
 
@@ -53,9 +53,9 @@ The code should be coloured, and as you type, VS Code should offer suggestions. 
 2. **Open a folder:** always open the project’s folder (File, then Open Folder), not a single file.
 3. **Zoom:** Ctrl and = makes the text bigger, and Ctrl and - makes it smaller. On a Mac, use Cmd.
 
-Three small settings and habits that help a lot when you’re starting out. Turn on auto save, from the File menu. Then your changes are saved automatically. Forgetting to save, and then wondering why your program didn’t change, is one of the most common beginner mistakes. An unsaved file shows a small dot on its tab. Always open the project’s folder, using File, Open Folder, rather than opening a single file. VS Code understands your project much better when it can see the whole folder. From a terminal that’s already in the folder, you can also type code, space, dot, where the dot means this folder.
+Three small settings and habits that help a lot when you’re starting out. Turn on auto save, from the File menu. Then your changes are saved automatically. Forgetting to save, and then wondering why your program didn’t change, is one of the most common beginner mistakes. An unsaved file shows a small dot on its tab. Always open the project’s folder, using File, Open Folder, rather than opening a single file. VS Code understands your project much better when it can see the whole folder. From a terminal that’s already in the folder, you can also type `code .`, where the dot means this folder.
 
-And zoom. Control with `=` makes everything bigger, and Control with `-` makes it smaller. On a Mac, use command. Make the text comfortable to read. There’s no prize for squinting.
+And zoom. Control with `=` makes everything bigger, and Control with `-` makes it smaller. On a Mac, use Command. Make the text comfortable to read. There’s no prize for squinting.
 
 ### Keyboard shortcuts worth learning first
 
@@ -68,9 +68,9 @@ And zoom. Control with `=` makes everything bigger, and Control with `-` makes i
 | Show or hide the terminal | Ctrl + backtick | Ctrl + backtick |
 | Start running (with the debugger) | F5 | F5 |
 
-VS Code has hundreds of keyboard shortcuts. You don’t need most of them. Here are six worth learning first. The command palette: control, shift, P, or command, shift, P on a Mac. It’s a search box for every command in VS Code. If you forget where something is, search for it here. Quick open: Ctrl + P. Type part of a file’s name, and jump straight to it. In big projects, this saves a lot of clicking. Save: Ctrl + S. Comment or uncomment a line: Ctrl + `/`.
+VS Code has hundreds of keyboard shortcuts. You don’t need most of them. Here are six worth learning first. The command palette: Ctrl + Shift + P, or Command + Shift + P on a Mac. It’s a search box for every command in VS Code. If you forget where something is, search for it here. Quick open: Ctrl + P. Type part of a file’s name, and jump straight to it. In big projects, this saves a lot of clicking. Save: Ctrl + S. Comment or uncomment a line: Ctrl + `/`.
 
-It adds or removes the two slashes at the start of the line. Very handy when experimenting. Show or hide the terminal: control and backtick, on every system. And F five starts running your program with the debugger, a tool that lets you pause your program and look inside it while it runs. You’ll learn to use it properly in Chapter 10.
+It adds or removes the two slashes at the start of the line. Very handy when experimenting. Show or hide the terminal: Ctrl and the backtick key, on every system. And F5 starts running your program with the debugger, a tool that lets you pause your program and look inside it while it runs. You’ll learn to use it properly in Chapter 10.
 
 ### First-time quirks, and making VS Code yours
 
@@ -83,7 +83,7 @@ It adds or removes the two slashes at the start of the line. Very handy when exp
 
 A few things you’ll meet the first time you use VS Code, and a couple of ways to make it comfortable. On a Mac, the first time you open VS Code, macOS may warn that it was downloaded from the internet, and ask if you’re sure. Choose open. It’s a one-time safety check for any new app. When you open a folder, VS Code may ask: do you trust the authors of the files in this folder?
 
-For your own projects, choose yes. For code downloaded from strangers, choosing no is a sensible safety feature, because some extensions can run code from a project. To change the colours, open the command palette and search for colour theme. Pick light or dark, whichever is easier on your eyes. The pictures in this book show a dark editor, but there’s no right answer. And to change the editor’s font size permanently, open settings with control and comma, and search for font size. A comfortable editor makes long study sessions much more pleasant.
+For your own projects, choose yes. For code downloaded from strangers, choosing no is a sensible safety feature, because some extensions can run code from a project. To change the colours, open the command palette and search for colour theme. Pick light or dark, whichever is easier on your eyes. The pictures in this book show a dark editor, but there’s no right answer. And to change the editor’s font size permanently, open settings with Ctrl and the comma key, and search for font size. A comfortable editor makes long study sessions much more pleasant.
 
 ### How VS Code helps you write C#
 
@@ -118,9 +118,9 @@ Program.cs
 obj
 ```
 
-Now the exciting part. Let’s create your first .NET application. In your terminal, go into your projects folder. Cd projects. Now type: dotnet new console, `-o`, HelloDotnet. Let’s break that down. Dotnet is the SDK’s command. New means: create a new project. Console is the template, the starting point: a console app, a program that runs in the terminal, with no windows or web pages. And `-o` HelloDotnet means: put the output in a new folder called HelloDotnet.
+Now the exciting part. Let’s create your first .NET application. In your terminal, go into your projects folder: `cd projects`. Now type: `dotnet new console -o HelloDotnet`. Let’s break that down. `dotnet` is the SDK’s command. `new` means: create a new project. `console` is the template, the starting point: a console app, a program that runs in the terminal, with no windows or web pages. And `-o HelloDotnet` means: put the output in a new folder called HelloDotnet.
 
-The SDK replies that the template was created successfully, and that it restored the project, which means it prepared everything the project needs. Move into the new folder. And list what’s inside. Three things: a file called `HelloDotnet.csproj`, a file called `Program.cs`, and a folder called obj. Let’s look at what each one is.
+The SDK replies that the template was created successfully, and that it restored the project, which means it prepared everything the project needs. Move into the new folder. And list what’s inside. Three things: a file called `HelloDotnet.csproj`, a file called `Program.cs`, and a folder called `obj`. Let’s look at what each one is.
 
 ### Program.cs: your program
 
@@ -129,13 +129,13 @@ The SDK replies that the template was created successfully, and that it restored
 Console.WriteLine("Hello, World!");
 ```
 
-`Program.cs` is your program: C# source code. The template created a tiny one, just two lines. The first line is a comment, a note for humans, pointing to a web page with more information. And the second line is the whole program: `Console.WriteLine`, Hello, World. It writes the words hello world in the terminal. Writing hello world is a tradition going back decades. It’s the first program almost every programmer writes, in almost every language. Today, you join that tradition.
+`Program.cs` is your program: C# source code. The template created a tiny one, just two lines. The first line is a comment, a note for humans, pointing to a web page with more information. And the second line is the whole program: `Console.WriteLine("Hello, World!");`. It writes the words Hello, World! in the terminal. Writing hello world is a tradition going back decades. It’s the first program almost every programmer writes, in almost every language. Today, you join that tradition.
 
 ### HelloDotnet.csproj: the project file
 
 {{code 04/HelloDotnet/HelloDotnet.csproj 1-10}}
 
-The file ending in `.csproj` is the project file. It describes the project to the .NET SDK. You’ll rarely edit it by hand, but it’s good to know what it says. Output type, exe, means this project produces a program you can run. Target framework, net10.0, means this program is built for .NET 10. Implicit usings, enabled, saves you from writing some common lines at the top of every file. And nullable, enabled, turns on extra safety checks that help catch a common kind of bug.
+The file ending in `.csproj` is the project file. It describes the project to the .NET SDK. You’ll rarely edit it by hand, but it’s good to know what it says. `OutputType`, set to `Exe`, means this project produces a program you can run. `TargetFramework`, set to `net10.0`, means this program is built for .NET 10. `ImplicitUsings`, set to `enable`, saves you from writing some common lines at the top of every file. And `Nullable`, set to `enable`, turns on extra safety checks that help catch a common kind of bug.
 
 You’ll learn about both later. As for the obj folder, and the bin folder that will appear soon: they hold files the SDK generates while building your program. You never edit them, and you never need to save them, because they can always be recreated.
 
@@ -146,13 +146,13 @@ $ dotnet run
 Hello, World!
 ```
 
-Now, the moment of truth. Inside the HelloDotnet folder, type dotnet run, and press enter. And there it is: Hello, World! Your computer just built a C# program from source code, and ran it. Behind the scenes, dotnet run first built the program, translating your C# into a form the .NET runtime can execute, just as we described in Chapter 1, and then ran it. Congratulations. You are now officially someone who has written and run a .NET program.
+Now, the moment of truth. Inside the HelloDotnet folder, type `dotnet run`, and press enter. And there it is: Hello, World! Your computer just built a C# program from source code, and ran it. Behind the scenes, `dotnet run` first built the program, translating your C# into a form the .NET runtime can execute, just as we described in Chapter 1, and then ran it. Congratulations. You are now officially someone who has written and run a .NET program.
 
 ### What dotnet run does, step by step
 
 {{picture 04-039-0 | Four steps. 1, restore: gather what the project needs. 2, compile: check and translate the C#. 3, write HelloDotnet.dll in the bin folder. 4, run: the runtime executes it.}}
 
-It’s worth understanding what dotnet run did, behind that one line of output. Four steps. One, restore: make sure everything the project depends on is available. Two, compile: check your C# for errors, and translate it. If there’s a mistake, it stops here, and tells you where. Three, write the result: a file called `HelloDotnet.dll`, in the bin folder. That’s why the bin folder appears after your first run. And four, run: the .NET runtime loads that file, and executes it, starting at the first line of `Program.cs`. All of that happened in a second or two. And it happens every time you type dotnet run, so you always run the latest version of your code.
+It’s worth understanding what `dotnet run` did, behind that one line of output. Four steps. One, restore: make sure everything the project depends on is available. Two, compile: check your C# for errors, and translate it. If there’s a mistake, it stops here, and tells you where. Three, write the result: a file called `HelloDotnet.dll`, in the bin folder. That’s why the bin folder appears after your first run. And four, run: the .NET runtime loads that file, and executes it, starting at the first line of `Program.cs`. All of that happened in a second or two. And it happens every time you type `dotnet run`, so you always run the latest version of your code.
 
 ### Change it, and run it again
 
@@ -160,7 +160,7 @@ It’s worth understanding what dotnet run did, behind that one line of output. 
 
 {{output 04/HelloDotnet}}
 
-Let’s make it yours. Open the HelloDotnet folder in VS Code, open `Program.cs`, and edit it. Here, the comment now says my first .NET program, and there’s a new line that writes a second sentence. Put your own name in. Notice the details on the new line: Console, a dot, WriteLine, an opening bracket, the text in double quotes, a closing bracket, and a semicolon at the end. C# is fussy about these details, and you’ll learn exactly why in Chapter 5. Save the file, unless auto save is on, and run dotnet run again, in VS Code’s terminal. Both lines appear, in order, top to bottom. You changed the instructions, and the computer followed the new ones. That’s programming.
+Let’s make it yours. Open the HelloDotnet folder in VS Code, open `Program.cs`, and edit it. Here, the comment now says my first .NET program, and there’s a new line that writes a second sentence. Put your own name in. Notice the details on the new line: Console, a dot, WriteLine, an opening bracket, the text in double quotes, a closing bracket, and a semicolon at the end. C# is fussy about these details, and you’ll learn exactly why in Chapter 5. Save the file, unless auto save is on, and run `dotnet run` again, in VS Code’s terminal. Both lines appear, in order, top to bottom. You changed the instructions, and the computer followed the new ones. That’s programming.
 
 ### Building without running: dotnet build
 
@@ -177,7 +177,7 @@ Build succeeded.
 Time Elapsed 00:00:02.58
 ```
 
-There’s a related command you’ll use often: dotnet build. It builds your program, checking it for errors, without running it. Look at the output. It restored the project, and then produced a file called `HelloDotnet.dll`, inside `bin/Debug/net10.0`. That DLL file is your built program, ready for the .NET runtime. Then it reports: build succeeded, with zero warnings and zero errors. When you make a mistake in your code, this is where the SDK will tell you, with the file name and line number of the problem. You’ll practise reading those messages in Chapter 5.
+There’s a related command you’ll use often: `dotnet build`. It builds your program, checking it for errors, without running it. Look at the output. It restored the project, and then produced a file called `HelloDotnet.dll`, inside `bin/Debug/net10.0`. That DLL file is your built program, ready for the .NET runtime. Then it reports: build succeeded, with zero warnings and zero errors. When you make a mistake in your code, this is where the SDK will tell you, with the file name and line number of the problem. You’ll practise reading those messages in Chapter 5.
 
 ### dotnet watch: re-run automatically when you save
 
@@ -193,9 +193,9 @@ dotnet watch  [HelloDotnet (net10.0)] Exited
 dotnet watch  Waiting for a file to change before restarting ...
 ```
 
-Stop watching with Ctrl + C. You’ll use dotnet watch a lot with web apps, from Chapter 17.
+Stop watching with Ctrl + C. You’ll use `dotnet watch` a lot with web apps, from Chapter 17.
 
-Typing dotnet run after every change gets repetitive. There’s a helpful alternative: dotnet watch. `dotnet watch run` builds and runs your program, just like dotnet run. Our program printed its two lines and finished. But look at the last line: waiting for a file to change before restarting. `dotnet watch` keeps watching your project. Each time you save a change, it rebuilds and runs again, automatically. In the real terminal, these lines also have small coloured icons, which I’ve removed here so they display clearly. To stop watching, press Ctrl + C. `dotnet watch` really shines with web applications, where it can even update a running web page as you edit. You’ll use it a lot from Chapter 17.
+Typing `dotnet run` after every change gets repetitive. There’s a helpful alternative: `dotnet watch`. `dotnet watch run` builds and runs your program, just like `dotnet run`. Our program printed its two lines and finished. But look at the last line: waiting for a file to change before restarting. `dotnet watch` keeps watching your project. Each time you save a change, it rebuilds and runs again, automatically. In the real terminal, these lines also have small coloured icons, which I’ve removed here so they display clearly. To stop watching, press Ctrl + C. `dotnet watch` really shines with web applications, where it can even update a running web page as you edit. You’ll use it a lot from Chapter 17.
 
 ### Tip: use two terminals
 
@@ -204,7 +204,7 @@ Typing dotnet run after every change gets repetitive. There’s a helpful altern
 
 In VS Code, click + in the terminal panel to open another terminal. Switch between them in the list on the right.
 
-A small tip that makes life easier, especially once you’re building web applications. Use one terminal for your running app. When you start dotnet watch run, or later, a web server, that terminal is busy until you stop it. And use a second terminal for everything else: Git commands, listing files, and so on, without stopping your app. In VS Code, click the plus button in the terminal panel to open another terminal. They’re listed on the right of the panel, and you can click to switch between them.
+A small tip that makes life easier, especially once you’re building web applications. Use one terminal for your running app. When you start `dotnet watch run`, or later, a web server, that terminal is busy until you stop it. And use a second terminal for everything else: Git commands, listing files, and so on, without stopping your app. In VS Code, click the plus button in the terminal panel to open another terminal. They’re listed on the right of the panel, and you can click to switch between them.
 
 ### Two error messages you’ll probably see
 
@@ -216,9 +216,9 @@ $ dotnt --version
 bash: line 1: dotnt: command not found
 ```
 
-Error messages are not your enemy. They’re the computer trying to help you. Here are two you’ll almost certainly see, and they’re both real. First: dotnet run, typed in the wrong folder, here, in projects instead of `projects/HelloDotnet`. The message says: couldn’t find a project to run, ensure a project exists in `/home/student/projects`. Read it carefully, and it tells you exactly what’s wrong. You’re in the wrong folder. Fix: cd into the project folder, and try again.
+Error messages are not your enemy. They’re the computer trying to help you. Here are two you’ll almost certainly see, and they’re both real. First: `dotnet run`, typed in the wrong folder, here, in projects instead of `projects/HelloDotnet`. The message says: couldn’t find a project to run, ensure a project exists in `/home/student/projects`. Read it carefully, and it tells you exactly what’s wrong. You’re in the wrong folder. Fix: cd into the project folder, and try again.
 
-Second: a typing mistake, dotnt instead of dotnet. The shell says: command not found. Fix: check your spelling. On Windows, PowerShell says something similar: the term is not recognized as a name of a cmdlet, function, script file, or executable program. If you see that for dotnet even when you’ve spelled it correctly, it usually means the terminal was opened before the SDK was installed. Close it, and open a new one.
+Second: a typing mistake, `dotnt` instead of `dotnet`. The shell says: command not found. Fix: check your spelling. On Windows, PowerShell says something similar: the term is not recognized as a name of a cmdlet, function, script file, or executable program. If you see that for dotnet even when you’ve spelled it correctly, it usually means the terminal was opened before the SDK was installed. Close it, and open a new one.
 
 ### Reading a compiler error
 
@@ -232,7 +232,7 @@ Build FAILED.
     1 Error(s)
 ```
 
-Here’s one more error, a very common one, and it’s worth learning to read it now. In a small project called Oops, I deliberately left out the semicolon at the end of the first line, and ran dotnet build. This is the real output, with the project path at the end of the error line removed to make it fit. Read the error line from left to right. First, the file: `Program.cs`. Then, in brackets, `(1,27)`: line 1, column 27. That’s exactly where the semicolon should be.
+Here’s one more error, a very common one, and it’s worth learning to read it now. In a small project called Oops, I deliberately left out the semicolon at the end of the first line, and ran `dotnet build`. This is the real output, with the project path at the end of the error line removed to make it fit. Read the error line from left to right. First, the file: `Program.cs`. Then, in brackets, `(1,27)`: line 1, column 27. That’s exactly where the semicolon should be.
 
 Then error CS1002, the error’s code number, which you can search for online. And finally the message: semicolon expected. The compiler is telling you exactly what’s missing, and exactly where. Then: build failed, one error. Add the semicolon, build again, and it succeeds. Every compiler error has this same shape: file, line, column, code, message. You’ll see many of them, and in Chapter 5, you’ll practise fixing them on purpose.
 

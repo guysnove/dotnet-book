@@ -30,9 +30,9 @@ Cookie: session=abc123
 (no body for a GET request)
 ```
 
-Here’s a typical HTTP request, the message a browser sends. It has three parts. The first line is the request line. It has three pieces: the method, get, which says what kind of action we want; the path, which says what we want; and the version of HTTP being used. Next come the headers. Each header is a name, a colon, and a value. They add details about the request. Host says which website we want, because one server can host many websites. User agent describes the browser. Accept says what kinds of answer the browser can handle. Accept language says the user prefers English.
+Here’s a typical HTTP request, the message a browser sends. It has three parts. The first line is the request line. It has three pieces: the method, GET, which says what kind of action we want; the path, which says what we want; and the version of HTTP being used. Next come the headers. Each header is a name, a colon, and a value. They add details about the request. Host says which website we want, because one server can host many websites. User agent describes the browser. Accept says what kinds of answer the browser can handle. Accept language says the user prefers English.
 
-The cookie header carries a small piece of information the server gave the browser earlier, such as a session identifier. This is how a website remembers that you are logged in. You’ll implement exactly this in Chapter 25. Then there’s a blank line, and after it, an optional body. A get request has no body, because it’s only asking for something. But when you submit a form, for example to create a new task in TaskFlow, the form’s data travels in the body.
+The cookie header carries a small piece of information the server gave the browser earlier, such as a session identifier. This is how a website remembers that you are logged in. You’ll implement exactly this in Chapter 25. Then there’s a blank line, and after it, an optional body. A GET request has no body, because it’s only asking for something. But when you submit a form, for example to create a new task in TaskFlow, the form’s data travels in the body.
 
 ### HTTP methods: what do you want to do?
 
@@ -45,9 +45,9 @@ The cookie header carries a small piece of information the server gave the brows
 
 GET should never change data. You’ll see why this matters in the security chapter.
 
-The first word of the request, the method, says what kind of action the client wants. There are several methods, but four of them cover almost everything. Get means: please give me something. Read only. Don’t change anything. Clicking a link or typing an address always sends a get request. In TaskFlow: show me my list of tasks. Post means: here is some new information, please create something, or process this form. In TaskFlow: create a new task. Put means: replace or update something that already exists.
+The first word of the request, the method, says what kind of action the client wants. There are several methods, but four of them cover almost everything. GET means: please give me something. Read only. Don’t change anything. Clicking a link or typing an address always sends a GET request. In TaskFlow: show me my list of tasks. POST means: here is some new information, please create something, or process this form. In TaskFlow: create a new task. PUT means: replace or update something that already exists.
 
-In TaskFlow: change a task’s due date. And delete means: please remove something. In TaskFlow: delete a finished task. An important rule: a get request should never change data. Browsers, search engines, and other tools assume that get requests are safe to repeat, and they sometimes send them automatically. If visiting a link could delete something, you’d have a serious problem. We’ll come back to this in Chapter 27, on security.
+In TaskFlow: change a task’s due date. And DELETE means: please remove something. In TaskFlow: delete a finished task. An important rule: a GET request should never change data. Browsers, search engines, and other tools assume that GET requests are safe to repeat, and they sometimes send them automatically. If visiting a link could delete something, you’d have a serious problem. We’ll come back to this in Chapter 27, on security.
 
 Which method fits each action in TaskFlow?
 
@@ -66,7 +66,7 @@ Server: Kestrel
 <html> ... the web page ... </html>
 ```
 
-And here’s the server’s reply, the response. It has the same three-part shape. The first line is the status line: the HTTP version, then a status code, 200 and a short description, OK. The status code is the server’s quick summary of how things went. We’ll look at status codes in detail next. Then the response headers. Content type tells the browser what kind of content is coming, here a web page, written using the UTF-8 text encoding. Content length says how many bytes to expect. Date is when the response was created.
+And here’s the server’s reply, the response. It has the same three-part shape. The first line is the status line: the HTTP version, then a status code, 200, and a short description, OK. The status code is the server’s quick summary of how things went. We’ll look at status codes in detail next. Then the response headers. Content type tells the browser what kind of content is coming, here a web page, written using the UTF-8 text encoding. Content length says how many bytes to expect. Date is when the response was created.
 
 And Server names the server software. After a blank line comes the body: the actual content. Here it’s the HTML of the web page, which the browser will now draw on your screen. For a picture, the body would be the picture’s bytes instead.
 
@@ -74,7 +74,7 @@ And Server names the server software. After a blank line comes the body: the act
 
 {{picture 02-031-0 | Request 1: POST /login, with the correct password. Response 1: Set-Cookie, session=abc123. The browser stores the cookie. Request 2: GET /tasks, with the cookie session=abc123. Response 2: “Ah, it’s you”, with your tasks.}}
 
-Here’s an important property of HTTP that will matter a lot when you build TaskFlow. HTTP is stateless. That means each request stands completely alone. The server does not automatically remember anything about your previous requests. Every request is like meeting a stranger. So how does a website remember that you logged in? With cookies. Suppose your first request logs you in with a correct password. The server’s response includes a header called set cookie, with a value like `session=abc123`. That’s a random token that the server associates with your account.
+Here’s an important property of HTTP that will matter a lot when you build TaskFlow. HTTP is stateless. That means each request stands completely alone. The server does not automatically remember anything about your previous requests. Every request is like meeting a stranger. So how does a website remember that you logged in? With cookies. Suppose your first request logs you in with a correct password. The server’s response includes a header called `Set-Cookie`, with a value like `session=abc123`. That’s a random token that the server associates with your account.
 
 The browser stores that cookie. And from then on, it automatically attaches it to every request it sends to that website. So when you next ask for your tasks, the server sees the cookie, looks up the session, and says: ah, it’s you. Here are your tasks. The cookie is like a wristband at a festival: you show your ticket once at the gate, and after that the wristband proves you belong. This also explains why cookies must be protected. Anyone who steals your session cookie could pretend to be you. That’s one reason HTTPS is so important, and we’ll cover the other protections in the security chapter.
 
@@ -142,7 +142,7 @@ Server: Kestrel
 
 Let’s see two of these for real. I sent two more requests to the tiny C# server from earlier. The `-i` option tells curl to show the status line and headers as well as the body. A couple of headers, like the date, are left out here to save space. First, a request for `/time`. The server has a rule for that path, so it answers 200 OK, with a body that says what time its clock shows. Content type `text/plain` tells us this is plain text, not a web page.
 
-Then a request for /nothing here, a path the server has no rule for. It answers 404 not found, with an empty body. We didn’t write any code for that. The ASP.NET Core framework produced the correct status code for us automatically. Frameworks handle lots of details like this, which is one reason we use them.
+Then a request for `/nothing-here`, a path the server has no rule for. It answers 404 not found, with an empty body. We didn’t write any code for that. The ASP.NET Core framework produced the correct status code for us automatically. Frameworks handle lots of details like this, which is one reason we use them.
 
 ## HTTPS {: data-t="2544" }
 
@@ -184,6 +184,6 @@ It does not prove the website itself is honest. A scam website can have HTTPS to
 
 Methods, headers and status codes mean the same in every version. What you learn works everywhere.
 
-You may have noticed that our requests said `HTTP/1.1`. HTTP has had several versions over the years. The good news is that they all speak the same language. HTTP 1.1, from 1997 lets one connection be reused for many requests. It’s still everywhere, including in our curl demonstrations. HTTP/2, from 2015, lets many requests travel at the same time over a single connection, which makes busy pages load much faster. And HTTP/3, from 2022, runs over a newer transport called QUIC, and copes better with slow or patchy networks, like a phone on a train.
+You may have noticed that our requests said `HTTP/1.1`. HTTP has had several versions over the years. The good news is that they all speak the same language. HTTP/1.1, from 1997, lets one connection be reused for many requests. It’s still everywhere, including in our curl demonstrations. HTTP/2, from 2015, lets many requests travel at the same time over a single connection, which makes busy pages load much faster. And HTTP/3, from 2022, runs over a newer transport called QUIC, and copes better with slow or patchy networks, like a phone on a train.
 
 Here’s what matters for you. Methods, headers, and status codes mean exactly the same thing in every version. Browsers and servers agree on the version automatically. So everything you learn in this chapter works everywhere.

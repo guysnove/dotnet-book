@@ -11,7 +11,7 @@ lesson: 4
 
 {{code 12/FormEcho/wwwroot/validation.html 12-27}}
 
-People make mistakes when they fill in forms: they forget a field, or mistype an email address. The browser can catch many of these before the form is sent. That’s called client-side validation, because the browser is the client. Here’s a table booking form called validation. Required means the field can’t be left empty. Minlength and maxlength set the shortest and longest text allowed: here, 2 to 40 characters. `type="email"`, plus required: it must be filled in, and must look like an email address. Min and max on a number: from one to eight guests.
+People make mistakes when they fill in forms: they forget a field, or mistype an email address. The browser can catch many of these before the form is sent. That’s called client-side validation, because the browser is the client. Here’s a table booking form called `validation.html`. `required` means the field can’t be left empty. `minlength` and `maxlength` set the shortest and longest text allowed: here, 2 to 40 characters. `type="email"`, plus required: it must be filled in, and must look like an email address. `min` and `max` on a number: from one to eight guests.
 
 And `value="2"` fills in a starting value. And pattern: the text must match a pattern, written as a regular expression, like the one in Chapter 11’s LinkChecker. This one means: three capital letters, then two digits. The placeholder shows an example inside the empty box. Notice the label still explains the rule: a placeholder disappears as soon as you start typing, so it must never replace a label.
 
@@ -33,7 +33,7 @@ Here’s what happened when I pressed Book without filling anything in. A real s
 
 I typed some wrong values, and asked Chromium for each field’s validation message. These are its real messages, in American English. An empty required field: please fill out this field. A one-letter name, when the minimum is two: please lengthen this text to two characters or more, you are currently using one character. Ana, with an at sign and nothing after it: please enter a part following the at sign. The browser checks the basic shape of an email address.
 
-It can’t check that the address really exists. 12 guests, when the maximum is eight: value must be at most eight. And abc 12 in lowercase: please match the requested format. That message is vague, which is why the label should explain the format. Once I corrected every value, all four fields had empty messages, and the form was sent.
+It can’t check that the address really exists. 12 guests, when the maximum is eight: value must be at most eight. And `abc12` in lowercase: please match the requested format. That message is vague, which is why the label should explain the format. Once I corrected every value, all four fields had empty messages, and the form was sent.
 
 ### Validation attributes, in one place
 
@@ -52,7 +52,7 @@ Here are the validation attributes, in one place, for reference. Required, on al
 
 {{picture 12-045-0 | With valid values, the form is sent. Terminal - real output from FormEcho; $ # after correcting every field and pressing Book; POST /echo; who = "Ana"; email = "ana@example.com"; guests = "4"; code = "ABC12"}}
 
-And with valid values, here’s what FormEcho received: Ana, a real-looking email address, four guests, and the booking code ABC 12. So far, so good. The browser stopped bad data, and let good data through.
+And with valid values, here’s what FormEcho received: Ana, a real-looking email address, four guests, and the booking code `ABC12`. So far, so good. The browser stopped bad data, and let good data through.
 
 ## Never trust the client {: data-t="2142" }
 
@@ -60,7 +60,7 @@ And with valid values, here’s what FormEcho received: Ana, a real-looking emai
 
 {{picture 12-046-0 | Skipping the browser entirely. Terminal real output (curl, then FormEcho's console); $ curl -X POST -d; (curl prints the HTML page FormEcho sends back; not shown); $ # what FormEcho received; POST /echo; who =; mail = "not-an-email"; guests = "500"; code = "hello"}}
 
-Now, the most important lesson in this chapter. The browser’s checks are only a convenience for honest users. Anyone can send anything to your server, without using your form at all. Here, I used curl, a command-line tool that sends web requests, to post the booking form’s fields directly. And FormEcho received all of it, for real: an empty name, not an email, which isn’t an email, 500 guests, and a code of hello. None of the browser’s rules applied, because no browser was involved.
+Now, the most important lesson in this chapter. The browser’s checks are only a convenience for honest users. Anyone can send anything to your server, without using your form at all. Here, I used curl, a command-line tool that sends web requests, to post the booking form’s fields directly. And FormEcho received all of it, for real: an empty name, `not-an-email`, which isn’t an email address, 500 guests, and a code of `hello`. None of the browser’s rules applied, because no browser was involved.
 
 Someone could also simply open the browser’s developer tools, delete the required attribute, and press Book. So here is the rule, and it’s a security rule: never trust the client. Every check that matters must also happen on the server, in your C# code. Browser validation makes forms friendlier. Server validation makes them safe. In Chapter 17, ASP.NET Core will help you check every value on the server, and in the security chapter, you’ll see what attackers try to send.
 
@@ -98,7 +98,7 @@ And a hidden input: not shown on the page, but sent with the form. The case stud
 
 {{code 12/FormEcho/wwwroot/readonly-disabled.html 11-26}}
 
-Let’s test three of those attributes for real. This page, readonly disabled, is a form to change an order. The order number is readonly. The voucher code is disabled. The quantity is a normal number. And there’s a hidden customer number.
+Let’s test three of those attributes for real. This page, `readonly-disabled.html`, is a form to change an order. The order number is readonly. The voucher code is disabled. The quantity is a normal number. And there’s a hidden customer number.
 
 ### readonly and disabled, in the browser
 
@@ -126,7 +126,7 @@ Time to check everything you’ve learned about what gets sent. This form is sub
 
 {{code 12/FormEcho/wwwroot/predict.html 10-25}}
 
-City has a name and a value: sent. Nickname has a value, but no name: not sent. News is checked: sent, as yes. Offers isn’t checked: not sent. Country is disabled: not sent. The table drop-down sends the selected option’s value: t two, not the word Terrace. And the hidden source field is sent.
+City has a name and a value: sent. Nickname has a value, but no name: not sent. News is checked: sent, as yes. Offers isn’t checked: not sent. Country is disabled: not sent. The table drop-down sends the selected option’s value: `t2`, not the word Terrace. And the hidden source field is sent.
 
 </details>
 
@@ -153,6 +153,6 @@ To make the point completely clear, here are four ways around browser validation
 
 {{picture 12-055-0 | What if someone types HTML? A screenshot of the page in the browser. The text of the lesson describes it.}}
 
-One more security preview. What if someone types HTML tags into a form? I sent the message: `<b>Hello</b> <i>there</i>`. Here’s FormEcho’s page, for real. The tags are shown as text, not as bold and italic. That’s because FormEcho encodes everything it puts in a page, turning each less-than sign into ampersand l t, as you learned in Chapter 11. If it didn’t, someone could put a script into a page that other people see.
+One more security preview. What if someone types HTML tags into a form? I sent the message: `<b>Hello</b> <i>there</i>`. Here’s FormEcho’s page, for real. The tags are shown as text, not as bold and italic. That’s because FormEcho encodes everything it puts in a page, turning each less-than sign into `&lt;`, as you learned in Chapter 11. If it didn’t, someone could put a script into a page that other people see.
 
 That attack is called cross-site scripting, and it’s one of the most common on the web. ASP.NET Core encodes output for you automatically, and Chapter 27 covers it in detail.

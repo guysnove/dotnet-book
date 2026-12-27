@@ -10,7 +10,7 @@ In the last chapter, you learned SQL, and you designed TaskFlow’s Tasks table.
 
 And you’ll see the promise from the last two chapters come true: a task added to TaskFlow survives a restart. As always, everything was really run, on .NET 10, with the real SQL that Entity Framework Core sent, which you’ll be able to read, because you now know SQL.
 
-Here’s what you’ll need. TaskFlow, as you left it. A console app called EF Lab, which uses the café database from the last chapter’s practice, so you can experiment without touching TaskFlow. A command-line tool called dotnet ef, installed once with dotnet tool install, `--global`, `dotnet-ef`. It creates and applies migrations. It’s a NuGet package like any other, so it needs an internet connection the first time.
+Here’s what you’ll need. TaskFlow, as you left it. A console app called `EfLab`, which uses the café database from the last chapter’s practice, so you can experiment without touching TaskFlow. A command-line tool called `dotnet ef`, installed once with `dotnet tool install --global dotnet-ef`. It creates and applies migrations. It’s a NuGet package like any other, so it needs an internet connection the first time.
 
 And sqlite3, from the last chapter, to look inside the database and check what Entity Framework Core really did. These examples were run on Sunday 8 November 2026, which matters for the due dates you’ll see.
 

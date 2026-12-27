@@ -27,7 +27,7 @@ And a dictionary stores pairs: a key and a value. You look values up by their ke
 
 {{code 09/Arrays/Program.cs 1-17}}
 
-Here’s a program called Arrays. Line 2 creates an array of strings with three drinks. The square brackets after string mean: an array of strings. The values go in curly braces. Line 3 creates an array of three decimals, without values yet: new decimal, square bracket, three. Then lines 4 to 6 fill it, by position. Prices, square bracket, zero, is the first box. Positions are also called indexes, and they always start at zero. Length tells you how many items there are. Drinks, zero, is the first.
+Here’s a program called Arrays. Line 2 creates an array of strings with three drinks. The square brackets after string mean: an array of strings. The values go in curly braces. Line 3 creates an array of three decimals, without values yet: `new decimal[3]`. Then lines 4 to 6 fill it, by position. `prices[0]` is the first box. Positions are also called indexes, and they always start at zero. Length tells you how many items there are. `drinks[0]` is the first.
 
 And the last is at Length minus one, because if there are three items, the positions are zero, one, and two. The for loop visits each position, and because both arrays use the same positions, it can print a drink and its price together. And line 16 creates a new array of four ints without giving values. What’s inside? Let’s see. `string.Join`, on the next line, is a handy method that joins all the items of a collection into one string, with a separator between them.
 
@@ -73,7 +73,7 @@ Here’s the same method with one character missing. Can you find the bug, and p
 
 {{output 09/DayNameBug}}
 
-The bug is on line 9: names, square bracket, number, instead of number minus one. Day one returns position one, which is Tuesday. And day seven asks for position seven, which doesn’t exist, because the positions only go up to six. The real output: day one is Tuesday, wrong, and day seven crashes with index out of range. Two different symptoms, one off-by-one cause. Whenever humans count from one and arrays count from zero, look for the minus one.
+The bug is on line 9: `names[number]`, instead of `names[number - 1]`. Day one returns position one, which is Tuesday. And day seven asks for position seven, which doesn’t exist, because the positions only go up to six. The real output: day one is Tuesday, wrong, and day seven crashes with index out of range. Two different symptoms, one off-by-one cause. Whenever humans count from one and arrays count from zero, look for the minus one.
 
 And notice that the range check on line 8 passed. The check was right, the conversion was wrong. Testing the first and last values, one and seven, found both symptoms immediately.
 
@@ -85,7 +85,7 @@ And notice that the range check on line 8 passed. The check was right, the conve
 
 {{output 09/IndexRanges}}
 
-Two modern shortcuts for arrays, which also work with strings. Here’s a queue of customers. A hat symbol, then a number, counts from the end. Hat one is the last item, hat two the second to last. No more Length minus one. Two dots make a range, a slice of the array. `1..4` means: from position one, up to but not including position four. Leave out the start to begin at the beginning, or the end to go to the end.
+Two modern shortcuts for arrays, which also work with strings. Here’s a queue of customers. A hat symbol, then a number, counts from the end. `^1` is the last item, `^2` the second to last. No more Length minus one. Two dots make a range, a slice of the array. `1..4` means: from position one, up to but not including position four. Leave out the start to begin at the beginning, or the end to go to the end.
 
 The real output: first Ana, last Eva, second to last Dave. Positions one to three: Ben, Carla, Dave. The first two: Ana and Ben. From position three: Dave and Eva. Notice that the end of a range is not included, just like a for loop with less than.
 
@@ -97,7 +97,7 @@ Arrays don’t have methods like Add, but .NET has a class called Array full of 
 
 {{output 09/ArrayMethods}}
 
-The real output: sorted, reversed, 88 at position one in the reversed array, no 50 and the list with a hundred added on the end. Notice that Sort and Reverse changed the array itself, while ToList made something new. Knowing which methods change a collection, and which create a new one, avoids a lot of confusion.
+The real output: sorted, reversed, 88 at position one in the reversed array, no 50, and the list with a hundred added on the end. Notice that Sort and Reverse changed the array itself, while ToList made something new. Knowing which methods change a collection, and which create a new one, avoids a lot of confusion.
 
 ## Lists {: data-t="2801" }
 
@@ -105,7 +105,7 @@ The real output: sorted, reversed, 88 at position one in the reversed array, no 
 
 {{code 09/Lists/Program.cs 1-16}}
 
-Here’s a program called Lists. Line 2 creates an empty list of strings. List, then the type of item in angle brackets, then the variable name, equals, new List of string, and brackets. The angle brackets mean: a list of this type. A list of strings can only hold strings, which keeps it safe. Add puts a new item at the end. Four orders are added, including coffee twice. Lists can hold duplicates. And Count, not Length, gives the number of items. Remove takes out the first matching item. Insert puts an item at a position, here zero, the very front, and moves everything else along. Contains asks whether an item is in the list. IndexOf gives the position of the first match.
+Here’s a program called Lists. Line 2 creates an empty list of strings. It says `List<string> orders = new List<string>();`. The angle brackets mean: a list of this type. A list of strings can only hold strings, which keeps it safe. Add puts a new item at the end. Four orders are added, including coffee twice. Lists can hold duplicates. And Count, not Length, gives the number of items. Remove takes out the first matching item. Insert puts an item at a position, here zero, the very front, and moves everything else along. Contains asks whether an item is in the list. IndexOf gives the position of the first match.
 
 {{code 09/Lists/Program.cs 7-22}}
 
@@ -178,7 +178,7 @@ The arrow inside the brackets is a lambda, a tiny method without a name. You’l
 
 {{output 09/TargetTyped}}
 
-Writing List of string twice on the same line gets tiring. Modern C# offers shorter ways, and you’ll see all of them in real code. Line 2 is the full form. Line 3 uses var, so the type is written only on the right. Line 4 writes the type only on the left, and uses new with empty brackets. That’s called target-typed new. And lines 5 and 6 use square brackets: a collection expression, a recent addition to C#, which works for lists and arrays.
+Writing `List<string>` twice on the same line gets tiring. Modern C# offers shorter ways, and you’ll see all of them in real code. Line 2 is the full form. Line 3 uses var, so the type is written only on the right. Line 4 writes the type only on the left, and uses new with empty brackets. That’s called target-typed new. And lines 5 and 6 use square brackets: a collection expression, a recent addition to C#, which works for lists and arrays.
 
 The real output confirms they all work. Which should you use? Any of them. Teams usually pick one style and stick to it. In this book, I’ll mostly use the full form while you’re learning, because it shows every part.
 
@@ -214,7 +214,7 @@ The real run. Carla, Ana, Ben. Ana again is refused. An empty line finishes. Ben
 
 ### Halfway check: collections
 
-A quick check on collections. Four questions. One. A new int array of three. What’s at position two? Two. A list has five items. What is Count after RemoveAt zero? Three. Why can’t you call Add on an array? Four. What does IndexOf return when the item isn’t in the list?
+A quick check on collections. Four questions. One. A new int array of three. What’s at position two? Two. A list has five items. What is `Count` after `RemoveAt(0)`? Three. Why can’t you call Add on an array? Four. What does IndexOf return when the item isn’t in the list?
 
 {{ask ch9-halfway2}}
 

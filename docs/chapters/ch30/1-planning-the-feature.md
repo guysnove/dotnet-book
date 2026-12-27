@@ -13,9 +13,9 @@ lesson: 1
 >
 > Buy boxes, pack books, label every box, book the van. And see “2 of 4 steps done”.
 
-Here’s the request that starts this chapter. Ana uses TaskFlow every day. She has a task: pack the old office. It’s due in six days, and it’s far too big to do in one go. Today, all TaskFlow can tell her is: not done. That’s not very encouraging after a whole afternoon of packing. She asks for a checklist: break the task into steps, buy boxes, pack books, label every box, book the van. Tick each one off.
+Here’s the request that starts this chapter. Ana uses TaskFlow every day. She has a task: “Pack the old office”. It’s due in six days, and it’s far too big to do in one go. Today, all TaskFlow can tell her is “not done”. That’s not very encouraging after a whole afternoon of packing. She asks for a checklist: break the task into steps, buy boxes, pack books, label every box, book the van. Tick each one off.
 
-And on her task list, see her progress at a glance: two of four steps done. It sounds small. But to build it properly, you’ll touch the database, the pages, the API, the security rules, the tests, Git and the server. That’s why it’s the perfect capstone.
+And on her task list, see her progress at a glance: “2 of 4 steps done”. It sounds small. But to build it properly, you’ll touch the database, the pages, the API, the security rules, the tests, Git and the server. That’s why it’s the perfect capstone.
 
 ### The plan for this chapter
 
@@ -33,15 +33,15 @@ Here’s the plan. First, a look back at TaskFlow: how it grew over the book, an
 
 ### How to get the most from this chapter
 
-> **Build the feature yourself, in a copy of Chapter 29’s TaskFlow, as you watch.**
+> **Build the feature yourself, in a copy of Chapter 29’s TaskFlow, as you read.**
 >
-> Pause after each step. Compare your code with ch30/code. Your own mistakes will teach you more than mine.
+> Pause after each step. Compare your code with code/30. Your own mistakes will teach you more than mine.
 
-A suggestion for this chapter. Don’t just watch it: build the feature yourself, in a copy of Chapter 29’s TaskFlow, step by step, As you read.
+A suggestion for this chapter. Don’t just read it: build the feature yourself, in a copy of Chapter 29’s TaskFlow, step by step.
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-When something doesn’t work, compare your code with the finished version in the chapter 30 code folder. And don’t be discouraged by mistakes. You’ll see that I made several. Your own mistakes, found and fixed, will teach you more than anything I can show you.
+When something doesn’t work, compare your code with the finished version in the `code/30` folder. And don’t be discouraged by mistakes. You’ll see that I made several. Your own mistakes, found and fixed, will teach you more than anything I can show you.
 
 </details>
 
@@ -67,7 +67,7 @@ Before we build, let’s look back, because it’s worth seeing how far you’ve
 | 22 · SQL | the Tasks table, designed and queried in SQL |
 | 23 · Entity Framework Core | SQLite, migrations, EfTaskRepository: tasks survive a restart |
 
-Here’s how TaskFlow grew, chapter by chapter. Chapter 17: the first version. A list of tasks, a page for each task, a form to add one, and a Done button, with the model view controller pattern. Chapter 18 routing: clean addresses like `/tasks/3`, constraints so that `/tasks/abc` never reaches your code, and a friendly not found page. Chapter 19: forms that bind to a model, task input, with validation messages, and the edit form. Chapter 20: pieces you can reuse. Partial views, a tag helper for priorities, and a view component that counts overdue tasks. Chapter 21 architecture: the repository interface, dependency injection, a clock you can replace, settings, middleware, and logging. Chapter 22: SQL, where you designed the Tasks table by hand. And Chapter 23: Entity Framework Core and SQLite. Tasks finally survived a restart.
+Here’s how TaskFlow grew, chapter by chapter. Chapter 17: the first version. A list of tasks, a page for each task, a form to add one, and a Done button, with the model view controller pattern. Chapter 18, routing: clean addresses like `/tasks/3`, constraints so that `/tasks/abc` never reaches your code, and a friendly “not found” page. Chapter 19: forms that bind to a model, `TaskInput`, with validation messages, and the edit form. Chapter 20: pieces you can reuse. Partial views, a tag helper for priorities, and a view component that counts overdue tasks. Chapter 21, architecture: the repository interface, dependency injection, a clock you can replace, settings, middleware, and logging. Chapter 22: SQL, where you designed the Tasks table by hand. And Chapter 23: Entity Framework Core and SQLite. Tasks finally survived a restart.
 
 ### How TaskFlow grew (2): Chapters 24-29
 
@@ -81,7 +81,7 @@ Here’s how TaskFlow grew, chapter by chapter. Chapter 17: the first version. A
 | 29 · Deploying | Production settings, forwarded headers, keys that survive restarts |
 | 30 · Capstone | checklists: one feature, through every layer |
 
-And the second half. Chapter 24: the full set of create, read, update and delete. Projects, delete pages, and a version number that notices when two people edit the same task. Chapter 25: accounts. Registering, signing in, passwords stored as hashes, and the rule that everyone sees only their own tasks. Chapter 26: the JSON API, and the quick list, a page built with JavaScript that talks to it. Chapter 27 security: headers, a content security policy, and rate limits. Chapter 28: 30 automated tests, a Git history, and continuous integration. Chapter 29: deploying, with production settings, forwarded headers, and data protection keys that survive a restart. And today: checklists. One feature, through every one of those layers.
+And the second half. Chapter 24: the full set of create, read, update and delete. Projects, delete pages, and a version number that notices when two people edit the same task. Chapter 25: accounts. Registering, signing in, passwords stored as hashes, and the rule that everyone sees only their own tasks. Chapter 26: the JSON API, and the quick list, a page built with JavaScript that talks to it. Chapter 27, security: headers, a content security policy, and rate limits. Chapter 28: 30 automated tests, a Git history, and continuous integration. Chapter 29: deploying, with production settings, forwarded headers, and data protection keys that survive a restart. And now, checklists. One feature, through every one of those layers.
 
 ### The foundations, inside this feature
 
@@ -93,9 +93,9 @@ And the second half. Chapter 24: the full set of create, read, update and delete
 | 13–14 | CSS, accessibility | a crossed-out step; aria-pressed; visually hidden names |
 | 15 | JavaScript | not needed: the checklist works without it (and the API is ready for it) |
 
-The first 16 chapters may feel far away, so here’s where their foundations appear inside this one feature. Chapters five to nine, C# itself: `StepProgress` is a list, a count with a condition, a decision and a string. Nothing more. Chapter 10 classes and objects: `TaskStep`, step input and step DTO are three small classes, each with one job. And debugging: you’ll read stack traces in the case study. Chapters 11 and 12 HTML and forms: every tick is a form, with the post method, and one button. Chapters 13 and 14 CSS and accessibility: a crossed-out step, and buttons whose names make sense to a screen reader.
+The first 16 chapters may feel far away, so here’s where their foundations appear inside this one feature. Chapters 5 to 9, C# itself: `StepProgress` is a list, a count with a condition, a decision and a string. Nothing more. Chapter 10, classes and objects: `TaskStep`, `StepInput` and `StepDto` are three small classes, each with one job. And debugging: you’ll read stack traces in the case study. Chapters 11 and 12, HTML and forms: every tick is a form, with the POST method, and one button. Chapters 13 and 14, CSS and accessibility: a crossed-out step, and buttons whose names make sense to a screen reader.
 
-And Chapter 15 JavaScript: this time, deliberately not needed. The checklist works without it, and the API is ready for anyone who wants to add it.
+And Chapter 15, JavaScript: this time, deliberately not needed. The checklist works without it, and the API is ready for anyone who wants to add it.
 
 ### One request, through every layer
 
@@ -106,7 +106,7 @@ And Chapter 15 JavaScript: this time, deliberately not needed. The checklist wor
 5. **EF Core → SQLite:** DbContext, migrations.
 6. **View or JSON:** Razor + partials, or a DTO.
 
-Here’s TaskFlow’s architecture, as the path of one request. Keep this picture in mind: the new feature will add something to almost every box. A request starts in a browser, from a form or a link, or in a program, with fetch. It passes through the middleware pipeline: forwarded headers, security headers, authentication, which reads the sign-in cookie, authorization and the rate limiter. Routing chooses a controller action: one for pages, or one for the API.
+Here’s TaskFlow’s architecture, as the path of one request. Keep this picture in mind: the new feature will add something to almost every box. A request starts in a browser, from a form or a link, or in a program, with `fetch`. It passes through the middleware pipeline: forwarded headers, security headers, authentication, which reads the sign-in cookie, authorization and the rate limiter. Routing chooses a controller action: one for pages, or one for the API.
 
 The controller asks a repository for data. The repository’s rule since Chapter 25: every query starts from the signed-in user’s own data. The repository uses Entity Framework Core, which writes the SQL and talks to SQLite. Migrations keep the database’s tables in step with the classes. And the answer goes back: a Razor view, built from partial views, for people, or JSON, built from a data transfer object, for programs.
 
@@ -121,7 +121,7 @@ The controller asks a repository for data. The repository’s rule since Chapter
 | Tests | TaskFlow.Tests | StepProgressTests, StepsTests |
 | Settings, startup | Program.cs | one registration line (and one surprise) |
 
-And here’s where each layer lives in the project, with what we’ll add for checklists. Planning at this level, before typing, tells you how big the work is. The data model: a new class, `TaskStep`, its configuration in the DbContext, and a migration. Data access: a new repository, with its interface. Pages: a new controller for the checklist forms, and two partial views. The API: a second API controller, and a data transfer object. Tests: unit tests for the progress text, and integration tests for everything else.
+And here’s where each layer lives in the project, with what we’ll add for checklists. Planning at this level, before typing, tells you how big the work is. The data model: a new class, `TaskStep`, its configuration in the `DbContext`, and a migration. Data access: a new repository, with its interface. Pages: a new controller for the checklist forms, and two partial views. The API: a second API controller, and a data transfer object. Tests: unit tests for the progress text, and integration tests for everything else.
 
 And `Program.cs`: one line, to register the repository. Plus one surprise change that the tests forced on us, which you’ll meet in the case study.
 
@@ -141,7 +141,7 @@ $ dotnet test
 Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 10 s - TaskFlow.Tests.dll (net10.0)
 ```
 
-Here’s the real starting point. I copied Chapter 29’s TaskFlow into a new folder, and made it a Git repository, with one commit: TaskFlow at the end of Chapter 29. Git init, `-b` main, names the first branch main. And before changing anything, I ran the tests. 30 passed. That’s the rule before starting any feature: make sure everything works now. Otherwise, when something breaks later, you can’t tell whether you broke it, or it was already broken.
+Here’s the real starting point. I copied Chapter 29’s TaskFlow into a new folder, and made it a Git repository, with one commit, called “TaskFlow at the end of Chapter 29”. `git init -b main` names the first branch `main`. And before changing anything, I ran the tests. 30 passed. That’s the rule before starting any feature: make sure everything works now. Otherwise, when something breaks later, you can’t tell whether you broke it, or it was already broken.
 
 ## Planning the feature {: data-t="821" }
 
@@ -157,7 +157,7 @@ Here’s the real starting point. I copied Chapter 29’s TaskFlow into a new fo
 
 Planning isn’t paperwork. It’s deciding the hard questions while they’re still cheap to change.
 
-There are two ways to start a feature. Straight to the code. It feels fast. But questions get answered in a hurry, in the middle of typing. Done means it runs on my machine. Security gets remembered at the end, or never. And the result arrives as one big change that nobody can review properly. Or: plan first, briefly. Half an hour, on paper. A user story that says who wants what, and why. Acceptance criteria that say how we’ll know it’s done.
+There are two ways to start a feature. Straight to the code. It feels fast. But questions get answered in a hurry, in the middle of typing. “Done” means “it runs on my machine”. Security gets remembered at the end, or never. And the result arrives as one big change that nobody can review properly. Or: plan first, briefly. Half an hour, on paper. A user story that says who wants what, and why. Acceptance criteria that say how we’ll know it’s done.
 
 A design for the data, the addresses and the rules. And a list of small steps, each one tested. Planning isn’t paperwork. It’s deciding the hard questions, like who may see a step, while changing your mind costs nothing but an eraser.
 
@@ -196,7 +196,7 @@ A story names one person. But a feature affects more people than the one who ask
 
 Step two: acceptance criteria. Each one is a sentence you can check with a yes or a no. When all of them are yes, the feature is done. Not before, and, just as important, not after: no gold plating. One. On a task’s page, I can add a step, of one to 120 characters. Notice the numbers: a criterion without limits can’t be tested. Two. I can tick and untick a step, and a ticked step looks done, to everyone. To everyone includes people who use a screen reader. Three. I can remove a step. Four.
 
-The task list shows two of four steps done, for tasks that have steps. That’s the why from the story. Five. Programs can do all of this through the API. Six. Nobody else can see, tick or remove my steps. Seven. Deleting a task deletes its steps. Nobody asked for that one. But someone had to think of it: otherwise, the database would fill up with steps that belong to nothing.
+The task list shows “2 of 4 steps done”, for tasks that have steps. That’s the why from the story. Five. Programs can do all of this through the API. Six. Nobody else can see, tick or remove my steps. Seven. Deleting a task deletes its steps. Nobody asked for that one. But someone had to think of it: otherwise, the database would fill up with steps that belong to nothing.
 
 ### Vague or testable?
 
@@ -209,7 +209,7 @@ The task list shows two of four steps done, for tasks that have steps. That’s 
 
 If you can’t imagine the test, the criterion isn’t finished yet.
 
-What makes a good acceptance criterion? Compare these. On the left, vague wishes. Easy to add: easy for whom? Secure: against what? Show progress somehow. Not too long. None of these can be answered with a yes or a no. On the right, the same wishes, made testable. Each one could become an automated test. In this chapter, all but one do. The missing test is one of your exercises. A simple rule: if you can’t imagine the test, the criterion isn’t finished yet.
+What makes a good acceptance criterion? Compare these. First, vague wishes. “Easy to add”: easy for whom? “Secure”: against what? “Show progress somehow.” “Not too long.” None of these can be answered with a yes or a no. Then the same wishes, made testable. Each one could become an automated test. In this chapter, all but one do. The missing test is one of your exercises. A simple rule: if you can’t imagine the test, the criterion isn’t finished yet.
 
 ### Quick check
 
@@ -225,15 +225,15 @@ What makes a good acceptance criterion? Compare these. On the left, vague wishes
 | Position | INTEGER | 1, 2, 3… in the order added | steps stay in order |
 | TaskItemId | INTEGER | foreign key → Tasks, ON DELETE CASCADE | criteria 6 and 7 |
 
-Step three: the design. First, the data. A new table, Steps, with five columns. This is Chapter 22’s table design, done before writing any C#. Id, the primary key, to find one step. Text: required, at most 120 characters, from criterion one. Done: true or false. SQLite has no true or false type, so it stores zero or one. Position: one, two, three, in the order the steps were added, so they always come back in the same order.
+Step three: the design. First, the data. A new table, `Steps`, with five columns. This is Chapter 22’s table design, done before writing any C#. `Id`, the primary key, to find one step. `Text`: required, at most 120 characters, from criterion one. `Done`: true or false. SQLite has no true or false type, so it stores 0 or 1. `Position`: 1, 2, 3, in the order the steps were added, so they always come back in the same order.
 
-A database table has no order of its own. Without an order by, rows can come back in any order. And Task Item Id: a foreign key, pointing at the task the step belongs to. It makes ownership possible: a step is mine if its task is mine. And on delete cascade means: when the task is deleted, the database deletes its steps too. Criterion seven, handled by the database itself.
+A database table has no order of its own. Without an `ORDER BY`, rows can come back in any order. And `TaskItemId`: a foreign key, pointing at the task the step belongs to. It makes ownership possible: a step is mine if its task is mine. And `ON DELETE CASCADE` means: when the task is deleted, the database deletes its steps too. Criterion seven, handled by the database itself.
 
 ### TaskFlow’s tables, after this feature
 
 {{picture 30-022-0 | A diagram of TaskFlow’s tables. Users has Id, Email, DisplayName and PasswordHash. Tasks points to Users with UserId, and to Projects with ProjectId. Projects has Name, and points to Users. The new table Steps has Text, Done and Position, and points to Tasks with TaskItemId.}}
 
-Here’s how the new table fits with the others. Four tables now. Users, from Chapter 25. Tasks, each with a user id, pointing at its owner, and an optional project id. And the new Steps table, each step pointing at its task. Notice what that gives us: to know who owns a step, follow the arrows. Step, to task, to user. That’s exactly what My Steps does, in one join. And Projects, which also belong to users, and group tasks.
+Here’s how the new table fits with the others. Four tables now. Users, from Chapter 25. Tasks, each with a user id, pointing at its owner, and an optional project id. And the new Steps table, each step pointing at its task. Notice what that gives us: to know who owns a step, follow the arrows. Step, to task, to user. That’s exactly what `MySteps`, a method you’ll write soon, does in one join. And Projects, which also belong to users, and group tasks.
 
 ### Quick check
 
@@ -267,9 +267,9 @@ A rule of thumb: if you’ll want to change, count, or address the parts one by 
 | `POST /api/tasks/3/steps/7/toggle` | tick or untick | 200 or 404 |
 | `DELETE /api/tasks/3/steps/7` | remove | 204 or 404 |
 
-Next, the addresses. Every one starts with the task: `/tasks/3/steps`. A step is always reached through its task. That makes the ownership rule simple: check the task. For the pages: post to `/tasks/3/steps` adds a step. The answer is a redirect back to the task’s page. The `#steps` at the end is a fragment: the browser scrolls to the element whose id is steps, the checklist. Post to `/steps/7/toggle` ticks or unticks step seven. Posts, never gets, because they change data, as you learned in Chapter 24.
+Next, the addresses. Every one starts with the task: `/tasks/3/steps`. A step is always reached through its task. That makes the ownership rule simple: check the task. For the pages: a POST to `/tasks/3/steps` adds a step. The answer is a redirect back to the task’s page. The `#steps` at the end is a fragment: the browser scrolls to the element whose id is `steps`, the checklist. A POST to `/tasks/3/steps/7/toggle` ticks or unticks step 7. Always POST, never GET, because they change data, as you learned in Chapter 24.
 
-And `/delete` removes it. For the API, the same feature, in Chapter 26’s style: get the list, 200 or 404 if there’s no such task. Post a new step: 201 created, 400 for invalid text, 404 for no such task. Toggle: 200 with the step’s new state. And delete: 204 no content. And for someone else’s task or step, always 404 never 403: we don’t even confirm that it exists.
+And `/tasks/3/steps/7/delete` removes it. For the API, the same feature, in Chapter 26’s style: GET the list: 200, or 404 if there’s no such task. POST a new step: 201 Created, 400 for invalid text, 404 for no such task. Toggle: 200, with the step’s new state. And DELETE: 204 No Content. And for someone else’s task or step, always 404, never 403: we don’t even confirm that it exists.
 
 ### Quick check
 
@@ -308,9 +308,9 @@ Here’s one decision worth looking at in detail: one controller, or two? Adding
 3. **Invalid text:** the same page, with a message under the box.
 4. **Task list:** “2 of 4 steps done” under the title.
 
-Before code, a quick sketch of the screens. On paper is fine. It answers questions that are surprisingly hard to answer in code: where does it go, and what does it look like when something’s wrong? On the task’s page, a new section, called checklist: a heading, the progress, the steps, and the add form, in that order. Each step is one row: a tick button, the text, and a remove button at the far end.
+Before code, a quick sketch of the screens. On paper is fine. It answers questions that are surprisingly hard to answer in code: where does it go, and what does it look like when something’s wrong? On the task’s page, a new section, called “Checklist”: a heading, the progress, the steps, and the add form, in that order. Each step is one row: a tick button, the text, and a remove button at the far end.
 
-If the text is invalid: the same page, with a message under the box. Deciding this early is what led to the add action showing the details view, and, later, to two of the case study’s problems. And on the task list, one small line under the title. A sketch like this takes five minutes, and a colleague, or Ana herself, can say this is what I meant, before anything is built.
+If the text is invalid: the same page, with a message under the box. Deciding this early is what led to the add action showing the details view, and, later, to two of the case study’s problems. And on the task list, one small line under the title. A sketch like this takes five minutes, and a colleague, or Ana herself, can say “this is what I meant” before anything is built.
 
 ### Out of scope — for now
 
@@ -344,7 +344,7 @@ $ git switch -c feature/checklist
 Switched to a new branch 'feature/checklist'
 ```
 
-One last thing before coding: a branch. `git switch -c` creates a branch called `feature/checklist`, and switches to it. From now on, every commit goes on this branch. Main stays exactly as it was, working, until the feature is finished and reviewed. If something urgent comes up, say a bug on the live site, you can switch back to main, fix it there, and come back to your branch later. Your half-finished feature never gets in the way.
+One last thing before coding: a branch. `git switch -c` creates a branch called `feature/checklist`, and switches to it. From now on, every commit goes on this branch. `main` stays exactly as it was, working, until the feature is finished and reviewed. If something urgent comes up, say a bug on the live site, you can switch back to `main`, fix it there, and come back to your branch later. Your half-finished feature never gets in the way.
 
 ### The Git commands of this chapter
 
@@ -357,4 +357,4 @@ One last thing before coding: a branch. `git switch -c` creates a branch called 
 | `git log --oneline main..feature/checklist` | the branch’s commits |
 | `git merge --no-ff feature/checklist` | join the branch to main, with a merge commit |
 
-Here are all the Git commands this chapter uses, in the order you’ll meet them. All of them were introduced in Chapter 28. Git switch `-c`: create a branch, and move to it. Git status, short: what’s changed, in one letter per file. Git diff: the exact lines, before you commit. Git add, and git commit: save a snapshot with a message. Git log, with two dots: the commits on the branch that main doesn’t have. And git merge, no fast forward: join the branch back to main.
+Here are all the Git commands this chapter uses, in the order you’ll meet them. All of them were introduced in Chapter 28. `git switch -c`: create a branch, and move to it. `git status --short`: what’s changed, in one letter per file. `git diff`: the exact lines, before you commit. `git add`, and `git commit`: save a snapshot with a message. `git log`, with two dots: the commits on the branch that `main` doesn’t have. And `git merge --no-ff`: join the branch back to `main`.

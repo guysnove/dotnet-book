@@ -19,7 +19,7 @@ And the calls: `cake.Describe`, `cake.PriceWithVat`, and so on. And line 7 just 
 
 {{output 10/ObjectMethods}}
 
-The real output: Cake costs EUR 3.75. With VAT, 4.61. Not cheaper than three. And Cake, 3.75 from ToString. Overriding ToString is one of the most useful habits: it makes your objects readable in output, and in the debugger, as you’ll see later.
+The real output: Cake costs EUR 3.75. With VAT, 4.61. Not cheaper than three. And the last line, the cake’s name and price, comes from ToString. Overriding ToString is one of the most useful habits: it makes your objects readable in output, and in the debugger, as you’ll see later.
 
 ### Finally: what static means
 
@@ -29,23 +29,23 @@ Since Chapter 9, I’ve been promising to explain the word static. Here it is. T
 
 {{code 10/StaticVsInstance/Program.cs 1-16}}
 
-Look at how they’re used. Instance members are reached through an object: a `.Name`. Static members are reached through the class name: `MenuItem.Created`, `MenuItem.FormatEuro`. That’s exactly why it’s `Console.WriteLine` and `Math.Round`: static methods called on a class. And why it’s name `.ToUpper`: an instance method called on a particular string.
+Look at how they’re used. Instance members are reached through an object: `a.Name`. Static members are reached through the class name: `MenuItem.Created`, `MenuItem.FormatEuro`. That’s exactly why it’s `Console.WriteLine` and `Math.Round`: static methods called on a class. And why it’s `name.ToUpper()`: an instance method called on a particular string.
 
 {{output 10/StaticVsInstance}}
 
-The real output: Coffee and Tea, two items created, and EUR 250. So, the rule: static means it belongs to the class as a whole. Not static means it belongs to each object. And the static you’ve written on local functions? There, it means the function can’t use the surrounding variables. Same word, related idea: no hidden connection to anything else.
+The real output: Coffee and Tea, two items created, and EUR 2.50. So, the rule: static means it belongs to the class as a whole. Not static means it belongs to each object. And the static you’ve written on local functions? There, it means the function can’t use the surrounding variables. Same word, related idea: no hidden connection to anything else.
 
 ### StaticClass: a class that’s only helpers
 
 {{code 10/StaticClass/Program.cs 1-13}}
 
-Sometimes a class has no data of its own at all: it’s just a home for related helper methods. Like Math, or Console. You can make one yourself, with a static class. Here’s a program called StaticClass. Line 6: `StaticClass` Tax. Every member must then be static too. There will never be a Tax object, just the class. Line 8 is a constant, written with const: a value fixed when the program is built, which can never change. Constants are automatically static.
+Sometimes a class has no data of its own at all: it’s just a home for related helper methods. Like Math, or Console. You can make one yourself, with a static class. Here’s a program called StaticClass. Line 6: `static class Tax`. Every member must then be static too. There will never be a Tax object, just the class. Line 8 is a constant, written with const: a value fixed when the program is built, which can never change. Constants are automatically static.
 
 And two helper methods, one that adds VAT to a net price, and one that works out how much of a gross price was VAT.
 
 {{output 10/StaticClass}}
 
-They’re used through the class name, just like `Math.Round`. The real output: ten euros net is 12.30 gross, of which 2.30 is VAT, at a rate of 23%. If you try to write new Tax, the build fails with two errors: CS0723, cannot declare a variable of static type, and CS0712, cannot create an instance of the static class. I tried it.
+They’re used through the class name, just like `Math.Round`. The real output: ten euros net is 12.30 gross, of which 2.30 is VAT, at a rate of 23%. If you try to write `new Tax()`, the build fails with two errors: CS0723, cannot declare a variable of static type, and CS0712, cannot create an instance of the static class. I tried it.
 
 ### Expression-bodied members and this
 
@@ -129,7 +129,7 @@ LineCount and Total use the arrow, so they’re calculated every time they’re 
 
 {{code 10/Encapsulation/Program.cs 1-16}}
 
-At the top, the program creates order 42 adds three lines, and tries to add zero teas.
+At the top, the program creates order 42, adds three lines, and tries to add zero teas.
 
 {{output 10/Encapsulation}}
 
@@ -219,4 +219,4 @@ A useful rule: if it’s a programming mistake, like a negative quantity from co
 | Balance afterwards | Still 70.00 | Balance is still 70.00 |
 | `account.Balance = 1000000m` | Doesn’t build | error CS0272 (set accessor is inaccessible) |
 
-When you build a class with rules, it’s worth writing a little test plan, and checking every rule. Here’s the bank account’s, with the real results. The normal case: a deposit and a withdrawal leave 70 euros, after two transactions. Withdrawing too much is refused, and the balance is unchanged. A negative deposit is refused. The balance is still 70 afterwards: failed actions changed nothing. And setting the balance directly doesn’t even build. I tried it, and got error CS0272 which you’ll see again in the common mistakes. Every rule tested, every result real. Notice that we tested the failures, not just the success. That’s where most bugs hide.
+When you build a class with rules, it’s worth writing a little test plan, and checking every rule. Here’s the bank account’s, with the real results. The normal case: a deposit and a withdrawal leave 70 euros, after two transactions. Withdrawing too much is refused, and the balance is unchanged. A negative deposit is refused. The balance is still 70 afterwards: failed actions changed nothing. And setting the balance directly doesn’t even build. I tried it, and got error CS0272, which you’ll see again in the common mistakes. Every rule tested, every result real. Notice that we tested the failures, not just the success. That’s where most bugs hide.

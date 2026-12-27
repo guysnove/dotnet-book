@@ -17,13 +17,13 @@ Now, lifetimes. When you register a service, you choose how often the container 
 
 {{code 21/ArchLab/Services/Lifetimes.cs 3-18}}
 
-`ArchLab` has three tiny classes, on lines 5 to 7. Each one gets a random id, the first eight characters of a `NewGuid`, a globally unique identifier, when it’s created. So if two ids match, it’s the same object. If they differ, the container made a new one. And lines 10 to 19: a reporter class that asks for all three in its constructor, and remembers their ids. This lets one request receive each service twice: once directly, and once through the reporter.
+`ArchLab` has three tiny classes, on lines 5 to 7. Each one gets a random id, the first eight characters of a GUID, a globally unique identifier, when it’s created. So if two ids match, it’s the same object. If they differ, the container made a new one. And lines 10 to 19: a reporter class that asks for all three in its constructor, and remembers their ids. This lets one request receive each service twice: once directly, and once through the reporter.
 
 ### Registered with three lifetimes
 
 {{code 21/ArchLab/Program.cs 6-10}}
 
-Line 7: add transient. Line 8: add scoped. Line 9: add singleton. The reporter on line 10 is transient. And the endpoint, `/lifetimes`, asks for all four as parameters, and prints both sets of ids side by side.
+Line 7: `AddTransient`. Line 8: `AddScoped`. Line 9: `AddSingleton`. The reporter on line 10 is transient. And the endpoint, `/lifetimes`, asks for all four as parameters, and prints both sets of ids side by side.
 
 ### GET /lifetimes, twice
 
@@ -50,7 +50,7 @@ Here are two real requests. In the first, look at each row. Transient: two diffe
 | Scoped | anything about the current request or visitor; database connections | the current visitor; EF Core’s DbContext (Chapter 23) |
 | Transient | small, cheap, stateless helpers | a formatter, a calculator |
 
-So how do you choose? Here’s a simple guide. Singleton: for things that are shared by everyone, and safe to use from many requests at the same time. TaskFlow’s in-memory repository must be a singleton, or each request would get its own empty list. That’s also why it has a lock: many requests can use it at once. Scoped: for anything about the current request, or the current visitor. And for database connections: in Chapter 23 Entity Framework Core’s database context will be scoped, one per request. Transient: for small helpers that keep no data between calls.
+So how do you choose? Here’s a simple guide. Singleton: for things that are shared by everyone, and safe to use from many requests at the same time. TaskFlow’s in-memory repository must be a singleton, or each request would get its own empty list. That’s also why it has a lock: many requests can use it at once. Scoped: for anything about the current request, or the current visitor. And for database connections: in Chapter 23, Entity Framework Core’s database context will be scoped, one per request. Transient: for small helpers that keep no data between calls.
 
 If you’re unsure, and the class keeps no data at all, transient is safe. And if it’s about one visitor, never choose singleton. The case study will show you what happens if you do.
 
@@ -58,7 +58,7 @@ If you’re unsure, and the class keeps no data at all, transient is safe. And i
 
 {{code 21/MoreLab/LabTypes.cs 13-26}}
 
-Lifetimes also decide when an object is cleaned up. Some objects hold resources that must be released: a database connection, an open file. In C#, such classes implement `IDisposable`, with a Dispose method. `MoreLab`’s order session is scoped, and logs a message when it’s created, on line 22, and when it’s disposed, on line 25.
+Lifetimes also decide when an object is cleaned up. Some objects hold resources that must be released: a database connection, an open file. In C#, such classes implement `IDisposable`, with a `Dispose` method. `MoreLab`’s `OrderSession` is scoped, and logs a message when it’s created, on line 22, and when it’s disposed, on line 25.
 
 ### Created for the request, disposed after the response
 
@@ -76,13 +76,13 @@ info: MoreLab.OrderSession[0]
       Session ada50a25 disposed
 ```
 
-Here’s one request. The endpoint was chosen. The session was created, the first time something in this request asked for it: here, a small middleware that runs only for `/order`, which you’ll meet in a moment. The endpoint then used the very same session. The response was sent. And then, after everything else, the session was disposed. You never called Dispose yourself. The container created the scoped object, so the container disposed of it, at the end of the request. This is why, in Chapter 23, the database context will be registered as scoped: each request gets a connection, and gives it back automatically when the request ends. A second request got a different session, with its own id.
+Here’s one request. The endpoint was chosen. The session was created, the first time something in this request asked for it: here, a small middleware that runs only for `/order`, which you’ll meet in a moment. The endpoint then used the very same session. The response was sent. And then, after everything else, the session was disposed. You never called `Dispose` yourself. The container created the scoped object, so the container disposed of it, at the end of the request. This is why, in Chapter 23, the database context will be registered as scoped: each request gets a connection, and gives it back automatically when the request ends. A second request got a different session, with its own id.
 
 ### A middleware class that needs a scoped service
 
 {{code 21/MoreLab/SessionMiddleware.cs 1-14}}
 
-Remember: a middleware class is created once, for the whole app. So how can it use a scoped service, like the order session, which must be new for each request? Here’s the right way. The constructor, on line 7, only takes next. The scoped service is an extra parameter of `InvokeAsync`, on line 9. ASP.NET Core fills `InvokeAsync`’s parameters from the current request’s services, every time it’s called. Line 11 puts the session’s id in a response header, so we can check it.
+Remember: a middleware class is created once, for the whole app. So how can it use a scoped service, like the `OrderSession`, which must be new for each request? Here’s the right way. The constructor, on line 7, only takes `next`. The scoped service is an extra parameter of `InvokeAsync`, on line 9. ASP.NET Core fills `InvokeAsync`’s parameters from the current request’s services, every time it’s called. Line 11 puts the session’s id in a response header, so we can check it.
 
 ### The middleware and the endpoint got the same session
 
@@ -93,13 +93,13 @@ X-Order-Session: ada50a25
 Your order session: ada50a25
 ```
 
-And the proof. The header, X `OrderSession`, set by the middleware, and the body, written by the endpoint, show the same id. Scoped means one per request, shared by everything in that request: middleware, endpoint, and any service they use. By the way, this middleware only runs for `/order`, because of `app.UseWhen`, in `Program.cs`. Use when adds middleware to a branch for some requests only, and unlike map, the request then rejoins the main pipeline afterwards. That’s why the endpoint still ran.
+And the proof. The header, `X-Order-Session`, set by the middleware, and the body, written by the endpoint, show the same id. Scoped means one per request, shared by everything in that request: middleware, endpoint, and any service they use. By the way, this middleware only runs for `/order`, because of `app.UseWhen`, in `Program.cs`. `UseWhen` adds middleware to a branch for some requests only, and unlike `Map`, the request then rejoins the main pipeline afterwards. That’s why the endpoint still ran.
 
 ### The wrong way: a scoped service in the constructor
 
 {{code 21/MoreLab/SessionMiddleware.cs 16-31}}
 
-And here’s the wrong way. Same idea, but the order session is a constructor parameter, line 22, stored in a field on line 25. If that worked, the one middleware object would keep the first session for ever: a captive dependency, again.
+And here’s the wrong way. Same idea, but the `OrderSession` is a constructor parameter, line 22, stored in a field on line 25. If that worked, the one middleware object would keep the first session for ever: a captive dependency, again.
 
 ### Caught at startup
 
@@ -115,14 +115,14 @@ Unhandled exception. System.InvalidOperationException: Cannot resolve scoped ser
   'MoreLab.OrderSession' from root provider.
 ```
 
-With the wrong version switched on, the app didn’t start. And notice the first line’s level: crit, critical, the most urgent level, which you saw in the table but hadn’t met for real yet. Application startup exception: cannot resolve scoped service, `OrderSession`, from root provider. Root provider means the container for the whole app, outside any request. There’s no request, so there’s no scope, so there can’t be a scoped service. The fix is the one you just saw: move it to `InvokeAsync`. And the same rule explains the case study’s middleware, which used `context.RequestServices`: that’s the current request’s container.
+With the wrong version switched on, the app didn’t start. And notice the first line’s level: `crit`, short for critical, the most urgent level. The message says that it can’t resolve the scoped service `OrderSession` from the root provider. Root provider means the container for the whole app, outside any request. There’s no request, so there’s no scope, so there can’t be a scoped service. The fix is the one you just saw: move it to `InvokeAsync`. And the same rule explains the case study’s middleware, which used `context.RequestServices`: that’s the current request’s container.
 
 ### Background services and scoped services
 
 - **The problem:** a BackgroundService is a singleton, and runs outside any request: there’s no scope for scoped services.
 - **The solution:** ask for `IServiceScopeFactory`, and create a scope for each piece of work, with `using`. Dispose it when the work is done.
 
-The same root-provider rule applies to background services, which you’ll meet later in this chapter. A background service is created once, like a singleton, and its work happens outside any request. So it can’t ask for a scoped service in its constructor either: you’d get this same message. When a background job needs a scoped service, for example a database context, it asks for something called `IServiceScopeFactory`, and creates its own small scope for each piece of work, inside a using block, so everything is disposed when that work is done. It’s the background equivalent of a request. I mention it so you’ll recognise the pattern; we won’t need it in TaskFlow yet.
+The same root-provider rule applies to background services, which you’ll meet later in this chapter. A background service is created once, like a singleton, and its work happens outside any request. So it can’t ask for a scoped service in its constructor either: you’d get this same message. When a background job needs a scoped service, for example a database context, it asks for something called `IServiceScopeFactory`, and creates its own small scope for each piece of work, inside a `using` block, so everything is disposed when that work is done. It’s the background equivalent of a request. I mention it so you’ll recognise the pattern; we won’t need it in TaskFlow yet.
 
 ### Why TaskFlow’s singleton repository has a lock
 
@@ -132,7 +132,7 @@ Now look again at TaskFlow’s repository, which is a singleton. One list of tas
 
 {{code 21/TaskFlow/Services/InMemoryTaskRepository.cs 10-31}}
 
-Without protection, both could read the list while it’s half changed, or get the same new id. That’s why line 10 has a lock object, and every method wraps its work in lock, opening bracket, `_lock`. Only one request at a time may be inside. The others wait their turn, for a tiny fraction of a second. So a singleton that holds changing data must be thread-safe. That’s the honest price of sharing. The database, in Chapter 23, handles this for you, which is one reason real apps keep data in a database rather than in a list.
+Without protection, both could read the list while it’s half changed, or get the same new id. That’s why line 10 has a lock object, and every method wraps its work in `lock (_lock)`. Only one request at a time may be inside. The others wait their turn, for a tiny fraction of a second. So a singleton that holds changing data must be thread-safe. That’s the honest price of sharing. The database, in Chapter 23, handles this for you, which is one reason real apps keep data in a database rather than in a list.
 
 ### A mistake: the captive dependency
 
@@ -140,7 +140,7 @@ Without protection, both could read the list while it’s half changed, or get t
 >
 > ArchLab: MenuCache (singleton) asks for Basket (scoped). Switched on with `Demo:Captive=true`.
 
-There’s one combination you must never use, and it has a memorable name: the captive dependency. A singleton is created once. If its constructor asks for a scoped service, that scoped object is created once too, and then kept, captive, inside the singleton, for ever. Every request after that sees the same old object, which was supposed to belong to just one request. `ArchLab` can switch this mistake on, with a setting called `Demo:Captive`. A menu cache, registered as a singleton, asks for a basket, registered as scoped. Let’s see what ASP.NET Core does about it.
+There’s one combination you must never use, and it has a memorable name: the captive dependency. A singleton is created once. If its constructor asks for a scoped service, that scoped object is created once too, and then kept, captive, inside the singleton, for ever. Every request after that sees the same old object, which was supposed to belong to just one request. `ArchLab` can switch this mistake on, with a setting called `Demo:Captive`. A `MenuCache`, registered as a singleton, asks for a `Basket`, registered as scoped. Let’s see what ASP.NET Core does about it.
 
 ### The mistake in code
 
@@ -156,7 +156,7 @@ $ dotnet run
   'ArchLab.Services.MenuCache'.
 ```
 
-In Development, the app didn’t start at all. `builder.Build` threw an exception, and here’s its key line: cannot consume scoped service, Basket, from singleton, `MenuCache`. That’s ASP.NET Core protecting you. In Development, it checks every registration when the app is built, a feature called service validation. It’s one more reason to develop in the Development environment: mistakes like this are caught at startup, before any visitor arrives.
+In Development, the app didn’t start at all. `builder.Build` threw an exception, and its key line says that the singleton `MenuCache` can’t consume the scoped service `Basket`. That’s ASP.NET Core protecting you. In Development, it checks every registration when the app is built, a feature called service validation. It’s one more reason to develop in the Development environment: mistakes like this are caught at startup, before any visitor arrives.
 
 ### In Production: it starts, and the bug is real
 
@@ -188,7 +188,7 @@ A singleton may use other singletons. A scoped service may use scoped or singlet
 >
 > Then check: no `DateTime.Today` left anywhere in TaskFlow (Ctrl+Shift+F), and every page still works.
 
-Guided exercise two, in TaskFlow. Create the `ITaskRepository` interface, rename the repository class to in memory task repository, make it implement the interface, and register it with both types. Change every constructor that asked for the old class to ask for the interface. Then register `TimeProvider.System`, add the today extension method, and replace every `DateTime.Today`: in the controller and the repository through constructors, and in the views with `@inject`. Use Find in Files, control shift F, to check that none are left.
+Guided exercise two, in TaskFlow. Create the `ITaskRepository` interface, rename the repository class to `InMemoryTaskRepository`, make it implement the interface, and register it with both types. Change every constructor that asked for the old class to ask for the interface. Then register `TimeProvider.System`, add the `Today` extension method, and replace every `DateTime.Today`: in the controller and the repository through constructors, and in the views with `@inject`. Use Find in Files, with Control, Shift, and F, to check that none are left.
 
 Then run the app, and test the list, a details page, adding a task with a past date, and the overdue badge.
 

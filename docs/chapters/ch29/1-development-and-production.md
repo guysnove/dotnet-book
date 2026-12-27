@@ -13,9 +13,9 @@ lesson: 1
 >
 > Even /health. And the first real user found four sample tasks in their account.
 
-Every developer has said it: it works on my machine. Here’s what happened when I took TaskFlow, exactly as it was at the end of the last chapter, all 30 tests passing, and deployed it the way a real server would run it. Behind a proxy, every single page answered 307, a redirect, including the health check, so a hosting platform would think the app was broken. With that fixed, one user’s failed sign-ins blocked everyone else’s.
+Every developer has said it: “It works on my machine.” Here’s what happened when I took TaskFlow, exactly as it was at the end of the last chapter, all 30 tests passing, and deployed it the way a real server would run it. Behind a proxy, every single page answered 307, a redirect, including the health check, so a hosting platform would think the app was broken. With that fixed, one user’s failed sign-ins blocked everyone else’s.
 
-And the first real user found four sample tasks in their account: write report, call supplier, and so on. None of this happens in Development. All of it is fixable in a few lines, once you understand why.
+And the first real user found four sample tasks in their account: “Write report”, “Call supplier”, and so on. None of this happens in Development. All of it is fixable in a few lines, once you understand why.
 
 ### The plan for this chapter
 
@@ -41,7 +41,7 @@ Here’s the plan. What changes between Development and Production. Publishing: 
 
 ASP.NET Core reads `ASPNETCORE_ENVIRONMENT`. Code like `app.Environment.IsDevelopment()` decides the differences.
 
-You’ve seen the word Production many times. Let’s be precise about what changes. Development, on your computer: detailed error pages, sample data, the OpenAPI document and the routes list, started with dotnet run, and one user: you. Production, on a server: friendly error pages, with details only in the logs. Real data, so backups matter. A published app, kept running by the server. And HTTPS from a real certificate, often handled by a proxy in front of the app. ASP.NET Core learns which environment it’s in from a variable, `ASPNETCORE_ENVIRONMENT`. And code that checks `app.Environment.IsDevelopment` decides the differences. You’ll find one difference that was missing from TaskFlow.
+You’ve seen the word Production many times. Let’s be precise about what changes. Development, on your computer: detailed error pages, sample data, the OpenAPI document and the routes list, started with `dotnet run`, and one user: you. Production, on a server: friendly error pages, with details only in the logs. Real data, so backups matter. A published app, kept running by the server. And HTTPS from a real certificate, often handled by a proxy in front of the app. ASP.NET Core learns which environment it’s in from a variable, `ASPNETCORE_ENVIRONMENT`. And code that checks `app.Environment.IsDevelopment` decides the differences. You’ll find one difference that was missing from TaskFlow.
 
 ### Everything TaskFlow does differently in Production
 
@@ -77,7 +77,7 @@ Whatever the platform, deploying involves the same six steps. Publish: build the
 >
 > It’s fast, and secure enough to face the internet. But a reverse proxy usually stands in front of it anyway.
 
-A word about the server itself. Every ASP.NET Core app contains a web server, called Kestrel. When the log says now listening on, that’s Kestrel. When you ran dotnet run in every chapter, Kestrel answered the browser directly. Kestrel is fast, and can face the internet directly. Many deployments still put a reverse proxy in front of it, for HTTPS certificates, for running several apps on one address, or simply because the hosting platform provides one. That proxy is where this chapter’s surprises come from.
+A word about the server itself. Every ASP.NET Core app contains a web server, called Kestrel. When the log says “Now listening on”, that’s Kestrel. When you ran `dotnet run` in every chapter, Kestrel answered the browser directly. Kestrel is fast, and can face the internet directly. Many deployments still put a reverse proxy in front of it, for HTTPS certificates, for running several apps on one address, or simply because the hosting platform provides one. That proxy is where this chapter’s surprises come from.
 
 ### Where can an ASP.NET Core app run?
 
@@ -106,7 +106,7 @@ The most control, and the most work. And Windows with IIS, common in companies t
 | Storage | put the SQLite file and keys in the persistent storage path |
 | HTTPS, proxy, health | provided; set the health check path to /health |
 
-To make this concrete, here’s what deploying TaskFlow to a platform as a service involves. I haven’t done this in the lesson, since it needs a paid cloud account; your platform’s documentation will have the exact screens. Create the app, choosing .NET 10 on Linux. The platform installs the runtime, so framework-dependent publishing is right. Add the settings, which the platform turns into environment variables: exactly the ones from this chapter. Upload the published folder, or let a GitHub Actions workflow do it on every push. Put the SQLite file and the keys on the platform’s persistent storage, not in the app’s folder.
+To make this concrete, here’s what deploying TaskFlow to a platform as a service involves. I haven’t done this for the book, since it needs a paid cloud account; your platform’s documentation will have the exact screens. Create the app, choosing .NET 10 on Linux. The platform installs the runtime, so framework-dependent publishing is right. Add the settings, which the platform turns into environment variables: exactly the ones from this chapter. Upload the published folder, or let a GitHub Actions workflow do it on every push. Put the SQLite file and the keys on the platform’s persistent storage, not in the app’s folder.
 
 And the platform provides HTTPS and the proxy. It sends forwarded headers, so this chapter’s fix matters there too, and it can check `/health`.
 
@@ -136,7 +136,7 @@ TaskFlow -> TaskFlow/bin/Release/net10.0/TaskFlow.dll
 TaskFlow -> pub/after/
 ```
 
-Step one: publishing. `dotnet publish` builds the app in Release configuration, optimised and without debugging helpers, and copies everything a server needs into one folder. `-c Release` chooses the configuration, and `-o` the output folder. Two lines of interest: TaskFlow arrow, the dll in the usual bin folder, and then TaskFlow arrow the output folder. That folder is the deployable app. Nothing else from your project is needed on the server: no source code, no project file.
+Step one: publishing. `dotnet publish` builds the app in Release configuration, optimised and without debugging helpers, and copies everything a server needs into one folder. `-c Release` chooses the configuration, and `-o` the output folder. Two lines of interest: the first shows the `.dll` in the usual `bin` folder, and the second shows the output folder. That folder is the deployable app. Nothing else from your project is needed on the server: no source code, no project file.
 
 ### Debug and Release
 
@@ -149,7 +149,7 @@ Step one: publishing. `dotnet publish` builds the app in Release configuration, 
 
 `dotnet publish` uses Release by default since .NET 8; `-c Release` makes it explicit.
 
-`dotnet run` builds in Debug. Publish builds in Release. What’s the difference? Debug is for developing: no optimisations, so the debugger can follow every line exactly as you wrote it. Release is for running: the compiler optimises the code, so it’s smaller and faster. That’s what users should get. `dotnet publish` has used Release by default since .NET 8. Writing `-c` Release anyway makes the command clear to anyone reading it.
+`dotnet run` builds in Debug. `dotnet publish` builds in Release. What’s the difference? Debug is for developing: no optimisations, so the debugger can follow every line exactly as you wrote it. Release is for running: the compiler optimises the code, so it’s smaller and faster. That’s what users should get. `dotnet publish` has used Release by default since .NET 8. Writing `-c Release` anyway makes the command clear to anyone reading it.
 
 ### What’s in the published folder
 
@@ -184,7 +184,7 @@ wwwroot
 13M  after/wwwroot
 ```
 
-Here’s what’s inside. `TaskFlow.dll`: your compiled code. The other dlls: the packages TaskFlow uses, EF Core, SQLite, OpenAPI. TaskFlow, without an extension: a small launcher for Linux. The appsettings files, all three, including Development’s, which is harmless, because it’s only read in Development. `runtimeconfig.json` and `deps.json`, which tell .NET what the app needs. `web.config`, used only by IIS on Windows. And two folders: runtimes, , the native SQLite engine for many operating systems, and wwwroot, , the static files.
+Here’s what’s inside. `TaskFlow.dll`: your compiled code. The other `.dll` files: the packages TaskFlow uses, EF Core, SQLite, OpenAPI. TaskFlow, without an extension: a small launcher for Linux. The appsettings files, all three, including Development’s, which is harmless, because it’s only read in Development. `runtimeconfig.json` and `deps.json`, which tell .NET what the app needs. `web.config`, used only by IIS on Windows. And two folders: `runtimes`, with the native SQLite engine for many operating systems, and `wwwroot`, with the static files.
 
 ### Quick check
 
@@ -225,7 +225,7 @@ $ cat after/TaskFlow.runtimeconfig.json
 }
 ```
 
-`runtimeconfig.json` says which shared frameworks the app needs: `Microsoft.NETCore.App`, and `Microsoft.ASP`.`NETCore` dot App, version 10. This is a framework-dependent app: the server must have the ASP.`NETCore` runtime installed. It also switches on server garbage collection, a memory manager tuned for servers.
+`runtimeconfig.json` says which shared frameworks the app needs: `Microsoft.NETCore.App`, and `Microsoft.AspNetCore.App`, version 10. This is a framework-dependent app: the server must have the ASP.NET Core runtime installed. It also switches on server garbage collection, a memory manager tuned for servers.
 
 ```text
 $ ls after/wwwroot/css
@@ -234,7 +234,7 @@ site.css.br
 site.css.gz
 ```
 
-And `wwwroot/css`: `site.css`, plus `site.css.br` and `.gz`, compressed copies made during publishing, with Brotli and gzip. Map Static Assets, in `Program.cs`, sends the compressed version to browsers that accept it. Faster pages, for free.
+And `wwwroot/css`: `site.css`, plus `site.css.br` and `.gz`, compressed copies made during publishing, with Brotli and gzip. `MapStaticAssets`, in `Program.cs`, sends the compressed version to browsers that accept it. Faster pages, for free.
 
 ### Quick check
 
@@ -255,7 +255,7 @@ selfcontained: 543 files
 singlefile: 200 files
 ```
 
-There are three common ways to publish. Framework-dependent, the default: 53M, 237 files. Small, but the server needs the .NET runtime installed. Self-contained, with `-r` `Linux-x64`, the target system, and `--self` contained: 127M, 543 files. It includes the whole .NET runtime, so the server needs nothing installed. But it only runs on the system you chose: Linux on x64 processors here. And single file: also self-contained, but the code is packed into one executable. 118M, 200 files: the remaining files are the settings, the static files in wwwroot, and the native SQLite library, which can’t be packed inside.
+There are three common ways to publish. Framework-dependent, the default: 53 MB, 237 files. Small, but the server needs the .NET runtime installed. Self-contained, with `-r linux-x64`, the target system, and `--self-contained`: 127 MB, 543 files. It includes the whole .NET runtime, so the server needs nothing installed. But it only runs on the system you chose: Linux on x64 processors here. And single file: also self-contained, but the code is packed into one executable. 118 MB, 200 files: the remaining files are the settings, the static files in wwwroot, and the native SQLite library, which can’t be packed inside.
 
 ### Quick check
 
@@ -311,7 +311,7 @@ You may read about making self-contained apps much smaller. Trimming removes cod
 >
 > Framework-dependent: update the runtime on the server or base image. Self-contained: publish again.
 
-One more consideration when choosing how to publish: security updates. Microsoft releases small servicing updates for .NET regularly, often with security fixes. With a framework-dependent app, you update the runtime on the server, or rebuild your container on the newest base image, and every app benefits. With a self-contained app, the runtime is inside your files, so you must publish again with the new SDK. Either way: put it on a schedule, and use dotnet list package `--vulnerable`, from Chapter 27, for your packages too.
+One more consideration when choosing how to publish: security updates. Microsoft releases small servicing updates for .NET regularly, often with security fixes. With a framework-dependent app, you update the runtime on the server, or rebuild your container on the newest base image, and every app benefits. With a self-contained app, the runtime is inside your files, so you must publish again with the new SDK. Either way: put it on a schedule, and use `dotnet list package --vulnerable`, from Chapter 27, for your packages too.
 
 ### Runtime identifiers you’ll see
 
@@ -323,4 +323,4 @@ One more consideration when choosing how to publish: security updates. Microsoft
 | `osx-arm64` | macOS on Apple silicon |
 | `linux-musl-x64` | Alpine Linux (small container images) |
 
-Self-contained publishing needs a runtime identifier, the `-r` value. These are the ones you’ll meet most. Linux x64: most servers. Linux arm64: ARM processors, used by some cloud servers because they’re cheaper, and by the Raspberry Pi. Windows x64. macOS on Apple silicon. And linux musl x64 for Alpine Linux, a very small distribution popular for container images. Publish once per target you need.
+Self-contained publishing needs a runtime identifier, the `-r` value. These are the ones you’ll meet most. `linux-x64`: most servers. `linux-arm64`: ARM processors, used by some cloud servers because they’re cheaper, and by the Raspberry Pi. `win-x64`: Windows. `osx-arm64`: macOS on Apple silicon. And `linux-musl-x64`, for Alpine Linux, a very small distribution popular for container images. Publish once per target you need.

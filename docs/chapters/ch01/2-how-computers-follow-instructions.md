@@ -38,7 +38,7 @@ A gigabyte is about a billion bytes. An hour of high quality video might be arou
 
 Everyone agrees on the same list of codes, so a letter typed on one computer shows correctly on another.
 
-But wait. If a computer can only store ones and zeros, how does it store a letter? The answer is that every letter is given a number, and the number is stored in binary. A capital A is number 65 which in bits is 01000001. A capital H is 72. And a lower case i is 105. So the word Hi is really just the numbers 72 and 105 stored as bits. The whole world agrees on the same list of codes. That is why a message typed on a phone in one country appears correctly on a laptop in another.
+But wait. If a computer can only store ones and zeros, how does it store a letter? The answer is that every letter is given a number, and the number is stored in binary. A capital A is number 65, which in bits is 01000001. A capital H is 72. And a lower case i is 105. So the word Hi is really just the numbers 72 and 105 stored as bits. The whole world agrees on the same list of codes. That is why a message typed on a phone in one country appears correctly on a laptop in another.
 
 ### Let’s ask a computer to prove it
 
@@ -48,7 +48,7 @@ But wait. If a computer can only store ones and zeros, how does it store a lette
 
 You don’t have to take my word for it. Here is a small program, written in C#, that asks the computer to reveal the number behind each letter of the word Hi. You are not expected to understand the code yet. We will learn every piece of it in Part Two of the book. For now, just follow the idea. Line 1 starts with two slashes. That is a comment, a note for humans that the computer ignores.
 
-Line 2 stores the word Hi. Line 3 says: for each letter in that word, do the steps inside the curly brackets. Inside, the program gets the letter’s number, turns that number into eight bits, and prints all three on the screen. And here is what happened when I ran this program with .NET 10. 72 and 105 exactly the numbers in our table. The computer really does store letters as numbers.
+Line 2 stores the word Hi. Line 3 says: for each letter in that word, do the steps inside the curly brackets. Inside, the program gets the letter’s number, turns that number into eight bits, and prints all three on the screen. And here is what happened when I ran this program with .NET 10. 72 and 105: exactly the numbers in our table. The computer really does store letters as numbers.
 
 ### The fetch-decode-execute cycle
 
@@ -115,7 +115,7 @@ Good news: .NET, the platform we’ll use, runs on Windows, macOS and Linux.
 
 You have almost certainly used at least one of these operating systems. Windows, made by Microsoft, runs on most desktop and laptop PCs. macOS, made by Apple, runs on Mac computers. Linux is free and open source, built by a worldwide community. You might not have seen it on a laptop, but it runs most of the web servers on the internet. So when you visit a website, there’s a good chance a Linux computer is answering you.
 
-Android, from Google, runs on most of the world’s smartphones. Fun fact: it is built on top of Linux. And iOS, from Apple, runs on iPhones. Here’s the good news for you. `.NET`, the platform we will use to build our applications, works on Windows, macOS, and Linux. So whatever computer you have, you can follow this book.
+Android, from Google, runs on most of the world’s smartphones. Fun fact: it is built on top of Linux. And iOS, from Apple, runs on iPhones. Here’s the good news for you. .NET, the platform we will use to build our applications, works on Windows, macOS, and Linux. So whatever computer you have, you can follow this book.
 
 ## Software meets hardware {: data-t="1586" }
 
@@ -145,6 +145,6 @@ Then the screen is updated to show the letter. All of this happens in a tiny fra
 
 A running program is called a process. Open a few apps and watch memory use go up.
 
-You can see all of this happening on your own computer. Every operating system has a tool that shows the programs currently running, and how much processor time and memory each one is using. On Windows, press Control, Shift, and Escape together to open Task Manager. On a Mac, press Command and Space to open Spotlight, type Activity Monitor, and press return. On Linux, open the System Monitor app, or type the command top in the terminal.
+You can see all of this happening on your own computer. Every operating system has a tool that shows the programs currently running, and how much processor time and memory each one is using. On Windows, press Control, Shift, and Escape together to open Task Manager. On a Mac, press Command and Space to open Spotlight, type Activity Monitor, and press return. On Linux, open the System Monitor app, or type the command `top` in the terminal.
 
 A running program is called a process. Try opening a few apps, a browser with several tabs perhaps, and watch the memory use go up. Then close them, and watch it go down. You’re watching the operating system hand out the desk space we talked about.

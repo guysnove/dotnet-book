@@ -25,7 +25,7 @@ So Hello in single quotes is an error. Four. Pairs must match. Every opening bra
 
 {{picture 05-026-0 | Anatomy of an error message. A real error, from dotnet build (path shortened); Program.cs(1,27): error CS1002:; expected [Mistakes.csproj]; Program.cs the file with the problem; Line 1, column 27; error it's an error (the build fails), not a warning; CS1002 the error's code: search it to Learn more}}
 
-Let’s learn to read an error message. This is a real one. I wrote `Console.WriteLine`, Hello, and left off the semicolon. Then I ran dotnet build. The first line is exactly what the compiler printed, except that I’ve shortened the folder path at the end. Error messages always have the same shape, so once you can read one, you can read them all. Let’s go through it. First, the file: `Program.cs`. In bigger projects with many files, this tells you where to look.
+Let’s learn to read an error message. This is a real one. I wrote `Console.WriteLine("Hello")`, and left off the semicolon. Then I ran `dotnet build`. The first line is exactly what the compiler printed, except that I’ve shortened the folder path at the end. Error messages always have the same shape, so once you can read one, you can read them all. Let’s go through it. First, the file: `Program.cs`. In bigger projects with many files, this tells you where to look.
 
 Then, in brackets, two numbers. The line, and the column. Line 1, column 27. The column is the position along the line, counting characters from the left. Column 27 is just after the closing bracket, exactly where the semicolon should be. VS Code shows line and column numbers at the bottom right of the window, so you can jump straight there. Then, the word error. An error means the build failed, and your program won’t run until you fix it.
 
@@ -35,7 +35,7 @@ Sometimes you’ll see warning instead, which we’ll come to shortly. Then a co
 
 {{picture 05-027-0 | What dotnet run does when there’s an error. Terminal real output (path shortened); $ dotnet run; Program.cs(1,27): error CS1002:; expected [Mistakes.csproj]; The build failed. Fix the build errors and run again.}}
 
-And here’s what dotnet run does with the same mistake. Remember, dotnet run builds first, and then runs. Here, the build fails, so it prints the error, and then a helpful sentence: the build failed, fix the build errors and run again. The important thing is what didn’t happen. Nothing was printed by the program. Hello wasn’t printed. When there’s an error, the program doesn’t run at all, not even the lines that were correct.
+And here’s what `dotnet run` does with the same mistake. Remember, `dotnet run` builds first, and then runs. Here, the build fails, so it prints the error, and then a helpful sentence: the build failed, fix the build errors and run again. The important thing is what didn’t happen. Nothing was printed by the program. Hello wasn’t printed. When there’s an error, the program doesn’t run at all, not even the lines that were correct.
 
 The compiler insists that the whole file is correct first. This is very different from some other languages, where a program runs until it reaches the broken line. In C#, you find out before anything runs.
 
@@ -54,7 +54,7 @@ The compiler insists that the whole file is correct first. This is very differen
 
 Each row was really built with .NET 10. File names and project paths are left out.
 
-Here are six of the most common mistakes, and the real error that the compiler gave for each one. I built each mistake separately, with .NET 10. No semicolon. Error CS1002, semicolon expected. You’ve seen this one. Console with a small c. Error CS 103: the name console does not exist in the current context. In other words: I don’t know anything called console. This message, the name does not exist, almost always means a spelling or capital letter mistake. WriteLine with a small l. Error CS 117: Console does not contain a definition for Writeline.
+Here are six of the most common mistakes, and the real error that the compiler gave for each one. I built each mistake separately, with .NET 10. No semicolon. Error CS1002, semicolon expected. You’ve seen this one. Console with a small c. Error CS0103: the name `console` does not exist in the current context. In other words: I don’t know anything called console. This message, the name does not exist, almost always means a spelling or capital letter mistake. WriteLine with a small l. Error CS0117: Console does not contain a definition for Writeline.
 
 The compiler found Console, but Console has no method with that exact spelling. Single quotes. Error CS1012: too many characters in character literal. That message is confusing until you know that single quotes are for one single character. Hello is five characters, so the compiler complains. A missing closing bracket. Error CS1026: closing bracket expected. And a missing closing quote. Error CS1010: newline in constant. This means the string reached the end of the line without being closed.
 
@@ -79,7 +79,7 @@ Sometimes new errors appear after a fix. That isn’t failure. It’s progress, 
 3. **Ask well:** say what you expected, what happened, the exact error, and the code.
 4. **AI assistants:** useful for explaining errors. Always check, and make sure you understand the fix.
 
-Sooner or later, you’ll meet an error you can’t fix alone. Every developer does. Here’s where to get help. Microsoft Learn, at `learn.microsoft.com`, has the official C# guide, and it has a page explaining every compiler error code. It’s free, and it’s always up to date for the current version of .NET. When you search the web, include the error code, and the key words of the message. CS0117 does not contain a definition, will find much better results than, my code doesn’t work.
+Sooner or later, you’ll meet an error you can’t fix alone. Every developer does. Here’s where to get help. Microsoft Learn, at `learn.microsoft.com`, has the official C# guide, and it has a page explaining every compiler error code. It’s free, and it’s always up to date for the current version of .NET. When you search the web, include the error code, and the key words of the message. “CS0117 does not contain a definition” will find much better results than “my code doesn’t work”.
 
 When you ask a person for help, on a forum, or a colleague, give them four things: what you expected to happen, what actually happened, the exact error message, copied, not retyped, and the code that caused it. A well-asked question usually gets a fast answer. Often, you’ll even solve it yourself while writing the question down. And AI assistants can be very good at explaining an error in plain words. But treat their answers like advice from a helpful stranger. Check them, run the code, and make sure you understand why the fix works.
 
@@ -91,7 +91,7 @@ If you paste in a fix you don’t understand, you haven’t really learned anyth
 
 {{code 05/Mistakes/Program.cs 1-4}}
 
-Guided exercise two. This program has four lines, and every line has a mistake. Your job is to find and fix all of them, using the error messages. Create a new console app, paste in these four lines exactly as they are, and run dotnet build. Here’s a hint. There are five mistakes in total, not four, because the first line has two problems.
+Guided exercise two. This program has four lines, and every line has a mistake. Your job is to find and fix all of them, using the error messages. Create a new console app, paste in these four lines exactly as they are, and run `dotnet build`. Here’s a hint. There are five mistakes in total, not four, because the first line has two problems.
 
 [Repair it here and check it](practice.md#fix-program){ .btn }
 
@@ -105,7 +105,7 @@ Something surprising happens along the way.
 
 Here’s what really happened when I did this exercise. This surprises almost every beginner. The first build reported five errors. A missing semicolon on line 1. The single quotes on line 3. And three errors on line 4, all caused by the missing closing quote. But look closely. Nothing about the small c in console, on line 1, or the small l in Writeline, on line 2. Why not? Because the compiler works in stages.
 
-First, it checks the grammar: semicolons, quotes, and brackets. Only when the grammar is correct does it check the meaning: does a thing called console exist? So after I fixed the punctuation, I built again, and two new errors appeared. Console doesn’t exist, and Writeline isn’t defined. I fixed those two: a capital C, and a capital L. And this time, dotnet run printed all four lines. Welcome to my program. Today we learn C#. Have fun. Goodbye.
+First, it checks the grammar: semicolons, quotes, and brackets. Only when the grammar is correct does it check the meaning: does a thing called console exist? So after I fixed the punctuation, I built again, and two new errors appeared. Console doesn’t exist, and Writeline isn’t defined. I fixed those two: a capital C, and a capital L. And this time, `dotnet run` printed all four lines. Welcome to my program. Today we learn C#. Have fun. Goodbye.
 
 So the lesson is this. When you fix errors and new ones appear, don’t despair. The compiler is getting further through your code. Errors come in waves, and each wave is smaller than the last.
 
@@ -131,7 +131,7 @@ You’ll meet your first real warning in a few minutes, called CS8600. Many begi
 
 {{picture 05-034-0 | A different kind of problem: a runtime error. Terminal real output (paths shortened); $ cat Program.cs; Console.WriteLine("B"); Console.WriteLine(args[0]); Console.WriteLine( "One" ); $ dotnet run; Start; Unhandled exception. Index was outside the bounds of the array. at Program.<Main>$(String[] args) in ../Mistakes/Program.cs:line 2}}
 
-There’s one more kind of problem. Some mistakes can’t be caught by the compiler, because they only happen while the program is running. These are called runtime errors, or exceptions. Here’s a tiny program. Line 2 prints something called args, square bracket, zero. You’ll learn what that means later in this chapter. For now, just know that it asks for the first word typed after the command, and I didn’t type any. Look at what happened.
+There’s one more kind of problem. Some mistakes can’t be caught by the compiler, because they only happen while the program is running. These are called runtime errors, or exceptions. Here’s a tiny program. Line 2 prints something called `args[0]`. You’ll learn what that means later in this chapter. For now, just know that it asks for the first word typed after the command, and I didn’t type any. Look at what happened.
 
 The program built successfully, because the code follows all the rules. It started running, and printed Start. Then, on line 2, it crashed. Unhandled exception: index out of range. Index was outside the bounds of the array. And it tells you where: in `Program.cs`, line 2. End was never printed, because the program stopped at the crash. So now you know all three kinds of problem. Errors stop the build. Warnings let it build, but point at risks.
 

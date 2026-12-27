@@ -13,7 +13,7 @@ lesson: 9
 >
 > It never happens when you test alone. It happens when two visitors arrive at the same moment.
 
-Now this chapter’s case study. It’s based on one of the most serious kinds of bug a web app can have: showing one person’s information to someone else. And it’s sneaky, because it never appears when you test the app on your own. The app is tiny, called Case Visitor. A visitor gives their name, a stand-in for signing in, which arrives in Chapter 25, and the page says: hello, and the name, here are your orders. Let’s look at the code first, and see if you can spot the problem before I show you.
+Now this chapter’s case study. It’s based on one of the most serious kinds of bug a web app can have: showing one person’s information to someone else. And it’s sneaky, because it never appears when you test the app on your own. The app is tiny, called `CaseVisitor`. A visitor gives their name, a stand-in for signing in, which arrives in Chapter 25, and the page greets them by name, and shows their orders. Let’s look at the code first, and see if you can spot the problem before I show you.
 
 ### Step 0: the bug report
 
@@ -21,7 +21,7 @@ Now this chapter’s case study. It’s based on one of the most serious kinds o
 >
 > “I opened my orders this morning and the page said ‘Hello Ben’. I’m not Ben! I tried again and it was fine. Is my account safe?” (An invented example, to set the scene.)
 
-Imagine this message arrives. It’s invented, to set the scene, but it’s typical of how these bugs are reported. Ana opened her orders, and the page greeted Ben. She tried again, and it was fine. Is her account safe? Messages like this are hard. You can’t reproduce it by trying once. The customer is worried about privacy, and rightly so. A developer’s first instinct is often: it works for me. Let’s do better: follow the evidence.
+Imagine this message arrives. It’s invented, to set the scene, but it’s typical of how these bugs are reported. Ana opened her orders, and the page greeted Ben. She tried again, and it was fine. Is her account safe? Messages like this are hard. You can’t reproduce it by trying once. The customer is worried about privacy, and rightly so. A developer’s first instinct is often: “It works for me.” Let’s do better: follow the evidence.
 
 ### CaseVisitor/Program.cs
 
@@ -31,7 +31,7 @@ Lines 25 to 28: a class called `CurrentVisitor`, with a name. Line 4 registers i
 
 {{code 21/CaseVisitor/Program.cs 8-23}}
 
-Lines 10 to 15: a middleware. For every request, it gets the `CurrentVisitor` service, and sets its name from the address: the `name=` part of the query string. Then it calls next. Lines 17 to 21: the orders endpoint. It asks for the current visitor. Line 19 waits half a second, pretending to look up the orders in a database. Then it greets the visitor by name.
+Lines 10 to 15: a middleware. For every request, it gets the `CurrentVisitor` service, and sets its name from the address: the `name=` part of the query string. Then it calls `next`. Lines 17 to 21: the orders endpoint. It asks for the current visitor. Line 19 waits half a second, pretending to look up the orders in a database. Then it greets the visitor by name.
 
 ### Step 1: testing alone, everything works
 
@@ -40,7 +40,7 @@ $ curl "localhost:5302/orders?name=Ana"
 Hello Ana, here are your orders.
 ```
 
-Step one: test it the way most developers do, alone. Ana asks for her orders, and she’s greeted correctly: hello Ana, here are your orders. Ben could do the same, and it would work. If this were your only test, you’d ship it.
+Step one: test it the way most developers do, alone. Ana asks for her orders, and she’s greeted correctly, by her own name. Ben could do the same, and it would work. If this were your only test, you’d ship it.
 
 ### Why does it work when you test alone?
 
@@ -62,7 +62,7 @@ Round 3:  Ana got "Hello Ben, here are your orders."
           Ben got "Hello Ben, here are your orders."
 ```
 
-Step two: two visitors at almost the same moment, which is completely normal on a real site. My capture script started Ana’s request, and a tenth of a second later, Ben’s. It did that three times. Here are the real answers. In every round, someone got the wrong greeting: 3 wrong answers out of six. In round one, Ben was greeted as Ana. In rounds two and three, Ana was greeted as Ben. Which one goes wrong depends on tiny differences in timing, which is exactly why this kind of bug seems random, and is so hard to reproduce when a customer reports it.
+Step two: two visitors at almost the same moment, which is completely normal on a real site. My script started Ana’s request, and a tenth of a second later, Ben’s. It did that three times. Here are the real answers. In every round, someone got the wrong greeting: 3 wrong answers out of six. In round one, Ben was greeted as Ana. In rounds two and three, Ana was greeted as Ben. Which one goes wrong depends on tiny differences in timing, which is exactly why this kind of bug seems random, and is so hard to reproduce when a customer reports it.
 
 ### Step 3: what happened, in order
 
@@ -84,7 +84,7 @@ $ diff CaseVisitor/Program.cs CaseVisitorFixed/Program.cs
 > builder.Services.AddScoped<CurrentVisitor>();
 ```
 
-Step four: the fix. `CaseVisitorFixed` differs in exactly one line: add scoped, instead of add singleton. Now every request gets its own `CurrentVisitor` object. Ana’s request sets the name on her object, Ben’s on his, and they can’t interfere.
+Step four: the fix. `CaseVisitorFixed` differs in exactly one line: `AddScoped`, instead of `AddSingleton`. Now every request gets its own `CurrentVisitor` object. Ana’s request sets the name on her object, Ben’s on his, and they can’t interfere.
 
 ### Step 5: the same test, after the fix
 
@@ -108,14 +108,14 @@ Step five: run exactly the same test again. Three rounds, and every visitor got 
 
 Three lessons to take with you. First: a singleton is shared by every request, from every visitor, at the same time. Never store data about one request, or one person, in a singleton, or in the fields of a middleware class, which is created once too. Second: some bugs only appear when two requests overlap. Testing alone, even carefully, can’t find them. Sending two requests at nearly the same time is a simple test that can.
 
-And third, good news: in Chapter 25 ASP.NET Core’s sign-in system gives each request its own user, correctly. You’ll use that instead of a class like current visitor. But you’ll now understand why it has to work that way.
+And third, good news: in Chapter 25, ASP.NET Core’s sign-in system gives each request its own user, correctly. You’ll use that instead of a class like `CurrentVisitor`. But you’ll now understand why it has to work that way.
 
 ### Step 6: is TaskFlow safe from this bug?
 
 - **The repository, a singleton on purpose:** it holds the tasks everyone shares, protected by a lock. Not data about one request.
 - **Messages like “Added …”, TempData:** kept per visitor (in a cookie by default), not in a shared object.
 
-Step six: after fixing a bug, look for the same bug elsewhere. Does TaskFlow have it? TaskFlow’s repository is a singleton, but deliberately: it holds the one shared list of tasks, and the lock makes it safe to use from many requests at once. It doesn’t hold anything about one request or one visitor. And the messages like added, book dentist, use `TempData`, which ASP.NET Core keeps per visitor, in a cookie by default, not in a shared object.
+Step six: after fixing a bug, look for the same bug elsewhere. Does TaskFlow have it? TaskFlow’s repository is a singleton, but deliberately: it holds the one shared list of tasks, and the lock makes it safe to use from many requests at once. It doesn’t hold anything about one request or one visitor. And the green messages after adding a task use `TempData`, which ASP.NET Core keeps per visitor, in a cookie by default, not in a shared object.
 
 So TaskFlow is fine today. But notice: in Chapter 25, when TaskFlow gets users, every task will belong to someone, and the question which tasks belong to this visitor must be answered per request. You’ll be ready for it.
 
@@ -126,9 +126,9 @@ So TaskFlow is fine today. But notice: in Chapter 25, when TaskFlow gets users, 
 - **A: a limit on open tasks.** Add MaxOpenTasks (1–100, default 10) to TaskFlowOptions. Refuse to add a task when that many are unfinished, with a clear message.
 - **B: your own health check.** `OverdueHealthCheck : IHealthCheck`. Healthy with no overdue tasks, Degraded otherwise, with a description.
 
-Two independent exercises. The solution is the Task Flow Practice project, under Solutions, and I ran it, with max open tasks set to four through an environment variable. Practice A: a new setting, max open tasks, between one and a hundred, default ten. When that many tasks are unfinished, the add form refuses, with a message in the summary. This uses options, a controller asking for them, and a model state error from Chapter 19. Practice B: your own health check.
+Two independent exercises. The solution is the `TaskFlowPractice` project, under Solutions, and I ran it, with `MaxOpenTasks` set to four through an environment variable. Practice A: a new setting, `MaxOpenTasks`, between one and a hundred, default ten. When that many tasks are unfinished, the add form refuses, with a message in the summary. This uses options, a controller asking for them, and a `ModelState` error from Chapter 19. Practice B: your own health check.
 
-A class that implements `IHealthCheck`, asks for the repository and the time provider, and reports Healthy when nothing is overdue, or Degraded otherwise. Register it with add health checks, `.AddCheck`.
+A class that implements `IHealthCheck`, asks for the repository and the `TimeProvider`, and reports Healthy when nothing is overdue, or Degraded otherwise. Register it with `AddCheck`, after `AddHealthChecks()`.
 
 [Write the limit here](practice.md#open-limit){ .btn } [Write the health check here](practice.md#overdue-health){ .btn }
 
@@ -136,17 +136,17 @@ A class that implements `IHealthCheck`, asks for the repository and the time pro
 
 {{picture 21-169-0 | Screenshot of “Add a task” with the setting MaxOpenTasks=4: a red box says “You have 4 unfinished tasks. Finish one before adding more.” The title Book dentist is still in the form.}}
 
-Here’s Practice A. With the limit at four, and four unfinished tasks, I tried to add book dentist. The form came back with the message: You have 4 unfinished tasks. Finish one before adding more. After I marked write report done, adding the same task worked.
+Here’s Practice A. With the limit at four, and four unfinished tasks, I tried to add “Book dentist”. The form came back with a message that there were already 4 unfinished tasks. After I marked “Write report” done, adding the same task worked.
 
 ### Practice B: HealthChecks/OverdueHealthCheck.cs
 
 {{code 21/Solutions/TaskFlowPractice/HealthChecks/OverdueHealthCheck.cs 4-19}}
 
-And Practice B’s solution. Line 7: it implements `IHealthCheck`. Lines 9 to 16: it asks for the repository and the time provider, through its constructor, like any service.
+And Practice B’s solution. Line 7: it implements `IHealthCheck`. Lines 9 to 16: it asks for the repository and the `TimeProvider`, through its constructor, like any service.
 
 {{code 21/Solutions/TaskFlowPractice/HealthChecks/OverdueHealthCheck.cs 13-28}}
 
-Lines 18 to 26: `CheckHealthAsync` counts the overdue tasks, and returns Healthy with a description, or Degraded, with the number. It returns `Task.FromResult`, because there’s nothing to await here. A database check would be truly asynchronous. The real results: before any change, `/health` said Degraded, with status 200, because write report was overdue. After I marked it done: Healthy. Degraded still returns 200 by default. Only Unhealthy returns 503, which tells a hosting platform to stop sending visitors.
+Lines 18 to 26: `CheckHealthAsync` counts the overdue tasks, and returns Healthy with a description, or Degraded, with the number. It returns `Task.FromResult`, because there’s nothing to await here. A database check would be truly asynchronous. The real results: before any change, `/health` said Degraded, with status 200, because “Write report” was overdue. After I marked it done: Healthy. Degraded still returns 200 by default. Only Unhealthy returns 503, which tells a hosting platform to stop sending visitors.
 
 ## Common mistakes {: data-t="7321" }
 
@@ -173,7 +173,7 @@ Here are this chapter’s common mistakes. Data about one request in a singleton
 | “Settings must be in appsettings.json” | any source works; secrets belong in environment variables or a store |
 | “Middleware order doesn’t matter” | it’s nested boxes: order decides what each one sees |
 
-And four myths you may hear, with the reality. Singleton is faster, so use it everywhere. Creating small objects is very cheap. The lifetime is about who shares the object, and wrong sharing causes the worst bugs in this chapter. Development mode is fine on the server. It shows developer error pages, with code and file paths, to anyone. That’s why the default is Production. Settings must be in `appsettings.json`. Any configuration source works, and secrets must not be in that file. And middleware order doesn’t matter. You’ve seen with your own eyes that it does.
+And four myths you may hear, with the reality. “Singleton is faster, so use it everywhere.” Creating small objects is very cheap. The lifetime is about who shares the object, and wrong sharing causes the worst bugs in this chapter. “Development mode is fine on the server.” It shows developer error pages, with code and file paths, to anyone. That’s why the default is Production. “Settings must be in `appsettings.json`.” Any configuration source works, and secrets must not be in that file. And “middleware order doesn’t matter.” You’ve seen with your own eyes that it does.
 
 ### Where should this code go?
 
@@ -198,4 +198,4 @@ And anything that draws part of a page: the tools from Chapter 20. When in doubt
 | --- | --- |
 | appsettings*.json changes (via IOptionsSnapshot / IOptionsMonitor, as you saw) | C# code, Program.cs, service registrations, environment variables, command-line arguments |
 
-A practical question while developing: when do I need to restart? Changes to the settings files can be picked up while the app runs, through the snapshot or the monitor, as you saw in the reload test. Everything else needs a restart: changed C# code, `Program.cs`, service registrations, which are fixed at build, and environment variables or command-line arguments, which are read once, at startup. If a change seems to have no effect, the first question is: did I restart?
+A practical question while developing: when do I need to restart? Changes to the settings files can be picked up while the app runs, through the snapshot or the monitor, as you saw in the reload test. Everything else needs a restart: changed C# code, `Program.cs`, service registrations, which are fixed at `Build`, and environment variables or command-line arguments, which are read once, at startup. If a change seems to have no effect, the first question is: did I restart?

@@ -11,7 +11,7 @@ Every check starts with fresh data, so you can’t break anything. Your work is 
 
 ## Before you start
 - Install sqlite3: macOS has it; Ubuntu/Debian `sudo apt install sqlite3`; Windows: sqlite.org/download.html → "sqlite-tools-win-x64" zip → copy `sqlite3.exe` into the `Sql` folder and run `.\sqlite3`.
-- Work in `chapters/ch22/code/Sql`. Start each session with `.headers on` and `.mode table`.
+- Work in `code/22/Sql`. Start each session with `.headers on` and `.mode table`.
 - Results below are the real ones from this chapter (run on 7 November 2026, sqlite3 3.45.1).
 
 ## Guided exercise 1 — TaskFlow's table, and your first questions

@@ -19,11 +19,11 @@ It takes input, here from the keyboard. It processes that input, here by putting
 
 {{picture 05-003-0 | How to follow along: your coding loop. Create Edit Save Run; dotnet new console Program.cs in VS Ctrl+S Cmd+S dotnet run, read the -o Name Code output; Then back to Edit, again and again. Keep this chapter's projects in projects/practice/ch05.}}
 
-Before we write any code, let’s agree on how you’ll follow along. You’ll repeat the same small loop many times in this chapter, and for the rest of the book. Create. Each new program starts with dotnet new console, `-o`, and a name. That makes a folder and a project. Then cd into the folder. Edit. Open the folder in VS Code with code dot, and edit `Program.cs`. Save. This is the step beginners forget most.
+Before we write any code, let’s agree on how you’ll follow along. You’ll repeat the same small loop many times in this chapter, and for the rest of the book. Create. Each new program starts with `dotnet new console -o`, and a name. That makes a folder and a project. Then `cd` into the folder. Edit. Open the folder in VS Code with `code .`, and edit `Program.cs`. Save. This is the step beginners forget most.
 
-If you don’t save, dotnet run builds the old version of your file, and you’ll wonder why nothing changed. Press Ctrl + S, or Command + S on a Mac. A white dot on the file’s tab in VS Code means it has unsaved changes. You can also turn on Auto Save, in the File menu. Run. Type dotnet run in VS Code’s terminal, and read the output carefully. Then go back, change something, save, and run again. Programmers go round this loop hundreds of times a day. Small changes, run often.
+If you don’t save, `dotnet run` builds the old version of your file, and you’ll wonder why nothing changed. Press Ctrl + S, or Command + S on a Mac. A white dot on the file’s tab in VS Code means it has unsaved changes. You can also turn on Auto Save, in the File menu. Run. Type `dotnet run` in VS Code’s terminal, and read the output carefully. Then go back, change something, save, and run again. Programmers go round this loop hundreds of times a day. Small changes, run often.
 
-That way, when something breaks, you know it was the last small thing you changed. To stay organised, I suggest making a folder called ch 5 inside your practice folder, and creating all of this chapter’s projects in there.
+That way, when something breaks, you know it was the last small thing you changed. To stay organised, I suggest making a folder called `ch05` inside your practice folder, and creating all of this chapter’s projects in there.
 
 ## What is a program? {: data-t="280" }
 
@@ -53,9 +53,9 @@ It just does exactly what it’s told, in exactly the order it’s told. That’
 
 {{output 05/HelloWorld}}
 
-Let’s look again at the program dotnet created in Chapter 4, and read it slowly, piece by piece. This is the same file. I created a fresh copy with dotnet new console, in a folder called HelloWorld. The first line starts with two slashes. Two slashes start a comment. A comment is a note for humans. The computer ignores everything after the two slashes, to the end of the line. This one just tells you where to read more about the template.
+Let’s look again at the program dotnet created in Chapter 4, and read it slowly, piece by piece. This is the same file. I created a fresh copy with `dotnet new console`, in a folder called HelloWorld. The first line starts with two slashes. Two slashes start a comment. A comment is a note for humans. The computer ignores everything after the two slashes, to the end of the line. This one just tells you where to read more about the template.
 
-You can delete it, and the program works exactly the same. The second line is the only real statement. `Console.WriteLine`, an opening bracket, the text Hello, World in double quotes, a closing bracket, and a semicolon. We’ll take this apart in a moment. And here’s what happens when you run it. `dotnet run`, and the output is Hello, World. One statement, one line of output.
+You can delete it, and the program works exactly the same. The second line is the only real statement. `Console.WriteLine`, an opening bracket, the text Hello, World! in double quotes, a closing bracket, and a semicolon. We’ll take this apart in a moment. And here’s what happens when you run it. `dotnet run`, and the output is Hello, World. One statement, one line of output.
 
 ### Taking one statement apart
 
@@ -107,7 +107,7 @@ And a string: a piece of text in double quotes. Don’t worry about memorising a
 
 {{picture 05-010-0 | From your code to a running program. Program.cs Compiler HelloWorld.dll -NET runtime; checks and Intermediate runs it on your; your C# code (text) translates Language computer; dotnet run = build (compile) + run, in one command.}}
 
-What actually happens when you type dotnet run? Remember from Chapter 1 that a computer’s processor only understands machine code, ones and zeros. Your C# file is just text. So something has to translate it. Your code lives in a file called `Program.cs`. To the computer, it’s just text, like a letter. First, a program called the compiler reads your code. It checks that it follows all the rules of C#. If anything is wrong, it stops and reports errors.
+What actually happens when you type `dotnet run`? Remember from Chapter 1 that a computer’s processor only understands machine code, ones and zeros. Your C# file is just text. So something has to translate it. Your code lives in a file called `Program.cs`. To the computer, it’s just text, like a letter. First, a program called the compiler reads your code. It checks that it follows all the rules of C#. If anything is wrong, it stops and reports errors.
 
 If everything is fine, it translates your code. The translation is saved in a file ending in `.dll`. It contains your program in a form called Intermediate Language, a compact set of instructions that’s halfway between C# and machine code. Finally, the .NET runtime loads that file, and turns the Intermediate Language into machine code for your particular processor, while the program runs. That’s why the same `.dll` file works on Windows, Mac, and Linux. `dotnet run` does all of this for you in one command.
 
@@ -117,9 +117,9 @@ It builds, which means compiles, and then it runs. When you’re learning, that�
 
 {{picture 05-011-0 | Building on its own: dotnet build. Text in a terminal window. The text of the lesson describes it.}}
 
-You can do the first stage on its own, with dotnet build. Here’s the real output. I’ve shortened the folder paths so they fit here. It first checks that the project has everything it needs. That’s called restoring. Then it compiles, and tells you where it put the result: in the bin folder, then Debug, then net10.0, a file called `HelloWorld.dll`. And finally: build succeeded, zero warnings, zero errors. That’s the line you’re always hoping to see.
+You can do the first stage on its own, with `dotnet build`. Here’s the real output. I’ve shortened the folder paths so they fit here. It first checks that the project has everything it needs. That’s called restoring. Then it compiles, and tells you where it put the result: in the folder `bin/Debug/net10.0`, in a file called `HelloWorld.dll`. And finally: build succeeded, zero warnings, zero errors. That’s the line you’re always hoping to see.
 
-If we list that folder, we see the `.dll`, plus a few helper files. There’s also a file called just HelloWorld, with no extension. That’s a small launcher, which starts the .NET runtime and runs the dll. The `.pdb` file helps the debugger, which you’ll meet in Chapter 10. And we can run that launcher directly, without dotnet run. It prints Hello, World. So now you’ve seen the two stages separately. In everyday work, you’ll just use dotnet run, which does both.
+If we list that folder, we see the `.dll`, plus a few helper files. There’s also a file called just HelloWorld, with no extension. That’s a small launcher, which starts the .NET runtime and runs the dll. The `.pdb` file helps the debugger, which you’ll meet in Chapter 10. And we can run that launcher directly, without `dotnet run`. It prints Hello, World. So now you’ve seen the two stages separately. In everyday work, you’ll just use `dotnet run`, which does both.
 
 Remember from Chapter 4 that the bin folder is created by the build, so you never edit anything in it, and you don’t commit it to Git.
 
@@ -131,6 +131,6 @@ Remember from Chapter 4 that the bin folder is created by the build, so you neve
 4. **Yellow or green squiggle:** a warning, or a suggestion to improve the code.
 5. **IntelliSense:** type `Console.` and a list of what’s available pops up.
 
-You don’t have to wait for dotnet build to find mistakes. With the C# Dev Kit you installed in Chapter 4, VS Code checks your code as you type, using the same compiler behind the scenes. A wavy red line under some code means there’s an error there. You’ll see it within a second or two of making the mistake. Rest your mouse on the squiggle, and a small box shows the error message, the same message dotnet build would print.
+You don’t have to wait for `dotnet build` to find mistakes. With the C# Dev Kit you installed in Chapter 4, VS Code checks your code as you type, using the same compiler behind the scenes. A wavy red line under some code means there’s an error there. You’ll see it within a second or two of making the mistake. Rest your mouse on the squiggle, and a small box shows the error message, the same message `dotnet build` would print.
 
-The Problems panel, from the View menu, lists every error and warning in your project. Click one, and VS Code jumps straight to the right line and column. A yellow squiggle means a warning. And sometimes you’ll see faint dots or a green line, which are suggestions for improving the code. They’re optional. And IntelliSense. When you type Console, then a dot, VS Code shows a list of everything Console can do. Start typing W, R, I, and it narrows the list to Write and WriteLine. Press tab or enter to accept. This saves typing, and it prevents spelling mistakes, because you’re choosing from names that really exist. Use it constantly.
+The Problems panel, from the View menu, lists every error and warning in your project. Click one, and VS Code jumps straight to the right line and column. A yellow squiggle means a warning. And sometimes you’ll see faint dots or a green line, which are suggestions for improving the code. They’re optional. And IntelliSense. When you type Console, then a dot, VS Code shows a list of everything Console can do. Start typing `Wri`, and it narrows the list to Write and WriteLine. Press tab or enter to accept. This saves typing, and it prevents spelling mistakes, because you’re choosing from names that really exist. Use it constantly.

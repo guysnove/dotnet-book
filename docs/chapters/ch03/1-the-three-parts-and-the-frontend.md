@@ -96,7 +96,7 @@ Here’s what Chrome drew when I loaded the page with only the HTML, blocking th
 
 Now the CSS file. CSS is a list of rules. Each rule starts with a selector, which picks some elements on the page, followed by curly brackets containing properties: a name, a colon, a value, and a semicolon. The first rule selects the whole body of the page, and gives it a font, no outer margin, a warm cream background, and dark grey text. The next rule selects the header, and gives it an orange background, white text, and some padding, which is space inside its edges.
 
-The lines display flex, justify content, and align items arrange the header’s contents in a row, pushing the shop’s name to the left and the cart counter to the right, both centred vertically. And the main area gets some padding too, so the content doesn’t touch the edges of the window.
+The lines with `display: flex`, `justify-content`, and `align-items` arrange the header’s contents in a row, pushing the shop’s name to the left and the cart counter to the right, both centred vertically. And the main area gets some padding too, so the content doesn’t touch the edges of the window.
 
 ### CSS: how Sunny Shop looks (part 2)
 
@@ -114,7 +114,7 @@ And here’s the same page with the CSS added. Again, a real screenshot. Not one
 
 {{code 03/ShopServer/wwwroot/app.js 1-8}}
 
-Now the JavaScript, the electricity. This file does two things: it fetches the products from the backend, and it makes the Add to cart buttons work. Again, don’t worry about every symbol. You’ll learn JavaScript properly in Chapter 15. The first real line creates a counter for the cart, starting at zero. Then comes a function, a named set of steps, called `loadProducts`. Its first two lines send an HTTP request to the backend, at the path `/api/products`, and wait for the answer.
+Now the JavaScript, the electricity. This file does two things: it fetches the products from the backend, and it makes the Add to cart buttons work. Again, don’t worry about every symbol. You’ll learn JavaScript properly in Chapter 15. Line 2 creates a counter for the cart, starting at zero. Then comes a function, a named set of steps, called `loadProducts`. Lines 5 and 6 send an HTTP request to the backend, at the path `/api/products`, and wait for the answer.
 
 That answer is data in a format called JSON, which we’ll look at in a few minutes. So the frontend is asking the backend: what products do you have? Then it finds the product list on the page, and empties it, removing the loading message.
 
@@ -122,7 +122,7 @@ That answer is data in a format called JSON, which we’ll look at in a few minu
 
 {{code 03/ShopServer/wwwroot/app.js 9-26}}
 
-Here’s the rest of the function. For each product in the answer, the code creates a new list item, a heading with the product’s name, a paragraph with its price, and an Add to cart button. It builds the page, piece by piece. These lines say: when the button is clicked, add one to the cart count, and update the text at the top of the page. That happens instantly, in the browser, without asking the server.
+Here’s the rest of the function. For each product in the answer, the code creates a new list item, a heading with the product’s name, a paragraph with its price, and an Add to cart button. It builds the page, piece by piece. Lines 17 to 20 say: when the button is clicked, add one to the cart count, and update the text at the top of the page. That happens instantly, in the browser, without asking the server.
 
 Then the new pieces are added to the page. And the very last line runs the whole function as soon as the page loads.
 

@@ -18,19 +18,19 @@ lesson: 2
 | `datetime`, `bool`, `guid`, `decimal` | values that convert to that type | `{day:datetime}` |
 | `regex(…)` | a pattern you write | `{level:regex(^(high\|low)$)}` |
 
-Here are the constraints you’ll use most. They go after the parameter’s name, following a colon, and you can combine several, each with its own colon. Int: whole numbers only. The most common constraint of all, for ids. Min, max, and range: numbers within limits. TaskFlow will use int, colon, min one, because no task has an id of zero or less. Alpha: letters only. Length, min length, and max length: text with a certain number of characters. Datetime, bool, guid, decimal, and others: values that can be converted to that type.
+Here are the constraints you’ll use most. They go after the parameter’s name, following a colon, and you can combine several, each with its own colon. `int`: whole numbers only. The most common constraint of all, for ids. `min`, `max`, and `range`: numbers within limits. TaskFlow will use `int:min(1)`, because no task has an id of zero or less. `alpha`: letters only. `length`, `minlength`, and `maxlength`: text with a certain number of characters. `datetime`, `bool`, `guid`, `decimal`, and others: values that can be converted to that type.
 
-And regex: a regular expression, which is a mini-language for describing text patterns. You’ll use a simple one in the independent practice. Now let’s test them for real.
+And `regex`: a regular expression, which is a mini-language for describing text patterns. You’ll use a simple one in the independent practice. Now let’s test them for real.
 
 ### ConstraintsController: one action per constraint
 
 {{code 18/RoutingLab/Controllers/ConstraintsController.cs 5-19}}
 
-This controller uses attribute routes, which we’ll study properly in a moment. For now, just read the address on each action. Line 6: every address in this controller starts with `/c`. Then one action for each constraint. Int, range one to ten, alpha, and length three. Each action just repeats the value it received.
+This controller uses attribute routes, which we’ll study properly in a moment. For now, just read the address on each action. Line 6: every address in this controller starts with `/c`. Then one action for each constraint: `int`, `range(1,10)`, `alpha`, and `length(3)`. Each action just repeats the value it received.
 
 {{code 18/RoutingLab/Controllers/ConstraintsController.cs 17-32}}
 
-Datetime, which receives a date time, and writes it out in full. Then three special cases. Line 24: a question mark makes the value optional. Line 27: an equals sign gives a default value, hello. And line 30: a star makes a catch-all parameter, which receives the whole rest of the path, slashes included.
+`datetime`, which receives a `DateTime`, and writes it out in full. Then three special cases. Line 24: a question mark makes the value optional. Line 27: an equals sign gives a default value, hello. And line 30: a star makes a catch-all parameter, which receives the whole rest of the path, slashes included.
 
 ### Constraints, tested
 
@@ -43,14 +43,14 @@ Datetime, which receives a date time, and writes it out in full. Then three spec
 | `GET /c/alpha/Ana` | 200 OK: `alpha: Ana` |
 | `GET /c/alpha/Ana3` | 404 Not Found |
 
-Here are the real results, in pairs: one address that matches, and one that doesn’t. Int, 42: OK. 4.5: 404. It’s a number, but not a whole number. Range seven: OK. Range 11: 404 outside one to ten. Alpha, Ana: OK, capital letters are fine. Ana three: 404 because of the digit.
+Here are the real results, in pairs: one address that matches, and one that doesn’t. For `int`, 42 is OK, but 4.5 gives 404. It’s a number, but not a whole number. For `range`, 7 is OK, but 11 gives 404: it’s outside one to ten. For `alpha`, Ana is OK, because capital letters are fine, but Ana3 gives 404, because of the digit.
 
 | Request | Answer |
 | --- | --- |
 | `GET /c/code/TEA` | 200 OK: `code: TEA` |
 | `GET /c/code/TEAS` | 404 Not Found |
 
-Code, TEA: OK, three characters. TEAS: 404 four characters.
+For the code, TEA is OK: it has three characters. TEAS gives 404: it has four.
 
 ### Dates, optional values, defaults and catch-all
 
@@ -63,19 +63,19 @@ Code, TEA: OK, three characters. TEAS: 404 four characters.
 | `GET /c/default` | 200 OK: `default: hello` |
 | `GET /c/default/bye` | 200 OK: `default: bye` |
 
-Date, `2026-11-07`: OK, and the action received a real date: Saturday seven November 2026. Someday: 404. Optional, with nothing after it: OK, and the word is null, so the action wrote none. `optional/hi`: the word is hi. Default, with nothing: the word is hello, the default. `default/bye`: bye.
+Date, `2026-11-07`: OK, and the action received a real date: Saturday 7 November 2026. The word “someday” gives 404. `optional`, with nothing after it, is OK, and the word is `null`, so the action wrote “none”. `optional/hi`: the word is “hi”. `default`, with nothing after it: the word is “hello”, the default. `default/bye`: the word is “bye”.
 
 | Request | Answer |
 | --- | --- |
 | `GET /c/docs/guide/routing/intro` | 200 OK: `docs: guide/routing/intro` |
 
-And docs, `/guide`, `/routing`, `/intro`. The catch-all received `guide/routing/intro`: everything after docs, in one value. Catch-alls are useful for things like documentation pages, or file paths.
+And `docs/guide/routing/intro`. The catch-all received `guide/routing/intro`: everything after docs, in one value. Catch-alls are useful for things like documentation pages, or file paths.
 
 ### Which route wins?
 
 {{code 18/RoutingLab/Controllers/ItemsController.cs 1-14}}
 
-Here’s a question routing has to answer often. The items controller has two actions. Line 9: items, /a name, which could match any word. Line 12: `items/special`, a fixed word. The address `/items/special` matches both. Which wins?
+Here’s a question routing has to answer often. The items controller has two actions. Line 9: `items/{name}`, which could match any word. Line 12: `items/special`, a fixed word. The address `/items/special` matches both. Which wins?
 
 ### A fixed word beats a parameter
 
@@ -84,7 +84,7 @@ Here’s a question routing has to answer often. The items controller has two ac
 | `GET /items/special` | 200 OK: `the special offer` |
 | `GET /items/tea` | 200 OK: `item: tea` |
 
-`/items/special`: the special offer. The fixed word won, and there was no ambiguous match error. `/items/tea`: item tea, from the parameter. Routing ranks routes by how specific they are: fixed words beat parameters, and parameters with constraints beat parameters without. That’s why TaskFlow’s `/tasks/new` and `/tasks/{id}` can live side by side. Only when two routes are equally specific, like the two actions with the same address earlier, does routing give up with an error.
+`/items/special`: the special offer. The fixed word won, and there was no error about two matches. `/items/tea` shows the item called tea, from the parameter. Routing ranks routes by how specific they are: fixed words beat parameters, and parameters with constraints beat parameters without. That’s why TaskFlow’s `/tasks/new` and `/tasks/{id}` can live side by side. Only when two routes are equally specific, like two actions with the same address, does routing give up with an error.
 
 ### How routing chooses, in order
 
@@ -94,7 +94,7 @@ Here’s a question routing has to answer often. The items controller has two ac
 4. Prefer the most specific: fixed words first, then constrained values.
 5. One left: run it. None: 404. A tie: AmbiguousMatchException.
 
-Let’s put together what we’ve seen into the steps routing follows for every request. You saw these steps in the debug log too. One: find the candidates, the routes whose patterns fit the shape of the path. Two: remove the candidates whose constraints reject a value, like abc for an int. Three: remove the candidates for other methods, like a POST-only action when the request is a GET. Four: among those left, prefer the most specific: fixed words beat parameters, and constrained parameters beat unconstrained ones. Five: if exactly one is left, run it.
+Let’s put together what we’ve seen into the steps routing follows for every request. You saw these steps in the debug log too. One: find the candidates, the routes whose patterns fit the shape of the path. Two: remove the candidates whose constraints reject a value, like abc for an `int`. Three: remove the candidates for other methods, like a POST-only action when the request is a GET. Four: among those left, prefer the most specific: fixed words beat parameters, and constrained parameters beat unconstrained ones. Five: if exactly one is left, run it.
 
 If none, 404. And if two are equally good, the `AmbiguousMatchException`. Keep these five steps in mind, and routing will rarely surprise you.
 
@@ -139,15 +139,15 @@ A rule of thumb: add a constraint whenever a value has an obvious type. It costs
 | `[HttpPost("{id:int:min(1)}/done")]` | action | `POST /tasks/3/done` |
 | `[Route("[controller]")]` | class | a token: the controller’s name, “Tasks” |
 
-Now, attribute routes. You write them in square brackets, on the controller class, and on each action. On the class, Route, with tasks, sets the start of every address in this controller. On each action, HTTP Get, or HTTP Post, does two jobs at once: it says which method the action answers, and it adds the rest of the address. An empty string means the address is just `/tasks`. Curly brackets work exactly as in conventional routes, with constraints: `/tasks/3`.
+Now, attribute routes. You write them in square brackets, on the controller class, and on each action. On the class, `[Route("tasks")]` sets the start of every address in this controller. On each action, `[HttpGet]` or `[HttpPost]` does two jobs at once: it says which method the action answers, and it adds the rest of the address. An empty string means the address is just `/tasks`. Curly brackets work exactly as in conventional routes, with constraints: `/tasks/3`.
 
-A literal word, like new, is just part of the address. The GET and the POST can share it, because their methods differ. And parameters can sit in the middle of an address: `/tasks/3/done`. Finally, a token: controller in square brackets, inside the quotes. It’s replaced by the controller’s name. Some teams like this, because renaming the class renames the addresses. TaskFlow writes tasks explicitly instead, because I want the addresses to stay the same, even if the code changes.
+A literal word, like `new`, is just part of the address. The GET and the POST can share it, because their methods differ. And parameters can sit in the middle of an address: `/tasks/3/done`. Finally, a token: `[controller]`, inside the quotes. It’s replaced by the controller’s name. Some teams like this, because renaming the class renames the addresses. TaskFlow writes tasks explicitly instead, because I want the addresses to stay the same, even if the code changes.
 
 ### A mistake on purpose: two actions, one address
 
 {{picture 18-032-0 | Screenshot: the developer exception page. “AmbiguousMatchException: The request matched multiple endpoints. Matches: LabController.First, LabController.Second”.}}
 
-With attribute routes, you choose every address yourself, so it’s possible to give two actions the same one. RoutingLab’s Lab controller does that on purpose: two actions, First and Second, both with HTTP Get, same. Here’s what really happened when I opened `/lab/same`. `AmbiguousMatchException`: the request matched multiple endpoints. And it names them: `LabController.Second`, and `LabController.First`. Routing found two equally good matches, and refused to guess. Notice that this error only appears when someone requests that address.
+With attribute routes, you choose every address yourself, so it’s possible to give two actions the same one. RoutingLab’s Lab controller does that on purpose: two actions, First and Second, both with `[HttpGet("same")]`. Here’s what really happened when I opened `/lab/same`. `AmbiguousMatchException`: the request matched multiple endpoints. And it names them: `LabController.Second`, and `LabController.First`. Routing found two equally good matches, and refused to guess. Notice that this error only appears when someone requests that address.
 
 The app built and started without any complaint. So whenever you add or change routes, request every address at least once. In this chapter’s case study, you’ll write a small program that does exactly that, automatically.
 
@@ -157,17 +157,17 @@ The app built and started without any complaint. So whenever you add or change r
 
 {{code 18/TaskFlow/Controllers/TasksController.cs 6-21}}
 
-Now let’s give TaskFlow its new addresses. Here’s the top of the tasks controller. Line 7: Route, tasks, on the class. In small letters, which is the usual style for addresses on the web. Line 20: HTTP Get with an empty string, on Index. So Index answers GET `/tasks`. Its parameters have changed too, for filtering and sorting, which you’ll see later in the chapter. The comments above it list the addresses it answers. Keep comments like these up to date: they’re the quickest way for a reader to see the addresses.
+Now let’s give TaskFlow its new addresses. Here’s the top of the tasks controller. Line 7: `[Route("tasks")]`, on the class. In small letters, which is the usual style for addresses on the web. Line 20: `[HttpGet("")]`, with an empty string, on Index. So Index answers GET `/tasks`. Its parameters have changed too, for filtering and sorting, which you’ll see later in the chapter. The comments above it list the addresses it answers. Keep comments like these up to date: they’re the quickest way for a reader to see the addresses.
 
 ### TasksController: the other actions
 
 {{code 18/TaskFlow/Controllers/TasksController.cs 47-62}}
 
-And the other actions. Their code is unchanged from Chapter 17. Only the attributes are new. Line 48: Details, at curly bracket id, colon int, colon min one. So `/tasks/1` matches, but `/tasks/0`, and `/tasks/abc`, don’t. The comma, `Name = "TaskDetails"`, gives this route a name. You’ll use that name for a redirect soon.
+And the other actions. Their code is unchanged from Chapter 17. Only the attributes are new. Line 48: Details, at `{id:int:min(1)}`. So `/tasks/1` matches, but `/tasks/0`, and `/tasks/abc`, don’t. The extra part, `Name = "TaskDetails"`, gives this route a name. You’ll use that name for a redirect soon.
 
 {{code 18/TaskFlow/Controllers/TasksController.cs 75-90}}
 
-Lines 60 and 67: the two Create actions, GET and POST, both at `/tasks/new`. Why new, instead of create? It’s just a choice, and a common one: `/tasks/new` reads naturally as the new task page.
+Lines 60 and 67: the two Create actions, GET and POST, both at `/tasks/new`. Why “new”, instead of “create”? It’s just a choice, and a common one: `/tasks/new` reads naturally as the new task page.
 
 ### The new addresses, tested
 
@@ -180,7 +180,7 @@ Lines 60 and 67: the two Create actions, GET and POST, both at `/tasks/new`. Why
 | `/tasks/abc` | 404 Not Found |
 | `/tasks/new` | 200 OK |
 
-And line 82: Done, a POST to `/tasks`, `/an` id, `/done`. Each attribute route is in one place, right next to the code that answers it.
+And line 82: Done, a POST to `/tasks/{id}/done`. Each attribute route is in one place, right next to the code that answers it.
 
 Here are the real status codes. `/tasks`: 200. And `/tasks` with a capital T: also 200. Attribute routes ignore capital letters too. `/tasks/1`: 200, the details page. `/tasks/0`, and `/tasks/abc`: 404. The constraints stopped them, so the Details action never ran. That’s the improvement over Chapter 17, where abc reached the action as zero. `/tasks/new`: 200, the form.
 
@@ -199,7 +199,7 @@ HTTP/1.1 404 Not Found
 Content-Type: text/html; charset=utf-8   (the friendly page)
 ```
 
-One more test. The Done action only accepts POST. What happens with a GET to `/tasks/1/done`, as if someone typed it in the address bar? In Chapter 16, a minimal API in the same situation answered 405, method not allowed. I expected the same here. But the real answer was 404 `NotFound`, with TaskFlow’s friendly page. So don’t rely on a 405 to tell you that you used the wrong method. When an address you know exists says not found, check whether the action accepts GET or POST.
+One more test. The Done action only accepts POST. What happens with a GET to `/tasks/1/done`, as if someone typed it in the address bar? In Chapter 16, a minimal API in the same situation answered 405, method not allowed. I expected the same here. But the real answer was 404 not found, with TaskFlow’s friendly page. So don’t rely on a 405 to tell you that you used the wrong method. When an address you know exists says not found, check whether the action accepts GET or POST.
 
 ### The views didn’t change at all
 
@@ -213,13 +213,13 @@ One more test. The Done action only accepts POST. What happens with a GET to `/t
 
 Now for the best part. I didn’t change a single line in TaskFlow’s views. Yet every link, and every form, now uses the new addresses. Here’s what Chromium really found, compared with Chapter 17. The task title link: `/tasks/2`, instead of `/Tasks/Details/2`. The add a task link, and the form’s action: `/tasks/new`. The Done button’s form: `/tasks/1/done`. And after adding a task, `RedirectToAction` took the browser to `/tasks`. Tag helpers and `RedirectToAction` don’t contain addresses. They contain the names of controllers and actions, and ask the routing system to write the address.
 
-When the routes changed, the addresses changed with them. This is the reverse direction of routing that I mentioned earlier: generating addresses, as well as matching them. It’s why, in Chapter 17 I asked you to use tag helpers rather than typing addresses.
+When the routes changed, the addresses changed with them. This is the reverse direction of routing that I mentioned earlier: generating addresses, as well as matching them. It’s why, in Chapter 17, I asked you to use tag helpers rather than typing addresses.
 
 ### A task’s page, at its new address
 
 {{picture 18-041-0 | Screenshot: the details page of Call supplier, after a click in the list. Priority: High. Due: Sunday 8 November 2026. Status: To do.}}
 
-And here’s the result in the browser. I clicked call supplier in the list, and the address bar shows `/tasks/2`. The page is exactly the same as before: the same view, the same model, the same layout. Only the address changed. That’s a good sign of a well-organised app: you could redesign every address without touching a single view. Routing is a separate concern from what the pages show.
+And here’s the result in the browser. I clicked “Call supplier” in the list, and the address bar shows `/tasks/2`. The page is exactly the same as before: the same view, the same model, the same layout. Only the address changed. That’s a good sign of a well-organised app: you could redesign every address without touching a single view. Routing is a separate concern from what the pages show.
 
 ## Guided exercise 1 {: data-t="2038" }
 
@@ -229,8 +229,8 @@ And here’s the result in the browser. I clicked call supplier in the list, and
 >
 > `[Route("tasks")]`, `[HttpGet("")]`, `[HttpGet("{id:int:min(1)}")]`, `[HttpGet("new")]`, `[HttpPost("new")]` and `[HttpPost("{id:int:min(1)}/done")]`.
 
-Guided exercise one. Open your TaskFlow project from Chapter 17, and give the `TasksController` attribute routes, exactly as you’ve just seen. Don’t touch the views. Then run it, and test: `/tasks`, `/tasks/1`, `/tasks/0`, `/tasks/abc`, `/tasks/new`, and a POST, by adding a task and clicking Done. Open the page source, and check that the links use the new addresses. If you can, also add the debug `/routes` endpoint to `Program.cs`, inside the is development check, and compare its list with mine.
+Guided exercise one. Open your TaskFlow project from Chapter 17, and give the `TasksController` attribute routes, exactly as you’ve just seen. Don’t touch the views. Then run it, and test: `/tasks`, `/tasks/1`, `/tasks/0`, `/tasks/abc`, `/tasks/new`, and a POST, by adding a task and clicking Done. Open the page source, and check that the links use the new addresses. If you can, also add the `/debug/routes` endpoint to `Program.cs`, inside the `IsDevelopment` check, and compare its list with mine.
 
-And try one experiment: give two actions the same attribute route, request that address, and read the ambiguous match error. Then put it back.
+And try one experiment: give two actions the same attribute route, request that address, and read the `AmbiguousMatchException`. Then put it back.
 
 [Write it here and check it](practice.md#new-addresses){ .btn }

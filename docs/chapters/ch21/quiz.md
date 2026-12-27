@@ -20,7 +20,7 @@ chapter: 21
 - Options: typed settings, validated at startup.
 - Logging: levels, categories, templates; hosted services; /health.
 
-Let’s sum up. Create builder sets up configuration, logging, services, and the web server. Build fixes the list of services. Middleware works like nested boxes, so order matters. You can use, run, map, write classes, and stop a request early. Dependency injection gives your classes what they ask for, ideally through interfaces, with one of three lifetimes. And there are two lifetime mistakes to avoid: per-request data in singletons, and captive dependencies. Configuration comes from several sources, and later ones win.
+Let’s sum up. `CreateBuilder` sets up configuration, logging, services, and the web server. `Build` fixes the list of services. Middleware works like nested boxes, so order matters. You can add it with `Use`, `Run`, and `Map`, write it as a class, and stop a request early. Dependency injection gives your classes what they ask for, ideally through interfaces, with one of three lifetimes. And there are two lifetime mistakes to avoid: per-request data in singletons, and captive dependencies. Configuration comes from several sources, and later ones win.
 
 The options pattern gives you typed settings, checked when the app starts. And logging, background services, and health checks help you, and your hosting platform, see what the app is doing.
 
@@ -41,7 +41,7 @@ Finally, a checklist for reading any ASP.NET Core project, whether it’s yours,
 - **Predict, then run:** write down what you expect, then compare with the real console.
 - **Fail early, loudly:** ValidateOnStart, Development’s checks, clear log messages.
 
-And three habits from this chapter, which will save you hours. Read the startup lines. Hosting environment, content root path, and now listening on answer half of all it doesn’t work questions before you’ve written a line of debugging code. Predict, then run. Before an experiment, write down what you expect. When reality disagrees, as it did with the command-line provider appearing twice, that’s exactly where you learn something. And fail early, and loudly. Validate settings on start, develop in Development so service problems are caught at startup, and write log messages that say what happened, to what. An app that refuses to start with a clear message is far better than one that starts, and quietly does the wrong thing.
+And three habits from this chapter, which will save you hours. Read the startup lines. “Hosting environment”, “Content root path”, and “Now listening on” answer half of all “it doesn’t work” questions before you’ve written a line of debugging code. Predict, then run. Before an experiment, write down what you expect. When reality disagrees, as it did with the command-line provider appearing twice, that’s exactly where you learn something. And fail early, and loudly. Validate settings on start, develop in Development so service problems are caught at startup, and write log messages that say what happened, to what. An app that refuses to start with a clear message is far better than one that starts, and quietly does the wrong thing.
 
 ### Promises kept, and promises made
 
@@ -54,4 +54,4 @@ And three habits from this chapter, which will save you hours. Read the startup 
 | later | tests with a fake TimeProvider and a fake repository | 28 |
 | later | Production settings, logs and /health on a real server | 29 |
 
-Finally, let’s check our promises. Several earlier chapters said: we’ll explain this later. This chapter explained add singleton, lifetimes, middleware order, the Development environment, and logging. And it made new promises. Next chapter: databases and SQL. Chapter 23: a database behind the `ITaskRepository` interface, found through a connection string. Chapter 25: sign-in, the user on the context, and authorization doing real work. Chapter 28: tests, with a fake time provider and a fake repository. And Chapter 29: production settings, logs, and health checks on a real server.
+Finally, let’s check our promises. Several earlier chapters said: we’ll explain this later. This chapter explained `AddSingleton`, lifetimes, middleware order, the Development environment, and logging. And it made new promises. Next chapter: databases and SQL. Chapter 23: a database behind the `ITaskRepository` interface, found through a connection string. Chapter 25: sign-in, the user on the context, and authorization doing real work. Chapter 28: tests, with a fake time provider and a fake repository. And Chapter 29: production settings, logs, and health checks on a real server.

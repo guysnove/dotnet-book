@@ -13,7 +13,7 @@ lesson: 1
 >
 > The app needs the tasks, not a page with menus, buttons and styles around them.
 
-Let’s start with a realistic request. TaskFlow’s users like it, and someone asks: can our phone app show my tasks? Or: can I write a small script that adds a task every Monday? Or: can the task list update without reloading the whole page? In all three cases, the program needs the tasks themselves: titles, due dates, done or not. It doesn’t need menus, buttons, styles and footers around them. Today, TaskFlow can only send pages.
+Let’s start with a realistic request. TaskFlow’s users like it, and someone asks: “Can our phone app show my tasks?” Or: “Can I write a small script that adds a task every Monday?” Or: “Can the task list update without reloading the whole page?” In all three cases, the program needs the tasks themselves: titles, due dates, done or not. It doesn’t need menus, buttons, styles and footers around them. Today, TaskFlow can only send pages.
 
 So a program would have to download a whole page, and dig the tasks out of the HTML. That’s fragile: change one class name in a view, and the program breaks.
 
@@ -38,7 +38,7 @@ Here are the three kinds of client this chapter has in mind. JavaScript in a pag
 
 Same tasks, same database, same rules. Only the format of the answer changes.
 
-So TaskFlow will offer the same data in two forms. A page, for a person. Get `/tasks` answers with HTML: the data, wrapped in a layout. When something goes wrong, the person sees a friendly page explaining it. And an API, for a program. Get `/api/tasks` answers with JSON: only the data. When something goes wrong, the program gets a status code it can check, and a short JSON description of the problem. No page, because nobody would read it. Same tasks, same database, same rules about who owns what. Only the format of the answer changes. And as you’ll see, the controllers can share almost everything: the repository you already wrote does the real work.
+So TaskFlow will offer the same data in two forms. A page, for a person. GET `/tasks` answers with HTML: the data, wrapped in a layout. When something goes wrong, the person sees a friendly page explaining it. And an API, for a program. GET `/api/tasks` answers with JSON: only the data. When something goes wrong, the program gets a status code it can check, and a short JSON description of the problem. No page, because nobody would read it. Same tasks, same database, same rules about who owns what. Only the format of the answer changes. And as you’ll see, the controllers can share almost everything: the repository you already wrote does the real work.
 
 ### The plan for this chapter
 
@@ -72,7 +72,7 @@ API stands for application programming interface. Don’t let the long name worr
 | Cookie | TaskFlow.SignIn=… | who is asking (sent by the browser) |
 | Body | `{"title": "Order chairs", "priority": "High", "due": "2026-11-11", "projectId": 1}` | the new task |
 
-Let’s take one real request apart, the one that created a task later in this chapter. Every API request has the same parts as the page requests you studied in Chapter 16. The method: POST, which means create. The address: `/api/tasks`, the collection of tasks. A header, Content Type: `application/json`. It tells the server how to read the body. Without it, as you’ll see with the minimal API, the server can refuse the request. Another header, carrying the anti-forgery token. More on that later.
+Let’s take one real request apart, the one that created a task later in this chapter. Every API request has the same parts as the page requests you studied in Chapter 16. The method: POST, which means create. The address: `/api/tasks`, the collection of tasks. A header, `Content-Type: application/json`. It tells the server how to read the body. Without it, as you’ll see with the minimal API, the server can refuse the request. Another header, carrying the anti-forgery token. More on that later.
 
 The sign-in cookie, which the browser adds by itself. And the body: the new task, as JSON. A title, a priority, a due date, and a project id. That’s all an API request is: text, in a format both sides agreed on.
 
@@ -96,7 +96,7 @@ $ curl localhost:5135/api/tasks/2  -H "Cookie: TaskFlow.SignIn=…"
 
 Here’s what TaskFlow’s API sends for one task. This is JSON, which stands for JavaScript Object Notation. You first met it in [Chapter 3](../ch03/2-the-backend.md), and again in Chapter 21, with configuration files. It’s data as plain text, which any language can read: C#, JavaScript, Python, Swift on a phone. Curly braces surround an object. Inside, pairs of a name in quotes, a colon, and a value. Text values are in quotes, like the title. Numbers aren’t, like the id. True and false, and null, which means no value: this task has no due date and no project.
 
-Notice the names: id, title, priority, starting with a small letter. In C#, the properties are Id and Title, with capitals. ASP.NET Core converts the names automatically, because small first letters are the usual style in JSON, and in JavaScript. And notice what’s not here: no HTML, no layout. Just the task.
+Notice the names: `id`, `title`, `priority`, starting with a small letter. In C#, the properties are `Id` and `Title`, with capitals. ASP.NET Core converts the names automatically, because small first letters are the usual style in JSON, and in JavaScript. And notice what’s not here: no HTML, no layout. Just the task.
 
 ### JSON’s six kinds of value
 
@@ -128,9 +128,9 @@ And null: no value. A due date of null comes from a nullable `DateOnly`. And a d
 | DELETE | /api/tasks/2 | delete task 2 | no |
 | POST | /api/tasks/2/done | an action: mark done | no |
 
-In an API, the address names a thing, and the HTTP method says what to do with it. Here are the methods TaskFlow’s API will use. The things are called resources: here, tasks. Get `/api/tasks`: read the list. Get never changes anything. It only reads, so it’s safe to repeat. Get `/api/tasks/2`: read one task, number two. The id is part of the address. Post to `/api/tasks`: create a new task, described in JSON, in the request body. Put to `/api/tasks/2`: replace task two’s fields with the ones in the body. Delete `/api/tasks/2`: delete it.
+In an API, the address names a thing, and the HTTP method says what to do with it. Here are the methods TaskFlow’s API will use. The things are called resources: here, tasks. GET `/api/tasks`: read the list. GET never changes anything. It only reads, so it’s safe to repeat. GET `/api/tasks/2`: read one task, number two. The id is part of the address. POST to `/api/tasks`: create a new task, described in JSON, in the request body. PUT to `/api/tasks/2`: replace task two’s fields with the ones in the body. DELETE `/api/tasks/2`: delete it.
 
-And post to `/api/tasks/2/done`: an action that doesn’t fit neatly into create, read, update or delete. Using a POST, to a small address under the task, is a common way to express it. This style of design, with resources and methods, is often called REST. You don’t need to know the theory; you need consistent, predictable addresses.
+And POST to `/api/tasks/2/done`: an action that doesn’t fit neatly into create, read, update or delete. Using a POST, to a small address under the task, is a common way to express it. This style of design, with resources and methods, is often called REST. You don’t need to know the theory; you need consistent, predictable addresses.
 
 ### Safe, and repeatable
 
@@ -141,7 +141,7 @@ And post to `/api/tasks/2/done`: an action that doesn’t fit neatly into create
 | DELETE | yes | same final state (gone) | 204, then 404 |
 | POST | yes | two new tasks! | each POST creates one |
 
-Two words you’ll meet in API documentation: safe, and idempotent. Safe means the request never changes anything. Idempotent is a long word for: doing it twice has the same effect as doing it once. GET is safe: it only reads. You can repeat it as often as you like. That’s why browsers and tools feel free to repeat GET requests, and why a GET must never delete or change anything. PUT is idempotent: replacing a task with the same fields twice leaves it in the same state. With TaskFlow’s Version check, the second identical PUT would actually get a 409, because the version moved on. That’s our extra protection, on top of the rule.
+Two words you’ll meet in API documentation: safe, and idempotent. Safe means the request never changes anything. Idempotent is a long word for: doing it twice has the same effect as doing it once. GET is safe: it only reads. You can repeat it as often as you like. That’s why browsers and tools feel free to repeat GET requests, and why a GET must never delete or change anything. PUT is idempotent: replacing a task with the same fields twice leaves it in the same state. With TaskFlow’s `Version` check, the second identical PUT would actually get a 409, because the version moved on. That’s our extra protection, on top of the rule.
 
 DELETE is idempotent too. You saw it for real: the first delete gave 204, the second 404. Different status codes, but the same final state: the task is gone. POST is neither. Two identical POSTs create two tasks. That’s why a phone app shouldn’t blindly retry a POST after a network error: it might create a duplicate.
 
@@ -154,7 +154,7 @@ DELETE is idempotent too. You saw it for real: the first delete gave 204, the se
 | POST /api/task/new | POST /api/tasks | the collection receives new items |
 | GET /api/tasks/2/Details | GET /api/tasks/2 | the task’s address is the task |
 
-A few examples of address design. None of the confusing ones would stop working, but they make an API harder to guess and easier to misuse. Get `/api/getTasks` repeats itself. The method already says get. Use nouns in addresses, and let the method be the verb. Get `/api/delete` task: a dangerous one. Tools, browsers, and even link previews in chat apps may send GET requests on their own. A GET that deletes will, one day, delete something by accident. Post `/api/task/new`. Post to the collection, `/api/tasks`, is the usual way to say: add one to this collection.
+A few examples of address design. None of the confusing ones would stop working, but they make an API harder to guess and easier to misuse. GET `/api/getTasks` repeats itself. The method already says GET. Use nouns in addresses, and let the method be the verb. A GET address that deletes a task: a dangerous one. Tools, browsers, and even link previews in chat apps may send GET requests on their own. A GET that deletes will, one day, delete something by accident. POST `/api/task/new`. A POST to the collection, `/api/tasks`, is the usual way to say: add one to this collection.
 
 And the details of task two are simply `/api/tasks/2`. Plural collection names, ids in the path, methods for actions. Consistent addresses are easy to guess, which makes an API pleasant to use.
 
@@ -183,9 +183,9 @@ You may also meet a fifth method, PATCH. Where PUT replaces all the editable fie
 | 409 | Conflict | someone changed the task since you read it |
 | 500 | Internal Server Error | a bug on the server |
 
-For a page, the status code mattered less, because a person reads the page. For a program, the status code is the first thing it checks. Here are the ones you’ll see TaskFlow’s API send, all real, later in this chapter. 200 OK: here’s what you asked for. 201 Created: a new task exists now. A Location header tells the client the new task’s address. 204 No Content: it worked, and there’s nothing to send back, for example after a delete. 400 Bad Request: the input is wrong, and the body explains what’s wrong, field by field. 401 Unauthorized. Despite the name, it means: you’re not authenticated.
+For a page, the status code mattered less, because a person reads the page. For a program, the status code is the first thing it checks. Here are the ones you’ll see TaskFlow’s API send, all real, later in this chapter. 200 OK: here’s what you asked for. 201 Created: a new task exists now. A `Location` header tells the client the new task’s address. 204 No Content: it worked, and there’s nothing to send back, for example after a delete. 400 Bad Request: the input is wrong, and the body explains what’s wrong, field by field. 401 Unauthorized. Despite the name, it means: you’re not authenticated.
 
-In other words, please sign in. 404 Not Found: no such task. Or, as you learned in the last chapter, no such task for you. 409 Conflict: somebody changed the task since you read it. You built that check, with the Version column, in Chapter 24. And 500: an error on the server, which means a bug. A well-built API should never send it on purpose. The rule of thumb: codes in the two hundreds mean success, four hundreds mean the client did something wrong, and five hundreds mean the server did.
+In other words, please sign in. 404 Not Found: no such task. Or, as you learned in the last chapter, no such task for you. 409 Conflict: somebody changed the task since you read it. You built that check, with the `Version` column, in Chapter 24. And 500: an error on the server, which means a bug. A well-built API should never send it on purpose. The rule of thumb: codes in the two hundreds mean success, four hundreds mean the client did something wrong, and five hundreds mean the server did.
 
 ### Which code? A decision path for TaskFlow’s API
 
@@ -230,7 +230,7 @@ Transfer-Encoding: chunked
 {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Not Found","status":404,"traceId":"00-…-00"}
 ```
 
-When an API says no, it should still say why, in a form programs understand. ASP.NET Core uses a standard format for that, called `ProblemDetails`. Here’s a real one: task 99 doesn’t exist. 404 not found. The body is JSON, with a type, which is a link to the part of the HTTP standard that defines the status. A title, Not Found. The status again. And a trace id, which also appears in the server’s logs, so a developer can find exactly this request later. Any client, in any language, can read these fields.
+When an API says no, it should still say why, in a form programs understand. ASP.NET Core uses a standard format for that, called `ProblemDetails`. Here’s a real one: task 99 doesn’t exist. 404 not found. The body is JSON, with a type, which is a link to the part of the HTTP standard that defines the status. A title, “Not Found”. The status again. And a trace id, which also appears in the server’s logs, so a developer can find exactly this request later. Any client, in any language, can read these fields.
 
 ### ProblemDetails: the fields
 
@@ -243,6 +243,6 @@ When an API says no, it should still say why, in a form programs understand. ASP
 | errors | `{ "Title": ["A title needs…"] }` | validation errors, per field |
 | traceId | 00-…-00 | find this request in the logs |
 
-The `ProblemDetails` format is a published standard, so it’s worth knowing its fields. You’ll see all of them in TaskFlow’s answers. Type: a link identifying the kind of problem. ASP.NET Core uses links to the HTTP standard. Title: a short summary, for humans. Status: the status code again, so it’s still there if the JSON is saved somewhere on its own. Detail: more explanation, or what to do. TaskFlow’s conflict answer uses it. Errors: added by ASP.NET Core for validation problems, with a list of messages for each field.
+The `ProblemDetails` format is a published standard, so it’s worth knowing its fields. You’ll see all of them in TaskFlow’s answers. `type`: a link identifying the kind of problem. ASP.NET Core uses links to the HTTP standard. `title`: a short summary, for humans. `status`: the status code again, so it’s still there if the JSON is saved somewhere on its own. `detail`: more explanation, or what to do. TaskFlow’s conflict answer uses it. `errors`: added by ASP.NET Core for validation problems, with a list of messages for each field.
 
-And trace id: an identifier for this exact request, which tools that collect logs can use to find it. When a user reports an error, ask for the trace id.
+And `traceId`: an identifier for this exact request, which tools that collect logs can use to find it. When a user reports an error, ask for the trace id.

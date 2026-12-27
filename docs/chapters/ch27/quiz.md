@@ -25,7 +25,7 @@ chapter: 27
 | Secrets outside the code | ready | user secrets set up; none needed yet |
 | Automated tests for all of this | ✗ | next chapter |
 
-Here’s a security review of TaskFlow, as it stands, with the evidence for each line, all from real tests in this book. Passwords: salted, slow hashes, and lockout. Tested in Chapter 25. Sign-in for every page, and owner filters. Ben got 404. Anti-forgery tokens on forms and the API: 400 without one. SQL only through EF Core, with parameters. You saw at Trim in the log. No `Html.Raw`, and text content in JavaScript. The search found none, and Ben’s name appeared as text. Security headers, and the Content Security Policy, which blocked the handler. HTTPS redirection, and HSTS in production. Rate limits, with real 420 nines. Secrets: ready. User secrets are set up, though TaskFlow doesn’t need any yet.
+Here’s a security review of TaskFlow, as it stands, with the evidence for each line, all from real tests in this book. Passwords: salted, slow hashes, and lockout. Tested in Chapter 25. Sign-in for every page, and owner filters. Ben got 404. Anti-forgery tokens on forms and the API: 400 without one. SQL only through EF Core, with parameters. You saw `@Trim` in the log. No `Html.Raw`, and `textContent` in JavaScript. The search found none, and Ben’s name appeared as text. Security headers, and the Content Security Policy, which blocked the handler. HTTPS redirection, and HSTS in production. Rate limits, with real 429s. Secrets: ready. User secrets are set up, though TaskFlow doesn’t need any yet.
 
 And the one cross: automated tests. Every check here was done by hand, or by a script. If someone breaks one next month, nobody will notice until it’s too late. That’s the next chapter.
 
@@ -68,7 +68,7 @@ To close the loop, here’s every attack you’ve seen tried against TaskFlow in
 - Rate limiting: 429, shared counters, real trade-offs.
 - Secrets: user secrets in development, environment variables on servers; check packages.
 
-Let’s summarise. Defence in depth: several independent layers, each one tested, because each one can fail. Injection: never glue input into SQL. Use parameters, LINQ, or From Sql, not From Sql Raw with strings. Cross-site scripting: Razor encodes for you. `Html.Raw` and `innerHTML` switch that off. Security headers: a Content Security Policy, which blocked the case study’s attack, plus nosniff, referrer policy and permissions policy. HTTPS redirection everywhere, and HSTS in Production, which skips localhost on purpose. Rate limiting, with 429, shared counters, and real trade-offs. And secrets: user secrets while developing, environment variables on servers. And check your packages for known problems.
+Let’s summarise. Defence in depth: several independent layers, each one tested, because each one can fail. Injection: never glue input into SQL. Use parameters, LINQ, or `FromSql`, not `FromSqlRaw` with strings. Cross-site scripting: Razor encodes for you. `Html.Raw` and `innerHTML` switch that off. Security headers: a Content Security Policy, which blocked the case study’s attack, plus `nosniff`, a referrer policy and a permissions policy. HTTPS redirection everywhere, and HSTS in Production, which skips localhost on purpose. Rate limiting, with 429, shared counters, and real trade-offs. And secrets: user secrets while developing, environment variables on servers. And check your packages for known problems.
 
 ### Key terms from this chapter
 
@@ -120,9 +120,9 @@ Security is a big field, and this chapter is an introduction. Here are three fre
 
 | File or folder | What’s inside |
 | --- | --- |
-| code/TaskFlow | headers, CSP, rate limits, user secrets id |
-| code/SecurityLab | injection and encoding experiments |
-| code/CaseStoredXss | the case study, with the headers switch |
-| code/Solutions/TaskFlowPractice | solutions A and B |
+| code/27/TaskFlow | headers, CSP, rate limits, user secrets id |
+| code/27/SecurityLab | injection and encoding experiments |
+| code/27/CaseStoredXss | the case study, with the headers switch |
+| code/27/Solutions/TaskFlowPractice | solutions A and B |
 
-Everything is in the `code/27` folder of the [book’s code](https://github.com/guysnove/dotnet-book/tree/main/code/27). TaskFlow, with the headers, the policy, and the rate limits. Security Lab, for the injection experiments. Case Stored XSS, to reproduce the case study. The solutions. The exercises are on the [practice page](practice.md), including Ben’s sixty-character name. To read more, use Microsoft’s documentation for each feature, and the OWASP Cheat Sheet Series, which has a short, practical page on almost every topic in this chapter. It’s one of the best free security references for developers.
+Everything is in the `code/27` folder of the [book’s code](https://github.com/guysnove/dotnet-book/tree/main/code/27). TaskFlow, with the headers, the policy, and the rate limits. `SecurityLab`, for the injection experiments. `CaseStoredXss`, to reproduce the case study. The solutions. The exercises are on the [practice page](practice.md), including Ben’s sixty-character name. To read more, use Microsoft’s documentation for each feature, and the OWASP Cheat Sheet Series, which has a short, practical page on almost every topic in this chapter. It’s one of the best free security references for developers.

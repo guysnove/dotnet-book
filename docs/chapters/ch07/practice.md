@@ -80,7 +80,7 @@ Sunny Cafe's owner adds a rule: "Students get 15% off, but never together with t
 
 ## Answers
 
-Every program below was built and run with .NET SDK 10.0.114; the outputs shown are real. Full projects are in `code/`.
+Every program below was built and run with .NET SDK 10.0.114; the outputs shown are real. Full projects are in `code/07/`.
 
 <details class="answer" markdown="1"><summary>Exercise 1</summary>
 

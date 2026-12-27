@@ -12,7 +12,7 @@ Your work is saved in this browser. The book’s own answers are at the end of t
 These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. `Server.SignIn(2, "Ben")` signs somebody in for the next requests. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 ## Before you start
-- .NET 10 SDK, `dotnet-ef`, sqlite3. Code in `ch25/code`: TaskFlow (port 5135), PasswordLab, CaseIdor (port 5431), IdentityDemo (port 5168), Solutions/TaskFlowPractice (port 5441).
+- .NET 10 SDK, `dotnet-ef`, sqlite3. Code in `code/25`: TaskFlow (port 5135), PasswordLab, CaseIdor (port 5431), IdentityDemo (port 5168), Solutions/TaskFlowPractice (port 5441).
 - Every output in the answers is real: .NET SDK 10.0.114, EF Core 10.0.14, captured on Sunday 8 November 2026. Timings (PasswordLab `speed`) depend on your computer.
 - Two people on one computer: a normal window + a private window, two browsers, or two browser profiles.
 

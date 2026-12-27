@@ -21,7 +21,7 @@ So far, we tested code that already existed. Many developers like to work the ot
 >
 > True when the task isn’t done, and is due between today and today + days, inclusive. Today, this rule is hidden inside a view component.
 
-The feature. The menu shows how many tasks are due soon, using a rule hidden inside the `OverdueSummaryViewComponent`, written as a lambda. Rules hidden in a view component are hard to test, and easy to break. So we’ll give Task Item a method, Is `DueSoon`, with today and a number of days. True when the task isn’t done, and its due date is between today and today plus days, both included. Due today counts as soon. Due yesterday doesn’t: that’s overdue. Let’s write that down as tests, before writing the method.
+The feature. The menu shows how many tasks are due soon, using a rule hidden inside the `OverdueSummaryViewComponent`, written as a lambda. Rules hidden in a view component are hard to test, and easy to break. So we’ll give `TaskItem` a method, `IsDueSoon`, with today and a number of days. True when the task isn’t done, and its due date is between today and today plus days, both included. Due today counts as soon. Due yesterday doesn’t: that’s overdue. Let’s write that down as tests, before writing the method.
 
 [Write it here and check it](practice.md#red-to-green){ .btn }
 
@@ -33,7 +33,7 @@ Here are the tests, written first. A theory with five cases, for a two-day windo
 
 {{code 28/TaskFlow.Tests/Unit/IsDueSoonTests.cs 19-34}}
 
-And two facts: a done task is never due soon, and a task with `NoDueDate` is never due soon.
+And two facts: a done task is never due soon, and a task with no due date is never due soon.
 
 ### Boundary values: where bugs live
 
@@ -65,7 +65,7 @@ TaskFlow.Tests/Unit/IsDueSoonTests.cs(19,37): error CS1061: 'TaskItem' does not 
 Build FAILED.
 ```
 
-Running it. The first red isn’t even a test failure: the build fails. Error CS1061: `TaskItem` does not contain a definition for `IsDueSoon`. One error for each place the tests call it. That’s expected, and it’s useful: the compiler is now telling us exactly what to write.
+Running it. The first red isn’t even a test failure: the build fails. Error CS1061: `TaskItem` has no definition for `IsDueSoon`. One error for each place the tests call it. That’s expected, and it’s useful: the compiler is now telling us exactly what to write.
 
 ### A first version, with a mistake
 
@@ -96,7 +96,7 @@ Actual:   False
 Failed!  - Failed:     2, Passed:     5, Skipped:     0, Total:     7, Duration: 383 ms - TaskFlow.Tests.dll (net10.0)
 ```
 
-Running only these tests, with `--filter`, and part of their full name. Two failures. The first: `IsDueSoon` Two Day Window, `dueInDays` zero, expected true. The error message: `Assert.Equal` failure, values differ. Expected true, actual false. Then the stack trace, ending at the file and line of the assertion. The second: `dueInDays` two, expected true, actual false. And the summary: failed two, passed five. Now read the cases, not the code: today fails, and the last day fails. Both edges. Greater than should have been greater than or equal, and less than should have been less than or equal. Both ends of the window were left out. A classic off-by-one mistake, and the tests caught it before any user did.
+I ran only these tests, with `--filter`, and part of their full name. Two failures. The first is the two-day window test, with `dueInDays` 0. The error message says that `Assert.Equal` failed: it expected true, and got false. Then the stack trace, ending at the file and line of the assertion. The second is the same test with `dueInDays` 2: it expected true, and got false. And the summary: failed two, passed five. Now read the cases, not the code: today fails, and the last day fails. Both edges. `>` should have been `>=`, and `<` should have been `<=`. Both ends of the window were left out. A classic off-by-one mistake, and the tests caught it before any user did.
 
 ### Quick check
 
@@ -106,7 +106,7 @@ Running only these tests, with `--filter`, and part of their full name. Two fail
 
 {{code 28/TaskFlow/Models/TaskItem.cs 31-35}}
 
-The fix: greater than or equal to today, and less than or equal to today plus days. And the comment says it plainly: inclusive. Notice the null case needs no special code: if Due is null, comparisons with a nullable date are simply false, which is what the test expects.
+The fix: greater than or equal to today, and less than or equal to today plus days. And the comment says it plainly: inclusive. Notice the null case needs no special code: if `Due` is `null`, comparisons with a nullable date are simply false, which is what the test expects.
 
 ### Green
 
@@ -138,7 +138,7 @@ Here’s a side effect of test-first work: the list of tests reads like a specif
 >
 > Runs the tests again every time you save a file: useful during red-green-refactor.
 
-A small tip for test-first work: dotnet watch test runs the tests again every time you save a file. You write a line, save, and see red or green a few seconds later. One honest note from Chapter 16: in the container I record in, dotnet watch didn’t detect file changes, so I haven’t shown it here. On a normal computer, it works well, and Visual Studio’s Test Explorer has a similar option, to run tests after every build.
+A small tip for test-first work: `dotnet watch test` runs the tests again every time you save a file. You write a line, save, and see red or green a few seconds later. One honest note from Chapter 16: on the computer I used for this book, `dotnet watch` didn’t detect file changes, so I haven’t shown it here. On a normal computer, it works well, and Visual Studio’s Test Explorer has a similar option, to run tests after every build.
 
 ### Refactor: the view component uses the tested rule
 

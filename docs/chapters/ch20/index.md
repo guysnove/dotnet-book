@@ -10,7 +10,7 @@ TaskFlow’s pages work well, but as an app grows, the same pieces of HTML start
 
 You’ll also make TaskFlow’s task list work properly on phones. As always, everything you’ll see was really built and run, on .NET 10, and checked in Chromium, including two mistakes that are very easy to make with these tools, and their real error messages.
 
-Here’s what you need. First, TaskFlow, as you left it at the end of Chapter 19. If yours differs, the code folder has this chapter’s starting point and finished version. Second, a new playground called UI Lab, for the examples that don’t belong in TaskFlow, like two addresses on one form, or a weather widget. You run it with dotnet run, like every project. Two broken copies of TaskFlow, each with one mistake made on purpose, so you can see the real errors on your own machine. And the solutions to the independent exercises. Nothing needs to be installed: everything uses what ASP.NET Core already includes.
+Here’s what you need. First, TaskFlow, as you left it at the end of Chapter 19. If yours differs, the code folder has this chapter’s starting point and finished version. Second, a new playground called `UiLab`, for the examples that don’t belong in TaskFlow, like two addresses on one form, or a weather widget. You run it with `dotnet run`, like every project. Two broken copies of TaskFlow, each with one mistake made on purpose, so you can see the real errors on your own machine. And the solutions to the independent exercises. Nothing needs to be installed: everything uses what ASP.NET Core already includes.
 
 ## What you will be able to do
 

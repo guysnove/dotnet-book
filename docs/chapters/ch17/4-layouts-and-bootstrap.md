@@ -21,15 +21,15 @@ Then the layout runs. Where the layout says `@RenderBody`, the view’s HTML is 
 
 Here’s the top of the layout, in `Views/Shared/_Layout.cshtml`. Files whose names start with an underscore aren’t pages on their own. They’re used by other views. Line 6: the title. It’s `@ViewData["Title"] - TaskFlow`. The view set `ViewData["Title"]` in its code block, and the layout reads it. That’s why the Greet page’s title was `Greeting - MvcBasics`, and the home page’s was `Home Page - TaskFlow`. `ViewData` is a simple dictionary, a set of named values, that views and layouts share. Because the view runs first, the value is already there when the layout needs it.
 
-Line 7: a script tag for import maps, a feature for JavaScript modules. This app doesn’t use any, so ASP.NET Core leaves it out of the HTML it sends. You can see that in the real HTML: the line is simply missing. Lines 8 to 10: three stylesheets. Their addresses start with a tilde, the wavy line. In Razor, tilde /means the root of the website, which is wwwroot. The browser receives `/lib/bootstrap`, and so on. `asp-append-version="true"` is a tag helper that adds the `?v=` version code you saw in the network list, so that browsers always get the newest copy of your CSS after you change it.
+Line 7: a script tag for import maps, a feature for JavaScript modules. This app doesn’t use any, so ASP.NET Core leaves it out of the HTML it sends. You can see that in the real HTML: the line is simply missing. Lines 8 to 10: three stylesheets. Their addresses start with a tilde, the wavy line. In Razor, `~/` means the root of the website, which is wwwroot. The browser receives `/lib/bootstrap`, and so on. `asp-append-version="true"` is a tag helper that adds the `?v=` version code you saw in the network list, so that browsers always get the newest copy of your CSS after you change it.
 
 ### _Layout.cshtml: the body
 
 {{code 17/TaskFlow/Views/Shared/_Layout.cshtml 40-55}}
 
-And here’s the bottom of the layout. Lines 40 to 44: a div with the Bootstrap class container, which keeps the content to a comfortable width, and the main element. The template wrote `role="main"` on it; I removed that, for a reason you’ll see in the quality checks. Line 42: `@RenderBody`. This is where each view’s HTML goes. Every layout must have exactly one `RenderBody`. Lines 46 to 51: the footer, with a tag helper link to the privacy page. I added the words, built in Chapter 17 to TaskFlow’s footer, and split the line in two, to keep it readable.
+And here’s the bottom of the layout. Lines 40 to 44: a div with the Bootstrap class `container`, which keeps the content to a comfortable width, and the main element. The template wrote `role="main"` on it; I removed that, for a reason you’ll see in the quality checks. Line 42: `@RenderBody`. This is where each view’s HTML goes. Every layout must have exactly one `RenderBody`. Lines 46 to 51: the footer, with a tag helper link to the privacy page. I added the words “built in Chapter 17” to TaskFlow’s footer, and split the line in two, to keep it readable.
 
-Lines 52 to 54: three scripts: jQuery, Bootstrap’s JavaScript, which opens the phone menu, and the site’s own script, which is empty for now. And line 55: `RenderSectionAsync`, scripts, required false. A section is an optional extra slot. A view can fill it with `@section` scripts, curly brackets, to add a script only on that page. Required false means views don’t have to. You’ll use sections in Chapter 19, for form validation.
+Lines 52 to 54: three scripts: jQuery, Bootstrap’s JavaScript, which opens the phone menu, and the site’s own script, which is empty for now. And line 55: `RenderSectionAsync("Scripts", required: false)`. A section is an optional extra slot. A view can fill it with `@section Scripts { }`, to add a script only on that page. `required: false` means views don’t have to. You’ll use sections in Chapter 19, for form validation.
 
 ### Who chooses the layout? _ViewStart.cshtml
 
@@ -41,7 +41,7 @@ How does every view know to use this layout? Through `_ViewStart.cshtml`, in the
 
 {{code 17/TaskFlow/Views/_ViewImports.cshtml 1-3}}
 
-And `_ViewImports.cshtml`. Its lines apply to every view in the folder, and its subfolders. Lines 1 and 2: `@using` TaskFlow, and `@using` `TaskFlow.Models`. Like using lines in C#, they mean views can write task item, instead of `TaskFlow.Models.TaskItem`. That’s why the Greet view could say `@model` Greeting, without a namespace. And line 3: at add tag helper, star, comma, `Microsoft.ASP`.NET Core dot `Mvc.TagHelpers`. This switches on all the built-in tag helpers. If you ever see `asp-` attributes appearing unchanged in your HTML, check that this line is present.
+And `_ViewImports.cshtml`. Its lines apply to every view in the folder, and its subfolders. Lines 1 and 2: `@using TaskFlow`, and `@using TaskFlow.Models`. Like `using` lines in C#, they mean views can write `TaskItem`, instead of `TaskFlow.Models.TaskItem`. That’s why the Greet view could say `@model Greeting`, without a namespace. And line 3: `@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers`. This switches on all the built-in tag helpers. If you ever see `asp-` attributes appearing unchanged in your HTML, check that this line is present.
 
 ### Three ways to pass data to a view
 
@@ -52,7 +52,7 @@ And `_ViewImports.cshtml`. Its lines apply to every view in the folder, and its 
 | ViewBag | `ViewBag.Title = "About";` | no: dynamic | the same as ViewData |
 | TempData | `TempData["Message"] = "…";` | no | a message that must survive a redirect |
 
-You’ve now seen several ways for a controller, or a view, to pass data along. Let’s compare them, because beginners often mix them up. The model: the controller passes it with View, and the view declares its type with `@model`. The compiler checks every use, as you’ll see in the debugging section. Use the model for the page’s main data. This should be your first choice. `ViewData`: a dictionary of named values. Fine for small extras, like the page’s title.
+You’ve now seen several ways for a controller, or a view, to pass data along. Let’s compare them, because beginners often mix them up. The model: the controller passes it with `View`, and the view declares its type with `@model`. The compiler checks every use, as you’ll see in the debugging section. Use the model for the page’s main data. This should be your first choice. `ViewData`: a dictionary of named values. Fine for small extras, like the page’s title.
 
 But the name is just text in quotes, so a spelling mistake isn’t caught: you just get nothing. `ViewBag`: the same storage as `ViewData`, written with a dot instead of square brackets. It’s dynamic, which means the compiler doesn’t check it either. You’ll see it in older examples online. This book uses `ViewData`, because it’s clearer that the values aren’t checked. And `TempData`, which keeps a value until the next request reads it, even across a redirect. You’ll use it in TaskFlow for a success message, shown once, after adding a task.
 
@@ -69,7 +69,7 @@ But the name is just text in quotes, so a spelling mistake isn’t caught: you j
 
 If you look at the HTML of any page, you’ll notice odd attributes, like `b-` followed by ten letters and numbers. Here’s the real start of TaskFlow’s header. They come from a feature called CSS isolation. The template includes a file called `_Layout.cshtml.css`, next to the layout. Its rules should apply only to the layout’s elements. So when the app is built, ASP.NET Core gives every element in the layout this extra attribute, and rewrites the CSS rules to match only elements that have it.
 
-The result is the TaskFlow dot `styles.css` file you saw in the network list. You don’t need to do anything with this. It’s just good to know what those attributes are, so they don’t worry you. For TaskFlow, I’ll put my own CSS in `wwwroot/css/site.css`, as you did in Chapter 13.
+The result is the `TaskFlow.styles.css` file you saw in the network list. You don’t need to do anything with this. It’s just good to know what those attributes are, so they don’t worry you. For TaskFlow, I’ll put my own CSS in `wwwroot/css/site.css`, as you did in Chapter 13.
 
 ## Bootstrap {: data-t="3462" }
 
@@ -85,9 +85,9 @@ The result is the TaskFlow dot `styles.css` file you saw in the network list. Yo
 | `badge text-bg-danger` | a small coloured label, like “Overdue” |
 | `form-control form-select mb-3` | full-width form fields, with space below |
 
-The template uses Bootstrap, so TaskFlow will too. Bootstrap is a large CSS file with ready-made classes. You add a class to an element, and it gets a finished look. You wrote all your CSS by hand in Chapters 13 and 14, which is the best way to learn. Bootstrap is a shortcut that many real projects use. Container centres the content. Navbar and its friends make the menu bar. BTN makes a button. BTN primary makes it blue, and BTNSM makes it small.
+The template uses Bootstrap, so TaskFlow will too. Bootstrap is a large CSS file with ready-made classes. You add a class to an element, and it gets a finished look. You wrote all your CSS by hand in Chapters 13 and 14, which is the best way to learn. Bootstrap is a shortcut that many real projects use. `container` centres the content. `navbar` and its friends make the menu bar. `btn` makes a button. `btn-primary` makes it blue, and `btn-sm` makes it small.
 
-You can put these classes on a link too, so that it looks like a button. Table gives a tidy table. Alert makes a coloured message box: alert success is green, and alert danger is red. Badge makes a small label. Text BG danger makes it red with white text, which TaskFlow uses for overdue. And form control and form select style form fields, while MB three adds a margin at the bottom. You don’t need to learn Bootstrap by heart. Its documentation, at get `bootstrap.com`, has examples you can copy. The link is in your resources.
+You can put these classes on a link too, so that it looks like a button. `table` gives a tidy table. `alert` makes a coloured message box: `alert-success` is green, and `alert-danger` is red. `badge` makes a small label. `text-bg-danger` makes it red with white text, which TaskFlow uses for overdue. And `form-control` and `form-select` style form fields, while `mb-3` adds a margin at the bottom. You don’t need to learn Bootstrap by heart. Its documentation, at [getbootstrap.com](https://getbootstrap.com), has examples you can copy.
 
 ## Guided exercise 1 {: data-t="3550" }
 
@@ -101,7 +101,7 @@ Time for the first guided exercise.
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-The finished code is in this chapter’s code folder, in the TaskFlow project. Step one: in home controller, add an action called About, that returns View. Step two: create the view, `Views/Home/About.cshtml`, with a title in `ViewData`, an h one, and a short paragraph about TaskFlow. Step three: in the layout, replace the Privacy link in the menu with two links, My tasks, pointing to the tasks controller’s Index, and About, pointing to the home controller’s About. Use tag helpers, not typed addresses.
+The finished code is in this chapter’s code folder, in the TaskFlow project. Step one: in `HomeController`, add an action called About, that returns `View()`. Step two: create the view, `Views/Home/About.cshtml`, with a title in `ViewData`, an h1, and a short paragraph about TaskFlow. Step three: in the layout, replace the Privacy link in the menu with two links, My tasks, pointing to the tasks controller’s Index, and About, pointing to the home controller’s About. Use tag helpers, not typed addresses.
 
 Then stop the app, with Control and C, run it again, and test every link. Here’s what I did, and what happened.
 
@@ -111,13 +111,13 @@ Then stop the app, with Control and C, run it again, and test every link. Here�
 
 {{code 17/TaskFlow/Controllers/HomeController.cs 14-23}}
 
-Step one. Here’s the About action, below Privacy. A comment, with the address it answers, which is a helpful habit. Then a public method returning `IActionResult`, which returns View. Because the method is called About, View will look for `Views/Home/About.cshtml`.
+Step one. Here’s the About action, below Privacy. A comment, with the address it answers, which is a helpful habit. Then a public method returning `IActionResult`, which returns `View()`. Because the method is called About, `View` will look for `Views/Home/About.cshtml`.
 
 ### Step 2: Views/Home/About.cshtml
 
 {{code 17/TaskFlow/Views/Home/About.cshtml 1-8}}
 
-Step two: the view. A code block that sets the title to About. An h one. And two paragraphs. Honest ones: at this stage, TaskFlow keeps its tasks in the server’s memory, so they disappear when the app stops. There’s no `@model` line, because this page doesn’t need any data.
+Step two: the view. A code block that sets the title to About. An h1. And two paragraphs. Honest ones: at this stage, TaskFlow keeps its tasks in the server’s memory, so they disappear when the app stops. There’s no `@model` line, because this page doesn’t need any data.
 
 ### Step 3: the menu in _Layout.cshtml
 

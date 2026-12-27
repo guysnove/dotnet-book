@@ -32,7 +32,7 @@ A debugger is a tool that lets you pause your program at any line, while it’s 
 
 Here’s the debugger’s vocabulary. The names are almost the same in every debugger, in every language. A breakpoint is a line where the program will pause. In VS Code, you click in the margin to the left of a line number, and a red dot appears. Or you press F9. Start debugging runs your program with the debugger attached. In VS Code, F5. Step over runs the current line, then pauses on the next. If the line calls a method, the method runs completely, without stopping. F10. Step into is the same, except that if the line calls one of your methods, you go inside it, and pause on its first line. F11.
 
-Step out finishes the current method, and pauses back where it was called from. Shift and F11. Continue runs normally until the next breakpoint, or the end of the program. F5 again. And the call stack shows the chain of method calls that led to where you are: a live version of the stack trace you read earlier.
+Step out finishes the current method, and pauses back where it was called from. Shift + F11. Continue runs normally until the next breakpoint, or the end of the program. F5 again. And the call stack shows the chain of method calls that led to where you are: a live version of the stack trace you read earlier.
 
 ### Debugging in VS Code: what you’ll see
 
@@ -45,7 +45,7 @@ Step out finishes the current method, and pauses back where it was called from. 
 
 Here’s what debugging looks like in VS Code, with the C# Dev Kit from Chapter 4. This is a description of the screen: menus can move a little between versions. After this, I’ll show you a real debugging session, from a command-line debugger, so you can see the real values. Click to the left of a line number. A red dot appears: that’s your breakpoint. Press F5, or open the Run and Debug view on the left, and click its button.
 
-The first time, VS Code may ask you to choose C#, and which project to run. When the program reaches the breakpoint, it pauses. The line about to run is highlighted, and a small toolbar appears, with buttons for continue, step over, step into, step out, restart, and stop. On the left, the Variables panel shows every local variable and its current value. Objects can be expanded with a little arrow, to see their properties. This is where your ToString overrides pay off. Below it, the Watch panel lets you type any expression, like total plus one, and see its value change as you step.
+The first time, VS Code may ask you to choose C#, and which project to run. When the program reaches the breakpoint, it pauses. The line about to run is highlighted, and a small toolbar appears, with buttons for continue, step over, step into, step out, restart, and stop. On the left, the Variables panel shows every local variable and its current value. Objects can be expanded with a little arrow, to see their properties. This is where your ToString overrides pay off. Below it, the Watch panel lets you type any expression, like `total + 1`, and see its value change as you step.
 
 And the Call Stack panel shows which methods led here. And you can simply hover your mouse over a variable in the code to see its value. That’s all you need to begin. Now let’s find a real bug.
 
@@ -65,9 +65,9 @@ The real output: 7.50. Not 14.10. Somehow, 6.60 went missing. Time to look insid
 
 {{picture 10-130-0 | Pausing at a breakpoint. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ break Program.cs:11; Breakpoint 1 at Program.cs:11; $ run; stopped, reason: breakpoint 1 hit; frame = OrderTotal() at .../BuggyTotal/Program.cs:11; $ print i; i=1; $ print total; total = 0; $ print amounts[i]; amounts[i] = 7.50}}
 
-Here’s a real debugging session, using a free command-line debugger called netcoredbg. The commands are typed, but they do exactly what VS Code’s buttons do. First: set a breakpoint on line 11, the line that adds to the total. Run. The program starts, and pauses at the breakpoint, inside OrderTotal, at line 11. This is the very first time the loop body runs. Now ask questions. What’s i? One. Hmm. Interesting. What’s total? Zero, as expected.
+Here’s a real debugging session, using a free command-line debugger called netcoredbg. The commands are typed, but they do exactly what VS Code’s buttons do. First: set a breakpoint on line 11, the line that adds to the total. Run. The program starts, and pauses at the breakpoint, inside OrderTotal, at line 11. This is the very first time the loop body runs. Now ask questions. What’s `i`? One. Interesting. What’s `total`? Zero, as expected.
 
-And what’s amounts of i, the amount about to be added? 7.50. That’s the second amount. The very first time we add something, we’re adding the second line. So 6.60 is being skipped: the loop starts at one, but arrays start at zero. We’ve found the bug, by looking, not guessing.
+And what’s `amounts[i]`, the amount about to be added? 7.50. That’s the second amount. The very first time we add something, we’re adding the second line. So 6.60 is being skipped: the loop starts at one, but arrays start at zero. We’ve found the bug, by looking, not guessing.
 
 ### Call stack and stepping
 
@@ -77,23 +77,23 @@ Let’s see a few more tools while we’re paused. Backtrace shows the call stac
 
 {{picture 10-132-0 | Call stack and stepping. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ continue; Total: 7.50; stopped, reason: exited, exit-code: 0}}
 
-Continue lets the program finish, and it prints 7.50 as before. The fix is one character: `int i = 0`. The fixed version, in this chapter’s solutions, prints 14.10. One more tip: in VS Code, you could also have added a watch on amounts of i, and watched it change at every step.
+Continue lets the program finish, and it prints 7.50 as before. The fix is one character: `int i = 0`. The fixed version, in this chapter’s solutions, prints 14.10. One more tip: in VS Code, you could also have added a watch on `amounts[i]`, and watched it change at every step.
 
 ### ConditionalBreak: one bad order in a hundred
 
 {{code 10/ConditionalBreak/Program.cs 1-14}}
 
-What if the bug only shows up on the 70 third time round a loop? Stepping 72 times would be painful. Here’s a program called ConditionalBreak, which adds up a hundred orders. One of them, set on line 7, is a broken minus 50 which I’ve added on purpose. In real life, you wouldn’t know which one.
+What if the bug only shows up on the 73rd time round a loop? Stepping 72 times would be painful. Here’s a program called ConditionalBreak, which adds up a hundred orders. One of them, set on line 7, is a broken minus 50, which I’ve added on purpose. In real life, you wouldn’t know which one.
 
 {{output 10/ConditionalBreak}}
 
-The day total is 738 which looks plausible. But someone checking the till says it’s too low. Let’s ask the debugger to stop only when an order is negative.
+The day total is 738, which looks plausible. But someone checking the till says it’s too low. Let’s ask the debugger to stop only when an order is negative.
 
 ### A conditional breakpoint
 
 {{picture 10-135-0 | A conditional breakpoint. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ break Program.cs:12 if orders[i] < 0; Breakpoint 1 at Program.cs:12; $ run; stopped, reason: breakpoint 1 hit; frame = <Main>$() at .../ConditionalBreak/Program.cs:12; $ print i; 1 = 72; $ print orders[i]; orders[72] = -50.00m; $ print total; total = 571.00}}
 
-The real session. The breakpoint on line 12 has a condition: if orders of i is less than zero. The program only pauses when that’s true. Run. It races through the first 72 orders without stopping, and pauses once. I is 72 and that order is minus 50. Found it, in one step. And the total so far is 571. In VS Code, you do the same by right-clicking the red dot, choosing Edit Breakpoint, and typing the condition.
+The real session. The breakpoint on line 12 has a condition: `if (orders[i] < 0)`. The program only pauses when that’s true. Run. It races through the first 72 orders without stopping, and pauses once. `i` is 72, and that order is minus 50. Found it, in one step. And the total so far is 571. In VS Code, you do the same by right-clicking the red dot, choosing Edit Breakpoint, and typing the condition.
 
 There’s also a logpoint: a breakpoint that doesn’t pause, but prints a message, like a WriteLine you don’t have to add to your code and remember to remove. Both are worth knowing when you debug loops.
 
@@ -144,7 +144,7 @@ Here’s my real session. A breakpoint on line 13, the division, and run. Sum is
 
 {{picture 10-142-0 | DebugMe: what the debugger shows. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ next; stopped, reason: end stepping range; frame = Average() at .../DebugMe/Program.cs:14; $ print result; result = 7}}
 
-Step over the line, and result is seven. You’ve seen this in Chapter 6: dividing an int by an int gives an int, and throws away the fraction. Storing it in a double afterwards is too late. The fix: convert to double before dividing. Double in brackets, before sum, divided by `values.Length`. The fixed project, DebugMeFixed, prints 7.67, for real. Notice the bug wasn’t where the wrong number was printed. It was three lines earlier, inside a method. The debugger took us straight there.
+Step over the line, and result is seven. You’ve seen this in Chapter 6: dividing an int by an int gives an int, and throws away the fraction. Storing it in a double afterwards is too late. The fix: convert to double before dividing. `(double)sum / values.Length`. The fixed project, DebugMeFixed, prints 7.67, for real. Notice the bug wasn’t where the wrong number was printed. It was three lines earlier, inside a method. The debugger took us straight there.
 
 </details>
 
@@ -172,6 +172,6 @@ The last thing you removed is your clue. Print with purpose. Printing values is 
 | Does debugging slow the program? | A little, while paused or stepping; it’s for development only |
 | Will this work for web apps? | Yes: TaskFlow’s pages can be paused and inspected the same way |
 
-And finally, some questions beginners often ask when they first use a debugger. My breakpoint is never hit. Why? Either that line never runs, which is itself a clue worth investigating, or the program was started with dotnet run in the terminal, which doesn’t attach the debugger. Start it with F5. The red dot is hollow, or grey. That usually means the debugger can’t match the line to the built program: the code hasn’t been built since you changed it, or the file isn’t part of the project you’re running. Can I change a value while paused? Yes.
+And finally, some questions beginners often ask when they first use a debugger. My breakpoint is never hit. Why? Either that line never runs, which is itself a clue worth investigating, or the program was started with `dotnet run` in the terminal, which doesn’t attach the debugger. Start it with F5. The red dot is hollow, or grey. That usually means the debugger can’t match the line to the built program: the code hasn’t been built since you changed it, or the file isn’t part of the project you’re running. Can I change a value while paused? Yes.
 
 In VS Code, you can edit a variable’s value in the Variables panel, and carry on. It’s a quick way to test an idea, like: would it work if this were zero? Does debugging slow the program down? A little, while you’re paused or stepping. That’s fine, because it’s only for development. And will this work for web applications? Yes. When TaskFlow is a website, you’ll put breakpoints in the code that handles a page, open the page in a browser, and the program will pause right there, with the request’s data ready to inspect.

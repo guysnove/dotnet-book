@@ -48,7 +48,7 @@ Exercise two. Which status code fits each situation?
 | You open your account page without logging in | 401 Unauthorized |
 | An ordinary user tries to open the admin page | 403 Forbidden |
 
-You visit a page that doesn’t exist: 404 not found. You create a new task and it’s saved: 201 created. 200 OK would also be understood, but 201 is more precise. The server’s code crashes with a bug: 500 internal server error. A five, so it’s the server’s fault. You open your account page without logging in: 401. You need to log in first. And an ordinary user tries to open the administrator’s page: 403 forbidden. They’re logged in, but not allowed. Many beginners mix up 401 and 403 so remember: 401 is who are you, and 403 is I know who you are, and the answer is no.
+You visit a page that doesn’t exist: 404 not found. You create a new task and it’s saved: 201 created. 200 OK would also be understood, but 201 is more precise. The server’s code crashes with a bug: 500 internal server error. A five, so it’s the server’s fault. You open your account page without logging in: 401. You need to log in first. And an ordinary user tries to open the administrator’s page: 403 forbidden. They’re logged in, but not allowed. Many beginners mix up 401 and 403, so remember: 401 asks “who are you?”, and 403 says “I know who you are, and the answer is no.”
 
 </details>
 
@@ -87,7 +87,7 @@ Exercise four. Read this request, and answer three questions. What does the clie
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-First, the method is post, and the path is `/api/tasks`. So the client wants to create a new task. Second, the host header says the request is for `taskflow.example.com`. Third, the cookie header carries a session token, so the server can look up which logged-in user sent this. And the body, in JSON, says the new task is called buy milk, and is due on the twentieth of November. This is almost exactly the kind of request your own TaskFlow API will receive in Chapter 26.
+First, the method is POST, and the path is `/api/tasks`. So the client wants to create a new task. Second, the host header says the request is for `taskflow.example.com`. Third, the cookie header carries a session token, so the server can look up which logged-in user sent this. And the body, in JSON, says the new task is called buy milk, and is due on the twentieth of November. This is almost exactly the kind of request your own TaskFlow API will receive in Chapter 26.
 
 </details>
 
@@ -115,7 +115,7 @@ A certificate warning means the TLS handshake found a problem with the server’
 2. **DNS lookup:** in a terminal, run `nslookup example.com`. It works on Windows, macOS and Linux.
 3. **URL hunt:** copy five URLs from sites you use. Label the scheme, host, path and query string of each.
 
-Now some practice to do on your own. One. Open a news website with the developer tools open on the Network tab. Count how many requests it makes. Find at least one 200 response, and one in the three hundreds, such as 304 which means not modified: your browser already has a fresh copy. Two. Do a DNS lookup yourself. Open a terminal and type nslookup `example.com`. This works on Windows, macOS, and Linux, and shows the IP addresses behind the name. Three. Collect five URLs from websites you use, and label the scheme, host, path, and query string of each.
+Now some practice to do on your own. One. Open a news website with the developer tools open on the Network tab. Count how many requests it makes. Find at least one 200 response, and one in the three hundreds, such as 304, which means not modified: your browser already has a fresh copy. Two. Do a DNS lookup yourself. Open a terminal and type `nslookup example.com`. This works on Windows, macOS, and Linux, and shows the IP addresses behind the name. Three. Collect five URLs from websites you use, and label the scheme, host, path, and query string of each.
 
 Look for search pages, which usually have interesting query strings. You’ll find step-by-step instructions and model answers on the [practice page](practice.md) for this chapter.
 
@@ -125,9 +125,9 @@ Look for search pages, which usually have interesting query strings. You’ll fi
 
 {{picture 02-052-0 | Six steps. 1: DNS and HTTPS: bank.example.com becomes an IP address, and the certificate is checked. 2: POST /login, with the user name and password in the encrypted body. 3: the server checks the password against the database. 4: a 302 redirect, with a session cookie. 5: GET /accounts, where the cookie proves who you are. 6: 200 OK, with your balances.}}
 
-Let’s finish with a real-world case study that uses almost everything from this chapter: logging in to online banking. You type the bank’s address. DNS finds its IP address, a secure connection is made, and your browser checks the bank’s certificate. The lock icon appears. You type your username and password and press log in. The browser sends a post request to `/login`, with your details in the body. Because it’s HTTPS, they’re encrypted on the way.
+Let’s finish with a real-world case study that uses almost everything from this chapter: logging in to online banking. You type the bank’s address. DNS finds its IP address, a secure connection is made, and your browser checks the bank’s certificate. The lock icon appears. You type your username and password and press log in. The browser sends a POST request to `/login`, with your details in the body. Because it’s HTTPS, they’re encrypted on the way.
 
-The bank’s server checks your password against what’s stored in its database. In Chapter 25 you’ll learn that a good system never stores the actual password, only a scrambled fingerprint of it. If it’s correct, the server responds with a 302 redirect, telling the browser to go to your accounts page. It also sets a cookie, a small token that identifies your logged-in session. The browser follows the redirect and sends get `/accounts`, automatically including the cookie, so the server knows it’s you.
+The bank’s server checks your password against what’s stored in its database. In Chapter 25 you’ll learn that a good system never stores the actual password, only a scrambled fingerprint of it. If it’s correct, the server responds with a 302 redirect, telling the browser to go to your accounts page. It also sets a cookie, a small token that identifies your logged-in session. The browser follows the redirect and sends GET `/accounts`, automatically including the cookie, so the server knows it’s you.
 
 And the server responds 200 OK with a page showing your balances. Domain names, DNS, HTTPS, methods, status codes, headers, and cookies, all in a few seconds. In Chapter 25, you’ll build this exact flow for TaskFlow.
 
@@ -145,7 +145,7 @@ And the server responds 200 OK with a page showing your balances. Domain names, 
 
 Let’s review some common mistakes. Thinking the internet and the web are the same. The internet is the network. The web is one service that runs on it. Thinking that HTTPS means a website is safe. It means your connection is private, and that you reached the real owner of that domain. A scam site can use HTTPS too. Mixing up 401 and 403. 401: log in first. 403: you’re logged in, but not allowed. Thinking that localhost is on the internet.
 
-When you send a friend a link to localhost, it points at their computer, not yours. To share your app, you need to deploy it to a real server. Chapter 29 shows how. And designing a get request that changes data. Get should only read. Use post, put, or delete to change things.
+When you send a friend a link to localhost, it points at their computer, not yours. To share your app, you need to deploy it to a real server. Chapter 29 shows how. And designing a GET request that changes data. GET should only read. Use POST, PUT, or DELETE to change things.
 
 ## New words {: data-t="3914" }
 

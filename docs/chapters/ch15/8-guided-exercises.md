@@ -21,15 +21,15 @@ Time for the guided exercises. Follow along with me: the finished files are in t
 
 {{code 15/SunnyCafe/order.html 28-43}}
 
-First, the HTML. Each option now carries its price, in a `data-price` attribute. Any attribute whose name starts with `data-` is yours to invent: browsers ignore it, and JavaScript can read it. Coffee is 220: the price in cents, so the maths will be exact. The sizes and extras have their prices too: nothing extra for small, 50 cents for large, 30 for oat milk, and 60 for an extra shot. And the labels now show the extras’ prices, so customers aren’t surprised. Two more changes, not shown here: the form gets an id, order form, and just above the buttons, a new, empty paragraph with the id total, the hidden attribute, and `aria-live="polite"`, so screen readers announce each new total. And in the head, a script element, with defer, for `js/order.js`.
+First, the HTML. Each option now carries its price, in a `data-price` attribute. Any attribute whose name starts with `data-` is yours to invent: browsers ignore it, and JavaScript can read it. Coffee is 220: the price in cents, so the maths will be exact. The sizes and extras have their prices too: nothing extra for small, 50 cents for large, 30 for oat milk, and 60 for an extra shot. And the labels now show the extras’ prices, so customers aren’t surprised. Two more changes, not shown here: the form gets an id, `order-form`, and just above the buttons, a new, empty paragraph with the id `total`, the `hidden` attribute, and `aria-live="polite"`, so screen readers announce each new total. And in the head, a script element, with `defer`, for `js/order.js`.
 
 ### order.js: calculating the total
 
 {{code 15/SunnyCafe/js/order.js 4-19}}
 
-Here’s `order.js`. Lines 4 to 6 find the form and the total paragraph, and create a number formatter for euros. Intl, short for internationalisation, knows how every country writes money. `en-IE` means English, as written in Ireland, which uses the euro. Lines 8 to 12: the `calculateTotal` function. Selected options, square brackets zero, is the chosen option. `dataset.price` reads its `data-price` attribute. If it’s empty, because no drink is chosen yet, return null: there’s no total yet.
+Here’s `order.js`. Lines 4 to 6 find the form and the total paragraph, and create a number formatter for euros. `Intl`, short for internationalisation, knows how every country writes money. `en-IE` means English, as written in Ireland, which uses the euro. Lines 8 to 12: the `calculateTotal` function. `selectedOptions[0]` is the chosen option. `dataset.price` reads its `data-price` attribute. If it’s empty, because no drink is chosen yet, return `null`: there’s no total yet.
 
-Line 14: start with the drink’s price, converted with Number, because every attribute value is text. Then lines 16 to 19 find the checked size, with a CSS selector that includes `:checked`, and add its price, if one is chosen.
+Line 14: start with the drink’s price, converted with `Number`, because every attribute value is text. Then lines 16 to 19 find the checked size, with a CSS selector that includes `:checked`, and add its price, if one is chosen.
 
 {{code 15/SunnyCafe/js/order.js 16-31}}
 
@@ -37,7 +37,7 @@ Lines 21 to 23: `querySelectorAll` finds every checked extra, and the loop adds 
 
 {{code 15/SunnyCafe/js/order.js 29-44}}
 
-Lines 29 to 38 show the result. No drink: choose a drink. A total that isn’t a positive whole number of cents, for example when the quantity box is empty: check the quantity. Otherwise, divide by a hundred, and format it as euros. And lines 40 to 44 connect it all. Every input event on the form, from any control inside it, shows the total. The form’s reset button clears the fields, but the reset event happens just before they’re cleared, so set timeout, with zero, waits a moment first.
+Lines 29 to 38 show the result. With no drink, it says “choose a drink”. A total that isn’t a positive whole number of cents, for example when the quantity box is empty, gives “check the quantity”. Otherwise, divide by a hundred, and format it as euros. And lines 40 to 44 connect it all. Every input event on the form, from any control inside it, shows the total. The form’s reset button clears the fields, but the reset event happens just before they’re cleared, so `setTimeout`, with zero, waits a moment first.
 
 Line 43 shows the starting message. And line 44 un-hides the total paragraph, which starts hidden in the HTML. You’ll see why at the end of the chapter.
 
@@ -54,7 +54,7 @@ Line 43 shows the starting message. And line 44 un-hides the total paragraph, wh
 | Coffee, quantity box emptied | check the quantity |
 | Any order, then Start again | choose a drink |
 
-Then test it, with real choices. I had the browser open the page, and choose each of these orders, and recorded what the page showed. Just opened: choose a drink. A coffee: two euros 20. Small, with an extra shot: two euros 80. Large with oat milk: three euros. Three of those: nine euros. Three small teas: five euros 40. The quantity box emptied: check the quantity. And after Start again: back to choose a drink. Check every number yourself, with the prices on the form. Testing like this, including the odd cases like an empty box, is exactly how you find bugs. As you’ll see in the case study, the first two versions of this script failed these tests.
+Then test it, with real choices. I had the browser open the page, and choose each of these orders, and recorded what the page showed. Just opened: choose a drink. A coffee: €2.20. Small, with an extra shot: €2.80. Large with oat milk: €3.00. Three of those: €9.00. Three small teas: €5.40. The quantity box emptied: check the quantity. And after Start again: back to choose a drink. Check every number yourself, with the prices on the form. Testing like this, including the odd cases like an empty box, is exactly how you find bugs. As you’ll see in the case study, the first two versions of this script failed these tests.
 
 ## Guided exercise 2 {: data-t="6088" }
 
@@ -76,7 +76,7 @@ Here’s the first part of `tasks.js`. Lines 5 to 10: the starting tasks, an arr
 
 {{code 15/TaskList/tasks.js 9-24}}
 
-Lines 12 to 21: `LocalStorage`. It’s a small store, inside the browser, that keeps text for each website, even after the page is closed. `loadTasks` reads the saved text, and if there is some, `JSON.parse` turns it back into an array. Otherwise, it uses the starting tasks. Save tasks does the opposite, with `JSON.stringify`. Local storage can only store text, which is exactly what JSON is for.
+Lines 12 to 21: `localStorage`. It’s a small store, inside the browser, that keeps text for each website, even after the page is closed. `loadTasks` reads the saved text, and if there is some, `JSON.parse` turns it back into an array. Otherwise, it uses the starting tasks. `saveTasks` does the opposite, with `JSON.stringify`. `localStorage` can only store text, which is exactly what JSON is for.
 
 {{code 15/TaskList/tasks.js 18-33}}
 
@@ -86,11 +86,11 @@ Lines 24 to 29 make today’s date as text, like `2026-11-05`. `getMonth` counts
 
 {{code 15/TaskList/tasks.js 35-50}}
 
-The render function. Lines 36 to 40: find the list, and the show only open checkbox. Replace children, with nothing, empties the list. Then choose which tasks to show: all of them, or only those that aren’t done.
+The render function. Lines 36 to 40: find the list, and the show only open checkbox. `replaceChildren`, with nothing in its brackets, empties the list. Then choose which tasks to show: all of them, or only those that aren’t done.
 
 {{code 15/TaskList/tasks.js 58-73}}
 
-Lines 44 to 52: for each task, create a checkbox, with an id built from the task’s id. Its change event updates the task’s done property, saves, and renders again. Lines 54 to 59: a real label, connected with html for. In JavaScript, the for attribute is called html for, because for is already a keyword. Its text is set with `textContent`, never inner HTML, because titles are typed by people. Done tasks get the class done, which the stylesheet draws with a line through it.
+Lines 44 to 52: for each task, create a checkbox, with an id built from the task’s id. Its change event updates the task’s done property, saves, and renders again. Lines 54 to 59: a real label, connected with `htmlFor`. In JavaScript, the `for` attribute is called `htmlFor`, because `for` is already a keyword. Its text is set with `textContent`, never `innerHTML`, because titles are typed by people. Done tasks get the class `done`, which the stylesheet draws with a line through it.
 
 ### tasks.js: adding a task
 
@@ -100,7 +100,7 @@ Lines 62 to 66: the due date. Overdue dates go in a mark element, with the word 
 
 {{code 15/TaskList/tasks.js 75-90}}
 
-And the last part: adding a task. Line 75 listens for the form’s submit event. The function receives an event object. Line 76: `event.preventDefault`. A form’s default action is to send its data and load a new page. Prevent default cancels that, so we stay on this page and handle it ourselves. Lines 77 to 81: read and trim the title, and do nothing if it’s empty. The title box has the required attribute, but required accepts a title made only of spaces. Trim catches that.
+And the last part: adding a task. Line 75 listens for the form’s submit event. The function receives an event object. Line 76: `event.preventDefault`. A form’s default action is to send its data and load a new page. `preventDefault` cancels that, so we stay on this page and handle it ourselves. Lines 77 to 81: read and trim the title, and do nothing if it’s empty. The title box has the `required` attribute, but `required` accepts a title made only of spaces. `trim` catches that.
 
 Line 82 finds the next id: the largest id so far, plus one. The three dots spread the ids into separate arguments for `Math.max`. Lines 83 to 89 push the new task object.
 
@@ -118,7 +118,7 @@ Here’s the real page, with an empty local storage, so the starting tasks are s
 
 {{picture 15-147-0 | After adding a task, and ticking one off. Screenshot. localhost:5090/TaskList/ Chromium; TaskFlow; My tasks Projects Sign out; My tasks; New task Priority [Medium Due mm/dd/yyyy; Show only open tasks; 4 open tasks, 1 overdue; due 2026-11-02 Call supplier (High) due 2026-11-05; Renew licence (Medium) due 2026-11-03, overdue; Plan team lunch (Low); Order new cups (Low) due 2026-11-20; TaskFlow - a browser-only preview, built in Chapter 15}}
 
-Then the browser typed a new task, order new cups, chose low, and a due date of the twentieth, and pressed Add task. The summary became 5 open tasks, 2 overdue, the title box was empty again, and the focus was back in it. Then it ticked write report. It’s crossed out, and no longer marked overdue, and the summary says 4 open tasks, 1 overdue.
+Then the browser typed a new task, “Order new cups”, chose low, and a due date of the twentieth, and pressed Add task. The summary became 5 open tasks, 2 overdue, the title box was empty again, and the focus was back in it. Then it ticked “Write report”. It’s crossed out, and no longer marked overdue, and the summary says 4 open tasks, 1 overdue.
 
 ### Show only open tasks
 
@@ -132,13 +132,13 @@ And a title of only spaces added nothing: the list stayed at 5 tasks. One honest
 
 {{picture 15-149-0 | What localStorage really holds. Text in a terminal window. The text of the lesson describes it.}}
 
-And here’s what local storage really held after those steps: one long line of JSON text, the whole array. You can see that write report is done, true, and that the new task, order new cups, has id five. You can see this yourself in the developer tools: in Chrome, the Application panel has a Local storage section, listing each site’s keys and values. You can edit or delete them there too, which is a handy way to reset TaskFlow to its starting tasks while you’re testing.
+And here’s what `localStorage` really held after those steps: one long line of JSON text, the whole array. You can see that “Write report” has `done` set to `true`, and that the new task, “Order new cups”, has the id 5. You can see this yourself in the developer tools: in Chrome, the Application panel has a Local storage section, listing each site’s keys and values. You can edit or delete them there too, which is a handy way to reset TaskFlow to its starting tasks while you’re testing.
 
 ### Challenge: a Delete button for every task
 
 {{code 15/TaskListDelete/tasks.js 61-73}}
 
-Here’s a challenge, if you’d like to go further: add a Delete button to every task. The solution is in the `TaskListDelete` folder. These are the new lines, inside render, just before the item is appended. Create a button, with type button, a class for its style, and the text delete. Every button says the same word, which isn’t helpful for a screen reader user who jumps from button to button. So `aria-label` gives each one a full name, like delete call supplier.
+Here’s a challenge, if you’d like to go further: add a Delete button to every task. The solution is in the `TaskListDelete` folder. These are the new lines, inside render, just before the item is appended. Create a button, with `type="button"`, a class for its style, and the text delete. Every button says the same word, which isn’t helpful for a screen reader user who jumps from button to button. So `aria-label` gives each one a full name, like “Delete Call supplier”.
 
 Its click listener replaces the array with a filtered copy: every task, except this one. Then save, and render. And because the button that had the focus has just disappeared, move the focus to the title box, so keyboard users aren’t left nowhere.
 
@@ -146,7 +146,7 @@ Its click listener replaces the array with a filtered copy: every task, except t
 
 {{picture 15-151-0 | Deleting Call supplier, for real. Real output: the list's accessibility tree, after deleting a task; $ # after clicking Delete on Call supplier; - List: - checkbox "Write report (High)"; - text: Write report (High); - button "Delete Write report": Delete; - mark: due 2026-11-02, overdue; - checkbox "Renew Licence (Medium)"; - text: Renew Licence (Medium); - button "Delete Renew Licence": Delete; - mark: due 2026-11-03, overdue}}
 
-The browser clicked the button named delete call supplier. Here’s the list’s real accessibility tree afterwards, shortened: call supplier has gone, and each remaining button has its own name, delete write report, delete renew licence, and so on.
+The browser clicked the button for “Call supplier”. Here’s the list’s real accessibility tree afterwards, shortened: “Call supplier” has gone, and each remaining button has its own name, with the title of its task.
 
 {{picture 15-152-0 | Deleting Call supplier, for real. Real output: the list's accessibility tree, after deleting a task; $ # summary, focus, and after a reload; 3 open tasks, 2 overdue focus: #title - after reload: 3 tasks axe: 0 violations}}
 
@@ -160,7 +160,7 @@ The summary became 3 open tasks, 2 overdue, the focus moved to the title box, th
 >
 > A message next to each field, connected with aria-describedby, aria-invalid on bad fields, and the focus moved to the first problem.
 
-Exercise three: a contact form for Sunny Café, with friendly checks. In Chapter 12, you used the browser’s own validation, with required and `type="email"`. That works, but you can’t fully control how its messages look, or what they say. Many sites write their own checks in JavaScript instead, and that’s what you’ll do now. The goals: a clear message next to each field, readable by screen readers, and the focus moved to the first problem.
+Exercise three: a contact form for Sunny Café, with friendly checks. In Chapter 12, you used the browser’s own validation, with `required` and `type="email"`. That works, but you can’t fully control how its messages look, or what they say. Many sites write their own checks in JavaScript instead, and that’s what you’ll do now. The goals: a clear message next to each field, readable by screen readers, and the focus moved to the first problem.
 
 And remember Chapter 12’s rule: this is a convenience for the visitor. The server must still check everything again, because anyone can send anything.
 
@@ -170,7 +170,7 @@ And remember Chapter 12’s rule: this is a convenience for the visitor. The ser
 
 {{code 15/SunnyCafe/contact.html 40-50}}
 
-Here’s the start of the form in `contact.html`. Line 40: the word novalidate, on the form, switches off the browser’s own checks, because our script will do them. Without it, both would run, and the visitor would see two different messages. Lines 41 to 45: a label, the input, and an empty span, with the id `cname-error`, for its message. The input’s `aria-describedby` attribute points to that span’s id. Screen readers read the described by text after the field’s name, so when the message appears, a blind visitor hears it too.
+Here’s the start of the form in `contact.html`. Line 40: the word `novalidate`, on the form, switches off the browser’s own checks, because our script will do them. Without it, both would run, and the visitor would see two different messages. Lines 41 to 45: a label, the input, and an empty span, with the id `cname-error`, for its message. The input’s `aria-describedby` attribute points to that span’s id. Screen readers read the described by text after the field’s name, so when the message appears, a blind visitor hears it too.
 
 The email field, on lines 46 to 50, works the same way. And the message box, below, is described by both its error and a characters left counter.
 
@@ -194,13 +194,13 @@ Lines 31 to 44: on submit, prevent the default, check every field, show every me
 
 If everything is fine, lines 45 to 47 show a thank you message, in a paragraph with `role="status"`, which screen readers announce, and reset the form. In this exercise, the message isn’t really sent anywhere. In Chapter 19, an ASP.NET Core server will receive and check it.
 
-The real result, after pressing send message with nothing filled in. Three clear messages, each next to its field, with a red outline. I checked what’s underneath. The focused element was cname: the name box, the first problem, so you can see its orange focus outline. All three fields had `aria-invalid="true"`. And axe, from Chapter 14, found 0 violations, with the messages showing, in light mode, and 0 in dark mode. I gave the messages a colour variable with a lighter red for dark mode, so they stay readable.
+The real result, after pressing “Send message” with nothing filled in. Three clear messages, each next to its field, with a red outline. I checked what’s underneath. The focused element was `cname`: the name box, the first problem, so you can see its orange focus outline. All three fields had `aria-invalid="true"`. And axe, from Chapter 14, found 0 violations, with the messages showing, in light mode, and 0 in dark mode. I gave the messages a colour variable with a lighter red for dark mode, so they stay readable.
 
 ### Fixing the problems, one by one
 
 {{picture 15-160-0 | Fixing the problems, one by one. A screenshot of the page in the browser. The text of the lesson describes it.}}
 
-Then the browser typed a name, an email without a dot after the at sign, and a question about gluten-free cake. As each field became valid, its message disappeared immediately, thanks to the input listener. The counter said 471 characters left. After pressing send again, only the email message remained, and the focus moved to the email box: cemail. Then the email was corrected, and the form was sent. The status said: Thank you, Ana! We’ll reply soon. The form was cleared, and the counter went back to 500 characters left.
+Then the browser typed a name, an email without a dot after the at sign, and a question about gluten-free cake. As each field became valid, its message disappeared immediately, thanks to the input listener. The counter said 471 characters left. After pressing send again, only the email message remained, and the focus moved to the email box, `cemail`. Then the email was corrected, and the form was sent. The status said: Thank you, Ana! We’ll reply soon. The form was cleared, and the counter went back to 500 characters left.
 
 ## Guided exercise 4 {: data-t="6958" }
 
@@ -210,7 +210,7 @@ Then the browser typed a name, an email without a dot after the at sign, and a q
 >
 > Follow the device’s setting at first. A button with aria-pressed. A data-theme attribute on the html element. localStorage for the choice.
 
-One more guided exercise, which brings Chapters 13, 14, and 15 together. In Chapter 14, the café followed the device’s dark mode setting automatically. Some visitors want to choose for themselves, just for your site. So: a switch. The plan: at first, follow the device’s setting. A button, with `aria-pressed`, toggles the theme. The theme is stored as a `data-theme` attribute on the html element, which CSS can select. And local storage remembers the choice.
+One more guided exercise, which brings Chapters 13, 14, and 15 together. In Chapter 14, the café followed the device’s dark mode setting automatically. Some visitors want to choose for themselves, just for your site. So: a switch. The plan: at first, follow the device’s setting. A button, with `aria-pressed`, toggles the theme. The theme is stored as a `data-theme` attribute on the html element, which CSS can select. And `localStorage` remembers the choice.
 
 [Write it here and check it](practice.md#theme-switch){ .btn }
 
@@ -224,10 +224,10 @@ The CSS uses custom properties, as in Chapter 13. Lines 1 to 6: the light colour
 
 {{code 15/ThemeToggle/script.js 3-18}}
 
-And the script. Line 4 reads any saved choice from `localStorage`. Line 5 asks the browser about the device’s setting, with `matchMedia`, the JavaScript twin of a CSS media query. Matches is true or false. Lines 7 to 10: `applyTheme` sets the html element’s data theme, through dataset, and sets `aria-pressed` on the button, so screen readers announce it as a toggle button, pressed or not pressed. Line 12 chooses the starting theme: the saved choice if there is one, using the two question marks, and otherwise the device’s setting. And lines 14 to 18: each click switches to the other theme, applies it, and saves it.
+And the script. Line 4 reads any saved choice from `localStorage`. Line 5 asks the browser about the device’s setting, with `matchMedia`, the JavaScript twin of a CSS media query. Its `matches` property is true or false. Lines 7 to 10: `applyTheme` sets the html element’s `data-theme`, through `dataset`, and sets `aria-pressed` on the button, so screen readers announce it as a toggle button, pressed or not pressed. Line 12 chooses the starting theme: the saved choice if there is one, using `??`, and otherwise the device’s setting. And lines 14 to 18: each click switches to the other theme, applies it, and saves it.
 
 ### Light, then dark, then remembered
 
 {{picture 15-164-0 | Light, then dark, then remembered. Screenshot. localhost:5090/ThemeToggle/ Chromium - after one click; Sunny Café; <p>Fresh coffee and homemade cake, every day.</p>}}
 
-The real results. With the device in light mode, and nothing saved, the page started light, with `aria-pressed` false: cream, with a red heading and button. Then one click, and here’s the page: data theme became dark, `aria-pressed` became true, and local storage held dark. After a reload, the page was still dark, and axe found 0 violations. And with the device itself in dark mode, and nothing saved, the page started dark. Exactly the behaviour we planned: the device’s choice by default, and the visitor’s choice when they make one. To add this to Sunny Café, you’d move the dark colours from the prefers color scheme media query into a data theme rule, and add the button to every page. That’s a challenge on the [practice page](practice.md).
+The real results. With the device in light mode, and nothing saved, the page started light, with `aria-pressed` false: cream, with a red heading and button. Then one click, and here’s the page: `data-theme` became `dark`, `aria-pressed` became `true`, and `localStorage` held `dark`. After a reload, the page was still dark, and axe found 0 violations. And with the device itself in dark mode, and nothing saved, the page started dark. Exactly the behaviour we planned: the device’s choice by default, and the visitor’s choice when they make one. To add this to Sunny Café, you’d move the dark colours from the `prefers-color-scheme` media query into a `data-theme` rule, and add the button to every page. That’s a challenge on the [practice page](practice.md).

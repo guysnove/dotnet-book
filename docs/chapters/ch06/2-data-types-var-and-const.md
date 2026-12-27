@@ -77,7 +77,7 @@ You’ll see this square bracket idea again with lists, in Chapter 9. And line 1
 
 {{output 06/Chars}}
 
-The real output: capital A is stored as 65 exactly the number you saw in Chapter 1. The next letter, 66, is capital B. The first char of Hi is H. And seven, as a character, is a digit: True. A string is really a sequence of chars, one after another.
+The real output: capital A is stored as 65, exactly the number you saw in Chapter 1. The next letter, 66, is capital B. The first char of Hi is H. And seven, as a character, is a digit: True. A string is really a sequence of chars, one after another.
 
 ### One symbol, two chars
 
@@ -97,21 +97,21 @@ The letter A is one char, but the emoji is two. So `Length` counts chars, not th
 
 {{code 06/Literals/Program.cs 1-14}}
 
-Here are some more ways to write numbers in code. You’ll meet all of these in real projects. Underscores, to make long numbers readable. 1 million is much easier to read as `1_000_000`. An L at the end marks a long literal. It’s optional here, because the variable is already a long, but you’ll see it in other people’s code. Scientific notation, with the letter e. Three e eight means three times ten to the power of eight: 300 million, the speed of light in metres per second.
+Here are some more ways to write numbers in code. You’ll meet all of these in real projects. Underscores, to make long numbers readable. 1 million is much easier to read as `1_000_000`. An `L` at the end marks a long literal. It’s optional here, because the variable is already a long, but you’ll see it in other people’s code. Scientific notation, with the letter e. `3e8` means three times ten to the power of eight: 300 million, the speed of light in metres per second.
 
-And 1.5 e minus three means 1.5 divided by 1,000. Scientists and engineers use this a lot. The m suffix for decimal, which you know. And the f suffix, for a type called float. Float is a smaller, less precise version of double. You’ll rarely need it in web development, but it’s common in games and graphics.
+And `1.5e-3` means 1.5 divided by 1,000. Scientists and engineers use this a lot. The m suffix for decimal, which you know. And the f suffix, for a type called float. Float is a smaller, less precise version of double. You’ll rarely need it in web development, but it’s common in games and graphics.
 
 {{output 06/Literals}}
 
-And the real output. Notice that the underscores and suffixes have gone. They’re only for writing code. Three e eight is printed in full, as 300 million, and 1.5 e minus three as 0.0015.
+And the real output. Notice that the underscores and suffixes have gone. They’re only for writing code. `3e8` is printed in full, as 300 million, and `1.5e-3` as 0.0015.
 
 ### When the type doesn’t match
 
 {{picture 06-019-0 | When the type doesn’t match. Real compiler output - # shows the code built - long lines wrapped; $ # int cups = "3"; Program.cs(1,12): error CS0029: Cannot implicitly convert type 'string' to 'int'; Program.cs(1,13): error CS0266: Cannot implicitly convert type 'double' to An explicit; conversion exists (are you missing a cast?); decimal price = 3.50m; Program.cs(1,17): error CS0664: Literal of type double cannot be implicitly converted to type; use an 'M' suffix to create a Literal of this type}}
 
-What happens when the value doesn’t match the type? Here are three real errors. I built each one-line program separately. The line after the hash sign shows the code I built. First: int `cups = "3"`, in double quotes. With the quotes, three is a string, text, not a number. Error CS0029: cannot implicitly convert type string to int. Implicitly means automatically. C# won’t automatically turn text into a number, because the text might not be a number at all.
+What happens when the value doesn’t match the type? Here are three real errors. I built each one-line program separately. The line after the hash sign shows the code I built. First: `int cups = "3";`, with 3 in double quotes. With the quotes, three is a string, text, not a number. Error CS0029: cannot implicitly convert type string to int. Implicitly means automatically. C# won’t automatically turn text into a number, because the text might not be a number at all.
 
-Second: int `total = 3.5`. An int can’t hold decimals. Error CS0266: cannot implicitly convert double to int. An explicit conversion exists. Are you missing a cast? The compiler is offering a hint, and you’ll learn what a cast is shortly. Third: decimal `price = 3.50`, without the m. A number with a decimal point is a double, unless you add the m. Error CS0664, and look how helpful the message is: use an M suffix to create a literal of this type.
+Second: `int total = 3.5;`. An int can’t hold decimals. Error CS0266: cannot implicitly convert double to int. An explicit conversion exists. Are you missing a cast? The compiler is offering a hint, and you’ll learn what a cast is shortly. Third: `decimal price = 3.50;`, without the m. A number with a decimal point is a double, unless you add the m. Error CS0664, and look how helpful the message is: use an M suffix to create a literal of this type.
 
 The compiler tells you exactly how to fix it. This is the most common mistake people make with decimal, and now you know what it looks like.
 
@@ -148,7 +148,7 @@ var label = "Tea"; // string
 
 Writing the type every time can feel repetitive, especially when it’s obvious. So C# has a shortcut: the word var. On the left, the type is written explicitly: decimal, int, string. On the right, var is used instead. The compiler looks at the value on the right of the equals sign, and works out the type. `3.5m` is a decimal, so price is a decimal. Four is an int. Tea in double quotes is a string. This is called type inference.
 
-Here’s the important part. Var does not mean the variable can hold anything. The type is still fixed, forever, at the moment it’s declared. Var just saves typing. Because the compiler needs the value to work out the type, var always needs a value. Var x, on its own, is error CS0818: implicitly-typed variables must be initialized. In this book, I’ll use var when the type is obvious from the right-hand side, and write the type when it helps you learn.
+Here’s the important part. Var does not mean the variable can hold anything. The type is still fixed, forever, at the moment it’s declared. Var just saves typing. Because the compiler needs the value to work out the type, var always needs a value. `var x;`, on its own, is error CS0818: implicitly-typed variables must be initialized. In this book, I’ll use var when the type is obvious from the right-hand side, and write the type when it helps you learn.
 
 ### Proof: asking a variable its type
 
@@ -172,7 +172,7 @@ A: ten divided by four. Both ints, so the result is an int: two. Even with var, 
 
 {{output 06/WhatType}}
 
-And here’s the real output, using GetType `.name` to show just the short type name. Int32 Double, Char, String, Decimal, and Boolean. If you got all six, you have a solid feel for types.
+And here’s the real output, using `GetType().Name` to show just the short type name. Int32, Double, Char, String, Decimal, and Boolean. If you got all six, you have a solid feel for types.
 
 </details>
 

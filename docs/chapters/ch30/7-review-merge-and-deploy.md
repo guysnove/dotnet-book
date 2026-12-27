@@ -19,9 +19,9 @@ lesson: 7
 | Floods of requests | the “api” rate limit | inherited from Chapter 27 |
 | Signed-out visitors | the fallback policy: sign-in required | inherited from Chapter 25 |
 
-Before merging, a security review, using the list of risks from Chapters 25 to 27. For each one: where is it handled, and how do we know? Someone else’s data, the insecure direct object reference: handled by `MySteps` and Task Is Mine, and checked by the Ben test, which we’ve just seen fail when the rule is missing. Forged requests: the anti-forgery attributes on every post and delete. Checked: the API answered 400 without a token.
+Before merging, a security review, using the list of risks from Chapters 25 to 27. For each one: where is it handled, and how do we know? Someone else’s data, the insecure direct object reference: handled by `MySteps` and `TaskIsMineAsync`, and checked by the Ben test, which we’ve just seen fail when the rule is missing. Forged requests: the anti-forgery attributes on every POST and DELETE. Checked: the API answered 400 without a token.
 
-A script hidden in a step: Razor encodes the text. Checked by a test, which adds a step with a bold tag inside, and expects to find it encoded. Over-posting: `StepInput` has only the text. There’s simply nothing else to bind. Huge or empty input: required, `StringLength`, and the column’s own maximum. Floods of requests: the API’s rate limit, inherited by copying an attribute. And signed-out visitors: Chapter 25’s fallback policy requires a signed-in user for every new endpoint automatically. Secure by default means new code is protected even if you forget. That’s why it was worth setting up.
+A script hidden in a step: Razor encodes the text. Checked by a test, which adds a step with a bold tag inside, and expects to find it encoded. Over-posting: `StepInput` has only the text. There’s simply nothing else to bind. Huge or empty input: `Required`, `StringLength`, and the column’s own maximum. Floods of requests: the API’s rate limit, inherited by copying an attribute. And signed-out visitors: Chapter 25’s fallback policy requires a signed-in user for every new endpoint automatically. Secure by default means new code is protected even if you forget. That’s why it was worth setting up.
 
 ### Quick check
 
@@ -45,7 +45,7 @@ b80291b Integration tests for the checklist
 aeebdf9 Add TaskStep and the AddTaskSteps migration
 ```
 
-Step seven: Git. Here’s the branch’s history: 10 commits, newest first. `main..feature/checklist` means: commits on the branch that aren’t on main yet. Read them from the bottom: the data and migration, the progress method, test first, the repository, the pages, the API, the tests, the three fixes the tests forced, and, at the top, the rate limit fix from problem four. Each message says what changed, in a few words. Anyone reviewing can follow the story, and if a problem appears later, git bisect, from Chapter 28, can find the exact commit.
+Step seven: Git. Here’s the branch’s history: 10 commits, newest first. `main..feature/checklist` means: commits on the branch that aren’t on `main` yet. Read them from the bottom: the data and migration, the progress method, test first, the repository, the pages, the API, the tests, the three fixes the tests forced, and, at the top, the rate limit fix from problem four. Each message says what changed, in a few words. Anyone reviewing can follow the story, and if a problem appears later, `git bisect`, from Chapter 28, can find the exact commit.
 
 ### The size of the change
 
@@ -65,7 +65,7 @@ $ git diff --stat main
  TaskFlow/Models/StepInput.cs                       |  12 ++
 ```
 
-And the size of the whole change, compared with main: 24 files, 946 lines added, 7 removed. About a quarter of those lines are the migration’s designer file, which EF Core generated, and about 200 are tests.
+And the size of the whole change, compared with `main`: 24 files, 946 lines added, 7 removed. About a quarter of those lines are the migration’s designer file, which EF Core generated, and about 200 are tests.
 
 ```text
 # …continued
@@ -95,9 +95,9 @@ The second half of the list, with the total at the bottom. This list is the star
 | “The list loads all step texts” | True. Fine for now; the timing log will tell us when it isn’t. |
 | “Two attributes copied from TasksApiController” | Consistent, but repeated. A shared base class could hold them: a refactoring for another day. |
 
-What would a reviewer say? Here are four comments a careful colleague could make on this branch, with honest answers. Positions get gaps after a delete: one, two, three, four, six. That’s fine, because only the order matters. But it isn’t written down anywhere. A one-line comment would save the next developer a worried afternoon. Toggle loads the step, delete doesn’t. That’s on purpose, and the answer explains why. The list loads all step texts. True, and fine for now, as we discussed.
+What would a reviewer say? Here are four comments a careful colleague could make on this branch, with honest answers. “Positions get gaps after a delete: 1, 2, 3, 4, 6.” That’s fine, because only the order matters. But it isn’t written down anywhere. A one-line comment would save the next developer a worried afternoon. “Toggle loads the step, delete doesn’t.” That’s on purpose, and the answer explains why. “The list loads all step texts.” True, and fine for now, as we discussed.
 
-And the API attributes are copied from the tasks API. Consistent, but repeated. A shared base class could hold them. That’s a refactoring, a change in structure without a change in behaviour, for another branch. A good review produces answers, small fixes, and notes for later; not a rewrite.
+“And the API attributes are copied from the tasks API.” Consistent, but repeated. A shared base class could hold them. That’s a refactoring, a change in structure without a change in behaviour, for another branch. A good review produces answers, small fixes, and notes for later; not a rewrite.
 
 ### A pull request description
 
@@ -131,14 +131,14 @@ $ git log --oneline --graph -12
 * 574f1f5 TaskFlow at the end of Chapter 29
 ```
 
-The review is done; time to merge. Switch to main, and merge the branch. `--no-ff`, no fast-forward, always creates a merge commit, even when Git could simply move main forward. The graph shows why that’s nice: the feature’s 10 commits sit on their own line, joined to main by one merge commit that names the feature. Undoing the whole feature later would mean reverting one commit.
+The review is done; time to merge. Switch to `main`, and merge the branch. `--no-ff`, no fast-forward, always creates a merge commit, even when Git could simply move `main` forward. The graph shows why that’s nice: the feature’s 10 commits sit on their own line, joined to `main` by one merge commit that names the feature. Undoing the whole feature later would mean reverting one commit.
 
 ```text
 $ dotnet test
 Passed!  - Failed:     0, Passed:    41, Skipped:     0, Total:    41, Duration: 13 s - TaskFlow.Tests.dll (net10.0)
 ```
 
-And the tests, once more, on main: 41 passed. Never assume a merge works; check it.
+And the tests, once more, on `main`: 41 passed. Never assume a merge works; check it.
 
 ### Commit messages that help
 
@@ -149,7 +149,7 @@ And the tests, once more, on main: 41 passed. Never assume a merge works; check 
 | Say why, when it isn’t obvious | “API rate limit: per user id, not per display name” |
 | Commit working code | each commit builds; the tests that existed then pass |
 
-A few habits for commit messages, all visible in this branch. Say what changed, like an instruction: add, fix, move. As if completing the sentence: this commit will… One idea per commit, so each can be reviewed, or undone, on its own. Say why, when it isn’t obvious. Per user id, not per display name, tells the reader what was wrong before. And commit working code. A history where every commit builds is what makes git bisect useful.
+A few habits for commit messages, all visible in this branch. Say what changed, like an instruction: add, fix, move. As if completing the sentence “this commit will…”. One idea per commit, so each can be reviewed, or undone, on its own. Say why, when it isn’t obvious. “Per user id, not per display name” tells the reader what was wrong before. And commit working code. A history where every commit builds is what makes `git bisect` useful.
 
 ### Quick check
 
@@ -196,7 +196,7 @@ When you do these steps for real, expect small differences: different paths, dif
 5. **Check:** health, a real user, the data.
 6. **Ready to roll back:** old version + backup.
 
-Step eight: deploying. This isn’t a first deployment, like Chapter 29’s. It’s an upgrade: a server already runs the old version, with real users and their data. Here’s the safe order. One: back up the data, before anything changes. Two: publish the new version into its own folder, next to the old one, not on top of it. Three: stop the old version, and start the new one, with the same database and the same data protection keys. Four: the migration runs, because TaskFlow calls Migrate Async when it starts. Five: check.
+Step eight: deploying. This isn’t a first deployment, like Chapter 29’s. It’s an upgrade: a server already runs the old version, with real users and their data. Here’s the safe order. One: back up the data, before anything changes. Two: publish the new version into its own folder, next to the old one, not on top of it. Three: stop the old version, and start the new one, with the same database and the same data protection keys. Four: the migration runs, because TaskFlow calls `MigrateAsync` when it starts. Five: check.
 
 The health endpoint, a real user’s pages, and the database itself. Six: be ready to go back, with the old version’s folder and the backup, both still there.
 
@@ -232,7 +232,7 @@ $ sqlite3 data/taskflow.db 'SELECT MigrationId FROM __EFMigrationsHistory;'
 20261108061435_AddUsers
 ```
 
-Here’s the server: a folder, shown as `/srv/taskflow`, with data, keys, backups, logs and releases. It ran Chapter 29’s published TaskFlow, in Production, as in that chapter. Two real accounts were created through it: Ana, with three tasks, and Ben, with one. Its tables: no Steps. And the migrations history table: six migrations, from Initial Create to Add Users. EF Core reads this table to know what’s already been applied.
+Here’s the server: a folder, shown as `/srv/taskflow`, with the folders `data`, `keys`, `backups`, `logs` and `releases`. It ran Chapter 29’s published TaskFlow, in Production, as in that chapter. Two real accounts were created through it: Ana, with three tasks, and Ben, with one. Its tables: no `Steps`. And the migrations history table: six migrations, from `InitialCreate` to `AddUsers`. EF Core reads this table to know what’s already been applied.
 
 ### Backup, and what will change
 
@@ -250,7 +250,7 @@ $ dotnet ef migrations list --connection 'Data Source=…/data/taskflow.db'   # 
 20261108192424_AddTaskSteps (Pending)
 ```
 
-First, the backup, with sqlite three’s `.backup` command, from Chapter 29: a consistent copy, even while the app runs. Then integrity check on the copy: ok. A backup you’ve never checked is only a hope. And a check of what the upgrade will do: dotnet ef migrations list, pointed at the server’s database. Everything is applied, except the last one: `AddTaskSteps`, pending. Exactly one migration, the one we read earlier, which only adds a table.
+First, the backup, with sqlite3’s `.backup` command, from Chapter 29: a consistent copy, even while the app runs. Then `PRAGMA integrity_check` on the copy: ok. A backup you’ve never checked is only a hope. And a check of what the upgrade will do: `dotnet ef migrations list`, pointed at the server’s database. Everything is applied, except the last one: `AddTaskSteps`, pending. Exactly one migration, the one we read earlier, which only adds a table.
 
 ### The new version starts
 
@@ -266,7 +266,7 @@ warn: HttpsRedirectionMiddleware: Failed to determine the https port for redirec
 info: Lifetime: Application is shutting down...
 ```
 
-The new version, published into `releases/v30`, next to v29. Then the old app is stopped, and the new one started, with the same environment variables: the same connection string, and the same data protection keys folder. Its log, in JSON, shortened here to the level, the category and the message. Now listening, application started, Production, from the v30 folder. And the HTTPS port warning you know from Chapter 29. Notice what’s missing: any mention of the migration. Production logs Entity Framework only at warning level, as we chose in Chapter 29, and applying a migration is information. So the log can’t tell us whether it ran. The database can.
+The new version, published into `releases/v30`, next to `v29`. Then the old app is stopped, and the new one started, with the same environment variables: the same connection string, and the same data protection keys folder. Its log, in JSON, shortened here to the level, the category and the message. Now listening, application started, Production, from the `v30` folder. And the HTTPS port warning you know from Chapter 29. Notice what’s missing: any mention of the migration. Production logs Entity Framework only at the Warning level, as we chose in Chapter 29, and applying a migration is logged as Information. So the log can’t tell us whether it ran. The database can.
 
 ### Downtime: how long was TaskFlow away?
 
@@ -297,7 +297,7 @@ $ sqlite3 data/taskflow.db 'SELECT MigrationId FROM __EFMigrationsHistory;'
 20261108192424_AddTaskSteps
 ```
 
-The tables: Steps is there now. And the history: seven migrations, the last one Add Task Steps. The migration ran at startup, inside its transaction, before the first request was served.
+The tables: `Steps` is there now. And the history: seven migrations, the last one `AddTaskSteps`. The migration ran at startup, inside its transaction, before the first request was served.
 
 ### Check: the new rows, and whose they are
 
@@ -311,7 +311,7 @@ $ sqlite3 -header -table data/taskflow.db 'SELECT … FROM Steps s JOIN Tasks t 
 +----+------------+------+---------------------+-----------------+
 ```
 
-And after Ana added her steps, a look at the rows themselves, joined with Tasks and Users, the same path My Steps follows: step, to task, to owner. Two steps, on pack the old office, owned by `ana@example.com`. Checking the data directly, once, after an upgrade, is a habit worth having.
+And after Ana added her steps, a look at the rows themselves, joined with `Tasks` and `Users`, the same path `MySteps` follows: step, to task, to owner. Two steps, on “Pack the old office”, owned by `ana@example.com`. Checking the data directly, once, after an upgrade, is a habit worth having.
 
 ### Check: a real user
 
@@ -329,7 +329,7 @@ $ GET /api/tasks/1/steps   # as Ben
 404
 ```
 
-Now, the checks a real user would make. Health: 200 healthy. Ana’s task list, using the sign-in cookie her browser got from the old version. 200 and her three tasks. She wasn’t signed out by the upgrade, because the keys folder was kept: Chapter 29’s lesson, paying off. Ana adds a step to her first task: 201. After a second step, her task list shows: zero of two steps done. And Ben, asking for Ana’s steps: 404. The feature works on the server, with real, existing data.
+Now, the checks a real user would make. Health: 200, “Healthy”. Ana’s task list, using the sign-in cookie her browser got from the old version: 200, and her three tasks. She wasn’t signed out by the upgrade, because the keys folder was kept: Chapter 29’s lesson, paying off. Ana adds a step to her first task: 201. After a second step, her task list shows “0 of 2 steps done”. And Ben, asking for Ana’s steps: 404. The feature works on the server, with real, existing data.
 
 ### Quick check
 
@@ -344,7 +344,7 @@ $ GET /tasks   # Ana
 200: Pack the old office, Order new desks, Send moving notice
 ```
 
-What if something had gone wrong, and we had to go back? Don’t wait for an emergency to find out: rehearse. Rehearsal one: start the old version, v29 on the upgraded database. It works: healthy, and Ana’s tasks. The old version simply doesn’t know the Steps table exists, and never touches it. Because the migration only added a table, the old code is still compatible with the new database. That’s why adding is the safest kind of change.
+What if something had gone wrong, and we had to go back? Don’t wait for an emergency to find out: rehearse. Rehearsal one: start the old version, `v29`, on the upgraded database. It works: healthy, and Ana’s tasks. The old version simply doesn’t know the `Steps` table exists, and never touches it. Because the migration only added a table, the old code is still compatible with the new database. That’s why adding is the safest kind of change.
 
 A migration that renamed or removed a column would have broken the old version, and the only way back would be the backup.
 
@@ -360,7 +360,7 @@ Tasks                  __EFMigrationsHistory
 200: Pack the old office, Order new desks, Send moving notice
 ```
 
-Rehearsal two: the full rollback. Keep a copy of the current database, just in case, then put the backup in its place. The tables: no Steps, exactly as before the upgrade. The old version, on the restored database: Ana’s three tasks are there. But her two steps are gone. They were added after the backup. That’s the price of restoring a backup: everything since is lost. So a rollback plan needs a decision, made in advance: is going back worth losing the newest data? Here, I rolled forward again: the new version, with the after-checklist copy, 2 steps.
+Rehearsal two: the full rollback. Keep a copy of the current database, just in case, then put the backup in its place. The tables: no `Steps`, exactly as before the upgrade. The old version, on the restored database: Ana’s three tasks are there. But her two steps are gone. They were added after the backup. That’s the price of restoring a backup: everything since is lost. So a rollback plan needs a decision, made in advance: is going back worth losing the newest data? Here, I rolled forward again: the new version, with the after-checklist copy, 2 steps.
 
 ### Quick check
 
@@ -398,11 +398,11 @@ HTTP/1.1 200 OK
 Healthy
 ```
 
-And through Chapter 29’s reverse proxy, the health check: 200 healthy. The upgrade is done.
+And through Chapter 29’s reverse proxy, the health check: 200, “Healthy”. The upgrade is done.
 
 ### An upgrade checklist
 
-1. Tests green on main, including the new ones
+1. Tests green on `main`, including the new ones
 2. Read the migration, and its SQL
 3. Back up the database, and check the backup
 4. Publish into a new folder; keep the old one
@@ -410,7 +410,7 @@ And through Chapter 29’s reverse proxy, the health check: 200 healthy. The upg
 6. Check: health, the history table, a real user
 7. Decide in advance: when would you roll back?
 
-Here’s the checklist this deployment followed. Copy it, and use it for every upgrade. Tests green on main, including the new ones. Never deploy what you haven’t tested after the merge. Read the migration, and its SQL. Know exactly what will change in the database. Back up the database, and check the backup with integrity check. Publish into a new folder, and keep the old one, for a quick way back. Same connection string, same keys folder, so users stay signed in. Check: the health endpoint, the migrations history table, and a real user’s pages.
+Here’s the checklist this deployment followed. Copy it, and use it for every upgrade. Tests green on `main`, including the new ones. Never deploy what you haven’t tested after the merge. Read the migration, and its SQL. Know exactly what will change in the database. Back up the database, and check the backup with `PRAGMA integrity_check`. Publish into a new folder, and keep the old one, for a quick way back. Same connection string, same keys folder, so users stay signed in. Check: the health endpoint, the migrations history table, and a real user’s pages.
 
 And decide in advance: what would make you roll back, and is losing the newest data acceptable? Deciding in a calm moment is much easier than at three in the morning.
 
@@ -442,7 +442,7 @@ Two details. Both releases are about 53 megabytes: keeping the previous one cost
 | A partial by short name, from another controller | 500: partial view not found | `~/Views/…` full paths |
 | Links without asp-controller in shared views | links to /Steps/Edit/5 | name the controller |
 
-Let’s collect the common mistakes. First, while building the feature. You saw every one of these in this chapter. Changing the model without a migration: the app refuses to start. Add the migration, and commit all three of its files. Forgetting an Include: no error at all, just missing data. Include what the page shows, and test that it shows. A query that skips `MySteps`: a security hole. Start every query from one method that applies the rule.
+Let’s collect the common mistakes. First, while building the feature. You saw every one of these in this chapter. Changing the model without a migration: the app refuses to start. Add the migration, and commit all three of its files. Forgetting an `Include`: no error at all, just missing data. Include what the page shows, and test that it shows. A query that skips `MySteps`: a security hole. Start every query from one method that applies the rule.
 
 A partial view by its short name, in a view shown by another controller: a 500. Use full paths. And links without a controller, in a shared view: links that lead nowhere.
 
@@ -462,7 +462,7 @@ And while testing and deploying. Only testing the happy path. Bugs hide in error
 
 > **Three guided exercises, each extending the checklist, each with tests.**
 >
-> The solutions are in ch30/code/Solutions/Practice, and its 47 tests pass. Try each one before you look.
+> The solutions are in code/30/Solutions/Practice, and its 47 tests pass. Try each one before you look.
 
 Now it’s your turn. Three guided exercises, each one extending the checklist, and each one with tests. The solutions are in the `Solutions/Practice` folder: a copy of TaskFlow with all five exercises done, guided and independent. I ran its tests: 47 passed. Try each exercise yourself before you look.
 
@@ -470,13 +470,13 @@ Now it’s your turn. Three guided exercises, each one extending the checklist, 
 
 {{code 30/Solutions/Practice/TaskFlow.Tests/Unit/StepProgressTests.cs 26-32}}
 
-Guided exercise one: fix the grammar. With one step, the text should say step, not steps. Test first. Step one: write this test, one step, done, expecting one of one step done. Run it: red. Step two: change the existing test that expects zero of one steps done, because that expectation is now wrong too. And the integration test that looks for zero of one steps done. A change in behaviour means changing the tests that describe the old behaviour. That’s normal, and it’s why each test should check one clear thing.
+Guided exercise one: fix the grammar. With one step, the text should say “step”, not “steps”. Test first. Step one: write this test, with one step, done, expecting “1 of 1 step done”. Run it: red. Step two: change the existing test that expects “0 of 1 steps done”, because that expectation is now wrong too. And the integration test that looks for the same text. A change in behaviour means changing the tests that describe the old behaviour. That’s normal, and it’s why each test should check one clear thing.
 
 ### Guided 1: the change
 
 {{code 30/Solutions/Practice/TaskFlow/Models/TaskItem.cs 47-49}}
 
-Step three: the smallest change that passes. A variable, word: step when there’s exactly one, otherwise steps, with the conditional operator. Run the tests: green. Commit.
+Step three: the smallest change that passes. A variable, `word`: “step” when there’s exactly one, otherwise “steps”, with the conditional operator. Run the tests: green. Commit.
 
 ### A tip for every exercise
 
@@ -484,25 +484,25 @@ Step three: the smallest change that passes. A variable, word: step when there�
 >
 > If you get lost, `git diff` shows what you’ve changed; `git switch main` takes you back to safety.
 
-A tip for all of these exercises: practise the workflow too, not just the code. Start each exercise on its own branch, like practice `/singular` step, and commit after every green run. If you get lost, git diff shows exactly what you’ve changed. And git switch main takes you back to a version that works. Mistakes stop being scary when you can always get back.
+A tip for all of these exercises: practise the workflow too, not just the code. Start each exercise on its own branch, like `practice/singular-step`, and commit after every green run. If you get lost, `git diff` shows exactly what you’ve changed. And `git switch main` takes you back to a version that works. Mistakes stop being scary when you can always get back.
 
 ### Guided 2: “clear ticked steps” — the repository
 
 {{code 30/Solutions/Practice/TaskFlow/Services/EfStepRepository.cs 86-94}}
 
-Guided exercise two: a button that removes all ticked steps at once. Start in the repository: add `ClearDoneAsync` to the interface, then implement it. Check the task first, so someone else’s task gives null. Then one execute delete, through `MySteps`, for this task’s done steps. It returns the number of rows deleted. Notice the return type: int with a question mark. Null means no such task; zero means your task, with nothing to clear. Two different answers.
+Guided exercise two: a button that removes all ticked steps at once. Start in the repository: add `ClearDoneAsync` to the interface, then implement it. Check the task first, so someone else’s task gives `null`. Then one `ExecuteDeleteAsync`, through `MySteps`, for this task’s done steps. It returns the number of rows deleted. Notice the return type: `int?`, with a question mark. `null` means no such task; zero means your task, with nothing to clear. Two different answers.
 
 ### Guided 2: the action, the button, the test
 
 {{code 30/Solutions/Practice/TaskFlow/Controllers/StepsController.cs 65-71}}
 
-The action: post to `/tasks/3/steps/clear-done`, protected, like the others. Null becomes 404. `In_Steps`, a form with one button, clear ticked steps, shown only when at least one step is done: `Model.Steps.Any`, with a condition. And the test, G two, clear done removes only ticked steps: three steps, tick the first and the last, post, then check through the API that only pack books is left. Write the test before the view, and use it to drive the work.
+The action: a POST to `/tasks/3/steps/clear-done`, protected, like the others. `null` becomes 404. In `_Steps`, a form with one button, “Clear ticked steps”, shown only when at least one step is done: `Model.Steps.Any`, with a condition. And the test: three steps, tick the first and the last, send the POST, then check through the API that only “Pack books” is left. Write the test before the view, and use it to drive the work.
 
 ### Guided 3: progress in the API
 
 {{code 30/Solutions/Practice/TaskFlow/Api/TaskDto.cs 9-24}}
 
-Guided exercise three: programs want the progress too. Add two numbers to task DTO: `StepsDone` and steps total. Two new properties at the end of the record, and two values in From, counted from `task.Steps`. Because both Get All and Find Async include the steps, the numbers are right everywhere. Adding properties to an API’s answer is a safe change: existing programs ignore fields they don’t know. Removing or renaming one would break them, the same idea as safe and risky migrations. The test, G three: two steps, tick one, then get the task: `StepsDone` one, steps total two.
+Guided exercise three: programs want the progress too. Add two numbers to `TaskDto`: `StepsDone` and `StepsTotal`. Two new properties at the end of the record, and two values in `From`, counted from `task.Steps`. Because both `GetAllAsync` and `FindAsync` include the steps, the numbers are right everywhere. Adding properties to an API’s answer is a safe change: existing programs ignore fields they don’t know. Removing or renaming one would break them, the same idea as safe and risky migrations. The test: two steps, tick one, then GET the task: `stepsDone` is 1, and `stepsTotal` is 2.
 
 ### The solution’s tests
 
@@ -529,25 +529,25 @@ Here are the solution’s tests, really run. 47 passed: the 41 from the chapter,
 | A. Move a step up | An ↑ button on every step but the first: `POST /tasks/3/steps/7/up` swaps its Position with the step above. |
 | B. “All steps are done” | When every step is ticked and the task isn’t done, suggest it, with a “Mark task done” button. |
 
-Two independent exercises, with less help. Both are in the same solution, and both have tests. Practice A: move a step up. An arrow button on every step except the first. It posts to `/up`, and the repository swaps the step’s position with the step just above it. Hint: find the step with the highest position that’s lower than this one’s. And a tuple swap, from earlier, swaps two values in one line. Practice B: when every step is ticked, and the task itself isn’t done, show a message: all steps are done, mark the whole task as done? With a button that posts to the existing done action of Tasks Controller. Hint: `Model.Steps.All`.
+Two independent exercises, with less help. Both are in the same solution, and both have tests. Practice A: move a step up. An arrow button on every step except the first. It posts to an address that ends in `/up`, and the repository swaps the step’s position with the step just above it. Hint: find the step with the highest position that’s lower than this one’s. And a tuple swap, from earlier, swaps two values in one line. Practice B: when every step is ticked, and the task itself isn’t done, show a message: “All steps are done. Mark the whole task as done?” With a button that posts to the existing action of `TasksController` that marks a task as done. Hint: `Model.Steps.All`.
 
 ### Solution A: swapping two positions
 
 {{code 30/Solutions/Practice/TaskFlow/Services/EfStepRepository.cs 97-112}}
 
-Here’s the solution to practice A, in the repository. First, find the step, through `MySteps`, as always. Then the step just above it: this task’s steps with a lower position, sorted from highest to lowest, and the first one. Gaps in the positions don’t matter: this finds the nearest one above. If there is one, swap the two positions, with a tuple: one line, no temporary variable. Save changes sends both updates in one transaction: either both change, or neither does. And if the step is already first, nothing happens, and that’s not an error.
+Here’s the solution to practice A, in the repository. First, find the step, through `MySteps`, as always. Then the step just above it: this task’s steps with a lower position, sorted from highest to lowest, and the first one. Gaps in the positions don’t matter: this finds the nearest one above. If there is one, swap the two positions, with a tuple: one line, no temporary variable. `SaveChangesAsync` sends both updates in one transaction: either both change, or neither does. And if the step is already first, nothing happens, and that’s not an error.
 
 ### Solution B: the suggestion
 
 {{code 30/Solutions/Practice/TaskFlow/Views/Tasks/_Steps.cshtml 45-53}}
 
-And practice B, in the checklist partial. The condition: the task isn’t done, and all steps are done. All returns true when every item matches. This code sits inside the if that checks there are steps, because All of an empty list is also true. That’s a classic trap: every step of nothing is done. The message has role status, so screen readers announce it when the page loads. And the form posts to Tasks Controller’s existing done action, naming the controller, of course.
+And practice B, in the checklist partial. The condition: the task isn’t done, and all steps are done. `All` returns `true` when every item matches. This code sits inside the `if` that checks there are steps, because `All` of an empty list is also `true`. That’s a classic trap: every step of nothing is done. The message has `role="status"`, which marks it as a status message for screen readers. And the form posts to the existing action of `TasksController`, naming the controller, of course.
 
 ### The solutions, running
 
 {{picture 30-196-0 | Two screenshots of the checklist. In the first, “Book the van” has moved up to second place, and one step is ticked. In the second, all three steps are ticked, and a blue box says “All steps are done. Mark the whole task as done?” with the button “Mark task done”.}}
 
-Here are the solutions, running. On the left: three steps, where book the van was moved up above pack books, with its arrow button, and buy boxes ticked. The clear ticked steps button appeared, and the text says one of three steps done. On the right, after ticking the other two: three of three steps done, and the suggestion, all steps are done, mark the whole task as done, with its button.
+Here are the solutions, running. On the left: three steps, where “Book the van” was moved up above “Pack books”, with its arrow button, and “Buy boxes” ticked. The “Clear ticked steps” button appeared, and the text says “1 of 3 steps done”. On the right, after ticking the other two: “3 of 3 steps done”, and the suggestion to mark the whole task as done, with its button.
 
 ### Challenges, if you want more
 
@@ -557,6 +557,6 @@ Here are the solutions, running. On the left: three steps, where book the van wa
 - Share a task’s checklist with another user, read-only
 - Deploy TaskFlow for real: a small cloud server, or a platform’s free tier
 
-And if you want more, five challenges, from small to big. No solutions for these: you’re ready to work without them. Write the missing test, for removing a step: criterion three’s gap. Edit a step’s text: a form, an action, validation, and a put in the API. Reorder steps by drag and drop, with JavaScript calling the API. Keep the buttons too, for keyboards and screen readers. Share a task’s checklist with another user, read-only. Think hard about the ownership rule first: it’s a security change.
+And if you want more, five challenges, from small to big. No solutions for these: you’re ready to work without them. Write the missing test, for removing a step: criterion three’s gap. Edit a step’s text: a form, an action, validation, and a PUT in the API. Reorder steps by drag and drop, with JavaScript calling the API. Keep the buttons too, for keyboards and screen readers. Share a task’s checklist with another user, read-only. Think hard about the ownership rule first: it’s a security change.
 
 And the big one: deploy TaskFlow for real, on a small cloud server or a platform’s free tier, with Chapter 29’s checklist and this chapter’s upgrade checklist.

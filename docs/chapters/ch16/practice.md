@@ -94,7 +94,7 @@ Change `tasks.js` to load from the API and add tasks with `fetch` and POST. Then
 
 ## Answers
 
-Every project is in `code/` and targets .NET 10. Every result below is real. `../capture.py` started each app with `dotnet run` (SDK 10.0.114), sent real requests with curl and headless Chromium, and saved the console output and responses to `../shots/runs.json`. The ports come from each project's launchSettings.json, which the template generated at random, so yours will differ.
+Every project is in `code/16/` and targets .NET 10. Every result below is real. A small script started each app with `dotnet run` (SDK 10.0.114), and sent real requests with curl and Chromium. The ports come from each project's launchSettings.json, which the template generated at random, so yours will differ.
 
 <details class="answer" markdown="1"><summary>Guided exercise 1 — CafeApi</summary>
 

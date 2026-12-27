@@ -28,7 +28,7 @@ Here’s where we’re heading. This is Sunny Café’s website, exactly as you 
 
 {{picture 16-004-0 | The browser sends a request, GET /menu.html, to the server. The server, ASP.NET Core, finds or builds the answer, and sends a response: 200 OK and the HTML. The browser draws it, and then asks for the CSS, images and scripts.}}
 
-Let’s be precise about what happens when you visit a page. You type an address, or click a link. The browser sends a request: a short message saying what it wants. For example: get, `/menu.html`. The server receives it, and decides how to answer. It might send a file from its disk, or build the answer with C# code, perhaps using a database. It sends back a response: a status code, like 200 which means OK, plus the content.
+Let’s be precise about what happens when you visit a page. You type an address, or click a link. The browser sends a request: a short message saying what it wants. For example: `GET /menu.html`. The server receives it, and decides how to answer. It might send a file from its disk, or build the answer with C# code, perhaps using a database. It sends back a response: a status code, like 200 which means OK, plus the content.
 
 And the browser draws the page. While it reads the HTML, it finds the stylesheet, the images, and the scripts, and sends a separate request for each one. A single page can mean dozens of requests. This conversation follows a set of rules called HTTP: the HyperText Transfer Protocol.
 
@@ -43,7 +43,7 @@ And the browser draws the page. While it reads the HTML, it finds the stylesheet
 | Query string | `?size=large` | extra name=value pairs, joined with `&` |
 | Fragment | `#cakes` | a place in the page; never sent to the server |
 
-Before we look at a real request, let’s take an address apart, because every part of it matters to a server. The scheme, HTTP or HTTPS. The host: which computer to contact, like a domain name, or localhost. The port: which program on that computer. For normal web sites, 80 or 443 which browsers hide. The path: what you want from that program. The query string, after a question mark: extra name and value pairs, joined with ampersands, as you saw with GET forms in Chapter 12.
+Before we look at a real request, let’s take an address apart, because every part of it matters to a server. The scheme, HTTP or HTTPS. The host: which computer to contact, like a domain name, or localhost. The port: which program on that computer. For normal web sites, it’s 80 or 443, which browsers hide. The path: what you want from that program. The query string, after a question mark: extra name and value pairs, joined with ampersands, as you saw with GET forms in Chapter 12.
 
 And the fragment, after a hash: a place inside the page, like the skip link’s `#main` in Chapter 14. The fragment is never sent to the server: the browser keeps it for itself.
 
@@ -62,9 +62,9 @@ Transfer-Encoding: chunked
 Hello World!
 ```
 
-Here’s a real response, from the first app you’ll create in a moment. Curl is a small command-line program, included with Windows, Mac, and Linux, that sends a request and shows the answer. `-i` asks it to include the response’s headers. Let’s read it line by line. The first line is the status line: the HTTP version, then 200 OK. The request succeeded. Then come the headers: extra information about the response, one per line, as a name and a value. Content type says what kind of content follows: plain text, encoded as UTF-8, which is how the browser knows how to show it. Date is when it was sent: I’ve hidden the exact time.
+Here’s a real response, from the first app you’ll create in a moment. Curl is a small command-line program, included with Windows, Mac, and Linux, that sends a request and shows the answer. `-i` asks it to include the response’s headers. Let’s read it line by line. The first line is the status line: the HTTP version, then 200 OK. The request succeeded. Then come the headers: extra information about the response, one per line, as a name and a value. `Content-Type` says what kind of content follows: plain text, encoded as UTF-8, which is how the browser knows how to show it. `Date` is when it was sent: I’ve hidden the exact time.
 
-Server says Kestrel, which is the name of the web server inside ASP.NET Core. And transfer encoding chunked is a technical detail about how the body is sent. Then an empty line, which marks the end of the headers. And finally, the body: hello world. That’s the actual content. When the content is HTML, the body is the whole page. Requests have the same shape: a first line, headers, an empty line, and sometimes a body.
+`Server` says Kestrel, which is the name of the web server inside ASP.NET Core. And `Transfer-Encoding: chunked` is a technical detail about how the body is sent. Then an empty line, which marks the end of the headers. And finally, the body: hello world. That’s the actual content. When the content is HTML, the body is the whole page. Requests have the same shape: a first line, headers, an empty line, and sometimes a body.
 
 ### Requestinfo: what’s inside a request?
 
@@ -84,7 +84,7 @@ Host: localhost:5273
 User-Agent: curl/8.5.0
 ```
 
-Here’s a real request from curl. Method GET. Path `/info`. Query string: `?q=tea`. And just three headers: accept, star `/*`, meaning any kind of content is fine. Host, the server’s name and port. And user agent: curl, version 8.5.
+Here’s a real request from curl. Method GET. Path `/info`. Query string: `?q=tea`. And just three headers: `Accept: */*`, meaning any kind of content is fine. `Host`, the server’s name and port. And `User-Agent`: curl, version 8.5.
 
 ```text
 # the same address, opened in Chromium (first lines)
@@ -99,7 +99,7 @@ User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Geck
   HeadlessChrome/153.0.8010.12 Safari/537.36
 ```
 
-And the same address, opened in Chromium. The browser sent many more headers, and these are just the first few. Its accept header lists the formats it prefers, with HTML first. Its user agent is a long string that identifies the browser. In total, Chromium sent 13 headers, including which compressed formats it understands. Servers use headers like these to decide what to send back.
+And the same address, opened in Chromium. The browser sent many more headers, and these are just the first few. Its `Accept` header lists the formats it prefers, with HTML first. Its `User-Agent` is a long string that identifies the browser. In total, Chromium sent 13 headers, including which compressed formats it understands. Servers use headers like these to decide what to send back.
 
 ### Methods and status codes you’ll meet
 
@@ -115,7 +115,7 @@ And the same address, opened in Chromium. The browser sent many more headers, an
 | 405 Method Not Allowed | that address exists, but not for that method | POST to a GET-only address |
 | 500 Internal Server Error | the server’s code failed | an exception |
 
-Every request has a method, which says what kind of request it is. You met two in Chapter 12. Get means: please send me this. Post means: here’s some data, please create or process it. Put and delete replace and remove things. You’ll use them when you build web APIs. And every response has a status code, a three-digit number. Codes in the two hundreds mean success: 200 OK, and 201 created, for something new. Codes in the four hundreds mean the request has a problem. 400 bad request. 404 not found, which you’ve certainly seen on websites. 405 method not allowed.
+Every request has a method, which says what kind of request it is. You met two in Chapter 12. GET means: please send me this. POST means: here’s some data, please create or process it. PUT and DELETE replace and remove things. You’ll use them when you build web APIs. And every response has a status code, a three-digit number. Codes in the two hundreds mean success: 200 OK, and 201 created, for something new. Codes in the four hundreds mean the request has a problem. 400 bad request. 404 not found, which you’ve certainly seen on websites. 405 method not allowed.
 
 And codes in the five hundreds mean the server itself failed: 500 internal server error, usually an exception in the code. You’ll see every one of these for real in this chapter.
 
@@ -140,7 +140,7 @@ When a stylesheet or image doesn’t appear on your page, the Network panel usua
 
 One more property of HTTP that shapes every web application: it has no memory. Each request stands alone. When your browser asks for the menu, the server doesn’t automatically know that the same browser asked for the home page a second ago. This is called being stateless. So how does a site remember that you’re logged in? The browser sends a small piece of identifying information with every request. That’s usually a cookie: a small value that the server sets in a response header, and that the browser then sends back, automatically, with every request to that site.
 
-You won’t need cookies yet. In Chapter 25 ASP.NET Core will create and check them for you, to handle TaskFlow’s logins securely.
+You won’t need cookies yet. In Chapter 25, ASP.NET Core will create and check them for you, to handle TaskFlow’s logins securely.
 
 {{ask ch16-http}}
 
@@ -155,7 +155,7 @@ You won’t need cookies yet. In Chapter 25 ASP.NET Core will create and check t
 | SDK | the Software Development Kit: the runtime plus the tools to build programs, like the `dotnet` command |
 | ASP.NET Core | the part of .NET for web applications: a web server (Kestrel), routing, pages, APIs, security |
 
-You’ve used .NET since Chapter 4, but let’s name its parts properly, now that we need them. `.NET` is Microsoft’s free and open source platform for running C# programs. It runs on Windows, Mac, and Linux. The runtime is the part that runs finished programs. A server that only runs your finished application needs only the runtime. The SDK, the software development kit, contains the runtime, plus the tools for building programs, like the dotnet command, the compiler, and the project templates.
+You’ve used .NET since Chapter 4, but let’s name its parts properly, now that we need them. .NET is Microsoft’s free and open source platform for running C# programs. It runs on Windows, Mac, and Linux. The runtime is the part that runs finished programs. A server that only runs your finished application needs only the runtime. The SDK, the software development kit, contains the runtime, plus the tools for building programs, like the dotnet command, the compiler, and the project templates.
 
 You installed the SDK in Chapter 4. And ASP.NET Core is the part of .NET for web applications. It includes a fast web server called Kestrel, and everything needed to answer requests: routing, pages, APIs, security, and much more. It’s already included in the SDK: there’s nothing extra to install.
 
@@ -169,9 +169,9 @@ You installed the SDK in Chapter 4. And ASP.NET Core is the part of .NET for web
 | Every November | a new version: even numbers are LTS (long-term support), odd numbers are STS |
 | November 2025 | .NET 10, an LTS version: the one this book uses |
 
-A little history explains the names you’ll see in documentation and job adverts. In 2002 Microsoft released the .NET Framework, and ASP.NET. They only ran on Windows. You’ll still find many older applications built with them. In 2016 came .NET Core and ASP.NET Core: a complete rebuild, open source, and able to run on Windows, Mac, and Linux. In 2020 the word Core was dropped from .NET itself, starting with .NET 5, so there’s just one .NET again.
+A little history explains the names you’ll see in documentation and job adverts. In 2002, Microsoft released the .NET Framework, and ASP.NET. They only ran on Windows. You’ll still find many older applications built with them. In 2016 came .NET Core and ASP.NET Core: a complete rebuild, open source, and able to run on Windows, Mac, and Linux. In 2020, the word Core was dropped from .NET itself, starting with .NET 5, so there’s just one .NET again.
 
-But the web framework kept its name: ASP.NET Core. Since then, a new version has come out every November. Even-numbered versions are long-term support, LTS, with security updates for three years. Odd-numbered ones are standard-term support, for a shorter time. This book uses .NET 10, released in November 2025 a long-term support version. When you search for help, check that an answer is about ASP.NET Core and a recent .NET, not the old Framework, which works differently.
+But the web framework kept its name: ASP.NET Core. Since then, a new version has come out every November. Even-numbered versions are long-term support, LTS, with security updates for three years. Odd-numbered ones are standard-term support, for a shorter time. This book uses .NET 10, released in November 2025, a long-term support version. When you search for help, check that an answer is about ASP.NET Core and a recent .NET, not the old Framework, which works differently.
 
 ### What’s installed on this computer
 
@@ -185,7 +185,7 @@ Microsoft.AspNetCore.App 10.0.14 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.Ap
 Microsoft.NETCore.App 10.0.14 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]
 ```
 
-You can check what’s installed with three commands. Here’s their real output on the computer I used. `dotnet --list-sdks`: one SDK, version 10.0.114. The numbers after the first ten change with each monthly update, which includes security fixes. And `dotnet --list-runtimes` shows two runtimes: `Microsoft.NETCore.App`, for every .NET program, and `Microsoft.AspNetCore.App`, for web applications. Both version 10. Your exact numbers may be a little different, and that’s fine, as long as they start with ten.
+You can check what’s installed with three commands. Here’s their real output on the computer I used. `dotnet --list-sdks`: one SDK, version 10.0.114. The numbers after the 10 change with each monthly update, which includes security fixes. And `dotnet --list-runtimes` shows two runtimes: `Microsoft.NETCore.App`, for every .NET program, and `Microsoft.AspNetCore.App`, for web applications. Both version 10. Your exact numbers may be a little different, and that’s fine, as long as they start with 10.
 
 ### The dotnet commands you’ll use
 
@@ -199,4 +199,4 @@ You can check what’s installed with three commands. Here’s their real output
 | `dotnet test` | run the tests (Chapter 28) |
 | `dotnet publish -c Release` | prepare the finished app for a server (Chapter 29) |
 
-Here are the dotnet commands you’ll use in the rest of the book. You already know three of them from the first chapters. `dotnet new`, with a template, creates a project. `dotnet build` compiles it and shows any errors. `dotnet run` builds and starts it. `dotnet watch` runs the app, and watches your files, restarting or updating the app when you save a change. `dotnet add package` adds a library, which you’ll see in a moment. `dotnet test` runs automated tests, in Chapter 28 and dotnet publish prepares the finished app for a real server, in Chapter 29.
+Here are the dotnet commands you’ll use in the rest of the book. You already know three of them from the first chapters. `dotnet new`, with a template, creates a project. `dotnet build` compiles it and shows any errors. `dotnet run` builds and starts it. `dotnet watch` runs the app, and watches your files, restarting or updating the app when you save a change. `dotnet add package` adds a library, which you’ll see in a moment. `dotnet test` runs automated tests, in Chapter 28, and `dotnet publish` prepares the finished app for a real server, in Chapter 29.

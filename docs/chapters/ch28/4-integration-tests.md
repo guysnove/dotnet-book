@@ -11,7 +11,7 @@ lesson: 4
 >
 > Real middleware, real controllers, real database, real security. Requests go straight from HttpClient to the app.
 
-Unit tests can’t catch the motivating example: a missing filter in a query only shows when the routing, the sign-in, the controller, the repository and the database all work together. For that, we need integration tests. ASP.NET Core makes them surprisingly easy. `WebApplicationFactory`, from the Mvc Testing package, starts the real TaskFlow inside the test process, using its real `Program.cs`. The test gets an `HttpClient` whose requests go straight into the app, without a real network. Everything else is real: middleware, sign-in cookies, anti-forgery, rate limits, the database.
+Unit tests can’t catch the motivating example: a missing filter in a query only shows when the routing, the sign-in, the controller, the repository and the database all work together. For that, we need integration tests. ASP.NET Core makes them surprisingly easy. `WebApplicationFactory`, from the `Mvc.Testing` package, starts the real TaskFlow inside the test process, using its real `Program.cs`. The test gets an `HttpClient` whose requests go straight into the app, without a real network. Everything else is real: middleware, sign-in cookies, anti-forgery, rate limits, the database.
 
 ### Quick check
 
@@ -21,13 +21,13 @@ Unit tests can’t catch the motivating example: a missing filter in a query onl
 
 {{code 28/TaskFlow.Tests/Integration/TaskFlowFactory.cs 8-23}}
 
-First, a small factory class. It inherits from `WebApplicationFactory` of Program: Program is TaskFlow’s `Program.cs`. In .NET 10, the top-level Program class is made public automatically, so the test project can name it. The important part: tests must never touch your real database. So each factory gets its own SQLite file, in the temporary folder, with a `NewGuid` in its name. `ConfigureWebHost` overrides the connection string with `UseSetting`. TaskFlow’s startup code migrates and fills it with sample data, as usual. And Dispose deletes the file afterwards. `ClearAllPools` closes SQLite’s cached connections first, otherwise the file could still be in use.
+First, a small factory class. It inherits from `WebApplicationFactory<Program>`: `Program` is TaskFlow’s `Program.cs`. In .NET 10, the top-level `Program` class is made public automatically, so the test project can name it. The important part: tests must never touch your real database. So each factory gets its own SQLite file, in the temporary folder, with a new GUID in its name. `ConfigureWebHost` overrides the connection string with `UseSetting`. TaskFlow’s startup code migrates and fills it with sample data, as usual. And `Dispose` deletes the file afterwards. `ClearAllPools` closes SQLite’s cached connections first, otherwise the file could still be in use.
 
 ### Quick check
 
 {{ask ch28-factory}}
 
-A helper class, Browser, does what a real browser does. Token From Async downloads a page, and finds the hidden anti-forgery token in the HTML, with a regular expression. If it’s missing, the test fails with a clear message.
+A helper class, `Browser`, does what a real browser does. `TokenFromAsync` downloads a page, and finds the hidden anti-forgery token in the HTML, with a regular expression. If it’s missing, the test fails with a clear message.
 
 ### Integration/Browser.cs: doing what a browser does
 
@@ -49,13 +49,13 @@ B. To read the anti-forgery token, which the post must include, exactly as a rea
 
 {{ask ch28-q42}}
 
-The tests. I Class Fixture of TaskFlow Factory means: create one factory, one running app, for all the tests in this class, and pass it to the constructor. Starting the app takes a moment, so sharing it keeps the tests fast. New Browser creates a client with its own cookies. Allow Auto Redirect false, so we see a 302 itself, rather than the page it points to.
+The tests. `IClassFixture<TaskFlowFactory>` means: create one factory, one running app, for all the tests in this class, and pass it to the constructor. Starting the app takes a moment, so sharing it keeps the tests fast. `NewBrowser` creates a client with its own cookies. `AllowAutoRedirect` is false, so we see a 302 itself, rather than the page it points to.
 
 ### SiteTests: four quick checks
 
 {{code 28/TaskFlow.Tests/Integration/SiteTests.cs 9-24}}
 
-Health returns Healthy. The tasks page, signed out, redirects to the sign-in page. The API, signed out, answers 401. And every page has the security headers from the last chapter: the policy contains script source self, and nosniff. Each of the last three chapters’ rules, now checked automatically.
+Health returns Healthy. The tasks page, signed out, redirects to the sign-in page. The API, signed out, answers 401. And every page has the security headers from the last chapter: the policy contains `script-src 'self'`, and there’s a `nosniff` header. Each of the last three chapters’ rules, now checked automatically.
 
 {{code 28/TaskFlow.Tests/Integration/SiteTests.cs 19-42}}
 
@@ -102,7 +102,7 @@ An honest look at what’s missing. Our integration tests check status codes, he
 
 {{code 28/TaskFlow.Tests/Integration/SiteTests.cs 52-66}}
 
-And the most important test in the file: Ben cannot read or delete Ana’s task. Two browsers, two registrations, each with a unique email, so the test can run any number of times. Ana creates a task through the API: the token from her Quick list page, a POST with JSON, and the X CSRF token header. Assert 201, and keep the Location: the new task’s address.
+And the most important test in the file: Ben cannot read or delete Ana’s task. Two browsers, two registrations, each with a unique email, so the test can run any number of times. Ana creates a task through the API: the token from her Quick list page, a POST with JSON, and the `X-CSRF-TOKEN` header. Assert 201, and keep the `Location`: the new task’s address.
 
 {{code 28/TaskFlow.Tests/Integration/SiteTests.cs 61-76}}
 
@@ -116,7 +116,7 @@ Then the checks. Ana can read it: 200. Ben gets 404. And Ben’s delete, with hi
 
 {{code 28/TaskFlow.Tests/Integration/SiteTests.cs 79-85}}
 
-The last integration test: Ana is signed in, and posts JSON to the API without the X CSRF token header. The answer must be 400. Notice how short it is: the helpers do the work. A test like this protects a decision that’s easy to undo by accident. Someone tidying the API controller might remove Auto Validate Antiforgery Token, thinking it’s only for forms. Everything would keep working, and this test would turn red.
+The last integration test: Ana is signed in, and posts JSON to the API without the `X-CSRF-TOKEN` header. The answer must be 400. Notice how short it is: the helpers do the work. A test like this protects a decision that’s easy to undo by accident. Someone tidying the API controller might remove `AutoValidateAntiforgeryToken`, thinking it’s only for forms. Everything would keep working, and this test would turn red.
 
 ### Inside a test run: TaskFlow’s own log
 
@@ -133,7 +133,7 @@ POST /api/tasks -> 201 in 271 ms
 GET /api/tasks/5 -> 200 in 11 ms
 ```
 
-With the normal logger verbosity, dotnet test shows the app’s own log as the tests run, because TaskFlow really is running. Here’s the request timing middleware from [Chapter 21](../ch21/2-the-pipeline-in-depth.md): the registrations, the POST that created Ana’s task, 201 and the requests that followed, including Ben’s 404s.
+With the normal logger verbosity, `dotnet test` shows the app’s own log as the tests run, because TaskFlow really is running. Here’s the request timing middleware from [Chapter 21](../ch21/2-the-pipeline-in-depth.md): the registrations, the POST that created Ana’s task, 201, and the requests that followed, including Ben’s 404s.
 
 ```text
 # the integration tests' results
@@ -164,6 +164,6 @@ And the results: every integration test passed, with its duration. The IDOR test
 | Controllers/TasksController.cs | 9 of 140 lines (6%) |
 | Controllers/ProjectsController.cs | 0 of 78 lines (0%) |
 
-How much of TaskFlow do these tests actually run? The coverlet package in the test project can measure it: dotnet test, `--collect`, XPlat Code Coverage. I ran it once, by hand, and counted the lines per file. Overall, 1287 of 2371 lines, about 54%, including generated migration code. Task DTO: every line. The security headers middleware: every line, because every request goes through it. Task Item: almost all. Account Service: most, thanks to its unit tests and the registrations.
+How much of TaskFlow do these tests actually run? The coverlet package in the test project can measure it: `dotnet test --collect "XPlat Code Coverage"`. I ran it once, by hand, and counted the lines per file. Overall, 1287 of 2371 lines, about 54%, including generated migration code. `TaskDto`: every line. The security headers middleware: every line, because every request goes through it. `TaskItem`: almost all. `AccountService`: most, thanks to its unit tests and the registrations.
 
 The repository: a little over half. The API controller: under half: the tests never call PUT, done, or a validation error. The tasks controller, for the pages: almost nothing. And the projects controller: nothing at all. Coverage doesn’t prove the tests are good, but it shows clearly where there are none. Here: the pages, and projects. A good list for your next tests.

@@ -19,13 +19,13 @@ Next: a partial can have only one model. But sometimes you want to pass a small 
 
 {{code 20/UiLab/Views/Shared/_Badge.cshtml 1-6}}
 
-The partial, in `Views/Shared`. Line 1: `@model` string, the badge’s text. Lines 3 to 5: read the colour from `ViewData`. As string converts it, or gives null if it isn’t a string. And the two question marks mean: if it’s null, use secondary, a grey, instead. So the colour is optional. Line 6: a Bootstrap badge, with text bg, and the colour, and the text. One honest note: in a real app, I’d only allow known colour names here, so a typo can’t produce a broken class. For a lab, this keeps the idea visible.
+The partial, in `Views/Shared`. Line 1: `@model string`, the badge’s text. Lines 3 to 5: read the colour from `ViewData`. `as string` converts it, or gives `null` if it isn’t a string. And `??` means: if it’s `null`, use “secondary”, a grey, instead. So the colour is optional. Line 6: a Bootstrap badge, with `text-bg-` plus the colour, and the text. One honest note: in a real app, I’d only allow known colour names here, so a typo can’t produce a broken class. For a lab, this keeps the idea visible.
 
 ### Views/Lab/Badges.cshtml
 
 {{code 20/UiLab/Views/Lab/Badges.cshtml 1-7}}
 
-And the page that uses it three times. Line 4: the badge New, with no view data, so it gets the default grey. Lines 5 and 6: Vegan and Sold out, each with a new `ViewDataDictionary`, made from the page’s own view data, with one extra entry: the colour, success or danger. Copying the page’s view data first means the partial still sees everything else, like the title. The model, written `@("…")`, is just how you pass a plain piece of text as a model.
+And the page that uses it three times. Line 4: the badge New, with no `ViewData`, so it gets the default grey. Lines 5 and 6: Vegan and Sold out, each with a new `ViewDataDictionary`, made from the page’s own `ViewData`, with one extra entry: the colour, success or danger. Copying the page’s `ViewData` first means the partial still sees everything else, like the title. The model, written `@("…")`, is just how you pass a plain piece of text as a model.
 
 ### Three badges from one partial
 
@@ -42,7 +42,7 @@ And here’s the page in Chromium: New in grey, Vegan in green, Sold out in red.
 <span class="badge text-bg-danger">Sold out</span>
 ```
 
-And the HTML: three spans, text bg secondary, success, and danger. If you find view data getting long, with many settings, that’s a sign the partial wants a small model class of its own, with properties like text and colour, instead. And if it needs data from a service, it’s a view component.
+And the HTML: three spans, with `text-bg-secondary`, `text-bg-success`, and `text-bg-danger`. If you find `ViewData` getting long, with many settings, that’s a sign the partial wants a small model class of its own, with properties like text and colour, instead. And if it needs data from a service, it’s a view component.
 
 ## Display templates {: data-t="1274" }
 
@@ -50,31 +50,31 @@ And the HTML: three spans, text bg secondary, success, and danger. If you find v
 >
 > `@Html.DisplayFor(m => …)` looks for a template named after the value’s type.
 
-One more partial-like tool, built into MVC: `DisplayTemplates`. Think about dates. TaskFlow shows due dates on the list, and on the details page, and it has to format them the same way in both places. Prices on a shop site are the same: every price should look the same. A display template is a partial view, in a folder called `DisplayTemplates`, named after a type, like `DateOnly.cshtml`. Then, whenever a view shows a value with `Html.DisplayFor`, ASP.NET Core looks for a template named after the value’s type, and uses it.
+One more partial-like tool, built into MVC: display templates. Think about dates. TaskFlow shows due dates on the list, and on the details page, and it has to format them the same way in both places. Prices on a shop site are the same: every price should look the same. A display template is a partial view, in a folder called `DisplayTemplates`, named after a type, like `DateOnly.cshtml`. Then, whenever a view shows a value with `Html.DisplayFor`, ASP.NET Core looks for a template named after the value’s type, and uses it.
 
 ### Views/Shared/DisplayTemplates/DateOnly.cshtml
 
 {{code 20/UiLab/Views/Shared/DisplayTemplates/DateOnly.cshtml 1-3}}
 
-Here’s UI Lab’s template for dates, in `Views/Shared` `/Display` Templates. Line 1: `@model` Date Only. Line 3: an HTML time element. Its datetime attribute holds the date in the standard year, month, day form, for machines, and its text is friendly, for people: the day name, the day, and the month.
+Here’s `UiLab`’s template for dates, in `Views/Shared/DisplayTemplates`. Line 1: `@model DateOnly`. Line 3: an HTML time element. Its `datetime` attribute holds the date in the standard year, month, day form, for machines, and its text is friendly, for people: the day name, the day, and the month.
 
 ### Views/Shared/DisplayTemplates/Decimal.cshtml
 
 {{code 20/UiLab/Views/Shared/DisplayTemplates/Decimal.cshtml 1-2}}
 
-And a template for decimals: a span with class price, a euro sign, and the value with exactly two decimal places. In this small lab, every decimal is a price, so this is safe. In a bigger app, where some decimals are weights or percentages, you’d name the template, say, Price, and choose it with a UI hint attribute on the property instead. I didn’t need that here, so I haven’t tested it in this chapter.
+And a template for decimals: a span with class price, a euro sign, and the value with exactly two decimal places. In this small lab, every decimal is a price, so this is safe. In a bigger app, where some decimals are weights or percentages, you’d name the template, say, Price, and choose it with a `UIHint` attribute on the property instead. I didn’t need that here, so I haven’t tested it in this chapter.
 
 ### Views/Lab/Cakes.cshtml
 
 {{code 20/UiLab/Views/Lab/Cakes.cshtml 1-16}}
 
-And the page: a table of cakes. Line 7: a for loop with an index, i, rather than for each. That matters for `DisplayFor`, because it builds the expression, m, arrow, m, index i, `.Price`, the same way `asp-for` does. Lines 11 and 12: `Html.DisplayFor` the price, and `DisplayFor` the baked on date. Nothing on this page says euro or Saturday. The templates decide that.
+And the page: a table of cakes. Line 7: a `for` loop with an index, `i`, rather than `foreach`. That matters for `DisplayFor`, because it builds the expression `m => m[i].Price`, the same way `asp-for` does. Lines 11 and 12: `Html.DisplayFor` for the price, and for the date it was baked on. Nothing on this page says euro or Saturday. The templates decide that.
 
 ### Two templates at work
 
 {{picture 20-034-0 | Screenshot: the table “Today’s cakes”. Lemon tart, €3.75, Saturday 7 November. Carrot cake, €3.50, Friday 6 November.}}
 
-Here’s the result in Chromium. Lemon tart, three euros 75, Saturday seven November. Carrot cake, three euros 50, Friday six November. The trailing zero in 3.50 is there because the template asked for two decimal places.
+Here’s the result in Chromium. Lemon tart, €3.75, Saturday 7 November. Carrot cake, €3.50, Friday 6 November. The trailing zero in 3.50 is there because the template asked for two decimal places.
 
 ### What the templates produced
 
@@ -86,7 +86,7 @@ Here’s the result in Chromium. Lemon tart, three euros 75, Saturday seven Nove
 <td><time datetime="2026-11-06">Friday 6 November</time>
 ```
 
-And the HTML: span class price, and time with `datetime="2026-11-07"`. The day names are in English because this app runs with the default culture settings. Showing dates in your visitor’s own language is called localisation, and it’s outside this book. Display templates are found the same way as partials: first in the current controller’s folder, Views `/Lab/Display` Templates, then in `Views/Shared` `/Display` Templates. Change the template, and every date shown with `DisplayFor` changes with it.
+And the HTML: a span with the class `price`, and a time element with `datetime="2026-11-07"`. The day names are in English because this app runs with the default culture settings. Showing dates in your visitor’s own language is called localisation, and it’s outside this book. Display templates are found the same way as partials: first in the current controller’s folder, `Views/Lab/DisplayTemplates`, then in `Views/Shared/DisplayTemplates`. Change the template, and every date shown with `DisplayFor` changes with it.
 
 ### Display template or tag helper, for formatting?
 
@@ -107,7 +107,7 @@ You’ll write exactly that, a due date tag helper, in the independent practice.
 >
 > Cut them from Create, paste into the partial, add `<partial name="_TaskFields" model="Model" />` to both forms, and compare the HTML.
 
-Guided exercise one. Before you change anything, save the HTML of `/tasks/new`, with curl, into a file. Then create `_TaskFields.cshtml` in `Views/Tasks`, with `@model` task input. Cut the four field blocks from Create, and paste them into the partial. Replace them in Create, and in Edit, with the partial tag. Then save the HTML again, and compare the two files: in VS Code, right-click one file and choose select for compare, then right-click the other and choose compare with selected. Apart from indentation, they should be identical. Finally, test both forms with JavaScript off.
+Guided exercise one. Before you change anything, save the HTML of `/tasks/new`, with curl, into a file. Then create `_TaskFields.cshtml` in `Views/Tasks`, with `@model TaskInput`. Cut the four field blocks from Create, and paste them into the partial. Replace them in Create, and in Edit, with the partial tag. Then save the HTML again, and compare the two files: in VS Code, right-click one file and choose Select for Compare, then right-click the other and choose Compare with Selected. Apart from indentation, they should be identical. Finally, test both forms with JavaScript off.
 
 ## Layouts, nested {: data-t="1583" }
 
@@ -123,7 +123,7 @@ Before tag helpers, two more things about the layout, the oldest reuse tool. Fir
 
 {{code 20/UiLab/Views/Shared/_AdminLayout.cshtml 1-10}}
 
-Here’s UI Lab’s admin layout. Line 2 is the key: Layout `equals_Layout`. A layout that has a layout. Without this line, the admin pages would lose the site’s menu, its CSS, and its footer, because this file has no HTML head or body of its own. Line 4: the yellow warning. Lines 5 to 10: a Bootstrap row, with the admin menu in a nav element on the left, labelled Admin for screen readers, and line 9: `RenderBody`, where each admin page’s own content goes.
+Here’s `UiLab`’s admin layout. Line 2 is the key: `Layout = "_Layout"`. A layout that has a layout. Without this line, the admin pages would lose the site’s menu, its CSS, and its footer, because this file has no HTML head or body of its own. Line 4: the yellow warning. Lines 5 to 10: a Bootstrap row, with the admin menu in a nav element on the left, labelled Admin for screen readers, and line 9: `RenderBody`, where each admin page’s own content goes.
 
 ### Views/Admin/Index.cshtml
 
@@ -135,7 +135,7 @@ And an admin page. Line 3: `Layout = "_AdminLayout"`. The page only contains its
 
 {{picture 20-041-0 | Screenshot of /admin: the site’s menu and footer, and inside them a yellow bar “Admin area: changes here affect every visitor.”, a side menu with Menu items and Opening hours, and the page “Admin”.}}
 
-And here’`s/Admin` in Chromium. The outer layout gave the menu bar at the top, and the footer. The admin layout gave the yellow banner, and the side menu with menu items and opening hours. And the page itself gave the heading, Admin, and one sentence. If many pages in one folder share a layout, you can also set it once, in a view start file inside that folder, as you saw in Chapter 17, instead of in each page. Nested layouts are worth it when a whole area of a site shares a frame. For one or two pages, a partial is usually simpler.
+And here’s `/Admin` in Chromium. The outer layout gave the menu bar at the top, and the footer. The admin layout gave the yellow banner, and the side menu with menu items and opening hours. And the page itself gave the heading, Admin, and one sentence. If many pages in one folder share a layout, you can also set it once, in a `_ViewStart.cshtml` file inside that folder, as you saw in Chapter 17, instead of in each page. Nested layouts are worth it when a whole area of a site shares a frame. For one or two pages, a partial is usually simpler.
 
 ## Sections {: data-t="1726" }
 
@@ -145,22 +145,22 @@ And here’`s/Admin` in Chromium. The outer layout gave the menu bar at the top,
 >
 > The layout marks a place; each page may (or must) put content there with `@section`.
 
-Second: sections. You met one in Chapter 19. The template’s layout has, near its end, `RenderSectionAsync`, Scripts, required false. It marks a place where a page can add its own scripts, like the validation scripts, `@section` Scripts. Required false means pages may leave it out. But a layout can also say required true: then every page that uses it must fill that section. Let’s see what happens when one doesn’t.
+Second: sections. You met one in Chapter 19. The template’s layout has, near its end, `RenderSectionAsync("Scripts", required: false)`. It marks a place where a page can add its own scripts, like the validation scripts, with `@section Scripts`. `required: false` means pages may leave it out. But a layout can also say `required: true`: then every page that uses it must fill that section. Let’s see what happens when one doesn’t.
 
 ### Views/Shared/_StrictLayout.cshtml
 
 {{code 20/UiLab/Views/Shared/_StrictLayout.cshtml 1-8}}
 
-UI Lab has a small strict layout. Line 5: the main element, with `RenderBody`. Line 6: an aside element, a side panel, with `RenderSectionAsync`, Sidebar, required true. Every page using this layout must provide a sidebar.
+`UiLab` has a small strict layout. Line 5: the main element, with `RenderBody`. Line 6: an aside element, a side panel, with `RenderSectionAsync("Sidebar", required: true)`. Every page using this layout must provide a sidebar.
 
 ### Views/Lab/MissingSection.cshtml: a mistake on purpose
 
 {{code 20/UiLab/Views/Lab/MissingSection.cshtml 1-5}}
 
-And a page that uses it, on line 3, but has no `@section` Sidebar anywhere. It built without errors: the compiler doesn’t check sections across files.
+And a page that uses it, on line 3, but has no `@section Sidebar` anywhere. It built without errors: the compiler doesn’t check sections across files.
 
 ### A required section, missing
 
 {{picture 20-045-0 | Screenshot of the developer exception page. “InvalidOperationException: The layout page '/Views/Shared/_StrictLayout.cshtml' cannot find the section 'Sidebar' in the content page '/Views/Lab/MissingSection.cshtml'.”}}
 
-Requesting it gave status 500, and this message: the layout page, strict layout, cannot find the section Sidebar in the content page, Missing Section. Both file paths are named, so you know which layout demands it, and which page forgot. The fix is either to add, in the page, `@section` Sidebar, with braces and some content, or to make the section optional in the layout, with required false. Choose required true only when a page truly makes no sense without that section. Otherwise, required false is kinder to the next person who adds a page.
+Requesting it gave status 500, and a message that the layout page can’t find the section called Sidebar in the content page. Both file paths are named, so you know which layout demands it, and which page forgot. The fix is either to add, in the page, `@section Sidebar { … }`, with some content, or to make the section optional in the layout, with `required: false`. Choose `required: true` only when a page truly makes no sense without that section. Otherwise, `required: false` is kinder to the next person who adds a page.

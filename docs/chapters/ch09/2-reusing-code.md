@@ -23,7 +23,7 @@ A real run. Three coffees, accepted first time. For cakes, x, then 25: both refu
 
 {{code 09/SwappedArgs/Program.cs 1-12}}
 
-Here’s a method bug the compiler can’t catch. ApplyDiscount takes an amount and a percentage, both decimals. What if a call passes them the wrong way round? The method: amount minus amount times percent divided by a hundred. A 10% discount on 40 euros should give 36. Line 5 passes percent first, then total. The compiler is perfectly happy, because both are decimals. Line 6 passes them in the right order. And line 7 uses named arguments, which you’ll learn about in a moment: amount colon, percent colon. With names, the order doesn’t matter, and the meaning is obvious.
+Here’s a method bug the compiler can’t catch. ApplyDiscount takes an amount and a percentage, both decimals. What if a call passes them the wrong way round? The method returns `amount - amount * percent / 100`. A 10% discount on 40 euros should give 36. Line 5 passes percent first, then total. The compiler is perfectly happy, because both are decimals. Line 6 passes them in the right order. And line 7 uses named arguments, which you’ll learn about in a moment: `amount:` and `percent:`. With names, the order doesn’t matter, and the meaning is obvious.
 
 {{output 09/SwappedArgs}}
 
@@ -35,7 +35,7 @@ The real output: the wrong order gives six euros, a 90% discount, and the café 
 
 {{output 09/OptionalNamed}}
 
-Two more features that make methods pleasant to use. Here’s a program called OptionalNamed. Look at the last parameter on line 6: int `Quantity=1`. That’s an optional parameter, with a default value. If the caller doesn’t give a quantity, it’s one. So line 2 can leave the quantity out completely: one coffee. Line 3 gives the quantity by name: quantity, colon, two. That’s a named argument. It makes the call easier to read, because you can see what the two means.
+Two more features that make methods pleasant to use. Here’s a program called OptionalNamed. Look at the last parameter on line 6: `int quantity = 1`. That’s an optional parameter, with a default value. If the caller doesn’t give a quantity, it’s one. So line 2 can leave the quantity out completely: one coffee. Line 3 gives the quantity by name: `quantity: 2`. That’s a named argument. It makes the call easier to read, because you can see what the 2 means.
 
 And line 4 names every argument, which means they can even come in a different order. Price first, then item. The real output: one coffee, two cakes, and three teas, all from the same method. You’ll see named arguments a lot in ASP.NET Core, where methods often have many optional settings.
 
@@ -49,7 +49,7 @@ Could we have several methods with the same name, but different parameters? One 
 
 {{code 09/OverloadsInClass/Program.cs 7-22}}
 
-Overloading does work for methods inside a class. Here’s a small preview of Chapter 10, with the same three methods inside a class called Prices. Static class Prices, and curly braces, create a class: a named container for methods. Inside, three methods all called Print, each with different parameters. The word public means they can be used from outside the class.
+Overloading does work for methods inside a class. Here’s a small preview of Chapter 10, with the same three methods inside a class called Prices. `static class Prices`, and curly braces, create a class: a named container for methods. Inside, three methods all called Print, each with different parameters. The word public means they can be used from outside the class.
 
 {{code 09/OverloadsInClass/Program.cs 1-16}}
 
@@ -67,7 +67,7 @@ Here’s an important detail about parameters, which surprises many beginners. T
 
 {{output 09/ValueCopies}}
 
-The real output: inside the method, n is four. But afterwards, cups is still three! When you pass a number to a method, the method gets a copy of the value, just like assigning one variable to another in Chapter 6. Changing the copy doesn’t change the original. So how should a method produce a new value? Return it, and let the caller decide what to do with it. That’s line 6: `cups = AddOneAndReturn`, of cups.
+The real output: inside the method, n is four. But afterwards, cups is still three! When you pass a number to a method, the method gets a copy of the value, just like assigning one variable to another in Chapter 6. Changing the copy doesn’t change the original. So how should a method produce a new value? Return it, and let the caller decide what to do with it. That’s line 6: `cups = AddOneAndReturn(cups);`.
 
 And now cups is four. This makes methods predictable: a method can’t secretly change your variables. In Chapter 10, you’ll see that objects behave differently, which is exactly why this difference matters.
 
@@ -89,7 +89,7 @@ So the first line sets table to zero. Then two guard clauses return false if the
 
 {{output 09/TryReadTable}}
 
-The caller uses it exactly like TryParse: if TryReadTable, text, out int table. The real output: five is table five. 15 and seven, the word, are not valid. The Try pattern, return a bool and give the result through out, is used all over .NET. Now you know how it works inside.
+The caller uses it exactly like TryParse: `if (TryReadTable(text, out int table))`. The real output: 5 is table 5. 15, and the word “seven”, are not valid. The Try pattern, return a bool and give the result through out, is used all over .NET. Now you know how it works inside.
 
 ### What makes a good method?
 
@@ -99,9 +99,9 @@ The caller uses it exactly like TryParse: if TryReadTable, text, out int table. 
 4. **Inputs in, answer out:** take what you need as parameters; return the result.
 5. **No surprises:** it does what its name says, and nothing else.
 
-You now know how to write methods. Here’s how to write good ones. These five guidelines are followed by professional developers everywhere. One job. A method should do one thing. If you need the word and to describe it, read the numbers and print a report, it’s probably two methods. A clear name, usually a verb plus what it acts on. ReadInt. PrintReceipt. CalculateVat. A reader should know what it does without opening it. Short. Most good methods fit on one screen. Long methods are hard to understand and easy to break. Inputs in, answer out. Take what you need as parameters, and return the result, instead of reaching out to change things around you.
+You now know how to write methods. Here’s how to write good ones. These five guidelines are followed by professional developers everywhere. One job. A method should do one thing. If you need the word “and” to describe it, like “read the numbers and print a report”, it’s probably two methods. A clear name, usually a verb plus what it acts on. ReadInt. PrintReceipt. CalculateVat. A reader should know what it does without opening it. Short. Most good methods fit on one screen. Long methods are hard to understand and easy to break. Inputs in, answer out. Take what you need as parameters, and return the result, instead of reaching out to change things around you.
 
-That’s what static encourages, as you saw. And no surprises. A method called CalculateVat should `CalculateVat`, not also print something, or change a price. When methods follow these rules, a program reads like a list of clear steps, and each step can be tested on its own, which you’ll do in Chapter 28.
+That’s what static encourages, as you saw. And no surprises. A method called `CalculateVat` should calculate VAT, not also print something, or change a price. When methods follow these rules, a program reads like a list of clear steps, and each step can be tested on its own, which you’ll do in Chapter 28.
 
 ### Naming conventions in C#
 
@@ -113,7 +113,7 @@ That’s what static encourages, as you saw. And no surprises. A method called C
 | Constants | PascalCase | VatRate, MaxAttempts |
 | Classes (Chapter 10) | PascalCase, a noun | MenuItem, TaskItem, Prices |
 
-C# developers follow shared naming conventions, so that code written by anyone in the world looks familiar. Here are the ones you need now. Methods use PascalCase, and usually start with a verb. Methods that return a bool usually start with Is, Has, or Can, so a call reads like a question: if IsLeapYear, year. Parameters and local variables use camelCase, and are usually nouns: quantity, unit price. Constants use PascalCase. And classes, coming next chapter, are PascalCase nouns. These aren’t rules the compiler enforces.
+C# developers follow shared naming conventions, so that code written by anyone in the world looks familiar. Here are the ones you need now. Methods use PascalCase, and usually start with a verb. Methods that return a bool usually start with Is, Has, or Can, so a call reads like a question: `if (IsLeapYear(year))`. Parameters and local variables use camelCase, and are usually nouns: quantity, unit price. Constants use PascalCase. And classes, coming next chapter, are PascalCase nouns. These aren’t rules the compiler enforces.
 
 Your code will run with any names. But every professional team follows them, and VS Code will even suggest corrections. Following them from the start makes your code look professional.
 
@@ -132,7 +132,7 @@ Practice. Here are four unclear method names. For each one, think about why it�
 | `Check(n)` | Check for what? What does it return? | `IsValidTable(n)` |
 | `data()` | A noun, small letter, no meaning | `ReadOrders()` |
 
-Do stuff says nothing at all. If it prints the day’s report, call it PrintDailyReport. Calc two, a, b. Calculate what? And what are a and b? LineTotal, quantity, price, says everything. Check, n. Check for what? Does it print, or return something? IsValidTable makes it clear that it returns true or false, and what it’s checking. And data, with a small letter, is a noun, so it doesn’t sound like an action, and it breaks the PascalCase convention. ReadOrders. Good names are the cheapest documentation there is. Spend a few seconds choosing them, and you’ll save your future self, and your teammates, much more time.
+`DoStuff` says nothing at all. If it prints the day’s report, call it `PrintDailyReport`. `Calc2(a, b)`: calculate what? And what are `a` and `b`? `LineTotal(quantity, price)` says everything. `Check(n)`: check for what? Does it print, or return something? IsValidTable makes it clear that it returns true or false, and what it’s checking. And data, with a small letter, is a noun, so it doesn’t sound like an action, and it breaks the PascalCase convention. ReadOrders. Good names are the cheapest documentation there is. Spend a few seconds choosing them, and you’ll save your future self, and your teammates, much more time.
 
 </details>
 
@@ -192,7 +192,7 @@ PrintBill(subtotal);
 
 Here’s what breaking the one-job rule looks like, and how to fix it. On the left, one big method called DoOrder. It asks questions, validates them, calculates, and prints. The name says nothing specific, and to change one detail, you have to read and understand all of it. And none of it can be reused: if another part of the program needs to read a number, it can’t use DoOrder. On the right, the same work, as small methods with one job each. ReadInt is used twice. Subtotal can be tested on its own with known numbers. PrintBill only prints.
 
-And the four lines read like a description of what happens. When you notice a method growing long, or needing the word and to describe it, split it. You’ll see exactly this kind of split in the refactored bill, in a few minutes.
+And the four lines read like a description of what happens. When you notice a method growing long, or needing the word “and” to describe it, split it. You’ll see exactly this kind of split in the refactored bill, in a few minutes.
 
 ## Guided exercise 1 {: data-t="1993" }
 
@@ -236,16 +236,16 @@ ReadInt replaces the `int.Parse` lines, and fixes the Chapter 6 crash at the sam
 
 And PrintTotals does the tax and the last three lines.
 
-And the real output: exactly the same bill as in Chapter 6, 17 34, with one improvement. The word two no longer crashes the program. When you refactor, always check that the output is unchanged. Here, it’s identical, line for line. That comparison, the same input giving the same output before and after a change, is the simplest kind of regression test, which you met in Chapter 7. In Chapter 28, you’ll automate it.
+And the real output: exactly the same bill as in Chapter 6, 17.34, with one improvement. The word two no longer crashes the program. When you refactor, always check that the output is unchanged. Here, it’s identical, line for line. That comparison, the same input giving the same output before and after a change, is the simplest kind of regression test, which you met in Chapter 7. In Chapter 28, you’ll automate it.
 
 ### Halfway check: four quick questions
 
-We’re halfway through. Four quick questions about methods. One. What’s the difference between a parameter and an argument? Two. A method is declared static int Square, int n. What must its body contain? Three. What does return do, besides giving back a value? Four. Rewrite Square as a one-line, expression-bodied method.
+We’re halfway through. Four quick questions about methods. One. What’s the difference between a parameter and an argument? Two. A method is declared `static int Square(int n)`. What must its body contain? Three. What does return do, besides giving back a value? Four. Rewrite Square as a one-line, expression-bodied method.
 
 {{ask ch9-halfway1}}
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-The answers. One: a parameter is the variable in the method’s header, like n. An argument is the actual value passed in a call, like five. Two: a return statement that gives back an int, on every path. Three: it leaves the method immediately. Four: static int Square, int n, arrow, n times n. If those felt easy, you’re ready for collections.
+The answers. One: a parameter is the variable in the method’s header, like n. An argument is the actual value passed in a call, like five. Two: a return statement that gives back an int, on every path. Three: it leaves the method immediately. Four: `static int Square(int n) => n * n;`. If those felt easy, you’re ready for collections.
 
 </details>

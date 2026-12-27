@@ -50,7 +50,7 @@ The real screenshot, and the browser’s real measurements: the content box is 3
 | `margin-top: 0;` | just one side |
 | `margin: 24px auto;` | auto left and right: centres a box that has a width |
 
-Padding and margin can take one to four values. Here’s how to read them. One value: all four sides. Two values: top and bottom, then left and right. Three values: top, then left and right, then bottom. Four values: top, right, bottom, left. Clockwise, starting at the top, like a clock. Some people remember it as TRouBLe: top, right, bottom, left. You can also set one side, like margin top. And a very useful trick: margin auto on the left and right centres a box that has a width or a max width. The case study centres its main content exactly like this.
+Padding and margin can take one to four values. Here’s how to read them. One value: all four sides. Two values: top and bottom, then left and right. Three values: top, then left and right, then bottom. Four values: top, right, bottom, left. Clockwise, starting at the top, like a clock. Some people remember it with the word TRouBLe: top, right, bottom, left. You can also set one side, like `margin-top`. And a very useful trick: `margin: auto` on the left and right centres a box that has a width or a max width. The case study centres its main content exactly like this.
 
 Before you try it, predict: a box is 200 pixels wide, with 20 pixels of padding and a border of 5 pixels on each side. How wide is it on the screen? Write down your answer, then check it here.
 
@@ -67,7 +67,7 @@ Before you try it, predict: a box is 200 pixels wide, with 20 pixels of padding 
 - Box: content, padding, border, margin.
 - `box-sizing: border-box` makes width mean the whole box.
 
-We’re about halfway through, so let’s check in. If any of these feel shaky, rewatch that part before going on. A rule is a selector and declarations, in an external file. Classes are the everyday selector, and hover and focus style states. Colours are written as hex or RGB, and need enough contrast. Rem is best for font sizes, and there’s never a space before a unit. Every element is a box: content, padding, border, and margin. And border box makes width mean the whole box. Next: what happens when rules disagree.
+We’re about halfway through, so let’s check in. If any of these feel shaky, read that part again before going on. A rule is a selector and declarations, in an external file. Classes are the everyday selector, and hover and focus style states. Colours are written as hex or RGB, and need enough contrast. Rem is best for font sizes, and there’s never a space before a unit. Every element is a box: content, padding, border, and margin. And border box makes width mean the whole box. Next: what happens when rules disagree.
 
 ## The cascade {: data-t="1817" }
 
@@ -75,7 +75,7 @@ We’re about halfway through, so let’s check in. If any of these feel shaky, 
 
 {{code 13/Cascade/style.css 1-15}}
 
-What happens when two rules set the same property on the same element, with different values? That’s where the word cascading comes from. Here’s a page with three paragraphs, and four rules that all set a colour. Two rules select p: one says blue, and a later one says green. Both have exactly the same selector. `.note` says purple, and `#warning` says red. The second paragraph has class note. The third has class note and id warning. Before the next screen, predict each paragraph’s colour.
+What happens when two rules set the same property on the same element, with different values? That’s where the word cascading comes from. Here’s a page with three paragraphs, and four rules that all set a colour. Two rules select p: one says blue, and a later one says green. Both have exactly the same selector. `.note` says purple, and `#warning` says red. The second paragraph has class note. The third has class note and id warning. Before you read on, predict each paragraph’s colour.
 
 {{code 13/Cascade/style.css 1-15}}
 
@@ -94,15 +94,15 @@ The real result, confirmed by the browser’s computed colours. The plain paragr
 | several parts | add them up | `.drinks li` = 1 class + 1 element |
 | equal strength | the later rule wins | p blue, then p green |
 
-Here’s specificity, simplified. When rules disagree, the stronger selector wins. An inline style attribute beats rules in style sheets. A selector with an id is very strong. Classes and pseudo-classes, like hover, are medium. Element names are weak. A selector made of several parts adds them up: `.drinks` space li has one class and one element, so it beats a single class. But no number of classes ever beats one id. And if the strength is equal, the later rule wins.
+Here’s specificity, simplified. When rules disagree, the stronger selector wins. An inline style attribute beats rules in style sheets. A selector with an id is very strong. Classes and pseudo-classes, like hover, are medium. Element names are weak. A selector made of several parts adds them up: `.drinks li` has one class and one element, so it beats a single class. But no number of classes ever beats one id. And if the strength is equal, the later rule wins.
 
-The practical advice: style mostly with classes. They’re strong enough to beat element rules, but not so strong that they’re hard to override later. Avoid ids in CSS, and avoid a keyword called important, which overrides almost everything and leads to stylesheets that fight themselves.
+The practical advice: style mostly with classes. They’re strong enough to beat element rules, but not so strong that they’re hard to override later. Avoid ids in CSS, and avoid a keyword called `!important`, which overrides almost everything and leads to stylesheets that fight themselves.
 
 ### Practice: predict the colours
 
 {{code 13/PredictCascade/style.css 6-19}}
 
-Let’s practise. The HTML has a div with class menu, containing four paragraphs. One has no class. Two has class special. Three has class special and id today. Four has class special, and an inline style that says orange. And four rules. `.menu` space p: blue. `.special`: green. `p.special`: purple. `#today`: red. Predict the colour of all four paragraphs. Careful: one of these rules never wins at all.
+Let’s practise. The HTML has a div with class menu, containing four paragraphs. One has no class. Two has class special. Three has class special and id today. Four has class special, and an inline style that says orange. And there are four rules. `.menu p`: blue. `.special`: green. `p.special`: purple. `#today`: red. Predict the colour of all four paragraphs. Careful: one of these rules never wins at all.
 
 {{ask ch13-colours}}
 
@@ -112,7 +112,7 @@ Let’s practise. The HTML has a div with class menu, containing four paragraphs
 
 {{picture 13-042-1 | Practice: the real colours. Screenshot. One Two Three; Four; Chromium}}
 
-The real result, confirmed by the browser’s computed colours. One is blue: only `.menu` space p matches it. Two is purple, not green. `.menu` space p is a class plus an element, which beats `.special`, a class alone. And `p.special` is also a class plus an element: equally strong, but later, so purple wins. `.special`, green, never wins for any paragraph here. Three is red: the id beats everything in the stylesheet. And four is orange: the inline style attribute beats every rule in the stylesheet. If you got all four, you understand specificity better than many working developers.
+The real result, confirmed by the browser’s computed colours. One is blue: only `.menu p` matches it. Two is purple, not green. `.menu p` is a class plus an element, which beats `.special`, a class alone. And `p.special` is also a class plus an element: equally strong, but later, so purple wins. `.special`, green, never wins for any paragraph here. Three is red: the id beats everything in the stylesheet. And four is orange: the inline style attribute beats every rule in the stylesheet. If you got all four, you understand specificity better than many working developers.
 
 </details>
 
@@ -127,9 +127,9 @@ The real result, confirmed by the browser’s computed colours. One is blue: onl
 | `#today` | 1 | 0 | 0 |
 | `nav a:hover` | 0 | 1 | 2 |
 
-If you’d like a precise method, here’s how specificity is really counted. For each selector, count three things: ids, classes, and elements. Pseudo-classes count as classes. Then compare from left to right, like comparing version numbers. P is zero, zero, one. `.special` is zero, one, zero, which beats any number of elements. `.menu` space p and `p.special` are both zero, one, one: equal, so the later one won. That’s exactly what you saw. `#today` is one, zero, zero, which beats any number of classes.
+If you’d like a precise method, here’s how specificity is really counted. For each selector, count three things: ids, classes, and elements. Pseudo-classes count as classes. Then compare from left to right, like comparing version numbers. `p` is 0, 0, 1. `.special` is 0, 1, 0, which beats any number of elements. `.menu p` and `p.special` are both 0, 1, 1: equal, so the later one won. That’s exactly what you saw. `#today` is 1, 0, 0, which beats any number of classes.
 
-And nav `a:hover` is zero, one, two: the hover counts as a class. You don’t need to calculate this often. But when a style surprises you, counting like this always explains it.
+And `nav a:hover` is 0, 1, 2: the hover counts as a class. You don’t need to calculate this often. But when a style surprises you, counting like this always explains it.
 
 ## Inheritance {: data-t="2158" }
 
@@ -145,7 +145,7 @@ There’s one more way an element gets its styles. This stylesheet has only one 
 
 The real screenshot. The heading and the paragraph are brown, in Arial, even though no rule selects them. They inherited the colour and font from their parent, the card. Text properties, like color, font family, font size, and line height, pass down to children. That’s why setting a font on the body changes the whole page. But the heading and the paragraph don’t have their own borders: the browser reports a border width of 0 pixels for both. Box properties, like border, padding, margin, and background, don’t inherit. Imagine if every element inside a card drew its own border!
 
-And look at the link: it’s still blue. The browser’s measurement: RGB zero, zero, 238, the browser’s default link blue. Links have their own colour from the browser’s default stylesheet, and any rule that targets an element directly beats a value inherited from a parent. That’s why the case study has a separate rule for links.
+And look at the link: it’s still blue. The browser’s measurement: `rgb(0, 0, 238)`, the browser’s default link blue. Links have their own colour from the browser’s default stylesheet, and any rule that targets an element directly beats a value inherited from a parent. That’s why the case study has a separate rule for links.
 
 ### Which properties inherit?
 
@@ -160,4 +160,4 @@ And look at the link: it’s still blue. The browser’s measurement: RGB zero, 
 
 Here’s a guide to which properties inherit. A simple way to remember it: properties about text inherit. Properties about the box don’t. Colour inherits. Background colour doesn’t, although a child with no background is see-through, so the parent’s background shows through it. All the font properties inherit. Borders don’t. Line height inherits. Padding and margin don’t. Text alignment inherits. Sizes don’t. List style inherits. Display doesn’t. And custom properties inherit, which is exactly why defining them on the root makes them available everywhere.
 
-If you ever need a box property to inherit, the value inherit forces it, as the case study does with font inherit on form controls.
+If you ever need a box property to inherit, the value `inherit` forces it, as the case study does with `font: inherit` on form controls.

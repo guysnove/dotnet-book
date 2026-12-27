@@ -36,7 +36,7 @@ That scales to big applications like TaskFlow, which will mostly use classes. A 
 
 {{code 13/SunnyCafe/css/style.css 1-16}}
 
-Here’s the stylesheet. Section one: nine custom properties for the colours and the corner radius. On brand is the colour of text on top of the brand colour, which will matter for the night theme.
+Here’s the stylesheet. Section one: nine custom properties for the colours and the corner radius. `--on-brand` is the colour of text on top of the brand colour, which will matter for the night theme.
 
 {{code 13/SunnyCafe/css/style.css 30-45}}
 
@@ -44,17 +44,17 @@ Section two: border box for every element, and the body’s margin, font, line h
 
 {{code 13/SunnyCafe/css/style.css 51-66}}
 
-Section three: the header is a flex container, with space between, so the café’s name is on the left and the nav on the right. Flex wrap lets the nav move underneath on narrow screens.
+Section three: the header is a flex container, with space between, so the café’s name is on the left and the nav on the right. `flex-wrap` lets the nav move underneath on narrow screens.
 
 ### style.css: content, tables, lists, forms
 
 {{code 13/SunnyCafe/css/style.css 66-81}}
 
-The nav links are bold, with no underline, padding, and rounded corners, and a darker background on hover or focus. Notice nav space a is more specific than the plain a rule, so these links use the on brand colour, not the brand colour.
+The nav links are bold, with no underline, padding, and rounded corners, and a darker background on hover or focus. Notice that `nav a` is more specific than the plain `a` rule, so these links use the `--on-brand` colour, not the brand colour.
 
 {{code 13/SunnyCafe/css/style.css 66-80}}
 
-Section four: main is a white card, at most 820 pixels wide, centred with margin auto. Headings use the brand colour, and images get rounded corners.
+Section four: main is a white card, at most 820 pixels wide, centred with `margin: auto`. Headings use the brand colour, and images get rounded corners.
 
 {{code 13/SunnyCafe/css/style.css 93-108}}
 
@@ -62,7 +62,7 @@ Section five: tables with collapsed borders, full width, a muted caption, and a 
 
 {{code 13/SunnyCafe/css/style.css 149-174}}
 
-Section seven styles the order form. Notice the attribute selectors: `input[type="text"]`. They select inputs by their type attribute, so text, number, and time boxes are styled, but checkboxes and radio buttons keep their normal look. Font inherit makes form controls use the page’s font, which they don’t do by default.
+Section seven styles the order form. Notice the attribute selectors: `input[type="text"]`. They select inputs by their type attribute, so text, number, and time boxes are styled, but checkboxes and radio buttons keep their normal look. `font: inherit` makes form controls use the page’s font, which they don’t do by default.
 
 ### The home page
 
@@ -94,7 +94,7 @@ Scrolled down: the collection fieldset, and the two buttons. Place order is soli
 
 {{picture 13-141-0 | The header on a narrow screen. Screenshot. Chromium (window 360px wide, shown larger) Sunny Café; Home Menu Contact; Fresh coffee, homemade cake}}
 
-One more test of the case study: the home page in a window just 360 pixels wide, the size of a small phone. Because of flex wrap, the nav moved onto its own line, below the café’s name, instead of squashing or overflowing. The browser measured it 55 pixels from the top: on the second line. It works, but it isn’t ideal yet: the padding and the large image don’t really suit a phone. Making every page fit every screen well is the job of the next chapter.
+One more test of the case study: the home page in a window just 360 pixels wide, the size of a small phone. Because of `flex-wrap`, the nav moved onto its own line, below the café’s name, instead of squashing or overflowing. The browser measured it 55 pixels from the top: on the second line. It works, but it isn’t ideal yet: the padding and the large image don’t really suit a phone. Making every page fit every screen well is the job of the next chapter.
 
 ### The case study’s test plan, run for real
 
@@ -117,11 +117,11 @@ Now a copy of the site with two very common mistakes, called SunnyCafeBug. A vis
 
 ### Finding both mistakes
 
-{{picture 13-144-0 | Finding both mistakes. Terminal real output (Chapter 11's LinkChecker, then stylelint 16.26.1); $ dotnet run -- ../../../ch13/code/SunnyCafeBug; menu.html: broken Link to "CSS/style.css"; 1 broken Link(s). $ stylelint "SunnyCafeBug/css/style.css"; SunnyCafeBug/css/style.css; Unexpected unknown property "colour" property-no-unknown; x 1 problem (1 error, warnings)}}
+{{picture 13-144-0 | Finding both mistakes. Terminal real output (Chapter 11's LinkChecker, then stylelint 16.26.1); $ dotnet run -- ../../../code/13/SunnyCafeBug; menu.html: broken Link to "CSS/style.css"; 1 broken Link(s). $ stylelint "SunnyCafeBug/css/style.css"; SunnyCafeBug/css/style.css; Unexpected unknown property "colour" property-no-unknown; x 1 problem (1 error, warnings)}}
 
-Chapter 11’s LinkChecker finds the first mistake immediately, for real: `menu.html` links to `CSS/style.css`, in capitals. The folder is lowercase. On Windows it would work, and on a Linux server it breaks: exactly the lesson from Chapter 11. The LinkChecker checks every href, including the link element’s. The second mistake is quieter: all the h2 headings are dark grey instead of red. The browser computed RGB 43, 43, 43, the text colour, instead of 181, 70, 43.
+Chapter 11’s LinkChecker finds the first mistake immediately, for real: `menu.html` links to `CSS/style.css`, in capitals. The folder is lowercase. On Windows it would work, and on a Linux server it breaks: exactly the lesson from Chapter 11. The LinkChecker checks every href, including the link element’s. The second mistake is quieter: all the h2 headings are dark grey instead of red. The browser computed `rgb(43, 43, 43)`, the text colour, instead of `rgb(181, 70, 43)`.
 
-So I ran a CSS checker called stylelint, which you can install with npm. Its real output: line 76: unexpected unknown property colour. The British spelling. The browser silently ignored that declaration. Fix both, and the three tools are all silent on the real SunnyCafe site: stylelint finds no problems, html-validate finds no problems, and the LinkChecker finds no broken links. I ran all three for real. Use them every time you change a site.
+So I ran a CSS checker called stylelint, which you can install with npm. Its real output says that line 76 has an unexpected unknown property, `colour`. That’s the British spelling. The browser silently ignored that declaration. Fix both, and the three tools are all silent on the real SunnyCafe site: stylelint finds no problems, html-validate finds no problems, and the LinkChecker finds no broken links. I ran all three for real. Use them every time you change a site.
 
 ## Challenge {: data-t="5129" }
 
@@ -133,7 +133,7 @@ So I ran a CSS checker called stylelint, which you can install with npm. Its rea
 4. **Text on the brand colour:** with a light brand colour, `--on-brand` must become dark.
 5. **Check every page:** links, tables, the form and its buttons.
 
-This chapter’s challenge: a night theme for Sunny Café, changing only the variables. Copy the site to a new folder. Change only the values in the root rule. Not a single other line. Check the contrast of your new pairs, especially light text on dark backgrounds. If your brand colour becomes light, like gold, then white text on it becomes unreadable, so on brand must become dark. That’s why that variable exists. And check every page: links, tables, the form, and the buttons.
+This chapter’s challenge: a night theme for Sunny Café, changing only the variables. Copy the site to a new folder. Change only the values in the root rule. Not a single other line. Check the contrast of your new pairs, especially light text on dark backgrounds. If your brand colour becomes light, like gold, then white text on it becomes unreadable, so `--on-brand` must become dark. That’s why that variable exists. And check every page: links, tables, the form, and the buttons.
 
 [Write it here and check it](practice.md#night-theme){ .btn }
 
@@ -172,7 +172,7 @@ And the night order form, scrolled down. The buttons, borders, and legends all f
 | **A: Style the timetable** | Chapter 11’s study timetable: collapsed borders, a dark header row, light row headings, and the rowspan cell highlighted with an attribute selector. |
 | **B: A theme for the club site** | Chapter 11’s three-page club site: one shared stylesheet built on three custom properties, with a coloured header and a centred white main card. |
 
-And two independent exercises, described in full on the [practice page](practice.md), with solutions. Practice A: style Chapter 11’s study timetable, with collapsed borders, a dark header row, and light row headings. Highlight the cell that spans two rows, using the attribute selector `td[rowspan]`, which matches any td that has a rowspan attribute. Practice B: give Chapter 11’s garden club site a shared stylesheet, built on three custom properties: a leaf green, a pale green, and a soil brown.
+Now two independent exercises, described in full on the [practice page](practice.md), with solutions. Practice A: style Chapter 11’s study timetable, with collapsed borders, a dark header row, and light row headings. Highlight the cell that spans two rows, using the attribute selector `td[rowspan]`, which matches any td that has a rowspan attribute. Practice B: give Chapter 11’s garden club site a shared stylesheet, built on three custom properties: a leaf green, a pale green, and a soil brown.
 
 [Write A here and check it](practice.md#style-timetable){ .btn }
 
@@ -186,7 +186,7 @@ A real screenshot of the timetable solution: a dark blue header row, pale row he
 
 {{code 13/Timetable/style.css 19-34}}
 
-Here are the interesting lines of the timetable solution. Thead th styles the column headings, dark blue. Tbody th styles the row headings, the times, in pale blue: the same element, styled differently depending on where it is. And td, square bracket, rowspan, square bracket, matches only the cell that has a rowspan attribute, without adding a class to the HTML.
+Here are the interesting lines of the timetable solution. `thead th` styles the column headings, dark blue. `tbody th` styles the row headings, the times, in pale blue: the same element, styled differently depending on where it is. And `td[rowspan]` matches only the cell that has a rowspan attribute, without adding a class to the HTML.
 
 ### Practice B: what a solution looks like
 
@@ -198,7 +198,7 @@ And the garden club’s events page with its new theme: a green header, a pale g
 
 {{code 13/MiniSite/style.css 1-16}}
 
-And the garden club’s stylesheet. Three custom properties at the top: leaf, leaf light, and soil.
+And the garden club’s stylesheet. Three custom properties are at the top: `--leaf`, `--leaf-light`, and `--soil`.
 
 {{code 13/MiniSite/style.css 7-32}}
 
@@ -216,13 +216,13 @@ Now the common mistakes. The most frustrating CSS mistakes produce no error at a
 
 {{code 13/Typo/style.css 1-8}}
 
-Line 2: colour, with a u. CSS only knows color. Line 7: 24 space, px. The space between the number and the unit makes the value invalid.
+Line 2 says `colour`, with a u. CSS only knows `color`. Line 7 says `24 px`. The space between the number and the unit makes the value invalid.
 
 {{code 13/Typo/style.css 1-7}}
 
 {{picture 13-157-1 | Typo, in the browser. A picture. The text of the lesson describes it.}}
 
-The real screenshot. The heading is black, not red: the browser computed RGB zero, zero, zero. And the paragraph is brown, because its color line is fine, but its size is the default 16 pixels, not 24. Each invalid declaration was ignored, silently, and the valid ones still worked.
+The real screenshot. The heading is black, not red: the browser computed `rgb(0, 0, 0)`. And the paragraph is brown, because its `color` line is fine, but its size is the default 16 pixels, not 24. Each invalid declaration was ignored, silently, and the valid ones still worked.
 
 </details>
 
@@ -234,7 +234,7 @@ The real screenshot. The heading is black, not red: the browser computed RGB zer
 4. **Edit live:** click any value to change it, or tick a box to switch it off.
 5. **Computed tab:** the final values, like the ones read back in this chapter.
 
-The browser’s developer tools are the most important CSS debugging tool. This screen describes Chrome and Edge; Firefox is very similar. Right-click any element and choose Inspect. It’s selected in the Elements panel. The Styles pane lists every rule that matches it, with the strongest first. Declarations that lost to a stronger rule are crossed out. That’s how you see specificity at work. Invalid properties and values, like colour or 24 space p x, are crossed out too, with a small warning icon.
+The browser’s developer tools are the most important CSS debugging tool. These steps describe Chrome and Edge; Firefox is very similar. Right-click any element and choose Inspect. It’s selected in the Elements panel. The Styles pane lists every rule that matches it, with the strongest first. Declarations that lost to a stronger rule are crossed out. That’s how you see specificity at work. Invalid properties and values, like `colour` or `24 px`, are crossed out too, with a small warning icon.
 
 You can click any value to change it, and see the result immediately, or untick a declaration to switch it off. Nothing is saved to your file, so experiment freely, then copy what works into your stylesheet. And the Computed tab shows the final values the browser decided on: the same kind of values I’ve been reading back throughout this chapter, with a box model diagram showing the real padding, border, and margin.
 
@@ -242,7 +242,7 @@ You can click any value to change it, and see the result immediately, or untick 
 
 {{picture 13-159-0 | stylelint finds both. Terminal - real output (stylelint 16.26.1); $ stylelint "Typo/style.css"; Typo/style.css; x Unexpected unknown property "colour" property-no-unknown; 7:14 Unexpected unknown value "24" for property "font-size" declaration-property-value-no-unknown; x 2 problems (2 errors, 0 warnings)}}
 
-And stylelint finds both, for real: an unknown property colour on line 2, and an unknown value for font size on line 7. The [stylelint website](https://stylelint.io) explains how to install and run it. VS Code also underlines unknown properties in CSS files as you type, so watch for wavy lines. When a style doesn’t seem to work, the browser’s developer tools are the other great help. In the Elements panel, the Styles pane shows every rule that applies to the selected element. Declarations that lost to a stronger rule are crossed out, and invalid ones show a warning sign. That’s where you discover a specificity problem, or a typo, in seconds.
+And stylelint finds both, for real: an unknown property, `colour`, on line 2, and an unknown value for font size on line 7. The [stylelint website](https://stylelint.io) explains how to install and run it. VS Code also underlines unknown properties in CSS files as you type, so watch for wavy lines. When a style doesn’t seem to work, the browser’s developer tools are the other great help. In the Elements panel, the Styles pane shows every rule that applies to the selected element. Declarations that lost to a stronger rule are crossed out, and invalid ones show a warning sign. That’s where you discover a specificity problem, or a typo, in seconds.
 
 ## Debugging exercise {: data-t="5632" }
 
@@ -266,7 +266,7 @@ But stylelint can’t see the other mistake, because it doesn’t read the HTML.
 
 {{picture 13-162-0 | Fix this stylesheet: fixed. A picture. The text of the lesson describes it.}}
 
-And the fixed version, with `.card` in lowercase and the semicolon back. The real screenshot shows the green border, and a large green title: the browser computed 32 pixels, two rem. Two tiny mistakes, two different tools needed to find them, and the developer tools to confirm the fix.
+And the fixed version, with `.card` in lowercase and the semicolon back. The real screenshot shows the green border, and a large green title: the browser computed 32 pixels, which is `2rem`. Two tiny mistakes, two different tools needed to find them, and the developer tools to confirm the fix.
 
 </details>
 
@@ -275,7 +275,7 @@ And the fixed version, with `.card` in lowercase and the semicolon back. The rea
 - **Comment it out:** wrap a rule in `/* … */` to switch it off, then refresh.
 - **Make it obvious:** temporarily add `outline: 2px solid red;` to see where a box really is.
 
-Two simple tricks help when you’re unsure what a rule is doing. Comment it out: wrap the rule in `/*` and `*/`, save, and refresh. If nothing changes, the rule wasn’t doing anything, and you’ve learned something. In VS Code, Control and `/comments` out the selected lines. And make it obvious: temporarily add outline two pixels solid red to an element. Unlike a border, an outline doesn’t change the element’s size, so it shows exactly where the box is, without moving anything. It’s the CSS version of the print statements you used in C#. Just remember to remove it afterwards.
+Two simple tricks help when you’re unsure what a rule is doing. Comment it out: wrap the rule in `/*` and `*/`, save, and refresh. If nothing changes, the rule wasn’t doing anything, and you’ve learned something. In VS Code, Control and the slash key comment out the selected lines. And make it obvious: temporarily add `outline: 2px solid red` to an element. Unlike a border, an outline doesn’t change the element’s size, so it shows exactly where the box is, without moving anything. It’s the CSS version of the print statements you used in C#. Just remember to remove it afterwards.
 
 ## Common mistakes {: data-t="5818" }
 

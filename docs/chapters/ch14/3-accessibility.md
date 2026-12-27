@@ -31,7 +31,7 @@ Here’s a small order page. A logo, a basket icon at the top right, a heading, 
 
 {{code 14/A11yBad/index.html 1-16}}
 
-Here’s its HTML. The browser shows it without a single complaint. Look closely. Line 2: the html element has no lang attribute. A screen reader uses lang to choose the voice and pronunciation. Without it, a French screen reader might read English words with French pronunciation. Lines 10 and 11: the header and logo are just divs. They look like a header, but say nothing. Line 12: a link containing only an image, with no alt attribute.
+Here’s its HTML. The browser shows it without a single complaint. Look closely. Line 2: the html element has no `lang` attribute. A screen reader uses `lang` to choose the voice and pronunciation. Without it, a French screen reader might read English words with French pronunciation. Lines 10 and 11: the header and logo are just divs. They look like a header, but say nothing. Line 12: a link containing only an image, with no alt attribute.
 
 A screen reader can only announce: link, with no idea where it goes. Line 14: the main heading is an h3, so the page has no h1, and the heading levels skip. That’s the heading outline problem from Chapter 11.
 
@@ -47,9 +47,9 @@ Line 17: the input has a placeholder, but no label. And line 18: the Send button
 
 I ran axe on this page. Axe is a free, open source accessibility checker, made by a company called Deque. It’s the same engine that’s inside the Lighthouse report in Chrome’s developer tools, and you can also install it as a free browser extension, called axe DevTools. Here’s its real output: seven violations, each with an impact. Critical: images must have alternative text. That’s the basket image. Serious: three of them. The faint note doesn’t have enough colour contrast.
 
-The html element has no lang. And the link has no discernible text: nothing a screen reader can announce. Moderate: three more. The document should have one main landmark. The page should contain a level one heading. And all page content should be contained by landmarks. You’ll learn what landmarks are in a moment. But notice what’s missing from this list. Axe didn’t report the Send div, or the input that has a placeholder but no label. Axe accepts a placeholder as a name, as you’ll see in the next scene. No tool can know for certain that a div was meant to be a button.
+The html element has no lang. And the link has no discernible text: nothing a screen reader can announce. Moderate: three more. The document should have one main landmark. The page should contain a level one heading. And all page content should be contained by landmarks. You’ll learn what landmarks are in a moment. But notice what’s missing from this list. Axe didn’t report the Send div, or the input that has a placeholder but no label. Axe accepts a placeholder as a name, as you’ll see in the next section. No tool can know for certain that a div was meant to be a button.
 
-The HTML validator from Chapter 11, html validate, came closest: it reported four problems on this page, including that the form has no submit button. So use both tools. Automatic checkers find a useful part of the problems, quickly. They never find all of them. So professionals always test with the keyboard, and with a screen reader, too.
+The HTML validator from Chapter 11, html-validate, came closest: it reported four problems on this page, including that the form has no submit button. So use both tools. Automatic checkers find a useful part of the problems, quickly. They never find all of them. So professionals always test with the keyboard, and with a screen reader, too.
 
 ### What a screen reader receives: the accessibility tree
 
@@ -57,7 +57,7 @@ The HTML validator from Chapter 11, html validate, came closest: it reported fou
 
 Next, the view that screen readers get. The browser turns your HTML into a second structure, called the accessibility tree. It lists each meaningful thing on the page, with its role, like link or heading, and its name. Screen readers read this tree, not the screen. Here’s the real tree for the bad page, from Chromium. Sunny Café is just text. The link has no name: just an image, also with no name. The heading is level three.
 
-The text box got the name Your name, but only from its placeholder. That’s why axe didn’t complain. But placeholders disappear when people start typing, and some screen readers don’t read them reliably. A real label is always better. And look at the last line. Send is just text. Not a button. A screen reader user would hear the word send, but nothing tells them it can be pressed. You can see the accessibility tree in your own browser, too: in Chrome’s developer tools, the Elements panel has an Accessibility tab, which shows the role and name of whatever element you select.
+The text box got the name “Your name”, but only from its placeholder. That’s why axe didn’t complain. But placeholders disappear when people start typing, and some screen readers don’t read them reliably. A real label is always better. And look at the last line. Send is just text. Not a button. A screen reader user would hear the word send, but nothing tells them it can be pressed. You can see the accessibility tree in your own browser, too: in Chrome’s developer tools, the Elements panel has an Accessibility tab, which shows the role and name of whatever element you select.
 
 ## Checking with the keyboard {: data-t="2316" }
 
@@ -83,9 +83,9 @@ Then it starts again: link, text box, page. The Send button is never reached. A 
 | Placeholder instead of a label | `<label for="name">` plus `id="name"` |
 | A div pretending to be a button | `<button type="submit">Send</button>` |
 
-Each of these problems has a small fix, and almost all of them are plain HTML you already know. Add `lang="en"` to the html element. Give the image an alt that says what the link does: your basket. When an image is the only thing inside a link, its alt text becomes the link’s name. Use a header element for the top bar, and a main element around the content. These create landmarks, which you’ll see in a moment. Make the main heading an h1. Make the faint text darker. Axe measured the old colour, hash b eight b eight b eight, on white: a contrast ratio of 1.98 to one.
+Each of these problems has a small fix, and almost all of them are plain HTML you already know. Add `lang="en"` to the html element. Give the image an alt that says what the link does: your basket. When an image is the only thing inside a link, its alt text becomes the link’s name. Use a header element for the top bar, and a main element around the content. These create landmarks, which you’ll see in a moment. Make the main heading an h1. Make the faint text darker. Axe measured the old colour, `#b8b8b8`, on white: a contrast ratio of 1.98 to one.
 
-The rule asks for at least 4.5 to one. `#666666` measures 5.74 to one. Still grey, but readable. Give the input a real label, connected with for and id, as in Chapter 12. And replace the div with a real button. Buttons are focusable, respond to Enter and Space, submit the form, and are announced as buttons, all for free.
+The rule asks for at least 4.5 to one. `#666666` measures 5.74 to one. Still grey, but readable. Give the input a real label, connected with `for` and `id`, as in Chapter 12. And replace the div with a real button. Buttons are focusable, respond to Enter and Space, submit the form, and are announced as buttons, all for free.
 
 ### Writing good alt text
 
@@ -97,7 +97,7 @@ The rule asks for at least 4.5 to one. `#666666` measures 5.74 to one. Still gre
 | A logo | “Sunny Café” | the name, not “logo” |
 | A chart | a short summary, with the data in a table | the numbers must be available as text |
 
-Alt text was in two of those fixes, so here’s how to write it well. The question to ask is: if I couldn’t see this image, what would I need to know? For a photo in an article, describe what matters in it, briefly. Don’t start with image of, or picture of: the screen reader already says image. For an icon inside a link or a button, say what it does: your basket, not a shopping trolley drawing.
+Alt text was in two of those fixes, so here’s how to write it well. The question to ask is: if I couldn’t see this image, what would I need to know? For a photo in an article, describe what matters in it, briefly. Don’t start with “image of” or “picture of”: the screen reader already says image. For an icon inside a link or a button, say what it does: your basket, not a shopping trolley drawing.
 
 For a purely decorative image, like a swirl that adds nothing, use an empty alt: `alt=""`, two quote marks with nothing between. That tells screen readers to skip it. Leaving alt out completely is different, and worse: some screen readers then read the file name. For a logo, the name of the organisation. And for a chart, a short summary in the alt, like sales rose every month, with the real numbers in a table nearby, so they’re available as text.
 
@@ -105,11 +105,11 @@ For a purely decorative image, like a swirl that adds nothing, use an empty alt:
 
 {{code 14/A11yFixed/index.html 1-16}}
 
-Here’s the fixed page. Line 2: `Lang="en"`. Line 6: a more useful title, too, since the title is the first thing a screen reader announces when the page opens. Lines 10 to 13: a header element, a paragraph for the logo, and the image with `alt="Your basket"`.
+Here’s the fixed page. Line 2: `lang="en"`. Line 6: a more useful title, too, since the title is the first thing a screen reader announces when the page opens. Lines 10 to 13: a header element, a paragraph for the logo, and the image with `alt="Your basket"`.
 
 {{code 14/A11yFixed/index.html 9-24}}
 
-Lines 14 to 22: main, containing an h1, the note, and the form. The form has a label, connected to the input’s id. The input also has `autocomplete="given-name"`, which lets the browser offer to fill in the person’s first name: helpful for everyone, and especially for people who find typing difficult. And line 20: a real button, with type submit.
+Lines 14 to 22: main, containing an h1, the note, and the form. The form has a label, connected to the input’s id. The input also has `autocomplete="given-name"`, which lets the browser offer to fill in the person’s first name: helpful for everyone, and especially for people who find typing difficult. And line 20: a real button, with `type="submit"`.
 
 ### The fixed page looks almost the same
 
@@ -125,7 +125,7 @@ Then I ran all three checks again. Axe: zero violations.
 
 {{picture 14-043-0 | Checking again: axe, the tree, and the keyboard. Real output: axe-core, the accessibility tree, and the Tab test; # the accessibility tree; - banner: - paragraph: Sunny Café; - Link "Your basket": - cart.html; - img "Your basket"; - main: - heading "Order ahead" [level=1]; - paragraph: Orders are ready in 10 minutes. - text: Your name; - textbox "Your name"; - button "Send"}}
 
-The accessibility tree now has a banner, which is what the header becomes, containing a link with the name Your basket. Then main, with a level one heading, and the text box named Your name, this time from its label. And at the end: button, Send.
+The accessibility tree now has a banner, which is what the header becomes, containing a link with the name “Your basket”. Then main, with a level one heading, and the text box named “Your name”, this time from its label. And at the end: button, Send.
 
 {{picture 14-044-0 | Checking again: axe, the tree, and the keyboard. Text in a terminal window. The text of the lesson describes it.}}
 
@@ -144,6 +144,6 @@ And the keyboard: the basket link, the text box, and now the button. A keyboard 
 
 When people talk about accessibility rules, they almost always mean WCAG: the Web Content Accessibility Guidelines, published by the W3C, the same organisation behind HTML and CSS. The current version is WCAG 2.2. Its guidelines are grouped under four principles, which spell POUR. Perceivable: people must be able to see or hear the content, in some way. That’s alt text for images, captions for videos, and enough contrast for text. Operable: people must be able to use it. Everything must work with a keyboard, nothing should flash quickly, and people should have enough time to read and act. Understandable: clear language, clear labels, helpful error messages, and pages that behave the way people expect.
 
-And robust: meaningful, valid HTML that browsers and assistive tools, like screen readers, can read reliably. Each guideline has success criteria at three levels: A, double A, and triple A. Level double A is the usual target, and the one most laws point to. For example, double A asks for a contrast ratio of at least 4.5 to one for normal text, and three to one for large text. That’s the 4.5 you saw axe use.
+And robust: meaningful, valid HTML that browsers and assistive tools, like screen readers, can read reliably. Each guideline has success criteria at three levels: A, AA (said “double A”), and AAA (“triple A”). Level AA is the usual target, and the one most laws point to. For example, AA asks for a contrast ratio of at least 4.5 to one for normal text, and three to one for large text. That’s the 4.5 you saw axe use.
 
 You don’t need to memorise WCAG. You’ll learn most of it by building pages the way this chapter shows, and by testing them.

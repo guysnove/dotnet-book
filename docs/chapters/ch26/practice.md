@@ -11,10 +11,10 @@ Your work is saved in this browser. The book’s own answers are at the end of t
 
 These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does, and `Server.Post(…)`, `Server.Put(…)` and `Server.Delete(…)` send the others. Error answers are shorter than the real ones: they have no `type` and no `traceId`. Pictures, `.cshtml` views and real addresses still need your own computer.
 
-All results quoted here were produced by the code in `code/` on Sunday 08 November 2026 with .NET SDK 10.0.114.
+All results quoted here were produced by the code in `code/26/` on Sunday 08 November 2026 with .NET SDK 10.0.114.
 
 ## Guided exercise 1 — meet your API with curl
-1. Run TaskFlow (`dotnet run` in `code/TaskFlow`). In a terminal: `curl -i localhost:5135/api/tasks` → **401 Unauthorized**, `Content-Length: 0`.
+1. Run TaskFlow (`dotnet run` in `code/26/TaskFlow`). In a terminal: `curl -i localhost:5135/api/tasks` → **401 Unauthorized**, `Content-Length: 0`.
 2. Sign in in the browser, open `http://localhost:5135/api/tasks` → your tasks as JSON (tick *Pretty-print*).
 3. Open `/api/tasks/99` → JSON 404 (ProblemDetails). Open `/api/tasks/abc` → an **HTML** "Page not found": no action matches, so `[SkipStatusCodePages]` never applies.
 4. Copy the `TaskFlow.SignIn` cookie (F12 → Application → Cookies), then `curl -i localhost:5135/api/tasks -H "Cookie: TaskFlow.SignIn=…"` → 200 and the same JSON.
@@ -34,7 +34,7 @@ Two steps from the lessons, before you use the real one.
 {{exercise tasks-api}}
 
 ## Guided exercise 3 — a body for the minimal API's 404
-1. Run `code/MinimalApiLab`; `curl -i localhost:5461/menu/9` → 404, `Content-Length: 0`.
+1. Run `code/26/MinimalApiLab`; `curl -i localhost:5461/menu/9` → 404, `Content-Length: 0`.
 2. In `Program.cs`, right after `var app = builder.Build();`, add `app.UseStatusCodePages();`.
 3. Run again, repeat the curl. Real result:
 ```
@@ -55,7 +55,7 @@ Add `GET /api/projects` (the signed-in user's projects with task counts) and `GE
 ## Independent exercise B — a Delete button on the Quick list
 Add a Delete button to every line of the Quick list. It sends `DELETE /api/tasks/{id}` with the `X-CSRF-TOKEN` header, then redraws the list.
 
-Test both as Ana and as Ben (two accounts). Solutions: `code/Solutions/TaskFlowPractice`, and the answers at the end of this page.
+Test both as Ana and as Ben (two accounts). Solutions: `code/26/Solutions/TaskFlowPractice`, and the answers at the end of this page.
 
 {{exercise quick-delete}}
 
@@ -79,7 +79,7 @@ Test both as Ana and as Ben (two accounts). Solutions: `code/Solutions/TaskFlowP
 
 ## Answers
 
-All outputs below are real, captured from `code/Solutions/TaskFlowPractice` (port 5471).
+All outputs below are real, captured from `code/26/Solutions/TaskFlowPractice` (port 5471).
 
 <details class="answer" markdown="1"><summary>A. ProjectsApiController</summary>
 

@@ -48,6 +48,6 @@ A relative link: a path from the current page. A validator: a tool that checks H
 4. **Accessibility:** most element pages have notes on using it accessibly.
 5. **Browser compatibility:** a table showing which browsers support it.
 
-There are over a hundred HTML elements, and nobody remembers them all. Professionals look things up constantly. The best free reference is MDN Web Docs, by Mozilla, at developer dot `mozilla.org`. Here’s how to use it. Search for mdn, plus the element’s name. For example, mdn figcaption. At the top of each element’s page, there’s a one-sentence summary, and usually a live example you can edit right there. Then a list of the attributes it accepts, and what each one does. Most pages have a section on using the element accessibly.
+There are over a hundred HTML elements, and nobody remembers them all. Professionals look things up constantly. The best free reference is MDN Web Docs, by Mozilla, at `developer.mozilla.org`. Here’s how to use it. Search for “mdn”, plus the element’s name. For example, “mdn figcaption”. At the top of each element’s page, there’s a one-sentence summary, and usually a live example you can edit right there. Then a list of the attributes it accepts, and what each one does. Most pages have a section on using the element accessibly.
 
 And near the bottom, a browser compatibility table, showing which browsers support it. Everything in this chapter works in every modern browser. Make looking things up on MDN a habit: it’s how you’ll keep learning long after this book.

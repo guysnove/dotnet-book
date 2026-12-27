@@ -9,9 +9,9 @@ lesson: 4
 
 {{code 09/Dictionaries/Program.cs 2-17}}
 
-Now dictionaries. Sunny Café’s menu is a list of names with prices. With arrays, you’d need two separate arrays and matching positions, like the temperatures and days in Chapter 8. A dictionary keeps each name and its price together, as a pair. Here’s a program called Dictionaries. Line 2: Dictionary, and in angle brackets, two types. The first is the type of the keys, string, the item names. The second is the type of the values, decimal, the prices. Inside the curly braces, each entry is written as the key in square brackets, equals, the value.
+Now dictionaries. Sunny Café’s menu is a list of names with prices. With arrays, you’d need two separate arrays and matching positions, like the temperatures and days in Chapter 8. A dictionary keeps each name and its price together, as a pair. Here’s a program called Dictionaries. Line 2 starts with `Dictionary<string, decimal>`: in angle brackets, two types. The first is the type of the keys, string, the item names. The second is the type of the values, decimal, the prices. Inside the curly braces, each entry is written as the key in square brackets, equals, the value.
 
-Line 9 looks up a value by its key: menu, square bracket, tea. It looks like an array index, but instead of a position, you use the key. The answer is tea’s price. Line 10 adds a new entry, juice. Line 11 uses the same syntax with a key that already exists, coffee. That doesn’t add a second coffee: it replaces the old price. Every key in a dictionary is unique. A foreach over a dictionary gives you pairs. Each pair, a KeyValuePair, has a Key and a Value.
+Line 9 looks up a value by its key: `menu["tea"]`. It looks like an array index, but instead of a position, you use the key. The answer is tea’s price. Line 10 adds a new entry, juice. Line 11 uses the same syntax with a key that already exists, coffee. That doesn’t add a second coffee: it replaces the old price. Every key in a dictionary is unique. A foreach over a dictionary gives you pairs. Each pair, a KeyValuePair, has a Key and a Value.
 
 {{code 09/Dictionaries/Program.cs 14-29}}
 
@@ -21,7 +21,7 @@ And lines 19 to 27 show the safe way to look something up when you’re not sure
 
 {{picture 09-075-0 | Dictionaries, running. Terminal real output (path shortened, long line wrapped); $ dotnet run; Tea costs 1.80; The menu has 4 items. coffee 2.30; cake 3.75; tea 1.80; juice 2.90; Sorry, we don't sell muffin. Unhandled exception. System.Collections.Generic.KeyNotFoundException: The given key 'muffin' was not present in the dictionary. at System.Collections.Generic.Dictionary 2.get_Item(TKey Key); at Program.<Main>$(String[] args) in ../Dictionaries/Program.cs:line 29}}
 
-The real output. Tea costs 1.80. The menu has four items: coffee, now at 2.30 cake, tea, and the new juice. TryGetValue politely says: sorry, we don’t sell muffin. But the square-bracket lookup on line 29 crashed with a KeyNotFoundException: the given key muffin was not present in the dictionary. So the rule is: use square brackets only when you’re certain the key exists. When the key comes from a user, or from anywhere you don’t control, use TryGetValue, or check first with ContainsKey. It’s the same lesson as Parse and TryParse in Chapter 6: the Try version never crashes.
+The real output. Tea costs 1.80. The menu has four items: coffee, now at 2.30, cake, tea, and the new juice. TryGetValue politely says: sorry, we don’t sell muffin. But the square-bracket lookup on line 29 crashed with a KeyNotFoundException: the given key muffin was not present in the dictionary. So the rule is: use square brackets only when you’re certain the key exists. When the key comes from a user, or from anywhere you don’t control, use TryGetValue, or check first with ContainsKey. It’s the same lesson as Parse and TryParse in Chapter 6: the Try version never crashes.
 
 ### A method that looks up the menu
 
@@ -41,11 +41,11 @@ The real output: two coffees, 4.40. Three teas, 5.40. And muffin, not on the men
 
 {{code 09/PriceRise/Program.cs 1-15}}
 
-The café raises every price by 10%. How do you change every value in a dictionary? Line 7 loops over the keys, but look: `menu.Keys.ToList`. That makes a separate list of the keys first. The loop then visits that list, not the dictionary itself, so changing the dictionary inside the loop is safe, just like the rule for lists. For each item, the new price is the old one times 1.1, rounded to cents.
+The café raises every price by 10%. How do you change every value in a dictionary? Line 7 loops over the keys, but look: `menu.Keys.ToList()`. That makes a separate list of the keys first. The loop then visits that list, not the dictionary itself, so changing the dictionary inside the loop is safe, just like the rule for lists. For each item, the new price is the old one times 1.1, rounded to cents.
 
 {{output 09/PriceRise}}
 
-The real output: coffee 2.42 cake 4.12 tea 1.98. Look at the cake. 3.75 times 1.1 is 4.125, and it became 4.12 not 4.13. That’s banker’s rounding again, from Chapter 6. If the café wants halves rounded up, add `MidpointRounding.AwayFromZero`. Every money calculation is a chance for this surprise.
+The real output: coffee 2.42, cake 4.12, tea 1.98. Look at the cake. 3.75 times 1.1 is 4.125, and it became 4.12, not 4.13. That’s banker’s rounding again, from Chapter 6. If the café wants halves rounded up, add `MidpointRounding.AwayFromZero`. Every money calculation is a chance for this surprise.
 
 ### Array, List or Dictionary?
 
@@ -72,7 +72,7 @@ And the printing loop sorts the pairs by their value, biggest first, with LINQ, 
 
 {{picture 09-084-0 | The counting pattern: a Dictionary of counts. Terminal. $ dotnet run; the *** 3; cat ** 2; sat * 1; on * 1; mat * 1; and * 1; slept * 1}}
 
-The real output: the appears three times, cat twice, and the other words once each. This is the solution to Practice B, so if you want to try it yourself first, look away now. Notice that the words with the same count keep the order in which they first appeared.
+The real output: “the” appears three times, “cat” twice, and the other words once each. This is the solution to Practice B, so if you want to try it yourself first, look away now. Notice that the words with the same count keep the order in which they first appeared.
 
 ## Guided exercise 3 {: data-t="3900" }
 
@@ -112,7 +112,7 @@ The real run. Ana, typed in small letters, is found, thanks to the comparer. Dav
 
 {{code 09/OrdersPerCustomer/Program.cs 1-16}}
 
-Collections can hold collections. Here, a dictionary maps each customer’s name to a list of their orders. The type reads: a dictionary from string to list of decimal.
+Collections can hold collections. Here, a dictionary maps each customer’s name to a list of their orders. The type reads: `Dictionary<string, List<decimal>>`, a dictionary from strings to lists of decimals.
 
 {{code 09/OrdersPerCustomer/Program.cs 1-16}}
 
@@ -132,6 +132,6 @@ Practice. Which collection would you use for each of these?
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-The 12-month names: an array of strings. Fixed, and known in advance. Chat messages as they arrive: a list. It keeps growing. Country codes to country names: a dictionary from string to string. Sales per product: a dictionary from string to int, using the counting pattern. And each student’s scores: a dictionary from string to a list of ints. If you got all five, you can choose the right collection for almost any situation.
+The 12 month names: an array of strings. Fixed, and known in advance. Chat messages as they arrive: a list. It keeps growing. Country codes to country names: a dictionary from string to string. Sales per product: a dictionary from string to int, using the counting pattern. And each student’s scores: a dictionary from string to a list of ints. If you got all five, you can choose the right collection for almost any situation.
 
 </details>

@@ -33,7 +33,7 @@ Let’s sum up. A form sends name and value pairs to the address in its action, 
 
 Here are some questions beginners often ask about forms. Can a form work without a server? It can be shown in a browser, but submitting it needs something to receive the data. That’s why this chapter used FormEcho. Why does my form reload the page? That’s normal: submitting loads the server’s response as a new page. JavaScript can send forms without reloading, which you’ll see later. Can I make the controls look nicer? Yes, with CSS, in the next chapter.
 
-How do I show my own error messages? With JavaScript in Chapter 15 or from the server, which TaskFlow will do from Chapter 17. And is the password safe once it’s sent? Only if the connection uses HTTPS, and the server stores it properly. The security chapters cover both.
+How do I show my own error messages? With JavaScript, in Chapter 15, or from the server, which TaskFlow will do from Chapter 17. And is the password safe once it’s sent? Only if the connection uses HTTPS, and the server stores it properly. The security chapters cover both.
 
 ### This chapter’s words
 
@@ -48,7 +48,7 @@ How do I show my own error messages? With JavaScript in Chapter 15 or from the s
 | Server-side validation | Checks done by your server code: the real protection |
 | URL encoding | Writing special characters as %XX, and spaces as + |
 
-And this chapter’s key words, in one place. They’re also in your materials. A form: a group of controls that are sent together. A control: anything a user can fill in or choose. A name and value pair: what’s sent for each control. The query string: the question mark part of an address, used by GET. The request body: where POST puts the data. Client-side validation: checks done by the browser. Server-side validation: checks done by your server code, which is the real protection. And URL encoding: writing special characters as percent codes, and spaces as plus signs.
+And this chapter’s key words, in one place. They’re also in the [word list](../../glossary.md). A form: a group of controls that are sent together. A control: anything a user can fill in or choose. A name and value pair: what’s sent for each control. The query string: the question mark part of an address, used by GET. The request body: where POST puts the data. Client-side validation: checks done by the browser. Server-side validation: checks done by your server code, which is the real protection. And URL encoding: writing special characters as percent codes, and spaces as plus signs.
 
 ### A peek inside FormEcho
 

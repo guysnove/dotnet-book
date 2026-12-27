@@ -63,7 +63,7 @@ However you connect, the first step leads to your provider’s network, and from
 
 Let’s take a moment to look at the very first step of every journey: how does your device get onto the internet at all? There are three common ways. Wi-Fi. Your device talks by radio to your home router, which is connected to your provider by a cable or a fibre line. An ethernet cable, plugged straight into the router. It’s usually steadier and faster than Wi-Fi, which is why servers in data centers are always connected by cables. Or mobile data.
 
-Your phone talks by radio to a nearby cell tower, using four G or five G, and the mobile company’s network carries your packets onward. However you connect, the first hop leads into your provider’s network, and from there to the wider internet. Your requests don’t care which way they started.
+Your phone talks by radio to a nearby cell tower, using 4G or 5G, and the mobile company’s network carries your packets onward. However you connect, the first hop leads into your provider’s network, and from there to the wider internet. Your requests don’t care which way they started.
 
 ## Domain names and DNS {: data-t="1384" }
 
@@ -114,11 +114,11 @@ We’ve talked about addresses for computers. But a website has many pages and p
 | Query string | `?color=blue` | extra details, as name=value pairs |
 | Fragment | `#reviews` | a spot within the page; never sent to the server |
 
-Here are the parts, from left to right. The scheme, https://. It tells the browser how to communicate: here, using the secure version of HTTP. The domain, also called the host: `shop.example.com`. That’s which computer to talk to. The browser looks it up with DNS to get the IP address. Notice that shop is a sub domain, a part of `example.com` that its owner chose to create. The port. It’s hidden here, because HTTPS uses 443 by default.
+Here are the parts, from left to right. The scheme, `https://`. It tells the browser how to communicate: here, using the secure version of HTTP. The domain, also called the host: `shop.example.com`. That’s which computer to talk to. The browser looks it up with DNS to get the IP address. Notice that `shop` is a subdomain, a part of `example.com` that its owner chose to create. The port. It’s hidden here, because HTTPS uses 443 by default.
 
 If it were different, it would appear after a colon, like `localhost:5050`. The path: `/products/42`. It says which page or resource you want on that server. Here, probably product number 42. In Chapter 18, you’ll write code that reads paths like this one and decides what to show. The query string, starting with a question mark: `color=blue`. It carries extra details as `name=value` pairs. Search pages use it a lot, for example `?q=running+shoes`.
 
-If there’s more than one pair, they’re joined with an ampersand symbol. And the fragment, starting with a hash sign: reviews. It points to a spot within the page, so the browser can scroll straight to the reviews section. Interestingly, the fragment is never sent to the server. It’s used only by the browser.
+If there’s more than one pair, they’re joined with an ampersand symbol. And the fragment, starting with a hash sign: `#reviews`. It points to a spot within the page, so the browser can scroll straight to the reviews section. Interestingly, the fragment is never sent to the server. It’s used only by the browser.
 
 ### Practice: read these URLs
 
@@ -134,7 +134,7 @@ Let’s practise. For each URL, find the host, the path, and the query string.
 | `https://search.example.com/?q=cats` | `search.example.com` | `/` | `q=cats` |
 | `http://localhost:5050/time` | `localhost` (port 5050) | `/time` | none |
 
-The first one. The host is `www.example.org`, the path is `/about`, and there’s no query string. The second. The host is `search.example.com`. The path is just `/`, the home page. And the query string is `q=cats`, meaning: search for cats. And the third is our own little server. The host is localhost, on port 5050 the path is `/time`, and there’s no query string. Notice this one uses plain HTTP, not HTTPS. That’s acceptable on your own computer while developing, but never for a real website, as we’ll see shortly.
+The first one. The host is `www.example.org`, the path is `/about`, and there’s no query string. The second. The host is `search.example.com`. The path is just `/`, the home page. And the query string is `q=cats`, meaning: search for cats. And the third is our own little server. The host is localhost, on port 5050, the path is `/time`, and there’s no query string. Notice this one uses plain HTTP, not HTTPS. That’s acceptable on your own computer while developing, but never for a real website, as we’ll see shortly.
 
 </details>
 

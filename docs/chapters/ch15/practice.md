@@ -85,7 +85,7 @@ Write `isOpen(date)` for the opening hours: Mon–Fri 8:00–18:00, Sat 9:00–1
 
 ## Answers
 
-Every solution is in `code/`. All the values below are real. The Node.js and ESLint results come from `../runjs.py` (saved in `../shots/node.json`). The browser results come from `../shoot.py` (saved in `../shots/info.json`): Chromium, driven by Playwright, with the pages served by ServeHere.
+Every solution is in `code/15/`. All the values below are real. The Node.js and ESLint results come from running the files. The browser results come from Chromium, driven by Playwright, with the pages served by ServeHere.
 
 <details class="answer" markdown="1"><summary>Warm-up: predict.js (real output)</summary>
 

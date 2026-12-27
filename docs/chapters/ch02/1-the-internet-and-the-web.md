@@ -38,7 +38,7 @@ Let’s clear up the most common confusion first. What is the internet? The inte
 
 The web is just one of many services that use the internet.
 
-Now, many different services travel along these roads. The World Wide Web, usually just called the web. That’s the web pages and web applications that you look at in a browser. Email travels on the internet, but it is not the web. Email has its own rules. Video calls use the internet too. So do online games,  music and film streaming,  and the updates your phone downloads overnight. So here is the key idea. The internet is the network, the roads.
+Now, many different services travel along these roads. The World Wide Web, usually just called the web. That’s the web pages and web applications that you look at in a browser. Email travels on the internet, but it is not the web. Email has its own rules. Video calls use the internet too. So do online games, music and film streaming, and the updates your phone downloads overnight. So here is the key idea. The internet is the network, the roads.
 
 The web is one particular service that travels along those roads. It’s like saying the roads carry many kinds of vehicles, and buses are just one of them. When you build a web application, you are building something that runs on the web, which in turn runs on the internet.
 
@@ -128,7 +128,7 @@ So the whole relationship is simple. The client asks. The server answers. The cl
 
 {{picture 02-010-0 | The client, your browser, sends a request to the server, the shop’s computer. The server sends a response back. One request, one response. A single page can involve dozens of these.}}
 
-Let’s draw it. On the left, the client, your browser. On the right, the server. The client sends a request across the internet to the server. The server processes it, and sends back a response. Watch it happen. One request, one response. That’s the basic unit of conversation on the web. And here’s something surprising: loading a single web page usually takes many of these conversations. One request for the page itself, then more requests for each picture, each style file, and each script. A busy page can easily involve dozens of requests.
+Here it is as a picture. On the left, the client, your browser. On the right, the server. The client sends a request across the internet to the server. The server processes it, and sends back a response. One request, one response. That’s the basic unit of conversation on the web. And here’s something surprising: loading a single web page usually takes many of these conversations. One request for the page itself, then more requests for each picture, each style file, and each script. A busy page can easily involve dozens of requests.
 
 ### What a browser does for you
 
@@ -171,9 +171,9 @@ Here’s an idea that surprises many beginners. Client and server are roles, not
 
 {{code 02/HelloServer/Program.cs 1-8}}
 
-Here is a complete, working web server, written in C# with ASP.NET Core. It’s only a few lines long. You don’t need to understand the code yet. You’ll write servers like this yourself from Chapter 16. Just follow the idea. These two lines create the web application. This line says: when a request arrives for the home page, the path called `/`, answer with a small piece of HTML that says Hello from a web server.
+Here is a complete, working web server, written in C# with ASP.NET Core. It’s only a few lines long. You don’t need to understand the code yet. You’ll write servers like this yourself from Chapter 16. Just follow the idea. Lines 2 and 3 create the web application. Line 5 says: when a request arrives for the home page, the path called `/`, answer with a small piece of HTML that says Hello from a web server.
 
-This line says: when a request arrives for `/time`, answer with the server’s current time. And this last line starts the server, and tells it to listen for requests on this computer, at an address called localhost, using the number 5050. We’ll explain both of those very soon.
+Line 6 says: when a request arrives for `/time`, answer with the server’s current time. And line 8 starts the server, and tells it to listen for requests on this computer, at an address called localhost, using the number 5050. We’ll explain both of those very soon.
 
 ### Sending it a real request
 
@@ -191,6 +191,6 @@ $ curl -v http://localhost:5050/
 <h1>Hello from a web server!</h1>
 ```
 
-With that server running, I sent it a request using a terminal program called curl, which is like a browser without any pictures. It sends a request and shows us exactly what comes back. Everything you are about to see is real output. The lines starting with an arrow pointing right are the request that curl sent. The first line says `GET / HTTP/1.1`. In plain English: please give me the home page. The next lines add details: which host we’re talking to, which program is asking, and what kinds of answer it accepts.
+With that server running, I sent it a request using a terminal program called curl, which is like a browser without any pictures. It sends a request and shows us exactly what comes back. Everything above is real output. The lines starting with an arrow pointing right are the request that curl sent. The first line says `GET / HTTP/1.1`. In plain English: please give me the home page. The next lines add details: which host we’re talking to, which program is asking, and what kinds of answer it accepts.
 
 The lines with an arrow pointing left are the server’s response. 200 OK means: success, here you go. Content type `text/html` says the answer is a web page. Server Kestrel is the .NET web server introducing itself. And the last line is the actual content: Hello from a web server. That’s it. That’s the whole web, in miniature. A client sent a request, and a server sent back a response. Every website you have ever visited worked like this. In the second half of this chapter, we’ll study these messages piece by piece.

@@ -11,7 +11,7 @@ lesson: 2
 
 {{code 30/TaskFlow/Models/TaskStep.cs 1-14}}
 
-Step one of the work: the data. A new class, `TaskStep`, in the Models folder. Each property becomes a column of the Steps table, exactly as designed. Id, Text, Done, and Position. Then the relationship, in two parts, as in Chapter 24. `TaskItemId` is the foreign key. It’s an int, not a nullable int: a step can’t exist without a task. Compare task item’s Project Id, which is nullable, because a task may have no project.
+Step one of the work: the data. A new class, `TaskStep`, in the `Models` folder. Each property becomes a column of the `Steps` table, exactly as designed. `Id`, `Text`, `Done`, and `Position`. Then the relationship, in two parts, as in Chapter 24. `TaskItemId` is the foreign key. It’s an `int`, not a nullable `int?`: a step can’t exist without a task. Compare `ProjectId` in `TaskItem`, which is nullable, because a task may have no project.
 
 And `TaskItem` is the navigation property: the task this step belongs to, as an object. You’ll use it in a query soon, to ask: whose task is this step on?
 
@@ -19,15 +19,15 @@ And `TaskItem` is the navigation property: the task this step belongs to, as an 
 
 {{code 30/TaskFlow/Models/TaskItem.cs 22-26}}
 
-On the other side, `TaskItem` gets a list of steps. One task, many steps. Equals new: the list starts empty, never null, so code like `Steps.Count` always works. That small detail will matter for the progress text.
+On the other side, `TaskItem` gets a list of steps. One task, many steps. `= new()` means that the list starts empty, never `null`, so code like `Steps.Count` always works. That small detail will matter for the progress text.
 
 ### The rules, in the DbContext
 
 {{code 30/TaskFlow/Data/TaskFlowDbContext.cs 66-75}}
 
-In the DbContext, a new DbSet called Steps, not shown here, and the rules, in On Model Creating. Text is required, with a maximum length of 120. The relationship: each step has one task item, each task has many steps, joined by `TaskItemId`. On delete, cascade: deleting a task deletes its steps. Compare tasks and projects, which use restrict: a project with tasks can’t be deleted at all. Different relationships, different rules. A step makes no sense without its task; a task makes sense without its project.
+In the `DbContext`, a new `DbSet` called `Steps`, not shown here, and the rules, in `OnModelCreating`. `Text` is required, with a maximum length of 120. The relationship: each step has one task item, each task has many steps, joined by `TaskItemId`. `OnDelete` with `Cascade`: deleting a task deletes its steps. Compare tasks and projects, which use `Restrict`: a project with tasks can’t be deleted at all. Different relationships, different rules. A step makes no sense without its task; a task makes sense without its project.
 
-And an index on `TaskItemId` and Position together, because the most common question will be: this task’s steps, in order. An index makes that fast, even with many thousands of steps.
+And an index on `TaskItemId` and `Position` together, because the most common question will be: this task’s steps, in order. An index makes that fast, even with many thousands of steps.
 
 ### What happens to the steps when a task is deleted?
 
@@ -38,7 +38,7 @@ And an index on `TaskItemId` and Position together, because the most common ques
 | SetNull | keeps the steps, with TaskItemId = NULL | children can live alone (needs `int?`) |
 | NoAction | like Restrict in most databases | you handle it in code |
 
-On delete has four common choices. Choosing one is a business decision, not a technical one. Cascade: delete the task, and the database deletes its steps. Right when the children make no sense on their own, like steps. Restrict: the database refuses to delete a task that still has steps. That’s what TaskFlow does for projects with tasks: you must move or delete the tasks first. Set null: keep the steps, but with an empty foreign key. Only possible with a nullable int, and only sensible when children can live alone. No action: in most databases, the same effect as restrict, and the code is expected to handle it. If you’re unsure, ask the person who owns the feature: what should happen to the steps?
+`OnDelete` has four common choices. Choosing one is a business decision, not a technical one. `Cascade`: delete the task, and the database deletes its steps. Right when the children make no sense on their own, like steps. `Restrict`: the database refuses to delete a task that still has steps. That’s what TaskFlow does for projects with tasks: you must move or delete the tasks first. `SetNull`: keep the steps, but with an empty foreign key. Only possible with a nullable `int?`, and only sensible when children can live alone. `NoAction`: in most databases, the same effect as `Restrict`, and the code is expected to handle it. If you’re unsure, ask the person who owns the feature: what should happen to the steps?
 
 ### Quick check
 
@@ -53,7 +53,7 @@ $ git status --short
 ?? TaskFlow/Models/TaskStep.cs
 ```
 
-A quick look at what Git sees. Git status, `--short`: M means modified, two question marks mean a new file Git doesn’t track yet. Two changed files, and one new one. That’s the whole model change, so far, and it’s easy to check before going further.
+A quick look at what Git sees. In `git status --short`, `M` means modified, and `??` means a new file Git doesn’t track yet. Two changed files, and one new one. That’s the whole model change, so far, and it’s easy to check before going further.
 
 ### The migration
 
@@ -71,13 +71,13 @@ $ git status --short
 ?? TaskFlow/Models/TaskStep.cs
 ```
 
-Now the migration, as in Chapter 23. Dotnet ef migrations add, and a name that says what it does: `AddTaskSteps`. EF Core compares the model, your classes and rules, with its last snapshot, and writes the difference as code. Git status again: two new files in Migrations, the migration and its designer file, and the model snapshot, modified. All of them belong in the commit. A migration that’s on your computer but not in Git is a classic way to break everyone else’s copy.
+Now the migration, as in Chapter 23. `dotnet ef migrations add`, and a name that says what it does: `AddTaskSteps`. EF Core compares the model, your classes and rules, with its last snapshot, and writes the difference as code. `git status` again: two new files in `Migrations`, the migration and its designer file, and the model snapshot, modified. All of them belong in the commit. A migration that’s on your computer but not in Git is a classic way to break everyone else’s copy.
 
 ### What EF Core wrote
 
 {{code 30/TaskFlow/Migrations/20261108192424_AddTaskSteps.cs 17-31}}
 
-Always read a migration before you apply it. Here’s the Up method. Create table Steps, with the five columns, and their types for SQLite: integer and text. Text has a max length of 120, and isn’t nullable. The foreign key, to `Tasks.Id`, with on delete: cascade.
+Always read a migration before you apply it. Here’s the `Up` method. It creates the table `Steps`, with the five columns, and their types for SQLite: `INTEGER` and `TEXT`. The `Text` column has a maximum length of 120, and isn’t nullable. Then the foreign key, to `Tasks.Id`, with a cascading delete.
 
 {{code 30/TaskFlow/Migrations/20261108192424_AddTaskSteps.cs 23-38}}
 
@@ -89,7 +89,7 @@ And the index. One more thing to check: nothing here touches the existing tables
 >
 > It runs when you go back to an earlier migration: `dotnet ef database update AddUsers`. Every step is deleted with the table.
 
-Every migration also has a Down method, which undoes Up. Here, it’s one line: `DropTable`, Steps. Down runs when you ask to go back to an earlier migration, for example with dotnet ef database update, followed by the name of the migration to return to: `AddUsers`. Be careful: dropping the table deletes every step in it. Down methods are handy on your computer. On a server with real data, a backup is the safer way back, as you’ll see in the deployment.
+Every migration also has a `Down` method, which undoes `Up`. Here, it’s one line: it drops the table `Steps`. `Down` runs when you ask to go back to an earlier migration, for example with `dotnet ef database update`, followed by the name of the migration to return to: `AddUsers`. Be careful: dropping the table deletes every step in it. `Down` methods are handy on your computer. On a server with real data, a backup is the safer way back, as you’ll see in the deployment.
 
 ### Quick check
 
@@ -118,7 +118,7 @@ VALUES ('20261108201139_AddTaskSteps', '10.0.14');
 COMMIT;
 ```
 
-You can also see the exact SQL a migration will run, without running it. Dotnet ef migrations script, from `AddUsers`, the previous migration, to `AddTaskSteps`. It’s wrapped in a transaction: begin transaction, then create table, with the foreign key and `onDelete` cascade, `CreateIndex`, a row in the EF migrations history table, so EF knows this migration has been applied, and commit. If any part fails, none of it happens. On a real project, someone often reviews this SQL before it touches the production database.
+You can also see the exact SQL a migration will run, without running it. You give `dotnet ef migrations script` two names: `AddUsers`, the previous migration, and `AddTaskSteps`. The SQL is wrapped in a transaction: `BEGIN TRANSACTION`, then `CREATE TABLE`, with the foreign key and `ON DELETE CASCADE`, `CREATE INDEX`, a row in the `__EFMigrationsHistory` table, so EF knows this migration has been applied, and `COMMIT`. If any part fails, none of it happens. On a real project, someone often reviews this SQL before it touches the production database.
 
 ### What if you forget the migration?
 
@@ -134,9 +134,9 @@ Unhandled exception. System.InvalidOperationException: An error was generated fo
   'ConfigureWarnings' method in 'DbContext.OnConfiguring' or 'AddDbContext'.
 ```
 
-What happens if you change the model and forget the migration? I made that mistake on purpose, in a copy: the new classes, but no migration. First, a command made for exactly this question: dotnet ef migrations has pending model changes. It compares the model with the last migration, and answers: changes have been made to the model since the last migration; add a new migration. It also ends with an exit code of one, an error, so a continuous integration build can run it, and fail, before the mistake reaches anyone.
+What happens if you change the model and forget the migration? I made that mistake on purpose, in a copy: the new classes, but no migration. First, a command made for exactly this question: `dotnet ef migrations has-pending-model-changes`. It compares the model with the last migration, and answers that the model has changed, and that you should add a new migration. It also ends with an exit code of 1, an error, so a continuous integration build can run it, and fail, before the mistake reaches anyone.
 
-And if you run the app anyway: it refuses to start. Since EF Core nine, Migrate Async throws an exception when the model has changes that no migration covers: `PendingModelChangesWarning`, add a new migration before updating the database. That’s a good failure: loud, immediate, on your computer, with the fix written in the message. Much better than a server that starts, and then fails on the first request that touches the Steps table.
+And if you run the app anyway: it refuses to start. Since EF Core 9, `MigrateAsync` throws an exception when the model has changes that no migration covers. The message names it `PendingModelChangesWarning`, and tells you to add a new migration first. That’s a good failure: loud, immediate, on your computer, with the fix written in the message. Much better than a server that starts, and then fails on the first request that touches the `Steps` table.
 
 ### Safe and risky migrations
 
@@ -160,17 +160,17 @@ And dropping a column or a table: the data is gone. No rollback brings it back, 
 >
 > No database, no web page: just a task and its list. The perfect candidate for a unit test, written first.
 
-Step two: the logic. Most of this feature is plumbing: moving data between the database, the pages and the API. But there’s one piece of pure logic: the progress text. Two of four steps done, or nothing at all when a task has no steps. It needs no database and no web page, just a task and its list of steps. That makes it the perfect candidate for test-driven development, from Chapter 28: write the test first, watch it fail, then write just enough code to pass.
+Step two: the logic. Most of this feature is plumbing: moving data between the database, the pages and the API. But there’s one piece of pure logic: the progress text. “2 of 4 steps done”, or nothing at all when a task has no steps. It needs no database and no web page, just a task and its list of steps. That makes it the perfect candidate for test-driven development, from Chapter 28: write the test first, watch it fail, then write just enough code to pass.
 
 ### The tests, before the method exists
 
 {{code 30/TaskFlow.Tests/Unit/StepProgressTests.cs 9-24}}
 
-Here are the tests, written before the method existed. Three facts, three examples. One: a task with no steps has no progress: null. The list shows nothing extra for it. Two: two of three steps done. The steps are built in memory, in the test: no database needed.
+Here are the tests, written before the method existed. Three facts, three examples. One: a task with no steps has no progress: `null`. The list shows nothing extra for it. Two: “2 of 3 steps done”. The steps are built in memory, in the test: no database needed.
 
 {{code 30/TaskFlow.Tests/Unit/StepProgressTests.cs 18-33}}
 
-Three: none done, which must say “0 of 1”, not nothing. Writing the tests first forced a decision: what exactly should the text be in each case? That decision is a design decision, made before any code exists.
+Three: none done, which must say “0 of 1 steps done”, not nothing. Writing the tests first forced a decision: what exactly should the text be in each case? That decision is a design decision, made before any code exists.
 
 ### Red: it doesn’t even compile
 
@@ -186,13 +186,13 @@ TaskFlow.Tests/Unit/StepProgressTests.cs(31,48): error CS1061: 'TaskItem' does n
   definition for 'StepProgress' … (the same message)
 ```
 
-Red. In C#, red often means: it doesn’t compile. 3 errors, one for each line that calls `StepProgress`: `TaskItem` does not contain a definition for `StepProgress`. That’s a perfectly good red. The test describes a method that doesn’t exist yet, and the compiler confirms it. Now we write the method, and nothing more.
+Red. In C#, red often means “it doesn’t compile”. 3 errors, one for each line that calls `StepProgress`: `TaskItem` has no definition for it. That’s a perfectly good red. The test describes a method that doesn’t exist yet, and the compiler confirms it. Now we write the method, and nothing more.
 
 ### Green: the method
 
 {{code 30/TaskFlow/Models/TaskItem.cs 40-49}}
 
-Here’s `StepProgress`, on task item. No steps: return null. Otherwise, count the done ones with the LINQ method Count, and a condition, from Chapter 9, and build the text with string interpolation. The return type is string, with a question mark: it may be null. The compiler will now remind everyone who calls it to handle that case. One honest note: two of one steps would read better as step, singular, for one step. That’s an exercise for you: write the failing test first.
+Here’s `StepProgress`, on `TaskItem`. No steps: return `null`. Otherwise, count the done ones with the LINQ method `Count`, and a condition, from Chapter 9, and build the text with string interpolation. The return type is `string?`, with a question mark: it may be `null`. The compiler will now remind everyone who calls it to handle that case. One honest note: “1 of 1 steps done” would read better with “step”, singular. That’s an exercise for you: write the failing test first.
 
 [Write it here and check it](practice.md#step-progress){ .btn }
 
@@ -203,7 +203,7 @@ $ dotnet test --filter StepProgress
 Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 177 ms - TaskFlow.Tests.dll (net10.0)
 ```
 
-Green. `--filter` `StepProgress` runs only the tests whose names contain those words: three passed. Then the whole suite, and a commit: `StepProgress`, written test-first. Each commit is a small, working step you can go back to.
+Green. `--filter StepProgress` runs only the tests whose names contain those words: three passed. Then the whole suite, and a commit with the message “StepProgress, written test-first”. Each commit is a small, working step you can go back to.
 
 ### Quick check
 

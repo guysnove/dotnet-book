@@ -11,7 +11,7 @@ lesson: 5
 
 {{code 09/LinqBasics/Program.cs 1-17}}
 
-In Chapter 8, you saw a preview of LINQ: Sum, Count, and Max. LINQ lets you ask questions about a collection in one line, instead of writing a loop and accumulators each time. Here’s a program called LinqBasics, with five orders. Count, Sum, Average, Max, and Min. Each one is a loop with an accumulator, already written for you. Line 7 introduces something new: Where, with o arrow o greater than ten inside. The part in brackets is a lambda: a tiny, nameless method. Read it as: given an order o, is o greater than ten? Where keeps only the items for which the answer is true.
+In Chapter 8, you saw a preview of LINQ: Sum, Count, and Max. LINQ lets you ask questions about a collection in one line, instead of writing a loop and accumulators each time. Here’s a program called LinqBasics, with five orders. Count, Sum, Average, Max, and Min. Each one is a loop with an accumulator, already written for you. Line 7 introduces something new: `Where`, with `o => o > 10` inside. The part in brackets is a lambda: a tiny, nameless method. Read it as: given an order o, is o greater than ten? Where keeps only the items for which the answer is true.
 
 And ToList turns the result into a new list. OrderByDescending sorts, biggest first. The lambda says what to sort by: the order itself. Any asks: is there at least one order over 20? And First gives the first order over 15. And Select transforms every item into something else. Here, each number becomes a label, like EUR 12.50. Where filters, Select transforms, OrderBy sorts. Those three, plus the totals, cover most of what you’ll need.
 
@@ -76,7 +76,7 @@ And ToList turns a LINQ result into a real list, which you need if you want to k
 
 {{code 09/PredictLinq/Program.cs 1-6}}
 
-Use the cheat sheet to predict these five lines. The list is five, 12, three, eight, 12.
+Use the cheat sheet to predict these five lines. The list is 5, 12, 3, 8, 12.
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -84,7 +84,7 @@ Use the cheat sheet to predict these five lines. The list is five, 12, three, ei
 
 {{output 09/PredictLinq}}
 
-Where greater than four, then Count: five, 12, eight, 12. Four. OrderBy: three, five, eight, 12, 12. The duplicate stays. Distinct: five, 12, three, eight. Duplicates removed, and the original order is kept. Select times ten, then Max: 120. And Any equal to seven: False. The real output confirms all five.
+`Where` greater than 4, then `Count`: 5, 12, 8, and 12 remain, so the answer is 4. OrderBy: three, five, eight, 12, 12. The duplicate stays. Distinct: five, 12, three, eight. Duplicates removed, and the original order is kept. Select times ten, then Max: 120. And Any equal to seven: False. The real output confirms all five.
 
 </details>
 
@@ -132,11 +132,11 @@ The real output: two neat tables, one with two items, and one with three, from a
 
 {{code 09/ParamsDemo/Program.cs 1-12}}
 
-One more parameter trick, which explains how methods like `string.Join` can take any number of values. It’s the word params. Total takes params int array. Inside, numbers is an ordinary array, added up with a foreach. But params means the caller has a choice. Pass an array, like line 3. Or just list the values, separated by commas, like line 4, and C# builds the array for you. Or pass nothing at all, and you get an empty array.
+One more parameter trick, which explains how methods like `string.Join` can take any number of values. It’s the word `params`. `Total` takes `params int[] numbers`. Inside, numbers is an ordinary array, added up with a foreach. But params means the caller has a choice. Pass an array, like line 3. Or just list the values, separated by commas, like line 4, and C# builds the array for you. Or pass nothing at all, and you get an empty array.
 
 {{output 09/ParamsDemo}}
 
-The real output: 23 six, and zero. The empty case gives zero, not a crash, because a foreach over an empty array simply doesn’t run. `Console.WriteLine` uses the same feature behind the scenes in some of its overloads.
+The real output: 23, 6, and 0. The empty case gives zero, not a crash, because a foreach over an empty array simply doesn’t run. `Console.WriteLine` uses the same feature behind the scenes in some of its overloads.
 
 ### TaskFlow preview: a task list with LINQ
 

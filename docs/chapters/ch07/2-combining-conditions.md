@@ -56,19 +56,19 @@ A better rule would check for DR followed by a dot or a space. Rules about text 
 
 Here’s how and and or decide, in one table. There’s one detail here that’s important for writing safe conditions. And, two ampersands, is true only when both sides are true. And here’s the detail. If the left side of and is false, C# doesn’t even look at the right side, because the answer must be false whatever it says. This is called short-circuit evaluation. Or, two vertical bars, is true if at least one side is true.
 
-And if the left side of or is true, the right side is skipped, because the answer must be true. And not flips true to false and false to true. Why does short-circuiting matter? Because you can put a safety check on the left. For example: b is not zero, and a divided by b is more than two. If b is zero, the division on the right never happens, so there’s no crash. You’ll use this pattern with TryParse in a moment.
+And if the left side of or is true, the right side is skipped, because the answer must be true. And not flips true to false and false to true. Why does short-circuiting matter? Because you can put a safety check on the left. For example: `b != 0 && a / b > 2`. If b is zero, the division on the right never happens, so there’s no crash. You’ll use this pattern with TryParse in a moment.
 
 ### Saying “not” correctly
 
 {{code 07/Negation/Program.cs 1-13}}
 
-Turning a condition around, saying not, is surprisingly easy to get wrong. Here’s a real example. To enter a concert, you need a ticket and an ID. `canEnter` is: `hasTicket`, and has ID. This person has a ticket, but no ID. So when should we refuse them? When they can’t enter: not, in brackets, `hasTicket` and has ID. And here’s the same thing written differently: not `hasTicket`, or, not has ID. In words: refuse if they’re missing the ticket, or missing the ID.
+Turning a condition around, saying not, is surprisingly easy to get wrong. Here’s a real example. To enter a concert, you need a ticket and an ID. `canEnter` is: `hasTicket`, and `hasId`. This person has a ticket, but no ID. So when should we refuse them? When they can’t enter: `!(hasTicket && hasId)`. And here’s the same thing written differently: `!hasTicket || !hasId`. In words: refuse if they’re missing the ticket, or missing the ID.
 
 Notice that and became or. When you push a not inside brackets, and turns into or, and or turns into and. This rule is called De Morgan’s law, after a nineteenth-century mathematician.
 
 {{output 07/Negation}}
 
-The real output shows both forms give True, and the refusal message appears. The very common mistake is writing not `hasTicket` and not has ID, which would only refuse people who have neither, and let in someone with a ticket but no ID. When a negated condition matters, test it with each combination of true and false.
+The real output shows both forms give True, and the refusal message appears. The very common mistake is writing `!hasTicket && !hasId`, which would only refuse people who have neither, and let in someone with a ticket but no ID. When a negated condition matters, test it with each combination of true and false.
 
 ### Practice: work out each condition
 
@@ -120,13 +120,13 @@ And the second decision, with three paths. Greater than zero, less than zero, or
 
 {{picture 07-033-0 | Exercise 1, running. Terminal - real output (three separate runs); $ dotnet run; Whole number: 7; 7 is odd. It's positive. dotnet run; Whole number: -4; -4 is even. It's negative. $ dotnet run; Whole number: 0; 0 is even. It's zero.}}
 
-The real runs. Seven is odd, and positive. Minus four is even, and negative. Notice that the remainder trick works for negative numbers too: minus `4 % 2` is zero. And zero is even, because `0 % 2` is zero, and it’s neither positive nor negative, so the final else catches it. If you wrote only two branches, positive and negative, zero would have been reported as one of them, wrongly. Edge cases like zero are exactly where decision bugs hide.
+The real runs. Seven is odd, and positive. Minus four is even, and negative. Notice that the remainder trick works for negative numbers too: `-4 % 2` is zero. And zero is even, because `0 % 2` is zero, and it’s neither positive nor negative, so the final else catches it. If you wrote only two branches, positive and negative, zero would have been reported as one of them, wrongly. Edge cases like zero are exactly where decision bugs hide.
 
 </details>
 
 ### Halfway check: four quick questions
 
-Let’s check what’s stuck so far. Four quick questions. One. X is five. If x is greater than three, run A, else if x is greater than one, run B. Which runs? Two. Is false, and ten divided by zero greater than one, a crash? Why or why not? Three. Rewrite: not, a greater than five or b greater than five, without the not. Four. Why does this book always use curly braces with if?
+Let’s check what’s stuck so far. Four quick questions. One. `x` is five. If `x > 3`, run A, else if `x > 1`, run B. Which runs? Two. Does `false && 10 / 0 > 1` crash? Why or why not? Three. Rewrite `!(a > 5 || b > 5)` without the not. Four. Why does this book always use curly braces with if?
 
 {{ask ch7-halfway}}
 

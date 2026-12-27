@@ -11,7 +11,7 @@ lesson: 4
 >
 > Like save points in a video game: you can always go back to an earlier one.
 
-The last tool for today is Git. It’s a version control system, which sounds complicated, but the idea is simple. Git records snapshots of your whole project at moments you choose. Each snapshot is called a commit. Every commit has a short message describing what changed, and Git remembers who made it, and when. It’s like save points in a video game. If something goes wrong, you can go back to an earlier save. No more files called final, final two, and final really final. Every professional software team in the world uses version control, and almost all of them use Git.
+The last tool for today is Git. It’s a version control system, which sounds complicated, but the idea is simple. Git records snapshots of your whole project at moments you choose. Each snapshot is called a commit. Every commit has a short message describing what changed, and Git remembers who made it, and when. It’s like save points in a video game. If something goes wrong, you can go back to an earlier save. No more files called “final”, “final 2”, and “final really final”. Every professional software team in the world uses version control, and almost all of them use Git.
 
 ### Installing Git
 
@@ -22,9 +22,9 @@ The last tool for today is Git. It’s a version control system, which sounds co
 | Linux (Ubuntu) | `sudo apt-get install -y git` |
 | Check | `git --version` prints something like `git version 2.43.0` |
 
-First, install Git. On Windows, go to `git-scm.com`, download Git for Windows, and run the installer. The installer asks many questions, but the default answers are fine for this book. Or use winget, as shown. On a Mac, open Terminal and type git, `--version`. If Git isn’t installed, macOS offers to install its command line developer tools, which include Git. Accept, and wait a few minutes. On Ubuntu Linux, type `sudo apt-get install -y git`.
+First, install Git. On Windows, go to `git-scm.com`, download Git for Windows, and run the installer. The installer asks many questions, but the default answers are fine for this book. Or use winget, as shown. On a Mac, open Terminal and type `git --version`. If Git isn’t installed, macOS offers to install its command line developer tools, which include Git. Accept, and wait a few minutes. On Ubuntu Linux, type `sudo apt-get install -y git`.
 
-Then check it worked, in a new terminal: git, `--version`. On the computer used for this book, it printed git version 2.43.0. Any version 2 is fine.
+Then check it worked, in a new terminal: `git --version`. On the computer used for this book, it printed `git version 2.43.0`. Any version 2 is fine.
 
 ### Git for Windows: the installer questions that matter
 
@@ -37,7 +37,7 @@ Then check it worked, in a new terminal: git, `--version`. On the computer used 
 
 For every other page, the default answer is fine.
 
-If you’re on Windows, the Git installer asks a lot of questions. Most defaults are fine, but four pages are worth understanding. Default editor used by Git. Occasionally Git opens a text editor, for example if you forget the `-m` on a commit. The default is an editor called Vim, which is famously confusing for beginners. Choose Visual Studio Code instead. Name of the initial branch. Choose override, and type main. That matches the setting we made with git config, and GitHub’s default. Adjusting your PATH. Choose the recommended option: Git from the command line, and also from third-party software.
+If you’re on Windows, the Git installer asks a lot of questions. Most defaults are fine, but four pages are worth understanding. Default editor used by Git. Occasionally Git opens a text editor, for example if you forget the `-m` on a commit. The default is an editor called Vim, which is famously confusing for beginners. Choose Visual Studio Code instead. Name of the initial branch. Choose override, and type `main`. That matches the setting you’ll make with `git config`, and GitHub’s default. Adjusting your PATH. Choose the recommended option: Git from the command line, and also from third-party software.
 
 That lets PowerShell and VS Code find git, using the PATH we just learned about. Line ending conversions. Choose checkout Windows-style, commit Unix-style line endings. Windows and other systems mark the end of a line in text files slightly differently, and this option quietly keeps everything consistent. For every other page, just click next. You can’t really go wrong.
 
@@ -51,15 +51,15 @@ $ git config --global init.defaultBranch main
 
 Use your own name, and the email you’ll use for GitHub. Nothing is printed: silence means success.
 
-Before your first commit, tell Git who you are. You only do this once per computer. Git config, `--global`, `user.name`, and your name in quotes. Then `user.email`, and your email address. Use the same email you’ll use for GitHub, so your commits are linked to your account. And one more setting: name the main line of your work main. This is the modern standard, and it matches what GitHub expects. None of these commands print anything. Remember: in the terminal, silence usually means success.
+Before your first commit, tell Git who you are. You only do this once per computer. Type `git config --global user.name`, and your name in quotes. Then the same with `user.email`, and your email address. Use the same email you’ll use for GitHub, so your commits are linked to your account. And one more setting: name the main line of your work main. This is the modern standard, and it matches what GitHub expects. None of these commands print anything. Remember: in the terminal, silence usually means success.
 
 ### Git’s three areas
 
 {{picture 04-050-0 | Three areas. The working folder has the files you edit. git add puts them in the staging area: what goes in the next snapshot. git commit puts that in the history: the commits, kept in .git. It’s like packing a box: put items in, check what’s in it, then seal and label it.}}
 
-Before your first commit, here’s a simple picture of how Git thinks. It helps make sense of the commands. Your working folder holds the files you actually see and edit, in VS Code or the file manager. The staging area is a preparation area: the changes you’ve chosen to include in your next snapshot. Git add moves changes from your working folder into the staging area. And the history is the series of commits, stored in the hidden `.git` folder. Git commit takes everything in the staging area, and seals it into a new commit. Think of packing a box to post.
+Before your first commit, here’s a simple picture of how Git thinks. It helps make sense of the commands. Your working folder holds the files you actually see and edit, in VS Code or the file manager. The staging area is a preparation area: the changes you’ve chosen to include in your next snapshot. `git add` moves changes from your working folder into the staging area. And the history is the series of commits, stored in the hidden `.git` folder. `git commit` takes everything in the staging area, and seals it into a new commit. Think of packing a box to post.
 
-You put items in: that’s git add. You can check what’s in the box: that’s git status. Then you seal it and write a label: that’s git commit with a message. The staging step lets you choose exactly what goes into each snapshot, which becomes very useful as projects grow.
+You put items in: that’s `git add`. You can check what’s in the box: that’s `git status`. Then you seal it and write a label: that’s `git commit` with a message. The staging step lets you choose exactly what goes into each snapshot, which becomes very useful as projects grow.
 
 ### Your first commit
 
@@ -81,9 +81,9 @@ $ git log --oneline
 f565741 My first .NET app
 ```
 
-Now let’s save your project with Git. All of this is real output. Inside the HelloDotnet folder, git init turns the folder into a Git repository: a project whose history Git will track. It creates a hidden folder called `.git`, where the history lives. Git status shows what’s changed. The two question marks mean: these files are new, and Git isn’t tracking them yet. This line creates a file called `.gitignore`, listing the bin and obj folders.
+Now let’s save your project with Git. All of this is real output. Inside the HelloDotnet folder, `git init` turns the folder into a Git repository: a project whose history Git will track. It creates a hidden folder called `.git`, where the history lives. `git status` shows what’s changed. The two question marks mean: these files are new, and Git isn’t tracking them yet. The next command creates a file called `.gitignore`, listing the `bin` and `obj` folders.
 
-It tells Git: ignore these, never save them. Remember, they’re generated files that can always be recreated. On Windows, you can create this file in VS Code instead, with those two lines in it. Git add, dot, says: include everything in this folder in the next snapshot, except what’s ignored. This step is called staging. And git commit, `-m`, with a message, takes the snapshot. Git reports that it created the first commit on the main branch, with an id starting f 56741, and three files.
+It tells Git: ignore these, never save them. Remember, they’re generated files that can always be recreated. On Windows, you can create this file in VS Code instead, with those two lines in it. `git add .` says: include everything in this folder in the next snapshot, except what’s ignored. This step is called staging. And `git commit -m`, with a message, takes the snapshot. Git reports that it created the first commit on the main branch, with an id starting `f565741`, and three files.
 
 Your id will be different. Every commit gets its own unique id. `git log --oneline` lists your history. One commit so far. From now on, whenever you reach a point you’re happy with, add and commit. Small, frequent commits with clear messages are a habit every employer looks for.
 
@@ -106,7 +106,7 @@ $ git commit -m "Say who I am"
  1 file changed, 2 insertions(+), 1 deletion(-)
 ```
 
-Now let’s see the loop you’ll repeat every day. Remember, we edited `Program.cs` earlier. These outputs are real, with a couple of technical header lines removed from the diff to save space. Git status, `--short`. The M means modified: Git noticed that `Program.cs` has changed since the last commit. Git diff shows exactly what changed. Lines starting with a minus were removed. Lines starting with a plus were added. Here, the old comment was replaced, and a new WriteLine line was added. Checking the diff before committing is a great habit: it catches accidental changes.
+Now let’s see the loop you’ll repeat every day. Remember, we edited `Program.cs` earlier. These outputs are real, with a couple of technical header lines removed from the diff to save space. Start with `git status --short`. The `M` means modified: Git noticed that `Program.cs` has changed since the last commit. `git diff` shows exactly what changed. Lines starting with a minus were removed. Lines starting with a plus were added. Here, the old comment was replaced, and a new WriteLine line was added. Checking the diff before committing is a great habit: it catches accidental changes.
 
 Then add, and commit with a message that describes the change: say who I am. One file changed, two lines added, one removed. That’s the loop. Change, check, commit. Repeat.
 
@@ -124,7 +124,7 @@ $ git log --oneline
 f565741 My first .NET app
 ```
 
-Here’s the reason Git makes developers feel brave. Suppose you make a change that turns out to be a mistake. This line adds an unwanted line to the end of `Program.cs`. Two greater-than signs mean: add to the end of the file, rather than replacing it. Git status shows the file is modified. Git restore `Program.cs` throws away the uncommitted changes, putting the file back exactly as it was in the last commit. Git status now prints nothing at all, meaning everything matches the last commit. I’ve written that in brackets, because a silent terminal is hard to show here.
+Here’s the reason Git makes developers feel brave. Suppose you make a change that turns out to be a mistake. The first command adds an unwanted line to the end of `Program.cs`. Two greater-than signs mean: add to the end of the file, rather than replacing it. `git status` shows the file is modified. `git restore Program.cs` throws away the uncommitted changes, putting the file back exactly as it was in the last commit. `git status` now prints nothing at all, meaning everything matches the last commit. I’ve written that in brackets, because a silent terminal is hard to show here.
 
 And the log shows our two commits, newest first. Be aware that restore really does discard your uncommitted work. But it can never touch anything you’ve committed. That’s why committing often is so valuable: every commit is a safe place to return to.
 
@@ -136,7 +136,7 @@ dotnet new gitignore
 
 > Creates a complete `.gitignore` for .NET projects, on Windows, macOS and Linux alike.
 
-Remember the gitignore template we spotted in the template list? Here’s where it comes in handy. Instead of writing a `.gitignore` file by hand, you can type dotnet new gitignore inside your project folder. It creates a complete, professional `.gitignore` for .NET projects, which ignores bin and obj, plus many other generated files you’ll meet later. And because it’s a dotnet command, it works the same way on Windows, macOS, and Linux. We’ll use it for TaskFlow.
+Remember the gitignore template we spotted in the template list? Here’s where it comes in handy. Instead of writing a `.gitignore` file by hand, you can type `dotnet new gitignore` inside your project folder. It creates a complete, professional `.gitignore` for .NET projects, which ignores bin and obj, plus many other generated files you’ll meet later. And because it’s a dotnet command, it works the same way on Windows, macOS, and Linux. We’ll use it for TaskFlow.
 
 ### Git vs. GitHub
 
@@ -161,7 +161,7 @@ Git and GitHub sound alike, but they’re different things. Git is a program on 
 
 Same Git, same results. Learn the commands first, then use whichever you prefer.
 
-You don’t always have to type Git commands. VS Code has Git built in, with buttons. Click the source control icon in the activity bar. It looks like a branching line. Or press control, shift, G. It lists every file you’ve changed. Click one, and VS Code shows the old and new versions side by side, with changes highlighted. That’s the same information as git diff, but often easier to read. Click the plus sign next to a file to stage it. That’s the same as git add. Type a commit message in the box at the top, and click commit. That’s the same as git commit. It’s exactly the same Git underneath, with exactly the same results.
+You don’t always have to type Git commands. VS Code has Git built in, with buttons. Click the source control icon in the activity bar. It looks like a branching line. Or press Ctrl + Shift + G. It lists every file you’ve changed. Click one, and VS Code shows the old and new versions side by side, with changes highlighted. That’s the same information as `git diff`, but often easier to read. Click the plus sign next to a file to stage it. That’s the same as `git add`. Type a commit message in the box at the top, and click commit. That’s the same as `git commit`. It’s exactly the same Git underneath, with exactly the same results.
 
 I recommend learning the commands first, because they work everywhere, including on servers with no screen, and they make error messages easier to understand. After that, use whichever you prefer. Many professionals mix both.
 
@@ -187,9 +187,9 @@ git remote add origin https://github.com/ana-learner/HelloDotnet.git
 git push -u origin main
 ```
 
-How does your project get from your laptop to GitHub? Here’s a quick preview. You’ll do this properly, step by step, in Chapter 28. Unlike most commands in this chapter, these are an example, not real output, because they need a real GitHub account. First, on the GitHub website, you create a new, empty repository, with the same name as your project. Then, in your project folder, git remote add origin, followed by the repository’s address, tells your local Git where the online copy lives. Origin is the conventional nickname for it.
+How does your project get from your laptop to GitHub? Here’s a quick preview. You’ll do this properly, step by step, in Chapter 28. Unlike most commands in this chapter, these are an example, not real output, because they need a real GitHub account. First, on the GitHub website, you create a new, empty repository, with the same name as your project. Then, in your project folder, `git remote add origin`, followed by the repository’s address, tells your local Git where the online copy lives. `origin` is the conventional nickname for it.
 
-And git push sends your commits up to GitHub. The first time, Git will ask you to sign in to GitHub, usually through your browser. After that, every time you commit, you can push, and your work is backed up online.
+And `git push` sends your commits up to GitHub. The first time, Git will ask you to sign in to GitHub, usually through your browser. After that, every time you commit, you can push, and your work is backed up online.
 
 ### A quick tour of a GitHub repository page
 

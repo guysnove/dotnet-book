@@ -13,7 +13,7 @@ lesson: 3
 
 Now, the fix for Chapter 6’s crash. In Chapter 6, you met TryParse, which returns true or false instead of crashing. With if, we can finally act on that answer. Here’s a program called SafeNumber. Line 3 reads the answer, as text. Line 5 is the important one. Read it from the inside out. `int.TryParse` tries to convert the text. If it works, it returns true, and the number goes into a new variable called coffees.
 
-If it fails, it returns false. The exclamation mark in front flips the answer. So the whole condition means: if the text is not a valid whole number. In that case, line 7 prints a friendly message, which even shows the user what they typed. And line 8 says return. In a program with top-level statements, return means: stop the program here. Nothing below it runs. Line 11 is a second check. The text was a number, but is it a sensible number? Less than zero, or more than 20 is refused. Checking that a value is within allowed limits is called a range check.
+If it fails, it returns false. The exclamation mark in front flips the answer. So the whole condition means: if the text is not a valid whole number. In that case, line 7 prints a friendly message, which even shows the user what they typed. And line 8 says `return`. In a program with top-level statements, return means: stop the program here. Nothing below it runs. Line 11 is a second check. The text was a number, but is it a sensible number? Less than zero, or more than 20 is refused. Checking that a value is within allowed limits is called a range check.
 
 And only if both checks pass do we reach line 17, and use the number. Notice the shape of this program. Each problem is dealt with first, and the program stops early. The normal, happy path is left at the bottom, not nested inside several ifs. These early checks are often called guard clauses, because they guard the code below them.
 
@@ -34,7 +34,7 @@ Four real runs. Three coffees: everything is fine, 6.60. The word three: not a w
 
 Input validation becomes even more important when you move to the web, so here’s a preview of a rule you’ll hear many times in this book. Web pages can check input in the browser, with HTML and JavaScript, which you’ll learn in Chapters 12 and 15. That gives fast, friendly feedback while the user types. But the browser is on the user’s computer. Anyone can switch those checks off, or send a request to your server without using your page at all.
 
-So the server must always check everything again, in C#, with exactly the kind of guard clauses you’ve just written. That’s the real protection. In Chapter 19 ASP.NET Core will help you validate form data, and in Chapter 27 on security, you’ll see what can go wrong when a server trusts its input. The habit you’re building today, never trust input, is one of the most important habits in web development.
+So the server must always check everything again, in C#, with exactly the kind of guard clauses you’ve just written. That’s the real protection. In Chapter 19, ASP.NET Core will help you validate form data, and in Chapter 27, on security, you’ll see what can go wrong when a server trusts its input. The habit you’re building today, never trust input, is one of the most important habits in web development.
 
 ### Why not just ask again?
 
@@ -80,7 +80,7 @@ The real results. Minus three: freezing. Zero: cold, not freezing, because zero 
 
 {{code 07/MenuSwitch/Program.cs 6-21}}
 
-When you’re comparing one value against a list of exact possibilities, like menu options, an else if chain gets repetitive: `if (choice == 1)`, `else if (choice == 2)`, and so on. C# has a neater tool for this: the switch statement. Here’s a program called MenuSwitch. Line 6: switch, and in brackets, the value to look at: choice. Then a list of cases. Case, a value, and a colon. If choice is the string one, the statements under this case run: starting a new order. Every case ends with the word break, which means: this case is finished, jump to the end of the switch.
+When you’re comparing one value against a list of exact possibilities, like menu options, an else if chain gets repetitive: `if (choice == 1)`, `else if (choice == 2)`, and so on. C# has a neater tool for this: the switch statement. Here’s a program called MenuSwitch. Line 6: switch, and in brackets, the value to look at: choice. Then a list of cases. Each one is the word `case`, a value, and a colon. If choice is the string “1”, the statements under this case run: starting a new order. Every case ends with the word break, which means: this case is finished, jump to the end of the switch.
 
 In C#, break is required. You can’t accidentally fall through into the next case, as you’ll see in the mistakes section. Cases two and three work the same way. Lines 17 and 18 show a useful trick. Two case labels, one after the other, share the same code. So zero and the letter q both mean quit.
 
@@ -100,11 +100,11 @@ Three real runs. Choosing two shows the menu. Choosing q says goodbye, thanks to
 
 {{code 07/TicketPrice/Program.cs 1-15}}
 
-Very often, the point of a decision is to choose a value: a price, a label, a colour. For that, modern C# has a shorter form: the switch expression. Here’s a cinema `TicketPrice` program. Line 5 reads: decimal `price = age` switch. The value comes first, then the word switch, then curly braces with a list of rules. The whole thing produces one value, which goes into price. Each rule is a pattern, an arrow made of an equals sign and a greater-than sign, and the result. These are relational patterns: less than four, less than 13, and 65 or more. Rules are checked from top to bottom, and the first match wins, just like else if.
+Very often, the point of a decision is to choose a value: a price, a label, a colour. For that, modern C# has a shorter form: the switch expression. Here’s a cinema `TicketPrice` program. Line 5 starts with `decimal price = age switch`. The value comes first, then the word switch, then curly braces with a list of rules. The whole thing produces one value, which goes into price. Each rule is a pattern, an arrow made of an equals sign and a greater-than sign, and the result. These are relational patterns: less than four, less than 13, and 65 or more. Rules are checked from top to bottom, and the first match wins, just like else if.
 
-So under four is free, 4 to 12 is 4.50, and 65 and over is five euros. The underscore is called the discard pattern. It means: anything else. It’s the switch expression’s version of default. Every switch expression should have one, or the compiler warns you. Line 7 handles impossible input. A negative age makes no sense, so instead of choosing a price, it throws an exception: it stops the program with an error message. Throwing an exception is how code says: something is wrong, and I refuse to continue. Later in the book, you’ll learn to catch exceptions and handle them gracefully.
+So under 4 is free, 4 to 12 is 4.50, and 65 and over is five euros. The underscore is called the discard pattern. It means: anything else. It’s the switch expression’s version of default. Every switch expression should have one, or the compiler warns you. Line 7 handles impossible input. A negative age makes no sense, so instead of choosing a price, it throws an exception: it stops the program with an error message. Throwing an exception is how code says: something is wrong, and I refuse to continue. Later in the book, you’ll learn to catch exceptions and handle them gracefully.
 
-And line 14 uses the conditional operator, which I’ll explain in a moment, to show the word free instead of zero euros.
+And line 14 uses the conditional operator, which I’ll explain in a moment, to show the word “free” instead of zero euros.
 
 ### switch statement or switch expression?
 
@@ -152,7 +152,7 @@ Five real runs. Two years old: free. Eight: 4.50. 30: the normal price, nine eur
 
 {{code 07/Patterns/Program.cs 1-13}}
 
-The patterns you used in switch expressions also work with the word is, anywhere you need a bool. They make many conditions shorter and clearer. Here’s a program called Patterns. `score is >= 0 and <= 100`. That’s a range check in one readable expression. Compare it with `score >= 0 && score <= 100`, which repeats score twice. Is null, and is not null, check for null. You saw is null in TaskStatus. And a list of values joined with or: is c one of these five vowels?
+The patterns you used in switch expressions also work with the word `is`, anywhere you need a bool. They make many conditions shorter and clearer. Here’s a program called Patterns. `score is >= 0 and <= 100`. That’s a range check in one readable expression. Compare it with `score >= 0 && score <= 100`, which repeats score twice. `is null`, and `is not null`, check for null. You’ll see `is null` again in TaskStatus. And a list of values joined with or: is `c` one of these five vowels?
 
 {{output 07/Patterns}}
 
@@ -162,7 +162,7 @@ The real output: 105 isn’t valid, 87 is. Nickname is null. And e is a vowel. P
 
 {{code 07/DayType/Program.cs 1-11}}
 
-One more switch expression trick. Several values can share one result, using or between patterns. Here’s a program called DayType. Line 2 is a loop, called foreach, which you’ll learn in the next two chapters. For now, just read it as: do the block below four times, once for each of these four day names. Inside, the switch expression. Sat or Sun gives weekend. The five weekdays, joined with or, give weekday. And the discard gives unknown.
+One more switch expression trick. Several values can share one result, using `or` between patterns. Here’s a program called DayType. Line 2 is a loop, called foreach, which you’ll learn in the next two chapters. For now, just read it as: do the block below four times, once for each of these four day names. Inside is the switch expression. `"Sat" or "Sun"` gives weekend. The five weekdays, joined with `or`, give weekday. And the discard gives unknown.
 
 {{output 07/DayType}}
 

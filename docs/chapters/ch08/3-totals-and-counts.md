@@ -48,7 +48,7 @@ Two real runs. In the first, I entered 12.50, then abc, which was refused, 8.15,
 
 Here’s the most common accumulator bug, and a way to find it. This program should add up three orders, but the total is wrong. To find out why, I print the total after every iteration. This is the loop version of the print-the-steps technique from Chapter 6. Line 2 is a preview of arrays: three order amounts in one variable, which the foreach visits one by one. Look closely at line 6. Total is created, and set to zero, inside the loop.
 
-The real output makes the problem obvious. After 12.50, the total is 12.50. After 8.15 it’s 8.15. It never grows, because every iteration starts a brand-new total at zero. Printing each step turned a mystery into something you can see. The fix is to move that line above the loop, so the total is created once, and keeps its value from one iteration to the next. Accumulators belong before the loop. And there’s a second clue the compiler gives you: because total is declared inside the loop, you can’t even print it after the loop.
+The real output makes the problem obvious. After 12.50, the total is 12.50. After 8.15, it’s 8.15. It never grows, because every iteration starts a brand-new total at zero. Printing each step turned a mystery into something you can see. The fix is to move that line above the loop, so the total is created once, and keeps its value from one iteration to the next. Accumulators belong before the loop. And there’s a second clue the compiler gives you: because total is declared inside the loop, you can’t even print it after the loop.
 
 If you try, you’ll get the name does not exist error, which is the compiler’s way of telling you something’s in the wrong place.
 
@@ -62,7 +62,7 @@ If you try, you’ll get the name does not exist error, which is the compiler’
 4. **Hint:** “Higher!” or “Lower!”, and count the guesses.
 5. **Finish:** “Correct! You needed 5 guesses.” (1 guess, not 1 guesses!)
 
-Guided exercise two is a classic game: guess the number. The computer picks a secret number from one to a hundred. `Random.Shared.Next`, with one and 101 gives a random whole number from one up to, but not including, 101. That means one to a hundred. Use a while loop that keeps going as long as the guess isn’t the secret. Validate each guess with TryParse. If it isn’t a number, say so, and continue. Give a hint, higher or lower, and count the guesses with an accumulator. When the loop ends, the guess was right. Print how many guesses it took, with correct grammar for one guess.
+Guided exercise two is a classic game: guess the number. The computer picks a secret number from one to a hundred. `Random.Shared.Next`, with 1 and 101, gives a random whole number from one up to, but not including, 101. That means one to a hundred. Use a while loop that keeps going as long as the guess isn’t the secret. Validate each guess with TryParse. If it isn’t a number, say so, and continue. Give a hint, higher or lower, and count the guesses with an accumulator. When the loop ends, the guess was right. Print how many guesses it took, with correct grammar for one guess.
 
 [Write it here and check it](practice.md#guess-number){ .btn }
 
@@ -80,6 +80,6 @@ The hints. There’s no else for a correct guess, because the loop condition han
 
 {{picture 08-047-0 | Exercise 2, running in test mode. Terminal real output (secret fixed at 42 by test mode); $ dotnet run -- test; I'm thinking of a number from 1 to 100. Your guess: 50; Lower! Your guess: 25; Higher! Your guess: abc; That's not a number. Your guess: 40; Higher! Your guess: 45; Lower! Your guess: 42; Correct! You needed 5 guesses.}}
 
-A real run in test mode, so the secret is 42. 50: lower. 25: higher. Abc: not a number, and not counted. 40: higher. 45: lower. 42: correct, in five guesses. Did you spot the best strategy? Always guess the middle of the range that’s left: 50 then 25 or 75, and so on. Each guess cuts the possibilities in half, so you never need more than seven guesses for a hundred numbers. This idea is called binary search, and it’s one of the most important ideas in computer science. Databases use it to find a record among millions in a fraction of a second.
+A real run in test mode, so the secret is 42. 50: lower. 25: higher. `abc`: not a number, and not counted. 40: higher. 45: lower. 42: correct, in five guesses. Did you spot the best strategy? Always guess the middle of the range that’s left: 50, then 25 or 75, and so on. Each guess cuts the possibilities in half, so you never need more than seven guesses for a hundred numbers. This idea is called binary search, and it’s one of the most important ideas in computer science. Databases use it to find a record among millions in a fraction of a second.
 
 </details>

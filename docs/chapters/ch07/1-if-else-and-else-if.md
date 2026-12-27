@@ -11,7 +11,7 @@ lesson: 1
 
 {{picture 07-002-0 | Where we’re heading: a till that thinks. Terminal - real output (three separate runs); $ dotnet run # 3 coffees, 2 cakes, Loyalty card; Subtotal: 14.10; Discount: 1.41 (loyalty card 10%); Thank you! $ dotnet run # 6 coffees, 3 cakes, no card; Subtotal: 24.45; Discount: 1.00 (big order, EUR 1 off); Total: 23.45; Free cookie with this order! $ dotnet run # typed "two" for coffees; How many coffees? two; Please enter a whole number of or more.}}
 
-Here’s where we’re heading: the new version of Sunny Café’s till, this chapter’s case study. I ran it three times, with different answers. I’ve cut the questions from the first two runs to save space. In the first run, the customer has a loyalty card, so they get 10% off: 141. In the second run, there’s no card, but the order is over 20 euros, so the till takes one euro off instead. And because the total is 15 euros or more, it prints: free cookie with this order. Same program, different results, because it made decisions.
+Here’s where we’re heading: the new version of Sunny Café’s till, this chapter’s case study. I ran it three times, with different answers. I’ve cut the questions from the first two runs to save space. In the first run, the customer has a loyalty card, so they get 10% off: 1.41. In the second run, there’s no card, but the order is over 20 euros, so the till takes one euro off instead. And because the total is 15 euros or more, it prints: free cookie with this order. Same program, different results, because it made decisions.
 
 And in the third run, someone typed the word two, instead of the number. In Chapter 6, that crashed the program. Now, the till says: please enter a whole number of zero or more. No crash. By the end of this chapter, you’ll have written every line of this program yourself.
 
@@ -93,7 +93,7 @@ But it’s the cause of a famous kind of bug, which I’ll show you, for real, i
 
 {{picture 07-008-0 | Debugging a decision: print the conditions. Terminal - real output; $ cat Program.cs # (first Lines); decimal subtotal = 20.00m; bool isMember = false; const decimal BigOrderLimit = 20.00m; if (isMember subtotal > BigOrderLimit) "Discount applied" .. }; else "No discount" .. }; $ dotnet run; isMember = False; subtotal > BigOrderLimit = False; subtotal >= BigOrderLimit = True; No discount}}
 
-When a decision doesn’t do what you expected, how do you find out why? The same trick as in Chapter 6: print the values. Here’s a real example. A customer spent exactly 20 euros, and complains they didn’t get the big order discount. So, before the if, I printed each part of the condition. `isMember`: False. Subtotal greater than the limit: False. And for comparison, subtotal `>=` limit: True. Now the reason is obvious. 20 is not greater than 20.
+When a decision doesn’t do what you expected, how do you find out why? The same trick as in Chapter 6: print the values. Here’s a real example. A customer spent exactly 20 euros, and complains they didn’t get the big order discount. So, before the if, I printed each part of the condition. `isMember`: False. Subtotal greater than the limit: False. And for comparison, `subtotal >= limit`: True. Now the reason is obvious. 20 is not greater than 20.
 
 The rule says over 20 euros, so the program is right, and the customer is wrong. But if the owner meant 20 euros or more, the code needs greater than or equal. Printing the conditions turns a mystery into a one-line fix, or a conversation with the customer.
 
@@ -115,7 +115,7 @@ The same pattern continues: 70 or more is C, 50 or more is D. And the final else
 
 {{picture 07-011-0 | Grades, tested at the boundaries. Terminal - real output (six separate runs; questions shortened); $ dotnet run # 95; Grade: A; dotnet run # 90; Grade: A; dotnet run # 85; Grade: B; $ dotnet run # 72; Grade: C; $ dotnet run # 50; Grade: D; $ dotnet run # 49; Grade: F}}
 
-Here are six real runs. The number after each hash sign is the score I typed. 95 is an A. 90 exactly on the boundary, is also an A, because the condition says 90 or more. 85 is a B. 72 is a C. 50 on the boundary, is a D. And 49 just below it, is an F. Notice how the test values were chosen: values inside each range, and values exactly on the boundaries.
+Here are six real runs. The number after each hash sign is the score I typed. 95 is an A. 90, exactly on the boundary, is also an A, because the condition says 90 or more. 85 is a B. 72 is a C. 50, on the boundary, is a D. And 49, just below it, is an F. Notice how the test values were chosen: values inside each range, and values exactly on the boundaries.
 
 If a boundary is wrong, this is where you’ll catch it. A useful exercise: what does this program do with a score of 150, or minus ten? It happily gives an A, and an F. The program trusts its input completely. Real programs must check that input makes sense, and you’ll learn how in a few minutes.
 
@@ -138,7 +138,7 @@ If you only look at the output afterwards, it’s very easy to convince yourself
 
 {{code 07/GradesSafe/Program.cs 2-16}}
 
-Here’s an improved version, called GradesSafe. It uses two ideas you’ll learn properly later in this chapter, so think of this as a preview. Line 3 is a guard clause. If the text isn’t a whole number, or the score is less than zero or more than a hundred, print a message and stop. The part score is less than zero or more than a hundred is a pattern, a compact way to check a range, which you’ll meet again soon.
+Here’s an improved version, called GradesSafe. It uses two ideas you’ll learn properly later in this chapter, so think of this as a preview. Line 3 is a guard clause. If the text isn’t a whole number, or the score is less than zero or more than a hundred, print a message and stop. The part `score is < 0 or > 100` uses a pattern, a compact way to check a range, which you’ll meet again soon.
 
 And lines 9 to 16 replace the whole else if chain with a switch expression. The same rules, in the same order, in eight lines instead of 20. Each line reads like the rule itself: 90 or more, A.
 
@@ -146,7 +146,7 @@ And lines 9 to 16 replace the whole else if chain with a switch expression. The 
 
 {{picture 07-014-0 | GradesSafe, tested with invalid input. Terminal real output (four separate runs); $ dotnet run; Score 150; Please enter a whole number from 0 to 100. $ dotnet run; Score (0-100): -10; Please enter a whole number from 0 to 100. $ dotnet run; Score (0-100): abc; Please enter a whole number from 0 to 100. $ dotnet run; Score (0-100): 85; Grade: B}}
 
-And now every row of the test plan passes. 150 minus ten, and abc are all refused, with the same clear message. And 85 is still a B. When you improve code like this, always re-run the old tests too, to make sure you haven’t broken what used to work. That’s called regression testing.
+And now every row of the test plan passes. 150, minus ten, and abc are all refused, with the same clear message. And 85 is still a B. When you improve code like this, always re-run the old tests too, to make sure you haven’t broken what used to work. That’s called regression testing.
 
 ### Order matters in an else-if chain
 
@@ -187,7 +187,7 @@ The B and A branches can never run for anyone, because every score of 80 or 90 i
 
 {{code 07/BugHunt/Program.cs 1-16}}
 
-Here’s a bug hunt. A cinema’s rules are: children up to 12 pay 4.50 people 65 and over pay five euros, and everyone else pays nine. This program is supposed to follow those rules, but it has two bugs. Read it carefully, and find both.
+Here’s a bug hunt. A cinema’s rules are: children up to 12 pay 4.50, people 65 and over pay five euros, and everyone else pays nine. This program is supposed to follow those rules, but it has two bugs. Read it carefully, and find both.
 
 [Repair it here and check it](practice.md#bug-hunt){ .btn }
 
@@ -195,7 +195,7 @@ Here’s a bug hunt. A cinema’s rules are: children up to 12 pay 4.50 people 6
 
 {{code 07/BugHunt/Program.cs 1-16}}
 
-Bug one is the order. Age greater than 12 is checked first. Everyone over 12 matches it, including every senior. So the senior branch can never run. It’s the wrong-order problem from a moment ago. Bug two is the boundary. The rule says 65 and over, but the code says greater than 65. Even in the right order, a sixty-five-year-old would pay full price. When I ran this program with age 65 it printed nine euros. Both bugs gave the same wrong answer, which is why bugs like these can hide for a long time.
+Bug one is the order. Age greater than 12 is checked first. Everyone over 12 matches it, including every senior. So the senior branch can never run. It’s the wrong-order problem from a moment ago. Bug two is the boundary. The rule says 65 and over, but the code says greater than 65. Even in the right order, a sixty-five-year-old would pay full price. When I ran this program with age 65, it printed nine euros. Both bugs gave the same wrong answer, which is why bugs like these can hide for a long time.
 
 {{code 07/BugHuntFixed/Program.cs 1-16}}
 

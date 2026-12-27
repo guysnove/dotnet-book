@@ -13,7 +13,7 @@ lesson: 1
 
 Here’s where we’re heading. This is TaskFlow at the end of this chapter, running on my computer. It has a menu at the top, a list of tasks in a table, a button for adding a task, and a Done button on every row. The first task is late, so it has a red overdue badge. It looks a little like the TaskFlow page from Chapter 16, but it works completely differently. In Chapter 16, the server sent a fixed HTML file, and then JavaScript in the browser asked for the tasks as JSON, and built the list itself.
 
-Here, the server builds the whole page in C#, with the tasks already inside the HTML, and sends it ready to display. The green message at the top says: added, order new cups. I had just filled in the add a task form, and the server added the task, and sent me back to the list. By the end of this chapter, you’ll have built every part of this yourself.
+Here, the server builds the whole page in C#, with the tasks already inside the HTML, and sends it ready to display. The green message at the top says that “Order new cups” was added. I had just filled in the add a task form, and the server added the task, and sent me back to the list. By the end of this chapter, you’ll have built every part of this yourself.
 
 ### Two ways to make a page with data in it
 
@@ -34,7 +34,7 @@ The browser receives a finished page, ready to display. Search engines can read 
 
 {{picture 17-004-0 | A request, GET /Tasks, goes to the controller, which receives it and decides what to do. The controller gets the model, the data: a list of tasks. It hands the model to the view, an HTML template that is filled with the model. The response is a finished HTML page.}}
 
-Now the big idea of this chapter: the model, view, controller pattern, usually shortened to MVC. It splits the work of answering a request into three parts, each with one job. A request arrives: for example, get `/Tasks`. It goes to a controller. A controller is a C# class that receives requests and decides what to do with them. It’s the part in charge. The controller gets the data it needs. That data is the model: here, a list of tasks. Models are plain C# classes, like the task item class you’ll write soon. They know nothing about HTML or web pages.
+Now the big idea of this chapter: the model, view, controller pattern, usually shortened to MVC. It splits the work of answering a request into three parts, each with one job. A request arrives: for example, GET `/Tasks`. It goes to a controller. A controller is a C# class that receives requests and decides what to do with them. It’s the part in charge. The controller gets the data it needs. That data is the model: here, a list of tasks. Models are plain C# classes, like the task item class you’ll write soon. They know nothing about HTML or web pages.
 
 Then the controller hands the model to a view. A view is a template: a file of HTML with small pieces of C# inside it, that fill in the data. The view knows how to display a list of tasks, but it doesn’t know where they came from. And the view’s finished HTML is sent back as the response. Why split things up like this? Because each part can change without breaking the others. You can redesign the page, by editing only the view.
 
@@ -114,9 +114,9 @@ TaskFlow/
 └── TaskFlow.csproj
 ```
 
-Here’s what the template created. It’s more than the empty web project from Chapter 16, so let’s go through it calmly. You don’t need to memorise this: you’ll get to know every file by using it. Three folders match the three letters of MVC. Controllers, with one controller called home controller. Models, with one small model called error view model. And Views, with the pages. Inside Views, there’s a folder for each controller: Home holds the views for the home controller, Index and Privacy. Shared holds things used by many pages: the layout, which is the frame around every page, and the error page.
+Here’s what the template created. It’s more than the empty web project from Chapter 16, so let’s go through it calmly. You don’t need to memorise this: you’ll get to know every file by using it. Three folders match the three letters of MVC. Controllers, with one controller called `HomeController`. Models, with one small model called `ErrorViewModel`. And Views, with the pages. Inside Views, there’s a folder for each controller: Home holds the views for the home controller, Index and Privacy. Shared holds things used by many pages: the layout, which is the frame around every page, and the error page.
 
-The files ending in `.cshtml` are Razor views: HTML, with C# inside. And two special files whose names start with an underscore: `_ViewImports` and `_ViewStart`. You’ll see what they do in a moment. The rest you know from Chapter 16. wwwroot holds the public files: CSS, JavaScript, and a lib folder with Bootstrap and jQuery. Properties holds `launchSettings.json`, with the port. The app settings files hold settings. `Program.cs` is where the app starts. And TaskFlow `.csproj` describes the project.
+The files ending in `.cshtml` are Razor views: HTML, with C# inside. And two special files whose names start with an underscore: `_ViewImports` and `_ViewStart`. You’ll see what they do in a moment. The rest you know from Chapter 16. wwwroot holds the public files: CSS, JavaScript, and a lib folder with Bootstrap and jQuery. Properties holds `launchSettings.json`, with the port. The app settings files hold settings. `Program.cs` is where the app starts. And `TaskFlow.csproj` describes the project.
 
 ### Each folder, and its job
 
@@ -129,7 +129,7 @@ The files ending in `.cshtml` are Razor views: HTML, with C# inside. And two spe
 | `wwwroot/` | public files: CSS, JavaScript, images | `css/site.css` |
 | `Program.cs` | starts the app: services and pipeline | registers TaskRepository |
 
-Here’s the same information as a table, with what each folder will hold in TaskFlow by the end of the chapter. Controllers: classes whose names end in Controller. You’ll add `TasksController`. Models: plain C# classes for the data. You’ll add task item. Views: one folder per controller, and one file per page. You’ll add a Tasks folder, with three views. Shared: the layout, which you’ll change to add TaskFlow’s menu. wwwroot: public files, like your CSS.
+Here’s the same information as a table, with what each folder will hold in TaskFlow by the end of the chapter. Controllers: classes whose names end in Controller. You’ll add `TasksController`. Models: plain C# classes for the data. You’ll add `TaskItem`. Views: one folder per controller, and one file per page. You’ll add a Tasks folder, with three views. Shared: the layout, which you’ll change to add TaskFlow’s menu. wwwroot: public files, like your CSS.
 
 And `Program.cs`, where you’ll register a service that stores the tasks. These folder names aren’t just a tidy habit. ASP.NET Core really looks for views in the Views folder, using the controller’s name, as you’ll see very soon.
 
@@ -137,13 +137,13 @@ And `Program.cs`, where you’ll register a service that stores the tasks. These
 
 {{code 17/TaskFlow_0_Template/Program.cs 2-17}}
 
-Let’s open `Program.cs`, exactly as the template wrote it. Its shape is the same as in Chapter 16: create a builder, add services, build the app, set up the pipeline, and run. Line 4: add controllers with views. This registers everything MVC needs: controllers, Razor views, and the tag helpers you’ll meet soon. Without this line, none of this chapter would work. Lines 9 to 14 run only when the app is not in Development, so on a real server. Use exception handler sends visitors to a friendly error page, `/Home/Error`, instead of the developer error page.
+Let’s open `Program.cs`, exactly as the template wrote it. Its shape is the same as in Chapter 16: create a builder, add services, build the app, set up the pipeline, and run. Line 4: `AddControllersWithViews`. This registers everything MVC needs: controllers, Razor views, and the tag helpers you’ll meet soon. Without this line, none of this chapter would work. Lines 9 to 14 run only when the app is not in Development, so on a real server. `UseExceptionHandler` sends visitors to a friendly error page, `/Home/Error`, instead of the developer error page.
 
-And use HSTS tells browsers to always use the secure HTTPS address in future. You’ll look at both properly in Chapter 27, on security. Line 16: use HTTPS redirection. If a request arrives on the plain, insecure HTTP address, this middleware redirects it to HTTPS. Remember this line: it will explain a warning in the console in a moment.
+And `UseHsts` tells browsers to always use the secure HTTPS address in future. You’ll look at both properly in Chapter 27, on security. Line 16: `UseHttpsRedirection`. If a request arrives on the plain, insecure HTTP address, this middleware redirects it to HTTPS. Remember this line: it will explain a warning in the console in a moment.
 
 {{code 17/TaskFlow_0_Template/Program.cs 14-29}}
 
-Line 17: use routing, which matches each request’s address to a piece of code. And line 19: use authorization, which checks permissions. TaskFlow has no logins yet; they arrive in Chapter 25. Line 21: `MapStaticAssets`. This is a newer, faster version of the use static files you met in Chapter 16. It serves the public files from wwwroot, and adds some clever caching. And lines 23 to 26: `MapControllerRoute`. This is the most important part for this chapter.
+Line 17: `UseRouting`, which matches each request’s address to a piece of code. And line 19: `UseAuthorization`, which checks permissions. TaskFlow has no logins yet; they arrive in Chapter 25. Line 21: `MapStaticAssets`. This is a newer, faster version of the `UseStaticFiles` you met in Chapter 16. It serves the public files from wwwroot, and adds some clever caching. And lines 23 to 26: `MapControllerRoute`. This is the most important part for this chapter.
 
 It sets up the default route, a pattern that turns an address into a controller and an action. We’ll take it apart in a moment. Finally, line 29: `app.Run`.
 
@@ -166,11 +166,11 @@ warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
       Failed to determine the https port for redirect.
 ```
 
-Now let’s run it. Change into the TaskFlow folder, with cd TaskFlow, and type dotnet run. Here’s the real console output. Now listening on: `http://localhost:5135`. The template picked this port at random when it created the project, so your number will almost certainly be different. Always read this line, and use your own number. Application started. Hosting environment: Development. And the content root path: the project’s folder. I’ve shortened the start of that path.
+Now let’s run it. Change into the TaskFlow folder, with `cd TaskFlow`, and type `dotnet run`. Here’s the real console output. Now listening on: `http://localhost:5135`. The template picked this port at random when it created the project, so your number will almost certainly be different. Always read this line, and use your own number. Application started. Hosting environment: Development. And the content root path: the project’s folder. I’ve shortened the start of that path.
 
 The folder is called `TaskFlow_0_Template`, because I kept an untouched copy of the fresh project, so that you can compare it with the finished TaskFlow. It’s in this chapter’s code folder. And then a warning, in yellow on most terminals: failed to determine the HTTPS port for redirect. This comes from the HTTPS redirection line in `Program.cs`. `dotnet run` used the HTTP launch profile, which only has an HTTP address. So the middleware has nowhere to redirect to.
 
-It logs this warning once, and lets the request continue on HTTP. For learning on your own computer, this warning is harmless, and you can ignore it. If you’d like it to go away, run with the HTTPS profile, with dotnet run `--launch` profile HTTPS, as you saw in Chapter 16. In this chapter, I’ll keep using plain HTTP, because it makes the requests easier to read.
+It logs this warning once, and lets the request continue on HTTP. For learning on your own computer, this warning is harmless, and you can ignore it. If you’d like it to go away, run with the HTTPS profile, with `dotnet run --launch-profile https`, as you saw in Chapter 16. In this chapter, I’ll keep using plain HTTP, because it makes the requests easier to read.
 
 ### The template’s home page
 
@@ -182,7 +182,7 @@ Open the address in a browser, and here’s the home page, exactly as the templa
 
 {{code 17/TaskFlow_0_Template/Views/Home/Index.cshtml 1-8}}
 
-Let’s peek at the view behind that page, so you can see how little it contains. It’s Views, `/home`, `/Index` `.cshtml`, from the fresh template. Lines 1 to 3: a code block that sets the title to home page. That’s where the first half of the tab’s title came from. And lines 5 to 8: a div with Bootstrap’s text center class, a big heading, and a paragraph with a link. That’s all. No doctype, no head, no menu, no footer.
+Let’s peek at the view behind that page, so you can see how little it contains. It’s `Views/Home/Index.cshtml`, from the fresh template. Lines 1 to 3: a code block that sets the title to home page. That’s where the first half of the tab’s title came from. And lines 5 to 8: a div with Bootstrap’s `text-center` class, a big heading, and a paragraph with a link. That’s all. No doctype, no head, no menu, no footer.
 
 The view describes only the middle of the page. Everything around it comes from somewhere else, which we’ll explore in the layout section. Later in the chapter, you’ll replace this welcome text with TaskFlow’s own.
 
@@ -195,7 +195,7 @@ The view describes only the middle of the page. Everything around it comes from 
 
 A quick reminder of the routine you’ll repeat many times in this chapter, because it trips up almost every beginner. `dotnet run` builds the project, which compiles your C# and your views, and then starts it. Control and C, in the same terminal, stops it. The console says: application is shutting down. After changing a C# file, or a view, stop the app, and run it again. A running app doesn’t notice your changes. I tested this for views too, and you’ll see the real result in the debugging section.
 
-And if dotnet run says the address is already in use, an earlier copy is still running, maybe in another terminal window. Stop that one first.
+And if `dotnet run` says the address is already in use, an earlier copy is still running, maybe in another terminal window. Stop that one first.
 
 ### On a phone: the menu folds away
 
@@ -215,6 +215,6 @@ The template’s pages are responsive, thanks to Bootstrap. Here’s the same pa
 | GET | `/lib/bootstrap/dist/css/bootstrap.min.css` | 200 |
 | GET | `/lib/bootstrap/dist/js/bootstrap.bundle.min.js` | 200 |
 
-As you learned in Chapter 16, one page usually means many requests. I recorded what Chromium really asked for when it opened the home page. Seven requests. First, get `/`: the page itself, answered by the home controller. Status 200. Then three stylesheets: Bootstrap’s CSS, the site’s own CSS, and one called TaskFlow dot `styles.css`, which we’ll come back to. The `?v=`, followed by a long code, is a version code, added by ASP.NET Core.
+As you learned in Chapter 16, one page usually means many requests. I recorded what Chromium really asked for when it opened the home page. Seven requests. First, GET `/`: the page itself, answered by the home controller. Status 200. Then three stylesheets: Bootstrap’s CSS, the site’s own CSS, and one called `TaskFlow.styles.css`, which we’ll come back to. The `?v=`, followed by a long code, is a version code, added by ASP.NET Core.
 
-It changes whenever the file changes, so browsers never use an old copy of your CSS. And three JavaScript files: the site’s own script, Bootstrap’s script, and jQuery. All 200 all served from wwwroot. Only the first request reached a controller. The other six were answered by the static assets middleware, before routing even started.
+It changes whenever the file changes, so browsers never use an old copy of your CSS. And three JavaScript files: the site’s own script, Bootstrap’s script, and jQuery. All 200, all served from wwwroot. Only the first request reached a controller. The other six were answered by the static assets middleware, before routing even started.

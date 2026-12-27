@@ -76,7 +76,7 @@ Sunny Cafe wants `CafeOrders` to (1) sell juice at EUR 2.90, (2) print, at closi
 
 ## Answers
 
-Every program below was built and run with .NET SDK 10.0.114; the outputs shown are real. Full projects are in `code/`.
+Every program below was built and run with .NET SDK 10.0.114; the outputs shown are real. Full projects are in `code/09/`.
 
 <details class="answer" markdown="1"><summary>Exercise 1</summary>
 
@@ -154,7 +154,7 @@ Real output: `the *** 3` · `cat ** 2` · then sat, on, mat, and, slept with 1 e
 
 <details class="answer" markdown="1"><summary>Case study — model answer</summary>
 
-(1) Add `["juice"] = 2.90m` to the menu; nothing else changes. (2) A `Dictionary<string, int>` of quantities per item, updated in the inner loop with the counting pattern, printed at closing. (3) See `code/CafeOrdersFixed`: a `bool closing` flag set when "close" is typed mid-order, checked after the order is saved. Real test (coffee 1, done, tea 2, close): both orders printed, then `2 orders, takings 5.80, average 2.90, biggest 3.60`.
+(1) Add `["juice"] = 2.90m` to the menu; nothing else changes. (2) A `Dictionary<string, int>` of quantities per item, updated in the inner loop with the counting pattern, printed at closing. (3) See `code/09/CafeOrdersFixed`: a `bool closing` flag set when "close" is typed mid-order, checked after the order is saved. Real test (coffee 1, done, tea 2, close): both orders printed, then `2 orders, takings 5.80, average 2.90, biggest 3.60`.
 
 {{code 09/CafeOrdersFixed/Program.cs 1-85}}
 

@@ -11,7 +11,7 @@ Your work is saved in this browser. The book’s own answers are at the end of t
 
 A web page can’t run a real server. So two of the boxes have a tiny copy of ASP.NET Core. `Server.Headers(…)` shows the headers of an answer, like `curl -D -`. HTTPS, user secrets and the attacks on a real browser still need your own computer.
 
-All results quoted here were produced by the code in `code/` on Sunday 08 November 2026 with .NET SDK 10.0.114.
+All results quoted here were produced by the code in `code/27/` on Sunday 08 November 2026 with .NET SDK 10.0.114.
 Only run these attacks against your own apps on your own computer.
 
 ## Guided exercise 1 — read your own headers
@@ -31,7 +31,7 @@ Only run these attacks against your own apps on your own computer.
 {{exercise safe-query}}
 
 ## Guided exercise 3 — the case study yourself
-1. `cd code/CaseStoredXss`; start with `Security__Headers=false dotnet run` (PowerShell: `$env:Security__Headers="false"; dotnet run`).
+1. `cd code/27/CaseStoredXss`; start with `Security__Headers=false dotnet run` (PowerShell: `$env:Security__Headers="false"; dotnet run`).
 2. Register Ana first (admin), then Ben in a private window with this name (60 characters):
 ```
 <img src=x onerror="document.body.innerHTML='Ben was here'">
@@ -47,7 +47,7 @@ When the rate limiter refuses a page request, show "Too many attempts" and what 
 ## Independent exercise B — Retry-After
 Add a `Retry-After` header (seconds) to every 429. Hint: `options.OnRejected`, `context.Lease.TryGetMetadata(MetadataName.RetryAfter, out TimeSpan …)`.
 
-Solutions: `code/Solutions/TaskFlowPractice`, and the answers at the end of this page.
+Solutions: `code/27/Solutions/TaskFlowPractice`, and the answers at the end of this page.
 
 {{exercise slow-down}}
 
@@ -60,7 +60,7 @@ Solutions: `code/Solutions/TaskFlowPractice`, and the answers at the end of this
 
 ## Answers
 
-All outputs are real, captured from `code/Solutions/TaskFlowPractice` (port 5491).
+All outputs are real, captured from `code/27/Solutions/TaskFlowPractice` (port 5491).
 
 <details class="answer" markdown="1"><summary>A. Views/Home/Status.cshtml</summary>
 

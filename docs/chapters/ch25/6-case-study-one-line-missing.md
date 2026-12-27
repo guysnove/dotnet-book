@@ -11,7 +11,7 @@ lesson: 6
 >
 > It’s called an IDOR: an insecure direct object reference. One of the most common security bugs on the web.
 
-This chapter’s case study is about one of the most common security bugs on real websites. Imagine TaskFlow went live with one small mistake: in Find Async, someone wrote `_db.Tasks`, instead of My Tasks. Every page still requires a sign-in. The list only shows your own tasks. Everything looks right. The bug has a name: IDOR, an insecure direct object reference. The address contains a direct reference to an object, the task’s id, and the app trusts it without checking who’s asking. Big companies have leaked customers’ invoices, medical records, and messages this way. Let’s reproduce it, with Case IDOR, a copy of TaskFlow with exactly that one line changed.
+This chapter’s case study is about one of the most common security bugs on real websites. Imagine TaskFlow went live with one small mistake: in `FindAsync`, someone wrote `_db.Tasks`, instead of `MyTasks`. Every page still requires a sign-in. The list only shows your own tasks. Everything looks right. The bug has a name: IDOR, an insecure direct object reference. The address contains a direct reference to an object, the task’s id, and the app trusts it without checking who’s asking. Big companies have leaked customers’ invoices, medical records, and messages this way. Let’s reproduce it, with `CaseIdor`, a copy of TaskFlow with exactly that one line changed.
 
 ### The difference: one line
 
@@ -43,7 +43,7 @@ I registered Ana, who adopted the sample tasks, and Ben. Ben’s list: zero task
 
 {{picture 25-154-0 | Screenshot. CaseIdor, Ben’s browser, /tasks/1. It shows Ana’s task: Renew licence, Medium, due Friday 13 November 2026, with the buttons Edit and Delete.}}
 
-And Ben sees Ana’s task: renew licence, medium priority, due Friday the thirteenth of November, with Edit and Delete buttons. In a real app, this could be someone’s private notes, an invoice, a medical record. And Ben only had to change a number in the address. Task two, three, four, and so on: he could read everyone’s tasks, one by one.
+And Ben sees Ana’s task: “Renew licence”, medium priority, due Friday 13 November, with Edit and Delete buttons. In a real app, this could be someone’s private notes, an invoice, a medical record. And Ben only had to change a number in the address. Task two, three, four, and so on: he could read everyone’s tasks, one by one.
 
 ### How bad could it get?
 
@@ -56,7 +56,7 @@ How bad could this get? Task ids are counted: one, two, three. Ben doesn’t nee
 
 {{picture 25-156-0 | Screenshot. CaseIdor, Ben opens /tasks/1/edit: the form Edit task, filled in with the values of Ana’s task.}}
 
-The edit page uses `FindAsync` too, so Ben gets the edit form, filled in with Ana’s task. Then he changed the title to hacked by Ben, and saved.
+The edit page uses `FindAsync` too, so Ben gets the edit form, filled in with Ana’s task. Then he changed the title to “Hacked by Ben”, and saved.
 
 ### Saving failed: only because Update had its own check
 
@@ -114,7 +114,7 @@ Page not found. And the edit page, `/tasks/1/edit`: page not found as well. Noth
 | /tasks/1/edit | the form, Ana’s values | 404 |
 | POST /tasks/1/edit | 404 (Update had the check) | 404 |
 
-The two runs, side by side, from the real captures. His list: empty in both. That’s why the bug hid. Task one’s page: Ana’s task in the buggy copy; not found in TaskFlow. The edit form: Ana’s values, versus not found. And saving: `NotFound` in both, because Update had its own check. One line made the difference between the second and third columns.
+The two runs, side by side, from the real captures. His list: empty in both. That’s why the bug hid. Task one’s page: Ana’s task in the buggy copy; not found in TaskFlow. The edit form: Ana’s values, versus not found. And saving: not found in both, because `UpdateAsync` had its own check. One line made the difference between the second and third columns.
 
 ### The lessons
 
@@ -123,7 +123,7 @@ The two runs, side by side, from the real captures. His list: empty in both. Tha
 3. **404 for other people’s data.** Don’t confirm it exists.
 4. **Ids aren’t secrets.** Guessable numbers are fine, as long as every access checks the owner.
 
-Four lessons. One: filter at the source. Give every query one starting point that already contains the owner’s condition, like `MyTasks`, so that forgetting requires deliberately writing `_db.Tasks`. EF Core even has a feature for this, global query filters, which add a condition to every query on an entity automatically. You’ll find it in the resources. Two: test with two accounts. Sign in as B, and try A’s ids in every address: details, edit, delete, done, and projects.
+Four lessons. One: filter at the source. Give every query one starting point that already contains the owner’s condition, like `MyTasks`, so that forgetting requires deliberately writing `_db.Tasks`. EF Core even has a feature for this, global query filters, which add a condition to every query on an entity automatically. Microsoft’s EF Core documentation explains it. Two: test with two accounts. Sign in as B, and try A’s ids in every address: details, edit, delete, done, and projects.
 
 It takes five minutes, and it’s the only test that finds this bug. Three: answer 404 for other people’s data, so you don’t confirm it exists. And four: ids don’t need to be secret. People sometimes try to fix this by using long random ids instead of one, two, three. That makes guessing harder, but the real fix is checking the owner on every access. With that check, guessing an id gets you nothing.
 
@@ -170,7 +170,7 @@ $ sqlite3 taskflow.db "UPDATE Users SET DisplayName = 'Ana Banks' WHERE Id = 1;"
 Ana
 ```
 
-Experiment one. While Ana was signed in, I changed her display name in the database, to Ana Banks. Then Ana loaded the next page. The menu still said: Ana. The name comes from the Name claim in her cookie, copied when she signed in. The database changed; her cookie didn’t. It will only update when she signs in again. The same is true of the Admin role: removing someone’s admin flag in the database doesn’t take effect until their cookie is replaced. You’ll handle the name in the practice.
+Experiment one. While Ana was signed in, I changed her display name in the database, to “Ana Banks”. Then Ana loaded the next page. The menu still said “Ana”. The name comes from the `Name` claim in her cookie, copied when she signed in. The database changed; her cookie didn’t. It will only update when she signs in again. The same is true of the Admin role: removing someone’s admin flag in the database doesn’t take effect until their cookie is replaced. You’ll handle the name in the practice.
 
 ### Why not keep the cookie up to date automatically?
 
@@ -193,7 +193,7 @@ $ curl -i localhost:5135/tasks -H "Cookie: TaskFlow.SignIn=<the saved copy>"
 HTTP/1.1 200 OK
 ```
 
-Experiment two, which surprises many developers. Ana signed in, and I saved a copy of her cookie. Then she signed out, and the browser deleted its cookie. Then I sent the saved copy with curl. 200 OK: Ana’s task list. Signing out deleted the browser’s cookie, but the server keeps no list of valid cookies, so it can’t cancel one. A stolen cookie keeps working until it expires: up to 14 days, in TaskFlow. That’s why the cookie is Http Only, why HTTPS matters, and why expiry times shouldn’t be longer than needed. Real systems add a check: ASP.NET Core Identity stores a security stamp for each user inside the cookie, and checks it against the database regularly, so changing your password, or signing out everywhere, makes old cookies stop working. Our hand-made version doesn’t have that, and it’s important to know it.
+Experiment two, which surprises many developers. Ana signed in, and I saved a copy of her cookie. Then she signed out, and the browser deleted its cookie. Then I sent the saved copy with curl. 200 OK: Ana’s task list. Signing out deleted the browser’s cookie, but the server keeps no list of valid cookies, so it can’t cancel one. A stolen cookie keeps working until it expires: up to 14 days, in TaskFlow. That’s why the cookie is `HttpOnly`, why HTTPS matters, and why expiry times shouldn’t be longer than needed. Real systems add a check: ASP.NET Core Identity stores a security stamp for each user inside the cookie, and checks it against the database regularly, so changing your password, or signing out everywhere, makes old cookies stop working. Our hand-made version doesn’t have that, and it’s important to know it.
 
 ### Quick check
 
@@ -219,4 +219,4 @@ The limits of cookies, in five lines. A cookie is a sealed copy of a few facts, 
 | A security stamp checked regularly | old copies can be cancelled |
 | Sign out on shared computers | nothing left behind for the next person |
 
-Since a copied cookie keeps working, here’s how real apps reduce the risk, from easiest to hardest. HTTPS everywhere, with Secure cookies, so the cookie can’t be read as it travels. `HttpOnly`, which TaskFlow already has, so page scripts can’t read it. A shorter lifetime, so a stolen copy expires sooner. A security stamp, checked regularly, so copies can be cancelled. And, for people: sign out on shared computers.
+Since a copied cookie keeps working, here’s how real apps reduce the risk, from easiest to hardest. HTTPS everywhere, with `Secure` cookies, so the cookie can’t be read as it travels. `HttpOnly`, which TaskFlow already has, so page scripts can’t read it. A shorter lifetime, so a stolen copy expires sooner. A security stamp, checked regularly, so copies can be cancelled. And, for people: sign out on shared computers.

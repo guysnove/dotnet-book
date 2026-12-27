@@ -45,7 +45,7 @@ A note explaining what V means, and a figure with today’s cake.
 
 {{code 11/SunnyCafe/contact.html 20-35}}
 
-And the contact page. The address element is for contact information. Inside it, line breaks are part of the content, so br is the right choice here. The phone link uses tel colon: on a phone, tapping it starts a call. The number is made up. And the opening hours, as a description list: each day is a term, and its hours are the description. Notice it’s an h3, because opening hours is a sub-section of contact and opening hours.
+And the contact page. The address element is for contact information. Inside it, line breaks are part of the content, so br is the right choice here. The phone link uses `tel:`. On a phone, tapping it starts a call. The number is made up. And the opening hours, as a description list: each day is a term, and its hours are the description. Notice it’s an h3, because opening hours is a sub-section of contact and opening hours.
 
 ### The menu page, in the browser
 
@@ -77,7 +77,7 @@ For each target, it builds the path relative to the page’s folder, and checks 
 
 And ExistsExactly checks the file name’s exact spelling, including upper and lower case. That matters, as you’re about to see.
 
-The two dashes after dotnet run mean: pass the rest to my program, as args. On the finished site, the real output is: no broken links. Now, a copy called SunnyCafeBug, where I’ve introduced three mistakes that are very common in real projects. The link checker finds two of them: the menu page links to `Contact.html` with a capital C, and to `cake.png` with a capital C. But the files are called `Contact.html` and `cake.png`.
+The two dashes after `dotnet run` mean: pass the rest to my program, as args. On the finished site, the real output is: no broken links. Now, a copy called SunnyCafeBug, where I’ve introduced three mistakes that are very common in real projects. The link checker finds two of them: the menu page links to `Contact.html` with a capital C, and to `Cake.png` with a capital C. But the files are called `contact.html` and `cake.png`.
 
 Here’s the dangerous part. On Windows, and on a Mac with its normal settings, file names ignore upper and lower case, so these links work when you test on your own computer. But most web servers run Linux, where Contact and contact are two different names. So the links break the moment the site goes live. That’s why the golden rule is: lowercase file names, always, and why the checker compares the exact spelling.
 
@@ -116,7 +116,7 @@ This chapter’s challenge: add a fourth page to Sunny Café’s site. Create `s
 
 {{code 11/SunnyCafePlus/specials.html 20-34}}
 
-Here’s the heart of one answer, in a project called SunnyCafePlus: lines 20 to 34 of `specials.html`. The h2 has an id, top of specials, so the back-to-the-top link has somewhere to go. And the jump links point to `#monday` and `#friday`. Each special is an article with a matching id, and its own h3. And the back to the top link, at the end of the last article.
+Here’s the heart of one answer, in a project called SunnyCafePlus: lines 20 to 34 of `specials.html`. The h2 has an id, `top-of-specials`, so the back-to-the-top link has somewhere to go. And the jump links point to `#monday` and `#friday`. Each special is an article with a matching id, and its own h3. And the back to the top link, at the end of the last article.
 
 </details>
 
@@ -141,7 +141,7 @@ And the real results of all three checks. The validator is silent, which means n
 | **A: A study timetable** | A table with times down the side (`th scope="row"`) and days across the top. One activity spans two hours with rowspan. |
 | **B: A three-page club site** | Home, Events and Contact pages for an invented club, sharing a header, nav and footer. Validate it, and run LinkChecker on it. |
 
-And two independent exercises, described in full on the [practice page](practice.md), with solutions. Practice A: a study timetable. Put times down the left side, as header cells with `scope="row"`, and days across the top. Make one activity stretch across two time slots, with rowspan. Practice B: a three-page website for an invented club, with home, events, and contact pages, all sharing the same header, nav, and footer. Then validate it, and run this chapter’s LinkChecker on its folder.
+And two independent exercises, described in full on the [practice page](practice.md), with solutions. Practice A: a study timetable. Put times down the left side, as header cells with `scope="row"`, and days across the top. Make one activity stretch across two time slots, with `rowspan`. Practice B: a three-page website for an invented club, with home, events, and contact pages, all sharing the same header, nav, and footer. Then validate it, and run this chapter’s LinkChecker on its folder.
 
 [Write A here and check it](practice.md#study-timetable){ .btn }
 
@@ -171,7 +171,7 @@ Run the LinkChecker on your club site, as I did here for the solution: no broken
 
 Now the common mistakes. I checked each of these small snippets with the validator, for real. The first four lines show its actual messages, shortened to the important part. An image without alt text. Always describe the image, or use an empty alt for pure decoration. An element that’s never closed. Every element you open, you close. An element in a place it isn’t allowed, like a paragraph directly inside a ul. Only li elements can go directly inside a list.
 
-The same id used twice on one page. Ids must be unique. Use a class for things that repeat. And click here as link text. The validator says nothing: it’s valid HTML. But it’s still a mistake, because the link text means nothing out of context. Tools catch a lot, but not everything. That’s why you also need to read your own pages critically.
+The same id used twice on one page. Ids must be unique. Use a class for things that repeat. And “click here” as link text. The validator says nothing: it’s valid HTML. But it’s still a mistake, because the link text means nothing out of context. Tools catch a lot, but not everything. That’s why you also need to read your own pages critically.
 
 ### Common mistakes, and how to spot them
 
@@ -218,7 +218,7 @@ Your turn to find mistakes. This page, called FixMe, has three of them. Find the
 
 {{picture 11-106-1 | FixMe: what the validator says. Real output - html-validate 9.7.1 (paths shortened, help links omitted); $ html-validate FixMe/index.html; 14:24 error failed to tokenize "=\"contact...", expected attribute, ">" or; 1 problem (1 error, 0 warnings); $ # after fixing Line 14 only: html-validate FixMeStep2/index.html; 11:6 error <p> element is not permitted as content under <ul>; 13:4 error <img> is missing required "alt" attribute; 2 problems (2 errors, 0 warnings)}}
 
-Here’s what really happened when I validated it. Only one error: on line 14 the validator failed to read the attribute. Look closely: the href value is missing its closing quote, after `contact.html`. A missing quote confuses everything after it, so the validator stopped there. So I fixed only that line, and ran it again, in a copy called FixMeStep2. Now two more errors appear. Line 11: a p isn’t allowed directly inside a ul. Sunday should be an li.
+Here’s what really happened when I validated it. Only one error: on line 14, the validator failed to read the attribute. Look closely: the href value is missing its closing quote, after `contact.html`. A missing quote confuses everything after it, so the validator stopped there. So I fixed only that line, and ran it again, in a copy called FixMeStep2. Now two more errors appear. Line 11: a p isn’t allowed directly inside a ul. Sunday should be an li.
 
 And line 13: the image has no alt. This is an important lesson, and it’s the same with the C# compiler: fix the first error first, then check again. One mistake can hide others, or cause a flood of confusing ones. The fully fixed page, FixMeFixed, passes the validator. One note: there’s no `sign.png` in that folder, so if you open it, you’ll see the alt text instead. Add your own picture to try it.
 

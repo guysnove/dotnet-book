@@ -19,7 +19,7 @@ So far, we’ve drawn the internet as a single cloud between the client and the 
 
 {{picture 02-040-2 | Your laptop, your home router, your provider, a backbone router and the server in a data center, in a row. Packet 1 takes that way. Packet 2 takes another route, through a different router, and also reaches the server. No single machine knows the whole route. Each router only knows the best next step.}}
 
-How do packets find their way? Through devices called routers. Your packet leaves your laptop,  and goes first to your home router, the Wi-Fi box. From there, it goes to your internet service provider, or ISP, the company you pay for internet access. Then it’s passed between powerful routers on the internet’s backbone, the high-speed links between cities and countries, including cables on the ocean floor. Until it reaches the data center and the server.
+How do packets find their way? Through devices called routers. Your packet leaves your laptop, and goes first to your home router, the Wi-Fi box. From there, it goes to your internet service provider, or ISP, the company you pay for internet access. Then it’s passed between powerful routers on the internet’s backbone, the high-speed links between cities and countries, including cables on the ocean floor. Until it reaches the data center and the server.
 
 Remember the cash machine from Chapter 1: input, processing, output. A web server works in the same way. The request is the input, your code does the processing, and the response is the output.
 
@@ -82,6 +82,6 @@ The server sends back a response: 200 OK, with the HTML of the page in the body.
 3. **Look:** every row is one request, with its URL, method, status code, type and time.
 4. **Click a row:** see the real request and response headers.
 
-You don’t have to take this on trust. Every major browser has built-in developer tools that show every request and response. In Chrome, Edge, or Firefox, press F 12 on Windows or Linux, or Command, Option, and I on a Mac. Click the tab called Network, and then reload the page. Each row in the list is one request: you’ll see its URL, its method, its status code, its type, and how long it took.
+You don’t have to take this on trust. Every major browser has built-in developer tools that show every request and response. In Chrome, Edge, or Firefox, press F12 on Windows or Linux, or Command, Option, and I on a Mac. Click the tab called Network, and then reload the page. Each row in the list is one request: you’ll see its URL, its method, its status code, its type, and how long it took.
 
 You’ll probably be amazed how many requests a single page makes. Click any row to see the actual request and response headers, exactly like the ones we studied. Professional web developers keep this tool open all day, and so will you.

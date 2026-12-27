@@ -13,26 +13,26 @@ lesson: 7
 >
 > Accounts, password rules, lockout, email confirmation, password reset, two-factor sign-in, external logins.
 
-Everything in this chapter was written by hand, so you understand each piece. Microsoft also provides a complete system, called ASP.NET Core Identity. The quickest way to see it: create a project from the template with accounts built in. `dotnet new mvc --auth Individual`. That’s Identity Demo. It includes registration, sign-in, password rules, lockout, email confirmation, password reset, two-factor sign-in, and sign-in with external accounts like Google, all ready-made. Let’s look at it running.
+Everything in this chapter was written by hand, so you understand each piece. Microsoft also provides a complete system, called ASP.NET Core Identity. The quickest way to see it: create a project from the template with accounts built in. `dotnet new mvc --auth Individual`. That made the project `IdentityDemo`. It includes registration, sign-in, password rules, lockout, email confirmation, password reset, two-factor sign-in, and sign-in with external accounts like Google, all ready-made. Let’s look at it running.
 
 ### Identity’s register page
 
 {{picture 25-175-0 | Screenshot. IdentityDemo, the page Register: Email, Password, Confirm Password, and the button Register.}}
 
-Its register page, at `/Identity` `/account/register`. These pages come from a library, as Razor Pages, so they aren’t in the project’s files at all, unless you choose to generate copies to customise them.
+Its register page, at `/Identity/Account/Register`. These pages come from a library, as Razor Pages, so they aren’t in the project’s files at all, unless you choose to generate copies to customise them.
 
 ### Help people use good passwords
 
 - **Password managers** generate and remember a long random password for every site.
 - **Your part:** autocomplete attributes; allow long passwords and pasting; no silly rules.
 
-The best thing a site can do for password safety is to cooperate with password managers: apps, often built into the browser, that create a long random password for every site, and remember them all. Your part as a developer: the autocomplete attributes you saw, allowing long passwords, TaskFlow allows a hundred characters, allowing pasting into the password box, and avoiding rules that make generated passwords fail. Then people’s passwords are long, random, and never reused, and most of this chapter’s threats shrink.
+The best thing a site can do for password safety is to cooperate with password managers: apps, often built into the browser, that create a long random password for every site, and remember them all. Your part as a developer: the `autocomplete` attributes you saw, allowing long passwords (TaskFlow allows a hundred characters), allowing pasting into the password box, and avoiding rules that make generated passwords fail. Then people’s passwords are long, random, and never reused, and most of this chapter’s threats shrink.
 
 ### Default password rules
 
 {{picture 25-177-0 | Screenshot. Registering with the password “password”. Three red messages: at least one non alphanumeric character, at least one digit, at least one uppercase letter.}}
 
-Registering with the password, password. Identity’s default rules: at least one non-alphanumeric character, one digit, one uppercase letter. Plus a minimum length of six. These are configurable. Current guidance from security organisations prefers length, and checking against lists of leaked passwords, over composition rules like these, so many teams change them.
+I tried to register with the password “password”. Identity’s default rules: at least one non-alphanumeric character, one digit, one uppercase letter. Plus a minimum length of six. These are configurable. Current guidance from security organisations prefers length, and checking against lists of leaked passwords, over composition rules like these, so many teams change them.
 
 ### Identity’s default password and lockout settings
 
@@ -50,7 +50,7 @@ Identity’s defaults, for reference. They’re all options you can change in `P
 
 {{picture 25-179-0 | Screenshot. Register confirmation: “This app does not currently have a real email sender registered”, and a link “Click here to confirm your account”.}}
 
-With a good password, the account was created, but not signed in. Register confirmation: normally this would be emailed, click here to confirm your account. The template requires a confirmed email before signing in, and since no email sender is set up, it shows the link on the page for development. Email confirmation proves the address belongs to the person, and it’s how Identity avoids revealing which emails are registered: the page looks the same either way, and only the owner of the address gets the email. Setting up a real email sender is part of deploying such an app.
+With a good password, the account was created, but not signed in. A page called “Register confirmation” shows a link to click. In a real site, that link would arrive by email. The template requires a confirmed email before signing in, and since no email sender is set up, it shows the link on the page for development. Email confirmation proves the address belongs to the person, and it’s how Identity avoids revealing which emails are registered: the page looks the same either way, and only the owner of the address gets the email. Setting up a real email sender is part of deploying such an app.
 
 ### Identity’s tables
 
@@ -61,7 +61,7 @@ AspNetRoles            AspNetUserRoles        __EFMigrationsHistory
 AspNetUserClaims       AspNetUserTokens
 ```
 
-And its database: seven Asp Net tables. Users, roles, which users have which roles, extra claims, logins from other providers, and tokens for things like password resets.
+And its database: seven tables whose names start with `AspNet`. Users, roles, which users have which roles, extra claims, logins from other providers, and tokens for things like password resets.
 
 ```text
 $ sqlite3 app.db "SELECT UserName, EmailConfirmed, substr(PasswordHash,1,24)… FROM AspNetUsers"
@@ -72,7 +72,7 @@ $ sqlite3 app.db "SELECT UserName, EmailConfirmed, substr(PasswordHash,1,24)… 
 +-----------------+----------------+---------------------------+----------------+-------------------+
 ```
 
-Ana’s row: `EmailConfirmed`, zero, because she hasn’t clicked the link. Lockout enabled, and a count of failed attempts, like ours. And the password hash: AQAAAAIAAYag. Exactly the same format as TaskFlow’s, because it’s the same Password Hasher.
+Ana’s row: `EmailConfirmed` is 0, because she hasn’t clicked the link. Lockout enabled, and a count of failed attempts, like ours. And the password hash, which starts with `AQAAAAIAAYag`. Exactly the same format as TaskFlow’s, because it’s the same `PasswordHasher`.
 
 ### What Identity’s tables hold
 
@@ -84,7 +84,7 @@ Ana’s row: `EmailConfirmed`, zero, because she hasn’t clicked the link. Lock
 | AspNetUserLogins | sign-ins via Google, Microsoft… |
 | AspNetUserTokens | tokens, e.g. for two-factor sign-in |
 
-What do Identity’s tables hold? A quick tour, matched to what you built. `AspNetUsers`: the accounts, like our Users table, plus columns we didn’t need, like the security stamp. Roles, and a table linking users to roles: our Is Admin flag, generalised to any number of roles. Extra claims, for users or for roles. Logins from outside providers. And tokens, for features like two-factor sign-in. Seven tables, because it handles many more situations than ours.
+What do Identity’s tables hold? A quick tour, matched to what you built. `AspNetUsers`: the accounts, like our `Users` table, plus columns we didn’t need, like the security stamp. Roles, and a table linking users to roles: our `IsAdmin` flag, generalised to any number of roles. Extra claims, for users or for roles. Logins from outside providers. And tokens, for features like two-factor sign-in. Seven tables, because it handles many more situations than ours.
 
 ### Guided exercise 6: try the Identity template
 
@@ -97,7 +97,7 @@ What do Identity’s tables hold? A quick tour, matched to what you built. `AspN
 | 5 | Click the confirmation link, then log in | “Hello (your email)!” at the top |
 | 6 | `sqlite3 app.db "SELECT UserName, EmailConfirmed FROM AspNetUsers"` | EmailConfirmed: 1 |
 
-Guided exercise six: create and try the Identity template yourself, to compare with TaskFlow. Create the project from the template. Run it. Try a weak password, and read the rules. Register properly. Click the confirmation link, then log in. And look at the database: `EmailConfirmed` should now be one. I captured the steps up to the confirmation page; the last two are yours to discover.
+Guided exercise six: create and try the Identity template yourself, to compare with TaskFlow. Create the project from the template. Run it. Try a weak password, and read the rules. Register properly. Click the confirmation link, then log in. And look at the database: `EmailConfirmed` should now be 1. This lesson shows the steps up to the confirmation page; the last two are yours to discover.
 
 ### Hand-made or Identity?
 
@@ -128,14 +128,14 @@ A simple way to choose. For learning, or a tiny internal tool, a hand-made versi
 - The same PasswordHasher, the same cookies and claims.
 - For real products, prefer it to hand-made.
 
-Identity, in five lines. Identity comes ready-made with the Individual authentication template. Its pages come from a library, under `/Identity`. It adds email confirmation, password reset, lockout and two-factor sign-in. Underneath, it uses the same hasher, cookies and claims you built. For a real product, prefer it to a hand-made system.
+Identity, in five lines. Identity comes ready-made with the `Individual` authentication option of the template. Its pages come from a library, under `/Identity`. It adds email confirmation, password reset, lockout and two-factor sign-in. Underneath, it uses the same hasher, cookies and claims you built. For a real product, prefer it to a hand-made system.
 
 ### Why TaskFlow has no ‘forgot password’ (yet)
 
 - **It needs email:** a reset link must reach the owner of the address, and only them.
 - **It’s easy to get wrong:** single-use, expiring, unguessable tokens; no account enumeration.
 
-You might wonder why TaskFlow has no forgot password link. Two reasons. It needs email: the reset link must reach the owner of the address, and only them, so the app must be able to send email. And it’s easy to get wrong. The link must contain a token that’s unguessable, works once, and expires soon, and the page mustn’t reveal which emails have accounts. Identity has all of that built in, which is one of the strongest reasons to use it for a real product.
+You might wonder why TaskFlow has no “forgot password” link. Two reasons. It needs email: the reset link must reach the owner of the address, and only them, so the app must be able to send email. And it’s easy to get wrong. The link must contain a token that’s unguessable, works once, and expires soon, and the page mustn’t reveal which emails have accounts. Identity has all of that built in, which is one of the strongest reasons to use it for a real product.
 
 ## Independent practice {: data-t="6781" }
 
@@ -144,7 +144,7 @@ You might wonder why TaskFlow has no forgot password link. Two reasons. It needs
 - **A: Change your name.** GET/POST /me: change the display name. The menu must show the new name immediately.
 - **B: Change your password.** GET/POST /me/password: current password, new one twice. A wrong current password is refused.
 
-Your independent practice: a My account area, in a new Me Controller. The solution is `Solutions/TaskFlowPractice`. A: a page at `/me` to change your display name. The challenge: the menu must show the new name straight away, not after the next sign-in. Remember the first cookie experiment. B: a page to change your password. It asks for the current password, and the new one twice. A wrong current password must be refused. Why ask for the current one? So that someone who finds your computer signed in can’t lock you out of your own account.
+Your independent practice: a “My account” area, in a new `MeController`. The solution is `Solutions/TaskFlowPractice`. A: a page at `/me` to change your display name. The challenge: the menu must show the new name straight away, not after the next sign-in. Remember the first cookie experiment. B: a page to change your password. It asks for the current password, and the new one twice. A wrong current password must be refused. Why ask for the current one? So that someone who finds your computer signed in can’t lock you out of your own account.
 
 ### Hints, before you look at the solution
 
@@ -157,7 +157,7 @@ Your independent practice: a My account area, in a new Me Controller. The soluti
 | B | `VerifyHashedPassword` for the current one; `HashPassword` for the new one |
 | B | Test: wrong current password; then sign in with the new one in a fresh window |
 
-Some hints before you look at the solution. Create a `MeController`. No attribute is needed: the fallback policy already requires a signed-in user. Use the current user’s id, from `ICurrentUser`. Never put the user’s id in the form, or someone could change another person’s name. For A: after saving, sign in again with the new claims. And keep their Remember Me choice: `AuthenticateAsync` tells you whether the current cookie is persistent. For B: verify the current password, then hash the new one. And test both the failure and the success, signing in with the new password in a fresh window.
+Some hints before you look at the solution. Create a `MeController`. No attribute is needed: the fallback policy already requires a signed-in user. Use the current user’s id, from `ICurrentUser`. Never put the user’s id in the form, or someone could change another person’s name. For A: after saving, sign in again with the new claims. And keep their “Remember me” choice: `AuthenticateAsync` tells you whether the current cookie is persistent. For B: verify the current password, then hash the new one. And test both the failure and the success, signing in with the new password in a fresh window.
 
 [Write it here and check it](practice.md#my-account){ .btn }
 
@@ -174,7 +174,7 @@ The practice, and the two-account test, need two people at once. Four ways to be
 
 ### How to work on the practice
 
-1. Work in your own TaskFlow (or a copy of `ch25/code/TaskFlow`).
+1. Work in your own TaskFlow (or a copy of `code/25/TaskFlow`).
 2. Delete taskflow.db if you want a fresh start: register again.
 3. Build A first; test the name in the menu right after saving.
 4. Then B; test a wrong current password, then the right one.
@@ -186,7 +186,7 @@ How to work on it. Work in your own TaskFlow, or a copy of this chapter’s. If 
 
 {{code 25/Solutions/TaskFlowPractice/Controllers/MeController.cs 37-52}}
 
-The key to A: after saving the new name, sign in again, which replaces the cookie with one containing the new Name claim. It keeps the Remember Me choice, by reading `IsPersistent` from the current sign-in, with `AuthenticateAsync`. No Allow Anonymous here, and no Authorize attribute either: the fallback policy already requires a signed-in user for every action in this controller.
+The key to A: after saving the new name, sign in again, which replaces the cookie with one containing the new `Name` claim. It keeps the “Remember me” choice, by reading `IsPersistent` from the current sign-in, with `AuthenticateAsync`. No `[AllowAnonymous]` here, and no `[Authorize]` attribute either: the fallback policy already requires a signed-in user for every action in this controller.
 
 ### Quick check
 
@@ -196,7 +196,7 @@ The key to A: after saving the new name, sign in again, which replaces the cooki
 
 {{picture 25-194-0 | Screenshot. The page My account after saving “Ana Banks”. A green box says “Your name was saved.”, and the menu at the top right already shows Ana Banks.}}
 
-After saving Ana Banks: your name was saved, and the menu at the top right says Ana Banks immediately. The cookie was replaced.
+After saving the name “Ana Banks”, the page says that the name was saved, and the menu at the top right shows “Ana Banks” immediately. The cookie was replaced.
 
 ### What the solution adds
 
@@ -214,20 +214,20 @@ Here’s everything the solution adds, so you can compare with yours. A new cont
 
 {{code 25/Solutions/TaskFlowPractice/Services/AccountService.cs 132-145}}
 
-B, in the account service. Verify the current password against the stored hash. If it fails, return false, and the controller shows: that isn’t your current password. Otherwise, hash the new password, with a new salt, save, and log the change by user id. Tested: a wrong current password was refused; the right one changed it; and signing in with the new password, in a fresh browser, landed on the task list. Remember experiment two, though: cookies made before the change still work. Making them stop is what Identity’s security stamp is for.
+B, in the account service. Verify the current password against the stored hash. If it fails, return `false`, and the controller shows “That isn’t your current password.” Otherwise, hash the new password, with a new salt, save, and log the change by user id. Tested: a wrong current password was refused; the right one changed it; and signing in with the new password, in a fresh browser, landed on the task list. Remember experiment two, though: cookies made before the change still work. Making them stop is what Identity’s security stamp is for.
 
 ### A wrong current password
 
 {{picture 25-197-0 | Screenshot. The page Change my password, after a wrong current password. A red box says “That isn’t your current password.”}}
 
-The password page with a wrong current password: that isn’t your current password, next to the field and in the summary. Nothing was changed.
+The password page with a wrong current password: the message appears next to the field and in the summary. Nothing was changed.
 
 ### Challenges (no solution provided)
 
 1. **The missing message.** Show `TempData["Message"]` on the home page, so “You’ve signed out.” appears.
 2. **Sign out everywhere.** Add a SecurityStamp to User, put it in a claim, check it with `OnValidatePrincipal`; change it on password change.
 
-Two challenges, with no solution provided. One: the missing message. Make the home page show `TempData`’s message, so that you’ve signed out appears. Small, but it’s a real bug I found while making this chapter. Two, much harder: sign out everywhere. Give each user a security stamp, a random value stored in the database, and put it in a claim. Then use the cookie options’ `OnValidatePrincipal` event to compare it with the database, and reject cookies whose stamp is old. Change the stamp when the password changes, and copied cookies stop working. That’s the idea behind Identity’s own security stamp.
+Two challenges, with no solution provided. One: the missing message. Make the home page show `TempData`’s message, so that people see that they’ve signed out. Small, but it’s a real bug I found while making this chapter. Two, much harder: sign out everywhere. Give each user a security stamp, a random value stored in the database, and put it in a claim. Then use the cookie options’ `OnValidatePrincipal` event to compare it with the database, and reject cookies whose stamp is old. Change the stamp when the password changes, and copied cookies stop working. That’s the idea behind Identity’s own security stamp.
 
 ## Common mistakes {: data-t="7161" }
 
@@ -256,7 +256,7 @@ This chapter’s common mistakes, with the symptom you’d notice. Storing passw
 | SQLite Error 19: UNIQUE … Users.Email | two registrations with one email (the index caught it) |
 | The sign-in page loops back to itself | AccountController is missing `[AllowAnonymous]` |
 
-And the symptoms you’re likely to meet, with what they usually mean. No user is signed in: some code asked for the user’s id on a page anyone can open, like the overdue component did. Every page sends you to sign in, even after signing in: the authentication middleware is missing, or in the wrong place. Pages without styles when signed out: the static files are caught by the fallback policy. Access denied for someone who should be allowed: their cookie was made before they got the role.
+And the symptoms you’re likely to meet, with what they usually mean. “No user is signed in”: some code asked for the user’s id on a page anyone can open, as the overdue component did. Every page sends you to sign in, even after signing in: the authentication middleware is missing, or in the wrong place. Pages without styles when signed out: the static files are caught by the fallback policy. “Access denied” for someone who should be allowed: their cookie was made before they got the role.
 
 A unique constraint on the email: two registrations raced, and the index caught it. And the sign-in page sending you to the sign-in page: the account controller isn’t marked `AllowAnonymous`, so even the sign-in page requires a sign-in.
 
@@ -286,4 +286,4 @@ And this chapter’s vocabulary. Authentication: who are you. Authorization: wha
 | Are passwords case-sensitive? | Yes: “Sunflower” ≠ “sunflower” |
 | Does closing the browser sign me out? | Without Remember me, usually yes |
 
-Some questions people often ask about accounts, with TaskFlow’s answers. Can an administrator see users’ passwords? No. Nobody can, not even with the database: only hashes are stored. If an app can ever show or email you your password, it’s storing it, and that’s a warning sign. What if someone forgets their password? TaskFlow can’t help yet; that needs email and a reset process. Can two people have the same display name? Yes: only emails are unique. Are emails case-sensitive? Not here. Are passwords? Yes, as the verify experiment showed. And does closing the browser sign you out? Without Remember Me, usually, yes.
+Some questions people often ask about accounts, with TaskFlow’s answers. Can an administrator see users’ passwords? No. Nobody can, not even with the database: only hashes are stored. If an app can ever show or email you your password, it’s storing it, and that’s a warning sign. What if someone forgets their password? TaskFlow can’t help yet; that needs email and a reset process. Can two people have the same display name? Yes: only emails are unique. Are emails case-sensitive? Not here. Are passwords? Yes, as the verify experiment showed. And does closing the browser sign you out? Without “Remember me”, usually, yes.

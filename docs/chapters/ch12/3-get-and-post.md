@@ -9,21 +9,21 @@ lesson: 3
 
 {{code 12/FormEcho/wwwroot/get-post.html 7-22}}
 
-You’ve seen both methods now. Let’s compare them directly. This page has two small forms that send to the same address. The first uses method get: a search box. The second uses method post: a message box.
+You’ve seen both methods now. Let’s compare them directly. This page has two small forms that send to the same address. The first uses the method GET: a search box. The second uses the method POST: a message box.
 
 ### GET and POST, side by side
 
 {{picture 12-035-0 | GET and POST, side by side. Real output: the browser's address after each submit, and FormEcho's console; # searching for "Lemon tart" (GET): the address became; http://Localhost :5080/echo?q=Lemon+tart; GET; q = "Lemon tart"; $ # sending "Hello & thanks!" (POST): the address became; :5080/echo; POST /echo; msg = "Hello & thanks!"}}
 
-Here’s what really happened. Searching for lemon tart with GET: the address became `/echo?q=Lemon+tart`. The space became a plus sign, because addresses can’t contain spaces. That’s called URL encoding. The server decoded it back to lemon tart. Sending Hello and thanks with POST: the address is just `/echo`. The message traveled inside the request instead, in a part called the body. The ampersand and the exclamation mark arrived safely. So when should you use which?
+Here’s what really happened. Searching for lemon tart with GET: the address became `/echo?q=Lemon+tart`. The space became a plus sign, because addresses can’t contain spaces. That’s called URL encoding. The server decoded it back to lemon tart. Sending Hello and thanks with POST: the address is just `/echo`. The message travelled inside the request instead, in a part called the body. The ampersand and the exclamation mark arrived safely. So when should you use which?
 
 ### What a POST request really looks like
 
 {{picture 12-036-0 | What a POST request really looks like. Text in a terminal window. The text of the lesson describes it.}}
 
-Where exactly does POST put the data? Let’s look at a real request, byte for byte. I asked curl to send the booking form’s fields with POST, and to print everything it sent. The first line says POST, `/echo`, using HTTP 1.1, like the requests you saw in Chapter 2. Then the headers: the host, the program sending it, and two important ones. Content-Length: the body is 33 bytes long. And Content-Type: `application/x-www-form-urlencoded`. That long name just means: name and value pairs, encoded like a query string.
+Where exactly does POST put the data? Let’s look at a real request, byte for byte. I asked curl to send the booking form’s fields with POST, and to print everything it sent. The first line says `POST /echo HTTP/1.1`, like the requests you saw in Chapter 2. Then the headers: the host, the program sending it, and two important ones. Content-Length: the body is 33 bytes long. And Content-Type: `application/x-www-form-urlencoded`. That long name just means: name and value pairs, encoded like a query string.
 
-Then, after an empty line, the body: `who=Ana` plus Silva, ampersand, `guests=4`, and so on. It’s exactly the same format as a GET query string. It’s just in a different place. That’s all POST is. Browsers send forms in exactly this way.
+Then, after an empty line, the body: `who=Ana+Silva&guests=4`, and so on. It’s exactly the same format as a GET query string. It’s just in a different place. That’s all POST is. Browsers send forms in exactly this way.
 
 ### Seeing requests in the browser: the Network panel
 
@@ -33,7 +33,7 @@ Then, after an empty line, the body: `who=Ana` plus Silva, ampersand, `guests=4`
 4. **Payload:** the form data that was sent, as names and values.
 5. **Response:** the HTML the server sent back.
 
-You don’t need curl or FormEcho to see what a form sends. Every desktop browser can show you, in the developer tools from Chapter 11. This screen describes Chrome and Edge. Firefox is very similar. Open the developer tools with F12, and choose the Network tab. Submit a form. A new row appears in the list for the request, named after the address, like echo. Click the row. The Headers section shows the method, the full address, and the status code, like 200 for OK.
+You don’t need curl or FormEcho to see what a form sends. Every desktop browser can show you, in the developer tools from Chapter 11. This table describes Chrome and Edge. Firefox is very similar. Open the developer tools with F12, and choose the Network tab. Submit a form. A new row appears in the list for the request, named after the address, like echo. Click the row. The Headers section shows the method, the full address, and the status code, like 200 for OK.
 
 The Payload section shows the form data that was sent, as names and values: the same list FormEcho prints. And the Response section shows the HTML that came back. If the page reloads and the list clears, tick the option called Preserve log. The Network panel works on every website, so it’s how professionals debug forms, and later, the JavaScript requests you’ll write in Chapter 15.
 
@@ -62,7 +62,7 @@ And if someone presses refresh after a POST, the browser warns that it will send
 - The value attribute is sent, not the visible text.
 - GET: data in the address; POST: data in the body.
 
-We’re halfway, so let’s check in. If any of these feel shaky, rewatch that part before going on. A form has an action, saying where to send, and a method, saying how. Only controls with a name are sent, as name and value text. Every control needs a label, connected with for and id. Radio buttons allow one choice per group, by sharing a name. Checkboxes allow any number. The value attribute is what’s sent, not the text people see. And GET puts the data in the address, while POST puts it in the body. Next: checking what people type.
+We’re halfway, so let’s check in. If any of these feel shaky, read that part again before going on. A form has an action, saying where to send, and a method, saying how. Only controls with a name are sent, as name and value text. Every control needs a label, connected with for and id. Radio buttons allow one choice per group, by sharing a name. Checkboxes allow any number. The value attribute is what’s sent, not the text people see. And GET puts the data in the address, while POST puts it in the body. Next: checking what people type.
 
 ## GET and POST {: data-t="1831" }
 

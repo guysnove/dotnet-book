@@ -12,7 +12,7 @@ Your work is saved in this browser. The book’s own answers are at the end of t
 These are web apps, and a web page can’t run a real server. So each box has one more file: a tiny copy of ASP.NET Core. Your code is the same as in a real project. `Server.Get(…)` sends a request to your app, like curl does. Pictures, `.cshtml` views and real addresses still need your own computer.
 
 ## Before you start
-- Start from your Chapter 19 TaskFlow (or copy `chapters/ch19/code/TaskFlow`). The finished version is `chapters/ch20/code/TaskFlow`.
+- Start from your Chapter 19 TaskFlow (or copy `code/19/TaskFlow`). The finished version is `code/20/TaskFlow`.
 - Projects in this chapter's `code` folder: `TaskFlow` (finished), `UiLab` (playground, port 5293), `CasePartial` and `CaseNoImport` (broken on purpose), `Solutions/TaskFlowPractice` (independent practice).
 - After every change: Ctrl+C, `dotnet run`, and **open every page that uses the piece you changed**. View mistakes only appear when a page is requested.
 

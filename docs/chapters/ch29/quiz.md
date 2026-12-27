@@ -35,7 +35,7 @@ Let’s summarise. Production differs from Development: settings, error pages, r
 | Migrations as a step; backup first, checked | ✓ efbundle, .backup, integrity_check |
 | /health returns 200; logs readable | ✓ JSON logs |
 
-Before the summary, the checklist: everything TaskFlow needed before going live, with where this chapter did it. Published in Release, with the tests green. Production environment, and no sample data. Settings and secrets from environment variables. Forwarded headers, trusting only your proxy. HTTPS at the proxy, and HSTS from the app. Data protection keys on storage that lasts. Migrations as a separate step, after a checked backup. And a health check that answers 200 plus logs you can read. Keep this list; use it for every app you deploy.
+Now the checklist: everything TaskFlow needed before going live, with where this chapter did it. Published in Release, with the tests green. Production environment, and no sample data. Settings and secrets from environment variables. Forwarded headers, trusting only your proxy. HTTPS at the proxy, and HSTS from the app. Data protection keys on storage that lasts. Migrations as a separate step, after a checked backup. And a health check that answers 200, plus logs you can read. Keep this list; use it for every app you deploy.
 
 ### Quick check
 
@@ -69,9 +69,9 @@ The real surprises from this chapter. All 30 tests passed, every time. Each prob
 
 | File or folder | What’s inside |
 | --- | --- |
-| code/TaskFlow | forwarded headers, keys path, dev-only samples, Production settings |
-| code/Deploy | proxy.py, Dockerfile, taskflow.service, nginx-taskflow.conf |
-| code/TaskFlow.Tests | the 30 tests, still green |
-| code/Solutions | TaskFlowPractice (JSON health), backup.sh |
+| code/29/TaskFlow | forwarded headers, keys path, dev-only samples, Production settings |
+| code/29/Deploy | proxy.py, Dockerfile, taskflow.service, nginx-taskflow.conf |
+| code/29/TaskFlow.Tests | the 30 tests, still green |
+| code/29/Solutions | TaskFlowPractice (JSON health), backup.sh |
 
-You find all this in the `code/29` folder of the [book’s code](https://github.com/guysnove/dotnet-book/tree/main/code/29). TaskFlow with this chapter’s changes. The Deploy folder: the experiment proxy, and the three example files. The tests. And the solutions. To read more, use Microsoft’s documentation on hosting, proxies, data protection and containers.
+You find all this in the `code/29` folder of the [book’s code](https://github.com/guysnove/dotnet-book/tree/main/code/29). TaskFlow with this chapter’s changes. The `Deploy` folder: the experiment proxy, and the three example files. The tests. And the solutions. To read more, use Microsoft’s documentation on hosting, proxies, data protection and containers.

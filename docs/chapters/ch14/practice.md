@@ -9,7 +9,7 @@ Write your page in the box and select “Check my answer”. You see your page w
 
 Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
-Open any `.html` file in `code/` by double-clicking it. To test phone widths, open the developer tools (F12) and turn on the **device toolbar** (Ctrl+Shift+M, or Cmd+Shift+M on a Mac). To test dark mode or reduced motion without changing your whole computer, open the DevTools menu (⋮) → **More tools** → **Rendering**, and use *Emulate CSS media feature*.
+Open any `.html` file in `code/14/` by double-clicking it. To test phone widths, open the developer tools (F12) and turn on the **device toolbar** (Ctrl+Shift+M, or Cmd+Shift+M on a Mac). To test dark mode or reduced motion without changing your whole computer, open the DevTools menu (⋮) → **More tools** → **Rendering**, and use *Emulate CSS media feature*.
 
 For every exercise, finish with the same three checks:
 
@@ -100,7 +100,7 @@ And a few questions to finish:
 
 ## Answers
 
-Every solution is in `code/`. The screenshots in the lessons are real Chromium screenshots of these files, taken by `../shoot.py` with Playwright. The phone setup is 390×400 CSS pixels at device pixel ratio 2, with mobile emulation. The tablet is 768px wide, and the desktop is 1000px. The measurements were read back from the browser (`getBoundingClientRect`, `getComputedStyle`, `matchMedia`, `currentSrc`). The accessibility results come from **axe-core 4.14.0**, run inside the page, and the accessibility trees from Playwright's `aria_snapshot()`. All of these values are stored in `../shots/info.json`.
+Every solution is in `code/14/`. The screenshots in the lessons are real Chromium screenshots of these files, taken with Playwright. The phone setup is 390×400 CSS pixels at device pixel ratio 2, with mobile emulation. The tablet is 768px wide, and the desktop is 1000px. The measurements were read back from the browser (`getBoundingClientRect`, `getComputedStyle`, `matchMedia`, `currentSrc`). The accessibility results come from **axe-core 4.14.0**, run inside the page, and the accessibility trees from Playwright's `aria_snapshot()`.
 
 <details class="answer" markdown="1"><summary>Key results (real values)</summary>
 

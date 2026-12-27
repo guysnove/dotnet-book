@@ -28,7 +28,7 @@ Files ch19/Views/_ViewImports.cshtml and ./Views/_ViewImports.cshtml differ
 Files ch19/wwwroot/css/site.css and ./wwwroot/css/site.css differ
 ```
 
-Before the summary, here’s every file in TaskFlow that this chapter added or changed, from a real comparison of the two project folders. Three new folders: `TagHelpers`, `ViewComponents`, and `Views/Shared` `/Components`. Two new partials: the status badge, and the task fields. And seven changed files: the layout, for the component; Create, Edit, Details, and Index; view imports, for the add tag helper line; and `site.css`, for the labels and the phone layout. No controller, no model, and no service changed. All of this chapter’s work was in the presentation layer, which is exactly where it belongs.
+Before the summary, here’s every file in TaskFlow that this chapter added or changed, from a real comparison of the two project folders. Three new folders: `TagHelpers`, `ViewComponents`, and `Views/Shared/Components`. Two new partials: the status badge, and the task fields. And seven changed files: the layout, for the component; Create, Edit, Details, and Index; `_ViewImports.cshtml`, for the `@addTagHelper` line; and `site.css`, for the labels and the phone layout. No controller, no model, and no service changed. All of this chapter’s work was in the presentation layer, which is exactly where it belongs.
 
 ### What you learned in this chapter
 
@@ -39,7 +39,7 @@ Before the summary, here’s every file in TaskFlow that this chapter added or c
 - Compare the HTML before and after a refactoring.
 - A table can become cards on phones with CSS and `data-label`.
 
-Let’s sum up. Measure duplication, with a tool like diff, before removing it. Partial views hold reusable markup, take a model, and are found in the controller’s folder, then in Shared. Tag helpers are C# classes that turn custom tags into HTML, once they’re registered with `addTagHelper`. View components have their own logic, and their own services, and their views live under Components. After changing how code is organised, compare the output before and after. And with a little CSS, the same table can be a table on wide screens, and cards on phones.
+Let’s sum up. Measure duplication, with a tool like `diff`, before removing it. Partial views hold reusable markup, take a model, and are found in the controller’s folder, then in Shared. Tag helpers are C# classes that turn custom tags into HTML, once they’re registered with `addTagHelper`. View components have their own logic, and their own services, and their views live under `Components`. After changing how code is organised, compare the output before and after. And with a little CSS, the same table can be a table on wide screens, and cards on phones.
 
 ### A checklist for any refactoring of views
 
@@ -60,4 +60,4 @@ And run an accessibility check, like axe, on the changed pages. That’s how you
 >
 > When the repository reads from a database (Chapter 23), components will await it.
 
-One last look ahead. TaskFlow’s view component calls the repository directly, because the repository is a list in memory, and answers instantly. In Chapter 23 the tasks move into a database, and reading them becomes asynchronous: something you await. View components support that with `InvokeAsync`, which returns a task. You’ll change the overdue summary to use it then, and see why it matters.
+One last look ahead. TaskFlow’s view component calls the repository directly, because the repository is a list in memory, and answers instantly. In Chapter 23, the tasks move into a database, and reading them becomes asynchronous: something you await. View components support that with `InvokeAsync`, which returns a task. You’ll change the overdue summary to use it then, and see why it matters.

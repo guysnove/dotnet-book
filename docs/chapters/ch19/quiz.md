@@ -19,7 +19,7 @@ chapter: 19
 - Browser checks for comfort, server checks for safety: always both.
 - Input models and `[FromRoute]` prevent overposting.
 
-Let’s sum up. Model binding fills your action’s parameters, including whole objects, from the form’s fields, by name, converting the text into the right types. Validation attributes describe the rules once, on the model. Model state collects every problem. Add model error adds your own. And returning the view with the same input refills the form. `asp-for` builds the fields from the model, including the rules for the browser, and the validation tag helpers show the messages. Browser checks give instant feedback. Server checks are the ones you can trust. You always need the server’s. And input models, plus from route, stop visitors from changing what they shouldn’t.
+Let’s sum up. Model binding fills your action’s parameters, including whole objects, from the form’s fields, by name, converting the text into the right types. Validation attributes describe the rules once, on the model. `ModelState` collects every problem. `AddModelError` adds your own. And returning the view with the same input refills the form. `asp-for` builds the fields from the model, including the rules for the browser, and the validation tag helpers show the messages. Browser checks give instant feedback. Server checks are the ones you can trust. You always need the server’s. And input models, plus `[FromRoute]`, stop visitors from changing what they shouldn’t.
 
 ### TaskFlow at the end of Chapter 19
 
@@ -31,7 +31,7 @@ Let’s sum up. Model binding fills your action’s parameters, including whole 
 | POST /tasks/{id}/edit | invalid: the form again. Valid: Update, then 302 to /tasks/{id} |
 | GET /tasks/{id} | details, now with notes, an Edit button and “Saved” messages |
 
-And here’s what TaskFlow’s forms do now. Adding a task: the form starts from a new task input. An invalid post shows the form again, refilled. A valid one adds the task, and redirects. Editing: the form is filled from the stored task. An invalid post shows it again. A valid one updates only the four allowed fields, and redirects to the details page. And the details page shows notes, an edit button, and the saved message.
+And here’s what TaskFlow’s forms do now. Adding a task: the form starts from a new `TaskInput`. An invalid post shows the form again, refilled. A valid one adds the task, and redirects. Editing: the form is filled from the stored task. An invalid post shows it again. A valid one updates only the four allowed fields, and redirects to the details page. And the details page shows notes, an edit button, and the saved message.
 
 ### This chapter’s real surprises
 
@@ -51,7 +51,7 @@ And finally, this chapter’s real surprises, in one table. Each one was found b
 - **Chapters 23–24:** TaskInput is saved to a real database; rules that need data.
 - **Chapters 26–27:** the same validation for Web APIs, and a deeper look at security.
 
-Everything in this chapter comes back later in the book. In Chapter 20 the duplicated fields in the add and edit forms become one reusable partial view. In Chapters 23 and 24 task input is saved to a real database, and you’ll write rules that need data, like making sure a project’s name isn’t already used. And in Chapters 26 and 27 the same validation attributes check data sent to Web APIs, and you’ll look at form security, including uploads and overposting, in more depth.
+Everything in this chapter comes back later in the book. In Chapter 20, the duplicated fields in the add and edit forms become one reusable partial view. In Chapters 23 and 24, `TaskInput` is saved to a real database, and you’ll write rules that need data, like making sure a project’s name isn’t already used. And in Chapters 26 and 27, the same validation attributes check data sent to Web APIs, and you’ll look at form security, including uploads and overposting, in more depth.
 
 ### A checklist for every form you build
 
@@ -62,6 +62,6 @@ Everything in this chapter comes back later in the book. In Chapter 20 the dupli
 5. `[FromRoute]` for ids; nothing important from hidden fields.
 6. Test: good data, bad data, JavaScript off, extra fields, phone size.
 
-Let’s end with a checklist you can use for every form you build, from now on. One: an input model, with only the editable fields, and a rule, with a friendly message, on each. Two: `asp-for` for every field, and view the page source at least once. Three: check model state, and return the view with the input when it isn’t valid. Four: Post, Redirect, Get after success, and the anti-forgery token, always. Five: ids from the route, with `FromRoute`. Nothing important from hidden fields.
+Let’s end with a checklist you can use for every form you build, from now on. One: an input model, with only the editable fields, and a rule, with a friendly message, on each. Two: `asp-for` for every field, and view the page source at least once. Three: check `ModelState`, and return the view with the input when it isn’t valid. Four: Post, Redirect, Get after success, and the anti-forgery token, always. Five: ids from the route, with `FromRoute`. Nothing important from hidden fields.
 
 And six: test with good data, bad data, JavaScript off, a few extra fields added in the developer tools, and at phone size. It’s a short list, and it would have caught every surprise in this chapter.

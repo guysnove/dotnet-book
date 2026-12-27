@@ -33,13 +33,13 @@ And finally, it lays out the boxes, working out every size and position, and pai
 
 {{code 13/FirstStyle/index.html 1-14}}
 
-Let’s write your first stylesheet. Here’s a tiny page, called FirstStyle, with a heading and two paragraphs. There’s one new line, line 7: a link element, in the head. `rel="stylesheet"` says what kind of file it is. And href is the path to the CSS file: `style.css`, in the same folder, using a relative path, just like links and images in Chapter 11. You met link in Chapter 11 too, for the favicon.
+Let’s write your first stylesheet. Here’s a tiny page, called FirstStyle, with a heading and two paragraphs. There’s one new line, line 7: a link element, in the head. `rel="stylesheet"` says what kind of file it is. And `href` is the path to the CSS file: `style.css`, in the same folder, using a relative path, just like links and images in Chapter 11. You met link in Chapter 11 too, for the favicon.
 
 ### FirstStyle: style.css
 
 {{code 13/FirstStyle/style.css 1-13}}
 
-And here’s `style.css`: a plain text file, like HTML, that you can write in VS Code. It contains three rules. The first rule starts with body: that’s the selector, saying which elements the rule applies to. Then curly braces. Inside are two declarations. Background color, colon, a colour, semicolon. Font family, colon, a list of fonts, semicolon. Each declaration is a property, a colon, a value, and a semicolon. The second rule selects every h1, and sets its color, with the American spelling, color. CSS always uses American spelling.
+And here’s `style.css`: a plain text file, like HTML, that you can write in VS Code. It contains three rules. The first rule starts with `body`: that’s the selector, saying which elements the rule applies to. Then curly braces. Inside are two declarations: `background-color` with a colour, and `font-family` with a list of fonts. Each declaration is a property, a colon, a value, and a semicolon. The second rule selects every h1, and sets its color, with the American spelling, color. CSS always uses American spelling.
 
 The value is a hex colour, which you’ll learn to read in a moment: this one is a warm red. And the third selects every p, and sets a dark grey colour, and a font size of 20 pixels.
 
@@ -66,7 +66,7 @@ And links are blue and underlined. Your stylesheet doesn’t replace these defau
 
 {{picture 13-009-0 | After: with style.css. Screenshot. Chromium; Sunny Café Fresh coffee and cake in the heart of town. Open every day from 8:00.}}
 
-And with the stylesheet. A cream background, Arial, a red heading, and larger, dark grey paragraphs. Notice that both paragraphs changed, with one rule, because the selector p matches every paragraph. To be sure the rules were applied, I asked the browser for the final, computed values. The h1’s color: RGB 181, 70, 43, which is the hex colour `#b5462b`. The paragraphs: 20 pixels. The browser converts every colour to RGB numbers when it reports them. If your stylesheet seems to do nothing, check the link’s href first: a wrong path is the most common reason.
+And with the stylesheet. A cream background, Arial, a red heading, and larger, dark grey paragraphs. Notice that both paragraphs changed, with one rule, because the selector p matches every paragraph. To be sure the rules were applied, I asked the browser for the final, computed values. The h1’s color is `rgb(181, 70, 43)`, which is the hex colour `#b5462b`. The paragraphs: 20 pixels. The browser converts every colour to RGB numbers when it reports them. If your stylesheet seems to do nothing, check the link’s href first: a wrong path is the most common reason.
 
 ### The anatomy of a CSS rule
 

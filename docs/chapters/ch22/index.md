@@ -10,7 +10,7 @@ Every app you’ve built so far has had the same weakness. Its data lives in the
 
 You’ll create TaskFlow’s first table, ask it questions, change its data safely, link tables together, and finally, talk to the database from C#, including the most important security rule for doing that. As always, every command you’ll see was really run, with the real output, and real error messages, including one mistake that changes every row in a table at once.
 
-Here’s what you’ll need. The sqlite3 tool, which we’ll install together in a few minutes. The Sql folder from this chapter’s code, with every SQL file used in the chapter, so you can run them yourself instead of typing everything. A small console app called SQL from C#, for the second half. And TaskFlow. The app itself doesn’t change much in this chapter: it gets a Data folder, with the design of its database, ready for the next chapter. Everything in this chapter was run on a Saturday, the seventh of November 2026, which matters for the due dates.
+Here’s what you’ll need. The sqlite3 tool, which we’ll install together in a few minutes. The Sql folder from this chapter’s code, with every SQL file used in the chapter, so you can run them yourself instead of typing everything. A small console app called `SqlFromCSharp`, for the second half. And TaskFlow. The app itself doesn’t change much in this chapter: it gets a `Data` folder, with the design of its database, ready for the next chapter. Everything in this chapter was run on a Saturday, the seventh of November 2026, which matters for the due dates.
 
 ## What you will be able to do
 

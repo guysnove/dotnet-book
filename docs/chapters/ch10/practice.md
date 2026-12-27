@@ -9,7 +9,7 @@ Write your program in the box and select “Check my answer”. The page runs it
 
 Your work is saved in this browser. The book’s own answers are at the end of the page, and each one opens only when you select it.
 
-Every exercise also has a runnable solution in `code/` (named below). Try each one yourself first. An unfinished attempt teaches you more than a solution you only read.
+Every exercise also has a runnable solution in `code/10/` (named below). Try each one yourself first. An unfinished attempt teaches you more than a solution you only read.
 
 ## Guided exercise 1 — a Book class (solution: `Book`)
 1. Create a class `Book` with three read-only properties: `Title`, `Author` and `Year` (each `{ get; }`).
@@ -66,7 +66,7 @@ A `Student` owns a private list of scores. `AddScore(int score)` refuses anythin
 
 ## Answers
 
-Each solution is a project in `code/`. Run it with `dotnet run` from inside its folder. All the outputs below were produced by actually running the code (.NET SDK 10.0.114).
+Each solution is a project in `code/10/`. Run it with `dotnet run` from inside its folder. All the outputs below were produced by actually running the code (.NET SDK 10.0.114).
 
 <details class="answer" markdown="1"><summary>Exercise 1 — Book</summary>
 

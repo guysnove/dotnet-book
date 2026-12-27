@@ -11,7 +11,7 @@ lesson: 2
 
 {{code 25/TaskFlow/Models/User.cs 4-19}}
 
-Now TaskFlow. A new entity, User. An Id. An Email, which will be unique. A `DisplayName`, the name shown at the top of each page. And `PasswordHash`: never the password, only what Password Hasher produces. `IsAdmin`: the very first account will be an administrator. `CreatedOn`. And two properties that will slow down password guessing: the number of failed sign-ins, and a time until which the account is locked. And two navigation properties: a user’s tasks, and their projects. Every task and every project will belong to someone.
+Now TaskFlow. A new entity, `User`. An `Id`. An `Email`, which will be unique. A `DisplayName`, the name shown at the top of each page. And `PasswordHash`: never the password, only what `PasswordHasher` produces. `IsAdmin`: the very first account will be an administrator. `CreatedOn`. And two properties that will slow down password guessing: the number of failed sign-ins, and a time until which the account is locked. And two navigation properties: a user’s tasks, and their projects. Every task and every project will belong to someone.
 
 ### Now TaskFlow: accounts
 
@@ -19,23 +19,23 @@ Now TaskFlow. A new entity, User. An Id. An Email, which will be unique. A `Disp
 >
 > Built with what you know: an entity, a migration, a service, a controller, and forms.
 
-Now TaskFlow. Everything in this part uses tools you already know from the last three chapters: an entity, a migration, a service, a controller, and forms. What’s new is the purpose: knowing who each person is. In order: the User entity, owners for tasks and projects, the migration, and the registration logic. Then, in the next part, signing in.
+Now TaskFlow. Everything in this part uses tools you already know from the last three chapters: an entity, a migration, a service, a controller, and forms. What’s new is the purpose: knowing who each person is. In order: the `User` entity, owners for tasks and projects, the migration, and the registration logic. Then, in the next part, signing in.
 
 ### TaskItem and Project: an owner
 
 {{code 25/TaskFlow/Models/TaskItem.cs 18-20}}
 
-`TaskItem` gets a User Id, and a User navigation property: exactly the pattern you used for Project Id in the last chapter. Project gets the same two lines. Why nullable? The tasks already in the database were created before anyone had an account, so they have no owner yet. A required column would force us to invent one during the migration. Instead, we’ll let the first person who registers adopt them, as you’ll see.
+`TaskItem` gets a `UserId`, and a `User` navigation property: exactly the pattern you used for `ProjectId` in the last chapter. `Project` gets the same two lines. Why nullable? The tasks already in the database were created before anyone had an account, so they have no owner yet. A required column would force us to invent one during the migration. Instead, we’ll let the first person who registers adopt them, as you’ll see.
 
 ### The context: users, and who owns what
 
 {{code 25/TaskFlow/Data/TaskFlowDbContext.cs 37-52}}
 
-The context. Each task has one user, a user has many tasks, the foreign key is `UserId`, and restrict on delete: a user with tasks can’t simply vanish. Projects change their unique rule. Until now, no two projects could share a name. But now two different people may both want a project called Office move. So the unique index covers two columns: `UserId` and Name together. Unique per user.
+The context. Each task has one user, a user has many tasks, the foreign key is `UserId`, and deletes use `Restrict`: a user with tasks can’t simply vanish. Projects change their unique rule. Until now, no two projects could share a name. But now two different people may both want a project called “Office move”. So the unique index covers two columns: `UserId` and `Name` together. Unique per user.
 
 {{code 25/TaskFlow/Data/TaskFlowDbContext.cs 49-64}}
 
-And the user’s rules. Email is required, at most 254 characters, the longest an email address can be, and NOCASE, so capitals don’t matter, as you learned in the last chapter. A unique index on it: one account per email address. And the password hash is required.
+And the user’s rules. `Email` is required, at most 254 characters, the longest an email address can be, and `NOCASE`, so capitals don’t matter, as you learned in the last chapter. A unique index on it: one account per email address. And the password hash is required.
 
 ### Quick check
 
@@ -54,7 +54,7 @@ ALTER TABLE "Tasks" ADD "UserId" INTEGER NULL;
 ALTER TABLE "Projects" ADD "UserId" INTEGER NULL;
 ```
 
-Then the migration, `AddUsers`, and its SQL, which you know how to read. Drop the old unique index on project names. Add `UserId` to Tasks and to Projects.
+Then the migration, `AddUsers`, and its SQL, which you know how to read. Drop the old unique index on project names. Add `UserId` to `Tasks` and to `Projects`.
 
 ```text
 # …continued
@@ -76,7 +76,7 @@ CREATE UNIQUE INDEX "IX_Projects_UserId_Name" ON "Projects" ("UserId", "Name");
 CREATE UNIQUE INDEX "IX_Users_Email" ON "Users" ("Email");
 ```
 
-Create the Users table: notice Email, collate NOCASE. Then the indexes, including the new two-column one on Projects, and the unique one on email. After this part, the SQL rebuilds both the Projects and Tasks tables, to add the foreign keys, the way you saw in the last chapter. Our data has no duplicates to break the new rules, so I let the app apply it with Migrate Async when it started. On data you care about, take a backup first. The log said: applying migration `AddUsers`.
+Create the `Users` table: notice `COLLATE NOCASE` on `Email`. Then the indexes, including the new two-column one on `Projects`, and the unique one on `Email`. After this part, the SQL rebuilds both the `Projects` and `Tasks` tables, to add the foreign keys, the way you saw in the last chapter. Our data has no duplicates to break the new rules, so I let the app apply it with `MigrateAsync` when it started. On data you care about, take a backup first. The log said that it was applying the migration `AddUsers`.
 
 ### The Users table, as created
 
@@ -95,7 +95,7 @@ CREATE TABLE IF NOT EXISTS "Users" (
 CREATE UNIQUE INDEX "IX_Users_Email" ON "Users" ("Email");
 ```
 
-And the Users table in the database, as the migration created it. Email: text, collate NOCASE, not null. `PasswordHash`: text, not null. Is Admin: an integer, zero or one. `LockedUntil`: text, null allowed, because SQLite stores dates and times as text. And the unique index on Email.
+And the `Users` table in the database, as the migration created it. `Email`: text, `COLLATE NOCASE`, `NOT NULL`. `PasswordHash`: text, `NOT NULL`. `IsAdmin`: an integer, zero or one. `LockedUntil`: text, null allowed, because SQLite stores dates and times as text. And the unique index on `Email`.
 
 ### The migration’s second part: rebuilding two tables
 
@@ -114,7 +114,7 @@ SELECT "Id", "Description", "Name", "UserId"
 FROM "Projects";
 ```
 
-And the migration’s second part, which you can now read fluently. Create EF temp Projects, with the foreign key to Users. Copy the rows.
+And the migration’s second part, which you can now read fluently. It creates `ef_temp_Projects`, with the foreign key to `Users`. Copy the rows.
 
 ```text
 # …and the new Tasks table
@@ -141,7 +141,7 @@ FROM "Tasks";
 COMMIT;
 ```
 
-Create EF temp Tasks, with three constraints now: the priority check, the foreign key to Projects, and the new one to Users. Copy the rows. Commit. Then, in the next transaction, the old tables are dropped and the new ones renamed, and then the indexes. The same table rebuild as last chapter, for two tables at once.
+Then it creates `ef_temp_Tasks`, with three constraints now: the priority check, the foreign key to `Projects`, and the new one to `Users`. Copy the rows. Commit. Then, in the next transaction, the old tables are dropped and the new ones renamed, and then the indexes. The same table rebuild as last chapter, for two tables at once.
 
 ### Guided exercise 2: add users to your TaskFlow
 
@@ -154,7 +154,7 @@ Create EF temp Tasks, with three constraints now: the priority check, the foreig
 | 5 | `dotnet ef database update` | Done. |
 | 6 | sqlite3: `.schema Users` | Email TEXT COLLATE NOCASE NOT NULL |
 
-Guided exercise two: add users to your own TaskFlow. The User class, and the owner properties on tasks and projects. The context: the DbSet, the relationships, and the indexes. Back up the database. Create the migration, and read it before applying it. Apply it. And check the schema with sqlite3.
+Guided exercise two: add users to your own TaskFlow. The `User` class, and the owner properties on tasks and projects. The context: the `DbSet`, the relationships, and the indexes. Back up the database. Create the migration, and read it before applying it. Apply it. And check the schema with sqlite3.
 
 ## Registering {: data-t="1891" }
 
@@ -162,7 +162,7 @@ Guided exercise two: add users to your own TaskFlow. The User class, and the own
 
 {{code 25/TaskFlow/Models/AccountInputs.cs 9-24}}
 
-Two input classes, for the two forms. Register Input: an email, checked with the `EmailAddress` attribute, which catches obvious mistakes but can’t prove the address exists. A display name. A password, at least ten characters. `DataType` Password makes `asp-for` write `type="password"`, so the browser hides what’s typed. And Confirm Password, with the Compare attribute: it must equal Password. Typing a new password twice catches typing mistakes, which matter more when you can’t see what you typed.
+Two input classes, for the two forms. `RegisterInput`: an email, checked with the `EmailAddress` attribute, which catches obvious mistakes but can’t prove the address exists. A display name. A password, at least ten characters. `DataType.Password` makes `asp-for` write `type="password"`, so the browser hides what’s typed. And `ConfirmPassword`, with the `Compare` attribute: it must equal `Password`. Typing a new password twice catches typing mistakes, which matter more when you can’t see what you typed.
 
 {{code 25/TaskFlow/Models/AccountInputs.cs 26-41}}
 
@@ -172,13 +172,13 @@ And `SignInInput`: email, password, and `RememberMe`, a tick box which decides w
 
 {{code 25/TaskFlow/Views/Account/Register.cshtml 11-26}}
 
-The register view, from the same pattern as every form so far, with one new detail worth knowing: the autocomplete attributes. `autocomplete="email"`, on the email box. Name, on the name. And on both password boxes: `autocomplete="new-password"`. That tells the browser, and password managers, that this is a new password: so they offer to generate a strong one, and to save it. On the sign-in page, the boxes say username and current password, so the saved password is filled in. Helping password managers is one of the easiest ways to help people use strong, unique passwords.
+The register view, from the same pattern as every form so far, with one new detail worth knowing: the autocomplete attributes. `autocomplete="email"`, on the email box. `name`, on the name box. And on both password boxes: `autocomplete="new-password"`. That tells the browser, and password managers, that this is a new password: so they offer to generate a strong one, and to save it. On the sign-in page, the boxes say `username` and `current-password`, so the saved password is filled in. Helping password managers is one of the easiest ways to help people use strong, unique passwords.
 
 ### AccountService.RegisterAsync
 
 {{code 25/TaskFlow/Services/AccountService.cs 35-50}}
 
-The rules live in a service, `AccountService`. `RegisterAsync`. First, is the email taken? Then: is this the very first account? If so, it will be the administrator. The key line: `PasswordHash` becomes `_hasher.HashPassword`, of the user, and the typed password. The typed password is used once, here, and never stored.
+The rules live in a service, `AccountService`. `RegisterAsync`. First, is the email taken? Then: is this the very first account? If so, it will be the administrator. The key line: `PasswordHash` becomes the result of `_hasher.HashPassword`, called with the user and the typed password. The typed password is used once, here, and never stored.
 
 {{code 25/TaskFlow/Services/AccountService.cs 54-71}}
 
@@ -202,13 +202,13 @@ Another honest limit. The `EmailAddress` attribute checks the shape of the addre
 
 {{code 25/TaskFlow/Services/AccountService.cs 76-90}}
 
-`CheckAsync`, for signing in. Find the user by email. If there’s none: return Failed. But first, notice the line before it: it hashes the password anyway, and throws the result away. Why? Hashing takes about a fifth of a second. Without this line, an unknown email would answer instantly, and a known one slowly, and an attacker could time the answers to find out which emails have accounts. Is the account locked? Then `LockedOut`, without even checking the password.
+`CheckAsync`, for signing in. Find the user by email. If there’s none: return `Failed`. But first, notice the line before it: it hashes the password anyway, and throws the result away. Why? Hashing takes about a fifth of a second. Without this line, an unknown email would answer instantly, and a known one slowly, and an attacker could time the answers to find out which emails have accounts. Is the account locked? Then `LockedOut`, without even checking the password.
 
 {{code 25/TaskFlow/Services/AccountService.cs 99-114}}
 
 Verify the password. If it fails, count it. At five failures, lock the account for five minutes, reset the count, and log a warning.
 
-If it succeeded but needs a rehash, store a fresh hash with today’s settings. Then clear the failures, save, and return Success, with the user.
+If it succeeded but needs a rehash, store a fresh hash with today’s settings. Then clear the failures, save, and return `Success`, with the user.
 
 ### Quick check
 
@@ -231,13 +231,13 @@ The lockout rules, attempt by attempt, matching what the real test showed later.
 
 {{code 25/TaskFlow/Services/AccountService.cs 13-14}}
 
-Here they are: a constant, `MaxFailedSignIns`, five, and a static read-only `LockoutTime`, five minutes. A `TimeSpan` can’t be a constant in C#, so it’s static read-only instead, which behaves the same for us. And because `CheckAsync` takes the time from `TimeProvider`, from Chapter 21, the lockout can be tested in Chapter 28 without waiting five real minutes.
+Here they are: a constant, `MaxFailedSignIns`, five, and a `static readonly` value, `LockoutTime`, five minutes. A `TimeSpan` can’t be a constant in C#, so it’s `static readonly` instead, which behaves the same for us. And because `CheckAsync` takes the time from `TimeProvider`, from Chapter 21, the lockout can be tested in Chapter 28 without waiting five real minutes.
 
 ### Program.cs: the services
 
 {{code 25/TaskFlow/Program.cs 44-47}}
 
-And the registrations. `IPasswordHasher` of User, provided by `PasswordHasher` of User, from ASP.NET Core, and `AccountService`. Both scoped, because `AccountService` uses the scoped context. The first two lines are for the next part: knowing who’s signed in.
+And the registrations. `IPasswordHasher<User>`, provided by `PasswordHasher<User>`, from ASP.NET Core, and `AccountService`. Both scoped, because `AccountService` uses the scoped context. The first two lines are for the next part: knowing who’s signed in.
 
 ### Registering: what to remember
 
@@ -247,14 +247,14 @@ And the registrations. `IPasswordHasher` of User, provided by `PasswordHasher` o
 - Old data adopted by the first user.
 - Log ids, not emails or passwords.
 
-Registration, in five lines. The register form has an email, a name, and the password twice, with Compare. The password is hashed once, at registration, and never kept. Emails are unique, ignoring capitals, with the database as the guarantee. Data from before accounts existed is adopted by the first user, and that’s logged. Logs record user ids, never emails, and never passwords.
+Registration, in five lines. The register form has an email, a name, and the password twice, with `Compare`. The password is hashed once, at registration, and never kept. Emails are unique, ignoring capitals, with the database as the guarantee. Data from before accounts existed is adopted by the first user, and that’s logged. Logs record user ids, never emails, and never passwords.
 
 ### Why IHttpContextAccessor?
 
 - **Controllers and views** already have HttpContext and User: just use them.
 - **Services (repositories)** are created by dependency injection; `IHttpContextAccessor` gives them the current request.
 
-A quick word on `IHttpContextAccessor`. Controllers and views already have `HttpContext`, and User, as properties: in a controller, you can just write User. But the repository isn’t a controller: it’s an ordinary class, created by dependency injection. It has no `HttpContext` of its own. `IHttpContextAccessor` is a small service that gives it the current request’s. We wrap it in I Current User, so repositories ask a simple question, who is it, and don’t need to know about cookies or claims. That also makes them easy to test, in Chapter 28, with a fake current user.
+A quick word on `IHttpContextAccessor`. Controllers and views already have `HttpContext`, and `User`, as properties: in a controller, you can just write `User`. But the repository isn’t a controller: it’s an ordinary class, created by dependency injection. It has no `HttpContext` of its own. `IHttpContextAccessor` is a small service that gives it the current request’s. We wrap it in `ICurrentUser`, so repositories ask a simple question, who is it, and don’t need to know about cookies or claims. That also makes them easy to test, in Chapter 28, with a fake current user.
 
 ### A test checklist for accounts
 

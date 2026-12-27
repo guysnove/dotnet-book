@@ -44,9 +44,9 @@ $ dotnet user-secrets list
 ConnectionStrings:TaskFlow = Data Source=taskflow-secret.db
 ```
 
-Let’s try user secrets on TaskFlow. TaskFlow has no real secret yet: a SQLite file needs no password. So I’ll use the connection string, because on a real database server, it would contain a password. First, dotnet user secrets init. It gives the project a `UserSecretsId`, a unique identifier, stored in the project file. Then set: the key, `ConnectionStrings:TaskFlow`, and the value: data `Source=taskflow-secret.db`, a different file, so we can see the setting being used. Successfully saved.
+Let’s try user secrets on TaskFlow. TaskFlow has no real secret yet: a SQLite file needs no password. So I’ll use the connection string, because on a real database server, it would contain a password. First, `dotnet user-secrets init`. It gives the project a `UserSecretsId`, a unique identifier, stored in the project file. Then `dotnet user-secrets set`, with the key, `ConnectionStrings:TaskFlow`, and the value: `Data Source=taskflow-secret.db`, a different file, so we can see the setting being used.
 
-And list shows what’s stored. Notice the colon in the key: it separates the section, ConnectionStrings, from the name, TaskFlow, as in the JSON files.
+And `dotnet user-secrets list` shows what’s stored. Notice the colon in the key: it separates the section, `ConnectionStrings`, from the name, `TaskFlow`, as in the JSON files.
 
 ### Which environment am I in?
 
@@ -82,7 +82,7 @@ Where is it stored? Not in the project. On Linux and macOS, in a folder called `
 >
 > A .gitignore file lists what Git should never store. You’ll create one in the next chapter.
 
-Secrets also leak through files nobody meant to share. TaskFlow’s database file, `taskflow.db`, contains users’ email addresses and password hashes. Build folders, bin and obj, contain compiled copies of everything, including any setting you once typed into a file. And some tools use files called `.env` for secrets. Git, the version control system you’ll meet in the next chapter, uses a file called `.gitignore`, listing what it should never store. Creating it before your first commit is a security step, not just tidiness. We’ll do it together in Chapter 28.
+Secrets also leak through files nobody meant to share. TaskFlow’s database file, `taskflow.db`, contains users’ email addresses and password hashes. Build folders, `bin` and `obj`, contain compiled copies of everything, including any setting you once typed into a file. And some tools use files called `.env` for secrets. Git, the version control system you’ll meet in the next chapter, uses a file called `.gitignore`, listing what it should never store. Creating it before your first commit is a security step, not just tidiness. We’ll do it together in Chapter 28.
 
 ### On a server: an environment variable
 
@@ -95,7 +95,7 @@ $ dotnet user-secrets clear && dotnet user-secrets list
 No secrets configured for this application.
 ```
 
-On a server, you’d use an environment variable instead. Its name uses two underscores where the JSON key has a colon, because colons aren’t allowed in variable names everywhere. I set it just for one run, and listed the files again: `from-env.db` appeared. Environment variables come after user secrets, so they won. Finally, dotnet user secrets clear, to remove the experiment, and list: no secrets configured. The User Secrets Id stays in the project file, ready for real secrets later.
+On a server, you’d use an environment variable instead. Its name uses two underscores where the JSON key has a colon, because colons aren’t allowed in variable names everywhere. I set it just for one run, and listed the files again: `from-env.db` appeared. Environment variables come after user secrets, so they won. Finally, `dotnet user-secrets clear`, to remove the experiment, and `list` shows that there are none left. The `UserSecretsId` stays in the project file, ready for real secrets later.
 
 ### If a secret leaks anyway
 
@@ -127,7 +127,7 @@ The following sources were used:
 The given project `TaskFlow` has no updates given the current sources.
 ```
 
-One more layer that’s easy to forget: other people’s code. TaskFlow depends on NuGet packages, and they depend on more packages, called transitive dependencies. When a security problem is found in a package version, it’s published in a public database. The dotnet tool can check your project against it. Dotnet list package, `--vulnerable`, `--include` transitive. The answer, today: the given project TaskFlow has no vulnerable packages, given the current sources. Good. And `--outdated`: no updates. Today. These answers change over time, as problems are found and fixes are released, which is why real teams run these checks regularly, often automatically, every time code is pushed. We’ll come back to that in Chapter 28.
+One more layer that’s easy to forget: other people’s code. TaskFlow depends on NuGet packages, and they depend on more packages, called transitive dependencies. When a security problem is found in a package version, it’s published in a public database. The `dotnet` tool can check your project against it: `dotnet list package --vulnerable --include-transitive`. The answer, on that day, was that TaskFlow had no vulnerable packages. Good. And with `--outdated`: no updates. These answers change over time, as problems are found and fixes are released, which is why real teams run these checks regularly, often automatically, every time code is pushed. We’ll come back to that in Chapter 28.
 
 ### Quick check
 

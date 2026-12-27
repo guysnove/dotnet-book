@@ -61,7 +61,7 @@ A common thought: nobody would bother attacking my little app. Unfortunately, mo
 | Vulnerable components | this chapter (`dotnet list package`) |
 | Authentication failures | Ch 25 (lockout); this chapter (rate limits) |
 
-The OWASP Top Ten groups the most common web risks into categories. Here are six of them, with the chapters where you’ve met them. Broken access control: reading or changing data that isn’t yours. Chapters 25 and 26. Injection: SQL, and scripts in pages. This chapter, and the parameters EF Core has used since Chapter 23. Cryptographic failures: storing passwords badly, or sending data unencrypted. Chapter 25 and HTTPS in this chapter. Security misconfiguration: missing headers, the wrong environment.
+The OWASP Top Ten groups the most common web risks into categories. Here are six of them, with the chapters where you’ve met them. Broken access control: reading or changing data that isn’t yours. Chapters 25 and 26. Injection: SQL, and scripts in pages. This chapter, and the parameters EF Core has used since Chapter 23. Cryptographic failures: storing passwords badly, or sending data unencrypted. Chapter 25, and HTTPS in this chapter. Security misconfiguration: missing headers, the wrong environment.
 
 This chapter. Vulnerable components: packages with known problems. This chapter. And authentication failures: weak protection of sign-in. Chapter 25’s lockout, and this chapter’s rate limits. You’ve been doing security since long before this chapter.
 
@@ -92,7 +92,7 @@ Before adding anything, let’s be fair to what you’ve already built. TaskFlow
 | Least privilege | give each part only the access it needs | only admins see /admin |
 | Defence in depth | several independent layers | this whole chapter |
 
-Five words you’ll meet whenever people talk about security. A vulnerability: a weakness that could be abused. The missing owner filter in Chapter 25 was one. An exploit: a way of actually abusing it. Changing the number in the address was the exploit. The attack surface: every place where input enters your app. Forms, addresses, JSON bodies, cookies, headers. The more you have, the more you must check. Least privilege: give each person, and each part of the system, only the access it needs. Only admins see the admin pages. On a real server, the database account used by the app shouldn’t be allowed to drop tables, which would also have limited the damage in the drop table experiment. And defence in depth: several independent layers. That’s this whole chapter.
+Five words you’ll meet whenever people talk about security. A vulnerability: a weakness that could be abused. The missing owner filter in Chapter 25 was one. An exploit: a way of actually abusing it. Changing the number in the address was the exploit. The attack surface: every place where input enters your app. Forms, addresses, JSON bodies, cookies, headers. The more you have, the more you must check. Least privilege: give each person, and each part of the system, only the access it needs. Only admins see the admin pages. On a real server, the database account used by the app shouldn’t be allowed to drop tables, which would also have limited the damage in the experiment where a table gets deleted, later in this lesson. And defence in depth: several independent layers. That’s this whole chapter.
 
 ### The plan for this chapter
 
@@ -113,19 +113,19 @@ Here’s the plan. Injection: what happens when user input becomes part of a SQL
 >
 > If the text a user typed is glued into a command, the user can change the command.
 
-Let’s start with injection, one of the oldest and most damaging attacks on the web. It appears on every list of the most serious web security risks, including the well-known OWASP Top Ten, published by the Open Worldwide Application Security Project. The idea is simple. A program builds a command, like a SQL query, by gluing in text that a user typed. If the user types something that looks like part of the command, the database can’t tell the difference. The user’s data becomes code. Let’s see it for real, in Security Lab.
+Let’s start with injection, one of the oldest and most damaging attacks on the web. It appears on every list of the most serious web security risks, including the well-known OWASP Top Ten, published by the Open Worldwide Application Security Project. The idea is simple. A program builds a command, like a SQL query, by gluing in text that a user typed. If the user types something that looks like part of the command, the database can’t tell the difference. The user’s data becomes code. Let’s see it for real, in `SecurityLab`.
 
 ### SecurityLab: the test data
 
 {{code 27/SecurityLab/Program.cs 65-71}}
 
-First, the lab’s data. Every experiment starts by calling Setup, which drops the table if it exists, creates it again, and inserts four tasks. That way, each run starts from the same state, even after the experiment that destroys the table. Two tasks for ana, and two for ben, including one that should stay private: salary review, Carl. If Ana’s search ever shows that row, the owner check has been bypassed.
+First, the lab’s data. Every experiment starts by calling `Setup`, which drops the table if it exists, creates it again, and inserts four tasks. That way, each run starts from the same state, even after the experiment that destroys the table. Two tasks for ana, and two for ben, including one that should stay private: a salary review for Carl. If Ana’s search ever shows that row, the owner check has been bypassed.
 
 ### SecurityLab: a search, built by gluing strings
 
 {{code 27/SecurityLab/Program.cs 73-83}}
 
-`SecurityLab` creates a small table of tasks, owned by two people, ana and ben. Two for Ana, write report and call supplier. Two for Ben, including a private one: salary review, Carl. Then Search, which finds Ana’s tasks whose title contains a word. Here’s the mistake. The SQL is built with plus signs: where `Owner = 'ana'`, and Title like percent, plus the search term, plus percent. The term goes straight into the command. It’s the kind of code people write when they’ve never seen an injection attack. Let’s run it.
+`SecurityLab` creates a small table of tasks, owned by two people, ana and ben. Two for Ana, “Write report” and “Call supplier”. Two for Ben, including the private salary review. Then `Search`, which finds Ana’s tasks whose title contains a word. Here’s the mistake. The SQL is built with plus signs: `WHERE Owner = 'ana' AND Title LIKE '%`, plus the search term, plus the closing `%'`. The term goes straight into the command. It’s the kind of code people write when they’ve never seen an injection attack. Let’s run it.
 
 ### Three searches
 
@@ -141,7 +141,7 @@ SQL> SELECT Owner, Title FROM Tasks WHERE Owner = 'ana' AND Title LIKE '%' OR '1
      ana: Call supplier
 ```
 
-First, a normal search: report. The SQL looks fine. One row: Ana’s write report. Now an attacker’s search, a classic one: `' OR '1'='1`. Look at the SQL: the quote in the search text closed the string early, and the rest became part of the command. The result: two rows, both Ana’s. My first attempt didn’t leak anything, because of the percent sign that followed, and the order in which SQL combines AND and OR. Attackers don’t give up after one try.
+First, a normal search, for “report”. The SQL looks fine. One row: Ana’s “Write report”. Now an attacker’s search, a classic one: `' OR '1'='1`. Look at the SQL: the quote in the search text closed the string early, and the rest became part of the command. The result: two rows, both Ana’s. My first attempt didn’t leak anything, because of the percent sign that followed, and the order in which SQL combines `AND` and `OR`. Attackers don’t give up after one try.
 
 ```text
 # term: ' OR 1=1 --
@@ -153,7 +153,7 @@ SQL> SELECT Owner, Title FROM Tasks WHERE Owner = 'ana' AND Title LIKE '%' OR 1=
      ben: Fix bike
 ```
 
-Third try: `' OR 1=1 --`. Two dashes start a comment in SQL, so everything after them is ignored, including the closing percent and quote. The where clause now says: Ana’s tasks whose title is like anything, `OR 1=1`. That is always true. Four rows: Ben’s tasks too, including his private salary review. One search box, and the owner filter is gone.
+Third try: `' OR 1=1 --`. Two dashes start a comment in SQL, so everything after them is ignored, including the closing percent and quote. The `WHERE` clause now says: Ana’s tasks whose title is like anything, `OR 1=1`. That is always true. Four rows: Ben’s tasks too, including his private salary review. One search box, and the owner filter is gone.
 
 ### Quick check
 
@@ -169,7 +169,7 @@ SQL> SELECT Owner, Title FROM Tasks WHERE Owner = 'ana' AND Title LIKE '%x'; DRO
 Tasks table still there? False
 ```
 
-It can be worse. This search text closes the string, ends the command with a semicolon, and adds a second command: drop table tasks. Then two dashes, to ignore the rest. Zero rows. Then the lab checks: is the tasks table still there? False. It’s gone. The SQLite library ran both commands, because they arrived as one piece of text. The search box deleted the whole table. Not every database library runs several commands at once, but you should never rely on that.
+It can be worse. This search text closes the string, ends the command with a semicolon, and adds a second command: `DROP TABLE`, for the tasks table. Then two dashes, to ignore the rest. Zero rows. Then the lab checks whether the tasks table is still there. It’s gone. The SQLite library ran both commands, because they arrived as one piece of text. The search box deleted the whole table. Not every database library runs several commands at once, but you should never rely on that.
 
 ### Quick check
 
@@ -190,7 +190,7 @@ The fix is the one you’ve seen EF Core use since Chapter 23: parameters. The S
 | a table name | no | never from input |
 | ASC or DESC | no | a bool, then pick the keyword in code |
 
-One subtle point. Parameters can only hold values. Some parts of a SQL command can’t be parameters. Search words, ids and dates: values. Always parameters, or LINQ. A column to sort by, from an address like question mark `sort=title`. A column name can’t be a parameter. So never paste it in. Instead, compare it with a fixed list in your code. TaskFlow’s sort links already do exactly that: the controller compares sort with priority and with title, each choosing its own ordering, and anything else means due date.
+One subtle point. Parameters can only hold values. Some parts of a SQL command can’t be parameters. Search words, ids and dates: values. Always parameters, or LINQ. A column to sort by, from an address like `?sort=title`. A column name can’t be a parameter. So never paste it in. Instead, compare it with a fixed list in your code. TaskFlow’s sort links already do exactly that: the controller compares `sort` with `priority` and with `title`, each choosing its own ordering, and anything else means due date.
 
 The text from the address never reaches the SQL. A table name: never from input. And the sort direction: read it as true or false, then pick the keyword in code. The idea is called an allow-list: accept only values you listed in advance.
 
@@ -214,7 +214,7 @@ The text from the address never reaches the SQL. A table name: never from input.
 
 The only rule you need: values travel as parameters, never as part of the command text.
 
-Two myths you’ll hear. I use an ORM, like EF Core, so I’m safe. Mostly true: LINQ always uses parameters. But the raw SQL methods, used with string concatenation, aren’t safe, as you saw. Fortunately, the analyzer warns you. I escape the quotes, so I’m safe. Fragile: one forgotten place is enough, different databases have different rules, and some values, like numbers in a where clause, don’t even need quotes to be attacked. Parameters make all of that unnecessary. The only rule you need: values travel as parameters, never as part of the command text.
+Two myths you’ll hear. “I use an ORM, like EF Core, so I’m safe.” Mostly true: LINQ always uses parameters. But the raw SQL methods, used with string concatenation, aren’t safe, as you saw. Fortunately, the analyzer warns you. “I escape the quotes, so I’m safe.” Fragile: one forgotten place is enough, different databases have different rules, and some values, like numbers in a `WHERE` clause, don’t even need quotes to be attacked. Parameters make all of that unnecessary. The only rule you need: values travel as parameters, never as part of the command text.
 
 ### The same attack, with a parameter
 
@@ -228,7 +228,7 @@ SQL> SELECT Owner, Title FROM Tasks WHERE Owner = 'ana' AND Title LIKE '%' || $t
      0 row(s)
 ```
 
-The same two searches, with a parameter. Report: one row, as before. And the attack: zero rows. The database looked for a title that literally contains `' OR 1=1 --`. There’s no such task. The attack became a harmless, failed search.
+The same two searches, with a parameter. For “report”: one row, as before. And the attack: zero rows. The database looked for a title that literally contains `' OR 1=1 --`. There’s no such task. The attack became a harmless, failed search.
 
 ### TaskFlow’s own queries: parameters everywhere
 
@@ -241,7 +241,7 @@ SQL> SELECT EXISTS (
      parameters: @Trim='?' (Size = 15)
 ```
 
-TaskFlow itself has been safe `FromSql` injection all along. Here’s a real query from this chapter’s run, when Ana registered: does a user with this email exist? `WHERE u.Email = @Trim`. A parameter, named after the Trim method the C# code called on the email. And the parameter’s value is shown as a question mark. You learned why in Chapter 23: EF Core hides parameter values in the log, unless you turn on sensitive data logging, because values can be personal data. Every LINQ query you write is built this way. The danger only appears when you write SQL text yourself.
+TaskFlow itself has been safe from SQL injection all along. Here’s a real query from this chapter’s run, when Ana registered: does a user with this email exist? `WHERE u.Email = @Trim`. A parameter, named after the `Trim` method the C# code called on the email. And the parameter’s value is shown as a question mark. You learned why in Chapter 23: EF Core hides parameter values in the log, unless you turn on sensitive data logging, because values can be personal data. Every LINQ query you write is built this way. The danger only appears when you write SQL text yourself.
 
 ### Injection isn’t only SQL
 
@@ -254,7 +254,7 @@ TaskFlow itself has been safe `FromSql` injection all along. Here’s a real que
 
 Injection is a family of attacks, with the same root: data that becomes code. Four members you should recognise. SQL injection, which you just saw. HTML and JavaScript injection, better known as cross-site scripting: next section. Command injection: an app that starts other programs, and builds the command line from user text. The defence: don’t. Pass arguments separately, and check them against a list of allowed values. And log injection: text containing line breaks, which can add fake lines to a plain text log file.
 
-The structured logging you’ve used since [Chapter 21](../ch21/7-logging-and-background-work.md), with placeholders like curly braces User Id, keeps values apart from the message, which helps for the same reason parameters help in SQL.
+The structured logging you’ve used since [Chapter 21](../ch21/7-logging-and-background-work.md), with placeholders like `{UserId}`, keeps values apart from the message, which helps for the same reason parameters help in SQL.
 
 ## Injection in EF Core {: data-t="1268" }
 
@@ -262,7 +262,7 @@ The structured logging you’ve used since [Chapter 21](../ch21/7-logging-and-ba
 
 {{code 27/SecurityLab/Program.cs 36-51}}
 
-You might think: I use EF Core, so I’m safe. Normally, yes. Every LINQ query you’ve written turns into SQL with parameters. But EF Core also lets you write SQL yourself, for the rare cases where LINQ isn’t enough. And there, the same mistake is possible. `FromSqlRaw`, with string concatenation: exactly the mistake from before, through EF Core. And `FromSql`, with an interpolated string: a dollar sign before the quotes, and the term in curly braces.
+You might think: “I use EF Core, so I’m safe.” Normally, yes. Every LINQ query you’ve written turns into SQL with parameters. But EF Core also lets you write SQL yourself, for the rare cases where LINQ isn’t enough. And there, the same mistake is possible. `FromSqlRaw`, with string concatenation: exactly the mistake from before, through EF Core. And `FromSql`, with an interpolated string: a `$` before the quotes, and the term in curly braces.
 
 It looks almost the same. But `FromSql` doesn’t paste the value into the text. It turns every value in curly braces into a parameter, automatically.
 
@@ -284,7 +284,7 @@ SELECT * FROM Tasks WHERE Owner = 'ana' AND Title LIKE '%' OR 1=1 --%'
      ben: Fix bike
 ```
 
-First, something pleasant. When I built the lab, the compiler printed a warning, EF 1,003: method `FromSqlRaw` inserts concatenated strings directly into the SQL, without any protection against SQL injection. Consider using `FromSql` instead. EF Core’s analyzer spotted the mistake for me. Never ignore that warning. `FromSqlRaw`: `ToQueryString` shows the SQL, with the attack pasted in. Four rows, including Ben’s.
+First, something pleasant. When I built the lab, the compiler printed a warning, EF1003. It says that `FromSqlRaw` puts joined strings straight into the SQL, with no protection against SQL injection, and it suggests `FromSql` instead. EF Core’s analyzer spotted the mistake for me. Never ignore that warning. `FromSqlRaw`: `ToQueryString` shows the SQL, with the attack pasted in. Four rows, including Ben’s.
 
 ```text
 $ dotnet run -- ef-sql
@@ -295,7 +295,7 @@ SELECT * FROM Tasks WHERE Owner = 'ana' AND Title LIKE '%' || @p0 || '%'
      0 row(s)
 ```
 
-`FromSql`: the SQL has a parameter, at p zero, and the value is set separately. Zero rows. The rule for EF Core: prefer LINQ. If you must write SQL, use `FromSql`, or `ExecuteSql`, with interpolated strings. And treat `FromSqlRaw` with string concatenation as a bug.
+`FromSql`: the SQL has a parameter, `@p0`, and the value is set separately. Zero rows. The rule for EF Core: prefer LINQ. If you must write SQL, use `FromSql`, or `ExecuteSql`, with interpolated strings. And treat `FromSqlRaw` with string concatenation as a bug.
 
 ### Quick check
 

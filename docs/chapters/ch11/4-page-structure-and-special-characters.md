@@ -11,13 +11,13 @@ lesson: 4
 
 {{code 11/Semantic/index.html 4-19}}
 
-Real pages have regions: a header at the top, navigation links, the main content, maybe a sidebar, and a footer. HTML has elements that say exactly what each region is. They’re called semantic elements, because semantic means: to do with meaning. Here’s a page called Semantic. Header is the top of the page: here, the café’s name. Nav holds the main navigation links.
+Real pages have regions: a header at the top, navigation links, the main content, maybe a sidebar, and a footer. HTML has elements that say exactly what each region is. They’re called semantic elements, because semantic means: to do with meaning. Here’s a page called Semantic. `header` is the top of the page: here, the café’s name. `nav` holds the main navigation links.
 
 {{code 11/Semantic/index.html 17-32}}
 
-Main is the page’s main content. There must be only one main per page, and it shouldn’t include the header or footer that repeat on every page. Inside main, a section groups related content with its own heading. An article is a self-contained piece, which would make sense on its own, like a news item or a blog post. And aside is content that’s related but secondary, like a tip in a box at the side.
+`main` is the page’s main content. There must be only one main per page, and it shouldn’t include the header or footer that repeat on every page. Inside `main`, a `section` groups related content with its own heading. An `article` is a self-contained piece, which would make sense on its own, like a news item or a blog post. And `aside` is content that’s related but secondary, like a tip in a box at the side.
 
-And footer is the bottom of the page: copyright, address, small print. The ampersand copy semicolon makes the copyright symbol. You’ll see why that’s needed in a moment.
+And `footer` is the bottom of the page: copyright, address, small print. The code `&copy;` makes the copyright symbol. You’ll see why that’s needed in a moment.
 
 ### Semantic elements, in the browser
 
@@ -49,9 +49,9 @@ Here’s the typical layout of a web page, as semantic elements. Almost every si
 
 {{code 11/DivSpan/index.html 1-16}}
 
-Sometimes no semantic element fits, and you just need a container. HTML has two general-purpose ones: div and span. Here’s a page called DivSpan. Div is a block container. It starts on a new line, and groups other elements together, like a box. Here, one div holds the special offer, and another holds the Wi-Fi note. Span is an inline container. It wraps a few words inside a line of text, without breaking the line.
+Sometimes no semantic element fits, and you just need a container. HTML has two general-purpose ones: div and span. Here’s a page called DivSpan. `div` is a block container. It starts on a new line, and groups other elements together, like a box. Here, one div holds the special offer, and another holds the Wi-Fi note. `span` is an inline container. It wraps a few words inside a line of text, without breaking the line.
 
-Here, the price and the time. Both have no meaning and no look of their own. They become useful with two attributes. Id gives an element a unique name, like special offer. Only one element per page can have that id. Class gives it a group name, which many elements can share, like box. And an element can have several classes, separated by spaces: box and highlight.
+Here, the price and the time. Both have no meaning and no look of their own. They become useful with two attributes. `id` gives an element a unique name, like `special-offer`. Only one element per page can have that id. `class` gives it a group name, which many elements can share, like `box`. And an element can have several classes, separated by spaces: `box highlight`.
 
 ### div and span, in the browser
 
@@ -79,9 +79,9 @@ So, again: tools help, but they don’t think for you. Choose headings for their
 
 {{code 11/Entities/index.html 1-14}}
 
-How do you write a less-than sign in a page, when less-than starts a tag? With an entity: an ampersand, a name, and a semicolon. Here’s a page called Entities. Line 8 is a comment. It starts with less-than, exclamation mark, two dashes, and ends with two dashes and greater-than. The browser doesn’t show it. It’s for notes to other developers, like //in C#. But remember that anyone can see comments by viewing the page’s source, so never put passwords or secrets in them. Ampersand lt semicolon makes a less-than sign.
+How do you write a less-than sign in a page, when less-than starts a tag? With an entity: an ampersand, a name, and a semicolon. Here’s a page called Entities. Line 8 is a comment. It starts with `<!--`, and ends with `-->`. The browser doesn’t show it. It’s for notes to other developers, like `//` in C#. But remember that anyone can see comments by viewing the page’s source, so never put passwords or secrets in them. `&lt;` makes a less-than sign.
 
-And gt makes greater-than. Ampersand amp makes an ampersand itself. Copy makes the copyright sign. NBSP is a non-breaking space: a space where the line is never allowed to break, so five and km always stay together. And euro makes the euro sign. And line 12 types special characters directly. That works because of the meta charset utf eight line in the head, and because VS Code saves files as UTF-8. So you only really need entities for the less-than sign, the ampersand, and sometimes the non-breaking space.
+And `&gt;` makes greater-than. `&amp;` makes an ampersand itself. `&copy;` makes the copyright sign. `&nbsp;` is a non-breaking space: a space where the line is never allowed to break, so “5” and “km” always stay together. And `&euro;` makes the euro sign. And line 12 types special characters directly. That works because of the `<meta charset="utf-8">` line in the head, and because VS Code saves files as UTF-8. So you only really need entities for the less-than sign, the ampersand, and sometimes the non-breaking space.
 
 ### Entities, in the browser
 
@@ -93,7 +93,7 @@ The real screenshot. The comment is invisible. The less-than and greater-than si
 
 {{picture 11-055-0 | A page without meta charset. A picture. The text of the lesson describes it.}}
 
-What does meta charset actually do? I made a page called NoCharset, without that line, containing an é, a euro sign, an ï, and a coffee emoji. Here’s the real screenshot. Honestly, it displays correctly. Chromium looked at the file and guessed, correctly, that it was UTF-8. But that’s a guess. The HTML standard requires you to declare the encoding, and a different browser, a different computer’s settings, or a web server sending its own encoding information can lead to garbled characters, like a capital A with a squiggle in place of an é.
+What does `<meta charset>` actually do? I made a page called NoCharset, without that line, containing an é, a euro sign, an ï, and a coffee emoji. Here’s the real screenshot. Honestly, it displays correctly. Chromium looked at the file and guessed, correctly, that it was UTF-8. But that’s a guess. The HTML standard requires you to declare the encoding, and a different browser, a different computer’s settings, or a web server sending its own encoding information can lead to garbled characters, like a capital A with a squiggle in place of an é.
 
 The validator doesn’t flag it either. So never rely on the guess: always put `<meta charset="utf-8">` as the first thing in your head.
 
@@ -101,7 +101,7 @@ The validator doesn’t flag it either. So never rely on the guess: always put `
 
 {{code 11/HeadExtras/index.html 1-14}}
 
-The head can hold more than the charset, viewport, and title. Here’s a page called HeadExtras, with two more common lines. Meta `name="description"` holds a one-sentence summary of the page. Search engines often show it under your title in search results. Write one for every important page. Notice the title is more descriptive too: the café’s name, and what it offers. Titles are the first thing people see in search results and on tabs, so make them useful.
+The head can hold more than the charset, viewport, and title. Here’s a page called HeadExtras, with two more common lines. `<meta name="description">` holds a one-sentence summary of the page. Search engines often show it under your title in search results. Write one for every important page. Notice the title is more descriptive too: the café’s name, and what it offers. Titles are the first thing people see in search results and on tabs, so make them useful.
 
 And the link element with `rel="icon"` points to the small picture shown on the browser tab, called a favicon. Here it’s a simple yellow circle. The link element is also how you’ll attach CSS files in Chapter 13.
 

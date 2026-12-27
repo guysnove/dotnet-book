@@ -21,7 +21,7 @@ Time for the guided exercises. Follow along with me: the finished files are in t
 
 {{picture 14-054-0 | Before: Chapter 13’s stylesheet on a phone. Screenshot. Sunny Café; Home Menu Contact; Fresh coffee, homemade cake; Chapter 13 version; Chromium - phone, 390px; Sunny Café Home Menu Contact; Fresh coffee, homemade cake; Sunny Café has served the town since 2019. Every cake is baked here, every morning. With this chapter's media query}}
 
-On the left is Chapter 13’s version, on the phone. It works, because the viewport line was there, and the image already has max width a hundred percent. But it wastes space. The header, with its desktop padding, wraps onto two lines, and is 91 pixels tall. The white card has 32 pixels of padding on each side, so the text is only 326 pixels wide, and the heading wraps onto two lines. On the right, with the media query you’re about to write.
+On the left is Chapter 13’s version, on the phone. It works, because the viewport line was there, and the image already has `max-width: 100%`. But it wastes space. The header, with its desktop padding, wraps onto two lines, and is 91 pixels tall. The white card has 32 pixels of padding on each side, so the text is only 326 pixels wide, and the heading wraps onto two lines. On the right, with the media query you’re about to write.
 
 The header fits on one line, and is 54 pixels tall. The text is 358 pixels wide, and the heading fits on one line. The heading starts 65 pixels higher up the screen. On a phone, every bit of height matters, because it’s the difference between seeing the content straight away, and having to scroll.
 
@@ -29,7 +29,7 @@ The header fits on one line, and is 54 pixels tall. The text is 358 pixels wide,
 
 {{code 14/SunnyCafe/css/style.css 212-226}}
 
-Here’s the code, at the end of the stylesheet. Because the café was designed for desktops first, this is a max width media query: it only applies up to 600 pixels wide. The header gets smaller padding, and the café’s name a smaller font size: 1.4 rem instead of 1.8. Main loses its margin, so the white card goes right to the edges, and its rounded corners, which would look odd at the edges. Its side padding drops from 32 pixels to 16.
+Here’s the code, at the end of the stylesheet. Because the café was designed for desktops first, this is a `max-width` media query: it only applies up to 600 pixels wide. The header gets smaller padding, and the café’s name a smaller font size: `1.4rem` instead of `1.8rem`. Main loses its margin, so the white card goes right to the edges, and its rounded corners, which would look odd at the edges. Its side padding drops from 32 pixels to 16.
 
 {{code 14/SunnyCafe/css/style.css 218-231}}
 
@@ -47,7 +47,7 @@ Then check every page at different widths. Here’s the menu page on the phone: 
 
 {{picture 14-058-0 | Guided exercise 2: a real bug on the order form. Screenshot. Chromium phone, before the fix; Sunny Café Home Menu Contact How 1; Order ahead; Collection; Your drink; Name for the order; Drink Choose a drink... Pick-up time (8:00 to 17:30); Small Large (+€0.50); Anything else? Oat milk Extra shot; How many? 1; The page became 437px wide The text box sticks out}}
 
-Exercise two is a bug I really found while making this chapter. I opened the order page on the phone, and everything was a little too small. Compare it with the other pages: the text is smaller. That’s the first clue. I asked the browser for the page’s width. On every other page, it was 390. On this page: 437. Something was wider than the screen, so the phone zoomed out to fit it, and everything shrank. Scrolling down shows the culprit: the anything else box sticks out past the edge. Measured: the text area was 393 pixels wide, and the fieldset around it had grown to 419 pixels, on a screen of 390.
+Exercise two is a bug I really found while making this chapter. I opened the order page on the phone, and everything was a little too small. Compare it with the other pages: the text is smaller. That’s the first clue. I asked the browser for the page’s width. On every other page, it was 390. On this page: 437. Something was wider than the screen, so the phone zoomed out to fit it, and everything shrank. Scrolling down shows the culprit: the “anything else” box sticks out past the edge. Measured: the text area was 393 pixels wide, and the fieldset around it had grown to 419 pixels, on a screen of 390.
 
 [Repair it here and check it](practice.md#too-wide){ .btn }
 
@@ -55,11 +55,11 @@ Exercise two is a bug I really found while making this chapter. I opened the ord
 
 {{code 14/SunnyCafe/css/style.css 134-149}}
 
-There were two causes, working together. In the HTML, the text area has `cols="40"`, from Chapter 12, which asks for a box about 40 characters wide. On a phone, that’s too wide. And fieldsets have an unusual default. Most boxes shrink to fit their container, but a fieldset, by default, refuses to become narrower than its widest content. So the wide text area pushed the fieldset wider, and the fieldset pushed the page wider. Line 138 fixes that: min width zero allows the fieldset to shrink.
+There were two causes, working together. In the HTML, the text area has `cols="40"`, from Chapter 12, which asks for a box about 40 characters wide. On a phone, that’s too wide. And fieldsets have an unusual default. Most boxes shrink to fit their container, but a fieldset, by default, refuses to become narrower than its widest content. So the wide text area pushed the fieldset wider, and the fieldset pushed the page wider. Line 138 fixes that: `min-width: 0` allows the fieldset to shrink.
 
 {{code 14/SunnyCafe/css/style.css 145-160}}
 
-And lines 158 to 160: text area, max width a hundred percent. The text area can never be wider than its container, whatever cols says. I tested the two lines separately, to be sure both were needed. With only the text area rule, the page was still 437 pixels wide, because the fieldset still refused to shrink. With only the fieldset rule, it was 425. With both: 390. Testing each change on its own, and measuring, is how you find out which part of a fix really works.
+And lines 158 to 160: the text area gets `max-width: 100%`. It can never be wider than its container, whatever `cols` says. I tested the two lines separately, to be sure both were needed. With only the text area rule, the page was still 437 pixels wide, because the fieldset still refused to shrink. With only the fieldset rule, it was 425. With both: 390. Testing each change on its own, and measuring, is how you find out which part of a fix really works.
 
 ### After the fix
 
@@ -75,7 +75,7 @@ And after the fix. The page is 390 pixels wide again, the text is the normal siz
 >
 > A skip link, a named nav, main with an id, visible focus, dark mode and reduced motion. Then check with axe and the keyboard.
 
-Exercise three: make Sunny Café accessible, and make it follow the device’s settings. On every page: add the skip link as the first thing in the body, add `aria-label="Main"` to the nav, and add `id="main"` to the main element. In the stylesheet: the focus visible rule, the skip link rules, a dark mode media query, and a reduced motion one. You’ve seen all of these. Here are the last two.
+Exercise three: make Sunny Café accessible, and make it follow the device’s settings. On every page: add the skip link as the first thing in the body, add `aria-label="Main"` to the nav, and add `id="main"` to the main element. In the stylesheet: the `:focus-visible` rule, the skip link rules, a dark mode media query, and a reduced motion one. You’ve seen all of these. Here are the last two.
 
 [Write it here and check it](practice.md#for-everyone){ .btn }
 
@@ -83,11 +83,11 @@ Exercise three: make Sunny Café accessible, and make it follow the device’s s
 
 {{code 14/SunnyCafe/css/style.css 234-249}}
 
-Section 11 is dark mode, and it’s just the variables, exactly like the night theme from Chapter 13, but switched on automatically by prefers color scheme dark. The brand colour becomes gold, and on brand, the text on top of it, becomes dark, so the header text stays readable.
+Section 11 is dark mode, and it’s just the variables, exactly like the night theme from Chapter 13, but switched on automatically by `prefers-color-scheme: dark`. The brand colour becomes gold, and `--on-brand`, the text on top of it, becomes dark, so the header text stays readable.
 
 {{code 14/SunnyCafe/css/style.css 239-254}}
 
-Section 12 is reduced motion. The café has no animations yet, so this rule is a safety net: if anyone adds a transition or an animation later, it’s switched off for people who ask for less motion. It uses the universal selector, star, and the word important, which you haven’t used before. Exclamation mark important makes a declaration win over normal declarations, whatever their specificity. It’s almost always a bad idea, because it breaks the normal cascade. This is one of the few accepted uses: a safety rule that must win everywhere.
+Section 12 is reduced motion. The café has no animations yet, so this rule is a safety net: if anyone adds a transition or an animation later, it’s switched off for people who ask for less motion. It uses the universal selector, `*`, and the word `!important`, which you haven’t used before. `!important` makes a declaration win over normal declarations, whatever their specificity. It’s almost always a bad idea, because it breaks the normal cascade. This is one of the few accepted uses: a safety rule that must win everywhere.
 
 ### Sunny Café in dark mode, on a phone
 

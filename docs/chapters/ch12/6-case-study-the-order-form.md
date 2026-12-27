@@ -59,7 +59,7 @@ Here’s the form’s test plan, with Chromium’s real responses. Pressing Plac
 
 {{picture 12-078-0 | The order, as received. Terminal real output from FormEcho; $ # after a valid order: coffee, Large, oat milk, 2 cups, for Ana, at 08:15; POST /echo; drink = "coffee"; size = "Large"; extras = "oat-milk"; quantity = "2"; name = "Ana"; pickup = "08:15"; notes = "Two cups, one with oat milk"; shop = "market-street"}}
 
-And here’s the real order, as received. Every field, including the hidden shop, market street. The extra shot wasn’t ticked, so only oat milk was sent. What would the café’s server need to check, given that it can’t trust the browser? That the drink is really on the menu. That the size is small or large. That the quantity is a whole number from 1 to 20. That the pick-up time is within opening hours, and in the future.
+And here’s the real order, as received. Every field, including the hidden shop, `market-street`. The extra shot wasn’t ticked, so only oat milk was sent. What would the café’s server need to check, given that it can’t trust the browser? That the drink is really on the menu. That the size is small or large. That the quantity is a whole number from 1 to 20. That the pick-up time is within opening hours, and in the future.
 
 And that the shop exists. In fact, the price shouldn’t come from the form at all: the server should look it up. That list of checks is exactly the kind of code you wrote in Chapter 10, and you’ll write it for real when TaskFlow receives forms.
 
@@ -89,15 +89,15 @@ If everything’s fine, it tells the browser to go to the task list, which it GE
 4. **Test:** upload a PDF and read what FormEcho reports.
 5. **Extra:** remove the enctype, and compare what arrives.
 
-This chapter’s challenge: Sunny Café is hiring, and needs an application form that accepts a CV. Two fieldsets: about you, with a name and email, and the job, with a role drop-down, an earliest start date, and the CV. The CV uses input `type="file"`, which shows a button to choose a file. `accept=".pdf"` asks the browser to offer only PDF files. It’s a hint for the file picker, not a real check, and the server must check the file too.
+This chapter’s challenge: Sunny Café is hiring, and needs an application form that accepts a CV. Two fieldsets: about you, with a name and email, and the job, with a role drop-down, an earliest start date, and the CV. The CV uses `<input type="file">`, which shows a button to choose a file. `accept=".pdf"` asks the browser to offer only PDF files. It’s a hint for the file picker, not a real check, and the server must check the file too.
 
-A form that sends files needs two things: method post, and the enctype attribute, set to `multipart/form-data`. Enctype means encoding type: how the form’s data is packed into the request. Test it with any PDF, and read what FormEcho reports. Then remove the enctype, and compare.
+A form that sends files needs two things: `method="post"`, and the enctype attribute, set to `multipart/form-data`. Enctype means encoding type: how the form’s data is packed into the request. Test it with any PDF, and read what FormEcho reports. Then remove the enctype, and compare.
 
 [Write it here and check it](practice.md#job-form){ .btn }
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-Here’s one answer. The form, with method post and enctype multipart form data.
+Here’s one answer. The form, with `method="post"` and `enctype="multipart/form-data"`.
 
 {{code 12/FormEcho/wwwroot/apply.html 3-18}}
 
@@ -107,7 +107,7 @@ And the file input, required, accepting PDFs. Its label also tells people what�
 
 {{picture 12-084-1 | Challenge, in the browser. Work with us; you; Full name Sam Example Email; The job; Role Barista Earliest start date Your CV (PDF, at most 2 MB) sample-cv.pdf}}
 
-The real screenshot, filled in. The file input shows a Choose File button, and the name of the chosen file: sample CV `.pdf`, a small made-up file I created for this test.
+The real screenshot, filled in. The file input shows a Choose File button, and the name of the chosen file: `sample-cv.pdf`, a small made-up file I created for this test.
 
 </details>
 
@@ -119,7 +119,7 @@ With the enctype, FormEcho received the text fields, and a real file: `sample-cv
 
 {{picture 12-086-0 | Challenge: with and without enctype. Terminal real output from FormEcho; $ # the same form without enctype; POST /echo; name = "Sam Example"; email = "ana@example.com"; role = "baker"; start = ""; cv = "sample-cv.pdf"}}
 
-Without the enctype, the form still submits without any error. But the server received only the file’s name, as text, and none of its contents. This is a very common mistake, and a confusing one, because nothing looks wrong. So, every form with a file input needs post, and multipart form data.
+Without the enctype, the form still submits without any error. But the server received only the file’s name, as text, and none of its contents. This is a very common mistake, and a confusing one, because nothing looks wrong. So, every form with a file input needs `method="post"`, and `enctype="multipart/form-data"`.
 
 ## Independent practice {: data-t="3705" }
 
@@ -138,7 +138,7 @@ And two independent exercises, described fully on the [practice page](practice.m
 
 {{picture 12-088-0 | Practice B: the real checks. Screenshot. Real output: Chromium's validation messages, then FormEcho's console; $ # date 2026-11-05, when min is 2026-11-09; Value must be 11/09/2026 or later. $ # start time 09:45, with step="1800" (30 minutes, in seconds); Please enter a valid value. The two nearest valid values are 9:30 and 10:00 AM. $ # a valid booking; POST /echo; room = "Large"; DueDate = "2026-11-12"; from = "09:30"; hours = "2"; coffee = "yes"}}
 
-Here’s how the solution behaves, for real. A date before the minimum: value must be 11 oh nine, 2026 or later, shown in this browser’s American format. A start time of 9:45 when step is 1800 seconds, which is 30 minutes: please enter a valid value. The two nearest valid values are 9:30 and ten o’clock. A very helpful message. And a valid booking, as FormEcho received it: the large room, on the twelfth, from 9:30 for two hours, with coffee.
+Here’s how the solution behaves, for real. A date before the minimum: value must be 11/09/2026 or later, shown in this browser’s American format. A start time of 9:45 when `step` is 1800 seconds, which is 30 minutes: please enter a valid value. The two nearest valid values are 9:30 and ten o’clock. A very helpful message. And a valid booking, as FormEcho received it: the large room, on the twelfth, from 9:30 for two hours, with coffee.
 
 ### Practice A: what a solution looks like
 
@@ -182,7 +182,7 @@ And is it a file? Files need post, and the multipart encoding, which you’ll me
 
 {{picture 12-094-0 | Mistake: a password sent with GET. Real output: the browser's address after Log in, and FormEcho's console; $ # Login-get.html uses method="get". After pressing Log in, the address was; :5080/echo; $ # what arrived; GET /echo?user=ana&pass=MySecret%2142; user = "ana"; pass = "MySecret! 42"}}
 
-Second mistake: a login form that uses GET. Here’s the real address after logging in: the password, my secret 42 is right there in the address bar. The exclamation mark was encoded `as % 21`. That address is now in the browser’s history, where anyone using the computer can see it. It may be in server logs, and if the page is shared, the password goes with it. Login forms, and anything private, must always use POST. And on a real site, always over HTTPS, which encrypts the request, whichever method you use.
+Second mistake: a login form that uses GET. Here’s the real address after logging in: the password is right there in the address bar. The exclamation mark was encoded as `%21`. That address is now in the browser’s history, where anyone using the computer can see it. It may be in server logs, and if the page is shared, the password goes with it. Login forms, and anything private, must always use POST. And on a real site, always over HTTPS, which encrypts the request, whichever method you use.
 
 ### Common mistakes, and how to spot them
 
@@ -206,7 +206,7 @@ A placeholder used instead of a label: the hint disappears as soon as someone st
 
 {{code 12/FormEcho/wwwroot/fix-me.html 11-26}}
 
-Your turn to debug. This loyalty club form, fix me `.html`, passes the validator, but it has three mistakes. Find them by reading, then test it in the browser with FormEcho. Look carefully at the name and phone fields: their labels, ids, and names. And at the favourite drink group.
+Your turn to debug. This loyalty club form, `fix-me.html`, passes the validator, but it has three mistakes. Find them by reading, then test it in the browser with FormEcho. Look carefully at the name and phone fields: their labels, ids, and names. And at the favourite drink group.
 
 [Repair it here and check it](practice.md#fix-form){ .btn }
 
@@ -216,11 +216,11 @@ Your turn to debug. This loyalty club form, fix me `.html`, passes the validator
 
 {{picture 12-097-1 | Fix me: what really happened. Screenshot. Real output: Chromium checks, then FormEcho's console; # clicked the Name Label: the focus went to; BODY (nothing happened); $ # ticked Coffee, then Tea: both still ticked? [True, True] (yes, both); $ # what arrived; POST /echo; member = "Carla"; coffee = "coffee"; tea = "tea"}}
 
-Here’s what happened when I tested it for real. Clicking the Name label did nothing: its for says member, but the input’s id is `member-name`. Ticking coffee, then tea, left both ticked: the radio buttons have different names, coffee and tea, so they aren’t one group. And FormEcho received the member’s name, and coffee and tea as two separate fields. But no phone number: the phone input has no name. Three mistakes, and only testing found them.
+Here’s what happened when I tested it for real. Clicking the Name label did nothing: its `for` says `member`, but the input’s id is `member-name`. Ticking coffee, then tea, left both ticked: the radio buttons have different names, coffee and tea, so they aren’t one group. And FormEcho received the member’s name, and coffee and tea as two separate fields. But no phone number: the phone input has no name. Three mistakes, and only testing found them.
 
 {{picture 12-098-0 | Fix me: the fixed form. Real output: the same checks on fix-me-fixed.html; # clicked the Name Label: the focus went to; $ # ticked Coffee, then Tea: [coffee, tea] ticked; [False, True] (only tea); # what arrived; POST /echo; member = "Carla"; phone = "+10000000000"; favourite = "tea"}}
 
-And the fixed version, fix me fixed `.html`, with the label’s for corrected, a name on the phone, and both radio buttons named favourite. The same tests, for real. The label now moves the focus into the box. Ticking tea un-ticks coffee. And FormEcho receives the name, the phone, and one favourite: tea. A simple routine catches all three kinds of mistake: click every label, try every group, and read what the server receives.
+And the fixed version, `fix-me-fixed.html`, with the label’s for corrected, a name on the phone, and both radio buttons named favourite. The same tests, for real. The label now moves the focus into the box. Ticking tea un-ticks coffee. And FormEcho receives the name, the phone, and one favourite: tea. A simple routine catches all three kinds of mistake: click every label, try every group, and read what the server receives.
 
 </details>
 

@@ -19,7 +19,7 @@ lesson: 1
 
 A hotel: the front desk checks your passport (authentication). Your key card opens only your room (authorization).
 
-Two questions, which people often mix up, because the words look alike. Authentication: who are you? It’s about proving an identity. On a website, usually with an email address and a password, after which the site remembers you with a cookie. When it fails, the answer is: please sign in. Authorization: what may you do? It’s about permission. Are you signed in at all? Are you an administrator? Is this task yours? When it fails, the answer is: you’re not allowed. Or, as you’ll see, sometimes: there’s nothing here. Think of a hotel. At the front desk, they check your passport: that’s authentication.
+Two questions, which people often mix up, because the words look alike. Authentication: who are you? It’s about proving an identity. On a website, usually with an email address and a password, after which the site remembers you with a cookie. When it fails, the answer is: “Please sign in.” Authorization: what may you do? It’s about permission. Are you signed in at all? Are you an administrator? Is this task yours? When it fails, the answer is: “You’re not allowed.” Or, as you’ll see, sometimes: “There’s nothing here.” Think of a hotel. At the front desk, they check your passport: that’s authentication.
 
 Then they give you a key card, which opens your room, and not the others: that’s authorization. You need both, and they’re separate steps.
 
@@ -61,7 +61,7 @@ And passkeys: a secret key stored by your device, unlocked with your fingerprint
 
 {{picture 25-007-0 | A diagram. POST /account/signin sends email and password. The server checks them against the stored hash, and answers with Set-Cookie: TaskFlow.SignIn, encrypted: user id, name, role. On every later request the browser sends the cookie back, UseAuthentication decrypts it into HttpContext.User, and your code knows who it is.}}
 
-There’s a basic problem to solve first. As you learned in Chapter 16, HTTP forgets: every request stands alone. So how does a site remember that you signed in a minute ago? With a cookie. Here’s the whole journey. You send your email and password, once, with a POST. The server checks them, against what it stored when you registered. If they’re right, the response includes a Set Cookie header. The cookie holds a few facts about you, like your user id and name, encrypted so that nobody can read or change them. From then on, the browser sends that cookie back automatically, with every request to the site. On each request, ASP.NET Core’s authentication middleware decrypts it, and turns it into `HttpContext.User`: the signed-in person.
+There’s a basic problem to solve first. As you learned in Chapter 16, HTTP forgets: every request stands alone. So how does a site remember that you signed in a minute ago? With a cookie. Here’s the whole journey. You send your email and password, once, with a POST. The server checks them, against what it stored when you registered. If they’re right, the response includes a `Set-Cookie` header. The cookie holds a few facts about you, like your user id and name, encrypted so that nobody can read or change them. From then on, the browser sends that cookie back automatically, with every request to the site. On each request, ASP.NET Core’s authentication middleware decrypts it, and turns it into `HttpContext.User`: the signed-in person.
 
 And your code can ask who it is. Your password travelled once. After that, the cookie is your proof of identity, which is why it must be protected, as you’ll see.
 
@@ -74,7 +74,7 @@ And your code can ask who it is. Your password travelled once. After that, the c
 | Email | ana@example.com | showing her address |
 | Role | Admin (first user only) | `[Authorize(Roles = "Admin")]` |
 
-The facts inside the cookie are called claims. Here are the four TaskFlow uses. Each claim is a type and a value, like a line on an identity card. Name Identifier: the user’s id. Every query for tasks uses it. Name: the display name, which the menu shows. Email: her address. And Role: Admin, but only for the first user. The authorization system reads it for admin pages. Together, the claims make up `HttpContext.User`. They’re decided by the server at sign-in, encrypted, and can’t be changed by the browser.
+The facts inside the cookie are called claims. Here are the four TaskFlow uses. Each claim is a type and a value, like a line on an identity card. `NameIdentifier`: the user’s id. Every query for tasks uses it. `Name`: the display name, which the menu shows. `Email`: her address. And `Role`: Admin, but only for the first user. The authorization system reads it for admin pages. Together, the claims make up `HttpContext.User`. They’re decided by the server at sign-in, encrypted, and can’t be changed by the browser.
 
 ### The plan for this chapter
 
@@ -112,19 +112,19 @@ And another website submitting a hidden form. The anti-forgery token, from Chapt
 
 Before writing any sign-in code, the most important rule about passwords: never store them. Not in the database, not in a log, not in an email. Why so strict? Because databases leak. Backups get copied, servers get broken into, an employee takes a file home. And people reuse passwords: the password for your little task app is often the password for their email. So we plan for the day the database leaks, and make sure that, even then, nobody learns the passwords.
 
-What we store instead is something that can check a password, but can’t be turned back into it. Let’s build up to it with experiments, in Password Lab.
+What we store instead is something that can check a password, but can’t be turned back into it. Let’s build up to it with experiments, in `PasswordLab`.
 
 ### A hash: a fingerprint of text
 
 {{picture 25-012-0 | A diagram. The text “password123”, any text of any length, goes into a hash function: same input, same output, and from the output no way back. Out comes EF92B778BAFE771E…, always the same length.}}
 
-First, the idea of a hash, because everything else builds on it. You give a hash function any text, of any length. It mixes it up in a precise, repeatable way. The same input always gives the same output. And it’s one-way: from the output, there’s no calculation that gives back the input. The output is always the same length, like a fingerprint: it identifies the text, without containing it. To check a password, you don’t need the original: you hash what was typed, and compare fingerprints. The beginning shown here is the real SHA 256 of password 123 as you’ll see in the lab.
+First, the idea of a hash, because everything else builds on it. You give a hash function any text, of any length. It mixes it up in a precise, repeatable way. The same input always gives the same output. And it’s one-way: from the output, there’s no calculation that gives back the input. The output is always the same length, like a fingerprint: it identifies the text, without containing it. To check a password, you don’t need the original: you hash what was typed, and compare fingerprints. The beginning shown here is the real SHA-256 hash of `password123`, as you’ll see in the lab.
 
 ### PasswordLab.csproj: ASP.NET Core’s hasher, in a console app
 
 {{code 25/PasswordLab/PasswordLab.csproj 1-15}}
 
-A small console app. One unusual line: a `FrameworkReference` to `Microsoft.ASP`.NET `Core.App`. That gives a console program access to everything that comes with ASP.NET Core, including the password hasher we’ll use. No extra package to install: it’s part of .NET.
+A small console app. One unusual line: a `FrameworkReference` to `Microsoft.AspNetCore.App`. That gives a console program access to everything that comes with ASP.NET Core, including the password hasher we’ll use. No extra package to install: it’s part of .NET.
 
 ### What a leak looks like with plain passwords
 
@@ -138,7 +138,7 @@ The first experiment just prints what a leaked table looks like if passwords are
 
 {{code 25/PasswordLab/Program.cs 21-27}}
 
-First idea: a hash. A hash function turns any text into a fixed-length fingerprint, and it only works one way: from the fingerprint, you can’t calculate the text. SHA 256 is a well-known one. Here: the hash of password 123 twice, and of password 124.
+First idea: a hash. A hash function turns any text into a fixed-length fingerprint, and it only works one way: from the fingerprint, you can’t calculate the text. SHA-256 is a well-known one. Here: the hash of `password123` twice, and of `password124`.
 
 ### Hashing is not encryption
 
@@ -162,7 +162,7 @@ password123  -> EF92B778BAFE771E89245B89ECBC08A44A4E166C06659911881F383D4473E94F
 password124  -> 33631376724E5D5480FA397DFCF03B66AD47B934AB495174D7058C38F2BB0087
 ```
 
-64 hexadecimal characters each. Change one letter, and the whole fingerprint changes. To check a password, you hash what was typed, and compare. So far so good. But look at the first two lines: the same password always gives the same hash. In a leaked table, everyone with password 123 would have identical hashes, so you’d see at once who shares a password. And there’s something worse.
+64 hexadecimal characters each. Change one letter, and the whole fingerprint changes. To check a password, you hash what was typed, and compare. So far so good. But look at the first two lines: the same password always gives the same hash. In a leaked table, everyone with `password123` would have identical hashes, so you’d see at once who shares a password. And there’s something worse.
 
 ### Experiment: lookup — cracking with a table
 
@@ -173,7 +173,7 @@ F49EEBBDC2D2DA9F… -> (not in the table)
 1C8BFE8F801D7974… -> letmein
 ```
 
-An attacker can hash a list of common passwords once, in advance, and keep a table: hash to password. Then cracking a leaked hash is just looking it up. This experiment does that with five common passwords. Two of the three leaked hashes are found instantly: password 123 and let me in. Only the unusual one survived. Real attackers use lists of millions of real passwords from earlier leaks.
+An attacker can hash a list of common passwords once, in advance, and keep a table: hash to password. Then cracking a leaked hash is just looking it up. This experiment does that with five common passwords. Two of the three leaked hashes are found instantly: `password123` and `letmein`. Only the unusual one survived. Real attackers use lists of millions of real passwords from earlier leaks.
 
 ### Quick check
 
@@ -187,7 +187,7 @@ AQAAAAIAAYagAAAAEMlEs/O11nwCxLYLaLSNPrLtqPjt5LbinvBD/YjU33GN6yVZqk0R21pFTHb0fiDU
 AQAAAAIAAYagAAAAEGn9dOl5QbufnSDhjzNVH1GEuZk4azx6u2fE/lqjkYCFblf2pr279egLzDj8rKYtzw==
 ```
 
-Now ASP.NET Core’s `PasswordHasher`, the same one ASP.NET Core Identity uses. Hash password 123, twice. Two completely different results. Each time, the hasher picks a random value, called a salt, mixes it with the password, and stores the salt inside the result. So identical passwords no longer have identical hashes, and a precomputed table is useless: the attacker would need a separate table for every possible salt. Both strings start the same, AQAAAAIAAYag, because the beginning describes the method, as the next experiment shows.
+Now ASP.NET Core’s `PasswordHasher`, the same one ASP.NET Core Identity uses. Hash `password123`, twice. Two completely different results. Each time, the hasher picks a random value, called a salt, mixes it with the password, and stores the salt inside the result. So identical passwords no longer have identical hashes, and a precomputed table is useless: the attacker would need a separate table for every possible salt. Both strings start the same, `AQAAAAIAAYag`, because the beginning describes the method, as the next experiment shows.
 
 ### Salt: why every result is different
 
@@ -209,7 +209,7 @@ right password: Success
 wrong password: Failed
 ```
 
-Right password: Success. Capital S: Failed. Passwords are case-sensitive, unlike our email addresses. There’s also a third possible answer, Success Rehash Needed, meaning: correct, but stored with old settings. TaskFlow will use it to upgrade old hashes quietly.
+Right password: `Success`. Capital S: `Failed`. Passwords are case-sensitive, unlike our email addresses. There’s also a third possible answer, `SuccessRehashNeeded`, meaning: correct, but stored with old settings. TaskFlow will use it to upgrade old hashes quietly.
 
 ### SuccessRehashNeeded: upgrading old hashes quietly
 
@@ -218,7 +218,7 @@ Right password: Success. Capital S: Failed. Passwords are case-sensitive, unlike
 3. **Hash it again now:** with today’s settings.
 4. **Save the new hash:** nobody notices.
 
-Why does `SuccessRehashNeeded` exist? Over the years, computers get faster, and the recommended number of rounds goes up. `PasswordHasher`’s defaults have been raised before. A hash stored years ago used the older settings. When that user signs in, with the correct password, the hasher says: correct, but old. At that moment, and only then, you have the real password in hand, so you can hash it again with today’s settings. And save it. Over time, every active user’s hash is upgraded, without anyone being asked to change their password. TaskFlow does this in Check Async.
+Why does `SuccessRehashNeeded` exist? Over the years, computers get faster, and the recommended number of rounds goes up. `PasswordHasher`’s defaults have been raised before. A hash stored years ago used the older settings. When that user signs in, with the correct password, the hasher says: correct, but old. At that moment, and only then, you have the real password in hand, so you can hash it again with today’s settings. And save it. Over time, every active user’s hash is upgraded, without anyone being asked to change their password. TaskFlow does this in `CheckAsync`.
 
 ### Experiment: inside — what the stored text contains
 
@@ -233,7 +233,7 @@ salt:            FFEF79C04AB673B7FE01A655C772CCF7
 derived key:     32 bytes
 ```
 
-What’s inside that string? This experiment decodes it. 61 bytes. A format marker: one, for version three of the format. The PRF, the function used inside: two, meaning SHA 512. Iterations: 100 thousand. A sixteen-byte salt, different every time. And the 32 bytes of the result. The key number is the iterations. The hasher doesn’t hash once: it runs the hash function a hundred thousand times in a row, using a method called PBKDF two. That’s deliberately slow. Everything needed to check a password is stored in this one string, so the settings can be raised in future versions, and old hashes still verify.
+What’s inside that string? This experiment decodes it. 61 bytes. A format marker: one, for version three of the format. The PRF, the function used inside: two, meaning SHA-512. Iterations: 100 thousand. A sixteen-byte salt, different every time. And the 32 bytes of the result. The key number is the iterations. The hasher doesn’t hash once: it runs the hash function a hundred thousand times in a row, using a method called PBKDF2. That’s deliberately slow. Everything needed to check a password is stored in this one string, so the settings can be raised in future versions, and old hashes still verify.
 
 ### Quick check
 
@@ -247,20 +247,20 @@ SHA-256:        1,000,000 guesses in 1,410 ms
 PasswordHasher: 20 guesses in 1,830 ms (about 91.5 ms each)
 ```
 
-Why slow? This experiment measures it, on the computer that made this book. 1,000,000 guesses in 1,410 milliseconds for plain SHA 256. And `PasswordHasher`: 20 guesses in 1,830 milliseconds (about 91.5 milliseconds each). For your app, a fraction of a second per sign-in doesn’t matter: people sign in rarely. For an attacker trying millions of guesses against a leaked hash, it’s the difference between minutes and years. Attackers use much faster hardware than this, so the absolute numbers change, but the ratio is the point: each guess costs the attacker the same hundred thousand rounds that your server pays once.
+Why slow? This experiment measures it, on the computer that made this book. 1,000,000 guesses in 1,410 milliseconds for plain SHA-256. And `PasswordHasher`: 20 guesses in 1,830 milliseconds (about 91.5 milliseconds each). For your app, a fraction of a second per sign-in doesn’t matter: people sign in rarely. For an attacker trying millions of guesses against a leaked hash, it’s the difference between minutes and years. Attackers use much faster hardware than this, so the absolute numbers change, but the ratio is the point: each guess costs the attacker the same hundred thousand rounds that your server pays once.
 
 ### Guided exercise 1: run the password experiments
 
 | Step | Do this | You should see |
 | --- | --- | --- |
-| 1 | `cd ch25/code/PasswordLab`; `dotnet build` | Build succeeded |
+| 1 | `cd code/25/PasswordLab`; `dotnet build` | Build succeeded |
 | 2 | `dotnet run -- sha256` | the first two lines are identical |
 | 3 | `dotnet run -- hash-twice` (run it twice) | four different strings, all starting AQAAAAIAAYag |
 | 4 | `dotnet run -- verify` | Success, then Failed |
 | 5 | `dotnet run -- inside` | iterations: 100,000; salt: 16 bytes |
 | 6 | `dotnet run -- speed` | your own computer’s numbers |
 
-Guided exercise one: run the experiments yourself, and compare with what you saw. Build Password Lab. Run the SHA 256 experiment, and check that the same password gives the same hash. Run hash twice, two times. Four different results, all starting the same way. Verify: success, then failed for the wrong capital letter. Inside: check the iterations and the salt length. And speed: your numbers will differ from mine, because your computer is different. The ratio is what matters. Try changing the experiments: a longer password, a different one.
+Guided exercise one: run the experiments yourself, and compare with what you saw. Build `PasswordLab`. Run the SHA-256 experiment, and check that the same password gives the same hash. Run hash twice, two times. Four different results, all starting the same way. Verify: success, then failed for the wrong capital letter. Inside: check the iterations and the salt length. And speed: your numbers will differ from mine, because your computer is different. The ratio is what matters. Try changing the experiments: a longer password, a different one.
 
 ### Passwords: what to remember
 
@@ -281,7 +281,7 @@ Passwords, in five lines. Never store passwords, only something that can check t
 | Guesses per second (measured) | 709,220 | 10.9 |
 | Every 6-letter lowercase password (26⁶ = 308,915,776) | 7 minutes | 327 days |
 
-Let’s turn the measurement into something concrete, with simple arithmetic on the numbers this computer produced. Guesses per second: about 709,220 with SHA 256 and about 11 with `PasswordHasher`, on one processor core. Now, every possible password of six small letters: 26 to the power six, about 300 million. With SHA 256 trying them all takes about 7 minutes. With `PasswordHasher`, about 327 days. Real attackers have far faster hardware, and many machines, so divide both numbers by a lot. But the ratio stays, and a long password multiplies the work enormously: every extra letter multiplies it by 26.
+Let’s turn the measurement into something concrete, with simple arithmetic on the numbers this computer produced. Guesses per second: about 709,220 with SHA-256, and about 11 with `PasswordHasher`, on one processor core. Now, every possible password of six small letters: 26 to the power six, about 300 million. With SHA-256, trying them all takes about 7 minutes. With `PasswordHasher`, about 327 days. Real attackers have far faster hardware, and many machines, so divide both numbers by a lot. But the ratio stays, and a long password multiplies the work enormously: every extra letter multiplies it by 26.
 
 ### Password rules for any app you build
 
@@ -307,7 +307,7 @@ Here are the password rules to follow in every app you build. Store a salted, sl
 
 TaskFlow requires 10+ characters and nothing else. Length is what counts.
 
-Which is better: short and complicated, or long and simple? P at ssw zero rd exclamation mark looks complicated, but the substitutions are exactly what attackers try first, and passwords like it appear in every leaked list. And because they’re hard to remember, people reuse them. Blue bicycle 77 is easy to remember, and much longer, which multiplies the number of possibilities an attacker must try. Better still: a long random password from a password manager, which the autocomplete attributes in our forms help with. That’s why TaskFlow asks for at least ten characters, and nothing else. Ben’s password in the tests is blue bicycle 77.
+Which is better: short and complicated, or long and simple? `P@ssw0rd!` looks complicated, but the substitutions are exactly what attackers try first, and passwords like it appear in every leaked list. And because they’re hard to remember, people reuse them. `blue bicycle 77` is easy to remember, and much longer, which multiplies the number of possibilities an attacker must try. Better still: a long random password from a password manager, which the autocomplete attributes in our forms help with. That’s why TaskFlow asks for at least ten characters, and nothing else. Ben’s password in the tests is `blue bicycle 77`.
 
 ### Checking against leaked passwords
 

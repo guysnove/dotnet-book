@@ -28,11 +28,11 @@ Here’s every check a request now passes through, from the outside in. The midd
 
 {{code 25/TaskFlow/Services/CurrentUser.cs 6-19}}
 
-First, a small service that answers: who is signed in, for this request? `ICurrentUser` has two members: `IsSignedIn`, and Id. The implementation uses `IHttpContextAccessor`, which gives any service access to the current request’s Http Context, and so to User: the Claims Principal built from the cookie. That’s why `Program.cs` registered Add Http Context Accessor.
+First, a small service that answers: who is signed in, for this request? `ICurrentUser` has two members: `IsSignedIn`, and `Id`. The implementation uses `IHttpContextAccessor`, which gives any service access to the current request’s `HttpContext`, and so to `User`: the `ClaimsPrincipal` built from the cookie. That’s why `Program.cs` called `AddHttpContextAccessor`.
 
 {{code 25/TaskFlow/Services/CurrentUser.cs 14-29}}
 
-Id reads the `NameIdentifier` claim, the one we stored at sign-in, and turns it into an int. If nobody is signed in, it throws. That’s deliberate. Asking for the user’s id when nobody is signed in is a bug, and a loud exception is much better than quietly using zero, or null, and showing the wrong data.
+`Id` reads the `NameIdentifier` claim, the one we stored at sign-in, and turns it into an `int`. If nobody is signed in, it throws. That’s deliberate. Asking for the user’s id when nobody is signed in is a bug, and a loud exception is much better than quietly using zero, or `null`, and showing the wrong data.
 
 ### Quick check
 
@@ -42,7 +42,7 @@ Id reads the `NameIdentifier` claim, the one we stored at sign-in, and turns it 
 
 {{code 25/TaskFlow/Services/EfTaskRepository.cs 22-37}}
 
-The task repository gets I Current User through its constructor. And one private method, `MyTasks`: the tasks where `userId` is the signed-in user’s id. Every query in the repository starts from `MyTasks`, instead of from `_db.Tasks`.
+The task repository gets `ICurrentUser` through its constructor. And one private method, `MyTasks`: the tasks where `UserId` is the signed-in user’s id. Every query in the repository starts from `MyTasks`, instead of from `_db.Tasks`.
 
 {{code 25/TaskFlow/Services/EfTaskRepository.cs 31-46}}
 
@@ -52,7 +52,7 @@ The task repository gets I Current User through its constructor. And one private
 
 {{code 25/TaskFlow/Services/EfTaskRepository.cs 66-75}}
 
-A subtle change in `UpdateAsync`. Until now, it used `_db.Tasks.FindAsync`, of the id. `FindAsync` can only search by the primary key: there’s no way to add, and it’s mine. So it’s replaced by `MyTasks`, `.FirstOrDefaultAsync`, by id. Still tracked, so the update works as before. Delete Async and Mark Done Async changed the same way, and Add Async sets User Id to the current user. The controllers didn’t change at all. They still ask the repository for task three, and get it, or null.
+A subtle change in `UpdateAsync`. Until now, it used `_db.Tasks.FindAsync(id)`. `FindAsync` can only search by the primary key: there’s no way to add “and it’s mine”. So it’s replaced by `FirstOrDefaultAsync` on `MyTasks`, by id. Still tracked, so the update works as before. `DeleteAsync` and `MarkDoneAsync` changed the same way, and `AddAsync` sets `UserId` to the current user. The controllers didn’t change at all. They still ask the repository for task 3, and get it, or `null`.
 
 The rule about ownership lives in one place, in the data layer, where it can’t be skipped by a controller that forgets.
 
@@ -62,7 +62,7 @@ The rule about ownership lives in one place, in the data layer, where it can’t
 
 {{code 25/TaskFlow/Services/EfProjectRepository.cs 20-24}}
 
-The project repository got exactly the same treatment: `MyProjects`, the user’s projects, as the starting point of every query. Get Summaries, Get Choices, Find, Find With Tasks, Name Taken, Update and Delete all start from it. So Name Taken now checks names among your own projects only, matching the new two-column unique index.
+The project repository got exactly the same treatment: `MyProjects`, the user’s projects, as the starting point of every query. Every method starts from it: the summaries, the choices, finding, updating, and deleting. So `NameTakenAsync` now checks names among your own projects only, matching the new two-column unique index.
 
 ### Quick check
 
@@ -88,7 +88,7 @@ And in the SQL: the same query as last chapter, with one more line. `WHERE t.Use
 
 {{picture 25-129-0 | Screenshot. Ben, just registered, in a second browser. “Welcome to TaskFlow, Ben!” 0 of 0 tasks still to do. “No tasks yet. Add your first one!”}}
 
-Then a second person, Ben, registered in a separate browser. Welcome to TaskFlow, Ben. Zero of zero tasks. He doesn’t see any of Ana’s five. He’s not the first user, so there’s no Accounts link either. He added one task of his own: fix bike.
+Then a second person, Ben, registered in a separate browser. His list says zero of zero tasks. He doesn’t see any of Ana’s five. He’s not the first user, so there’s no Accounts link either. He added one task of his own: “Fix bike”.
 
 ### Meanwhile, Ana’s list
 
@@ -100,7 +100,7 @@ For comparison, at the same moment, Ana’s list: her five tasks, with their pro
 
 {{picture 25-131-0 | Screenshot. Ben opens /tasks/1, which is Ana’s “Write report”. The answer: “Page not found. Sorry, there’s nothing at this address.”}}
 
-Now Ben gets curious, and types `/tasks/1` in the address bar. Task one is Ana’s write report. The answer: page not found. The console logged: task one was requested but doesn’t exist. From the controller’s point of view, for Ben, it doesn’t exist. Why not 403 forbidden? Because forbidden would confirm that task one exists, and belongs to someone else. 404 reveals nothing. For other people’s private data, not found is the usual, and safer, answer. Ben’s attempt at `/projects/1`, Ana’s Office move, got the same.
+Now Ben gets curious, and types `/tasks/1` in the address bar. Task 1 is Ana’s “Write report”. The answer: page not found. The console logged a warning that task 1 doesn’t exist. From the controller’s point of view, for Ben, it doesn’t exist. Why not 403, forbidden? Because 403 would confirm that task 1 exists, and belongs to someone else. 404 reveals nothing. For other people’s private data, not found is the usual, and safer, answer. Ben’s attempt at `/projects/1`, Ana’s “Office move”, got the same.
 
 ### Quick check
 
@@ -110,7 +110,7 @@ Now Ben gets curious, and types `/tasks/1` in the address bar. Task one is Ana�
 
 {{picture 25-133-0 | Screenshot. Ben’s form Add a task, changed to send ProjectId = 1. A red box says “Please choose a project from the list.”}}
 
-Then Ben changed the add task form in his browser, adding Ana’s project id to the drop-down, to put a task into her project. Refused: please choose a project from the list. Last chapter’s Check Project Exists Async uses the project repository, which now only finds Ben’s own projects. Another rule that needs data, which became an ownership check for free.
+Then Ben changed the add task form in his browser, adding Ana’s project id to the drop-down, to put a task into her project. Refused, with a message to choose a project from the list. Last chapter’s `CheckProjectExistsAsync` uses the project repository, which now only finds Ben’s own projects. Another rule that needs data, which became an ownership check for free.
 
 ### Guided exercise 4: the two-account test
 
@@ -131,11 +131,11 @@ Guided exercise four: the two-account test, which you’ll repeat on every app y
 
 {{code 25/TaskFlow/Controllers/AdminController.cs 5-20}}
 
-Some pages aren’t about whose data, but about what kind of user you are. An administrator’s page, listing every account. The attribute: Authorize, `Roles = "Admin"`. Only a user whose cookie has a role claim with the value Admin may use this controller.
+Some pages aren’t about whose data, but about what kind of user you are. An administrator’s page, listing every account. The attribute: `[Authorize(Roles = "Admin")]`. Only a user whose cookie has a role claim with the value Admin may use this controller.
 
 {{code 25/TaskFlow/Controllers/AdminController.cs 19-34}}
 
-The action lists users with a projection: id, email, name, date, admin, and the number of tasks, counted by the database. Notice it uses the context directly, without My Tasks: an administrator’s page is deliberately about everyone. That’s exactly the kind of query that deserves an attribute in front of it.
+The action lists users with a projection: id, email, name, date, admin, and the number of tasks, counted by the database. Notice it uses the context directly, without `MyTasks`: an administrator’s page is deliberately about everyone. That’s exactly the kind of query that deserves an attribute in front of it.
 
 ### Roles: kinds of users
 
@@ -150,13 +150,13 @@ Ownership answers: whose data is this? Roles answer a different question: what k
 - **A role check, written in place:** `[Authorize(Roles = "Admin")]` on each controller that needs it.
 - **A named policy:** `AddPolicy("CanManageAccounts", p => p.RequireRole("Admin"))`, then `[Authorize(Policy = "CanManageAccounts")]`.
 
-A role written directly in the attribute is fine for one page. As apps grow, you’ll meet named policies. A policy gives a rule a name, like can manage accounts, defined once in `Program.cs`, for example as require role Admin. Controllers then say `[Authorize(Policy = "CanManageAccounts")]`. If the rule changes later, perhaps to admins or support staff, you change one place. The fallback policy you wrote earlier is a policy too, just without a name. TaskFlow doesn’t need named policies yet, but now you’ll recognise them.
+A role written directly in the attribute is fine for one page. As apps grow, you’ll meet named policies. A policy gives a rule a name, like `CanManageAccounts`, defined once in `Program.cs`, for example as `RequireRole("Admin")`. Controllers then say `[Authorize(Policy = "CanManageAccounts")]`. If the rule changes later, perhaps to admins or support staff, you change one place. The fallback policy you wrote earlier is a policy too, just without a name. TaskFlow doesn’t need named policies yet, but now you’ll recognise them.
 
 ### Ben opens /admin/users: not allowed
 
 {{picture 25-139-0 | Screenshot. Ben opens /admin/users. The page says “Sorry, you can’t open that page. You’re signed in, but your account isn’t allowed to use that page.”}}
 
-Ben opens `/admin/users`. He’s signed in, but he isn’t an admin. The cookie handler sent him to the Access Denied Path: `/account/denied`, with the return URL. Sorry, you can’t open that page. Signed in, but not allowed: authorization, not authentication.
+Ben opens `/admin/users`. He’s signed in, but he isn’t an admin. The cookie handler sent him to the `AccessDeniedPath`: `/account/denied`, with the return URL. The page tells him politely that he can’t open it. Signed in, but not allowed: authorization, not authentication.
 
 ### Quick check
 
@@ -172,13 +172,13 @@ Ana, the first user, opens the same page: both accounts, Ana with five tasks, an
 
 {{code 25/TaskFlow/Views/Admin/Users.cshtml 1-16}}
 
-The admin page’s view: a table of `UserSummary` records, with the date formatted, and yes for admins. Nothing special, which is the point: authorization happened before the action ran. The view never has to wonder who’s looking.
+The admin page’s view: a table of `UserSummary` records, with the date formatted, and “yes” for admins. Nothing special, which is the point: authorization happened before the action ran. The view never has to wonder who’s looking.
 
 ### Views/Account/Denied.cshtml
 
 {{code 25/TaskFlow/Views/Account/Denied.cshtml 1-7}}
 
-And the access denied page, the Access Denied Path’s view. Short and polite: you’re signed in, but your account isn’t allowed to use that page, and a way back. It doesn’t say which role was missing: that would be information for an attacker, and no use to a normal user.
+And here’s the view of the access denied page. Short and polite: you’re signed in, but your account isn’t allowed to use that page, and a way back. It doesn’t say which role was missing: that would be information for an attacker, and no use to a normal user.
 
 ### Ways to say who may use something
 
@@ -189,7 +189,7 @@ And the access denied page, the Access Denied Path’s view. Short and polite: y
 | `[Authorize(Roles = …)]` | AdminController | kinds of users |
 | A filter in the data layer | `MyTasks()`, `MyProjects()` | whose data |
 
-TaskFlow now uses four different ways to decide who may use what. Here they are together. The fallback policy: everything needs a signed-in user, by default. `AllowAnonymous`: the exceptions, the public pages. Authorize with Roles: pages for a kind of user, like administrators. And a filter in the data layer, for whose data it is. Attributes can’t do this last one: they don’t know which task an id refers to, or who owns it. That’s why the case study’s bug was in a query, not in a controller.
+TaskFlow now uses four different ways to decide who may use what. Here they are together. The fallback policy: everything needs a signed-in user, by default. `AllowAnonymous`: the exceptions, the public pages. `[Authorize]` with `Roles`: pages for a kind of user, like administrators. And a filter in the data layer, for whose data it is. Attributes can’t do this last one: they don’t know which task an id refers to, or who owns it. That’s why the case study’s bug was in a query, not in a controller.
 
 ### Guided exercise 5: an admin page
 
@@ -202,7 +202,7 @@ TaskFlow now uses four different ways to decide who may use what. Here they are 
 | 5 | Add `show-when="admin"` to the menu item | only the admin sees “Accounts” |
 | 6 | Make the second user admin in sqlite3; reload | still denied, until they sign in again |
 
-Guided exercise five: roles, in your own TaskFlow. Add `IsAdmin`, and make the first user an administrator. Add the role claim at sign-in. Add the admin controller, with the Authorize attribute, and its view. Test it as the second user: you should land on the access denied page. Show the menu item only to admins. And then an experiment: make the second user an admin directly in the database, with an update in sqlite3, and reload the page. Predict first.
+Guided exercise five: roles, in your own TaskFlow. Add `IsAdmin`, and make the first user an administrator. Add the role claim at sign-in. Add the admin controller, with the `[Authorize]` attribute, and its view. Test it as the second user: you should land on the access denied page. Show the menu item only to admins. And then an experiment: make the second user an admin directly in the database, with an `UPDATE` in sqlite3, and reload the page. Predict first.
 
 You should find they’re still denied, because their cookie has no role claim, until they sign out and in again. The cookie is a copy, as you’ll see again at the end of the chapter.
 
@@ -212,7 +212,7 @@ You should find they’re still denied, because their cookie has no role claim, 
 
 {{picture 25-146-0 | Screenshot. The sign-in page after five wrong passwords for Ben, and then the right one: “Too many wrong passwords. Please wait a few minutes, then try again.”}}
 
-And the guessing limit, tested. Five wrong passwords for Ben’s account, each answered: email or password is incorrect. Then Ben’s real password. Too many wrong passwords. Please wait a few minutes, then try again. The console: user two locked out after 5 wrong passwords. Even the right password is refused during the lockout, otherwise an attacker could keep guessing, and the lock would mean nothing. The cost is that an attacker can lock someone out on purpose, for five minutes. That’s why the lock is short, rather than permanent: it slows guessing to about one try a minute, without trapping people for long.
+And the guessing limit, tested. Five wrong passwords for Ben’s account, each answered with the usual message. Then Ben’s real password. The answer: too many wrong passwords, with a request to wait a few minutes. The console says that user 2 was locked out after 5 wrong passwords. Even the right password is refused during the lockout, otherwise an attacker could keep guessing, and the lock would mean nothing. The cost is that an attacker can lock someone out on purpose, for five minutes. That’s why the lock is short, rather than permanent: it slows guessing to about one try a minute, without trapping people for long.
 
 ## Whose data? {: data-t="5334" }
 
@@ -224,7 +224,7 @@ And the guessing limit, tested. Five wrong passwords for Ben’s account, each a
 - Roles for kinds of users.
 - Lockout slows guessing; keep it short.
 
-Authorization, in five lines. The current user’s id comes from the Name Identifier claim. Every query starts from a starting point filtered by owner. Other people’s data is answered with 404. Roles, in Authorize attributes, protect pages for kinds of users. And a short lockout slows guessing without trapping people.
+Authorization, in five lines. The current user’s id comes from the `NameIdentifier` claim. Every query starts from a starting point filtered by owner. Other people’s data is answered with 404. Roles, in `[Authorize]` attributes, protect pages for kinds of users. And a short lockout slows guessing without trapping people.
 
 ## Signing in {: data-t="5364" }
 

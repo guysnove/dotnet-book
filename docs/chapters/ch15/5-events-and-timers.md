@@ -11,11 +11,11 @@ lesson: 5
 
 {{code 15/Events/script.js 1-16}}
 
-Now events: making the page react. This page is a loyalty card: a button that adds a stamp, a status paragraph, and a name box. Lines 2 and 3 find the button and the status paragraph. Line 5: `addEventListener`. It means: when this event happens on this element, run this function. The event is click, and the function is an arrow function. The browser stores the function, and calls it every time the button is clicked. Not now: later. Inside, lines 6 to 12: add one to stamps. At ten, show the free coffee message, and disable the button. Otherwise, show the count. Line 13 logs each click.
+Now events: making the page react. This page is a loyalty card: a button that adds a stamp, a status paragraph, and a name box. Lines 2 and 3 find the button and the status paragraph. Line 5: `addEventListener`. It means: when this event happens on this element, run this function. The event is click, and the function is an arrow function. The browser stores the function, and calls it every time the button is clicked. Not now: later. Inside, lines 6 to 12: add one to `stamps`. At ten, show the free coffee message, and disable the button. Otherwise, show the count. Line 13 logs each click.
 
 {{code 15/Events/script.js 7-22}}
 
-And lines 19 to 22 listen to a different event: input, which happens every time the text in a box changes, as the person types. The preview shows the trimmed name, or nobody yet, using the double bar, which means or. If the name is empty, which is falsy, the text after the double bar is used.
+And lines 19 to 22 listen to a different event: `input`, which happens every time the text in a box changes, as the person types. The preview shows the trimmed name, or “nobody yet”, using the double bar, `||`, which means or. If the name is empty, which is falsy, the text after the double bar is used.
 
 ### After three clicks, and typing a name
 
@@ -36,15 +36,15 @@ That tells screen readers to announce the new text when it changes, so a blind c
 | `keydown` | a key is pressed | keyboard shortcuts |
 | `DOMContentLoaded` | the HTML has been read | not needed with defer |
 
-Here are the events you’ll use most. Click: a button or a link was pressed, by any means: a mouse, Enter, Space, or a finger. Input: the value of a box, a list, or a checkbox changed. Perfect for anything live. Change: similar, but for text boxes, it only happens when the person finishes and leaves the box. Submit: a form is being sent. It happens on the form, not the button, whether the person clicks the button or presses Enter in a box. It’s the right event for checking a form. Key down: a key was pressed.
+Here are the events you’ll use most. `click`: a button or a link was pressed, by any means: a mouse, Enter, Space, or a finger. `input`: the value of a box, a list, or a checkbox changed. Perfect for anything live. `change`: similar, but for text boxes, it only happens when the person finishes and leaves the box. `submit`: a form is being sent. It happens on the form, not the button, whether the person clicks the button or presses Enter in a box. It’s the right event for checking a form. `keydown`: a key was pressed.
 
-And `DOMContentLoaded`: the HTML has been read. Older tutorials wrap all their code in it. With defer, you don’t need it, because a deferred script already waits for the HTML.
+And `DOMContentLoaded`: the HTML has been read. Older tutorials wrap all their code in it. With `defer`, you don’t need it, because a deferred script already waits for the HTML.
 
 ### MenuFilter: hiding items, and one listener for many buttons
 
 {{code 15/MenuFilter/script.js 1-16}}
 
-Two more event techniques, on a menu page. Each item is an li, with a `data-veg` attribute, yes or no, and an Add button. There’s also a vegetarian only checkbox, and a basket line. Lines 2 to 7: when the checkbox changes, loop over every li, with `querySelectorAll`, and set its hidden property. Hidden is an HTML attribute: hidden elements aren’t shown, and screen readers skip them too. Lines 11 to 19 show event delegation. Instead of adding a listener to every Add button, there’s one listener, on the whole list. Clicks bubble up: a click on a button is also a click on its li, and on the list. `event.target` is the element that was really clicked, and closest finds the nearest button with the class add, from there upwards.
+Two more event techniques, on a menu page. Each item is an li, with a `data-veg` attribute, yes or no, and an Add button. There’s also a vegetarian only checkbox, and a basket line. Lines 2 to 7: when the checkbox changes, loop over every li, with `querySelectorAll`, and set its `hidden` property. `hidden` is an HTML attribute: hidden elements aren’t shown, and screen readers skip them too. Lines 11 to 19 show event delegation. Instead of adding a listener to every Add button, there’s one listener, on the whole list. Clicks bubble up: a click on a button is also a click on its li, and on the list. `event.target` is the element that was really clicked, and `closest` finds the nearest button with the class `add`, from there upwards.
 
 {{code 15/MenuFilter/script.js 4-19}}
 
@@ -70,21 +70,21 @@ Lines 15 to 19: if nothing matches, say so clearly, quoting what was typed. Othe
 
 {{picture 15-100-0 | Searching for choc. Screenshot. localhost:5090/MenuSearch/ Chromium after typing choc; Menu; Search the menu; 2 of 8 dishes; Hot chocolate Chocolate cake}}
 
-The real page, after typing choc: 2 of 8 dishes: Hot chocolate and Chocolate cake. Notice that hot chocolate matched, even though choc is in the middle of its name. I tested more cases. Cake: 2 of 8 dishes. Cake, in capitals: 2 of 8 dishes, the same, thanks to lower case. Xyz: No dishes match "xyz". And emptying the box: 8 of 8 dishes, all of them again.
+The real page, after typing “choc”, shows 2 of 8 dishes: Hot chocolate and Chocolate cake. Notice that hot chocolate matched, even though “choc” is in the middle of its name. I tested more cases. Typing “cake” shows 2 of 8 dishes. Typing “CAKE” shows the same 2 of 8 dishes, thanks to lower case. Typing “xyz” shows: No dishes match "xyz". And emptying the box: 8 of 8 dishes, all of them again.
 
 ### Disclosure: an accessible show and hide button
 
 {{code 15/Disclosure/script.js 4-19}}
 
-And a very common pattern: a button that shows and hides a panel, here the café’s opening hours. In the HTML, the button has `aria-expanded="false"`, which tells screen readers the panel is closed, and `aria-controls`, with the panel’s id. The panel starts with the hidden attribute. Lines 4 to 7: `setOpen` shows or hides the panel, and keeps `aria-expanded` in step, as the text true or false. Lines 9 to 11: a click toggles it.
+And a very common pattern: a button that shows and hides a panel, here the café’s opening hours. In the HTML, the button has `aria-expanded="false"`, which tells screen readers the panel is closed, and `aria-controls`, with the panel’s id. The panel starts with the `hidden` attribute. Lines 4 to 7: `setOpen` shows or hides the panel, and keeps `aria-expanded` in step, as the text true or false. Lines 9 to 11: a click toggles it.
 
-If the panel is hidden, open it, otherwise close it. And lines 14 to 19 listen for key down on the whole document. `event.key` is the name of the key. If it’s Escape, and the panel is open, close it, and give the focus back to the button, so keyboard users aren’t lost.
+If the panel is hidden, open it, otherwise close it. And lines 14 to 19 listen for `keydown` on the whole document. `event.key` is the name of the key. If it’s Escape, and the panel is open, close it, and give the focus back to the button, so keyboard users aren’t lost.
 
 ### closed, then opened with the keyboard
 
 {{picture 15-102-0 | closed, then opened with the keyboard. Screenshot. localhost:5090/Disclosure/ Chromium - after Tab and Enter; Sunny Café; Opening hours; Monday to Friday: 8:00 to 18:00 Saturday: 9:00 to 17:00 Sunday: closed; 12 Market Street}}
 
-When the page opened, it showed just the button: the panel was hidden. Then I pressed Tab and Enter, with no mouse at all. Here’s the real result: the panel opened, and `aria-expanded` became true. In the accessibility tree, the button now appears as: button, opening hours, expanded. That’s what a screen reader announces. Then I pressed Escape. The panel was hidden again, `aria-expanded` was false, and the focused element was the button, hours-button. You could also use HTML’s own details and summary elements for this, which need no JavaScript at all. When HTML can do the job, prefer it, just as with ARIA in Chapter 14.
+When the page opened, it showed just the button: the panel was hidden. Then I pressed Tab and Enter, with no mouse at all. Here’s the real result: the panel opened, and `aria-expanded` became true. In the accessibility tree, the button now appears as: button, opening hours, expanded. That’s what a screen reader announces. Then I pressed Escape. The panel was hidden again, `aria-expanded` was false, and the focused element was the button, `hours-button`. You could also use HTML’s own `details` and `summary` elements for this, which need no JavaScript at all. When HTML can do the job, prefer it, just as with ARIA in Chapter 14.
 
 ## Timers {: data-t="4373" }
 
@@ -92,13 +92,13 @@ When the page opened, it showed just the button: the panel was hidden. Then I pr
 
 {{code 15/Countdown/script.js 1-12}}
 
-One more tool: timers. You met set timeout, which runs a function once, later. Set interval runs a function again and again. Here’s a countdown for a coffee order. Line 4: `setInterval`, a function, and a thousand milliseconds: run this every second. It returns a number that identifies the timer. Inside: count down, and show the seconds left, with a little conditional to say second, not seconds, for one. And at zero, show the final message, and call `clearInterval` with the timer’s number, to stop it. Forgetting that is a classic mistake: the function would keep running every second, for as long as the page is open.
+One more tool: timers. `setTimeout` runs a function once, later. `setInterval` runs a function again and again. Here’s a countdown for a coffee order. Line 4: `setInterval`, a function, and a thousand milliseconds: run this every second. It returns a number that identifies the timer. Inside: count down, and show the seconds left, with a little conditional to say second, not seconds, for one. And at zero, show the final message, and call `clearInterval` with the timer’s number, to stop it. Forgetting that is a classic mistake: the function would keep running every second, for as long as the page is open.
 
 ### The countdown, as it really happened
 
 {{picture 15-104-0 | The countdown, as it really happened. Real output: the status text, read at these moments after loading; # after 0.2 seconds; Your coffee will be ready in 3 seconds. $ # after 1.2 seconds; Your coffee will be ready in 2 seconds. # after 2.2 seconds; Your coffee will be ready in 1 second. # after 3.3 seconds; Your coffee is ready. Enjoy!}}
 
-I read the status text at four moments after the page loaded. After 0.2 seconds: Your coffee will be ready in 3 seconds. After 1.2: Your coffee will be ready in 2 seconds. After 2.2: Your coffee will be ready in 1 second., singular. And after 3.3: Your coffee is ready. Enjoy! The status paragraph has `role="status"`, so screen readers announce each change, without moving the focus.
+I read the status text at four moments after the page loaded. After 0.2 seconds: Your coffee will be ready in 3 seconds. After 1.2: Your coffee will be ready in 2 seconds. After 2.2: Your coffee will be ready in 1 second (singular). And after 3.3: Your coffee is ready. Enjoy! The status paragraph has `role="status"`, so screen readers announce each change, without moving the focus.
 
 ## Events {: data-t="4464" }
 
@@ -110,10 +110,10 @@ I read the status text at four moments after the page loaded. After 0.2 seconds:
 
 {{code 15/EventObject/script.js 1-13}}
 
-Every listener function receives one argument, usually called event: an object describing what happened. You used it for prevent default. Here’s what else it holds. Lines 2 to 6: one listener for each button. `event.type` is the name of the event, and `event.target` is the element it happened on. Lines 8 to 13: a key down listener on a text box. `event.key` is the key’s name, and shift key says whether Shift was held. When the key is Enter, it logs the box’s value, from `event.target` `.value`.
+Every listener function receives one argument, usually called `event`: an object describing what happened. Here’s what it holds. Lines 2 to 6: one listener for each button. `event.type` is the name of the event, and `event.target` is the element it happened on. Lines 8 to 13: a `keydown` listener on a text box. `event.key` is the key’s name, and `event.shiftKey` says whether Shift was held. When the key is Enter, it logs the box’s value, from `event.target.value`.
 
 ### The event object, really logged
 
 {{picture 15-108-0 | The event object, really logged. Real output: the console, after two clicks, then typing Sun and Enter; $ # click Large, click Small, then type S (with Shift), u, n, Enter; click on #Large; click on; keydown: key="Shift" shift=true; keydown: key="S" shift=true; keydown: key="u" shift=false; keydown: key="n" shift=false; keydown: key="Enter" shift=false; Enter pressed: checking code "Sun"}}
 
-The browser clicked large, then small, then typed a capital S, u, n, and pressed Enter. The real console: click on `#large`, click on `#small`. Then the key presses: Shift itself is a key down, then a capital S with shift true, u and n with shift false, and Enter, which logged the code, Sun. Notice that key gives the actual character, capital S, so you rarely need to check Shift yourself. Key names like Enter, Escape, Tab, and Arrow Down are listed on MDN, which is linked in your resources.
+The browser clicked large, then small, then typed a capital S, u, n, and pressed Enter. The real console: click on `#large`, click on `#small`. Then the key presses: Shift itself is a `keydown`, then a capital S with shift true, u and n with shift false, and Enter, which logged the code, Sun. Notice that key gives the actual character, capital S, so you rarely need to check Shift yourself. Key names like Enter, Escape, Tab, and `ArrowDown` are listed on MDN, the web’s best reference, which you’ll meet again later in this chapter.

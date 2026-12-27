@@ -41,9 +41,9 @@ It doesn’t change behaviour. Putting `role="button"` on a div makes a screen r
 | Nav links | 64×29, 62×29 and 80×29 pixels, thanks to their padding |
 | Checkboxes | Only 13×13, but tapping the label ticks the box too |
 
-On a phone, people tap with a finger, which is much less precise than a mouse pointer. So small targets are hard to hit, especially for people with tremors. WCAG 2.2, at level double A, asks for targets of at least 24 by 24 CSS pixels, or enough empty space around smaller ones. Bigger is better: many design guides suggest about 44. I measured Sunny Café’s order page on the phone. The buttons are 123 by 44 and 121 by 46 pixels, thanks to their padding. Comfortable.
+On a phone, people tap with a finger, which is much less precise than a mouse pointer. So small targets are hard to hit, especially for people with tremors. WCAG 2.2, at level AA, asks for targets of at least 24 by 24 CSS pixels, or enough empty space around smaller ones. Bigger is better: many design guides suggest about 44. I measured Sunny Café’s order page on the phone. The buttons are 123 by 44 and 121 by 46 pixels, thanks to their padding. Comfortable.
 
-The navigation links are 64 by 29, 62 by 29 and 80 by 29 pixels. Big enough, because the stylesheet gives them padding. A link with no padding is only as tall as its text. The checkboxes and radio buttons are only 13 by 13 pixels: the browser’s default size. But they have labels, connected with for and id, and tapping a label ticks its box. I tested it: after tapping the words oat milk, the oat milk box was ticked.
+The navigation links are 64 by 29, 62 by 29 and 80 by 29 pixels. Big enough, because the stylesheet gives them padding. A link with no padding is only as tall as its text. The checkboxes and radio buttons are only 13 by 13 pixels: the browser’s default size. But they have labels, connected with `for` and `id`, and tapping a label ticks its box. I tested it: after tapping the words oat milk, the oat milk box was ticked.
 
 So the real target is the box and its label together. That’s one more reason why every control needs a proper label.
 
@@ -53,16 +53,16 @@ So the real target is the box and its label together. That’s one more reason w
 
 Next, focus. The element that receives key presses has the focus, and keyboard users need to see where it is, just as mouse users need to see the pointer. Browsers draw a focus outline by default, but some designs remove it, which is a serious problem. Sunny Café’s stylesheet now makes it stronger. Line 21 uses the pseudo-class `:focus-visible`. It matches the focused element when the browser decides the focus should be visible: always for keyboard users, and usually not when you click with a mouse.
 
-It draws a thick orange outline, two pixels away from the element. Never write outline none, unless you replace it with something just as clear.
+It draws a thick orange outline, two pixels away from the element. Never write `outline: none`, unless you replace it with something just as clear.
 
 ### A skip link
 
 {{code 14/SunnyCafe/css/style.css 196-210}}
 
-And this is a skip link. It’s the very first link on each page, with the class skip link. Its position is absolute, with top minus 48 pixels: just above the top of the window, so it’s out of sight. And when it has the focus, top becomes eight pixels: it slides into view. Why? A keyboard user would otherwise have to press Tab through every navigation link, on every page, before reaching the content. The skip link lets them jump over it, with one key.
+And this is a skip link. It’s the very first link on each page, with the class `skip-link`. Its position is `absolute`, with a `top` of minus 48 pixels: just above the top of the window, so it’s out of sight. And when it has the focus, `top` becomes eight pixels: it slides into view. Why? A keyboard user would otherwise have to press Tab through every navigation link, on every page, before reaching the content. The skip link lets them jump over it, with one key.
 
 ### Press Tab once: the skip link appears
 
 {{picture 14-052-0 | Press Tab once: the skip link appears. Screenshot. Chromium after pressing Tab; Home Menu Contact; Fresh coffee, homemade cake}}
 
-Here’s the real result. I opened the home page, and pressed Tab once. The focused element was the link named Skip to main content, and there it is, in the top left corner, with the orange focus outline. Then I pressed Enter. The address changed to `index.html#main`, because the link’s href is `#main`, which is the id of the main element. And the next Tab went straight to the first link inside the content: See today’s menu. Home, Menu, and Contact were skipped. On a site with a big menu, that saves a keyboard user dozens of key presses, on every page.
+Here’s the real result. I opened the home page, and pressed Tab once. The focused element was the link named “Skip to main content”, and there it is, in the top left corner, with the orange focus outline. Then I pressed Enter. The address changed to `index.html#main`, because the link’s href is `#main`, which is the id of the main element. And the next Tab went straight to the first link inside the content: See today’s menu. Home, Menu, and Contact were skipped. On a site with a big menu, that saves a keyboard user dozens of key presses, on every page.

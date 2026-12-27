@@ -14,7 +14,7 @@ In this chapter you write tests, and the page checks your tests. It runs them wi
 All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114 and git version 2.43.0.
 
 ## Guided exercise 1 — run the tests, break one on purpose
-1. In `ch28/code`: `dotnet test` → `Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 15 s - TaskFlow.Tests.dll (net10.0)`
+1. In `code/28`: `dotnet test` → `Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 15 s - TaskFlow.Tests.dll (net10.0)`
 2. In `TaskFlow.Tests`: `dotnet test --list-tests` — each [Theory] case is listed separately.
 3. In `TaskItem.IsOverdue`, change `Due < today` to `Due <= today`; run `dotnet test`. Predict first: `IsOverdue_DueToday_IsFalse` should fail.
 4. Read the failure (name, Expected/Actual, file:line), undo the change, run again: green.
@@ -26,7 +26,7 @@ All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114 and 
 {{exercise red-to-green}}
 
 ## Guided exercise 2 — Git from zero
-1. Copy `ch28/code` to a new folder; `dotnet build`; `git init -b main` (set `git config user.name` / `user.email` if asked).
+1. Copy `code/28` to a new folder; `dotnet build`; `git init -b main` (set `git config user.name` / `user.email` if asked).
 2. `dotnet new gitignore`, then add these lines at the end (the template does NOT ignore SQLite files — we checked):
 ```
 *.db
@@ -53,7 +53,7 @@ All results were produced on Sunday 08 November 2026 with .NET SDK 10.0.114 and 
 - **A.** Unit tests for `TaskDto.From`: copies the project name; no project → null name; `TaskDto` has no `UserId` property.
 - **B.** Integration test: six quick POSTs to `/account/signin` → the sixth is 429. Give it its own `TaskFlowFactory` (why?).
 
-Solutions: `code/Solutions/TaskDtoTests.cs`, `code/Solutions/RateLimitTests.cs`, and the answers at the end of this page.
+Solutions: `code/28/Solutions/TaskDtoTests.cs`, `code/28/Solutions/RateLimitTests.cs`, and the answers at the end of this page.
 
 {{exercise dto-tests}}
 

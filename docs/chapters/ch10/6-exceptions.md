@@ -111,7 +111,7 @@ In this chapter’s Exceptions program, I caught a FormatException to show how c
 
 {{picture 10-123-0 | Pausing when an exception is thrown. Terminal real netcoredbg session (paths and long lines shortened with ...); $ catch throw x; 1 (throw); $ run; Printing the receipt... coffee: 2.20; stopped, reason: exception received, name: System.Collections.Generic.KeyNotFoundException, exception: The given key 'cake' was not present in the dictionary.}}
 
-A stack trace tells you where a crash happened, but by then the program has stopped, and all its variables are gone. A debugger can pause at the very moment an exception is thrown, while everything is still there to inspect. Here’s a real session on the StackTraces program. Catch throw, star, means:
+A stack trace tells you where a crash happened, but by then the program has stopped, and all its variables are gone. A debugger can pause at the very moment an exception is thrown, while everything is still there to inspect. Here’s a real session on the StackTraces program. `catch throw *` means:
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -119,6 +119,6 @@ Run, and it pauses with the KeyNotFoundException, before anything has crashed.
 
 {{picture 10-124-0 | Pausing when an exception is thrown. Text in a terminal window. The text of the lesson describes it.}}
 
-Backtrace shows the same chain as the stack trace: two lines inside .NET, then PriceOf, PrintReceipt, and the main code. We’re paused inside .NET’s code, where our variables aren’t visible. Frame two moves to PriceOf, our own method. Now item is cake. And the menu dictionary has a count of one: it only contains coffee. The cause is clear in seconds. In VS Code, the Breakpoints panel, in Run and Debug, has options for this, such as breaking on all exceptions. And clicking a line in the Call Stack panel is the same as the frame command: it shows that method’s variables.
+`backtrace` shows the same chain as the stack trace: two lines inside .NET, then PriceOf, PrintReceipt, and the main code. We’re paused inside .NET’s code, where our variables aren’t visible. `frame 2` moves to PriceOf, our own method. Now item is cake. And the menu dictionary has a count of one: it only contains coffee. The cause is clear in seconds. In VS Code, the Breakpoints panel, in Run and Debug, has options for this, such as breaking on all exceptions. And clicking a line in the Call Stack panel is the same as the frame command: it shows that method’s variables.
 
 </details>

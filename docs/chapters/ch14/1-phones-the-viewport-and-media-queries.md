@@ -21,7 +21,7 @@ The phone pretended to be a small desktop screen, drew the page at that width, a
 | --- | --- |
 | One page that adapts to any screen: phone, tablet, laptop or a large monitor. No separate mobile site. | A page that everyone can use: with a keyboard, a screen reader, zoom, high contrast or less motion. |
 
-So this chapter has two big ideas. Responsive design: one page, with one set of HTML, that adapts its layout to the screen it’s on. Years ago, some companies built a separate mobile website. Today, almost everyone builds one responsive site instead, and that’s what you’ll learn. And accessibility, often written as a 11 y, because there are 11 letters between the a and the y. An accessible page works for people with different abilities: people who are blind and use a screen reader, people who can’t use a mouse and use only a keyboard, people with low vision who zoom in a long way, and people who feel unwell when things move on the screen.
+So this chapter has two big ideas. Responsive design: one page, with one set of HTML, that adapts its layout to the screen it’s on. Years ago, some companies built a separate mobile website. Today, almost everyone builds one responsive site instead, and that’s what you’ll learn. And accessibility, often written as a11y, because there are 11 letters between the a and the y. An accessible page works for people with different abilities: people who are blind and use a screen reader, people who can’t use a mouse and use only a keyboard, people with low vision who zoom in a long way, and people who feel unwell when things move on the screen.
 
 These two ideas belong together, because they share one goal: your page shouldn’t assume anything about the person using it. Not the size of their screen, not whether they use a mouse, and not whether they can see colours clearly.
 
@@ -52,7 +52,7 @@ Here’s the plan. First, the viewport line. Then media queries, which change th
 
 {{code 14/WithViewport/index.html 1-17}}
 
-Here’s the line that made the difference. This is the page that looked right on the phone. Line 5: a meta element, in the head, with `name="viewport"`. The viewport is the area of the screen where the page is drawn. The content attribute gives two settings, separated by a comma. `width=device` width means: make the page as wide as the device’s screen, in CSS pixels. On our phone, that’s 390. And `initial-scale=1` means: start at normal size, with no zooming in or out. Without this line, phone browsers assume the page was designed for a desktop screen. They draw it about 980 pixels wide, which is what Chromium did here, and shrink it down.
+Here’s the line that made the difference. This is the page that looked right on the phone. Line 5: a meta element, in the head, with `name="viewport"`. The viewport is the area of the screen where the page is drawn. The content attribute gives two settings, separated by a comma. `width=device-width` means: make the page as wide as the device’s screen, in CSS pixels. On our phone, that’s 390. And `initial-scale=1` means: start at normal size, with no zooming in or out. Without this line, phone browsers assume the page was designed for a desktop screen. They draw it about 980 pixels wide, which is what Chromium did here, and shrink it down.
 
 That made sense for old websites, before phones existed. For a page you write today, it’s always wrong. So here’s a simple rule: put this exact line in the head of every page you write, right after the meta charset line. You’ll find it in every page of this chapter. And when you create ASP.NET Core projects later in the book, you’ll find this same line already in the shared layout that all their pages use.
 
@@ -75,27 +75,27 @@ The number of device pixels per CSS pixel is called the device pixel ratio. The 
 
 {{code 14/MediaQuery/style.css 2-17}}
 
-Now, the squeezed cards. The fix is a media query: a block of CSS rules that only apply when a condition is true. Here’s a stylesheet for the same cake page. Lines 8 to 12 are the normal rules, with no condition. The cards container uses flexbox, from Chapter 13, but with flex direction column: the cards are stacked, one above the other. This is the layout for small screens.
+Now, the squeezed cards. The fix is a media query: a block of CSS rules that only apply when a condition is true. Here’s a stylesheet for the same cake page. Lines 8 to 12 are the normal rules, with no condition. The cards container uses flexbox, from Chapter 13, but with `flex-direction: column`: the cards are stacked, one above the other. This is the layout for small screens.
 
 {{code 14/MediaQuery/style.css 17-32}}
 
-Line 21 starts a media query: `@media`, then a condition in brackets: min width 600 pixels. That means: only when the viewport is at least 600 pixels wide. Inside its curly braces are ordinary rules. They change the direction to row, so the cards sit side by side, and give each card flex one, so they share the space equally.
+Line 21 starts a media query: `@media`, then a condition in brackets: `(min-width: 600px)`. That means: only when the viewport is at least 600 pixels wide. Inside its curly braces are ordinary rules. They change the direction to `row`, so the cards sit side by side, and give each card `flex: 1`, so they share the space equally.
 
 {{code 14/MediaQuery/style.css 23-38}}
 
-And line 32 adds a second media query, from a thousand pixels wide. On big screens, the body gets a maximum width of 960 pixels, centred with margin zero auto, and more padding. Without a maximum width, lines of text on a very wide monitor become too long to read comfortably. Notice how the rules inside a media query work with the cascade, from Chapter 13. When the condition is true, its rules are simply added. They come later in the file, so when they set the same property with the same specificity, they win. When the condition is false, the browser ignores them completely.
+And line 32 adds a second media query, from a thousand pixels wide. On big screens, the body gets a maximum width of 960 pixels, centred with `margin: 0 auto`, and more padding. Without a maximum width, lines of text on a very wide monitor become too long to read comfortably. Notice how the rules inside a media query work with the cascade, from Chapter 13. When the condition is true, its rules are simply added. They come later in the file, so when they set the same property with the same specificity, they win. When the condition is false, the browser ignores them completely.
 
 ### On a phone: one column
 
 {{picture 14-011-0 | On a phone: one column. Screenshot. Chromium phone; Today's cakes; Sponge; Light and simple. Lemon tart; Sharp and sweet. 390px wide: min-width: 600px is false}}
 
-Here’s the real result on the phone. The viewport is 390 pixels wide, so the media query’s condition is false. I asked the browser directly, using a JavaScript function called match media, and it answered false. So only the normal rules apply. The cards are stacked, and each one is 358 pixels wide: the full width, minus the body’s padding. The names fit on one line, and the page scrolls down, which is exactly how people expect to use a phone.
+Here’s the real result on the phone. The viewport is 390 pixels wide, so the media query’s condition is false. I asked the browser directly, using a JavaScript function called `matchMedia`, and it answered false. So only the normal rules apply. The cards are stacked, and each one is 358 pixels wide: the full width, minus the body’s padding. The names fit on one line, and the page scrolls down, which is exactly how people expect to use a phone.
 
 ### On a tablet: three side by side
 
 {{picture 14-012-0 | On a tablet: three side by side. Screenshot. Chromium tablet, 768px; Today's cakes; Sponge Lemon tart Carrot cake; Light and simple. Sharp and sweet. With walnuts.}}
 
-The same page, on a tablet-sized viewport, 768 pixels wide. Now min width 600 is true, so the cards are in a row, each 237 pixels wide.
+The same page, on a tablet-sized viewport, 768 pixels wide. Now `min-width: 600px` is true, so the cards are in a row, each 237 pixels wide.
 
 ### On a desktop: a centred column
 
@@ -112,9 +112,9 @@ And on a desktop viewport, a thousand pixels wide. Both media queries are true. 
 | Small screens get the simplest CSS | Useful for fixing an existing desktop site |
 | Recommended for new sites | Sunny Café, built in Chapter 13, does this |
 
-There are two ways to organise media queries. The MediaQuery page is mobile first. The normal rules describe the small-screen layout, and media queries with min width add rules as the screen gets bigger. Small screens get the simplest CSS, and the design starts from the most limited case. Most guides recommend this for new sites. The opposite is desktop first: the normal rules describe the wide layout, and media queries with max width change things for smaller screens. This is common when you add phone support to a site that was designed for desktops.
+There are two ways to organise media queries. The MediaQuery page is mobile first. The normal rules describe the small-screen layout, and media queries with `min-width` add rules as the screen gets bigger. Small screens get the simplest CSS, and the design starts from the most limited case. Most guides recommend this for new sites. The opposite is desktop first: the normal rules describe the wide layout, and media queries with `max-width` change things for smaller screens. This is common when you add phone support to a site that was designed for desktops.
 
-And that’s exactly Sunny Café’s situation: it was styled in Chapter 13, on a laptop. So for the café, I’ll add a max width media query, and you’ll see it soon. Both work. What matters is that you test the result at many widths.
+And that’s exactly Sunny Café’s situation: it was styled in Chapter 13, on a laptop. So for the café, I’ll add a `max-width` media query, and you’ll see it soon. Both work. What matters is that you test the result at many widths.
 
 ### Choosing breakpoints
 
@@ -136,9 +136,9 @@ A layout that works for a range of widths works on all of them. And keep the num
 | Chapter 13 did this | GridCards had 4 columns at 1000px and 2 at 520px, with no media query |
 | Use both | Flexible layouts between breakpoints; media queries for bigger changes |
 
-Before writing a media query, it’s worth asking: can the layout adapt by itself? Often it can. With flexbox, `flex-wrap: wrap` lets items move onto a new line when they no longer fit side by side. Sunny Café’s header uses it. With grid, repeat, auto fill, min max 200 pixels, one fr, means: make as many columns as will fit, each at least 200 pixels wide, sharing any extra space. You did this in Chapter 13.
+Before writing a media query, it’s worth asking: can the layout adapt by itself? Often it can. With flexbox, `flex-wrap: wrap` lets items move onto a new line when they no longer fit side by side. Sunny Café’s header uses it. With grid, `repeat(auto-fill, minmax(200px, 1fr))` means: make as many columns as will fit, each at least 200 pixels wide, sharing any extra space. You did this in Chapter 13.
 
-The GridCards page had four columns at a thousand pixels wide, and two at 520 without a single media query. So use both. Let flexible layouts handle the gradual changes, and add media queries for the bigger decisions, like stacking a layout, or changing the spacing.
+The GridCards page had four columns at a thousand pixels wide, and two at 520, without a single media query. So use both. Let flexible layouts handle the gradual changes, and add media queries for the bigger decisions, like stacking a layout, or changing the spacing.
 
 ### Testing on any width, in your own browser
 
@@ -147,7 +147,7 @@ The GridCards page had four columns at a thousand pixels wide, and two at 520 wi
 3. **Pick a size:** choose a device from the list, or type a width and drag the edges.
 4. **Then a real phone:** emulation is good, but check important pages on a real device too.
 
-You can test any width in Chrome or Edge, using the developer tools you’ve already met. Firefox and Safari have similar tools. Open the developer tools: press F 12, or right-click the page and choose Inspect. Click the toggle device toolbar button, which looks like a phone and a tablet, at the top left of the tools. Or press Control, Shift, and M. On a Mac, Command, Shift, and M. Now the page is drawn in a resizable area. Choose a device from the list at the top, or type a width, or drag the edges and watch your media queries switch on and off.
+You can test any width in Chrome or Edge, using the developer tools you’ve already met. Firefox and Safari have similar tools. Open the developer tools: press F12, or right-click the page and choose Inspect. Click the toggle device toolbar button, which looks like a phone and a tablet, at the top left of the tools. Or press Control, Shift, and M. On a Mac, Command, Shift, and M. Now the page is drawn in a resizable area. Choose a device from the list at the top, or type a width, or drag the edges and watch your media queries switch on and off.
 
 In this mode, the browser also pretends to be a phone: it follows the viewport line, just like the screenshots you saw. This is how you’ll test nearly everything. But it’s still an imitation. For pages that really matter, also open them on a real phone, because real fingers, real sunlight, and a real on-screen keyboard can reveal problems that a desktop never shows.
 

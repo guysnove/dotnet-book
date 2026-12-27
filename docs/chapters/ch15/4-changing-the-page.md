@@ -11,35 +11,35 @@ lesson: 4
 
 {{code 15/Errors/errors.js 1-16}}
 
-Errors work very much like exceptions in C#. Lines 2 to 8: a function that converts text to a quantity. `Number.isInteger` checks for a whole number. If the value isn’t a whole number of at least one, throw new Error, with a message. Exactly like throwing an exception in C#. And lines 10 to 16 try three inputs. Try, and catch, which receives the error. `error.message` is the text.
+Errors work very much like exceptions in C#. Lines 2 to 8: a function that converts text to a quantity. `Number.isInteger` checks for a whole number. If the value isn’t a whole number of at least one, `throw new Error`, with a message. Exactly like throwing an exception in C#. And lines 10 to 16 try three inputs, with `try`, and `catch`, which receives the error. `error.message` is the text.
 
 {{picture 15-072-0 | Errors: throw, try and catch. Terminal real output - Node.js 22.23.4; $ node errors.js; Quantity: 2; Problem: "zero" is not a valid quantity; Problem: "1.5" is not a valid quantity}}
 
-The real output: quantity two. Then, zero, written as a word, is not a valid quantity. And 1.5 is not a valid quantity either. Notice that catch in JavaScript has no exception types to choose from: it catches every error, so you check the error yourself, if you need to.
+The real output: quantity two. Then a message that the second input is not a valid quantity. And 1.5 is not a valid quantity either. Notice that catch in JavaScript has no exception types to choose from: it catches every error, so you check the error yourself, if you need to.
 
 ### Reading real error messages
 
 {{picture 15-073-0 | Reading real error messages. Real output - Node.js 22.23.4; $ node typeerror.js; undefined; Errors/typeerror.js:3; console.log(order.size.toUpperCase()); TypeError: Cannot read properties of undefined (reading 'toUpperCase'); at Object.<anonymous> (Errors/typeerror.js:3:24); (7 more Lines inside Node.js itself)}}
 
-When an error isn’t caught, the program stops and prints a message. Learning to read these quickly is one of the most useful skills in JavaScript. Here are the two you’ll meet most often, for real. The first program reads `order.size`, which doesn’t exist. That printed undefined, with no error. Then it called `toUpperCase` on it. Type error: cannot read properties of undefined, reading to upper case. In plain words: you tried to use something on a value that was undefined. Read it from the end: the problem happened while reading to upper case, and the thing before the dot, `order.size`, was undefined. The file and line, `typeerror.js`, line 3, are on the first line of the message.
+When an error isn’t caught, the program stops and prints a message. Learning to read these quickly is one of the most useful skills in JavaScript. Here are the two you’ll meet most often, for real. The first program reads `order.size`, which doesn’t exist. That printed undefined, with no error. Then it called `toUpperCase` on it. The error is `TypeError: Cannot read properties of undefined (reading 'toUpperCase')`. In plain words: you tried to use something on a value that was undefined. Read it from the end: the problem happened while reading `toUpperCase`, and the thing before the dot, `order.size`, was undefined. The file and line, `typeerror.js`, line 3, are on the first line of the message.
 
 {{picture 15-074-0 | Reading real error messages. Real output - Node.js 22.23.4; $ node referenceerror.js; Errors/referenceerror.js:2; console.log(totl); ReferenceError: totl is not defined; at Object.<anonymous> (Errors/referenceerror.js:2:13); (7 more Lines inside Node.js itself)}}
 
-The second: `ReferenceError`: totl is not defined. A typing mistake: the variable is called total. In C#, the compiler would have caught this immediately. Here, it’s only found when the line runs. Every error message has the same parts: the type of error, a description, and where it happened. The rest of the lines, which I’ve shortened here, point inside Node itself, and you can usually ignore them. The same messages appear in the browser’s console, in red, when a page’s script fails.
+The second: `ReferenceError: totl is not defined`. It’s a typing mistake: the variable is called `total`. In C#, the compiler would have caught this immediately. Here, it’s only found when the line runs. Every error message has the same parts: the type of error, a description, and where it happened. The rest of the lines, which I’ve shortened here, point inside Node itself, and you can usually ignore them. The same messages appear in the browser’s console, in red, when a page’s script fails.
 
 ### Three more messages you’ll meet
 
 {{picture 15-075-0 | Three more messages you’ll meet. Real output - Node.js 22.23.4; $ node not-a-function.js; ErrorZoo/not-a-function.js:2; menu.add("Cake"); TypeError: menu.add is not a function; at Object.<anonymous> (ErrorZoo/not-a-function.js:2:6); (7 more Lines inside Node.js itself)}}
 
-Three more error messages that every beginner meets, all really produced. `menu.add` is not a function. The array has no method called add: in JavaScript, it’s push. Not a function usually means a misspelled method name, or a method from another language. C#’s List has Add, so this one is very likely for you.
+Three more error messages that every beginner meets, all really produced. The first is `menu.add is not a function`. The array has no method called `add`: in JavaScript, it’s `push`. “Not a function” usually means a misspelled method name, or a method from another language. C#’s `List` has `Add`, so this one is very likely for you.
 
 {{picture 15-076-0 | Three more messages you’ll meet. Real output - Node.js 22.23.4; $ node no-document.js; ErrorZoo/no-document.js:2; const title = document.querySelector("h1"); ReferenceError: document is not defined; at Object.<anonymous> (ErrorZoo/no-document.js:2:15); (7 more Lines inside Node.js itself)}}
 
-Syntax error: unexpected end of input. This file is missing a closing curly brace, so the file ended while Node was still inside the function. A syntax error is found before any line runs, and nothing at all runs. VS Code shows these with a red underline as you type, so look for it.
+The second is `SyntaxError: Unexpected end of input`. This file is missing a closing curly brace, so the file ended while Node was still inside the function. A syntax error is found before any line runs, and nothing at all runs. VS Code shows these with a red underline as you type, so look for it.
 
 ### Your JavaScript toolbox so far
 
-And document is not defined. The line is perfectly fine in a browser, but Node has no web page, so there’s no document. If you see this, you’re running browser code in the wrong place.
+And the third is `document is not defined`. The line is perfectly fine in a browser, but Node has no web page, so there’s no `document`. If you see this, you’re running browser code in the wrong place.
 
 | Topic | What you know now |
 | --- | --- |
@@ -68,29 +68,29 @@ Here are three predictions. All of them were really run, in `predict.js`, in the
 
 {{code 15/FirstScript/index.html 1-16}}
 
-Now, JavaScript in a web page, which is what it was made for. Here’s a small page, with one new line. Line 8: a script element. Src gives the path to the JavaScript file, like href for a stylesheet. And the word defer, which is very important. It means: download the script now, but don’t run it until the whole page has been read. You’ll see what happens without it in a moment. Line 12: a paragraph with the id greeting. The script will change its text.
+Now, JavaScript in a web page, which is what it was made for. Here’s a small page, with one new line. Line 8: a script element. `src` gives the path to the JavaScript file, like `href` for a stylesheet. Then comes the word `defer`, which is very important. It means: download the script now, but don’t run it until the whole page has been read. You’ll see what happens without it in a moment. Line 12: a paragraph with the id greeting. The script will change its text.
 
 ### FirstScript: script.js
 
 {{code 15/FirstScript/script.js 1-12}}
 
-And here’s `script.js`. Line 3: new Date creates an object for the current date and time, and get hours gives the hour, from 0 to 23, on the visitor’s own clock. Line 4 is the key to everything in this half of the chapter. Document is the web page. Query selector finds the first element that matches a CSS selector: here, `#greeting`, the element with the id greeting. You know selectors from Chapter 13, so you already know how to find any element.
+And here’s `script.js`. Line 3: `new Date()` creates an object for the current date and time, and `getHours` gives the hour, from 0 to 23, on the visitor’s own clock. Line 4 is the key to everything in this half of the chapter. `document` is the web page. `querySelector` finds the first element that matches a CSS selector: here, `#greeting`, the element with the id greeting. You know selectors from Chapter 13, so you already know how to find any element.
 
-Lines 6 to 10: if it’s before 12 set the paragraph’s text content to a morning message. Otherwise, an afternoon message. `textContent` is the text inside an element, and changing it changes the page, immediately. And lines 1 and 12 log messages to the console.
+Lines 6 to 10: if it’s before 12, set the paragraph’s text content to a morning message. Otherwise, an afternoon message. `textContent` is the text inside an element, and changing it changes the page, immediately. And lines 1 and 12 log messages to the console.
 
 ### The page, with its script
 
 {{picture 15-084-0 | The page, with its script. Screenshot. localhost:5090/FirstScript/ Chromium; Sunny Café; Good morning! Fresh croissants are ready.}}
 
-Here’s the real result. The HTML says good day, but the page shows: Good morning! Fresh croissants are ready. When I took this screenshot, the computer’s clock said 1 o’clock, on the 24-hour clock. That’s before 12, so the script chose the morning message. The two console messages, which visitors never see, were: The script is running. And: It is 1 o’clock, so the greeting is: Good morning! Fresh croissants are ready.. This kind of message is how you follow what your code is doing.
+Here’s the real result. The HTML says good day, but the page shows: Good morning! Fresh croissants are ready. When I took this screenshot, the computer’s clock said 1 o’clock, on the 24-hour clock. That’s before 12, so the script chose the morning message. The two console messages, which visitors never see, were: The script is running. And: It is 1 o’clock, so the greeting is: Good morning! Fresh croissants are ready. This kind of message is how you follow what your code is doing.
 
 ### Without defer: the script runs too early
 
 {{picture 15-085-0 | Without defer: the script runs too early. Real output: the browser's console, for TooEarly/index.html; $ # the same script, in the head, without defer; The script is running; Uncaught TypeError: Cannot set properties of null (setting ''textContent'); $ # the paragraph still says; Good day!}}
 
-Now the same script, in the same place in the head, but without the word defer. Here’s what the console really showed: the first message, the script is running. Then an error: cannot set properties of null, setting text content. And the paragraph still said: good day. What happened? Without defer, the browser runs the script the moment it reaches the script element, in the head, before it has read the body. So query selector looked for `#greeting`, found nothing, and returned null.
+Now the same script, in the same place in the head, but without the word `defer`. Here’s what the console really showed: the first message, the script is running. Then an error: `Cannot set properties of null (setting 'textContent')`. And the paragraph still said: good day. What happened? Without `defer`, the browser runs the script the moment it reaches the script element, in the head, before it has read the body. So `querySelector` looked for `#greeting`, found nothing, and returned `null`.
 
-And you can’t set the text of null. This is one of the most common JavaScript mistakes of all. The fix is to add defer, or to put the script element at the very end of the body. Defer is the modern choice. And notice the error message: null, setting text content. Whenever you see null near query selector, check two things: does the element exist yet, and is the selector spelled correctly?
+And you can’t set the text of null. This is one of the most common JavaScript mistakes of all. The fix is to add `defer`, or to put the script element at the very end of the body. `defer` is the modern choice. And notice the word `null` in the error message. Whenever you see `null` near `querySelector`, check two things: does the element exist yet, and is the selector spelled correctly?
 
 ## The DOM {: data-t="3625" }
 
@@ -98,13 +98,13 @@ And you can’t set the text of null. This is one of the most common JavaScript 
 
 {{picture 15-086-0 | The DOM: the page as objects. A picture. The text of the lesson describes it.}}
 
-When the browser reads your HTML, it builds a tree of objects in memory, one for each element. This is called the DOM: the Document Object Model. Each element becomes an object, with properties and methods. JavaScript changes the page by changing these objects, and the browser redraws the screen to match. The HTML file itself never changes. Here are the operations you’ll use most. Query selector and query selector all find elements. `textContent` reads or changes their text. `classList` adds and removes classes, which lets CSS do the styling. Create element makes a new element, and append puts it into the page. Let’s see them all at once.
+When the browser reads your HTML, it builds a tree of objects in memory, one for each element. This is called the DOM: the Document Object Model. Each element becomes an object, with properties and methods. JavaScript changes the page by changing these objects, and the browser redraws the screen to match. The HTML file itself never changes. Here are the operations you’ll use most. `querySelector` and `querySelectorAll` find elements. `textContent` reads or changes their text. `classList` adds and removes classes, which lets CSS do the styling. `createElement` makes a new element, and `append` puts it into the page. Let’s see them all at once.
 
 ### Dom: script.js
 
 {{code 15/Dom/script.js 2-16}}
 
-This page has a heading, a note, an empty list with the id cakes, and an empty paragraph with the id count. The script fills them in. Lines 4 and 5 find the list, by its id, and the note, by its class, with `.note`. Lines 8 to 12: for each cake, create a new li element, set its text, and append it to the list. Line 15 fills the count paragraph. And line 16 adds the class highlight to the note.
+This page has a heading, a note, an empty list with the id cakes, and an empty paragraph with the id count. The script fills them in. Lines 4 and 5 find the list, by its id, and the note, by its class, with `.note`. Lines 8 to 12: for each cake, create a new li element, set its text, and append it to the list. Line 15 fills the count paragraph. And line 16 adds the class `highlight` to the note.
 
 The stylesheet already has a highlight rule, with a background and a coloured border, so the note’s look changes without any styles in the JavaScript. That’s the clean way: JavaScript changes classes, and CSS decides how they look.
 
@@ -112,7 +112,7 @@ The stylesheet already has a highlight rule, with a background and a coloured bo
 
 {{picture 15-088-0 | The result. Screenshot. localhost:5090/Dom/ Chromium; Today's cakes; Baked fresh this morning. Sponge Lemon tart Carrot cake; 3 cakes today}}
 
-The real page: the note has the highlight style, the list has three cakes, and the count says three cakes today. None of those words were in the HTML’s list. Afterwards, I asked the browser for the HTML of the main element, as it is now, in the DOM. The list now contains three li elements, and the note’s class attribute says note highlight. The console showed: 3 li elements added, and note highlight. In the developer tools’ Elements panel, you can watch these changes happen live: the DOM, not the original file.
+The real page: the note has the highlight style, the list has three cakes, and the count says three cakes today. None of those words were in the HTML’s list. Afterwards, I asked the browser for the HTML of the main element, as it is now, in the DOM. The list now contains three li elements, and the note’s class attribute says `note highlight`. The console showed the same two facts: 3 li elements added, and `note highlight`. In the developer tools’ Elements panel, you can watch these changes happen live: the DOM, not the original file.
 
 ### Quick check
 

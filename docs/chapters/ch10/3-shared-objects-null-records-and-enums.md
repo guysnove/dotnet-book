@@ -11,7 +11,7 @@ lesson: 3
 
 {{code 10/ReferenceTypes/Program.cs 1-16}}
 
-Now, something that surprises almost every beginner, and causes real bugs. Watch what happens when you copy an object. Here’s a program called ReferenceTypes. First, with ints. `y = x` copies the value five into y. Then y becomes 99. X is still five. Two separate boxes. No surprise. Now with objects. Line 8: `second = first`. You might expect a copy of the counter. Then `second.Count` becomes 99.
+Now, something that surprises almost every beginner, and causes real bugs: what happens when you copy an object. Here’s a program called ReferenceTypes. First, with ints. `y = x` copies the value five into y. Then y becomes 99. `x` is still five. Two separate boxes. No surprise. Now with objects. Line 8: `second = first`. You might expect a copy of the counter. Then `second.Count` becomes 99.
 
 {{code 10/ReferenceTypes/Program.cs 8-23}}
 
@@ -39,7 +39,7 @@ Let’s check that idea with a prediction. This program puts cups on a shelf. Li
 
 {{code 10/SharedInList/Program.cs 1-16}}
 
-The list doesn’t hold three cups. It holds three arrows. The first two arrows point to the same cup object, Ana’s cup. So changing shelf of zero changes that one object, and shelf of one sees the change too.
+The list doesn’t hold three cups. It holds three arrows. The first two arrows point to the same cup object, Ana’s cup. So changing `shelf[0]` changes that one object, and `shelf[1]` sees the change too.
 
 {{code 10/SharedInList/Program.cs 1-16}}
 
@@ -61,7 +61,7 @@ The program copies each one, and changes the copy’s X to 99.
 
 {{output 10/StructCopy}}
 
-The real output. With the struct, a is still one: equals copied the whole value. With the class, c changed too: equals copied the arrow. Int, decimal, bool, and DateTime are all structs inside .NET, which is why they behave like values. For your own types, you’ll use classes and records almost all the time. Structs are for tiny values, like a point, and you don’t need to write them yet. But now you know why the two kinds behave differently.
+The real output. With the struct, `a` is still one: the `=` copied the whole value. With the class, `c` changed too: the `=` copied the arrow. Int, decimal, bool, and DateTime are all structs inside .NET, which is why they behave like values. For your own types, you’ll use classes and records almost all the time. Structs are for tiny values, like a point, and you don’t need to write them yet. But now you know why the two kinds behave differently.
 
 {{sim refs}}
 
@@ -71,15 +71,15 @@ The real output. With the struct, a is still one: equals copied the whole value.
 
 {{code 10/NullRef/Program.cs 1-12}}
 
-If a variable holds an arrow, what if the arrow points nowhere? That’s called null: a reference to no object at all. Here’s a program called NullRef. FindSpecial returns a menu item only on Friday. On any other day, it returns null. The question mark after MenuItem, on lines 2 and 7, says: this might be null. It’s a warning label for the reader, and for the compiler. Line 3 checks: is special not null? That’s the safe, simple test.
+If a variable holds an arrow, what if the arrow points nowhere? That’s called null: a reference to no object at all. Here’s a program called NullRef. FindSpecial returns a menu item only on Friday. On any other day, it returns null. The question mark after MenuItem, on lines 2 and 7, says: this might be null. It’s a warning label for the reader, and for the compiler. Line 3 checks `special is not null`. That’s the safe, simple test.
 
-Line 4 uses two handy operators. `?.` means: if special is null, don’t try to get the name, just give null. And `??` means: if the left side is null, use the right side instead. So this prints the name, or no special today. Line 5 uses an exclamation mark after special. It tells the compiler: trust me, this isn’t null. That silences the warning. But it’s a lie today, and lies have consequences.
+Line 4 uses two handy operators. `?.` means: if special is null, don’t try to get the name, just give null. And `??` means: if the left side is null, use the right side instead. So this prints the name, or “no special today”. Line 5 uses an exclamation mark after special. It tells the compiler: trust me, this isn’t null. That silences the warning. But it’s a lie today, and lies have consequences.
 
 ### NullRef, running
 
 {{picture 10-056-0 | NullRef, running. Terminal real output (file path shortened); $ dotnet run; Found a special? False; Safe: no special today; Unhandled exception. System.NuLLReferenceException: Object reference; not set to an instance of an object. at Program.<Main>$(String[] args) in .../NuLLRef/Program.cs:line 5}}
 
-The real output. No special found. The safe line prints no special today. And the unsafe line crashes, with a NullReferenceException: Object reference not set to an instance of an object. In plain words: you tried to use an object through an arrow that points to nothing. And the last line tells you exactly where: `Program.cs`, line 5. This is probably the most common crash in all of C#. The defence is what you’ve just seen. Mark things that might be null with a question mark. Read the compiler’s warnings, rather than silencing them with an exclamation mark. And check with is not null, `?.`, or `??` before you use the object.
+The real output. No special found. The safe line prints no special today. And the unsafe line crashes, with a NullReferenceException: Object reference not set to an instance of an object. In plain words: you tried to use an object through an arrow that points to nothing. And the last line tells you exactly where: `Program.cs`, line 5. This is probably the most common crash in all of C#. The defence is what you’ve just seen. Mark things that might be null with a question mark. Read the compiler’s warnings, rather than silencing them with an exclamation mark. And check with `is not null`, `?.`, or `??` before you use the object.
 
 ### The compiler warned us first
 
@@ -95,7 +95,7 @@ Here’s something important. Without the exclamation mark, the compiler would h
 
 {{output 10/Records}}
 
-Sometimes a type is just data: a name and a price, and nothing else. For that, C# has records. Here’s a program called Records. Line 10 is the whole type. Record, the name, and the properties in brackets. In one line, C# creates a constructor, read-only properties, a ToString, and value-based equality. Lines 4 and 5 print a record and compare two records. Line 7 uses the word with: make a copy of a, with a different price. Records can’t be changed after they’re created, so with is how you get a modified version.
+Sometimes a type is just data: a name and a price, and nothing else. For that, C# has records. Here’s a program called Records. Line 10 is the whole type. It has the word `record`, the name, and the properties in brackets. In one line, C# creates a constructor, read-only properties, a ToString, and value-based equality. Lines 4 and 5 print a record and compare two records. Line 7 uses the word `with`: make a copy of a, with a different price. Records can’t be changed after they’re created, so `with` is how you get a modified version.
 
 The real output. ToString was written for you: MenuItem, with its Name and Price. `a == b` is true. Unlike a class, records compare their values, not their arrows. And the copy is 2.40 while a is still 2.20. Use a record for small pieces of data that should never change, like a menu item, a price, or an address. Use a class for things with behaviour that change over time, like an order or a bank account.
 
@@ -110,7 +110,7 @@ The real output. ToString was written for you: MenuItem, with its Name and Price
 
 {{code 10/PredictEquality/Program.cs 2-17}}
 
-Here’s the difference between a class and a record, side by side. `==`. For a class, it asks: is this the same object? For a record: do these hold the same values? ToString. A class prints its type name, unless you override it. A record prints every property for you. Changing it. A class usually changes through its own methods. A positional record like this one can’t be changed at all, so you make a modified copy with with.
+Here’s the difference between a class and a record, side by side. `==`. For a class, it asks: is this the same object? For a record: do these hold the same values? ToString. A class prints its type name, unless you override it. A record prints every property for you. Changing it. A class usually changes through its own methods. A positional record like this one can’t be changed at all, so you make a modified copy using `with`.
 
 And what they’re good for. Classes for things with behaviour and changing state. Records for data. In the case study, the menu item is a record, and the order is a class. That’s a very common combination.
 
@@ -138,7 +138,7 @@ And line 13 compares r1 with a copy whose price was changed to 1.90. Different v
 
 {{code 10/Enums/Program.cs 8-23}}
 
-How would you store a task’s priority? As a string, high or medium? Then someone types hihg, and nothing notices. As a number? Then nobody remembers what two means. C# has a better tool: an enum, short for enumeration. Here’s a program called Enums. Lines 18 to 23 define it: the word enum, the name Priority, and the allowed values. Each has a number underneath, which I’ve set to one, two, and three.
+How would you store a task’s priority? As a string, “high” or “medium”? Then someone types “hihg”, and nothing notices. As a number? Then nobody remembers what two means. C# has a better tool: an enum, short for enumeration. Here’s a program called Enums. Lines 18 to 23 define it: the word enum, the name Priority, and the allowed values. Each has a number underneath, which I’ve set to one, two, and three.
 
 {{code 10/Enums/Program.cs 2-16}}
 
@@ -169,7 +169,7 @@ The real output. High and LOW are recognised, whatever their case. Urgent isn’
 - Class variables hold references: `=` copies the arrow.
 - Records compare values; enums give fixed named choices.
 
-We’re about halfway through the chapter, so let’s check in. If any of these feel shaky, it’s worth rewatching that part before going on, because the rest of the chapter builds on them. A class is a blueprint, and new creates an object from it. Properties expose an object’s data. A private set, and checks in a setter, protect it. A constructor makes sure every object starts in a valid state. Static means something belongs to the class as a whole, not to each object. Variables of a class type hold references, so `=` copies the arrow, not the object.
+We’re about halfway through the chapter, so let’s check in. If any of these feel shaky, it’s worth reading that part again before going on, because the rest of the chapter builds on them. A class is a blueprint, and new creates an object from it. Properties expose an object’s data. A private set, and checks in a setter, protect it. A constructor makes sure every object starts in a valid state. Static means something belongs to the class as a whole, not to each object. Variables of a class type hold references, so `=` copies the arrow, not the object.
 
 And records compare by value, while enums give you a fixed set of named choices. Next, you’ll put several of these together into TaskFlow’s very first class.
 

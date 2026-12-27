@@ -11,17 +11,17 @@ lesson: 4
 
 {{code 13/Display/style.css 1-15}}
 
-In Chapter 11, you learned that some elements are blocks and others are inline. With the display property, CSS can change that. This page has seven spans with the class tag, which gives them a yellow background, a border, and padding. Display block makes an element behave like a block: on its own line, full width. Inline block is a mix: it sits in the line like inline, but accepts a width and height like a block.
+In Chapter 11, you learned that some elements are blocks and others are inline. With the display property, CSS can change that. This page has seven spans with the class tag, which gives them a yellow background, a border, and padding. `display: block` makes an element behave like a block: on its own line, full width. `inline-block` is a mix: it sits in the line like inline, but accepts a width and height like a block.
 
 {{code 13/Display/style.css 5-20}}
 
-And display none removes an element completely: it isn’t shown, and takes up no space.
+And `display: none` removes an element completely: it isn’t shown, and takes up no space.
 
 ### display, in the browser
 
 {{picture 13-049-0 | display, in the browser. Screenshot. These spans are inline by default; These spans are; Chromium; display: block; each on its own line; These spans are inline-block; with a width; This one is hidden:}}
 
-The real screenshot, with real measurements. The normal inline spans are as wide as their text. The block spans each take a full line: the browser measured 984 pixels, the whole width. The inline blocks sit side by side at exactly 178 pixels: the hundred 60 I set, plus padding and border. And the hidden span measured zero by zero: it’s gone. Display none is useful, for example to hide a menu until a button is pressed with JavaScript.
+The real screenshot, with real measurements. The normal inline spans are as wide as their text. The block spans each take a full line: the browser measured 984 pixels, the whole width. The inline blocks sit side by side at exactly 178 pixels: the 160 I set, plus padding and border. And the hidden span measured zero by zero: it’s gone. `display: none` is useful, for example to hide a menu until a button is pressed with JavaScript.
 
 But remember that hiding something with CSS doesn’t make it secret: it’s still in the HTML, and anyone can see it with View source.
 
@@ -29,13 +29,13 @@ But remember that hiding something with CSS doesn’t make it secret: it’s sti
 
 {{code 13/Overflow/style.css 5-20}}
 
-What happens when content is too big for its box? Here are three boxes, each 260 pixels wide. The first two contain a very long password with no spaces. The third has a fixed height, and too much text. The second box has overflow wrap break word: break a long word if it doesn’t fit. The third has a height of 60 pixels, and overflow auto: add a scroll bar when the content is taller than the box.
+What happens when content is too big for its box? Here are three boxes, each 260 pixels wide. The first two contain a very long password with no spaces. The third has a fixed height, and too much text. The second box has `overflow-wrap: break-word`: break a long word if it doesn’t fit. The third has a height of 60 pixels, and `overflow: auto`: add a scroll bar when the content is taller than the box.
 
 ### Overflow, in the browser
 
 {{picture 13-051-0 | Overflow, in the browser. Screenshot. Chromium; Guest Wi-Fi password: SunnyCafeGuestNetworkWelcomeEveryone2026; Guest Wi-Fi password: SunnyCafeGuestNetworkWelcomeE; A box with a fixed height and more text than fits. Coffee, tea, hot chocolate, sponge, lemon tart, carrot cake, scones, cookies, muffins, and}}
 
-The real screenshot. In the first box, the password sticks out past the border: the browser measured its content at 358 pixels wide, inside a box with room for 276. Overflowing content doesn’t push the box wider. It just spills out, over whatever is next to it. The second box broke the word and kept it inside. And the third box is cut off at 60 pixels, but you can scroll inside it. Headless screenshots don’t draw the scroll bar, but it’s there. Long words, like web addresses and email addresses, are a common cause of layouts breaking on phones, so overflow wrap is worth knowing.
+The real screenshot. In the first box, the password sticks out past the border: the browser measured its content at 358 pixels wide, inside a box with room for 276. Overflowing content doesn’t push the box wider. It just spills out, over whatever is next to it. The second box broke the word and kept it inside. And the third box is cut off at 60 pixels, but you can scroll inside it. Headless screenshots don’t draw the scroll bar, but it’s there. Long words, like web addresses and email addresses, are a common cause of layouts breaking on phones, so `overflow-wrap` is worth knowing.
 
 ## Decoration {: data-t="2499" }
 
@@ -43,7 +43,7 @@ The real screenshot. In the first box, the password sticks out past the border: 
 
 {{code 13/Decorate/style.css 7-22}}
 
-Now some decoration. This stylesheet turns a div into a card, like the ones you see on shopping sites. A white background, a thin border, and border radius 12 pixels, which rounds the corners. Box shadow draws a soft shadow. The four values are: zero sideways, four pixels down, 12 pixels of blur, and a black at 15%. A light, blurred shadow looks more natural than a dark one. `.card` space h2 removes the heading’s default top margin, and colours it.
+Now some decoration. This stylesheet turns a div into a card, like the ones you see on shopping sites. A white background, a thin border, and a `border-radius` of 12 pixels, which rounds the corners. `box-shadow` draws a soft shadow. The four values are: zero sideways, four pixels down, 12 pixels of blur, and a black at 15%. A light, blurred shadow looks more natural than a dark one. `.card h2` removes the heading’s default top margin, and colours it.
 
 {{code 13/Decorate/style.css 13-28}}
 
@@ -133,11 +133,11 @@ And the finished card. Five small steps, each checked in the browser. When somet
 
 {{code 13/Position/style.css 4-19}}
 
-Sometimes you need to place something exactly, like a New badge in the corner of a card. That’s what the position property does. Here’s a page with a card, a badge inside it, and a paragraph. The badge has position absolute. That takes it out of the normal flow, and places it using top, right, bottom, and left. Minus ten pixels from the top and right puts it just outside the corner. But outside the corner of what? Of the nearest parent that has a position set. That’s why the card has position relative, on line 7, with no offsets: it just makes the card the reference box for the badge. Forgetting it is a classic mistake: the badge would fly to the corner of the whole page.
+Sometimes you need to place something exactly, like a New badge in the corner of a card. That’s what the position property does. Here’s a page with a card, a badge inside it, and a paragraph. The badge has `position: absolute`. That takes it out of the normal flow, and places it using top, right, bottom, and left. Minus ten pixels from the top and right puts it just outside the corner. But outside the corner of what? Of the nearest parent that has a position set. That’s why the card has `position: relative`, on line 7, with no offsets: it just makes the card the reference box for the badge. Forgetting it is a classic mistake: the badge would fly to the corner of the whole page.
 
 {{code 13/Position/style.css 15-30}}
 
-And position relative with offsets, on the paragraph, moves the element from where it would normally be, without moving anything else.
+And `position: relative` with offsets, on the paragraph, moves the element from where it would normally be, without moving anything else.
 
 ### position, in the browser
 
@@ -149,13 +149,13 @@ The real screenshot. The red New badge sits on the card’s top-right corner, ha
 
 {{code 13/Sticky/style.css 1-17}}
 
-One more value, which is very useful for headers: sticky. This page has a red bar and 12 paragraphs. Position sticky, with top zero, means: scroll normally, until the bar reaches the top of the window, then stick there.
+One more value, which is very useful for headers: sticky. This page has a red bar and 12 paragraphs. `position: sticky`, with `top: 0`, means: scroll normally, until the bar reaches the top of the window, then stick there.
 
 ### position: sticky, after scrolling
 
 {{picture 13-070-0 | position: sticky, after scrolling. Screenshot. Chromium (scrolled down 300px); Sunny Café — this bar sticks to the top; Paragraph 3. Paragraph 4. Paragraph 5. Paragraph 6. Paragraph 7. Paragraph 8. Paragraph 9. Paragraph 10. Paragraph 11. Paragraph 12.}}
 
-The real screenshot, after scrolling down 300 pixels. Paragraphs one and two have scrolled away, but the bar is still at the top: the browser measured it at zero pixels from the top of the window. A sticky header keeps the navigation within reach on long pages. There’s also position fixed, which pins an element to the window permanently, but sticky is usually the friendlier choice.
+The real screenshot, after scrolling down 300 pixels. Paragraphs one and two have scrolled away, but the bar is still at the top: the browser measured it at zero pixels from the top of the window. A sticky header keeps the navigation within reach on long pages. There’s also `position: fixed`, which pins an element to the window permanently, but sticky is usually the friendlier choice.
 
 ## Decoration {: data-t="2920" }
 
@@ -163,14 +163,14 @@ The real screenshot, after scrolling down 300 pixels. Paragraphs one and two hav
 
 {{code 13/Gradient/style.css 1-16}}
 
-Two more decorations: gradients and transitions. Here’s an autumn banner and a button. Background image, with linear gradient, paints a smooth blend between colours. 135 degrees means from the top left to the bottom right, from orange to the brand red.
+Two more decorations: gradients and transitions. Here’s an autumn banner and a button. `background-image`, with `linear-gradient`, paints a smooth blend between colours. 135 degrees means from the top left to the bottom right, from orange to the brand red.
 
 {{code 13/Gradient/style.css 14-29}}
 
-And transition, on the button, says: when the background colour changes, change it smoothly over 0.3 seconds, instead of instantly. The hover rule changes it to dark blue.
+And `transition`, on the button, says: when the background colour changes, change it smoothly over 0.3 seconds, instead of instantly. The hover rule changes it to dark blue.
 
 ### Gradient, and the button on hover
 
 {{picture 13-073-0 | Gradient, and the button on hover. Screenshot. Chromium (mouse over the button); Autumn at Sunny Café; Pumpkin soup is back. See the menu}}
 
-The real screenshot, with the mouse over the button. The banner fades from orange to red, and the button has turned dark blue. A screenshot can’t show the movement, but the browser confirmed the transition setting, background color 0.3 s, and the final colour, RGB 47, 58, 86. A word of caution about the banner: white on the light orange end has a contrast of only 2.08 to one, which I calculated. The heading is large and bold, which helps, but a darker gradient would be safer. Pretty and readable must go together. And keep transitions short and subtle: they should help people notice a change, not slow them down.
+The real screenshot, with the mouse over the button. The banner fades from orange to red, and the button has turned dark blue. A screenshot can’t show the movement, but the browser confirmed the transition setting, `background-color 0.3s`, and the final colour, `rgb(47, 58, 86)`. A word of caution about the banner: white on the light orange end has a contrast of only 2.08 to one, which I calculated. The heading is large and bold, which helps, but a darker gradient would be safer. Pretty and readable must go together. And keep transitions short and subtle: they should help people notice a change, not slow them down.

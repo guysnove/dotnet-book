@@ -67,9 +67,9 @@ Extend `DayTill`: (1) add tea at EUR 1.80; (2) count how many customers ordered 
 
 ## Answers
 
-Every program below was built and run with .NET SDK 10.0.114; the outputs shown are real. Full projects are in `code/`.
+Every program below was built and run with .NET SDK 10.0.114; the outputs shown are real. Full projects are in `code/08/`.
 
-<details class="answer" markdown="1"><summary>Exercise 1)</summary>
+<details class="answer" markdown="1"><summary>Exercise 1</summary>
 
 ```csharp
 for (int i = 1; i <= 10; i++)
@@ -111,10 +111,10 @@ Real run (15, twenty, 20, 35, 42, 66): questions 3×3, 4×5, 5×7, 6×9, 7×11 �
 
 <details class="answer" markdown="1"><summary>Trace and predict</summary>
 
-1. `x = 32, steps = 5` (`code/TraceDoubling`).
-2. `10 7 4 1` · `1 10 100 1000` · `Hi Hi Hi` · `10` (`code/PredictFor`).
-3. It prints `1 2 3 4`. Fix: `i <= 5` (or start at 0, use `i < 5` and print `i + 1`) (`code/FindBug`).
-4. `1 12 123` (`code/NestedPredict`).
+1. `x = 32, steps = 5` (`code/08/TraceDoubling`).
+2. `10 7 4 1` · `1 10 100 1000` · `Hi Hi Hi` · `10` (`code/08/PredictFor`).
+3. It prints `1 2 3 4`. Fix: `i <= 5` (or start at 0, use `i < 5` and print `i + 1`) (`code/08/FindBug`).
+4. `1 12 123` (`code/08/NestedPredict`).
 
 {{code 08/TraceDoubling/Program.cs 1-8}}
 

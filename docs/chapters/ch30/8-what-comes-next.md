@@ -11,7 +11,7 @@ lesson: 8
 >
 > That’s the whole path of a web developer, in miniature. Now it’s yours to extend.
 
-And that’s the end of the capstone, and of the book. Instead of a preview of the next chapter, let’s talk about what comes next for you. You started with: what is a computer? You’ve finished with a web application that is tested, secured and deployed, with accounts, a database, an API, and a real upgrade. That’s the whole path of a web developer, in miniature. Every professional project uses the same pieces, just more of them.
+And that’s the end of the capstone, and of the book. Instead of a preview of the next chapter, let’s talk about what comes next for you. You started with the question “what is a computer?”. You’ve finished with a web application that is tested, secured and deployed, with accounts, a database, an API, and a real upgrade. That’s the whole path of a web developer, in miniature. Every professional project uses the same pieces, just more of them.
 
 ### The book in ten ideas (1)
 
@@ -23,7 +23,7 @@ And that’s the end of the capstone, and of the book. Instead of a preview of t
 | Classes group data with the code that uses it | Chapter 10 |
 | HTML is structure, CSS is looks, JavaScript is behaviour | Chapters 11–15 |
 
-Before we look ahead, let’s gather the book into ten ideas. If you remember only these, you remember what matters. One. Computers follow instructions exactly, and programs are those instructions. Every bug is the computer doing exactly what it was told. Two. The web is requests and responses. Every page, every form, every API call in this book was one request, and one response. Three. Data has types, and code makes decisions and repeats things. Everything else is built from those. Four. Classes group data with the code that uses it. Task item and its Is Overdue method, for example. Five. HTML is structure, CSS is looks, and JavaScript is behaviour. Keep them separate, and each stays simple.
+Before we look ahead, let’s gather the book into ten ideas. If you remember only these, you remember what matters. One. Computers follow instructions exactly, and programs are those instructions. Every bug is the computer doing exactly what it was told. Two. The web is requests and responses. Every page, every form, every API call in this book was one request, and one response. Three. Data has types, and code makes decisions and repeats things. Everything else is built from those. Four. Classes group data with the code that uses it. `TaskItem` and its `IsOverdue` method, for example. Five. HTML is structure, CSS is looks, and JavaScript is behaviour. Keep them separate, and each stays simple.
 
 ### The book in ten ideas (2)
 
@@ -46,7 +46,7 @@ And the second five. Six. Separate the layers. Controllers decide, repositories 
 - Leave a comment where the next person would stumble.
 - Be honest about what you haven’t checked.
 
-And a few habits. None of them is about a particular tool; all of them will outlive the tools. Read the error message, slowly, all of it. In this book, the message usually told us exactly what was wrong: partial view not found, pending model changes. Make it work, then make it right, in small steps, committing each one. When you fix a bug, first write the test that would have caught it. For every new endpoint, ask: who else could call this, and what would happen? Leave a comment where the next person would stumble: why a full path, why the user’s id.
+And a few habits. None of them is about a particular tool; all of them will outlive the tools. Read the error message, slowly, all of it. In this book, the message usually told us exactly what was wrong: “partial view not found”, or “pending model changes”. Make it work, then make it right, in small steps, committing each one. When you fix a bug, first write the test that would have caught it. For every new endpoint, ask: who else could call this, and what would happen? Leave a comment where the next person would stumble: why a full path, why the user’s id.
 
 And be honest about what you haven’t checked. In this book, I told you when something was done by hand, or couldn’t be run. Do the same in your own work: it’s how teams trust each other.
 
@@ -57,7 +57,7 @@ And be honest about what you haven’t checked. In this book, I told you when so
 3. **Criteria + out of scope:** email? on the site? time zones?
 4. **Design + order of work:** a background job, a setting, tests.
 
-Here’s a way to practise the most important skill of this chapter, planning, without writing any code. Ana’s next request: remind me the day before a task is due.
+Here’s a way to practise the most important skill of this chapter, planning, without writing any code. Ana’s next request: “Remind me the day before a task is due.”
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
@@ -95,7 +95,7 @@ A short glossary of the words this chapter used, in two parts.
 
 <details class="answer" markdown="1"><summary>Show the answer</summary>
 
-Capstone: a final project that brings everything together. User story: who wants what, and why, in one sentence. Acceptance criteria: yes or no statements that define done. Out of scope: what a feature deliberately doesn’t include, for now. Cascade delete: deleting a row also deletes the rows that point to it.
+Capstone: a final project that brings everything together. User story: who wants what, and why, in one sentence. Acceptance criteria: yes-or-no statements that define “done”. Out of scope: what a feature deliberately doesn’t include, for now. Cascading delete: deleting a row also deletes the rows that point to it.
 
 </details>
 
@@ -143,7 +143,7 @@ And show it: on GitHub, with a short description. A working project you built, d
 - A community
 - Small, regular practice
 
-And finally, how to keep learning once the book is over. The official documentation, at `learn.microsoft.com`, for ASP.NET Core and EF Core. Every chapter’s resources list points into it. It’s long, but it’s accurate, and it’s updated with every version. Error messages, searched exactly, in quotes. Someone has almost always met your error before. Other people’s code: open-source projects on GitHub. Reading good code is how you learn to write it. A community: a local meetup, an online forum. Explaining your problem to someone else often solves it before they answer. And small, regular practice. Half an hour a day on your own project teaches more than a weekend once a month.
+And finally, how to keep learning once the book is over. The official documentation, at `learn.microsoft.com`, for ASP.NET Core and EF Core. It’s long, but it’s accurate, and it’s updated with every version. Error messages, searched exactly, in quotes. Someone has almost always met your error before. Other people’s code: open-source projects on GitHub. Reading good code is how you learn to write it. A community: a local meetup, an online forum. Explaining your problem to someone else often solves it before they answer. And small, regular practice. Half an hour a day on your own project teaches more than a weekend once a month.
 
 ### Thank you
 
