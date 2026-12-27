@@ -137,7 +137,7 @@ ModelState.IsValid: False
   Lines[1].Quantity: The field Quantity must be between 1 and 10.
 ```
 
-Here’s the naming pattern. A dot goes inside an object: `Customer.Name`. Square brackets with a number pick an item in a list: Lines, opening bracket, zero, close bracket, `.Drink`. I sent two lines: two teas, and 11 coffees. The real result: customer Ana, phone 0123. Lines 0: two times tea. Lines 1: 11 times coffee. Model binding built the whole structure. And validation checked every level: Lines, one, `.Quantity`, the field Quantity must be between one and ten.
+Here’s the naming pattern. A dot goes inside an object: `Customer.Name`. Square brackets with a number pick an item in a list: `Lines[0].Drink`. I sent two lines: two teas, and 11 coffees. The real result: customer Ana, phone 0123. `Lines[0]`: two times tea. `Lines[1]`: 11 times coffee. Model binding built the whole structure. And validation checked every level: for `Lines[1].Quantity`, the field Quantity must be between one and ten.
 
 The error’s name tells you exactly which line is wrong. `asp-for` writes these names for you when you use it inside a for loop, with an index, like `asp-for="Lines[i].Drink"`.
 
@@ -200,7 +200,7 @@ $ curl -X POST …/bind/tip --data "tip=2,50"
 tip = 250   valid: True
 ```
 
-And a test that surprised me. The tip action takes a decimal, like a tip in euros. First, 2.50, with a dot. 2.50, valid. Good. Then two comma five oh, with a comma, which is how most of Europe writes two euros 50. The result: 250. Valid. No error at all. The server read the comma as a thousands separator, and quietly multiplied the tip by a hundred. This happened because this server reads numbers in a neutral, invariant format, where the comma groups thousands.
+And a test that surprised me. The tip action takes a decimal, like a tip in euros. First, 2.50, with a dot. 2.50, valid. Good. Then `2,50`, with a comma, which is how most of Europe writes two euros 50. The result: 250. Valid. No error at all. The server read the comma as a thousands separator, and quietly multiplied the tip by a hundred. This happened because this server reads numbers in a neutral, invariant format, where the comma groups thousands.
 
 A server set to a French or German culture would read it differently. Either way, the lesson is serious: free text for numbers is risky. Use input type number, which always sends a dot, whatever the visitor’s language. `asp-for` writes it for int properties, like Quantity, with the `__Invariant` field you saw. But, as the next test shows, not for decimals: there, write `type="number"` yourself. And add a range rule, which would have caught 250.
 

@@ -22,7 +22,7 @@ The last tool for today is Git. It’s a version control system, which sounds co
 | Linux (Ubuntu) | `sudo apt-get install -y git` |
 | Check | `git --version` prints something like `git version 2.43.0` |
 
-First, install Git. On Windows, go to `git-scm.com`, download Git for Windows, and run the installer. The installer asks many questions, but the default answers are fine for this book. Or use winget, as shown. On a Mac, open Terminal and type git, `--version`. If Git isn’t installed, macOS offers to install its command line developer tools, which include Git. Accept, and wait a few minutes. On Ubuntu Linux, sudo apt get install, `-y`, git.
+First, install Git. On Windows, go to `git-scm.com`, download Git for Windows, and run the installer. The installer asks many questions, but the default answers are fine for this book. Or use winget, as shown. On a Mac, open Terminal and type git, `--version`. If Git isn’t installed, macOS offers to install its command line developer tools, which include Git. Accept, and wait a few minutes. On Ubuntu Linux, type `sudo apt-get install -y git`.
 
 Then check it worked, in a new terminal: git, `--version`. On the computer used for this book, it printed git version 2.43.0. Any version 2 is fine.
 

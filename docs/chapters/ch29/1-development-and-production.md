@@ -136,7 +136,7 @@ TaskFlow -> TaskFlow/bin/Release/net10.0/TaskFlow.dll
 TaskFlow -> pub/after/
 ```
 
-Step one: publishing. `dotnet publish` builds the app in Release configuration, optimised and without debugging helpers, and copies everything a server needs into one folder. Dash c Release chooses the configuration, and `-o` the output folder. Two lines of interest: TaskFlow arrow, the dll in the usual bin folder, and then TaskFlow arrow the output folder. That folder is the deployable app. Nothing else from your project is needed on the server: no source code, no project file.
+Step one: publishing. `dotnet publish` builds the app in Release configuration, optimised and without debugging helpers, and copies everything a server needs into one folder. `-c Release` chooses the configuration, and `-o` the output folder. Two lines of interest: TaskFlow arrow, the dll in the usual bin folder, and then TaskFlow arrow the output folder. That folder is the deployable app. Nothing else from your project is needed on the server: no source code, no project file.
 
 ### Debug and Release
 

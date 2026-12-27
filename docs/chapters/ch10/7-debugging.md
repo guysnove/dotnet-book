@@ -140,7 +140,7 @@ But the real output says 7.00. Use the routine. You know the input, and what you
 
 {{picture 10-141-2 | DebugMe: what the debugger shows. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ break Program.cs:13; Breakpoint 1 at Program.cs:13; $ run; stopped, reason: breakpoint 1 hit; frame = Average() at .../DebugMe/Program.cs:13; $ print sum; sum = 23; $ print values; values = {int[3]}: {[0] = 7, [1] = 8, [2] = 8, }; $ print sum / 3; sum / 3 = 7; $ print sum / 3.0; sum / 3.0 = 7.666666666666667}}
 
-Here’s my real session. A breakpoint on line 13, the division, and run. Sum is 23. Correct. And values holds seven, eight, and eight. Also correct. So the problem must be on this line. The debugger can work out expressions for you. This small command-line debugger couldn’t evaluate `values.Length`, so I typed three instead. Sum divided by three is seven. Not 7.67! But sum divided by 3.0 is seven point 667.
+Here’s my real session. A breakpoint on line 13, the division, and run. Sum is 23. Correct. And values holds seven, eight, and eight. Also correct. So the problem must be on this line. The debugger can work out expressions for you. This small command-line debugger couldn’t evaluate `values.Length`, so I typed three instead. Sum divided by three is seven. Not 7.67! But sum divided by 3.0 is 7.667.
 
 {{picture 10-142-0 | DebugMe: what the debugger shows. Terminal - real netcoredbg session (paths shortened, start-up messages omitted); $ next; stopped, reason: end stepping range; frame = Average() at .../DebugMe/Program.cs:14; $ print result; result = 7}}
 

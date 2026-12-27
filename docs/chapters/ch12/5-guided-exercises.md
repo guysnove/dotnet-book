@@ -128,7 +128,7 @@ The real screenshot, filled in: write report, due on the twelfth of November, hi
 
 {{picture 12-069-1 | Exercise 3: what TaskFlow will receive. Terminal - real output from FormEcho; $ # after pressing Add task; POST /echo; Title = "Write report"; DueDate = "2026-11-12"; Priority = "High"; Notes = "Include the October figures"}}
 
-And the real output. Title, DueDate, Priority, and Notes. The due date is 2026 dash 11 dash 12 a format that C#’s DateTime can read directly. And Priority is High, which matches the enum. So you’ve just designed the bridge between a web page and a C# object. In Chapter 17, instead of FormEcho, TaskFlow’s own code will receive these four fields, create a TaskItem from them, and check them again on the server, because, as you know, you never trust the client.
+And the real output. Title, DueDate, Priority, and Notes. The due date is `2026-11-12`, a format that C#’s DateTime can read directly. And Priority is High, which matches the enum. So you’ve just designed the bridge between a web page and a C# object. In Chapter 17, instead of FormEcho, TaskFlow’s own code will receive these four fields, create a TaskItem from them, and check them again on the server, because, as you know, you never trust the client.
 
 ### From TaskItem’s properties to form controls
 

@@ -85,7 +85,7 @@ Then it starts again: link, text box, page. The Send button is never reached. A 
 
 Each of these problems has a small fix, and almost all of them are plain HTML you already know. Add `lang="en"` to the html element. Give the image an alt that says what the link does: your basket. When an image is the only thing inside a link, its alt text becomes the link’s name. Use a header element for the top bar, and a main element around the content. These create landmarks, which you’ll see in a moment. Make the main heading an h1. Make the faint text darker. Axe measured the old colour, hash b eight b eight b eight, on white: a contrast ratio of 1.98 to one.
 
-The rule asks for at least 4.5 to one. Hash 666666 measures 5.74 to one. Still grey, but readable. Give the input a real label, connected with for and id, as in Chapter 12. And replace the div with a real button. Buttons are focusable, respond to Enter and Space, submit the form, and are announced as buttons, all for free.
+The rule asks for at least 4.5 to one. `#666666` measures 5.74 to one. Still grey, but readable. Give the input a real label, connected with for and id, as in Chapter 12. And replace the div with a real button. Buttons are focusable, respond to Enter and Space, submit the form, and are announced as buttons, all for free.
 
 ### Writing good alt text
 

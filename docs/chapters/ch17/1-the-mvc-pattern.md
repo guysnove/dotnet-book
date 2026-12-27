@@ -84,7 +84,7 @@ Restoring /home/you/projects/TaskFlow/TaskFlow.csproj:
 Restore succeeded.
 ```
 
-Let’s create TaskFlow. Open a terminal in the folder where you keep your projects, and type: dotnet new MVC, `-n`, TaskFlow. Here’s the real output. The template is called ASP.NET Core Web App, Model View Controller. Dash n TaskFlow gives the project its name, and creates a folder called TaskFlow for it. The second line says the template contains technologies from parties other than Microsoft. That’s Bootstrap, a popular CSS framework, and jQuery, an older JavaScript library. They’re included so that the starting pages look tidy.
+Let’s create TaskFlow. Open a terminal in the folder where you keep your projects, and type `dotnet new mvc -n TaskFlow`. Here’s the real output. The template is called ASP.NET Core Web App, Model View Controller. `-n TaskFlow` gives the project its name, and creates a folder called TaskFlow for it. The second line says the template contains technologies from parties other than Microsoft. That’s Bootstrap, a popular CSS framework, and jQuery, an older JavaScript library. They’re included so that the starting pages look tidy.
 
 The link explains their licences, which allow you to use them freely. Then dotnet restores the project: it checks that everything the project needs is available. Restore succeeded. The project is ready to run. On Windows, you can also create the same project in Visual Studio, by choosing the template called ASP.NET Core Web App, Model View Controller. The files are the same.
 
@@ -166,7 +166,7 @@ warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
       Failed to determine the https port for redirect.
 ```
 
-Now let’s run it. Change into the TaskFlow folder, with cd TaskFlow, and type dotnet run. Here’s the real console output. Now listening on: HTTP, localhost, colon 5135. The template picked this port at random when it created the project, so your number will almost certainly be different. Always read this line, and use your own number. Application started. Hosting environment: Development. And the content root path: the project’s folder. I’ve shortened the start of that path.
+Now let’s run it. Change into the TaskFlow folder, with cd TaskFlow, and type dotnet run. Here’s the real console output. Now listening on: `http://localhost:5135`. The template picked this port at random when it created the project, so your number will almost certainly be different. Always read this line, and use your own number. Application started. Hosting environment: Development. And the content root path: the project’s folder. I’ve shortened the start of that path.
 
 The folder is called `TaskFlow_0_Template`, because I kept an untouched copy of the fresh project, so that you can compare it with the finished TaskFlow. It’s in this chapter’s code folder. And then a warning, in yellow on most terminals: failed to determine the HTTPS port for redirect. This comes from the HTTPS redirection line in `Program.cs`. `dotnet run` used the HTTP launch profile, which only has an HTTP address. So the middleware has nowhere to redirect to.
 
@@ -176,7 +176,7 @@ It logs this warning once, and lets the request continue on HTTP. For learning o
 
 {{picture 17-013-0 | Screenshot: TaskFlow, fresh from the template. A menu with Home and Privacy, the word Welcome, and a footer.}}
 
-Open the address in a browser, and here’s the home page, exactly as the template made it. A white bar at the top, with the name TaskFlow, and two links: Home and Privacy. A big welcome heading. And a footer, at the bottom. The browser tab shows the page’s title: home page, dash, TaskFlow. Remember that dash TaskFlow: you’ll see exactly where it comes from, when we look at the layout. Click Privacy, and you get a second page, with the same bar and the same footer. That’s the layout at work: one frame, shared by every page.
+Open the address in a browser, and here’s the home page, exactly as the template made it. A white bar at the top, with the name TaskFlow, and two links: Home and Privacy. A big welcome heading. And a footer, at the bottom. The browser tab shows the page’s title: `Home Page - TaskFlow`. Remember that `- TaskFlow`: you’ll see exactly where it comes from, when we look at the layout. Click Privacy, and you get a second page, with the same bar and the same footer. That’s the layout at work: one frame, shared by every page.
 
 ### The view behind it: Views/Home/Index.cshtml
 

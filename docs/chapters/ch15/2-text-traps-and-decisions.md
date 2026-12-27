@@ -62,9 +62,9 @@ Since every value from a page is text, it’s worth knowing exactly how the conv
 
 {{picture 15-029-0 | Turning text into numbers, carefully. Text in a terminal window. The text of the lesson describes it.}}
 
-The real output. Number of 12 is 12. 12 p x is NaN: Number is strict. But empty text and spaces both become zero! That’s why the café’s first total showed zero euros for an empty quantity box. And one comma five is NaN, because JavaScript always uses a dot for decimals, even where people write a comma. Parse int of 12 p x is 12: it stops at the first non-digit. Parse int of 2.9 is two: it ignores the decimals. `parseFloat` reads 2.5.
+The real output. `Number("12")` is 12. `Number("12px")` is `NaN`: `Number` is strict. But empty text and spaces both become zero! That’s why the café’s first total showed zero euros for an empty quantity box. And `1,5` is `NaN`, because JavaScript always uses a dot for decimals, even where people write a comma. `parseInt("12px")` is 12: it stops at the first non-digit. `parseInt("2.9")` is 2: it ignores the decimals. `parseFloat` reads 2.5.
 
-Then: is NaN gives true. But `NaN === NaN` is false! NaN is never equal to anything, even itself, so always test with `Number.isNaN`. And the last two lines. Two point 345, `toFixed` two, gave 2.35. But one point 005 gave 1.00, not 1.01, because one point 005 is really stored as slightly less. And `Math.Round` of minus 2.5 is minus two. More reasons to count money in whole cents, where none of this can happen.
+Then: is NaN gives true. But `NaN === NaN` is false! NaN is never equal to anything, even itself, so always test with `Number.isNaN`. And the last two lines. `(2.345).toFixed(2)` gave 2.35. But 1.005 gave 1.00, not 1.01, because 1.005 is really stored as slightly less. And `Math.Round` of minus 2.5 is minus two. More reasons to count money in whole cents, where none of this can happen.
 
 ### Quick check
 

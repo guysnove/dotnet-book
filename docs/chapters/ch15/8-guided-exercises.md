@@ -21,7 +21,7 @@ Time for the guided exercises. Follow along with me: the finished files are in t
 
 {{code 15/SunnyCafe/order.html 28-43}}
 
-First, the HTML. Each option now carries its price, in a `data-price` attribute. Any attribute whose name starts with data dash is yours to invent: browsers ignore it, and JavaScript can read it. Coffee is 220: the price in cents, so the maths will be exact. The sizes and extras have their prices too: nothing extra for small, 50 cents for large, 30 for oat milk, and 60 for an extra shot. And the labels now show the extras’ prices, so customers aren’t surprised. Two more changes, not shown here: the form gets an id, order form, and just above the buttons, a new, empty paragraph with the id total, the hidden attribute, and `aria-live="polite"`, so screen readers announce each new total. And in the head, a script element, with defer, for `js/order.js`.
+First, the HTML. Each option now carries its price, in a `data-price` attribute. Any attribute whose name starts with `data-` is yours to invent: browsers ignore it, and JavaScript can read it. Coffee is 220: the price in cents, so the maths will be exact. The sizes and extras have their prices too: nothing extra for small, 50 cents for large, 30 for oat milk, and 60 for an extra shot. And the labels now show the extras’ prices, so customers aren’t surprised. Two more changes, not shown here: the form gets an id, order form, and just above the buttons, a new, empty paragraph with the id total, the hidden attribute, and `aria-live="polite"`, so screen readers announce each new total. And in the head, a script element, with defer, for `js/order.js`.
 
 ### order.js: calculating the total
 
@@ -80,7 +80,7 @@ Lines 12 to 21: `LocalStorage`. It’s a small store, inside the browser, that k
 
 {{code 15/TaskList/tasks.js 18-33}}
 
-Lines 24 to 29 make today’s date as text, like 2026 dash 11 dash oh five. Get month counts from zero, so January is zero: another JavaScript oddity, so add one. `padStart` adds a leading zero. And this uses the visitor’s own time zone, which matters near midnight. And lines 31 to 33: a task is overdue if it isn’t done, has a due date, and that date is before today. Dates written this way, year, month, day, can be compared as text, and the order is correct.
+Lines 24 to 29 make today’s date as text, like `2026-11-05`. `getMonth` counts from zero, so January is zero: another JavaScript oddity, so add one. `padStart` adds a leading zero. And this uses the visitor’s own time zone, which matters near midnight. And lines 31 to 33: a task is overdue if it isn’t done, has a due date, and that date is before today. Dates written this way, year, month, day, can be compared as text, and the order is correct.
 
 ### tasks.js: render
 

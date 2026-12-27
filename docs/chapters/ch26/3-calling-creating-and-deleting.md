@@ -128,7 +128,7 @@ Transfer-Encoding: chunked
 {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"Bad Request","status":400,"traceId":"00-…-00"}
 ```
 
-Next, creating a task with curl. Dash capital X POST. A Content Type header, saying the body is JSON. And `--data`, with the JSON: a title, book meeting room. Ana’s cookie is there. 400, Bad Request, with a Problem Details body that only says: Bad Request. Nothing about the title. The task wasn’t created. Why? Because of Auto Validate Antiforgery Token. A POST that relies on the sign-in cookie must also carry an anti-forgery token, and this one didn’t.
+Next, creating a task with curl. `-X POST`. A `Content-Type` header, saying the body is JSON. And `--data`, with the JSON: a title, book meeting room. Ana’s cookie is there. 400, Bad Request, with a Problem Details body that only says: Bad Request. Nothing about the title. The task wasn’t created. Why? Because of Auto Validate Antiforgery Token. A POST that relies on the sign-in cookie must also carry an anti-forgery token, and this one didn’t.
 
 ### Why a cookie isn’t enough
 

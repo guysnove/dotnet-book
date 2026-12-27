@@ -232,7 +232,7 @@ Build FAILED.
     1 Error(s)
 ```
 
-Here’s one more error, a very common one, and it’s worth learning to read it now. In a small project called Oops, I deliberately left out the semicolon at the end of the first line, and ran dotnet build. This is the real output, with the project path at the end of the error line removed to make it fit. Read the error line from left to right. First, the file: `Program.cs`. Then, in brackets, one comma 27: line 1, column 27. That’s exactly where the semicolon should be.
+Here’s one more error, a very common one, and it’s worth learning to read it now. In a small project called Oops, I deliberately left out the semicolon at the end of the first line, and ran dotnet build. This is the real output, with the project path at the end of the error line removed to make it fit. Read the error line from left to right. First, the file: `Program.cs`. Then, in brackets, `(1,27)`: line 1, column 27. That’s exactly where the semicolon should be.
 
 Then error CS1002, the error’s code number, which you can search for online. And finally the message: semicolon expected. The compiler is telling you exactly what’s missing, and exactly where. Then: build failed, one error. Add the semicolon, build again, and it succeeds. Every compiler error has this same shape: file, line, column, code, message. You’ll see many of them, and in Chapter 5, you’ll practise fixing them on purpose.
 

@@ -41,7 +41,7 @@ And lines 17 to 20: a way forward, with two tag helper links. A dead end with no
 
 {{picture 18-075-0 | Screenshot: /tasks/99. “Page not found. Sorry, there’s nothing at this address. It may have moved, or there may be a typo.” with links to my tasks and the home page. The status is 404.}}
 
-And here’s `/tasks/99` in Chromium. Page not found, an explanation, and two links. The tab says Page not found, dash, TaskFlow. Curl confirmed that the status is still 404, and the content type is now HTML. `/tasks/abc`, which the route constraint rejected, showed exactly the same page. So did `/nothing/here`, which matches no route at all. And the POST without a token, from earlier, now shows: something went wrong, the server answered with status code 400. Every error with an empty body gets a page, whichever part of the app produced it.
+And here’s `/tasks/99` in Chromium. Page not found, an explanation, and two links. The tab says `Page not found - TaskFlow`. `curl` confirmed that the status is still 404, and the content type is now HTML. `/tasks/abc`, which the route constraint rejected, showed exactly the same page. So did `/nothing/here`, which matches no route at all. And the POST without a token, from earlier, now shows: something went wrong, the server answered with status code 400. Every error with an empty body gets a page, whichever part of the app produced it.
 
 ## Guided exercise 2 {: data-t="3741" }
 

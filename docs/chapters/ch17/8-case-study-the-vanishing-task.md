@@ -107,7 +107,7 @@ That tells ASP.NET Core which view to use, instead of looking for High `.cshtml`
 
 {{picture 17-124-0 | Two screenshots. CafeMvc at /Menu: a table with Coffee €2.20, Tea €1.80, Cake €3.75 and Ham sandwich €4.50. TaskFlowHigh at /Tasks/High: the heading “High-priority tasks” and two tasks, Write report and Call supplier.}}
 
-Here are the real solutions. On the left, Cafe MVC’s menu, with the café’s four items, prices, and the vegetarian marks. Clicking cake opened `/Menu/Details/3`, which said: one slice, 3.75 euros, vegetarian. And curl showed that `/Menu/Details/9` returns 404. On the right, `/Tasks/High`: only write report and call supplier, two of two still to do, with the heading high-priority tasks, and links to switch between all tasks and high priority only. The tab’s title was High-priority tasks, dash, TaskFlow. The solution passes the heading through View Data, so the same view works for both pages.
+Here are the real solutions. On the left, Cafe MVC’s menu, with the café’s four items, prices, and the vegetarian marks. Clicking cake opened `/Menu/Details/3`, which said: one slice, 3.75 euros, vegetarian. And curl showed that `/Menu/Details/9` returns 404. On the right, `/Tasks/High`: only write report and call supplier, two of two still to do, with the heading high-priority tasks, and links to switch between all tasks and high priority only. The tab’s title was `High-priority tasks - TaskFlow`. The solution passes the heading through View Data, so the same view works for both pages.
 
 ## Common mistakes {: data-t="6960" }
 

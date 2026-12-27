@@ -49,7 +49,7 @@ And its view. Line 1: the model is now the record, so the overdue count is `Mode
 
 {{picture 21-114-0 | Screenshot of My tasks in Development: the menu says TaskFlow (dev), and on the right “1 overdue task · 1 due in the next 2 days”.}}
 
-Here’s TaskFlow in Development. Top left: TaskFlow, dev, from the Development file. The browser tab’s title was My tasks, dash, TaskFlow (dev). And at the top right: one overdue task, then, 1 due in the next 2 days: call supplier, due tomorrow. When the same app ran in Production, the title of the same page was My tasks, dash, TaskFlow, without dev. Same code, different settings, chosen by the environment.
+Here’s TaskFlow in Development. Top left: TaskFlow, dev, from the Development file. The browser tab’s title was `My tasks - TaskFlow (dev)`. And at the top right: one overdue task, then, 1 due in the next 2 days: call supplier, due tomorrow. When the same app ran in Production, the title of the same page was `My tasks - TaskFlow`, without dev. Same code, different settings, chosen by the environment.
 
 ### After adding a task and marking one done
 

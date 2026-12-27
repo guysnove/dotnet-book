@@ -33,7 +33,7 @@ And a web browser, to test your web applications. The showroom, where you see th
 - **Permission:** an account that’s allowed to install software (administrator).
 - **Internet:** to download the tools. After that, most work happens offline.
 
-Before installing anything, let’s check that your computer is ready. Four quick checks. One. Your operating system. You’ll need Windows 11, a recent version of macOS, or a recent Linux, such as Ubuntu 24.04. Dot NET ten supports all of these. If you’re on an older system, the [practice page](practice.md) explains your options. Two. Free space. Make sure you have at least 5 gigabytes free, for the tools and your projects. You checked how much storage you have back in Chapter 1. Three. Permission. Installing software usually needs an administrator account. On a personal laptop, you probably have one. On a school or work computer, you may need to ask your IT department. And four. An internet connection, to download the tools. Once they’re installed, most of your work happens offline.
+Before installing anything, let’s check that your computer is ready. Four quick checks. One. Your operating system. You’ll need Windows 11, a recent version of macOS, or a recent Linux, such as Ubuntu 24.04. .NET 10 supports all of these. If you’re on an older system, the [practice page](practice.md) explains your options. Two. Free space. Make sure you have at least 5 gigabytes free, for the tools and your projects. You checked how much storage you have back in Chapter 1. Three. Permission. Installing software usually needs an administrator account. On a personal laptop, you probably have one. On a school or work computer, you may need to ask your IT department. And four. An internet connection, to download the tools. Once they’re installed, most of your work happens offline.
 
 ### Package managers: app stores for developers
 
@@ -100,7 +100,7 @@ For other distributions, see Microsoft’s Linux install guide.
 
 On a Mac or on Linux, the steps are just as simple. On a Mac, go to the same download page, choose .NET 10 and download the SDK installer for macOS. If your Mac has an Apple chip, such as M one, M two, or later, choose Arm 64. Older Macs with Intel processors need x 64. Open the downloaded package file, and follow the installer’s steps. On Ubuntu Linux 24.04, you can install it with the package manager.
 
-In a terminal, type sudo apt get update, and then sudo apt get install, `-y`, dotnet dash SDK dash 10.0. Sudo means: run this as an administrator, so it will ask for your password. For other Linux distributions, Microsoft’s Linux install guide lists the exact steps. In fact, the computer used to prepare this book’s examples is an Ubuntu 24.04 machine, and .NET was installed exactly this way. Not sure which kind of Mac you have? Click the Apple menu, then About This Mac. It will say Chip, followed by Apple M something, or Processor, followed by Intel.
+In a terminal, type `sudo apt-get update`, and then `sudo apt-get install -y dotnet-sdk-10.0`. `sudo` means: run this as an administrator, so it will ask for your password. For other Linux distributions, Microsoft’s Linux install guide lists the exact steps. In fact, the computer used to prepare this book’s examples is an Ubuntu 24.04 machine, and .NET was installed exactly this way. Not sure which kind of Mac you have? Click the Apple menu, then About This Mac. It will say Chip, followed by Apple M something, or Processor, followed by Intel.
 
 ### Check that it worked
 
@@ -113,9 +113,9 @@ $ dotnet --list-sdks
 
 Your numbers may be newer. Anything starting with 10 is correct.
 
-Now, the most important habit in this chapter: after installing something, check that it worked. Open a new terminal. On Windows, that’s PowerShell or Windows Terminal. On a Mac, it’s the Terminal app. We’ll explore the terminal properly in a moment. For now, just type what you see. Type dotnet, space, `--version`, and press enter. The computer answers with the version of the SDK: here, 10.0 point 114. This is real output, from the computer used to make this book.
+Now, the most important habit in this chapter: after installing something, check that it worked. Open a new terminal. On Windows, that’s PowerShell or Windows Terminal. On a Mac, it’s the Terminal app. We’ll explore the terminal properly in a moment. For now, just type what you see. Type dotnet, space, `--version`, and press enter. The computer answers with the version of the SDK: here, 10.0.114. This is real output, from the computer used to make this book.
 
-Then type dotnet, `--list` dash SDKs. It lists every SDK installed, and where. On Windows, the folder will look different, something like C, colon, Program Files, dotnet. That’s fine. Your version number may be newer, because Microsoft releases updates every month with security fixes. Anything that starts with ten is correct. If you see an error instead, don’t worry. We’ll cover the common problems in the troubleshooting section.
+Then type `dotnet --list-sdks`. It lists every SDK installed, and where. On Windows, the folder will look different, something like `C:\Program Files\dotnet`. That’s fine. Your version number may be newer, because Microsoft releases updates every month with security fixes. Anything that starts with ten is correct. If you see an error instead, don’t worry. We’ll cover the common problems in the troubleshooting section.
 
 ### What did we just install?
 
@@ -141,4 +141,4 @@ When you search online, add “.NET 10” or “ASP.NET Core 10”, because olde
 
 You’ll see several version numbers in documentation and online articles. Here’s how they fit together, so they don’t confuse you. `.NET` ten is the platform: the runtime, the libraries, and the tools. It’s a long term support release. C# 14 is the version of the language that comes with .NET 10. Each new .NET brings a new C# version with a few new features. ASP.NET Core ten is the web framework, and its version always matches .NET’s. Entity Framework Core ten is the database library you’ll use in Chapter 23 again with a matching version.
 
-And the SDK’s own version, like 10.0 point 114, starts with ten, and its last digits increase with the monthly updates. A practical tip: when you search online, add .NET 10 or ASP.NET Core ten, to your search. `.NET` has been around for many years, and older articles may show outdated ways of doing things that don’t match what you see.
+And the SDK’s own version, like 10.0.114, starts with ten, and its last digits increase with the monthly updates. A practical tip: when you search online, add .NET 10 or ASP.NET Core ten, to your search. `.NET` has been around for many years, and older articles may show outdated ways of doing things that don’t match what you see.

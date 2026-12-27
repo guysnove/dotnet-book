@@ -162,7 +162,7 @@ And on the way out, encoding and the Content Security Policy: what reaches the b
 | 3 | Open the register page, then F12 → Console | one CSP message (the validation summary) |
 | 4 | In SecurityHeadersMiddleware, change `Content-Security-Policy` to `Content-Security-Policy-Report-Only`; rerun | the same message, but “[Report Only]” |
 
-Guided exercise one: read the headers your own app sends. Run TaskFlow, and use curl with `-D` dash, as in the chapter. You should see the four security headers. Then the browser: F 12 the Network tab, reload, click the first request, and look at Response Headers. The same four. Open the register page, and the Console tab. You should see the inline style message, from the validation summary. Then try the report-only version: change the header name to Content Security Policy Report Only, run again, and look at the console.
+Guided exercise one: read the headers your own app sends. Run TaskFlow, and use curl with `-D -`, as in the chapter. You should see the four security headers. Then the browser: F 12 the Network tab, reload, click the first request, and look at Response Headers. The same four. Open the register page, and the Console tab. You should see the inline style message, from the validation summary. Then try the report-only version: change the header name to Content Security Policy Report Only, run again, and look at the console.
 
 The browser should still report the problem, but say that it’s only reporting, not blocking. I haven’t shown that run in the lesson, so this one is yours to discover. Change it back afterwards.
 

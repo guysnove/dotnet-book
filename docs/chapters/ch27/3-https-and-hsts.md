@@ -77,7 +77,7 @@ server: Kestrel
 (no Strict-Transport-Security header)
 ```
 
-And over HTTPS: 200. Dash k tells curl to accept the untrusted development certificate. And no Strict Transport Security header, as expected: we’re in Development.
+And over HTTPS: 200. `-k` tells curl to accept the untrusted development certificate. And no Strict Transport Security header, as expected: we’re in Development.
 
 ### Certificates: who says this is really TaskFlow?
 

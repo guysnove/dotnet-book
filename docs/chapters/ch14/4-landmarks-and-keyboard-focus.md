@@ -28,7 +28,7 @@ Why name the navigation? Many sites have more than one nav: a main menu at the t
 - **Changes nothing else:** `role="button"` on a div doesn’t make it focusable or clickable with a key.
 - **Good uses:** naming things that have no visible text, like two navs or an icon button.
 
-`aria-label` belongs to a family of attributes called ARIA: Accessible Rich Internet Applications. They let you add names, roles, and states for assistive technology. ARIA attributes start with aria dash, or use the role attribute. The W3C’s own first rule of ARIA is: if a native HTML element already does the job, use it, instead of adding ARIA. A real button, a real nav, a real label. Because ARIA only changes what assistive technology is told.
+`aria-label` belongs to a family of attributes called ARIA: Accessible Rich Internet Applications. They let you add names, roles, and states for assistive technology. ARIA attributes start with `aria-`, or use the role attribute. The W3C’s own first rule of ARIA is: if a native HTML element already does the job, use it, instead of adding ARIA. A real button, a real nav, a real label. Because ARIA only changes what assistive technology is told.
 
 It doesn’t change behaviour. Putting `role="button"` on a div makes a screen reader announce button, but the div still can’t be reached with Tab, and still ignores Enter and Space. You’d have to add all of that yourself, with more attributes and JavaScript. The button element gives it to you for free. So use ARIA for the few things HTML can’t express, like naming two different navs, or naming a button that only shows an icon. Most pages need very little of it.
 

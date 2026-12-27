@@ -473,7 +473,7 @@ sqlite> SELECT 1 / 3 AS WholeNumbers, 1.0 / 3 AS WithDecimals;
 +--------------+-------------------+
 ```
 
-Why `100.0`, and not `100`? Because of a trap you met in C# in Chapter 6: dividing whole numbers gives a whole number. One divided by three, in SQLite: zero. 1.0 divided by three: zero point 333. Writing one value with a decimal point makes the whole calculation decimal.
+Why `100.0`, and not `100`? Because of a trap you met in C# in Chapter 6: dividing whole numbers gives a whole number. One divided by three, in SQLite: zero. 1.0 divided by three: 0.333. Writing one value with a decimal point makes the whole calculation decimal.
 
 ### 3. Which unfinished task is the oldest?
 

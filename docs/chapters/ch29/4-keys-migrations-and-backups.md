@@ -43,7 +43,7 @@ key-43c95311-22ad-4b50-9e21-04115b7b57df.xml
 Location: http://127.0.0.1:5000/account/signin?ReturnUrl=%2Ftasks
 ```
 
-The experiment. Run one: I started TaskFlow with its home folder set to an empty folder, registered Ana, and opened her tasks: 200 and No tasks yet, add your first one, the empty-start fix working too. And in the home folder: a `.aspnet/DataProtection-Keys` folder, with one file: key, dash, a GUID, dot xml. That’s the key ring. Run two: I stopped TaskFlow and started it again, with a new, empty home folder.
+The experiment. Run one: I started TaskFlow with its home folder set to an empty folder, registered Ana, and opened her tasks: 200 and No tasks yet, add your first one, the empty-start fix working too. And in the home folder: a `.aspnet/DataProtection-Keys` folder, with one file: `key-`, then a GUID, then `.xml`. That’s the key ring. Run two: I stopped TaskFlow and started it again, with a new, empty home folder.
 
 Why would that happen? Because that’s exactly what a container does: every new container starts from a clean image, so anything written inside it, including that keys folder, is gone. Same for many hosting platforms when they move your app. Then Ana’s browser, with the same cookie, asked for her tasks: 302 to the sign-in page. Her cookie couldn’t be decrypted. After every deployment or restart, every user would be signed out, and every half-filled form would fail its anti-forgery check.
 

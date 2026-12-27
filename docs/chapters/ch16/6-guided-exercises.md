@@ -79,7 +79,7 @@ HTTP/1.1 400 Bad Request
 Microsoft.AspNetCore.Http.BadHttpRequestException: Failed to bind parameter "Nullable<DateTime> at" from "tomorrow".
 ```
 
-Real tests. Thursday at 930: open, we’re open now, come in. The date is written year, month, day, then T, then the time: the standard format, which ASP.NET Core understands. Saturday at 530: closed. Sunday at noon: closed. And a value that isn’t a date, tomorrow: 400 bad request. Our code never ran: ASP.NET Core couldn’t turn tomorrow into a date time, and said so: failed to bind parameter. Binding means turning parts of a request into C# values. It’s the subject of Chapter 19.
+Real tests. Thursday at 9:30: open, we’re open now, come in. The date is written year, month, day, then T, then the time: the standard format, which ASP.NET Core understands. Saturday at 5:30: closed. Sunday at noon: closed. And a value that isn’t a date, tomorrow: 400 bad request. Our code never ran: ASP.NET Core couldn’t turn tomorrow into a date time, and said so: failed to bind parameter. Binding means turning parts of a request into C# values. It’s the subject of Chapter 19.
 
 ### contact page: open-now.js
 

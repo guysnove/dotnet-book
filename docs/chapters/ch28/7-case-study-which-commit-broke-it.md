@@ -158,7 +158,7 @@ $ git blame -s -L 44,46 -- TaskFlow/Services/EfTaskRepository.cs   # today
 ^68df373 46)                         .FirstOrDefaultAsync(t => t.Id == id);
 ```
 
-One more Git tool for investigations: git blame. Despite the name, it’s not about blaming people. It shows, for each line of a file, the last commit that changed it. Dash L chooses the lines: here, the three lines of Find Async’s query. At the bad commit: the first line was last changed by commit 2392022, simplify Find Async. The other two lines come from the very first commit; the caret marks the start of history.
+One more Git tool for investigations: git blame. Despite the name, it’s not about blaming people. It shows, for each line of a file, the last commit that changed it. `-L` chooses the lines: here, the three lines of Find Async’s query. At the bad commit: the first line was last changed by commit 2392022, simplify Find Async. The other two lines come from the very first commit; the caret marks the start of history.
 
 And today, after the revert: the first line now comes from the revert commit, and says `MyTasks` again. Blame, log, show, and bisect, together, can answer almost any question about how code got the way it is.
 

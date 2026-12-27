@@ -94,7 +94,7 @@ $ git check-ignore -v TaskFlow/taskflow.db
 .gitignore:485:*.db   TaskFlow/taskflow.db
 ```
 
-So I added three lines, with a comment explaining why: star `.db`, and the two extra files SQLite creates while a database is open, ending in dash shm and dash wal. And check again: now `taskflow.db` is ignored, by the star `.db` rule, near the end of the file. Lesson: a template is a starting point. Look at what git status lists before your first commit, and ask, for every file: should the whole world see this?
+So I added three lines, with a comment explaining why: `*.db`, and the two extra files SQLite creates while a database is open, ending in `-shm` and `-wal`. And check again: now `taskflow.db` is ignored, by the `*.db` rule, near the end of the file. Lesson: a template is a starting point. Look at what git status lists before your first commit, and ask, for every file: should the whole world see this?
 
 ### Reading a .gitignore
 

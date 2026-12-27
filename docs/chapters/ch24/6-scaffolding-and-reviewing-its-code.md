@@ -45,7 +45,7 @@ To scaffold controllers and views using models, install Entity Framework core pa
 RunTime 00:00:17.22
 ```
 
-Then the command. Controller: generate a controller. `-name`: `MenuItemsController`. Dash m: the model, `MenuItem`. `-dc`: the data context, `CafeContext`. Then the folder, and use the default layout. The first real run failed: to scaffold controllers and views using models, install `EntityFrameworkCore` packages: `Microsoft.EntityFrameworkCore.Tools`. I added it.
+Then the command. Controller: generate a controller. `-name`: `MenuItemsController`. `-m`: the model, `MenuItem`. `-dc`: the data context, `CafeContext`. Then the folder, and use the default layout. The first real run failed: to scaffold controllers and views using models, install `EntityFrameworkCore` packages: `Microsoft.EntityFrameworkCore.Tools`. I added it.
 
 ```text
 $ dotnet add package Microsoft.EntityFrameworkCore.Tools   # then the same command again
@@ -99,7 +99,7 @@ Before running it, a quick look at one generated view. `Delete.cshtml`. A headin
 | `--relativeFolderPath Controllers` | where to put the controller file |
 | `--useDefaultLayout` | the views use _Layout.cshtml |
 
-Here’s the command again, piece by piece, so you can adapt it to your own models. Dotnet aspnet codegenerator, controller: generate a controller, and, with a model, its views. `-name`: the class name for the new controller. By convention, the plural of the model, plus Controller. Dash m: the model class. `-dc`: the data context, which must already have a DbSet for the model, and be registered in `Program.cs`. `relativeFolderPath`: where to write the controller.
+Here’s the command again, piece by piece, so you can adapt it to your own models. Dotnet aspnet codegenerator, controller: generate a controller, and, with a model, its views. `-name`: the class name for the new controller. By convention, the plural of the model, plus Controller. `-m`: the model class. `-dc`: the data context, which must already have a DbSet for the model, and be registered in `Program.cs`. `relativeFolderPath`: where to write the controller.
 
 And `useDefaultLayout`, so the views use the app’s layout, menu and all. The tool has more options, which dotnet aspnet codegenerator controller, `--help`, lists.
 

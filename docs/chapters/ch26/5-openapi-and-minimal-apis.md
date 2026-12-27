@@ -200,7 +200,7 @@ Location: /menu/4
 {"id":4,"name":"Flat white","price":3.40}
 ```
 
-Adding a flat white, at 340. 201, Created, Location `/menu/4`, and the new item.
+Adding a flat white, at 3.40. 201, Created, Location `/menu/4`, and the new item.
 
 ```text
 $ curl -i -X POST localhost:5461/menu --data 'name=Tea'

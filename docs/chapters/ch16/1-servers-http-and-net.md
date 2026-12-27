@@ -62,7 +62,7 @@ Transfer-Encoding: chunked
 Hello World!
 ```
 
-Here’s a real response, from the first app you’ll create in a moment. Curl is a small command-line program, included with Windows, Mac, and Linux, that sends a request and shows the answer. Dash i asks it to include the response’s headers. Let’s read it line by line. The first line is the status line: the HTTP version, then 200 OK. The request succeeded. Then come the headers: extra information about the response, one per line, as a name and a value. Content type says what kind of content follows: plain text, encoded as UTF-8, which is how the browser knows how to show it. Date is when it was sent: I’ve hidden the exact time.
+Here’s a real response, from the first app you’ll create in a moment. Curl is a small command-line program, included with Windows, Mac, and Linux, that sends a request and shows the answer. `-i` asks it to include the response’s headers. Let’s read it line by line. The first line is the status line: the HTTP version, then 200 OK. The request succeeded. Then come the headers: extra information about the response, one per line, as a name and a value. Content type says what kind of content follows: plain text, encoded as UTF-8, which is how the browser knows how to show it. Date is when it was sent: I’ve hidden the exact time.
 
 Server says Kestrel, which is the name of the web server inside ASP.NET Core. And transfer encoding chunked is a technical detail about how the body is sent. Then an empty line, which marks the end of the headers. And finally, the body: hello world. That’s the actual content. When the content is HTML, the body is the whole page. Requests have the same shape: a first line, headers, an empty line, and sometimes a body.
 
@@ -185,7 +185,7 @@ Microsoft.AspNetCore.App 10.0.14 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.Ap
 Microsoft.NETCore.App 10.0.14 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]
 ```
 
-You can check what’s installed with three commands. Here’s their real output on the computer I used. Dotnet `--list-sdks`: one SDK, version 10.0 point 114. The numbers after the first ten change with each monthly update, which includes security fixes. And `--list` dash runtimes shows two runtimes: `Microsoft.NETCore.App`, for every .NET program, and `Microsoft.ASP`.`NETCore` dot App, for web applications. Both version 10. Your exact numbers may be a little different, and that’s fine, as long as they start with ten.
+You can check what’s installed with three commands. Here’s their real output on the computer I used. `dotnet --list-sdks`: one SDK, version 10.0.114. The numbers after the first ten change with each monthly update, which includes security fixes. And `dotnet --list-runtimes` shows two runtimes: `Microsoft.NETCore.App`, for every .NET program, and `Microsoft.AspNetCore.App`, for web applications. Both version 10. Your exact numbers may be a little different, and that’s fine, as long as they start with ten.
 
 ### The dotnet commands you’ll use
 

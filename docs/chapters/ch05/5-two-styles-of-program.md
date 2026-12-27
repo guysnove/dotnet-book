@@ -54,7 +54,7 @@ Here’s the interesting part. The two styles produce the same thing. With top-l
 
 {{picture 05-054-0 | Why Console works without “using System;”. What you'll see at the top of older files; System; Console.WriteLine("!"); // In the project file; <ImplicitUsings>enable</ImplicitUsings>; // adds using System; and a few others for you.}}
 
-One more thing you’ll see in older code, and you might as well understand it now. Many C# files start with lines like using System, semicolon. Dot NET contains thousands of classes, so they’re organised into groups called namespaces, a bit like folders. Console lives in a namespace called System. A using line says: I want to use things from this namespace, without typing its name every time. Without it, you’d have to write System dot `Console.WriteLine`.
+One more thing you’ll see in older code, and you might as well understand it now. Many C# files start with lines like `using System;`. .NET contains thousands of classes, so they’re organised into groups called namespaces, a bit like folders. Console lives in a namespace called System. A using line says: I want to use things from this namespace, without typing its name every time. Without it, you’d have to write `System.Console.WriteLine`.
 
 So why have our programs worked without it? Because of a setting in the project file, which you saw in Chapter 4: ImplicitUsings, enable. It quietly adds using System, and a handful of other common namespaces, to every file in the project. So you can just write Console. If you add using System yourself, nothing breaks. It’s simply not needed. Later in the book, you’ll add using lines for namespaces that aren’t included automatically, for example for the database tools in Chapter 23.
 

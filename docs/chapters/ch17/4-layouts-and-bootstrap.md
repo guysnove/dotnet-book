@@ -19,7 +19,7 @@ Then the layout runs. Where the layout says `@RenderBody`, the view’s HTML is 
 
 {{code 17/TaskFlow/Views/Shared/_Layout.cshtml 1-11}}
 
-Here’s the top of the layout, in `Views/Shared/_Layout.cshtml`. Files whose names start with an underscore aren’t pages on their own. They’re used by other views. Line 6: the title. At `ViewData`, title, then dash TaskFlow. The view set `ViewData` title, in its code block, and the layout reads it. That’s why the Greet page’s title was greeting dash MVC Basics, and the home page’s was home page dash TaskFlow. `ViewData` is a simple dictionary, a set of named values, that views and layouts share. Because the view runs first, the value is already there when the layout needs it.
+Here’s the top of the layout, in `Views/Shared/_Layout.cshtml`. Files whose names start with an underscore aren’t pages on their own. They’re used by other views. Line 6: the title. It’s `@ViewData["Title"] - TaskFlow`. The view set `ViewData["Title"]` in its code block, and the layout reads it. That’s why the Greet page’s title was `Greeting - MvcBasics`, and the home page’s was `Home Page - TaskFlow`. `ViewData` is a simple dictionary, a set of named values, that views and layouts share. Because the view runs first, the value is already there when the layout needs it.
 
 Line 7: a script tag for import maps, a feature for JavaScript modules. This app doesn’t use any, so ASP.NET Core leaves it out of the HTML it sends. You can see that in the real HTML: the line is simply missing. Lines 8 to 10: three stylesheets. Their addresses start with a tilde, the wavy line. In Razor, tilde /means the root of the website, which is wwwroot. The browser receives `/lib/bootstrap`, and so on. `asp-append-version="true"` is a tag helper that adds the `?v=` version code you saw in the network list, so that browsers always get the newest copy of your CSS after you change it.
 
@@ -41,7 +41,7 @@ How does every view know to use this layout? Through `_ViewStart.cshtml`, in the
 
 {{code 17/TaskFlow/Views/_ViewImports.cshtml 1-3}}
 
-And `_ViewImports.cshtml`. Its lines apply to every view in the folder, and its subfolders. Lines 1 and 2: `@using` TaskFlow, and `@using` `TaskFlow.Models`. Like using lines in C#, they mean views can write task item, instead of `TaskFlow.Models.TaskItem`. That’s why the Greet view could say `@model` Greeting, without a namespace. And line 3: at add tag helper, star, comma, `Microsoft.ASP`.NET Core dot `Mvc.TagHelpers`. This switches on all the built-in tag helpers. If you ever see asp dash attributes appearing unchanged in your HTML, check that this line is present.
+And `_ViewImports.cshtml`. Its lines apply to every view in the folder, and its subfolders. Lines 1 and 2: `@using` TaskFlow, and `@using` `TaskFlow.Models`. Like using lines in C#, they mean views can write task item, instead of `TaskFlow.Models.TaskItem`. That’s why the Greet view could say `@model` Greeting, without a namespace. And line 3: at add tag helper, star, comma, `Microsoft.ASP`.NET Core dot `Mvc.TagHelpers`. This switches on all the built-in tag helpers. If you ever see `asp-` attributes appearing unchanged in your HTML, check that this line is present.
 
 ### Three ways to pass data to a view
 
@@ -67,7 +67,7 @@ But the name is just text in quotes, so a spelling mistake isn’t caught: you j
             <a class="navbar-brand" href="/">TaskFlow</a>
 ```
 
-If you look at the HTML of any page, you’ll notice odd attributes, like b dash, followed by ten letters and numbers. Here’s the real start of TaskFlow’s header. They come from a feature called CSS isolation. The template includes a file called `_Layout.cshtml.css`, next to the layout. Its rules should apply only to the layout’s elements. So when the app is built, ASP.NET Core gives every element in the layout this extra attribute, and rewrites the CSS rules to match only elements that have it.
+If you look at the HTML of any page, you’ll notice odd attributes, like `b-` followed by ten letters and numbers. Here’s the real start of TaskFlow’s header. They come from a feature called CSS isolation. The template includes a file called `_Layout.cshtml.css`, next to the layout. Its rules should apply only to the layout’s elements. So when the app is built, ASP.NET Core gives every element in the layout this extra attribute, and rewrites the CSS rules to match only elements that have it.
 
 The result is the TaskFlow dot `styles.css` file you saw in the network list. You don’t need to do anything with this. It’s just good to know what those attributes are, so they don’t worry you. For TaskFlow, I’ll put my own CSS in `wwwroot/css/site.css`, as you did in Chapter 13.
 
@@ -147,4 +147,4 @@ And here’s the menu’s real HTML, as the browser received it. The tag helpers
 
 {{picture 17-063-0 | Screenshot: the page About TaskFlow, with the menu Home, My tasks and About, and two short paragraphs about the project.}}
 
-And the About page, in Chromium. The new menu, with Home, My tasks, and About. The heading and paragraphs from `About.cshtml`. The footer, from the layout. And in the tab, the title: About, dash, TaskFlow. Exercise one is done.
+And the About page, in Chromium. The new menu, with Home, My tasks, and About. The heading and paragraphs from `About.cshtml`. The footer, from the layout. And in the tab, the title: `About - TaskFlow`. Exercise one is done.

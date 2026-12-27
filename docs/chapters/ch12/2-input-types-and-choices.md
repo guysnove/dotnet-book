@@ -31,7 +31,7 @@ And scrolled down, the rest of the page: the phone and search boxes, the range s
 
 {{picture 12-018-0 | What the input types sent. Terminal - real output from FormEcho; $ after pressing Send; POST /echo; t = "Hello"; email = "ana@example.com"; pw =; n= "3"; d = "2026-11-14"; tm = "09:30"; tel = "+10000000000"; s = "Lemon"; "5"}}
 
-The real output. A POST request to `/echo`. Notice there’s no question mark in the address this time: with POST, the data is sent inside the request, not in the address. More on that shortly. And look at the values. The password arrived as plain text: secret 123. The dots were only on the screen. The date arrived as 2026 dash 11 dash 14: year, month, day, whatever format the user saw. And the time arrived as 9 30, in 24-hour time, not 9:30 AM. That’s very helpful: the server always gets the same, unambiguous format.
+The real output. A POST request to `/echo`. Notice there’s no question mark in the address this time: with POST, the data is sent inside the request, not in the address. More on that shortly. And look at the values. The password arrived as plain text: secret 123. The dots were only on the screen. The date arrived as `2026-11-14`: year, month, day, whatever format the user saw. And the time arrived as 9 30, in 24-hour time, not 9:30 AM. That’s very helpful: the server always gets the same, unambiguous format.
 
 And the slider sent five: its middle value, because nobody moved it. Every value is sent as text, even numbers. The server has to turn three into the number three, exactly like `int.Parse` in your C# programs. ASP.NET Core will do that for you.
 

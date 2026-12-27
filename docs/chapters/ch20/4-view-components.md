@@ -65,7 +65,7 @@ On the home page, lines 11 and 12: `vc:weather`, `town="Brighton"`, and again wi
 
 {{picture 20-077-0 | Screenshot of UiLab’s home page, with two lines from the same component: “In Brighton today: rainy.” and “In Leeds today: rainy.”}}
 
-Here’s the result: in Brighton today, rainy. In Leeds today, rainy. Both rainy, because both names happen to give the same position in the list. Made-up data can surprise you too. The lines are in italics and blue, from a CSS file next to the component’s view: `Default.cshtml.css`. CSS isolation, from Chapter 17, works for view components’ views too. The HTML got its own b dash attribute, as you’ll see next, so those styles only touch this component.
+Here’s the result: in Brighton today, rainy. In Leeds today, rainy. Both rainy, because both names happen to give the same position in the list. Made-up data can surprise you too. The lines are in italics and blue, from a CSS file next to the component’s view: `Default.cshtml.css`. CSS isolation, from Chapter 17, works for view components’ views too. The HTML got its own `b-` attribute, as you’ll see next, so those styles only touch this component.
 
 ### Without a view component: the ViewBag trap
 

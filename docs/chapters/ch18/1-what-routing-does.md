@@ -170,7 +170,7 @@ The blog controller is tiny. Its Post action has three parameters: year, month, 
 | `GET /blog/2026/13/opening-day` | 404 Not Found |
 | `GET /blog/next/11/opening-day` | 404 Not Found |
 
-Slash blog, `/2026`, `/11`, `/opening-day`. 200: blog post opening day, from 11 2026. The three values travelled from the address into the action. Month 13: 404. The range constraint refused it, so the blog route didn’t match, and neither did anything else. And the year as the word next: 404 because next isn’t an int. In both cases, the blog controller’s code never ran. That’s the job of a constraint: decide whether a route matches, before any of your code runs.
+`/blog/2026/11/opening-day`: 200, and the text `Blog post 'opening-day', from 11/2026`. The three values travelled from the address into the action. Month 13: 404. The range constraint refused it, so the blog route didn’t match, and neither did anything else. And the year as the word next: 404 because next isn’t an int. In both cases, the blog controller’s code never ran. That’s the job of a constraint: decide whether a route matches, before any of your code runs.
 
 ## Generating addresses {: data-t="959" }
 

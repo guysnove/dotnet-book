@@ -177,7 +177,7 @@ And the `??` operator gives a default for display: if there’s no rating, show 
 >
 > The examples in this book use a dot. If your computer uses a decimal comma, type a comma when your own program asks for a number. In the boxes of this book, always use a dot.
 
-Here’s an important warning, especially if you live outside the English-speaking world. Different countries write numbers differently. In the United States and the United Kingdom, two and a half is written 2.50. In Portugal, Brazil, Germany, France, and many other countries, it’s written two comma five zero. By default, `double.Parse` and `decimal.Parse` use your computer’s region settings. So on a computer set to Portuguese, typing 2.50 may cause a FormatException, or even be read as a completely different number.
+Here’s an important warning, especially if you live outside the English-speaking world. Different countries write numbers differently. In the United States and the United Kingdom, two and a half is written 2.50. In Portugal, Brazil, Germany, France, and many other countries, it’s written `2,50`. By default, `double.Parse` and `decimal.Parse` use your computer’s region settings. So on a computer set to Portuguese, typing 2.50 may cause a FormatException, or even be read as a completely different number.
 
 I ran the programs in this book on a computer that uses a dot. So if your computer uses a decimal comma, and a program asks you for a price, type it with a comma. The same settings affect how numbers are printed, as you’ll see in the formatting section. Later, when you build web applications, you’ll learn how to control this properly, because a website may have visitors from every country.
 

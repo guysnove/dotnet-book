@@ -94,7 +94,7 @@ Lines 30 to 39: sort by priority, using a small helper method at the bottom of t
 
 {{code 18/TaskFlow/Views/Tasks/Index.cshtml 22-36}}
 
-And in the Index view, a small navigation area with five links. It’s a nav element, with an `aria-label`, so screen reader users can find it, as you learned in Chapter 14. Each link is a tag helper. Asp route dash show, and asp route dash sort: because show and sort aren’t part of the route, the tag helper adds them as a query string. Each link keeps the other option as it is: the still to do link keeps the current sort, and the sort links keep the current filter.
+And in the Index view, a small navigation area with five links. It’s a nav element, with an `aria-label`, so screen reader users can find it, as you learned in Chapter 14. Each link is a tag helper. They use `asp-route-show` and `asp-route-sort`: because show and sort aren’t part of the route, the tag helper adds them as a query string. Each link keeps the other option as it is: the still to do link keeps the current sort, and the sort links keep the current filter.
 
 And `aria-current="true"` marks the active option. The value is either the text true, or null. When an attribute’s value is null, Razor leaves the attribute out completely. That’s a handy trick. A small rule in `site.css` shows the current option in bold.
 

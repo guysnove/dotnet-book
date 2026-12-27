@@ -11,7 +11,7 @@ lesson: 7
 
 {{code 22/Sql/cafe.sql 1-16}}
 
-Now the independent practice: a database for Sunny Café, in the file `cafe.sql`. Three tables. Menu items, lines 3 to 8: a name that’s unique, a category from a list, and a price in cents, which must be more than zero. Why cents? Because whole numbers are exact. Decimal numbers stored as real are approximations, and adding many of them can give totals like eight point 149999. Storing two euros 20 as 220 cents avoids that completely.
+Now the independent practice: a database for Sunny Café, in the file `cafe.sql`. Three tables. Menu items, lines 3 to 8: a name that’s unique, a category from a list, and a price in cents, which must be more than zero. Why cents? Because whole numbers are exact. Decimal numbers stored as real are approximations, and adding many of them can give totals like 8.149999. Storing two euros 20 as 220 cents avoids that completely.
 
 {{code 22/Sql/cafe.sql 6-21}}
 
@@ -75,7 +75,7 @@ sqlite> SELECT Name, printf('%.2f', PriceCents / 100.0) AS Price
 +--------+-------+
 ```
 
-Solution one: drinks with a price under 250 cents, ordered by price. Printf, with `%.2f`, formats the cents divided by a hundred as a price with two decimals: tea at 1.80 coffee at 220.
+Solution one: drinks with a price under 250 cents, ordered by price. Printf, with `%.2f`, formats the cents divided by a hundred as a price with two decimals: tea at 1.80, coffee at 2.20.
 
 ### Solution 2
 

@@ -235,7 +235,7 @@ sqlite> SELECT $due, typeof($due), $due2, typeof($due2);
 +------+--------------+------------+---------------+
 ```
 
-To test these queries in sqlite3, you set the parameters by hand, with `.param` set. And testing them, I made a real mistake. My first version said `.param` set dollar due, 2026 dash 11 dash oh nine, without quotes. The task was saved with a due date of 2006. Here’s why, reproduced: sqlite3 treated the value as a sum: 2026 minus 11 minus nine, which is 2006 an integer. With quotes, inside the parameter, it’s text: the date we meant. Without testing, I’d never have noticed.
+To test these queries in sqlite3, you set the parameters by hand, with `.param` set. And testing them, I made a real mistake. My first version said `.param set $due 2026-11-09`, without quotes. The task was saved with a due date of 2006. Here’s why, reproduced: sqlite3 treated the value as a sum: 2026 minus 11 minus nine, which is 2006, an integer. With quotes, inside the parameter, it’s text: the date we meant. Without testing, I’d never have noticed.
 
 In C#, parameters don’t have this problem, because a value’s type comes from C#, not from parsing text. But it’s a good reminder: check the result, not just the absence of errors.
 

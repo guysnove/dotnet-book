@@ -63,11 +63,11 @@ You’ve used tag helpers since Chapter 17: `asp-action`, `asp-for`, partial. No
 
 {{code 20/TaskFlow/TagHelpers/PriorityTagHelper.cs 1-16}}
 
-Here it is, in a new folder called `TagHelpers`. Line 1: using `Microsoft.ASP`.NET Core dot `Razor.TagHelpers`. Line 6: public class `PriorityTagHelper`, inheriting from `TagHelper`. Because of its name, it handles elements called priority. Line 8: a property called Value. It becomes an attribute called value, in small letters. A property called something like Show Icon would become show dash icon: the words are separated with dashes, which is the usual style for HTML attributes.
+Here it is, in a new folder called `TagHelpers`. Line 1: using `Microsoft.ASP`.NET Core dot `Razor.TagHelpers`. Line 6: public class `PriorityTagHelper`, inheriting from `TagHelper`. Because of its name, it handles elements called priority. Line 8: a property called Value. It becomes an attribute called value, in small letters. A property called something like Show Icon would become `show-icon`: the words are separated with dashes, which is the usual style for HTML attributes.
 
 {{code 20/TaskFlow/TagHelpers/PriorityTagHelper.cs 3-18}}
 
-Lines 10 to 17: Process. It receives the output, which starts as a priority element, and changes it. Line 13: the `TagName` becomes span. Line 14: write both a start tag and an end tag, even though we wrote the element as self-closing. Line 15: set its class to priority, and priority dash the value, in small letters. And line 16: set its content to the text.
+Lines 10 to 17: Process. It receives the output, which starts as a priority element, and changes it. Line 13: the `TagName` becomes span. Line 14: write both a start tag and an end tag, even though we wrote the element as self-closing. Line 15: set its class to `priority`, and `priority-` plus the value, in small letters. And line 16: set its content to the text.
 
 ### Registering it: ViewImports.cshtml
 
@@ -112,7 +112,7 @@ I made a copy of TaskFlow, called Case No Import, and removed just the `addTagHe
 - **A `b-xxxxxx` attribute:** the element came from a .cshtml file that has a .cshtml.css file next to it.
 - **A Razor comment `@* … *@`:** never reaches the browser. Use an HTML comment `<!-- -->` while debugging, then remove it.
 
-With pages now built from many files, a practical question comes up: when you look at the HTML in the browser, how do you know which file produced a piece of it? Three clues. First: if you see your own custom tag, unchanged, a tag helper didn’t run, as in this example. Second: the b dash attributes from CSS isolation. Every file with its own `.cshtml.css` file gets a different code. The layout’s elements all share one, and the weather component you’ll see later has another. Elements without one came from a file without its own CSS file, or from a tag helper’s output.
+With pages now built from many files, a practical question comes up: when you look at the HTML in the browser, how do you know which file produced a piece of it? Three clues. First: if you see your own custom tag, unchanged, a tag helper didn’t run, as in this example. Second: the `b-` attributes from CSS isolation. Every file with its own `.cshtml.css` file gets a different code. The layout’s elements all share one, and the weather component you’ll see later has another. Elements without one came from a file without its own CSS file, or from a tag helper’s output.
 
 Third: Razor comments never reach the browser, so they won’t help here. While debugging, you can add a temporary HTML comment, like start of task fields, to a partial, and search for it in the page source. Remove it afterwards.
 
@@ -126,7 +126,7 @@ Third: Razor comments never reach the browser, so they won’t help here. While 
 <td data-label="Priority"><priority value="Low" /></td>
 ```
 
-Curl shows why. The custom tags were sent to the browser exactly as written: `vc:overdue` summary, and priority `value="High"`. Razor didn’t recognise them as tag helpers, so it treated them as ordinary, unknown HTML elements, and passed them through. Browsers ignore elements they don’t know, so nothing appeared. Notice one funny detail: the vc tag even got the b dash attribute for CSS isolation, because Razor thought it was a normal element of the layout.
+Curl shows why. The custom tags were sent to the browser exactly as written: `vc:overdue` summary, and priority `value="High"`. Razor didn’t recognise them as tag helpers, so it treated them as ordinary, unknown HTML elements, and passed them through. Browsers ignore elements they don’t know, so nothing appeared. Notice one funny detail: the vc tag even got the `b-` attribute for CSS isolation, because Razor thought it was a normal element of the layout.
 
 So if a custom element disappears, view the source. If you see your own tag there, unchanged, check the add tag helper line in view imports, and that the class name ends in Tag Helper.
 

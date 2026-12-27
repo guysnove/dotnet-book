@@ -37,7 +37,7 @@ Restoring …/HelloWeb/HelloWeb.csproj:
 Restore succeeded.
 ```
 
-In a terminal, in the folder where you keep your projects, type dotnet new web, `-n`, HelloWeb. Dash n gives the project its name, and a folder with the same name. Here’s the real output: the template was created successfully, and then the packages it needs were restored.
+In a terminal, in the folder where you keep your projects, type `dotnet new web -n HelloWeb`. `-n` gives the project its name, and a folder with the same name. Here’s the real output: the template was created successfully, and then the packages it needs were restored.
 
 ```text
 # the files it created
@@ -128,7 +128,7 @@ Server: Kestrel
 Allow: GET
 ```
 
-You’ve already seen the response for `/`: 200 OK, hello world. Here are two more real requests to the same app. Slash nothing: 404 not found, with a content length of zero: no body at all. There’s no endpoint for that path, so ASP.NET Core answered not found by itself. And a POST to `/`. `-X POST` tells curl to use the POST method. The answer: 405 method not allowed, with a header called allow: GET.
+You’ve already seen the response for `/`: 200 OK, hello world. Here are two more real requests to the same app. `/nothing`: 404 not found, with a content length of zero: no body at all. There’s no endpoint for that path, so ASP.NET Core answered not found by itself. And a POST to `/`. `-X POST` tells curl to use the POST method. The answer: 405 method not allowed, with a header called allow: GET.
 
 The path exists, but only for GET, because the endpoint was created with map get. Even this tiny app follows the HTTP rules exactly.
 

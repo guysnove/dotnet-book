@@ -100,7 +100,7 @@ Order 4: 9.30
 Order 6: 5.55
 ```
 
-One query again. The total became a subquery with sum and an inner join, calculated inside the database. Only the ids and totals came back, not every row. And the limit, at p, for take three. Order two: 13.05. Order four: 9.30. Order six: 5.55. Let’s check one by hand, as the last chapter taught. Order two: one tea, at 180, plus three lemon tarts, because two mod three plus one is three, at 375 each: 11:25. Total: 13.05. Correct.
+One query again. The total became a subquery with sum and an inner join, calculated inside the database. Only the ids and totals came back, not every row. And the limit, at p, for take three. Order two: 13.05. Order four: 9.30. Order six: 5.55. Let’s check one by hand, as the last chapter taught. Order two: one tea, at 1.80, plus three lemon tarts, because two mod three plus one is three, at 3.75 each: 11.25. Total: 13.05. Correct.
 
 ### The three versions, side by side
 

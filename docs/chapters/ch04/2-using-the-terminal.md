@@ -76,7 +76,7 @@ The tilde is shorthand for your home folder. On Linux, it’s similar: user, at,
 
 If your prompt doesn’t start with PS, open a new PowerShell tab: click the small arrow next to the + in Windows Terminal.
 
-Windows users, one important detail. Windows has two different shells, and they understand different commands. PowerShell is the modern one, and it’s the one to use for this book. It understands the commands we use, like LS, cat, CP, MV, RM, and PWD. It’s the default in Windows Terminal, and its prompt starts with the letters PS. Command Prompt, sometimes called cmd, is much older, dating back to the DOS era of the 1980s.
+Windows users, one important detail. Windows has two different shells, and they understand different commands. PowerShell is the modern one, and it’s the one to use for this book. It understands the commands we use, like `ls`, `cat`, `cp`, `mv`, `rm`, and `pwd`. It’s the default in Windows Terminal, and its prompt starts with the letters PS. Command Prompt, sometimes called cmd, is much older, dating back to the DOS era of the 1980s.
 
 It uses different commands, like dir, type, copy, and del, so many commands in this book won’t work there. So check your prompt. If it doesn’t start with PS, you’re probably in Command Prompt. In Windows Terminal, click the small arrow next to the plus button, and open a PowerShell tab instead. Dotnet and git work in both shells, but the file commands don’t.
 
@@ -91,7 +91,7 @@ It uses different commands, like dir, type, copy, and del, so many commands in t
 | `mkdir` | make a new folder | `mkdir projects` |
 | `clear` | clear the screen (`cls` also works on Windows) | `clear` |
 
-Here are the first six commands you need. You met some of them in Chapter 1. These work in PowerShell, zsh, and bash. PWD, print working directory. It answers: where am I? LS, list. It shows what’s in the current folder. CD, change directory. Cd projects moves you into the projects folder. Cd, space, dot dot. Two dots mean the parent folder, the one above. So this goes up one level. MKDIR, make directory. It creates a new folder.
+Here are the first six commands you need. You met some of them in Chapter 1. These work in PowerShell, zsh, and bash. `pwd` means print working directory. It answers: where am I? `ls` means list. It shows what’s in the current folder. `cd` means change directory. `cd projects` moves you into the projects folder. In `cd ..`, the two dots mean the parent folder, the one above, so it goes up one level. `mkdir` means make directory. It creates a new folder.
 
 And clear, which clears the screen when it gets cluttered. On Windows, cls also works. That’s it. With these six, you can move around your computer confidently.
 
@@ -111,7 +111,7 @@ $ pwd
 
 Let’s follow these commands in a real session. I ran a few steps in a different order, but every output shown is real. Start: where am I? `/home/student`, the home folder. Make a folder called projects. Nothing is printed. In the terminal, silence usually means success. Change directory into `projects/HelloDotnet`, a folder we’ll create later in this chapter. You can go down several levels at once by joining folder names with slashes. Where am I now? `/home/student/projects/HelLoDotnet`.
 
-The prompt and PWD always agree. Now cd .., up one level. And PWD confirms we’re back in projects. You can always find your way by asking PWD, and listing with LS.
+The prompt and PWD always agree. Now cd .., up one level. And PWD confirms we’re back in projects. You can always find your way with `pwd`, and by listing with `ls`.
 
 ### Absolute and relative paths
 
@@ -126,7 +126,7 @@ Like a full postal address, or “two doors down from here”. And `~` is short 
 
 You’ll see two kinds of path. This distinction will save you a lot of confusion. An absolute path is the full address, starting from the very top: `/home/student/projects`, or on Windows, C:\ Users, and so on. It works from anywhere, because it doesn’t depend on where you are. A relative path gives directions from where you are now. `projects/HelloDotnet` means: from here, go into projects, then HelloDotnet. Some symbols are useful here. Two dots (`..`) mean the folder above.
 
-A single dot means this folder. And tilde means your home folder. It’s like the difference between a full postal address, and saying two doors down from here. Both are useful. But a relative path only works if you start from the right place, which is why checking where you are, with PWD, is such a good habit.
+A single dot means this folder. And tilde means your home folder. It’s like the difference between a full postal address, and saying two doors down from here. Both are useful. But a relative path only works if you start from the right place, which is why checking where you are, with `pwd`, is such a good habit.
 
 ### Four tricks that save hours
 
@@ -157,7 +157,7 @@ Safe names for code: letters, digits, `-` and `_` only, with no spaces.
 
 Three things about names that catch beginners out. First, capital letters. On Linux, file names are case sensitive. The file is called `Notes.txt`, with a small n. Ask for Notes with a capital N, and Linux says: no such file or directory. Windows and macOS usually ignore case, but the servers that host web applications are very often Linux. A web app that works on your laptop can break on the server because of one capital letter.
 
-So be consistent from the start. Second, hidden files. Names that start with a dot, like `.git` and `.gitignore`, are hidden by default. Plain LS doesn’t show them. LS, dash A, shows all files, including hidden ones. Here, inside HelloDotnet, you can see the `.git` folder where Git keeps its history, and the `.gitignore` file. The single dot and double dot entries are this folder and its parent. On Windows PowerShell, use LS, dash Force, to see hidden items.
+So be consistent from the start. Second, hidden files. Names that start with a dot, like `.git` and `.gitignore`, are hidden by default. Plain `ls` doesn’t show them. `ls -a` shows all files, including hidden ones. Here, inside HelloDotnet, you can see the `.git` folder where Git keeps its history, and the `.gitignore` file. The single dot and double dot entries are this folder and its parent. On Windows PowerShell, use `ls -Force` to see hidden items.
 
 And third, safe names for code. Use letters, digits, dashes, and underscores. No spaces, and no other symbols. Many developers use lowercase with dashes, like `my-course`, or capitalised words joined together, like HelloDotnet, which is called Pascal case.
 
@@ -211,7 +211,7 @@ notes.txt
 
 Let’s see those file commands in a real session. Everything here was actually run. Create a practice folder, and go into it. Write a line of text into a new file called `notes.txt`, using echo and the greater-than sign. The greater-than sign means: send the output into this file, instead of the screen. Cat shows the file’s contents. There’s our sentence. Copy the file to `backup.txt`, and list the folder. Two files now. Rename the backup to `old-notes.txt`, using move, and list again. Same two files, but one has a new name.
 
-And finally, remove old dash notes, and list. Only `notes.txt` remains. Try this exact sequence yourself, in a practice folder. Doing it with your own hands is the fastest way to get comfortable.
+And finally, remove `old-notes.txt`, and list. Only `notes.txt` remains. Try this exact sequence yourself, in a practice folder. Doing it with your own hands is the fastest way to get comfortable.
 
 ### Getting help from the terminal
 

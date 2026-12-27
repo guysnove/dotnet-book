@@ -195,7 +195,7 @@ Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: camera=(), microphone=(), geolocation=()
 ```
 
-And here they are, on a real response. Dash capital D dash prints the headers, and `-o` dev null throws the page away. Content Security Policy, with the whole policy. X Content Type Options. Referrer Policy. Permissions Policy. The page looks exactly the same as before. The difference is what the browser will refuse to do.
+And here they are, on a real response. `-D -` prints the headers, and `-o /dev/null` throws the page away. Content Security Policy, with the whole policy. X Content Type Options. Referrer Policy. Permissions Policy. The page looks exactly the same as before. The difference is what the browser will refuse to do.
 
 ### The Content Security Policy, directive by directive
 

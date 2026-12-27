@@ -26,7 +26,7 @@ Here’s what the page really showed. Just a coffee: 2.2, with a missing zero, b
 
 {{picture 15-167-0 | Finding the cause with console.log. Real output: the browser's console, after choosing Coffee, then Small; $ # version 1, with two console.log lines added; drink: string 2.20; drink: string 2.20; after size: string 2.200.00}}
 
-How would you find that cause, if you didn’t already know? With `console.log`. This copy of version 1, in the step one debug folder, logs the type and the value of total, after reading the drink, and after adding the size. I chose coffee, then small. Here’s the real console. After choosing coffee: drink, string, 2.20. The word string already tells the whole story: the price is text. After choosing small, the input event ran the function again: drink, string, 2.20, and then after size: string, 2.200 point 0. Two pieces of text, joined together. Two lines of `console.log`, and the mystery is solved. Always log the type, with typeof, as well as the value.
+How would you find that cause, if you didn’t already know? With `console.log`. This copy of version 1, in the step one debug folder, logs the type and the value of total, after reading the drink, and after adding the size. I chose coffee, then small. Here’s the real console. After choosing coffee: drink, string, 2.20. The word string already tells the whole story: the price is text. After choosing small, the input event ran the function again: drink, string, 2.20, and then after size: string, `2.200.0`. Two pieces of text, joined together. Two lines of `console.log`, and the mystery is solved. Always log the type, with typeof, as well as the value.
 
 ### Version 2: converting with Number()
 
@@ -107,7 +107,7 @@ And each question’s radio buttons must share one name, like q zero, and each b
 
 {{picture 15-176-0 | Two of the solutions, really tested. Screenshot. localhost:5090/TipCalculator/ Chromium; Split the bill; Bill 48.60 Tip; 10% People; Total €53.46: €17.82 each}}
 
-The bill splitter, with a bill of 48 euros 60, a 10% tip, and three people: Total €53.46: €17.82 each. The total, 53 euros 46, divided by three is 17.82 exactly. With four people and 15%, the page showed: Total €55.89: €13.98 each, rounded up from 13 point 9725. And with zero people, it asked for at least one person, instead of dividing by zero.
+The bill splitter, with a bill of 48 euros 60, a 10% tip, and three people: Total €53.46: €17.82 each. The total, 53 euros 46, divided by three is 17.82 exactly. With four people and 15%, the page showed: Total €55.89: €13.98 each, rounded up from 13.9725. And with zero people, it asked for at least one person, instead of dividing by zero.
 
 ### Practice C: is the café open now?
 

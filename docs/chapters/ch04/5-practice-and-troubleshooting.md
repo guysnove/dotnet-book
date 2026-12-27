@@ -92,7 +92,7 @@ Exercise six. Here’s every item in a typical project folder. For each one, say
 | `obj/` | temporary build files (generated) | no |
 | `.git/` | Git’s own history storage | never: it **is** the history |
 
-`Program.cs` is your source code. Yes, commit it. The dot CS proj file describes the project. Yes, commit it. `.gitignore` tells Git what to ignore. Yes, commit it, so everyone on the team ignores the same things. Bin holds the built program. It’s generated, so no. Obj holds temporary build files. Also generated, so no. And `.git` is a trick question. It’s Git’s own storage, where the history lives. You never commit it. It is the history. A simple rule: commit what you wrote, not what the tools generate.
+`Program.cs` is your source code. Yes, commit it. The `.csproj` file describes the project. Yes, commit it. `.gitignore` tells Git what to ignore. Yes, commit it, so everyone on the team ignores the same things. Bin holds the built program. It’s generated, so no. Obj holds temporary build files. Also generated, so no. And `.git` is a trick question. It’s Git’s own storage, where the history lives. You never commit it. It is the history. A simple rule: commit what you wrote, not what the tools generate.
 
 </details>
 
@@ -175,7 +175,7 @@ Then refresh the page on GitHub, and see your files and your README appear. If i
 | Red squiggles everywhere in VS Code | you opened a file, not the folder; or the extension is missing | File, then Open Folder; install the C# Dev Kit |
 | “Permission denied” | installing without administrator rights | use an administrator account, or ask IT |
 
-Here are the problems beginners hit most often in this chapter, and how to fix them. Dotnet command not found, or not recognized. Usually the terminal was opened before installing. Close it, and open a new one. If it still fails, restart your computer. Couldn’t find a project to run. You’re in the wrong folder. Use PWD and LS, and cd into the folder that contains the `.csproj` file. My change didn’t appear. The file wasn’t saved. Save it, or turn on auto save, and run again. Red squiggly lines everywhere in VS Code. Often you opened a single file instead of the project folder, or the C# Dev Kit isn’t installed. Open the folder, and check the extension.
+Here are the problems beginners hit most often in this chapter, and how to fix them. Dotnet command not found, or not recognized. Usually the terminal was opened before installing. Close it, and open a new one. If it still fails, restart your computer. Couldn’t find a project to run. You’re in the wrong folder. Use `pwd` and `ls`, and `cd` into the folder that contains the `.csproj` file. My change didn’t appear. The file wasn’t saved. Save it, or turn on auto save, and run again. Red squiggly lines everywhere in VS Code. Often you opened a single file instead of the project folder, or the C# Dev Kit isn’t installed. Open the folder, and check the extension.
 
 And permission denied during installation means you don’t have administrator rights. Use an admin account, or ask your IT department. If you hit something not on this list, copy the exact error message into a search engine. That’s genuinely what professional developers do every day.
 

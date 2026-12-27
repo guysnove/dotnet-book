@@ -16,7 +16,7 @@ lesson: 2
 | rem for text | Sizes that follow the user’s chosen font size |
 | Avoid fixed widths | `width: 900px` on a 390px screen means sideways scrolling |
 
-Media queries change the layout at breakpoints. But between breakpoints, the content itself must be flexible. Here are the tools, most of which you met in Chapter 13. Max width a hundred percent. An image with this rule can shrink to fit its container, but never grows bigger than its natural size. Sunny Café’s stylesheet already has this rule for images. Percentages, grid’s f r unit, and flex: sizes that are a share of the available space, not a fixed number of pixels. Rem for font sizes.
+Media queries change the layout at breakpoints. But between breakpoints, the content itself must be flexible. Here are the tools, most of which you met in Chapter 13. Max width a hundred percent. An image with this rule can shrink to fit its container, but never grows bigger than its natural size. Sunny Café’s stylesheet already has this rule for images. Percentages, grid’s `fr` unit, and flex: sizes that are a share of the available space, not a fixed number of pixels. Rem for font sizes.
 
 One rem is the root font size, which is 16 pixels by default. But people with low vision can set a bigger default font size in their browser settings. Text sized in rem grows with that setting, so prefer rem for font sizes. And avoid fixed widths for big boxes. A box that’s 900 pixels wide, on a 390 pixel screen, sticks out, and the visitor has to scroll sideways. Sideways scrolling on a phone is one of the clearest signs that a page isn’t responsive. You’ll see it happen for real, on the café’s order form, later.
 
