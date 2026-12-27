@@ -217,7 +217,7 @@ Then Chromium’s visit: the list, the add form, task five created, Book dentist
 ```text
 # just after startup
 warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
-      It couldn’t find the HTTPS port for a redirect.
+      Failed to determine the https port for redirect.
 ```
 
 While we’re reading the console: this warning appears in every TaskFlow run. It couldn’t find the HTTPS port for a redirect. Now you can understand it. `UseHttpsRedirection` wants to send visitors to the HTTPS address. But we’re running the http launch profile, which only has an http address, so the middleware doesn’t know where to send them, says so once, and lets requests through. It’s harmless while developing. Starting the app with the https launch profile makes it go away. Real hosting, and HTTPS, are in Chapters 27 and 29. Reading warnings instead of ignoring them is a good habit: most are telling you something useful.
