@@ -117,7 +117,7 @@
   - Email is part of the web
   - The web and the internet are the same
   right: 1
-  why: ''
+  why: The internet is the network that connects the computers. The web is one service on it; email is another.
   read:
   - 1-the-internet-and-the-web.md
   - The internet and the web
@@ -128,7 +128,7 @@
   - Draws the page on screen
   - Stores your passwords
   right: 1
-  why: ''
+  why: People remember names, but computers need numbers. DNS finds the number that belongs to a name.
   read:
   - 2-addresses-ip-domain-names-and-urls.md
   - 'Addresses: IP, domain names and URLs'
@@ -139,7 +139,7 @@
   - The query string
   - The scheme
   right: 0
-  why: ''
+  why: The path says which page you want on that site. The host comes before it, and the query string starts at the question mark.
   read:
   - 5-fixing-problems-and-practice.md
   - Fixing problems and practice
@@ -150,7 +150,7 @@
   - Success
   - A problem on the server
   right: 3
-  why: ''
+  why: Codes that start with 5 mean that the server failed. Codes that start with 4 mean that something is wrong with the request.
   read:
   - 5-fixing-problems-and-practice.md
   - Fixing problems and practice
@@ -161,7 +161,7 @@
   - Encryption and proof of the server's identity
   - A guarantee the site is honest
   right: 2
-  why: ''
+  why: Nobody on the way can read the traffic, and you know which site you are talking to. But a dishonest site can use HTTPS too.
   read:
   - 3-how-browsers-and-servers-talk.md
   - How browsers and servers talk
@@ -172,7 +172,7 @@
   - The nearest router
   - Google's server
   right: 0
-  why: ''
+  why: This address never leaves your computer. You will use it to test your own web apps.
   read:
   - 2-addresses-ip-domain-names-and-urls.md
   - 'Addresses: IP, domain names and URLs'
@@ -183,7 +183,7 @@
   - '5050'
   - '443'
   right: 3
-  why: ''
+  why: The browser uses 443 for `https://` and 80 for `http://`, so you don’t have to type the number.
   read:
   - 2-addresses-ip-domain-names-and-urls.md
   - 'Addresses: IP, domain names and URLs'
@@ -194,7 +194,7 @@
   - DELETE
   - PUT
   right: 1
-  why: ''
+  why: GET only asks for something. Browsers and search engines send GET requests on their own, so a GET must be safe to repeat.
   read:
   - 3-how-browsers-and-servers-talk.md
   - How browsers and servers talk
@@ -205,7 +205,7 @@
   - The status code
   - The IP address
   right: 1
-  why: ''
+  why: The browser sends the cookie back with every request, so the server can recognize you.
   read:
   - 3-how-browsers-and-servers-talk.md
   - How browsers and servers talk
@@ -216,7 +216,7 @@
   - '200'
   - '404'
   right: 0
-  why: ''
+  why: '403 means: I know who you are, but you may not see this. 401 means: please sign in first.'
   read:
   - 5-fixing-problems-and-practice.md
   - Fixing problems and practice
@@ -228,7 +228,7 @@
   - The third
   - All of them
   right: 1
-  why: ''
+  why: 85 is not 90 or more, but it is 80 or more. After the first true condition, the rest is skipped.
   read:
   - 1-if-else-and-else-if.md
   - if, else and else if
@@ -239,7 +239,7 @@
   - '"abc"'
   - '0'
   right: 0
-  why: ''
+  why: '`TryParse` doesn’t stop the program. It answers true or false, and here `n` becomes 0.'
   read:
   - 4-short-choices-and-taskflows-status.md
   - Short choices and TaskFlow’s status
@@ -250,7 +250,7 @@
   - Adult
   - Nothing
   right: 2
-  why: ''
+  why: The semicolon after the brackets ends the `if`. The block below it is no longer part of it, so it always runs.
   read:
   - 4-short-choices-and-taskflows-status.md
   - Short choices and TaskFlow’s status
@@ -261,7 +261,7 @@
   - An empty string
   - The number zero
   right: 1
-  why: ''
+  why: The underscore matches everything, so it comes last, like the final `else`.
   read:
   - 3-checking-what-people-type.md
   - Checking what people type
@@ -272,7 +272,7 @@
   - '"items"'
   - 'true'
   right: 1
-  why: ''
+  why: If the condition is true, you get the value before the colon. Otherwise, you get the one after it.
   read:
   - 4-short-choices-and-taskflows-status.md
   - Short choices and TaskFlow’s status
@@ -283,7 +283,7 @@
   - '`a == 1..9`'
   - '`a > 1 || a < 9`'
   right: 1
-  why: ''
+  why: C# needs two complete comparisons, joined with `&&`. With `||`, every number would pass.
   read:
   - 4-short-choices-and-taskflows-status.md
   - Short choices and TaskFlow’s status
@@ -294,7 +294,7 @@
   - Only if y is 0
   - Always
   right: 1
-  why: ''
+  why: If the left side of `&&` is false, the answer can only be false. So C# doesn’t look at the right side.
   read:
   - 2-combining-conditions.md
   - Combining conditions
@@ -305,7 +305,7 @@
   - The program crashes
   - It falls into the next case
   right: 1
-  why: ''
+  why: C# doesn’t let one case run on into the next. End each case with `break` or `return`.
   read:
   - 4-short-choices-and-taskflows-status.md
   - Short choices and TaskFlow’s status
@@ -316,7 +316,7 @@
   - '`user == saved`'
   - '`user.Length == saved.Length`'
   right: 0
-  why: ''
+  why: This compares the letters and ignores capitals. `==` sees “Ana” and “ana” as different.
   read:
   - 2-combining-conditions.md
   - Combining conditions
@@ -327,7 +327,7 @@
   - '`hasTicket || hasId`'
   - '`!hasTicket || hasId`'
   right: 1
-  why: ''
+  why: “Not both” means that at least one is missing. When you remove the brackets, `&&` becomes `||`.
   read:
   - 2-combining-conditions.md
   - Combining conditions
@@ -350,7 +350,7 @@
   - Read and change it
   - Nothing
   right: 0
-  why: ''
+  why: '`get` is public, so everyone can read it. `set` is private, so only code inside the class can change it.'
   read:
   - 2-methods-and-encapsulation.md
   - Methods and encapsulation
@@ -372,7 +372,7 @@
   - A NullReferenceException
   - '""'
   right: 1
-  why: ''
+  why: '`?.` gives `null` instead of crashing, and `??` replaces that `null` with “none”.'
   read:
   - 3-shared-objects-null-records-and-enums.md
   - Shared objects, null, records and enums
@@ -440,7 +440,7 @@
   - There is no difference
   - Write prints in colour
   right: 1
-  why: ''
+  why: After `Write`, the next text continues on the same line.
   read:
   - 2-printing-text-and-comments.md
   - Printing text and comments
@@ -451,7 +451,7 @@
   - Error number 4.19
   - 4 errors on 19 lines
   right: 1
-  why: ''
+  why: Go to line 4 and count to character 19. The mistake is there, or just before it.
   read:
   - 3-rules-and-error-messages.md
   - Rules and error messages
@@ -462,7 +462,7 @@
   - Hi Ana
   - Hi {name}
   right: 3
-  why: ''
+  why: The `$` before the quotes is missing. Without it, the curly brackets are ordinary text.
   read:
   - 4-asking-questions-and-joining-text.md
   - Asking questions and joining text
@@ -473,7 +473,7 @@
   - A runtime error (exception)
   - A Git problem
   right: 2
-  why: ''
+  why: The compiler found nothing wrong, so the program started. The problem appeared only while it was running.
   read:
   - 3-rules-and-error-messages.md
   - Rules and error messages
@@ -484,7 +484,7 @@
   - It makes the text uppercase
   - ReadLine might return null, and `?` allows that
   right: 3
-  why: ''
+  why: '`ReadLine` gives `null` when there is no more input. The question mark says that you know this can happen.'
   read:
   - 4-asking-questions-and-joining-text.md
   - Asking questions and joining text
@@ -495,7 +495,7 @@
   - 'Total: 34'
   - 'Total: 3 + 4'
   right: 2
-  why: ''
+  why: 'C# works from left to right. Text plus 3 gives the text “Total: 3”, and then the 4 is added as text too. Write `(3 + 4)` to add the numbers first.'
   read:
   - 2-printing-text-and-comments.md
   - Printing text and comments
@@ -506,7 +506,7 @@
   - '`\\`'
   - '`\"`'
   right: 0
-  why: ''
+  why: The `t` stands for tab. `\n` starts a new line.
   read:
   - 2-printing-text-and-comments.md
   - Printing text and comments
@@ -517,7 +517,7 @@
   - '`my-city`'
   - '`favouriteFood`'
   right: 3
-  why: ''
+  why: A name can’t start with a digit, and it can’t contain a hyphen. `class` is already a word of the language.
   read:
   - 4-asking-questions-and-joining-text.md
   - Asking questions and joining text
@@ -528,7 +528,7 @@
   - You made things worse
   - You must reinstall .NET
   right: 1
-  why: ''
+  why: One mistake can hide others behind it. New errors further down usually mean that you are making progress.
   read:
   - 3-rules-and-error-messages.md
   - Rules and error messages
@@ -539,7 +539,7 @@
   - 'Two arguments: "Ana" and "Lisbon"'
   - No arguments
   right: 2
-  why: ''
+  why: Everything after `--` goes to your program, and spaces separate the arguments.
   read:
   - 5-two-styles-of-program.md
   - Two styles of program
@@ -551,7 +551,7 @@
   - '4'
   - '3'
   right: 3
-  why: ''
+  why: Both numbers are whole numbers, so the result is whole too, and the .5 is dropped. `7 / 2.0` gives 3.5.
   read:
   - 3-arithmetic-and-rounding.md
   - Arithmetic and rounding
@@ -562,7 +562,7 @@
   - int
   - string
   right: 0
-  why: ''
+  why: '`decimal` stores amounts such as 0.10 exactly. A `double` can be wrong by a tiny amount, and that adds up.'
   read:
   - 2-data-types-var-and-const.md
   - Data types, var and const
@@ -573,7 +573,7 @@
   - '2'
   - '3'
   right: 2
-  why: ''
+  why: 17 divided by 5 is 3, and 2 is left over. `%` gives what is left over.
   read:
   - 1-variables.md
   - Variables
@@ -584,7 +584,7 @@
   - '`int n = "42";`'
   - '`int n = Console.ReadLine();`'
   right: 0
-  why: ''
+  why: '`ReadLine` always gives text. `int.Parse` turns the text into a number.'
   read:
   - 4-limits-and-conversions.md
   - Limits and conversions
@@ -595,7 +595,7 @@
   - '17'
   - 'false'
   right: 0
-  why: ''
+  why: Only one side of `||` must be true. The first is false, but the second is true.
   read:
   - 5-comparing-and-formatting.md
   - Comparing and formatting
@@ -606,7 +606,7 @@
   - '3'
   - '4'
   right: 2
-  why: ''
+  why: A cast to `int` cuts off everything after the point. It doesn’t round.
   read:
   - 1-variables.md
   - Variables
@@ -617,7 +617,7 @@
   - An error
   - '3'
   right: 0
-  why: ''
+  why: When a number is exactly in the middle, C# rounds to the nearest even number. `MidpointRounding.AwayFromZero` gives 3.
   read:
   - 4-limits-and-conversions.md
   - Limits and conversions
@@ -628,7 +628,7 @@
   - '`double p = 3.50;`'
   - '`decimal p = 3.50;`'
   right: 3
-  why: ''
+  why: Without the `m`, 3.50 is a `double`, and C# doesn’t turn a `double` into a `decimal` by itself.
   read:
   - 3-arithmetic-and-rounding.md
   - Arithmetic and rounding
@@ -639,7 +639,7 @@
   - TEA
   - Tea
   right: 0
-  why: ''
+  why: '`ToUpper` gives back a new text and leaves the old one alone. Here nobody keeps the new one: write `s = s.ToUpper();`.'
   read:
   - 5-comparing-and-formatting.md
   - Comparing and formatting
@@ -650,7 +650,7 @@
   - long
   - string
   right: 3
-  why: ''
+  why: You never calculate with a phone number, and it can start with 0 or a plus sign. A number type would lose that.
   read:
   - 2-data-types-var-and-const.md
   - Data types, var and const
@@ -662,7 +662,7 @@
   - Forever
   - '4'
   right: 1
-  why: ''
+  why: '`i` is 0, 1, 2, 3 and 4. At 5, the condition is false, and the loop ends.'
   read:
   - 2-for-loops.md
   - for loops
@@ -673,7 +673,7 @@
   - while can't use break
   - do-while always runs its body at least once
   right: 3
-  why: ''
+  why: '`while` checks the condition first, so its body may never run. `do-while` checks it at the end.'
   read:
   - 1-while-and-do-while-loops.md
   - while and do-while loops
@@ -684,7 +684,7 @@
   - Repeats the same iteration
   - Stops the loop completely
   right: 1
-  why: ''
+  why: Only this one turn is cut short. `break` is the one that stops the loop.
   read:
   - 2-for-loops.md
   - for loops
@@ -695,7 +695,7 @@
   - decimal can't hold totals
   - foreach was used
   right: 1
-  why: ''
+  why: The total is set back to 0 in every turn. Create it once, before the loop.
   read:
   - 3-totals-and-counts.md
   - Totals and counts
@@ -706,7 +706,7 @@
   - do-while
   - 'None: strings can''t be looped'
   right: 1
-  why: ''
+  why: '`foreach` gives you one character after another. You need no counter, so you can’t get the counter wrong.'
   read:
   - 4-nested-loops-and-foreach.md
   - Nested loops and foreach
@@ -717,7 +717,7 @@
   - '`for (int i = 0; i < a.Length; i++)`'
   - '`for (int i = a.Length - 1; i >= 0; i--)`'
   right: 1
-  why: ''
+  why: The last position is `Length - 1`. With `<=`, the loop also asks for position 3, which doesn’t exist.
   read:
   - 5-choosing-a-loop-and-common-mistakes.md
   - Choosing a loop, and common mistakes
@@ -728,7 +728,7 @@
   - Restarts the outer loop
   - Ends the program
   right: 0
-  why: ''
+  why: The outer loop goes on with its next turn, and there the inner loop starts again.
   read:
   - 4-nested-loops-and-foreach.md
   - Nested loops and foreach
@@ -739,7 +739,7 @@
   - Hi once
   - Nothing
   right: 2
-  why: ''
+  why: The semicolon is the whole body of the loop, so the loop does nothing three times. The block comes after it, and runs once.
   read:
   - 1-while-and-do-while-loops.md
   - while and do-while loops
@@ -750,7 +750,7 @@
   - x may never be exactly 1.0, so the loop may never end
   - It's too slow
   right: 2
-  why: ''
+  why: 0.1 can’t be stored exactly in a `double`, so the sum can miss 1.0 by a tiny amount. Use `<`, or count with whole numbers.
   read:
   - 1-while-and-do-while-loops.md
   - while and do-while loops
@@ -761,7 +761,7 @@
   - '`decimal total = 0m;` before the loop'
   - '`decimal total;` after the loop'
   right: 2
-  why: ''
+  why: It must start at zero, and it must exist before the first turn, so that every turn can add to it.
   read:
   - 3-totals-and-counts.md
   - Totals and counts
@@ -773,7 +773,7 @@
   - The method can't have parameters
   - The method is private
   right: 1
-  why: ''
+  why: The method does something, such as printing, but gives no value back.
   read:
   - 1-methods-and-return-values.md
   - Methods and return values
@@ -784,7 +784,7 @@
   - An error
   - '0'
   right: 1
-  why: ''
+  why: The method gets a copy of the number. It changes the copy, and `cups` stays the same.
   read:
   - 2-reusing-code.md
   - Reusing code
@@ -795,7 +795,7 @@
   - A `Dictionary<string, decimal>`
   - An array
   right: 2
-  why: ''
+  why: A dictionary finds a value by its key. Here the key is the name, and the value is the price.
   read:
   - 4-dictionaries.md
   - Dictionaries
@@ -806,7 +806,7 @@
   - '0'
   - '5'
   right: 1
-  why: ''
+  why: Counting starts at 0, so four items have the positions 0, 1, 2 and 3.
   read:
   - 3-arrays-and-lists.md
   - Arrays and lists
@@ -817,7 +817,7 @@
   - Only the orders greater than 10
   - true or false
   right: 2
-  why: ''
+  why: '`Where` keeps the items that pass the test. The original list doesn’t change.'
   read:
   - 5-linq-and-tuples.md
   - LINQ and tuples
@@ -828,7 +828,7 @@
   - CS0161 not all code paths return a value
   - CS0103
   right: 2
-  why: ''
+  why: The method promises an `int`, so every way through it must end with a `return`.
   read:
   - 6-case-study-a-till-with-a-menu.md
   - 'Case study: a till with a menu'
@@ -839,7 +839,7 @@
   - Nothing
   - A compiler error
   right: 0
-  why: ''
+  why: The loop would lose its place in the list, so C# stops. `RemoveAll` is a safe way to do it.
   read:
   - 3-arrays-and-lists.md
   - Arrays and lists
@@ -850,7 +850,7 @@
   - '0'
   - 'null'
   right: 0
-  why: ''
+  why: Square brackets expect that the key exists. If you are not sure, use `TryGetValue`.
   read:
   - 4-dictionaries.md
   - Dictionaries
@@ -861,7 +861,7 @@
   - '"Z"'
   - 'null'
   right: 3
-  why: ''
+  why: The “default” for text is `null`. `First` would throw an exception instead.
   read:
   - 5-linq-and-tuples.md
   - LINQ and tuples
@@ -872,7 +872,7 @@
   - Add only works on strings
   - You can
   right: 1
-  why: ''
+  why: You choose the size when you create the array. If the number of items can change, use a `List`.
   read:
   - 3-arrays-and-lists.md
   - Arrays and lists
@@ -884,7 +884,7 @@
   - The CSS file
   - The user
   right: 1
-  why: ''
+  why: Anyone can change what runs in their own browser. So the server must calculate the price itself.
   read:
   - 2-the-backend.md
   - The backend
@@ -895,7 +895,7 @@
   - How a page looks
   - Sending emails
   right: 2
-  why: ''
+  why: 'HTML says what is on the page, and CSS says how it looks: colours, sizes and positions.'
   read:
   - 1-the-three-parts-and-the-frontend.md
   - The three parts and the frontend
@@ -906,7 +906,7 @@
   - The CSS
   - The browser
   right: 0
-  why: ''
+  why: The browser asks the backend, and the backend asks the database. So the backend can check every request first.
   read:
   - 3-the-database-and-the-three-tiers.md
   - The database and the three tiers
@@ -917,7 +917,7 @@
   - A programming language
   - A database
   right: 0
-  why: ''
+  why: C# is the language, and ASP.NET Core gives you the parts that every web app needs, such as handling requests.
   read:
   - 3-the-database-and-the-three-tiers.md
   - The database and the three tiers
@@ -928,7 +928,7 @@
   - Adds a product
   - Lists names of products under $20
   right: 3
-  why: ''
+  why: '`SELECT` only reads. `WHERE` keeps the rows with a price below 20.'
   read:
   - 4-following-one-order-through-the-app.md
   - Following one order through the app
@@ -939,7 +939,7 @@
   - A web browser
   - A type of CSS
   right: 0
-  why: ''
+  why: JSON is only text with simple rules, so programs in different languages can exchange data with it.
   read:
   - 4-following-one-order-through-the-app.md
   - Following one order through the app
@@ -950,7 +950,7 @@
   - Search results
   - Your list of tasks
   right: 1
-  why: ''
+  why: The logo file is the same for everybody. The other three are different for each person or each search.
   read:
   - 2-the-backend.md
   - The backend
@@ -961,7 +961,7 @@
   - An agreed list of requests a program will answer
   - A database table
   right: 2
-  why: ''
+  why: One program asks, and the other answers, in a form that both sides know. They don’t need to know how the other one works inside.
   read:
   - 2-the-backend.md
   - The backend
@@ -972,7 +972,7 @@
   - Anyone can read files sent to their browser
   - It makes pages slow
   right: 2
-  why: ''
+  why: The browser needs the files, so it downloads them, and any visitor can open them and look for the key.
   read:
   - 1-the-three-parts-and-the-frontend.md
   - The three parts and the frontend
@@ -983,7 +983,7 @@
   - The table's name
   - The first column alphabetically
   right: 0
-  why: ''
+  why: Two customers can have the same name, but never the same key. So the key always finds exactly one row.
   read:
   - 3-the-database-and-the-three-tiers.md
   - The database and the three tiers
@@ -995,7 +995,7 @@
   - .NET runtime
   - GitHub
   right: 1
-  why: ''
+  why: The SDK has the compiler and the `dotnet` command. The runtime can only run programs that are already built.
   read:
   - 1-installing-the-net-sdk.md
   - Installing the .NET SDK
@@ -1006,7 +1006,7 @@
   - Deletes the folder
   - Creates a folder
   right: 1
-  why: ''
+  why: Two dots mean the folder above the one you are in.
   read:
   - 2-using-the-terminal.md
   - Using the terminal
@@ -1017,7 +1017,7 @@
   - '`git init Demo`'
   - '`dotnet new console -o Demo`'
   right: 3
-  why: ''
+  why: '`new` creates, `console` is the kind of project, and `-o` gives the name of the folder.'
   read:
   - 5-practice-and-troubleshooting.md
   - Practice and troubleshooting
@@ -1028,7 +1028,7 @@
   - A website
   - A snapshot of your project with a message
   right: 3
-  why: ''
+  why: You can go back to any commit later, and the message tells you what changed.
   read:
   - 4-git-and-github.md
   - Git and GitHub
@@ -1039,7 +1039,7 @@
   - Buy a new computer
   - Reinstall Windows
   right: 1
-  why: ''
+  why: A terminal reads the list of program folders when it opens. The old window doesn’t know about .NET yet.
   read:
   - 3-vs-code-and-your-first-app.md
   - VS Code and your first app
@@ -1050,7 +1050,7 @@
   - The exact lines that changed since the last commit
   - The files in the folder
   right: 2
-  why: ''
+  why: It shows the changes line by line, before you save them in a commit. `git log` shows the history.
   read:
   - 4-git-and-github.md
   - Git and GitHub
@@ -1061,7 +1061,7 @@
   - '`bin/`'
   - The folder with Program.cs
   right: 2
-  why: ''
+  why: '`bin/` holds the built program. You can make it again at any time from the code.'
   read:
   - 5-practice-and-troubleshooting.md
   - Practice and troubleshooting
@@ -1072,7 +1072,7 @@
   - Line 1, column 27
   - Attempt 1 of 27
   right: 2
-  why: ''
+  why: The first number is the line, and the second is the position in that line. Look there first, and also just before it.
   read:
   - 3-vs-code-and-your-first-app.md
   - VS Code and your first app
@@ -1083,7 +1083,7 @@
   - Either; there's no difference
   - Neither
   right: 1
-  why: ''
+  why: The commands in this book are written for PowerShell. Some of them don’t work in the old Command Prompt.
   read:
   - 2-using-the-terminal.md
   - Using the terminal
@@ -1094,7 +1094,7 @@
   - It's a bug
   - Linux hides capital letters
   right: 0
-  why: ''
+  why: For Linux, a capital N and a small n are two different letters. So always write a file name exactly as it is.
   read:
   - 2-using-the-terminal.md
   - Using the terminal
