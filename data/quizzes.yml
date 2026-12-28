@@ -6,7 +6,7 @@
   - The monitor
   - The processor (CPU)
   right: 3
-  why: the processor fetches, decodes and executes instructions.
+  why: The processor fetches, decodes and executes instructions.
   read:
   - 2-how-computers-follow-instructions.md
   - How computers follow instructions
@@ -17,7 +17,7 @@
   - The file extension was wrong
   - The keyboard deleted it
   right: 0
-  why: memory is temporary; saving copies work into storage.
+  why: Memory is temporary; saving copies work into storage.
   read:
   - 1-why-computers-matter.md
   - Why computers matter
@@ -39,7 +39,7 @@
   - The monitor
   - The frontend
   right: 0
-  why: the backend does the hidden work and uses the database.
+  why: The backend does the hidden work and uses the database.
   read:
   - 4-how-a-web-app-fits-together.md
   - How a web app fits together
@@ -47,10 +47,7 @@
   options:
   - Where it is stored
   - Its size
-  - 'When it was created
-
-
-    ## Extra questions'
+  - When it was created
   - It is C# source code
   right: 3
   why: '`.cs` means C# source code.'
@@ -75,7 +72,7 @@
   - Save, open, close
   - Fetch, decode, execute
   right: 3
-  why: fetch, decode, execute.
+  why: Fetch, decode, execute.
   read:
   - 2-how-computers-follow-instructions.md
   - How computers follow instructions
@@ -86,7 +83,7 @@
   - Only the label changes; the contents are still a picture
   - The photo is deleted
   right: 2
-  why: renaming changes only the label, not the contents.
+  why: Renaming changes only the label, not the contents.
   read:
   - 3-files-folders-and-programming.md
   - Files, folders and programming
@@ -97,7 +94,7 @@
   - A word processor
   - The operating system
   right: 3
-  why: the operating system is system software.
+  why: The operating system is system software.
   read:
   - 2-how-computers-follow-instructions.md
   - How computers follow instructions
@@ -108,7 +105,7 @@
   - Both the frontend and the backend
   - Only computer hardware
   right: 2
-  why: both frontend and backend.
+  why: Both frontend and backend.
   read:
   - 4-how-a-web-app-fits-together.md
   - How a web app fits together
@@ -162,10 +159,7 @@
   - Bigger pages
   - Faster downloads
   - Encryption and proof of the server's identity
-  - 'A guarantee the site is honest
-
-
-    ## Extra questions'
+  - A guarantee the site is honest
   right: 2
   why: ''
   read:
@@ -273,10 +267,7 @@
   - Checking what people type
 - question: '`count` is 1. What is `count == 1 ? "item" : "items"`?'
   options:
-  - '1
-
-
-    ## Extra questions'
+  - '1'
   - '"item"'
   - '"items"'
   - 'true'
@@ -490,10 +481,7 @@
   options:
   - It makes the program ask a question
   - It's required for all strings
-  - 'It makes the text uppercase
-
-
-    ## Extra questions'
+  - It makes the text uppercase
   - ReadLine might return null, and `?` allows that
   right: 3
   why: ''
@@ -603,10 +591,7 @@
 - question: '`age` is 17. What is `age >= 18 || age == 17`?'
   options:
   - 'true'
-  - 'An error
-
-
-    ## Extra questions'
+  - An error
   - '17'
   - 'false'
   right: 0
@@ -719,10 +704,7 @@
   - while (true)
   - foreach
   - do-while
-  - 'None: strings can''t be looped
-
-
-    ## Extra questions'
+  - 'None: strings can''t be looped'
   right: 1
   why: ''
   read:
@@ -831,10 +813,7 @@
 - question: What does `orders.Where(o => o > 10)` give you?
   options:
   - The number of orders over 10
-  - 'The orders sorted
-
-
-    ## Extra questions'
+  - The orders sorted
   - Only the orders greater than 10
   - true or false
   right: 2
@@ -945,10 +924,7 @@
 - question: What does `SELECT name FROM products WHERE price < 20` do?
   options:
   - Deletes cheap products
-  - 'Changes prices
-
-
-    ## Extra questions'
+  - Changes prices
   - Adds a product
   - Lists names of products under $20
   right: 3
@@ -1060,10 +1036,7 @@
   options:
   - Delete the project
   - Open a new terminal window
-  - 'Buy a new computer
-
-
-    ## Extra questions'
+  - Buy a new computer
   - Reinstall Windows
   right: 1
   why: ''
@@ -1151,7 +1124,7 @@
   read:
   - 5-when-html-goes-wrong.md
   - When HTML goes wrong
-- question: Why does `<p>Too many spaces</p>` show single spaces?
+- question: You type five spaces between two words in a paragraph. Why does the page show only one?
   answer: '**Browsers collapse any run of whitespace, including new lines, into one space.**'
   read:
   - 2-text-lists-and-links.md
@@ -2032,7 +2005,7 @@
   - Views/Tasks/_TaskFields.cshtml
   - Views/Shared/_TaskFields.cshtml
   right: 2
-  why: — the current controller's folder, then Views/Shared.
+  why: The current controller's folder, then Views/Shared.
   read:
   - 1-partial-views.md
   - Partial views
@@ -2043,7 +2016,7 @@
   - '`<partial name="_StatusBadge" model="Model" />`'
   - '`<partial name="_StatusBadge" />`'
   right: 1
-  why: — without `model=`, the partial receives the page's `List<TaskItem>` and fails (the case study's error).
+  why: Without `model=`, the partial receives the page's `List<TaskItem>` and fails (the case study's error).
   read:
   - 5-phones-and-a-badge-that-broke-the-list.md
   - Phones, and a badge that broke the list
@@ -2054,7 +2027,7 @@
   - The app is in Production
   - The CSS file is missing
   right: 0
-  why: — unregistered tag helpers are passed through silently as unknown elements.
+  why: Unregistered tag helpers are passed through silently as unknown elements.
   read:
   - 3-your-own-tag-helpers.md
   - Your own tag helpers
@@ -2065,7 +2038,7 @@
   - A tag helper with a value attribute
   - A partial view
   right: 0
-  why: — a view component gets its own data through dependency injection.
+  why: A view component gets its own data through dependency injection.
   read:
   - 4-view-components.md
   - View components
@@ -2076,7 +2049,7 @@
   - Views/OverdueSummary/Index.cshtml
   - Views/Shared/_OverdueSummary.cshtml
   right: 0
-  why: — Components/<name without "ViewComponent">/Default.cshtml, in the controller's folder or Shared.
+  why: Components/<name without "ViewComponent">/Default.cshtml, in the controller's folder or Shared.
   read:
   - 4-view-components.md
   - View components
@@ -2087,7 +2060,7 @@
   - Town
   - Address.Town
   right: 0
-  why: — `for` adds the prefix. (The id is `Work_Town`.)
+  why: '`for` adds the prefix. (The id is `Work_Town`.)'
   read:
   - 1-partial-views.md
   - Partial views
@@ -2098,7 +2071,7 @@
   - DueDateTagHelper
   - DueDateHelper
   right: 2
-  why: — the class name minus "TagHelper", with capital letters becoming dashes.
+  why: The class name minus "TagHelper", with capital letters becoming dashes.
   read:
   - 5-phones-and-a-badge-that-broke-the-list.md
   - Phones, and a badge that broke the list
@@ -2109,7 +2082,7 @@
   - An InvalidOperationException when the page is requested
   - A build error
   right: 2
-  why: '— the real message: "The layout page … cannot find the section ''Sidebar'' in the content page …".'
+  why: 'The error names the layout and the missing section. `required: false` would allow a page without a sidebar.'
   read:
   - 2-templates-layouts-and-sections.md
   - Templates, layouts and sections
@@ -2120,7 +2093,7 @@
   - '`output.SuppressOutput()`'
   - '`output.Attributes.SetAttribute(…)`'
   right: 0
-  why: — so encode any text that isn't your own fixed HTML first.
+  why: So encode any text that isn’t your own fixed HTML first.
   read:
   - 3-your-own-tag-helpers.md
   - Your own tag helpers
@@ -2131,7 +2104,7 @@
   - A redirect
   - Only the component's HTML
   right: 3
-  why: — just the fragment (UiLab's `/lab/weather` returned a single `<p>`).
+  why: Just the fragment (UiLab's `/lab/weather` returned a single `<p>`).
   read:
   - 4-view-components.md
   - View components
@@ -2143,7 +2116,7 @@
   - never
   - at the same time
   right: 0
-  why: ''
+  why: Each middleware waits while the next one works. So the last one to start is the first one to continue on the way back.
   read:
   - 2-the-pipeline-in-depth.md
   - The pipeline in depth
@@ -2154,7 +2127,7 @@
   - Static
   - Singleton
   right: 0
-  why: ''
+  why: Scoped means one object per request. Singleton means one for the whole app, and transient means a new one each time somebody asks.
   read:
   - 4-service-lifetimes.md
   - Service lifetimes
@@ -2165,7 +2138,7 @@
   - C
   - A
   right: 2
-  why: the command line comes last
+  why: The command line is read last, and a later source replaces an earlier one.
   read:
   - 5-configuration-and-secrets.md
   - Configuration and secrets
@@ -2176,7 +2149,7 @@
   - encrypts settings
   - invalid settings stop the app from starting
   right: 3
-  why: ''
+  why: The settings are checked when the app starts, not when a page first uses them. So a mistake shows before any visitor arrives.
   read:
   - 8-putting-it-together.md
   - Putting it together
@@ -2187,7 +2160,7 @@
   - '`Console.WriteLine("Order " + orderId)`'
   - '`LogInformation("Order {OrderId} placed", orderId)`'
   right: 3
-  why: ''
+  why: The name in the curly brackets becomes a field of its own. With `$` or `+`, only one finished text is left.
   read:
   - 7-logging-and-background-work.md
   - Logging and background work
@@ -2198,7 +2171,7 @@
   - Production
   - empty
   right: 2
-  why: checked for real
+  why: Production is the safe default. A server that nobody has configured doesn’t show details of errors to strangers.
   read:
   - 5-configuration-and-secrets.md
   - Configuration and secrets
@@ -2209,7 +2182,7 @@
   - a 404
   - works normally
   right: 0
-  why: real message in ArchLab
+  why: A singleton lives as long as the app, but a scoped service lives for only one request. In Development, ASP.NET Core checks this at the start and stops with that message.
   read:
   - 4-service-lifetimes.md
   - Service lifetimes
@@ -2220,7 +2193,7 @@
   - the first registered
   - an error
   right: 1
-  why: '"Bonjour, Ana !" in MoreLab'
+  why: The last one wins. In `MoreLab`, that gave the greeting “Bonjour, Ana !”.
   read:
   - 3-dependency-injection.md
   - Dependency injection
@@ -2231,7 +2204,7 @@
   - a static field
   - it can't
   right: 1
-  why: 'the constructor version failed: "Cannot resolve scoped service … from root provider"'
+  why: The middleware object is created once, for the whole app, but `InvokeAsync` runs for every request. In the constructor, the app stops with “Cannot resolve scoped service … from root provider”.
   read:
   - 4-service-lifetimes.md
   - Service lifetimes
@@ -2242,7 +2215,7 @@
   - '17'
   - an exception
   right: 0
-  why: 'real: "GetValue with a typo: 0"'
+  why: The key doesn’t exist, so you get the default value of an `int`, which is 0. There is no error, so a typing mistake is easy to miss.
   read:
   - 5-configuration-and-secrets.md
   - Configuration and secrets
@@ -2254,7 +2227,7 @@
   - '`WHERE NOT Due`'
   - '`WHERE Due IS NULL`'
   right: 3
-  why: ''
+  why: '`NULL` means “no value”. Nothing is equal to it, not even another `NULL`, so SQL has `IS NULL` for this.'
   read:
   - 2-asking-questions-with-select.md
   - Asking questions with SELECT
@@ -2265,7 +2238,7 @@
   - LEFT JOIN from Projects
   - INNER JOIN
   right: 0
-  why: ''
+  why: A left join keeps every row of the first table, and fills in `NULL` where there is no match.
   read:
   - 4-linking-tables.md
   - Linking tables
@@ -2276,7 +2249,7 @@
   - DELETE
   - UNDO
   right: 1
-  why: ''
+  why: The change isn’t final until `COMMIT`. `ROLLBACK` takes back everything since `BEGIN`.
   read:
   - 3-changing-data-safely.md
   - Changing data safely
@@ -2287,7 +2260,7 @@
   - LIKE
   - removing quotes
   right: 1
-  why: ''
+  why: A parameter is sent separately from the SQL, so the database never reads it as a command.
   read:
   - 6-sql-from-csharp.md
   - SQL from C#
@@ -2298,7 +2271,7 @@
   - an index
   - a primary key
   right: 1
-  why: ''
+  why: A foreign key points to the primary key of another table.
   read:
   - 4-linking-tables.md
   - Linking tables
@@ -2309,7 +2282,7 @@
   - no rows
   - all rows
   right: 1
-  why: real message
+  why: 'Without quotes, SQL takes `High` for the name of a column. A text needs single quotes: `''High''`.'
   read:
   - 2-asking-questions-with-select.md
   - Asking questions with SELECT
@@ -2320,7 +2293,7 @@
   - whole numbers are exact; 0.1 + 0.2 = 0.3 is false for REAL
   - SQLite has no decimals
   right: 2
-  why: 'real: IsEqual 0, difference 5.55e-17'
+  why: In SQLite, `REAL` numbers are stored in binary, and 0.1 can’t be stored exactly. The difference is tiny, but it is enough to make a comparison false.
   read:
   - 7-practice-and-common-mistakes.md
   - Practice and common mistakes
@@ -2331,7 +2304,7 @@
   - ORDER BY
   - COUNT(*) * 2
   right: 0
-  why: 'real: 3 → 2'
+  why: The join gives one row for each tag, so a task with two tags is counted twice. `DISTINCT` counts each task once.
   read:
   - 4-linking-tables.md
   - Linking tables
@@ -2342,7 +2315,7 @@
   - ORDER BY
   - WHERE
   right: 1
-  why: ''
+  why: '`WHERE` filters rows before they are grouped. `HAVING` filters the groups afterwards.'
   read:
   - 2-asking-questions-with-select.md
   - Asking questions with SELECT
@@ -2353,7 +2326,7 @@
   - only after PRAGMA foreign_keys = ON on that connection
   - always
   right: 2
-  why: 'real: orphan accepted without the pragma'
+  why: SQLite leaves the check off until a connection asks for it. Without it, a task could point to a project that doesn’t exist.
   read:
   - 5-indexes.md
   - Indexes
@@ -2365,7 +2338,7 @@
   - immediately
   - when the app stops
   right: 1
-  why: 'real: Id was 0 before, 4 after'
+  why: '`Add` only tells EF Core about the object. The database gives it an Id when the changes are saved.'
   read:
   - 5-saving-changes.md
   - Saving changes
@@ -2376,7 +2349,7 @@
   - deleting bin
   - nothing, automatic
   right: 0
-  why: ''
+  why: The class and the database are two separate things. A migration describes the change, and applying it makes the change.
   read:
   - 2-migrations.md
   - Migrations
@@ -2387,7 +2360,7 @@
   - '50'
   - '1'
   right: 0
-  why: 'real: 30 orders gave 31 commands'
+  why: One query loads the orders, and then each of the 50 orders needs one more. This is called the N+1 problem.
   read:
   - 6-case-study-the-page-that-ran-31-queries.md
   - 'Case study: the page that ran 31 queries'
@@ -2398,7 +2371,7 @@
   - scoped/scoped
   - transient/singleton
   right: 2
-  why: ''
+  why: One context belongs to one request. A repository that lives longer would keep using a context that is already closed.
   read:
   - 1-what-ef-core-is.md
   - What EF Core is
@@ -2409,7 +2382,7 @@
   - encrypted
   - as a parameter
   right: 3
-  why: 'real: `@category`, `@maxPrice`'
+  why: EF Core sends the value separately from the SQL, so it can’t change the query.
   read:
   - 4-querying-with-linq.md
   - Querying with LINQ
@@ -2420,7 +2393,7 @@
   - 'yes'
   - only while the app runs
   right: 1
-  why: ''
+  why: The command writes the plan for the change as C# code. The database file appears when you apply it with `dotnet ef database update`, or when the app applies it.
   read:
   - 2-migrations.md
   - Migrations
@@ -2431,7 +2404,7 @@
   - the task is deleted
   - an exception
   right: 1
-  why: 'real: "Rows written: 0"'
+  why: EF Core doesn’t watch this object, so it sees no change to save.
   read:
   - 5-saving-changes.md
   - Saving changes
@@ -2442,7 +2415,7 @@
   - a bug
   - AsNoTracking
   right: 0
-  why: 'real: only Lemon tart found'
+  why: SQLite searches for a small t, and “Tea” starts with a capital T. So only a name with a small t is found.
   read:
   - 4-querying-with-linq.md
   - Querying with LINQ
@@ -2453,7 +2426,7 @@
   - every column
   - nothing
   right: 2
-  why: 'real: SET Category, Name, PriceCents'
+  why: EF Core never saw the old values, so it can’t know what changed. It sends everything except the Id.
   read:
   - 5-saving-changes.md
   - Saving changes
@@ -2464,7 +2437,7 @@
   - every item
   - a compile error
   right: 1
-  why: real message
+  why: The compiler accepts it, but EF Core can’t turn your own method into SQL. So the error comes when the query runs.
   read:
   - 4-querying-with-linq.md
   - Querying with LINQ
@@ -2475,7 +2448,7 @@
   - FindAsync
   - Select (a projection)
   right: 3
-  why: 'real: one query, SUM in a subquery'
+  why: The database adds up the lines itself, and one query brings back all the totals.
   read:
   - 6-case-study-the-page-that-ran-31-queries.md
   - 'Case study: the page that ran 31 queries'
@@ -2486,7 +2459,7 @@
   - both
   - neither
   right: 3
-  why: 'real: "Scone saved: False. Eve''s order saved: False."'
+  why: Both saves belong to one transaction. A rollback takes back all of it.
   read:
   - 6-case-study-the-page-that-ran-31-queries.md
   - 'Case study: the page that ran 31 queries'
@@ -2498,7 +2471,7 @@
   - GET can't carry an id
   - GET is slower
   right: 0
-  why: 'real: GET 200, POST without token 400'
+  why: A GET address must only read. Browsers and search robots open links without asking anybody, and one of them could delete your tasks.
   read:
   - 4-deleting-safely.md
   - Deleting safely
@@ -2509,7 +2482,7 @@
   - neither
   - both
   right: 1
-  why: real
+  why: By default, SQLite sees a capital O and a small o as different letters, so for the index these are two different names.
   read:
   - 2-unique-names-and-a-failed-migration.md
   - Unique names, and a failed migration
@@ -2520,7 +2493,7 @@
   - the task is deleted
   - B overwrites A
   right: 1
-  why: 'real: second UPDATE matched 0 rows; "Edit conflict on task 2"'
+  why: The `UPDATE` looks for the task with Version 1. That row no longer exists, so nothing is changed, and EF Core reports a conflict.
   read:
   - 5-case-study-two-people-one-task.md
   - 'Case study: two people, one task'
@@ -2531,7 +2504,7 @@
   - the delete is refused
   - the project is renamed
   right: 2
-  why: ''
+  why: '`Restrict` protects the tasks: first move or delete them, and then delete the project.'
   read:
   - 4-deleting-safely.md
   - Deleting safely
@@ -2542,7 +2515,7 @@
   - it will finish by itself
   - 'some steps may already be applied: check the schema'
   right: 3
-  why: 'real: table rebuilt, index missing, still Pending'
+  why: The steps before the mistake may already be in the database. Look at the real tables before you run it again.
   read:
   - 2-unique-names-and-a-failed-migration.md
   - Unique names, and a failed migration
@@ -2553,7 +2526,7 @@
   - delete Migrations
   - use sudo
   right: 1
-  why: real
+  why: The copy doesn’t have the restored packages yet. A build restores them first.
   read:
   - 1-crud-and-the-project-entity.md
   - CRUD and the Project entity
@@ -2564,7 +2537,7 @@
   - both
   - none
   right: 2
-  why: 'real: the SELECT returned both'
+  why: '`NOCASE` ignores capital letters, also in a `DELETE`. Run a `SELECT` with the same condition first, to see what you would delete.'
   read:
   - 2-unique-names-and-a-failed-migration.md
   - Unique names, and a failed migration
@@ -2575,7 +2548,7 @@
   - PriceCents
   - Id
   right: 1
-  why: 'real: SET Available, Category, Name, PriceCents'
+  why: The object comes from the form, so EF Core doesn’t know the old values. It writes every column.
   read:
   - 6-scaffolding-and-reviewing-its-code.md
   - Scaffolding, and reviewing its code
@@ -2586,7 +2559,7 @@
   - 302 to the list, as if it had deleted it
   - '400'
   right: 2
-  why: 'real: POST → 302'
+  why: The generated code doesn’t check whether the item still exists. It goes back to the list in both cases.
   read:
   - 4-deleting-safely.md
   - Deleting safely
@@ -2597,7 +2570,7 @@
   - an error page
   - all projects
   right: 0
-  why: tested on a copy of TaskFlow
+  why: The list of projects isn’t sent with the form, so the action must load it again before it shows the page.
   read:
   - 3-projects-code-and-pages.md
   - 'Projects: code and pages'
@@ -2608,7 +2581,7 @@
   - to skip validation
   - to delete the version
   right: 0
-  why: ''
+  why: After a failed post, the form shows the posted values first. Without this line, the next save would fail again with the old version.
   read:
   - 5-case-study-two-people-one-task.md
   - 'Case study: two people, one task'
@@ -2619,7 +2592,7 @@
   - so an open edit form can't later undo "done" silently
   - EF Core requires it
   right: 2
-  why: ''
+  why: The higher number makes the open form old. When somebody saves it, they get a conflict, and “done” isn’t lost.
   read:
   - 5-case-study-two-people-one-task.md
   - 'Case study: two people, one task'
@@ -2631,7 +2604,7 @@
   - both
   - neither
   right: 0
-  why: 'real: /account/denied'
+  why: The app knows who Ben is, so authentication worked. He just doesn’t have the right role.
   read:
   - 5-whose-data-roles-and-permissions.md
   - Whose data? Roles and permissions
@@ -2642,7 +2615,7 @@
   - the time of day
   - a random salt, stored with the hash
   right: 3
-  why: 'real: two different strings'
+  why: The salt is a random piece of text, mixed in before hashing. So two people with the same password have different hashes.
   read:
   - 1-passwords-and-hashing.md
   - Passwords and hashing
@@ -2653,7 +2626,7 @@
   - only admins can sign in
   - nothing
   right: 1
-  why: ''
+  why: The rule covers everything that has no rule of its own. A forgotten page is then closed, not open.
   read:
   - 3-signing-in.md
   - Signing in
@@ -2664,7 +2637,7 @@
   - '500'
   - '200'
   right: 1
-  why: real
+  why: 403 would tell Ben that the task exists. With 404, he learns nothing.
   read:
   - 6-case-study-one-line-missing.md
   - 'Case study: one line missing'
@@ -2675,7 +2648,7 @@
   - still works until it expires
   - works once
   right: 2
-  why: 'real: 200 OK after sign-out'
+  why: Signing out removes the cookie from Ana’s browser. The server doesn’t keep a list of cookies, so a copy stays valid until its time is over.
   read:
   - 6-case-study-one-line-missing.md
   - 'Case study: one line missing'
@@ -2686,7 +2659,7 @@
   - common passwords can be looked up in precomputed tables
   - it isn't bad
   right: 2
-  why: 'real: 2 of 3 found by a 5-word table'
+  why: The same password always gives the same hash. An attacker hashes a list of common passwords once, and compares.
   read:
   - 1-passwords-and-hashing.md
   - Passwords and hashing
@@ -2697,7 +2670,7 @@
   - so both answers take about the same time
   - by mistake
   right: 2
-  why: ''
+  why: If the answer came faster for an unknown email address, an attacker could find out who has an account.
   read:
   - 2-users-and-registering.md
   - Users and registering
@@ -2708,7 +2681,7 @@
   - https://evil.example.com/
   - all
   right: 1
-  why: ''
+  why: 'It is an address inside your own site. The other two lead away from it: `//evil.example.com/` is short for a whole address on another site.'
   read:
   - 3-signing-in.md
   - Signing in
@@ -2719,7 +2692,7 @@
   - sending it over HTTP
   - links to the site
   right: 0
-  why: ''
+  why: If an attacker’s script gets onto a page, it still can’t read the cookie and send it away.
   read:
   - 4-cookies.md
   - Cookies
@@ -2730,7 +2703,7 @@
   - the browser blocked CSS
   - Bootstrap needs a cookie
   right: 1
-  why: 'real: /css/site.css → 302'
+  why: The rule asked for sign-in for the CSS file too. The browser was sent to the sign-in page and never got the styles.
   read:
   - 3-signing-in.md
   - Signing in
@@ -2741,7 +2714,7 @@
   - nothing
   - an error
   right: 0
-  why: real
+  why: The name is stored in the cookie when the user signs in. A change in the database doesn’t reach it.
   read:
   - 6-case-study-one-line-missing.md
   - 'Case study: one line missing'
@@ -2752,7 +2725,7 @@
   - only FindAsync forgot the owner filter; UpdateAsync had it
   - saving needs admin
   right: 2
-  why: 'real: POST → 404'
+  why: The filter must be in every method that finds a task. One forgotten place is enough for a leak.
   read:
   - 6-case-study-one-line-missing.md
   - 'Case study: one line missing'

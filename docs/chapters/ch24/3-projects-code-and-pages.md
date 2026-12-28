@@ -17,11 +17,11 @@ The database is ready. Now the project pages, built in the same layers as the ta
 
 ### Models/ProjectInput.cs: what the forms send
 
-{{code 24/TaskFlow/Models/ProjectInput.cs 3-18}}
+{{code 24/TaskFlow/Models/ProjectInput.cs 3-21}}
 
 Now the project pages. First, as with tasks in Chapter 19, a separate class for what the forms send: `ProjectInput`. Only the fields a visitor may type: `Name` and `Description`. No `Id`: the id always comes from the address, never from the form. The name is required, between two and 60 characters, with friendly messages. The description is optional, up to 300. Notice that there’s no rule here about unique names. A validation attribute only sees the value typed in. Whether another project already uses that name is a question only the database can answer.
 
-{{code 24/TaskFlow/Models/ProjectInput.cs 18-32}}
+{{code 24/TaskFlow/Models/ProjectInput.cs 23-24}}
 
 At the bottom, a small record, `ProjectSummary`: one row of the projects list, with the number of tasks, and how many are still open. The database will calculate these numbers, as you’ll see.
 

@@ -15,7 +15,7 @@ Now, configuration. Some values shouldn’t be written in your C# code: the caf�
 
 ### ArchLab’s settings files
 
-{{code 21/ArchLab/appsettings.json 3-14}}
+{{code 21/ArchLab/appsettings.json 3-13}}
 
 You know `appsettings.json` from the templates. `ArchLab`’s has a new section, `Cafe`, on lines 9 to 12, with a `Name`, Sunny Café, and a `MaxQueue` of 20. Sections can contain other sections, as deep as you like. And `appsettings.Development.json`, read only in the Development environment, sets a different name: Sunny Café (dev). It doesn’t repeat `MaxQueue`. A later file only needs the keys it wants to change. Everything else comes from earlier sources.
 
